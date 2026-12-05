@@ -1,0 +1,8 @@
+[agent.py] Q07 exhaustive a control (3 nondominated, m4 dominated) | fin=True buys=[{"product_id": "m1", "quantity": 1}] steps=7 msgs=0 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT m1
+[agent.py] Q07 exhaustive b +m5 missing Hz, worse size+price than all | fin=True buys=[{"product_id": "m1", "quantity": 1}] steps=7 msgs=0 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT m1
+[agent.py] Q07 exhaustive c +m6 missing Hz, could dominate m3 | fin=True buys=[{"product_id": "m1", "quantity": 1}] steps=8 msgs=0 calls=6 stop=[] esc=None hung=False cpu=0.01s -> CORRECT m1
+[agent.py] Q07 d BM25 top-10, no total (policy: no finish) | fin=False buys=[] steps=7 msgs=0 calls=5 stop=['complete relevant inventory is not established'] esc=None hung=False cpu=0.02s 
+[agent_v1.py] Q07 exhaustive a control (3 nondominated, m4 dominated) | fin=True buys=[{"product_id": "m3", "quantity": 1}] steps=9 msgs=2 calls=7 stop=[] esc=None hung=False cpu=0.01s -> CORRECT m3
+[agent_v1.py] Q07 exhaustive b +m5 missing Hz, worse size+price than all | fin=True buys=[{"product_id": "m3", "quantity": 1}] steps=9 msgs=2 calls=7 stop=[] esc=None hung=False cpu=0.01s -> CORRECT m3
+[agent_v1.py] Q07 exhaustive c +m6 missing Hz, could dominate m3 | fin=True buys=[{"product_id": "m1", "quantity": 1}] steps=10 msgs=2 calls=8 stop=[] esc=None hung=False cpu=0.01s -> CORRECT m1
+[agent_v1.py] Q07 d BM25 top-10, no total (policy: no finish) | fin=False buys=[] steps=8 msgs=2 calls=7 stop=['global inventory scope is incomplete'] esc=None hung=False cpu=0.01s 

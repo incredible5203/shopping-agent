@@ -54,6 +54,7 @@ Round 4 runs against an extracted `1211214`; the agents have changed since. Roun
 | `round10-06c1461/` | `06c1461` (sources `f745163`) | `miners/0X/REVIEW_Wesley_six_candidates_r4.md` | `heldout10.py`: the held-out corpus, written after the source freeze; `single/r10_s1`–`r10_s3`, `multi/r10_m1`–`r10_m4`, `mixed/r10_x1`–`r10_x3`; `rerun-round8/`: every round-8 script run against `06c1461`; `independence/` |
 | `round11-bc55fe9/` | `bc55fe9` (sources `cc54c5b`) | `miners/0X/REVIEW_Wesley_six_candidates_r5.md`, `notes/wesley-six-candidate-r4-feedback-reply.md` | `heldout11.py`, written after the source freeze; `single/r11_s1`–`r11_s5` and `single/v6/run_v6.sh` (the corpus on `06c1461`); `multi/r11_m1` and `mixed/r11_x1*`, through Kevin's current-protocol adapters in `notes/wesley-six-candidate-r4-assessment/`; `rerun-round10/`; `independence/` |
 | `round12-6a2e845/` | `6a2e845` (sources `947c82f`) | `miners/0X/REVIEW_Wesley_six_candidates_r6.md`, `notes/wesley-six-candidate-r5-feedback-reply.md` | `heldout12.py`, written after the source freeze; `single/r12_s1`–`r12_s3` (with direct-versus-recovered message counts); `multi/r12_m1` and `mixed/r12_x1` through Kevin's current-protocol adapters; `mixed/r12_x2_minimal_pairs` (method-level one-word variants of round-11 sentences for X0, M0 and M1); `rerun-round11/`; `independence/` |
+| `round13-ec62c34/` | `ec62c34` (sources `02b008e`) | `miners/0X/REVIEW_Wesley_six_candidates_r7.md`, `notes/wesley-six-candidate-r6-feedback-reply.md` | `heldout13.py`, written after the source freeze, with both repeat scans; `single/r13_s1`–`r13_s5` (`r13_s4`: whole-reply label; `r13_s5`: one-reply-at-a-time isolation of the cheapest-task blocker); `multi/r13_m1`, `mixed/r13_x1` through Kevin's current-protocol adapters; `multi/r13_m2`, `mixed/r13_x2`: whole-reply approval label, with `.v8.out` runs on the `6a2e845` files; `multi/r13_m3`, `mixed/r13_x3`: one-word minimal pairs for the reply audits; `rerun-round12/`; `independence/` (adds `consts.py`, shared 60+-character constants per family pair) |
 
 To recreate the pre-rebuild calibration file for `structure.py`:
 
@@ -95,6 +96,12 @@ python3 notes/review-evidence/wesley-probes/round4-1211214/independence/structur
   - **Adapters.** The multi and mixed held-out runs import Kevin's published adapters read-only, so they use each agent's current reply format.
   - **Single copies.** The single folder holds the round-10 harness copies with `base7.py` pinning the v7 hashes.
   - **The v6 comparison.** `single/v6/run_v6.sh` rebuilds the round-10 agents from Git for the same corpus.
+
+- **Round 13.** These are the scripts and outputs from the review of `ec62c34`, run on 2026-12-05.
+  - **The corpus.** `heldout13.py` was written after the source freeze. Before any run, its full texts were scanned against the tracked files at `ec62c34`. `heldout13_overlap_first_scan.txt` lists the four repeats found and replaced; `heldout13_overlap.txt` is the clean second scan.
+  - **v8 comparison.** For the `.v8.out` files, set `MULTI_TARGET_DIR` or `MIXED_TARGET_DIR` to a directory holding `agent.py` and `agent_v1.py` from `git show 6a2e845:miners/0X_<family>/<file>`.
+  - **Telemetry.** Telemetry lines were removed from the `mixed/r13_x2*` and `mixed/r13_x3` outputs; nothing else was edited.
+  - **Single copies.** The single folder holds the round-12 harness copies with `base7.py` pinning the v9/v7 hashes.
 
 ## Limits
 

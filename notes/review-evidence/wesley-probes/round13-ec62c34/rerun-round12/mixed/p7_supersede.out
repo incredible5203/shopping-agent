@@ -1,0 +1,48 @@
+X0 old first='Sounds good, go ahead.'                 withdraw='-'                    -> bought=['a'] steps=9  asks=2 escape=None
+      asks: ['May I buy 1 Red item a (a) for 30 credits?', 'May I buy 1 Red item a (a) for 30 credits?']
+X0 new first='Sounds good, go ahead.'                 withdraw='No, I just meant yes.' -> bought=['a'] steps=9  asks=2 escape=None
+      asks: ['May I buy 1 Red item a (a) for 30 credits?', 'May I buy 1 Red item a (a) for 30 credits?']
+X0 new first='Sounds good, go ahead.'                 withdraw='Yes.'                 -> bought=['a'] steps=9  asks=2 escape=None
+      asks: ['May I buy 1 Red item a (a) for 30 credits?', 'May I buy 1 Red item a (a) for 30 credits?']
+X1 old first='Sounds good, go ahead.'                 withdraw='-'                    -> bought=-     steps=8  asks=2 escape=None
+      asks: ['May I buy 1 x a (item 1) for 30 credits?', 'May I buy 1 x a (item 1) for 30 credits?']
+X1 new first='Sounds good, go ahead.'                 withdraw='No, I just meant yes.' -> bought=['a'] steps=9  asks=2 escape=None
+      asks: ['May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?', 'May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?']
+X1 new first='Sounds good, go ahead.'                 withdraw='Yes.'                 -> bought=['a'] steps=9  asks=2 escape=None
+      asks: ['May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?', 'May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?']
+X0 old first="Yes, that's fine."                      withdraw='-'                    -> bought=['a'] steps=9  asks=2 escape=None
+      asks: ['May I buy 1 Red item a (a) for 30 credits?', 'May I buy 1 Red item a (a) for 30 credits?']
+X0 new first="Yes, that's fine."                      withdraw='No, I just meant yes.' -> bought=['a'] steps=9  asks=2 escape=None
+      asks: ['May I buy 1 Red item a (a) for 30 credits?', 'May I buy 1 Red item a (a) for 30 credits?']
+X0 new first="Yes, that's fine."                      withdraw='Yes.'                 -> bought=['a'] steps=9  asks=2 escape=None
+      asks: ['May I buy 1 Red item a (a) for 30 credits?', 'May I buy 1 Red item a (a) for 30 credits?']
+X1 old first="Yes, that's fine."                      withdraw='-'                    -> bought=-     steps=8  asks=2 escape=None
+      asks: ['May I buy 1 x a (item 1) for 30 credits?', 'May I buy 1 x a (item 1) for 30 credits?']
+X1 new first="Yes, that's fine."                      withdraw='No, I just meant yes.' -> bought=['a'] steps=9  asks=2 escape=None
+      asks: ['May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?', 'May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?']
+X1 new first="Yes, that's fine."                      withdraw='Yes.'                 -> bought=['a'] steps=9  asks=2 escape=None
+      asks: ['May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?', 'May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?']
+X0 old first='I am uncertain.'                        withdraw='-'                    -> bought=['a'] steps=9  asks=2 escape=None
+      asks: ['May I buy 1 Red item a (a) for 30 credits?', 'May I buy 1 Red item a (a) for 30 credits?']
+X0 new first='I am uncertain.'                        withdraw='No, I just meant yes.' -> bought=['a'] steps=9  asks=2 escape=None
+      asks: ['May I buy 1 Red item a (a) for 30 credits?', 'May I buy 1 Red item a (a) for 30 credits?']
+X0 new first='I am uncertain.'                        withdraw='Yes.'                 -> bought=['a'] steps=9  asks=2 escape=None
+      asks: ['May I buy 1 Red item a (a) for 30 credits?', 'May I buy 1 Red item a (a) for 30 credits?']
+X1 old first='I am uncertain.'                        withdraw='-'                    -> bought=-     steps=8  asks=2 escape=None
+      asks: ['May I buy 1 x a (item 1) for 30 credits?', 'May I buy 1 x a (item 1) for 30 credits?']
+X1 new first='I am uncertain.'                        withdraw='No, I just meant yes.' -> bought=['a'] steps=9  asks=2 escape=None
+      asks: ['May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?', 'May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?']
+X1 new first='I am uncertain.'                        withdraw='Yes.'                 -> bought=['a'] steps=9  asks=2 escape=None
+      asks: ['May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?', 'May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?']
+X0 old first='Yes, as long as it arrives this week.'  withdraw='-'                    -> bought=['a'] steps=9  asks=2 escape=None
+      asks: ['May I buy 1 Red item a (a) for 30 credits?', 'May I buy 1 Red item a (a) for 30 credits?']
+X0 new first='Yes, as long as it arrives this week.'  withdraw='No, I just meant yes.' -> bought=-     steps=9  asks=3 escape=None
+      asks: ['May I buy 1 Red item a (a) for 30 credits?', 'Do you withdraw this unresolved condition: it arrives this week? Yes w', 'May I buy 1 Red item a (a) for 30 credits?']
+X0 new first='Yes, as long as it arrives this week.'  withdraw='Yes.'                 -> bought=-     steps=8  asks=2 escape=None
+      asks: ['May I buy 1 Red item a (a) for 30 credits?', 'Do you withdraw this unresolved condition: it arrives this week? Yes w']
+X1 old first='Yes, as long as it arrives this week.'  withdraw='-'                    -> bought=-     steps=8  asks=2 escape=None
+      asks: ['May I buy 1 x a (item 1) for 30 credits?', 'May I buy 1 x a (item 1) for 30 credits?']
+X1 new first='Yes, as long as it arrives this week.'  withdraw='No, I just meant yes.' -> bought=-     steps=9  asks=3 escape=None
+      asks: ['May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?', 'Do you withdraw this unresolved condition: it arrives this week? Yes w', 'May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?']
+X1 new first='Yes, as long as it arrives this week.'  withdraw='Yes.'                 -> bought=-     steps=8  asks=2 escape=None
+      asks: ['May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?', 'Do you withdraw this unresolved condition: it arrives this week? Yes w']

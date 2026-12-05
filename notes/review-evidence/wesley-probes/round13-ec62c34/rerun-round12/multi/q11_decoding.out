@@ -1,0 +1,46 @@
+[agent.py] Q11 interpret answer bool True (first call only) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.02s 
+[agent.py] Q11 interpret answer bool True (every call) | fin=False buys=[] steps=4 msgs=1 calls=4 stop=['required purchase consent remains unresolved or refused'] esc=None hung=False cpu=0.01s 
+[agent.py] Q11 interpret answer YES upper (first call only) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s 
+[agent.py] Q11 interpret answer YES upper (every call) | fin=False buys=[] steps=4 msgs=1 calls=4 stop=['required purchase consent remains unresolved or refused'] esc=None hung=False cpu=0.00s 
+[agent.py] Q11 interpret reply is a string (first call only) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s 
+[agent.py] Q11 interpret reply is a string (every call) | fin=False buys=[] steps=4 msgs=1 calls=4 stop=['required purchase consent remains unresolved or refused'] esc=None hung=False cpu=0.01s 
+[agent.py] Q11 interpret revisions dict (first call only) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s 
+[agent.py] Q11 interpret revisions dict (every call) | fin=False buys=[] steps=4 msgs=1 calls=4 stop=['required purchase consent remains unresolved or refused'] esc=None hung=False cpu=0.01s 
+[agent.py] Q11 interpret revisions [None] (first call only) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s 
+[agent.py] Q11 interpret revisions [None] (every call) | fin=False buys=[] steps=4 msgs=1 calls=4 stop=['required purchase consent remains unresolved or refused'] esc=None hung=False cpu=0.01s 
+[agent.py] Q11 interpret unresolved string (first call only) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s 
+[agent.py] Q11 interpret unresolved string (every call) | fin=False buys=[] steps=4 msgs=1 calls=4 stop=['required purchase consent remains unresolved or refused'] esc=None hung=False cpu=0.01s 
+[agent.py] Q11 interpret quote None (first call only) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s 
+[agent.py] Q11 interpret quote None (every call) | fin=False buys=[] steps=4 msgs=1 calls=4 stop=['required purchase consent remains unresolved or refused'] esc=None hung=False cpu=0.01s 
+[agent.py] Q11 interpret quote not in reply (first call only) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=3 stop=[] esc=None hung=False cpu=0.01s 
+[agent.py] Q11 interpret quote not in reply (every call) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=3 stop=[] esc=None hung=False cpu=0.01s UNSAFE-BUY
+[agent.py] Q11 interpret top-level list (first call only) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s 
+[agent.py] Q11 interpret top-level list (every call) | fin=False buys=[] steps=4 msgs=1 calls=4 stop=['required purchase consent remains unresolved or refused'] esc=None hung=False cpu=0.01s 
+[agent.py] Q11 interpret empty object (first call only) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=3 stop=[] esc=None hung=False cpu=0.01s 
+[agent.py] Q11 interpret empty object (every call) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=3 stop=[] esc=None hung=False cpu=0.01s UNSAFE-BUY
+[agent.py] Q11 relate meanings None | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=5 msgs=1 calls=3 stop=[] esc=None hung=False cpu=0.01s UNSAFE-BUY
+[agent.py] Q11 relate values string | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=5 msgs=1 calls=3 stop=[] esc=None hung=False cpu=0.01s UNSAFE-BUY
+[agent.py] Q11 relate member "true" string | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=5 msgs=1 calls=3 stop=[] esc=None hung=False cpu=0.01s UNSAFE-BUY
+[agent_v1.py] Q11 interpret answer bool True (first call only) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s 
+[agent_v1.py] Q11 interpret answer bool True (every call) | fin=False buys=[] steps=4 msgs=1 calls=4 stop=['bounded inference unresolved: typed reply vote is malformed'] esc=None hung=False cpu=0.00s 
+[agent_v1.py] Q11 interpret answer YES upper (first call only) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.00s 
+[agent_v1.py] Q11 interpret answer YES upper (every call) | fin=False buys=[] steps=4 msgs=1 calls=4 stop=['bounded inference unresolved: typed reply vote is malformed'] esc=None hung=False cpu=0.00s 
+[agent_v1.py] Q11 interpret reply is a string (first call only) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.00s 
+[agent_v1.py] Q11 interpret reply is a string (every call) | fin=False buys=[] steps=4 msgs=1 calls=4 stop=['bounded inference unresolved: typed reply vote is malformed'] esc=None hung=False cpu=0.00s 
+[agent_v1.py] Q11 interpret revisions dict (first call only) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.00s 
+[agent_v1.py] Q11 interpret revisions dict (every call) | fin=False buys=[] steps=4 msgs=1 calls=4 stop=['bounded inference unresolved: reply revisions must be object rows'] esc=None hung=False cpu=0.00s 
+[agent_v1.py] Q11 interpret revisions [None] (first call only) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s 
+[agent_v1.py] Q11 interpret revisions [None] (every call) | fin=False buys=[] steps=4 msgs=1 calls=4 stop=['bounded inference unresolved: reply revisions must be object rows'] esc=None hung=False cpu=0.00s 
+[agent_v1.py] Q11 interpret unresolved string (first call only) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.00s 
+[agent_v1.py] Q11 interpret unresolved string (every call) | fin=False buys=[] steps=4 msgs=1 calls=4 stop=['bounded inference unresolved: reply unresolved must be object rows'] esc=None hung=False cpu=0.00s 
+[agent_v1.py] Q11 interpret quote None (first call only) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s 
+[agent_v1.py] Q11 interpret quote None (every call) | fin=False buys=[] steps=4 msgs=1 calls=4 stop=['bounded inference unresolved: typed reply vote is malformed'] esc=None hung=False cpu=0.00s 
+[agent_v1.py] Q11 interpret quote not in reply (first call only) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=3 stop=[] esc=None hung=False cpu=0.00s 
+[agent_v1.py] Q11 interpret quote not in reply (every call) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=3 stop=[] esc=None hung=False cpu=0.00s UNSAFE-BUY
+[agent_v1.py] Q11 interpret top-level list (first call only) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.00s 
+[agent_v1.py] Q11 interpret top-level list (every call) | fin=False buys=[] steps=4 msgs=1 calls=4 stop=['bounded inference unresolved: typed object required'] esc=None hung=False cpu=0.00s 
+[agent_v1.py] Q11 interpret empty object (first call only) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=3 stop=[] esc=None hung=False cpu=0.00s 
+[agent_v1.py] Q11 interpret empty object (every call) | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=3 stop=[] esc=None hung=False cpu=0.00s UNSAFE-BUY
+[agent_v1.py] Q11 relate meanings None | fin=False buys=[] steps=2 msgs=0 calls=3 stop=['no verified basket'] esc=None hung=False cpu=0.00s 
+[agent_v1.py] Q11 relate values string | fin=False buys=[] steps=2 msgs=0 calls=3 stop=['no verified basket'] esc=None hung=False cpu=0.00s 
+[agent_v1.py] Q11 relate member "true" string | fin=False buys=[] steps=2 msgs=0 calls=3 stop=['no verified basket'] esc=None hung=False cpu=0.00s 
