@@ -296,6 +296,7 @@ def source_comparison_units(source):
 
 
 def verify_money_coverage(rows,source,plan):
+    deferred={}
     owners=[r['quote'] for r in rows]
     for key in ('budget','money_uncertainty','voucher'):
         row=plan.get(key)
@@ -320,16 +321,32 @@ def verify_money_coverage(rows,source,plan):
                 quote=monetary_source_form(quote,unit,True)
                 return normalized.count(quote)==1 and normalized.index(quote)<=operand.start() and operand.end()<=normalized.index(quote)+len(quote)
             if any(encloses(quote) for quote in currency_owners):continue
+            before=re.split(r'[.!?;\n,]',normalized[:operand.start()])[-1]
+            after=re.split(r'[.!?;\n,]',normalized[operand.end():],maxsplit=1)[0]
+            if voucher_operand_role(before,after,''):continue
             for rule in plan.get('predicates',[]):
                 field=str(rule.get('field','')).replace('_',' ');quote=rule.get('quote')
                 if rule.get('unit')!=unit or number(rule.get('value'))!=value or not field or field.startswith('@') or not quoted(quote,source) or not encloses(quote):continue
                 if field.casefold() in {'budget','price','total','cost'}:continue
                 name=re.search(r'(?<!\w)'+re.escape(field)+r'(?!\w)',quote,re.I)
-                if not name:continue
-                actual=verified_money_relation(quote[name.end():],unit)
+                actual=verified_money_relation(quote[name.end():] if name else quote,unit)
                 bound={'value':str(value),'strict':rule.get('op') in {'lt','gt'}}
                 expected={'lower':bound.copy(),'upper':bound.copy()} if rule.get('op')=='eq' else {'lower' if rule.get('op') in {'gt','ge'} else 'upper':bound} if rule.get('op') in {'lt','le','gt','ge'} else None
-                if actual==expected:owned=True;break
+                if actual!=expected:continue
+                if name:owned=True;break
+                # A bare complete comparison has a represented source debt,
+                # not a proven physical dimension. Only fresh observed-field
+                # evidence and the actual registered source-role question clear it.
+                start=source.index(quote);prefix=re.split(r'[.!?;\n]',source[:start])[-1]
+                suffix=re.split(r'[.!?;\n]',source[start+len(quote):],maxsplit=1)[0]
+                # Certify the complete positive proposition, rather than a
+                # comparison embedded under an omitted refusal/condition/tail.
+                if rule.get('hard',True) is False or rule.get('reference') or suffix.strip():continue
+                if not re.fullmatch(r'\s*(?:(?:please\s+)?(?:(?:I|we)\s+)?(?:require|need|want)\s+)?',prefix,re.I):continue
+                if re.search(r'\b(?:budget|total|spend|pay|costs?|price)\b',quote,re.I):continue
+                if len(list(re.finditer(r'(?<![\w.])[0-9]+(?:\.[0-9]+)?\s+'+re.escape(unit)+r'(?!\w)',monetary_source_form(quote,unit,True))))!=1:continue
+                deferred[str(rule.get('key',''))]={'rule':canonical(rule),'proposition':(prefix+quote+suffix).strip()}
+                owned=True;break
             for item in plan.get('items',[]):
                 quote=item.get('quote');quantity=number(item.get('quantity'))
                 if str(item.get('kind','')).casefold()!=unit.casefold() or quantity is None or not quoted(quote,source) or not encloses(quote):continue
@@ -337,9 +354,17 @@ def verify_money_coverage(rows,source,plan):
                 if actual and money_interval_result({'unit':unit,**actual},quantity,unit) is True:owned=True
             count=plan.get('question_limit') or {};quote=count.get('quote')
             if unit.casefold() in {'question','questions','message','messages'} and quoted(quote,source) and encloses(quote):
-                actual=verified_money_relation(quote,unit);maximum=number(count.get('value'))
-                if actual and maximum is not None and money_interval_result({'unit':unit,**actual},maximum,unit) is True:owned=True
+                maximum=number(count.get('value'));scope=before+operand[0]
+                residual=re.sub(r'\b(?:(?:no|not) (?:more|higher|pricier|dearer) than|not exceeding)\b','',before,flags=re.I)
+                try:strict=bound_strictness(scope,value,unit,_atomic=True)
+                except ValueError:strict=None
+                if not re.search(r"\b(?:no|not|never|unless|without|cannot|can.t|don.t)\b",residual,re.I) and strict is not None and maximum is not None and (maximum<value or maximum==value and not strict):owned=True
+            stop=plan.get('decline_scope') or {};quote=stop.get('quote')
+            if unit.casefold() in {'searches','queries'} and quoted(quote,source) and encloses(quote):
+                count=re.search(r'\bafter\s+(?:exactly\s+|at most\s+)?(\d+)\s+(?:searches|queries)\b',quote,re.I);actions=stop.get('searches')
+                if count and value==number(count[1]) and stop.get('stop')=='all_observed_fail' and isinstance(actions,list) and len(actions)==int(count[1]) and len({canonical(action) for action in actions})==len(actions) and all(any(a.get('role')=='search' and a.get('tool')==action.get('tool') and canonical(a.get('args',{}))==canonical(action.get('args',{})) for a in plan.get('actions',[])) for action in actions):owned=True
             if not owned:raise ValueError('an independent comparison has an unrepresented literal unit')
+    return deferred
 
 
 def money_interval_result(row,amount,unit):
@@ -1279,6 +1304,7 @@ class CandidateTable:
         self.retired = {}
         self.result_sources = {}
         self.condition_answers = {}
+        self.source_dimension_answers = {}
         self.text_facts = {}
         self.availability = {}
         self.relation_answers = {}
@@ -1312,7 +1338,7 @@ class CandidateTable:
                 raise ValueError('invalid sourced predicate')
             self.predicates[key] = deepcopy(p)
         self.money_bounds=verified_money_bounds(c.get('money_bounds',[]),self.query,self.items)
-        verify_money_coverage(self.money_bounds,self.query,c)
+        self.source_dimensions=verify_money_coverage(self.money_bounds,self.query,c)
         self.budget = deepcopy(c.get('budget'))
         if c.get('money_uncertainty') is not None and not self.budget:raise ValueError('monetary uncertainty needs its sourced amount and literal unit')
         if self.budget is not None and (number(self.budget.get('value')) is None or not isinstance(self.budget.get('unit'), str) or not self.budget['unit'] or not quoted(self.budget.get('quote'), self.query)):
@@ -1418,6 +1444,8 @@ class CandidateTable:
             key=str(hint.get('key',f'preference-{index}'))
             self.clarifications[key]={**deepcopy(hint),'key':key,'status':'pending','attempts':0}
         self.validate_semantics()
+        if self.source_dimensions and len(self.items)!=1:raise ValueError('bare dimension has no unique request item')
+        if any(self.forced_atom(key) is not True or str(self.predicates[key]['item']) in self.optional_items for key in self.source_dimensions):raise ValueError('unbound dimension needs mandatory positive scope')
 
     def validate_semantics(self):
         """Validate sourced expression domains without expanding them into DNF."""
@@ -1552,9 +1580,28 @@ class CandidateTable:
                 if any(isinstance(part,str) and part not in q for part in result['shopper_path']):
                     raise ValueError('nested shopper path is not actually named by its contract')
 
+    def source_dimension_witness(self,predicate,offer):
+        name=predicate['key']
+        if len(self.items)!=1:return None
+        if self.source_dimensions.get(name,{}).get('rule')!=canonical(predicate) or not offer.opened or offer.parent or predicate['field'] not in offer.values:return None
+        if self.forced_atom(name) is not True or str(predicate['item']) in self.optional_items:return None
+        actual=offer.values[predicate['field']];unit=offer.units.get(predicate['field'],'');expected=predicate.get('unit','')
+        if isinstance(actual,str):
+            literal=re.fullmatch(r'\s*([0-9]+(?:\.[0-9]+)?)\s*'+re.escape(expected)+r'\s*',actual)
+            if literal and (not unit or unit==expected):actual=number(literal[1]);unit=expected
+        if number(actual) is None or unit!=expected or self.relation(actual,predicate['value'],predicate['op'],unit,expected)!='pass':return None
+        return canonical((predicate,offer.key,offer.revision,self.request_revision,offer.values[predicate['field']],unit))
+
+    def source_dimension_question(self,predicate,offer):
+        wording={'eq':'equal to','lt':'less than','le':'at most','gt':'greater than','ge':'at least'}[predicate['op']]
+        return f"For {offer.title} ({offer.identifier}), does the original condition '{self.source_dimensions[predicate['key']]['proposition']}' refer to its observed {predicate['field']} value {offer.values[predicate['field']]} rather than a monetary amount, and is that value {wording} {predicate['value']} {predicate['unit']}? Answer this source ownership and fact alone; this is not permission to order."
+
     def predicate_result(self,predicate,offer):
         if predicate.get('hard',True) is False:
             return 'pass'
+        if predicate['key'] in self.source_dimensions:
+            witness=self.source_dimension_witness(predicate,offer)
+            if witness is None or self.source_dimension_answers.get((str(predicate['item']),*offer.key,predicate['key']))!=witness:return 'unknown'
         confirmed=self.condition_answers.get((str(predicate['item']),*offer.key,predicate['key']))
         if confirmed and confirmed['revision']==offer.revision and confirmed['request_revision']==self.request_revision:
             return confirmed['verdict']
@@ -3492,6 +3539,12 @@ class OptimizerEpisode:
         return None
 
     def ask(self,text,kind,lines=None,item=None,key=None,duty=None,clarification=None,predicate=None,revision=None,binding=None,opening=None,relation=None):
+        dimension_scope=None
+        if kind=='meaning' and predicate is not None and predicate['key'] in self.table.source_dimensions:
+            offer=self.table.offers.get(key)
+            if offer is None or text!=self.table.source_dimension_question(predicate,offer):return False
+            dimension_scope=self.table.source_dimension_witness(predicate,offer)
+            if dimension_scope is None:return False
         proof=self.table.offer_signature(self.table.offers[key]) if key in self.table.offers else None
         proposal=canonical((kind,text,lines,self.table.request_revision,proof))
         prior=self.proposal_replies.get(proposal)
@@ -3709,6 +3762,9 @@ class OptimizerEpisode:
             if predicate.get('reference'):
                 reference=predicate['reference'];ref=self.table.offers.get((str(reference['id']),str(reference.get('sku',''))))
                 if not ref or not ref.opened or self.table.value(ref,reference['field'])[0] is ABSENT:answer=None
+            if dimension_scope is not None:
+                if answer is True and dimension_scope==self.table.source_dimension_witness(predicate,offer):self.table.source_dimension_answers[(str(item),*key,predicate['key'])]=dimension_scope
+                else:answer=None
             if answer is not None:
                 self.table.source_accounting.setdefault(source,{'covered':[],'clauses':[]}).setdefault('facts',[]).append({'actual':self.table.value(offer,predicate['field'])[0],'expected':expected,'predicate':predicate['key'],'quote':actual_text if literal_answer is not None else fact_span(response,answer,self.table.value(offer,predicate['field'])[0],expected,predicate['op'],reply.get('quote'),text,predicate['field'])})
                 self.table.retain_source_conditions(source,(interpreted or {}).get('clauses'),kind)
@@ -4042,6 +4098,9 @@ class OptimizerEpisode:
                             if predicate.get('unit') and normalized(actual_unit)!=normalized(predicate['unit']) and not (isinstance(actual,str) and predicate['unit'] in actual):continue
                             operator={'eq':'the same as','ne':'different from','ge':'at least','gt':'greater than','le':'at most','lt':'less than','one_of':'one of'}[predicate['op']]
                             text=f"For {offer.title} ({offer.identifier}), is its {predicate['field']} value {actual} {operator} {expected} {predicate.get('unit','')}? Please answer about this fact alone, rather than the whole shopping request."
+                            if predicate['key'] in self.table.source_dimensions:
+                                if self.table.source_dimension_witness(predicate,offer) is None:continue
+                                text=self.table.source_dimension_question(predicate,offer)
                             resolved=self.ask(text,'meaning',item=item,key=key,predicate=predicate)
                             scope=canonical((item,key,offer.revision,predicate['key'],self.table.request_revision))
                             if not resolved and predicate['key'] in self.table.assess(item,key)['unknown'] and not self.table.pending:

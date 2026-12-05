@@ -1,0 +1,83 @@
+{
+  "baseline_source_commit": "0d380e1",
+  "sources": {
+    "implementations/multi_optimizer/agent.py": {
+      "sha256": "60e484931dc7daae13eb1dd5e49a12f28064d46a8e0fdb059df2e271a070bf69",
+      "bytes": 358657,
+      "policy_ast": "1ada900f19ac916df1f5fa5f41cd6fa9c4d63d4c9b677bf429ecb6eb06dd8887",
+      "policy_ast_unchanged": true,
+      "native_methods": {
+        "CandidateTable.acquisition_priority": {
+          "before": "a299b522e5b58ab00fa8ade3c22beb2a90ae0f38908ea63f00a18767c644861f",
+          "after": "a299b522e5b58ab00fa8ade3c22beb2a90ae0f38908ea63f00a18767c644861f",
+          "unchanged": true
+        },
+        "CandidateTable.competitive": {
+          "before": "18a32cd009e0e00f6cada85dd36fdb33b0833fda6224a3c42789fffae38577b9",
+          "after": "18a32cd009e0e00f6cada85dd36fdb33b0833fda6224a3c42789fffae38577b9",
+          "unchanged": true
+        },
+        "CandidateTable.bounded_baskets": {
+          "before": "89e097261b5f7740f876fa1728c813583564f1d3a875df364bdc6d715edbd8eb",
+          "after": "89e097261b5f7740f876fa1728c813583564f1d3a875df364bdc6d715edbd8eb",
+          "unchanged": true
+        },
+        "OptimizerEpisode.ordered_proof_priority": {
+          "before": "cc01402eab9b0537b1f398fb6cc19d5b32ad5da8fde2c98e07ae5fc440adef81",
+          "after": "cc01402eab9b0537b1f398fb6cc19d5b32ad5da8fde2c98e07ae5fc440adef81",
+          "unchanged": true
+        }
+      }
+    },
+    "implementations/multi_optimizer/alternate.py": {
+      "sha256": "32bfd4687b6d29f057637d59e474afcd68f79bac5bca0709780c1325181845cc",
+      "bytes": 274181,
+      "policy_ast": "357dea6904d86007c0113307e6a2813a7eff27e0caae4993d384ec166502ed8a",
+      "policy_ast_unchanged": true,
+      "native_methods": {
+        "FrontierLedger.support_domains": {
+          "before": "cd9c7179ceef71c6c71ba215cf572fe5e8358a01196ca8837f8eb83e5a911368",
+          "after": "cd9c7179ceef71c6c71ba215cf572fe5e8358a01196ca8837f8eb83e5a911368",
+          "unchanged": true
+        },
+        "FrontierLedger.frontier": {
+          "before": "73b59d100a2f76c4c1f5bef9c47cab5e63e47f77b2dcad3b118fa884f800d827",
+          "after": "73b59d100a2f76c4c1f5bef9c47cab5e63e47f77b2dcad3b118fa884f800d827",
+          "unchanged": true
+        }
+      }
+    }
+  },
+  "protected_old_tests": {
+    "tests/test_multi_optimizer_v2.py": {
+      "sha256": "a74721d6916218440a11a7da6278537ac1159d7e844b4827ebf53b6adc335784",
+      "unchanged": true
+    },
+    "tests/test_multi_round4_remediation.py": {
+      "sha256": "cff88a77f8447765ff71aa05851ba1be11b6c837b7c921b4547c72c0c96b4952",
+      "unchanged": true
+    },
+    "tests/test_multi_v2_remediation.py": {
+      "sha256": "37d37cd12dc2884438e0e5c3b71c1611afee6b597105cc0cdf5bd92566d5a162",
+      "unchanged": true
+    },
+    "tests/test_multi_six_remediation.py": {
+      "sha256": "cab6a17e02f07ead5059909a39e0a81d8e9c9832b70219eb1a54d70a04a807d8",
+      "unchanged": true
+    }
+  },
+  "new_test_sources": {
+    "tests/test_multi_r12_interfaces.py": {
+      "sha256": "8c46323299972b2bb4f733ecb83b39c4af03f08b1bf23c4e36337c13ed808714",
+      "bytes": 22801
+    },
+    "tests/test_multi_r12_remediation.py": {
+      "sha256": "9a7fc758203074e6d416f6b389060c37c02a1a55a58844380ed8276fd795660c",
+      "bytes": 15264
+    },
+    "tests/test_multi_r12_source_ownership_regressions.py": {
+      "sha256": "abb15157eb5cb3ced4c4def92c9f21d649cab38f87dce74a8c6287be9e3fcb0e",
+      "bytes": 6017
+    }
+  }
+}

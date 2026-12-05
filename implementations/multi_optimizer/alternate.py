@@ -257,6 +257,7 @@ def comparison_literal_scales(source):
 
 
 def price_interval_coverage(rows,source,plan):
+    deferred={}
     owners=[r['quote'] for r in rows]
     for key in ('budget','money_uncertainty','voucher'):
         row=plan.get(key)
@@ -281,16 +282,32 @@ def price_interval_coverage(rows,source,plan):
                 quote=monetary_spelling(quote,unit,True)
                 return normalized.count(quote)==1 and normalized.index(quote)<=operand.start() and operand.end()<=normalized.index(quote)+len(quote)
             if any(encloses(quote) for quote in currency_owners):continue
+            before=re.split(r'[.!?;\n,]',normalized[:operand.start()])[-1]
+            after=re.split(r'[.!?;\n,]',normalized[operand.end():],maxsplit=1)[0]
+            if coupon_coordinate(before,after,''):continue
             for rule in plan.get('predicates',[]):
                 field=str(rule.get('field','')).replace('_',' ');quote=rule.get('quote')
                 if rule.get('unit')!=unit or dec(rule.get('value'))!=value or not field or field.startswith('@') or not in_source(quote,source) or not encloses(quote):continue
                 if field.casefold() in {'budget','price','total','cost'}:continue
                 name=re.search(r'(?<!\w)'+re.escape(field)+r'(?!\w)',quote,re.I)
-                if not name:continue
-                actual=declared_money_interval(quote[name.end():],unit)
+                actual=declared_money_interval(quote[name.end():] if name else quote,unit)
                 bound={'value':str(value),'strict':rule.get('op') in {'lt','gt'}}
                 expected={'lower':bound.copy(),'upper':bound.copy()} if rule.get('op')=='eq' else {'lower' if rule.get('op') in {'gt','ge'} else 'upper':bound} if rule.get('op') in {'lt','le','gt','ge'} else None
-                if actual==expected:owned=True;break
+                if actual!=expected:continue
+                if name:owned=True;break
+                # A bare complete comparison has a represented source debt,
+                # not a proven physical dimension. Only fresh observed-field
+                # evidence and the actual registered source-role question clear it.
+                start=source.index(quote);prefix=re.split(r'[.!?;\n]',source[:start])[-1]
+                suffix=re.split(r'[.!?;\n]',source[start+len(quote):],maxsplit=1)[0]
+                # Certify the complete positive proposition, rather than a
+                # comparison embedded under an omitted refusal/condition/tail.
+                if rule.get('hard',True) is False or rule.get('reference') or suffix.strip():continue
+                if not re.fullmatch(r'\s*(?:(?:please\s+)?(?:(?:I|we)\s+)?(?:require|need|want)\s+)?',prefix,re.I):continue
+                if re.search(r'\b(?:budget|total|spend|pay|costs?|price)\b',quote,re.I):continue
+                if len(list(re.finditer(r'(?<![\w.])[0-9]+(?:\.[0-9]+)?\s+'+re.escape(unit)+r'(?!\w)',monetary_spelling(quote,unit,True))))!=1:continue
+                deferred[str(rule.get('key',''))]={'rule':stable(rule),'proposition':(prefix+quote+suffix).strip()}
+                owned=True;break
             for item in plan.get('items',[]):
                 quote=item.get('quote');quantity=dec(item.get('quantity'))
                 if str(item.get('kind','')).casefold()!=unit.casefold() or quantity is None or not in_source(quote,source) or not encloses(quote):continue
@@ -298,9 +315,17 @@ def price_interval_coverage(rows,source,plan):
                 if actual and interval_vote({'unit':unit,**actual},quantity,unit) is True:owned=True
             count=plan.get('question_limit') or {};quote=count.get('quote')
             if unit.casefold() in {'question','questions','message','messages'} and in_source(quote,source) and encloses(quote):
-                actual=declared_money_interval(quote,unit);maximum=dec(count.get('value'))
-                if actual and maximum is not None and interval_vote({'unit':unit,**actual},maximum,unit) is True:owned=True
+                maximum=dec(count.get('value'));scope=before+operand[0]
+                residual=re.sub(r'\b(?:(?:no|not) (?:more|higher|pricier|dearer) than|not exceeding)\b','',before,flags=re.I)
+                try:strict=money_operator(scope,value,unit,atomic=True)
+                except ValueError:strict=None
+                if not re.search(r"\b(?:no|not|never|unless|without|cannot|can.t|don.t)\b",residual,re.I) and strict is not None and maximum is not None and (maximum<value or maximum==value and not strict):owned=True
+            stop=plan.get('decline_scope') or {};quote=stop.get('quote')
+            if unit.casefold() in {'searches','queries'} and in_source(quote,source) and encloses(quote):
+                count=re.search(r'\bafter\s+(?:exactly\s+|at most\s+)?(\d+)\s+(?:searches|queries)\b',quote,re.I);actions=stop.get('searches')
+                if count and value==dec(count[1]) and stop.get('stop')=='all_observed_fail' and isinstance(actions,list) and len(actions)==int(count[1]) and len({stable(action) for action in actions})==len(actions) and all(any(a.get('role')=='search' and a.get('tool')==action.get('tool') and stable(a.get('args',{}))==stable(action.get('args',{})) for a in plan.get('actions',[])) for action in actions):owned=True
             if not owned:raise ValueError('an independent comparison has an unrepresented literal unit')
+    return deferred
 
 
 def interval_vote(row,amount,unit):
@@ -1048,10 +1073,13 @@ class FrontierLedger:
         self.recover_money=recover_money
         self.items={};self.rules={};self.actions=[];self.duties={};self.epoch=0;self.offers={};self.journal={};self.members={};self.labels={};self.answers={};self.derived={};self.stock_readings={};self.scopes={};self.quotes={};self.cart=None;self.cart_dirty=False;self.consent=None;self.done={};self.pending=[];self.events=0;self.read_failures=set();self.profile_version=0;self.revision=0
         self.instruction_coverage={}
+        self.dimension_owners={}
         self.exhausted_quotes={}
         self.failed_measurements={}
         self.declined_selections=set()
         self._validate()
+        if self.dimensions_unbound and len(self.items)!=1:raise ValueError('bare dimension has no unique request item')
+        if any(self.entailed_rule(name) is not True or str(self.rules[name]['item']) in self.optional for name in self.dimensions_unbound):raise ValueError('unbound dimension needs mandatory positive scope')
         self.bindings={};self.conversions={}
 
     def _validate(self):
@@ -1071,7 +1099,7 @@ class FrontierLedger:
             if not key or key in self.rules or str(rule.get('item')) not in self.items or rule.get('op') not in ('eq','ne','lt','le','gt','ge','one_of') or not isinstance(rule.get('field'),str) or type(rule.get('hard',True)) is not bool or not in_source(rule.get('quote'),self.request):raise ValueError('unbound predicate')
             self.rules[key]=deepcopy(rule)
         self.money_bounds=native_price_intervals(c.get('money_bounds',[]),self.request,self.items)
-        price_interval_coverage(self.money_bounds,self.request,c)
+        self.dimensions_unbound=price_interval_coverage(self.money_bounds,self.request,c)
         self.budget=deepcopy(c.get('budget'));self.objective=deepcopy(c.get('objective') or {'mode':'none','scope':'item','criteria':[]});self.seller=deepcopy(c.get('same_seller'));self.question_limit=deepcopy(c.get('question_limit'));self.voucher=deepcopy(c.get('voucher'))
         if c.get('money_uncertainty') is not None and not self.budget:raise ValueError('monetary gap requires a sourced amount and literal unit')
         if self.budget and (dec(self.budget.get('value')) is None or not self.budget.get('unit') or not in_source(self.budget.get('quote'),self.request)):raise ValueError('budget needs its actual unit and quote')
@@ -1450,9 +1478,28 @@ class FrontierLedger:
             return value,unit
         return self.derived.get((offer['key'],offer['stamp'],self.epoch,field),(MISSING,''))
 
+    def observed_dimension_proof(self,name,offer):
+        rule=self.rules[name]
+        if len(self.items)!=1:return None
+        if self.dimensions_unbound.get(name,{}).get('rule')!=stable(rule) or not offer['ready'] or offer['parent'] or rule['field'] not in offer['fields']:return None
+        if self.entailed_rule(name) is not True or str(rule['item']) in self.optional:return None
+        raw=offer['fields'][rule['field']];actual=raw;unit=offer['units'].get(rule['field'],'');scale=rule.get('unit','')
+        if isinstance(raw,str):
+            match=re.fullmatch(r'\s*([0-9]+(?:\.[0-9]+)?)\s*'+re.escape(scale)+r'\s*',raw)
+            if match and (not unit or unit==scale):actual=dec(match[1]);unit=scale
+        if dec(actual) is None or unit!=scale or atomic(actual,rule['value'],rule['op'],unit,scale)!=1:return None
+        return stable((rule,offer['key'],offer['stamp'],self.epoch,raw,unit))
+
+    def dimension_ownership_question(self,name,offer):
+        rule=self.rules[name];operator={'eq':'equal to','lt':'less than','le':'no more than','gt':'greater than','ge':'at least'}[rule['op']]
+        return f"For {offer['title']} (ID {offer['key'][0]}), does original condition '{self.dimensions_unbound[name]['proposition']}' describe observed {rule['field']}={offer['fields'][rule['field']]} rather than money, and is this value {operator} {rule['value']} {rule['unit']}? Answer the source role and comparison alone, not permission to order."
+
     def predicate(self,name,offer,force=False):
         rule=self.rules[name]
         if rule.get('retired') or not force and rule.get('hard',True) is False:return 1
+        if name in self.dimensions_unbound:
+            proof=self.observed_dimension_proof(name,offer)
+            if proof is None or self.dimension_owners.get((str(rule['item']),offer['key'],offer['stamp'],name,self.epoch))!=proof:return 0
         current=self.answers.get((str(rule['item']),offer['key'],offer['stamp'],name,self.epoch))
         if current is not None:return current
         actual,unit=self.value(offer,rule['field']);expected=rule.get('value');expected_unit=rule.get('unit','')
@@ -2478,6 +2525,12 @@ class BasketFrontierAgent:
         return answer
 
     def ask(self,text,kind,lines=None,item=None,key=None,predicate=None,relation=None,duty=None,revision=None,opening=None):
+        dimension_proof=None
+        if kind=='meaning' and predicate in self.state.dimensions_unbound:
+            offer=self.state.offers.get(key)
+            if offer is None or text!=self.state.dimension_ownership_question(predicate,offer):return None
+            dimension_proof=self.state.observed_dimension_proof(predicate,offer)
+            if dimension_proof is None:return None
         scope=self.state.signature(lines) if lines else stable((self.state.epoch,key,self.state.offers[key]['stamp'] if key in self.state.offers else None,predicate,relation))
         marker=stable((text,kind,scope))
         if marker in self.questions or self.maximum-self.step<=1 or self.allowance(kind not in ('approval','procedure'))<=0:return None
@@ -2613,6 +2666,9 @@ class BasketFrontierAgent:
                     if rule.get('reference'):
                         ref=rule['reference'];other=self.state.offers.get((str(ref['id']),str(ref.get('sku',''))))
                         if not other or not other['ready'] or self.state.value(other,ref['field'])[0] is MISSING:answer=None
+                    if dimension_proof is not None:
+                        if answer is True and dimension_proof==self.state.observed_dimension_proof(predicate,offer):self.state.dimension_owners[(str(rule['item']),key,offer['stamp'],predicate,self.state.epoch)]=dimension_proof
+                        else:answer=None
                     if answer is not None:
                         if not hasattr(self.state,'instruction_coverage'):self.state.instruction_coverage={}
                         self.state.instruction_coverage.setdefault(source,{'witnesses':[]}).setdefault('facts',[]).append({'actual':self.state.value(offer,rule['field'])[0],'expected':rule.get('value'),'quote':actual if literal is not None else explanation_fragment(response,answer,self.state.value(offer,rule['field'])[0],expected,rule['op'],proposition.get('quote'),text,rule['field'])})
@@ -2808,7 +2864,11 @@ class BasketFrontierAgent:
                     if expected is MISSING or expected is None:continue
                     if rule.get('unit') and words(unit)!=words(rule['unit']) and not (isinstance(actual,str) and rule['unit'] in actual):continue
                     wording={'eq':'equal to','ne':'different from','lt':'less than','le':'no more than','gt':'greater than','ge':'at least','one_of':'one of'}[rule['op']]
-                    result=self.ask(f"For {offer['title']} (ID {key[0]}), is the observed {rule['field']} value {actual} {wording} {expected} {rule.get('unit','')}? Answer this comparison alone, not whether the complete order is suitable.",'meaning',item=item,key=key,predicate=name)
+                    text=f"For {offer['title']} (ID {key[0]}), is the observed {rule['field']} value {actual} {wording} {expected} {rule.get('unit','')}? Answer this comparison alone, not whether the complete order is suitable."
+                    if name in self.state.dimensions_unbound:
+                        if self.state.observed_dimension_proof(name,offer) is None:continue
+                        text=self.state.dimension_ownership_question(name,offer)
+                    result=self.ask(text,'meaning',item=item,key=key,predicate=name)
                     marker=stable((item,key,offer['stamp'],name,self.state.epoch))
                     if (result is None or result['answer'] is None) and not self.state.pending:
                         if not hasattr(self,'comparison_rephrased'):self.comparison_rephrased=set()

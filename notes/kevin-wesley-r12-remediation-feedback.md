@@ -92,3 +92,39 @@ adverse controls. A number/unit formatting variant must not remove a hard
 financial condition; a genuine dimension/count/model identifier must not be
 rejected through a currency-name list. Their development failures and the
 interrupted first coordinated source gate remain saved.
+
+The article-bearing monetary regression discovered during coordinated source
+validation is also retained: the new inventory initially interpreted `a` or
+`the` as a prefix unit. The finite lexer repair restores all twelve old R8/R11
+positive cases without changing their expectations. The second interrupted
+source gate and the failed MULTI affected gate remain failed records; only the
+stable third coordinated source gate is selected for acceptance.
+
+## Explicit remaining review boundaries
+
+The frozen 576-pair R11 comparison retains exactly 525 correct completions,
+with no gained/lost completions and no jointly correct resource-mean changes
+in any of its 36 cells. Its conditioned MIXED actions are not evidence of
+native dominance. Separate native traces demonstrate the finite recoveries
+listed in the remediation record; their denominators must not be combined
+with the whole-suite count or represented as paid-model quality.
+
+MIXED now retains compact same-unit conditions as unknown, rather than
+certifying them: `at most 10credits` still stops at otherwise eligible prices
+9 and 10. Its spaced counterpart passes those prices and rejects 11. X1's
+added-price recovery is likewise a safe stop, not successful repricing. S1's
+six-action normal failure and unsupported raw-timeout dependency remain.
+
+The final all-pairs report preserves distinct native controllers but exposes
+increased MULTI helper overlap: identical normalized function pairs 9 to 18,
+structural shingle Jaccard 0.073291 to 0.098581, prompt Jaccard 0.032734 to
+0.068863. New equivalences concern mandatory source/financial/safety helpers;
+native table-acquisition and support/frontier policy ASTs are unchanged. This
+increases structural overlap and correlated-parser risk and does not establish
+server duplicate acceptance. Do not remove required correctness checks merely
+to improve a local similarity statistic. Any later architectural separation
+needs its own behavior-preserving scope and evidence.
+
+Final acceptance, exact artifact identities and committed provenance are in
+[the remediation record](six-candidate-r12-remediation.md) and its selected
+gate records. No prepared feedback in this file has been sent externally.
