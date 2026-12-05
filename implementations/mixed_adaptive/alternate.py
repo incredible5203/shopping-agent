@@ -1208,6 +1208,12 @@ class TransactionWorkflow:
             sku=locate(args,interface.get('slots',{}).get('sku'),'')
             key=(str(identifier),str(sku or '')) if identifier is not None else None
             current=self.actual_cart or []
+            if self.actual_cart is None and not self.goals.get('requires_cart') and self.approved is not None:
+                document=self.documents.get('s'+str(self.approved['step']),{})
+                dispatched=document.get('action',{})
+                approved_lines=dispatched.get('lines',[])
+                if dispatched.get('question',{}).get('kind') in {'approval','membership_approval'} and approved_lines and self.basket_stamp(approved_lines)==self.approved['stamp']:
+                    current=approved_lines
             scope=[line for line in current if key is not None and (line['id'],line.get('sku',''))==key]
             # Existing inspect bindings may encode only result paths. Their
             # actually delivered same-call read remains exact evidence of ID.

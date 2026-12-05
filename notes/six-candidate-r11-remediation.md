@@ -15,14 +15,14 @@ push or external message is part of this update.
 
 ## Retained competitive roles
 
-| Slot | Filename in its existing family | New identity revision | Fixed optional policy |
-| --- | --- | --- | --- |
-| S0 | `01_single_precision/agent.py` | v15 | Direct decisive-proof economy |
-| S1 | `01_single_precision/agent_v1.py` | v13 | Live decisive-question/proof bottlenecks |
-| M0 | `02_multi_optimizer/agent.py` | v15 | Ordered multi-coordinate acquisition and table proof |
-| M1 | `02_multi_optimizer/agent_v1.py` | v13 | Forced joint support domains and bounded frontier work |
-| X0 | `03_mixed_adaptive/agent.py` | v15 | Interacting observed-field questions and dialogue dependencies |
-| X1 | `03_mixed_adaptive/agent_v1.py` | v13 | Compact transaction progress and scoped recovery |
+| Slot | Filename in its existing family | Revision | UTF-8 bytes | Fixed optional policy |
+| --- | --- | --- | ---: | --- |
+| S0 | [01_single_precision/agent.py](../miners/01_single_precision/agent.py) | v15 | 349256 | Direct decisive-proof economy |
+| S1 | [01_single_precision/agent_v1.py](../miners/01_single_precision/agent_v1.py) | v13 | 281098 | Live decisive-question/proof bottlenecks |
+| M0 | [02_multi_optimizer/agent.py](../miners/02_multi_optimizer/agent.py) | v15 | 330048 | Ordered multi-coordinate acquisition and table proof |
+| M1 | [02_multi_optimizer/agent_v1.py](../miners/02_multi_optimizer/agent_v1.py) | v13 | 244797 | Forced joint support domains and bounded frontier work |
+| X0 | [03_mixed_adaptive/agent.py](../miners/03_mixed_adaptive/agent.py) | v15 | 508077 | Interacting observed-field questions and dialogue dependencies |
+| X1 | [03_mixed_adaptive/agent_v1.py](../miners/03_mixed_adaptive/agent_v1.py) | v13 | 249599 | Compact transaction progress and scoped recovery |
 
 Mandatory repairs are implemented inside each independent native controller.
 The approved non-thinking OpenRouter model-policy ASTs, actual dispatch caps,
@@ -72,7 +72,9 @@ asked and preserve remaining conditions and later fresh purchase approval.
   offer freshness with or without approval, real event target scope, null
   optional patches, observed property/category ownership, scoped debts and
   argument authority. [The conflict record](six-candidate-r11-remediation/mixed/conflict.md)
-  explains the fourteen lost original completions.
+  explains the fourteen lost original completions. The final X1 approved-scope
+  finishing correction and final source hash are recorded in the
+  [post-matrix follow-up](six-candidate-r11-remediation/mixed-post-matrix/README.md).
 
 Intermediate failures remain in their new directories; exploratory runs are
 not summed into a test count. The coordinated source gate must precede
@@ -81,6 +83,18 @@ size, all fifteen structural pairs, review-history, reproducible-build,
 preservation and frozen-matrix comparisons are required before acceptance.
 
 ## Native completion and remaining tradeoffs
+
+The first committed build's frozen matrix found one real X1 completion loss,
+`C5-resources-0`: a direct-buy episode had two remaining steps, enough for its
+mandatory postapproval selected-item read and purchase. The reserve-owner
+guard looked only at a cart, classified that read as optional and stopped.
+It needed no extra read and was not a justified safety/resource tradeoff.
+The bounded correction also recognizes the current exact approved lines in a
+genuinely cart-free episode, with their original basket/revision/quantity
+stamp. Wrong SKU, absent/stale approval and unrelated exploration retain the
+reserve guard. The original matrix and first-build manifests remain saved;
+the first artifact suite was interrupted (exit130) and has no accepted count.
+The second committed build and its full artifact suite are the delivery gates.
 
 The [SINGLE same-input recorder](six-candidate-r11-remediation/single/native-final-delivery.json)
 contains 200 reviewed/current normal/stockout budget runs and 84 native policy

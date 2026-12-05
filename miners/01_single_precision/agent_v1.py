@@ -22,8 +22,42 @@ from decimal import Decimal, InvalidOperation
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.obligation_graph.v12"
+IMPLEMENTATION_ID = "single_precision.obligation_graph.v13"
 ABSENT = object()
+
+
+class JsonReceiptBridge:
+    """Accept only one complete JSON fence; retain all receipt metadata."""
+    def __init__(self, transport): self.transport = transport
+    def __getattr__(self, key): return getattr(self.transport, key)
+    @property
+    def timeout(self): return self.transport.timeout
+    @timeout.setter
+    def timeout(self, seconds): self.transport.timeout = seconds
+    def decode_frame(self, data, path):
+        if path != "/inference/chat/completions" or not isinstance(data, dict): return data
+        answer = copy.deepcopy(data)
+        rows = answer.get("choices")
+        for row in rows if isinstance(rows, list) else ():
+            node = row.get("message") if isinstance(row, dict) else None
+            text = node.get("content") if isinstance(node, dict) else None
+            if not isinstance(text, str): continue
+            lines = text.strip().splitlines()
+            if len(lines) < 3 or lines[0].lower().strip() not in {"```", "```json"} or lines[-1].strip() != "```": continue
+            inside = "\n".join(lines[1:-1])
+            try: value = json.loads(inside)
+            except (TypeError, ValueError): continue
+            if isinstance(value, dict) and value: node["content"] = inside
+        return answer
+    def post(self, path, *, json_data):
+        return self.decode_frame(self.transport.post(path, json_data=json_data), path)
+    def post_verbose(self, path, *, json_data):
+        invoke = getattr(self.transport, "post_verbose", None)
+        if not callable(invoke): return {"data": self.post(path, json_data=json_data), "error": None}
+        receipt = invoke(path, json_data=json_data)
+        if isinstance(receipt, dict): value, error = receipt.get("data"), receipt.get("error")
+        else: value, error = getattr(receipt, "data", None), getattr(receipt, "error", None)
+        return {"data": self.decode_frame(value, path), "error": error}
 
 
 def wire(value):
@@ -272,6 +306,10 @@ BOUNDARY["single.reply"] += " A clause may carry owner:{question_id,role:respons
 BOUNDARY["single.reply"] += " Within the existing interpretation call, a minimal source node may additionally carry speech:{question_id,role:decision|indifference|context,value:boolean|null,referent:proposal|asked_field|previous_item,residual:[]}. Bind a decision to this exact purchase proposal and Boolean; bind indifference only to the actual optional field; context explains a committed update but grants no permission. Preserve every new or uncertain requested object/action/property/qualifier as its own conditions node. Unknown speech roles remain unknown, never fake-complete. The current source_clauses/owner adapter expresses these same roles and is not restricted to known courtesy sentences. A present-tense assertion about the prior item can explain an update without becoming a fact about the proposed product."
 BOUNDARY["single.request"] += " A request with only monetary-relation uncertainty may use complete:false, coverage_complete:true, partial_reason:monetary_relation and money_debts:[{quote:exact complete sentence excluding terminal punctuation,amount,unit:literal source unit}]. Represent every other source duty and every distinct money operand. Such unresolved ledger nodes target only budget; product/procedure/unit uncertainty is not this partial protocol. Keep unknown strictness unknown rather than supplying a fabricated inclusive cap."
 
+BOUNDARY["single.request"] += " Authoritative R11 typing: use arrays for every collection and objects for objective/tools/paths; validate nested criteria, transactions and string targets. generic:true is only an unqualified item/product placeholder, not a way to skip the semantic membership of a named category. A case-normalized kind may align to an actual source span, but its quote, identifiers, units and exclusions remain literal. Money-only partial clauses must retain every operand and original direction. A result_contract may additionally bind transport_fields:{field:actual quote saying FIELD is transport metadata}, and transport_status:{path:[status],quote:actual guarantee of completed delivery for the literal values,success_values:[literal status]}; unproved errors, statuses and authoritative sibling statements never become shopper consent."
+BOUNDARY["single.observe"] += " Keep product-level facts separate from SKU attributes. Bind a parent attributes_path to the actual product object; conditions explicitly about that product object use @product.FIELD. This namespace cannot inherit ordinary SKU color/stock/price; a conflicting SKU override makes the parent-to-selected-offer inference unknown. Empty cart identity is a separate observation from payable total. Null numeric binding proposals require the existing typed repair or retain evidence debt; all prices, units and mandatory events still require their own typed evidence."
+BOUNDARY["single.reply"] += " All nested changes/transactions require string target and quote; conditions/source nodes retain every independent duty. An exact monetary readback answers only the registered source operand, never purchase consent. A range must preserve both original endpoints and units; unknown modifiers need exact whole-object correction rather than an invented cap. JSON may be enclosed in one outer format fence only if it is the entire single object, with no prose, second object or thinking content."
+
 
 class DemandGraph:
     def __init__(self):
@@ -308,7 +346,7 @@ class PrecisionProofs:
         self.binding = copy.deepcopy(episode["environment"]["binding"])
         self.limit = int(view["max_steps"])
         self.policy, self.telemetry = policy, telemetry
-        self.client = ProxyClient(timeout=40, max_retries=1)
+        self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
         self.deadline = time.monotonic()+270
         self.step = self.questions = self.revision = 0
         self.finished = self.uncertain_purchase = self.delivery_unknown = False
@@ -346,6 +384,7 @@ class PrecisionProofs:
         self.unresolved_payable = set()
         self.payable_rejections = {}
         self.compile_diagnostic = None
+        self.staged_selection = None
 
     def emit(self, event, **values):
         row = {"event": event, "family": BUILD_FAMILY, "implementation": IMPLEMENTATION_ID, "step": self.step, **values}
@@ -373,6 +412,15 @@ class PrecisionProofs:
                             bad.append(group+"["+str(index)+"].quote_or_kind")
             if task == "single.request" and isinstance(candidate.get("rules"), dict) and "money_unit" in candidate["rules"] and not isinstance(candidate["rules"]["money_unit"], str):
                 bad.append("rules.money_unit")
+            objective = candidate.get("objective", {})
+            if isinstance(objective, dict) and (not isinstance(objective.get("criteria", []), list) or any(not isinstance(entry, dict) or not isinstance(entry.get("field"), str) or entry.get("direction", "min") not in {"min", "max"} or not isinstance(entry.get("order", []), list) for entry in objective.get("criteria", []) if isinstance(objective.get("criteria", []), list))):
+                bad.append("objective.criteria")
+            if task == "single.reply" and isinstance(candidate.get("changes", []), list) and any(not isinstance(change, dict) or not isinstance(change.get("target"), str) or not isinstance(change.get("quote"), str) for change in candidate.get("changes", [])):
+                bad.append("changes.target_or_quote")
+            if task == "single.reply":
+                for batch in candidate.get("transactions", []) if isinstance(candidate.get("transactions", []), list) else []:
+                    if not isinstance(batch, dict) or not isinstance(batch.get("changes"), list) or any(not isinstance(change, dict) or not isinstance(change.get("target"), str) or not isinstance(change.get("quote"), str) for change in batch.get("changes", []) if isinstance(batch.get("changes", []), list)):
+                        bad.append("transactions.changes.target_or_quote")
             return bad
         bad = invalid(raw)
         if bad:
@@ -381,7 +429,13 @@ class PrecisionProofs:
         if bad:
             self.emit("blocked", reason="typed_extraction_unresolved", task=task, fields=bad)
             if task != "single.request":
-                self.pending["evidence:"+task+":"+str(self.step)] = {"kind": "evidence", "text": "Source interpretation remains unknown."}
+                owner = copy.deepcopy(context.get("listing")) if isinstance(context.get("listing"), dict) else None
+                entry = self.journal.get(self.step, {})
+                tool = next((row for rows in self.roles.values() for row in rows if row["name"] == entry.get("tool")), {})
+                if owner is None and entry.get("role") == "detail":
+                    identifier = lookup(entry.get("args", {}), tool.get("paths", {}).get("id"))
+                    if identifier is not ABSENT: owner = {"id": str(identifier)}
+                self.pending["evidence:"+task+":"+str(self.step)] = {"kind": "evidence", "text": "Source interpretation remains unknown.", "owner": owner, "request": self.request_stamp(), "task": task}
             return None
         return raw
 
@@ -395,7 +449,7 @@ class PrecisionProofs:
         known, selected = set(), {}
         for original in items:
             item = copy.deepcopy(original)
-            if not isinstance(item, dict) or not str(item.get("id", "")) or not isinstance(item.get("kind"), str) or not item["kind"] or item["kind"] not in self.query or not item.get("quote") or item["quote"] not in self.query or type(item.get("quantity")) is not int or item["quantity"] <= 0 or not isinstance(item.get("constraints", []), list):
+            if not isinstance(item, dict) or not str(item.get("id", "")) or not isinstance(item.get("kind"), str) or not item["kind"] or re.search(re.escape(item["kind"]), self.query, re.I) is None or not item.get("quote") or item["quote"] not in self.query or type(item.get("quantity")) is not int or item["quantity"] <= 0 or not isinstance(item.get("constraints", []), list):
                 raise ValueError("invalid_item_or_conditions")
             key = str(item["id"])
             if key in selected or item.get("generic") is True and (item["kind"].lower() not in {"item", "items", "product", "products"} or item.get("qualifiers")):
@@ -427,6 +481,12 @@ class PrecisionProofs:
         for descriptor in raw.get("tools", []):
             if not isinstance(descriptor, dict) or descriptor.get("name") not in self.schemas or descriptor.get("role") not in {"search", "detail", "message", "quote", "cart_add", "cart_remove", "cart_view", "buy", "decline", "procedure"}:
                 raise ValueError("invalid_tool")
+            paths, fixed = descriptor.get("paths", {}), descriptor.get("args", {})
+            needed = self.schemas[descriptor["name"]].get("parameters", {}).get("required", [])
+            if not isinstance(paths, dict) or not isinstance(fixed, dict) or any(not isinstance(path, list) or not path or any(type(part) not in {str, int} for part in path) for path in paths.values()) or descriptor["role"] != "procedure" and any(key not in fixed and not any(path[0] == key for path in paths.values()) and not (key == "reason" and descriptor["role"] in {"buy", "decline"} and self.schemas[descriptor["name"]].get("parameters", {}).get("properties", {}).get(key, {}).get("type") == "string") for key in needed):
+                raise ValueError("invalid_tool_paths:"+descriptor["name"])
+            if descriptor["role"] == "quote" and paths.get("id") and not re.search(r"\b(?:total|payable|final|quote)\b", self.schemas[descriptor["name"]].get("description", ""), re.I):
+                descriptor = {**descriptor, "role": "detail"}
             roles.setdefault(descriptor["role"], []).append(copy.deepcopy(descriptor))
         duties = {d.get("id"): d for d in raw.get("procedures", []) if isinstance(d, dict)}
         if None in duties or len(duties) != len(raw.get("procedures", [])):
@@ -502,7 +562,7 @@ class PrecisionProofs:
                     self.compile_diagnostic = {"reason": "invalid_clause", "row": index, "clause": copy.deepcopy(clause), "known_targets": sorted(known), "allowed_kinds": ["hard", "soft", "objective", "procedure", "context"], "instruction": "Preserve the actual obligation and use exact source spans and valid stable targets."}
                     raise ValueError("invalid_clause")
                 covered.update(range(*span))
-            if any(i not in covered for i, c in enumerate(self.query) if not c.isspace() and c not in ".,;:"):
+            if any(i not in covered for i, c in enumerate(self.query) if not c.isspace() and c not in ".,;:?!"):
                 self.compile_diagnostic = {"reason": "uncovered_request", "text": "".join(c for i, c in enumerate(self.query) if i not in covered), "known_targets": sorted(known)}
                 raise ValueError("uncovered_request")
         self.contract, self.items, self.roles = copy.deepcopy(raw), selected, roles
@@ -554,7 +614,7 @@ class PrecisionProofs:
             return "decline" if any(isinstance(v, str) and re.fullmatch(r"decline|reject|no.fit|cancel", v, re.I) for v in args.values()) else "terminal"
         read = bool(re.match(r"(?:read|view|inspect|search|find|list|enumerate|return|calculate|preview|quote|get|fetch|retrieve)\b", leading, re.I))
         mixed = re.search(r"\b(?:and|then)\s+(?:add|remove|delete|update|change|buy|order)\b|[.;]\s*(?:add|remove|delete|buy|order)\b", description, re.I)
-        if re.search(r"\bcart\b", named+" "+description, re.I) and re.search(r"\b(?:add|remove|delete|update|change|set)\b", named+" "+description, re.I) and (not read or mixed):
+        if re.search(r"\b(?:cart|basket)\b", named+" "+description, re.I) and re.search(r"\b(?:adds?|removes?|deletes?|updates?|changes?|sets?|puts?|inserts?)\b", named+" "+description, re.I) and (not read or mixed):
             return "cart"
         if not read and not re.search(r"\b(?:seller|merchant|vendor)\b", description, re.I) and re.search(r"\b(?:shopper|customer|buyer|client|user)\b", named+" "+description, re.I) and re.search(r"\b(?:ask|send|message|question|communicat\w*|respond|chat|contact|tell|say|reply|talk)\b", named+" "+description, re.I):
             return "message"
@@ -602,7 +662,14 @@ class PrecisionProofs:
             return None
         envelope = {**copy.deepcopy(self.binding), "step": self.step+1, "action": {"name": name, "args": copy.deepcopy(args)}}
         delivered = None
-        for retry in range(2):
+        for retry in range(3):
+            if time.monotonic() >= self.deadline-1:
+                break
+            if retry:
+                time.sleep(min(.05*retry, max(0, self.deadline-time.monotonic()-1)))
+            if time.monotonic() >= self.deadline-1:
+                break
+            self.client.timeout = min(20, max(.1, self.deadline-time.monotonic()-1))
             try:
                 verbose = getattr(self.client, "post_verbose", None)
                 if callable(verbose):
@@ -610,7 +677,9 @@ class PrecisionProofs:
                     received, error = (receipt.get("data"), receipt.get("error")) if isinstance(receipt, dict) else (getattr(receipt, "data", None), getattr(receipt, "error", None))
                 else:
                     received, error = self.client.post("/environment/call", json_data=envelope), None
-                if error is not None or not isinstance(received, dict):
+                if isinstance(error, dict) and error.get("status") in {400, 401, 403, 404, 409, 422}:
+                    break
+                if error is not None or not isinstance(received, dict) or type(received.get("finished")) is not bool or "observation" not in received:
                     continue
                 wrong = "step" in received and received["step"] != envelope["step"] or any(key in received and received[key] != value for key, value in self.binding.items())
                 wrong = wrong or isinstance(received.get("binding"), dict) and any(received["binding"].get(k) != v for k, v in self.binding.items())
@@ -759,6 +828,8 @@ class PrecisionProofs:
                     unit = unit_proof["unit"]
                 offer = {"id": identifier, "sku": sku, "title": str(title), "category": str(lookup(row, binding.get("category_path", ["category"]), "")), "fields": fields, "price": lookup(variant, binding.get("price_path", ["price"]), None), "stock": stock, "unit": unit if isinstance(unit, str) else "", "seller": lookup(variant, binding.get("seller_path", ["seller"]), lookup(row, binding.get("seller_path", ["seller"]), None)), "charges": variant.get("mandatory_charges", row.get("mandatory_charges", [])), "raw": copy.deepcopy(row), "source": self.step, "live": True}
                 offer["property_record"] = copy.deepcopy(variant)
+                parent = lookup(row, binding.get("attributes_path", ["attributes"]), {}) if variant is not row else {}
+                offer["product_fields"] = copy.deepcopy(parent) if isinstance(parent, dict) else {}
                 offer["transaction_fields"] = sorted(bound_fields) if binding.get("attributes_path") == [] else []
                 offer["identity_fields"] = sorted({p[0] for k,p in binding.items() if k in {"id_path", "sku_path"} and isinstance(p, list) and len(p) == 1})
                 key = (identifier, sku)
@@ -977,6 +1048,12 @@ class PrecisionProofs:
             self.cart_seen_step = self.step
 
     def field(self, row, name):
+        if isinstance(name, str) and name.startswith("@product."):
+            field = name[len("@product."):]
+            parent = row.get("product_fields", {}).get(field, ABSENT)
+            own = row["fields"].get(field, row.get("property_record", {}).get(field, ABSENT))
+            if own is not ABSENT and parent is not ABSENT and wire(own) != wire(parent): return ABSENT, ""
+            return parent, parent.get("unit", "") if isinstance(parent, dict) else ""
         technical = {"@id": row["id"], "@sku": row["sku"], "@title": row["title"], "@price": row["price"], "@stock": row["stock"], "@seller": row["seller"]}
         if name not in technical and name in row["fields"] and name in row["property_record"] and wire(row["fields"][name]) != wire(row["property_record"][name]):
             return ABSENT, ""
@@ -1334,7 +1411,33 @@ class PrecisionProofs:
             return not any(all(a <= b for a, b in zip(self.objective(candidate), incumbent)) and any(a < b for a, b in zip(self.objective(candidate), incumbent)) for _, candidate in feasible)
         return all(self.objective(candidate) >= incumbent for _, candidate in feasible)
 
+    def shopper_envelope(self, value, descriptor):
+        if not isinstance(value, dict) or value.get("error") is not None or not descriptor: return None
+        contract = descriptor.get("result_contract", {})
+        path, statement = contract.get("shopper_path"), contract.get("shopper_quote", "")
+        description = self.schemas[descriptor["name"]].get("description", "")
+        if not isinstance(path, list) or not path or not statement or statement not in description or any(str(p) not in statement for p in path) or not re.search(r"\b(?:shopper|buyer|customer)\b", statement, re.I) or re.search(r"\b(?:not|never|may|might|merchant|seller|untrusted)\b", statement, re.I): return None
+        permitted = {path[0]}
+        metadata = contract.get("transport_fields", {})
+        if not isinstance(metadata, dict): return None
+        for field, proof in metadata.items():
+            if field in {"error", "status"} or not isinstance(proof, str) or proof not in description or not re.search(r"\b"+re.escape(field)+r"\b.{0,30}\btransport metadata\b", proof, re.I): return None
+            permitted.add(field)
+        if "status" in value:
+            receipt = contract.get("transport_status", {})
+            words, accepted = receipt.get("quote", ""), receipt.get("success_values")
+            if receipt.get("path") != ["status"] or not isinstance(accepted, list) or not accepted or value["status"] not in accepted or not words or words not in description or "status" not in words or not all(isinstance(v, str) and v in words for v in accepted) or not re.search(r"\b(?:delivered|completed|successful)\b", words, re.I) or re.search(r"\b(?:not|may|might|failed|pending)\b", words, re.I): return None
+            permitted.add("status")
+        if set(value)-permitted: return None
+        node = value
+        for depth, field in enumerate(path):
+            if not isinstance(node, dict) or field not in node or depth and set(node) != {field}: return None
+            node = node[field]
+        return node if isinstance(node, str) else None
+
     def reply_text(self, value, descriptor=None):
+        bound = self.shopper_envelope(value, descriptor)
+        if bound is not None: return bound
         if isinstance(value, str):
             return value
         if type(value) is bool:
@@ -1680,6 +1783,9 @@ class PrecisionProofs:
             "lt": ["less than", "lower than", "cheaper than", "under", "below", "beneath", "not at least"],
             "eq": ["exactly", "equal to", "the same as"],
         }
+        # A singular monetary noun may introduce its operand with an article.
+        # Remove that grammatical determiner, preserving all operator negation.
+        words = list(words[:-1]) if words[-1:] in [["a"], ["an"]] else list(words)
         choices = [(phrase.split(), relation) for relation, operators in phrases.items() for phrase in operators]
         choices.sort(key=lambda pair: len(pair[0]), reverse=True)
         for suffix, relation in choices:
@@ -1699,17 +1805,20 @@ class PrecisionProofs:
         """One native graph proof, scoped to this source monetary operand."""
         stamp = self.request_stamp()
         identity = digest((node, stamp, self.revision))
-        if identity in self.monetary_attempts or not node["isolated"] or not self.can_probe():
+        range_limits = self.money_range(node["source"]) if not node["isolated"] else None
+        if identity in self.monetary_attempts or not node["isolated"] and range_limits is None or not self.can_probe():
             return False
         descriptor = self.action("message")
         if descriptor is None:
             return False
         message = "Budget meaning only. Please restate the complete permitted spending comparison for '"+node["source"]+"' using its exact amount and literal unit. A bare Yes cannot resolve this. To change an unparsed relation, write Replace "+wire(node["source"])+" with followed by the complete comparison. Retain every other bound and duty. This is not permission to buy."
+        if range_limits:
+            message = "Budget meaning only. Give a complete lower comparison and upper comparison for '"+node["source"]+"', preserving both amounts and literal units and specifying endpoint inclusion. Every other bound and duty remains. This is not permission to buy."
         try:
             args = self.arguments(descriptor, message=message)
         except ValueError:
             return False
-        registration = {"tool": descriptor["name"], "args": copy.deepcopy(args), "source": self.step+1, "request": stamp, "revision": self.revision, "node": copy.deepcopy(node)}
+        registration = {"tool": descriptor["name"], "args": copy.deepcopy(args), "source": self.step+1, "request": stamp, "revision": self.revision, "node": copy.deepcopy(node), "relation_only": self.nominal_money_node(node)}
         self.monetary_registrations[identity] = registration
         self.monetary_attempts.add(identity)
         observed = self.call(descriptor, args)
@@ -1728,8 +1837,20 @@ class PrecisionProofs:
             delimiter = re.match(r"\s+with\s+", remainder, re.I)
             if source_object == node["source"] and self.query.count(node["source"]) == 1 and delimiter:
                 relation_text, replace = remainder[delimiter.end():], True
-        edges = self.monetary_comparisons(relation_text)
-        if len(edges) != 1 or edges[0][0] != node["number"] or self.unproved_money_relation(relation_text) or not self.monetary_assertion_edge(relation_text) or not (node.get("prior_edge") or node.get("approximate") or replace):
+        if range_limits:
+            resolved_range = self.range_readback(relation_text, range_limits)
+            if resolved_range is None:
+                self.emit("blocked", reason="monetary_clarification_unresolved", source=node["source"], reply=text)
+                return False
+            lower, upper, open_lower, open_upper = resolved_range
+            self.monetary_requirements.append({"relation": "gt" if open_lower else "ge", "number": lower, "currency": node["currency"], "source": node["source"]})
+            relation_text = ("Below " if open_upper else "At most ")+str(upper)+" "+node["currency"]
+            for sibling in self.monetary_nodes:
+                if sibling["source"] == node["source"]: sibling["proved"] = True
+        relation_text = self.boundary_assertion(relation_text)
+        edges = self.monetary_comparisons(relation_text) if relation_text is not None else []
+        expected_number = range_limits[1] if range_limits else node["number"]
+        if len(edges) != 1 or edges[0][0] != expected_number or self.unproved_money_relation(relation_text) or not self.monetary_assertion_edge(relation_text) or not (node.get("prior_edge") or node.get("approximate") or replace or range_limits or registration["relation_only"]):
             self.emit("blocked", reason="monetary_clarification_unresolved", source=node["source"], reply=text)
             return False
         number, strict, _ = edges[0]
@@ -1748,6 +1869,53 @@ class PrecisionProofs:
         self.duties = {k:v for k,v in self.duties.items() if not next((d.get("approval") or d.get("repeat_on_change") for d in self.contract.get("procedures", []) if d["id"] == k), False)}
         self.emit("money_meaning_resolved", source=node["source"], reply=text, amount=str(number), strict=strict, unit=node["currency"])
         return True
+
+    def nominal_money_node(self, node):
+        if not node.get("isolated") or self.query.count(node["source"]) != 1:
+            return False
+        operand = list(re.finditer(r"(?<![\w.+-])([0-9]+(?:\.[0-9]+)?)\s+"+re.escape(node["currency"])+r"(?!\w)", node["source"]))
+        if len(operand) != 1 or decimal(operand[0][1]) != node["number"]:
+            return False
+        before, after = node["source"][:operand[0].start()], node["source"][operand[0].end():]
+        determiner = r"(?:(?:the|my|our|an?|a)\s+)?"
+        dimension = r"(?:budget|maximum(?:\s+spend)?|limit|ceiling|(?:hard\s+)?cap|spending\s+limit|upper\s+bound|total\s+budget)"
+        head = determiner+dimension+r"(?:\s+(?:of|is|at|equals))?\s*[:=]?\s*"
+        tail = r"\s+(?:(?:is|as|being)\s+)?"+determiner+dimension+r"[.!]?\s*"
+        return bool(re.fullmatch(r"\s*"+head, before, re.I) and re.fullmatch(r"\s*[.!]?\s*", after) or re.fullmatch(r"\s*"+determiner, before, re.I) and re.fullmatch(tail, after, re.I))
+
+    def money_range(self, source):
+        currency = str(self.contract.get("rules", {}).get("money_unit", ""))
+        expression = r"\bbetween\s+([0-9]+(?:\.[0-9]+)?)\s+(?-i:"+re.escape(currency)+r")\s+and\s+([0-9]+(?:\.[0-9]+)?)\s+(?-i:"+re.escape(currency)+r")(?!\w)"
+        ranges = list(re.finditer(expression, source, re.I)) if currency else []
+        if len(ranges) != 1 or len(re.findall(r"(?<![\w.+-])[0-9]+(?:\.[0-9]+)?", source)) != 2: return None
+        match = ranges[0]
+        if {"not", "no", "never", "outside", "except"}.intersection(re.findall(r"[a-z]+", source[:match.start()].lower())): return None
+        if not re.fullmatch(r"\s*(?:(?:the|my|our)\s+)?(?:(?:total\s+)?budget|total|spending|spend)(?:\s+(?:is|must be|may be|should be))?\s*", source[:match.start()], re.I) or not re.fullmatch(r"\s*[.!]?\s*", source[match.end():]): return None
+        values = tuple(decimal(v) for v in match.groups())
+        return (*values, currency) if values[0] <= values[1] else None
+
+    def range_readback(self, answer, bounds):
+        lower, upper, currency = bounds
+        halves = re.split(r"\s+and\s+", answer.strip().rstrip(".!"), flags=re.I)
+        if len(halves) != 2: return None
+        parsed = []
+        for half, operators, value in ((halves[0], ("at least", "above", "more than"), lower), (halves[1], ("at most", "below", "less than"), upper)):
+            match = re.fullmatch("("+"|".join(operators)+r")\s+([0-9]+(?:\.[0-9]+)?)\s+(?-i:"+re.escape(currency)+")", half, re.I)
+            if not match or decimal(match[2]) != value: return None
+            parsed.append(match[1].lower() != operators[0])
+        return lower, upper, *parsed
+
+    def boundary_assertion(self, answer):
+        nodes = re.split(r"\s*[;—–]\s*", answer)
+        if len(nodes) != 2: return answer
+        relation = self.monetary_comparisons(nodes[0])
+        if len(relation) != 1: return answer
+        amount, exclusive, _ = relation[0]
+        unit = str(self.contract.get("rules", {}).get("money_unit", ""))
+        assertion = re.fullmatch(r"(?:exactly\s+)?([0-9]+(?:\.[0-9]+)?)(?:\s+"+re.escape(unit)+r")?(?:\s+itself)?\s+is\s+(fine|allowed|acceptable|permitted|too much|not permitted|not allowed)[.!]?", nodes[1], re.I)
+        if not assertion or decimal(assertion[1]) != amount: return answer
+        negative = assertion[2].lower() in {"too much", "not permitted", "not allowed"}
+        return nodes[0] if negative == exclusive else None
 
     def unproved_money_relation(self, statement):
         if self.foreign_financial_operand(statement):
@@ -1944,7 +2112,7 @@ class PrecisionProofs:
                   r"(?:that|this) (?:is|s) not what i (?:am|m) after",
                   r"(?:reject|decline|skip|leave) "+item,
                   item+r" (?:isn t|is not) for (?:me|us)", r"i (?:ll|will) pass",
-                  r"let s not", r"i (?:would|d) rather not(?: (?:buy|order|purchase) "+item+r")?",
+                  r"let s not", r"i (?:would|d) rather not(?: (?:buy|order|purchase|have|take|get) "+item+r")?",
                   r"not (?:quite )?what (?:i (?:m|am)|we (?:re|are)) looking for", r"so no",
                   r"(?:nah )?(?:that|this) (?:s|is) not the one",
                   r"i (?:d|would) rather you (?:didn t|did not) (?:buy|order|purchase) "+item,
@@ -1954,6 +2122,9 @@ class PrecisionProofs:
                   item+r" (?:s|is) a no from (?:me|us)",
                   item+r" (?:s|is|looks|seems) too [a-z]+(?: for (?:me|us))?",
                   item+r" (?:s|is) more than (?:i|we) (?:wanted|want) to spend"]
+        frames.extend([r"(?:do not|don t|never) (?:buy|purchase|order|take|get) "+item,
+                       r"not (?:this|that) (?:time|occasion)",
+                       item+r" (?:s|is) (?:a|an) (?:pass|refusal|rejection)"])
         return any(re.fullmatch(pattern, text) for pattern in frames)
 
     def indifferent_field_edge(self, phrase, proposition):
@@ -2884,9 +3055,18 @@ class PrecisionProofs:
 
     def one_unit(self, descriptor, insertion=False):
         text = self.schemas[descriptor["name"]].get("description", "")
-        if re.search(r"\b(?:multiple|batch|not|variable|up to)\b", text, re.I):
-            return False
-        return bool(re.search(r"\b(?:one|single|exactly 1)\b|\b(?:buy|order|purchase)\s+1\b|\bquantity\b.{0,20}\b(?:always|exactly)\b.{0,8}1\b", text, re.I) or insertion and re.match(r"add a (?:specific )?(?:variant|product|item)\b", text, re.I))
+        if re.search(r"\b(?:multiple|several|variable)\s+(?:units|items|products|variants)\s+(?:per|each)\s+call\b|\b(?:per|each)\s+call\b.{0,30}\b(?:multiple|several|variable)\b", text, re.I): return False
+        verbs = r"(?:add|adds|put|puts|insert|inserts)" if insertion else r"(?:buy|buys|purchase|purchases|order|orders|place(?:s)?\s+(?:the\s+)?order(?:\s+for)?)"
+        for sentence in re.split(r"[.;]|\([^)]*\)", text):
+            match = re.search(r"\b"+verbs+r"\b", sentence, re.I)
+            if match is None: continue
+            effect = sentence[max(0, match.start()-12):]
+            if re.search(r"\b(?:not|never|batch|multiple|several|variable|up to|all units)\b", effect, re.I): continue
+            if re.search(r"\b(?:one|single|exactly 1|1 unit)\b", effect, re.I) or re.match(verbs+r"\s+1(?:\s+(?:of|unit|item|product|variant))?\b", sentence[match.start():], re.I): return True
+            argument = sentence[match.start():]
+            if re.match(verbs+r"\s+(?:(?:the\s+)?(?:selected|specified)|a specific|a|an|the)\s+(?:product\s+)?(?:variant|product|item|unit)\b", argument, re.I): return True
+        quantity = re.search(r"\bquantity\b.{0,20}\b(?:always|exactly|fixed)\b.{0,8}\b(?:one|1)\b", text, re.I)
+        return bool(quantity and not re.search(r"\bquantity\b.{0,35}\b(?:not|variable|up to)\b", text, re.I))
 
     def inspect_cart(self, descriptor, desired):
         context = "cart-read:"+digest((desired, self.cart, self.revision, [(key, row["facts"]) for key, row in sorted(self.offers.items())]))
@@ -2896,11 +3076,21 @@ class PrecisionProofs:
         self.attempts[context] += 1
         return self.call(descriptor, self.arguments(descriptor)) is not None
 
-    def cart_work(self, lines):
+    def cart_work(self, lines, acquire_payable=False):
         add, remove, view = self.action("cart_add"), self.action("cart_remove"), self.action("cart_view")
         if add is None:
             return None
         desired = self.selected_scope(lines)
+        # A cart is a transaction acquisition for one certified intention,
+        # never a scratchpad for comparing sibling offers.
+        if self.staged_selection and self.staged_selection["request"] == self.request_stamp() and self.staged_selection["scope"] != desired:
+            return None
+        if not self.optimum(lines):
+            # A cart-only quote can require one provisional basket. This is
+            # evidence acquisition, never an optimum certificate or consent.
+            goal = self.contract.get("objective", {})
+            if not acquire_payable or self.cost(lines) is not None or not self.tiers_proved(lines) or self.joint(lines) is not True or any(self.eligibility(item, row) is not True for item, row in lines) or goal.get("global", True) and any(not self.covered(item["id"]) for item, _ in lines):
+                return None
         if self.cart_dirty or not self.cart_known and not add.get("paths", {}).get("quantity"):
             return ("cart_view", lambda: self.inspect_cart(view, desired)) if view else ("cart_unresolved", None)
         current = self.cart if self.cart_known else ()
@@ -2925,6 +3115,7 @@ class PrecisionProofs:
             if not add.get("paths", {}).get("quantity") and (quantity != 1 or not self.one_unit(add, True) or not self.cart_known):
                 return ("cart_quantity_unresolved", None)
             def add_line():
+                self.staged_selection = {"scope": desired, "request": self.request_stamp(), "selection": tuple((item["id"], row["id"], row["sku"]) for item, row in lines), "purpose": "payable" if acquire_payable else "selected"}
                 slots = {"id": identifier, "sku": sku}
                 if add.get("paths", {}).get("quantity"):
                     slots["quantity"] = quantity
@@ -3110,7 +3301,7 @@ class PrecisionProofs:
         return self.ask("confirm:"+key, wording, {"propositions": ["revision_confirmation"], "root": root}, lambda: self.pending.pop(key, None))
 
     def optional_question(self):
-        if not self.can_probe():
+        if not self.can_probe() or self.action("message") is None:
             return None
         proposals = []
         supplied = self.contract.get("clarifications", [])
@@ -3140,9 +3331,13 @@ class PrecisionProofs:
                 proposals.append(((-int(hinted), -mentioned, -impact, -title_support, -separation, -sum(values.values()), field), key, item, field))
         if not proposals:
             return None
-        _, key, item, field = min(proposals, key=lambda p: p[0])
-        text = "For your request for "+item["quote"]+", do you have a requirement for the observed property "+field.replace("_", " ").replace("-", " ")+"?"
-        return key, lambda: self.ask(key, text, {"propositions": ["observed_property"], "item": item["id"], "field": field, "target": "new:"+item["id"]+":"+field})
+        for _, key, item, field in sorted(proposals, key=lambda p: p[0]):
+            text = "For your request for "+item["quote"]+", do you have a requirement for the observed property "+field.replace("_", " ").replace("-", " ")+"?"
+            if self.fitting_question([text]) is None:
+                self.question_history[key] = "schema_unavailable"
+                continue
+            return key, lambda key=key, text=text, item=item, field=field: self.ask(key, text, {"propositions": ["observed_property"], "item": item["id"], "field": field, "target": "new:"+item["id"]+":"+field})
+        return None
 
     def proof_outcomes(self, item, predicate, row):
         """Preview this proof edge without writing a fact or changing scope."""
@@ -3246,7 +3441,7 @@ class PrecisionProofs:
         return False
 
     def commit(self, lines):
-        if self.pending or self.opening_claims or self.uncertain_purchase or self.delivery_unknown or any(self.eligibility(i, r) is not True for i, r in lines) or not self.optimum(lines):
+        if self.pending_required(lines) or self.opening_claims or self.uncertain_purchase or self.delivery_unknown or any(self.eligibility(i, r) is not True for i, r in lines) or not self.optimum(lines):
             return False
         amount = self.cost(lines)
         budget = decimal(self.contract.get("rules", {}).get("budget"))
@@ -3267,7 +3462,7 @@ class PrecisionProofs:
             values = {"id": identifier, "sku": sku}
             if descriptor.get("paths", {}).get("quantity"):
                 values["quantity"] = quantity
-            elif quantity != 1 or not (self.one_unit(descriptor) or self.cart_known and self.cart == scope and re.search(r"\b(?:order|purchase)\b.{0,80}\bcart\b", self.schemas[descriptor["name"]].get("description", ""), re.I)):
+            elif quantity != 1 or not (self.one_unit(descriptor) or self.cart_known and self.cart == scope and re.search(r"\b(?:order|purchase)\b.{0,80}\b(?:cart|basket)\b", self.schemas[descriptor["name"]].get("description", ""), re.I)):
                 return False
         elif self.cart_known and self.cart == scope and not any(descriptor.get("paths", {}).get(k) for k in ("id", "sku", "quantity")):
             values = {}
@@ -3285,6 +3480,21 @@ class PrecisionProofs:
         if len(self.refusals) > known_refusals:
             self.refused_baskets.add(rejection_context)
         return result is not None
+
+    def pending_required(self, selected):
+        for debt in self.pending.values():
+            owner = debt.get("owner")
+            if debt.get("kind") != "evidence" or debt.get("task") != "single.relation" or not isinstance(owner, dict) or debt.get("request") != self.request_stamp(): return True
+            identifier = str(owner.get("id", ""))
+            if any(row["id"] == identifier for _, row in selected): return True
+            references = [p.get("reference") for item in self.items.values() for p in item.get("constraints", [])]+[r.get("reference") for r in self.contract.get("relations", [])]
+            if any(isinstance(reference, dict) and str(reference.get("id", "")) == identifier for reference in references): return True
+            rows = [row for row in self.offers.values() if row["id"] == identifier]
+            if not rows: return True
+            failed = all(self.eligibility(item, row, member=False) is False for item in self.items.values() for row in rows)
+            best_local = self.contract.get("objective", {}).get("mode", "none") == "none" and all(self.eligibility(item, row) is True and self.tier(item, row) == 0 and all(self.predicate(item, predicate, row) is True for predicate in item.get("constraints", []) if predicate.get("hard") is False) for item, row in selected)
+            if not failed and not best_local: return True
+        return False
 
     def prove_no_fit(self):
         if self.pending or self.opening_claims or self.uncertain_purchase:
@@ -3377,12 +3587,40 @@ class PrecisionProofs:
                     return self.do_read(identifier)
                 parents = self.add_duties(graph, "before_detail")
                 prerequisites.append(graph.add("reference:"+identifier, parents, acquire, -80))
+        stage = self.staged_selection
+        if stage and stage["request"] != self.request_stamp():
+            self.staged_selection = stage = None
+        if stage:
+            selected = [(self.items[item], self.offers.get((identifier, sku))) for item, identifier, sku in stage["selection"]]
+            if any(row is None for _, row in selected):
+                self.staged_selection = stage = None
+            elif any(not row["live"] for _, row in selected):
+                # Reconcile the actual mutation before refreshing its selected
+                # offer. A sibling that stayed live does not own this cart.
+                if self.cart_known and not self.cart_seen_step and self.action("cart_view"):
+                    view = self.action("cart_view")
+                    prerequisites.append(graph.add("staged_cart", work=lambda: self.inspect_cart(view, stage["scope"]), priority=-78))
+                else:
+                    stamp = digest((self.selection_stamp(selected), [(d["id"], self.duties.get(d["id"], {}).get("source")) for d in self.contract.get("procedures", []) if d["when"] == "before_buy"]))
+                    prerequisites.append(graph.add("staged_refresh", work=lambda: self.refresh(selected, stamp), priority=-77))
+                graph.add("goal", prerequisites)
+                return graph
+            elif any(self.eligibility(item, row) is False for item, row in selected) or self.cost(selected) is not None and (self.over_budget(self.cost(selected)) or stage.get("purpose") == "payable"):
+                self.staged_selection = stage = None
+            elif not self.optimum(selected):
+                # Release only for a newly proved superior choice, never merely
+                # because a sibling remained live while the staged offer did not.
+                superior = [alternative for _, alternative in self.candidates() if self.selected_scope(alternative) != stage["scope"] and self.optimum(alternative)]
+                if superior:
+                    self.staged_selection = stage = None
         search_jobs = []
         for search in self.contract.get("searches", []):
             descriptor = next((d for d in self.roles.get("search", []) if d["name"] == search.get("tool")), None)
             if descriptor and typed(search.get("args"), self.schemas[descriptor["name"]].get("parameters", {})) and digest((descriptor["name"], search["args"], str(search.get("item")))) not in self.queries:
                 search_jobs.append((descriptor, search["args"], str(search.get("item"))))
         options = self.candidates(permit_unknown=True)
+        if stage:
+            options = [option for option in options if self.selected_scope(option[1]) == stage["scope"]]
         unread = [identifier for identifier in self.ids if identifier not in self.read_errors and not any(row["id"] == identifier and row["live"] for row in self.offers.values())]
         opened_ids = {row["id"] for row in self.offers.values() if row["live"]}
         if self.action("detail") and unread and (len(opened_ids) < min(3, max(0, self.remaining()-self.essential_reserve()[0])) or not options or self.contract.get("objective", {}).get("mode", "none") != "none"):
@@ -3438,7 +3676,7 @@ class PrecisionProofs:
                         continue
                     descriptor = self.action("quote")
                     cart_needed = not descriptor.get("paths", {}).get("lines") and not descriptor.get("paths", {}).get("id")
-                    cart = self.cart_work(lines) if cart_needed and all(self.eligibility(i, r) is True for i, r in lines) else None
+                    cart = self.cart_work(lines, acquire_payable=True) if cart_needed and all(self.eligibility(i, r) is True for i, r in lines) else None
                     if cart:
                         graph.add("goal", [graph.add(cart[0], work=cart[1])])
                     else:
@@ -3448,7 +3686,7 @@ class PrecisionProofs:
             for _, lines in self.candidates(permit_unknown=True, quote_required=False):
                 if not all(self.eligibility(item, row) is True for item, row in lines):
                     continue
-                cart = self.cart_work(lines)
+                cart = self.cart_work(lines, acquire_payable=True)
                 if cart:
                     graph.add("goal", [graph.add(cart[0], work=cart[1])])
                 else:

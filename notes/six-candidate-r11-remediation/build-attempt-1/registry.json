@@ -1,0 +1,358 @@
+{
+  "strategy_count": 3,
+  "development_baseline_registry": "miners/baselines.json",
+  "source_size_policy": "UTF-8 byte length strictly below 900000, no encoding/compression/exec packing",
+  "entries": [
+    {
+      "family": "single_precision",
+      "title": "Single-attribute precision",
+      "artifact": "miners/01_single_precision/agent.py",
+      "role": "development_candidate",
+      "development_baseline": {
+        "family": "single_precision",
+        "baseline_id": "single_precision.v1",
+        "artifact": "miners/01_single_precision/baselines/v1/agent.py",
+        "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+        "bytes": 92884,
+        "original_artifact": "miners/01_single_precision/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
+      "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.",
+      "baseline_sources_role": "historical_research_donors",
+      "baseline_sources": [
+        {
+          "version": "06ab8109-0710-7746-8000-ecd14be745d1",
+          "path": "winners/agents/06ab8109-0710-7746-8000-ecd14be745d1/agent.py",
+          "sha256": "652da085b9bb94eb1d8c875412ca59b9b208c07e44db3d93f598c61952b2a985",
+          "name": "C.RONALDO"
+        },
+        {
+          "version": "06aa2d6f-df02-7958-8000-680be7bc9809",
+          "path": "winners/agents/06aa2d6f-df02-7958-8000-680be7bc9809/agent.py",
+          "sha256": "1b80ab250173aa41d34b2500ddd4c5ca2177494404eedb9b08ce807b5a7d7ce7",
+          "name": "hioro"
+        }
+      ],
+      "feature_sources": [
+        {
+          "version": "06b04862-d027-72e3-8000-e940138627b3",
+          "name": "child",
+          "path": "winners/research/raw-leaders/06b04862-d027-72e3-8000-e940138627b3/agent.py",
+          "sha256": "b4261eed9381afbdbf7db3f58e88300ebbea701e5bd0e53c9dd1e670c1d5e74c",
+          "review": "winners/notes/child-hidden-needs-ko.md",
+          "adoption": "Independent observed-field question ledger, one-property questions and item fairness. No learned winner coefficients or claim of established hidden-needs superiority."
+        }
+      ],
+      "mechanisms": [
+        "C.RONALDO: observation-driven retrieval",
+        "hioro: per-attribute verification"
+      ],
+      "enhancements": [
+        "Versioned single_precision.verification_fsm.v15",
+        "Observed store profiling and per-item evidence",
+        "Hard conditions, objectives and duties remain separate",
+        "Grouped eligibility, item choices, fallback and scoped relations",
+        "Typed source-grounded revisions and nonterminal action outcomes",
+        "Current payable costs, revisions and fresh approval",
+        "Approved non-thinking model roles and bounded recovery"
+      ],
+      "inference_policy": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      },
+      "preflight": {
+        "bytes": 349256,
+        "sha256": "8e612a51408aa9ab3ba432ed4fce995edd4fb4163cde18e7083779f09f222ef7",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 550744,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "practice_evaluated": false,
+      "submitted": false,
+      "implementation": {
+        "id": "single_precision.verification_fsm.v15",
+        "kind": "independent",
+        "sources": [
+          {
+            "path": "implementations/single_precision/agent.py",
+            "bytes": 349256,
+            "sha256": "8e612a51408aa9ab3ba432ed4fce995edd4fb4163cde18e7083779f09f222ef7"
+          }
+        ]
+      },
+      "inference_configuration": {
+        "pin_environment": "ORO_MINER_MODEL_PIN",
+        "reference_model_environment_ignored": true
+      }
+    },
+    {
+      "family": "multi_optimizer",
+      "title": "Multi-attribute optimization",
+      "artifact": "miners/02_multi_optimizer/agent.py",
+      "role": "development_candidate",
+      "development_baseline": {
+        "family": "multi_optimizer",
+        "baseline_id": "multi_optimizer.v1",
+        "artifact": "miners/02_multi_optimizer/baselines/v1/agent.py",
+        "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+        "bytes": 92883,
+        "original_artifact": "miners/02_multi_optimizer/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
+      "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.",
+      "baseline_sources_role": "historical_research_donors",
+      "baseline_sources": [
+        {
+          "version": "06abd4ae-ccb0-7c12-8000-e2827802cc51",
+          "path": "winners/research/raw-leaders/06abd4ae-ccb0-7c12-8000-e2827802cc51/agent.py",
+          "sha256": "0b6acea9898912da9d7a3b71123085ea799dde789c10e779a7bc3dce0fec68ca",
+          "name": "Destroyer"
+        },
+        {
+          "version": "06ab8109-0710-7746-8000-ecd14be745d1",
+          "path": "winners/agents/06ab8109-0710-7746-8000-ecd14be745d1/agent.py",
+          "sha256": "652da085b9bb94eb1d8c875412ca59b9b208c07e44db3d93f598c61952b2a985",
+          "name": "C.RONALDO"
+        }
+      ],
+      "feature_sources": [
+        {
+          "version": "06b04862-d027-72e3-8000-e940138627b3",
+          "name": "child",
+          "path": "winners/research/raw-leaders/06b04862-d027-72e3-8000-e940138627b3/agent.py",
+          "sha256": "b4261eed9381afbdbf7db3f58e88300ebbea701e5bd0e53c9dd1e670c1d5e74c",
+          "review": "winners/notes/child-hidden-needs-ko.md",
+          "adoption": "Independent observed-field question ledger, one-property questions and item fairness. No learned winner coefficients or claim of established hidden-needs superiority."
+        }
+      ],
+      "mechanisms": [
+        "Destroyer: constraint, ranking and evidence stages",
+        "C.RONALDO: retrieval coverage"
+      ],
+      "enhancements": [
+        "Versioned multi_optimizer.constraint_table.v15",
+        "Observed store profiling and per-item evidence",
+        "Hard conditions, objectives and duties remain separate",
+        "Grouped eligibility, item choices, fallback and scoped relations",
+        "Typed source-grounded revisions and nonterminal action outcomes",
+        "Current payable costs, revisions and fresh approval",
+        "Approved non-thinking model roles and bounded recovery"
+      ],
+      "inference_policy": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      },
+      "preflight": {
+        "bytes": 330048,
+        "sha256": "3b9a9b6fd9450bd10fb658ff7ae677e1aa26a362c21fea5c3c026335e44cf4bb",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 569952,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "practice_evaluated": false,
+      "submitted": false,
+      "implementation": {
+        "id": "multi_optimizer.constraint_table.v15",
+        "kind": "independent",
+        "sources": [
+          {
+            "path": "implementations/multi_optimizer/agent.py",
+            "bytes": 330048,
+            "sha256": "3b9a9b6fd9450bd10fb658ff7ae677e1aa26a362c21fea5c3c026335e44cf4bb"
+          }
+        ]
+      },
+      "inference_configuration": {
+        "pin_environment": "ORO_MINER_MODEL_PIN",
+        "reference_model_environment_ignored": true
+      }
+    },
+    {
+      "family": "mixed_adaptive",
+      "title": "Mixed adaptive strategy",
+      "artifact": "miners/03_mixed_adaptive/agent.py",
+      "role": "development_candidate",
+      "development_baseline": {
+        "family": "mixed_adaptive",
+        "baseline_id": "mixed_adaptive.v1",
+        "artifact": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+        "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+        "bytes": 92882,
+        "original_artifact": "miners/03_mixed_adaptive/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
+      "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.",
+      "baseline_sources_role": "historical_research_donors",
+      "baseline_sources": [
+        {
+          "version": "06b105ae-7172-74b7-8000-55560959112a",
+          "path": "winners/agents/06b105ae-7172-74b7-8000-55560959112a/agent.py",
+          "sha256": "83e6908e9bf4b25032b8486d5f79ea58e90014dbf43e6f256b3a6c76d3319a30",
+          "name": "REIGN"
+        },
+        {
+          "version": "06b09b00-4a6a-7ea4-8000-24cdb7213321",
+          "path": "winners/agents/06b09b00-4a6a-7ea4-8000-24cdb7213321/agent.py",
+          "sha256": "e4bb720f55c10c164c911ca8100e69f5e409c9e22b4e863c5cb3be9993137994",
+          "name": "Ken"
+        }
+      ],
+      "feature_sources": [
+        {
+          "version": "06b04862-d027-72e3-8000-e940138627b3",
+          "name": "child",
+          "path": "winners/research/raw-leaders/06b04862-d027-72e3-8000-e940138627b3/agent.py",
+          "sha256": "b4261eed9381afbdbf7db3f58e88300ebbea701e5bd0e53c9dd1e670c1d5e74c",
+          "review": "winners/notes/child-hidden-needs-ko.md",
+          "adoption": "Independent observed-field question ledger, one-property questions and item fairness. No learned winner coefficients or claim of established hidden-needs superiority."
+        }
+      ],
+      "mechanisms": [
+        "REIGN: observed search, changes and final checks",
+        "Ken: question planning, exclusions and references"
+      ],
+      "enhancements": [
+        "Versioned mixed_adaptive.orchestrator.v15",
+        "Observed store profiling and per-item evidence",
+        "Hard conditions, objectives and duties remain separate",
+        "Grouped eligibility, item choices, fallback and scoped relations",
+        "Typed source-grounded revisions and nonterminal action outcomes",
+        "Current payable costs, revisions and fresh approval",
+        "Approved non-thinking model roles and bounded recovery"
+      ],
+      "inference_policy": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      },
+      "preflight": {
+        "bytes": 508077,
+        "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 391923,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "practice_evaluated": false,
+      "submitted": false,
+      "implementation": {
+        "id": "mixed_adaptive.orchestrator.v15",
+        "kind": "orchestration",
+        "sources": [
+          {
+            "path": "implementations/mixed_adaptive/agent.py",
+            "bytes": 508077,
+            "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694"
+          }
+        ],
+        "preserved_control": {
+          "manifest": "miners/refactor-control.json",
+          "implementation_id": "mixed_adaptive.preserved_round3",
+          "source_commit": "9fff25e0219c7db1ff44e797fbb75566fc32046c"
+        }
+      },
+      "inference_configuration": {
+        "pin_environment": "ORO_MINER_MODEL_PIN",
+        "reference_model_environment_ignored": true
+      }
+    }
+  ],
+  "implementations": {
+    "single_precision": {
+      "id": "single_precision.verification_fsm.v15",
+      "kind": "independent",
+      "sources": [
+        {
+          "path": "implementations/single_precision/agent.py",
+          "bytes": 349256,
+          "sha256": "8e612a51408aa9ab3ba432ed4fce995edd4fb4163cde18e7083779f09f222ef7"
+        }
+      ]
+    },
+    "multi_optimizer": {
+      "id": "multi_optimizer.constraint_table.v15",
+      "kind": "independent",
+      "sources": [
+        {
+          "path": "implementations/multi_optimizer/agent.py",
+          "bytes": 330048,
+          "sha256": "3b9a9b6fd9450bd10fb658ff7ae677e1aa26a362c21fea5c3c026335e44cf4bb"
+        }
+      ]
+    },
+    "mixed_adaptive": {
+      "id": "mixed_adaptive.orchestrator.v15",
+      "kind": "orchestration",
+      "sources": [
+        {
+          "path": "implementations/mixed_adaptive/agent.py",
+          "bytes": 508077,
+          "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694"
+        }
+      ],
+      "preserved_control": {
+        "manifest": "miners/refactor-control.json",
+        "implementation_id": "mixed_adaptive.preserved_round3",
+        "source_commit": "9fff25e0219c7db1ff44e797fbb75566fc32046c"
+      }
+    }
+  }
+}

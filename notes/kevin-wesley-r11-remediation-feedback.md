@@ -52,6 +52,14 @@ original completion expectation; only the old blanket prohibition on an
 explicit withdrawal question changes. This difference follows from the actual
 shopper responses, not from preferring one engine's safety claim.
 
+The first frozen-matrix replay found a regression introduced by our new X1
+reserve-owner guard: in a cart-free episode, an exact current approved-item
+refresh was incorrectly treated as exploration. It is corrected through that
+actual approval's unchanged basket/revision/quantity stamp, with wrong-SKU,
+stale/no-approval and optional-read negatives retained. The original failing
+matrix and interrupted first artifact run are preserved; their completion
+results are not relabelled as a passing final delivery.
+
 ## Qualifications retained from the assessment
 
 Top-k observations, empty queries, repeated hits and deadlines do not prove
