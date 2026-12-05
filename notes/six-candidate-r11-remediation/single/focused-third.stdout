@@ -1,0 +1,66 @@
+F....................................................................... [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 15%]
+........................................................................ [ 20%]
+........................................................................ [ 25%]
+........................................................................ [ 30%]
+........................................................................ [ 35%]
+........................................................................ [ 40%]
+.................................FF............FF...........FF.......... [ 46%]
+......F
+=================================== FAILURES ===================================
+_____ test_native_staged_normal_cart_has_no_preview_oscillation[primary-6] _____
+tests/test_single_r11_remediation.py:69: in test_native_staged_normal_cart_has_no_preview_oscillation
+    assert not world.orders
+E   AssertionError: assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E    +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x7d5a94c27890>.orders
+_ test_null_output_is_typed_repaired_or_retained_unknown[primary-False-observe-conversions] _
+tests/test_single_six_remediation.py:291: in test_null_output_is_typed_repaired_or_retained_unknown
+    assert bool(world.purchases) is repaired
+E   AssertionError: assert True is False
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7d5a93567da0>.purchases
+_ test_null_output_is_typed_repaired_or_retained_unknown[primary-False-observe-number_formats] _
+tests/test_single_six_remediation.py:291: in test_null_output_is_typed_repaired_or_retained_unknown
+    assert bool(world.purchases) is repaired
+E   AssertionError: assert True is False
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7d5a93567830>.purchases
+_ test_null_output_is_typed_repaired_or_retained_unknown[alternate-False-observe-conversions] _
+tests/test_single_six_remediation.py:291: in test_null_output_is_typed_repaired_or_retained_unknown
+    assert bool(world.purchases) is repaired
+E   AssertionError: assert True is False
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7d5a949e7620>.purchases
+_ test_null_output_is_typed_repaired_or_retained_unknown[alternate-False-observe-number_formats] _
+tests/test_single_six_remediation.py:291: in test_null_output_is_typed_repaired_or_retained_unknown
+    assert bool(world.purchases) is repaired
+E   AssertionError: assert True is False
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7d5a949e61e0>.purchases
+_ test_required_decline_reason_is_grounded_after_actual_no_fit_proof[primary] __
+tests/test_single_six_remediation.py:303: in test_required_decline_reason_is_grounded_after_actual_no_fit_proof
+    assert world.finished and not world.purchases
+E   assert (False)
+E    +  where False = <test_independent_family_contracts.World object at 0x7d5a93b37140>.finished
+_ test_required_decline_reason_is_grounded_after_actual_no_fit_proof[alternate] _
+tests/test_single_six_remediation.py:303: in test_required_decline_reason_is_grounded_after_actual_no_fit_proof
+    assert world.finished and not world.purchases
+E   assert (False)
+E    +  where False = <test_independent_family_contracts.World object at 0x7d5a93b34050>.finished
+__________ test_literal_numeric_one_unit_order_is_reachable[primary] ___________
+tests/test_single_six_remediation.py:398: in test_literal_numeric_one_unit_order_is_reachable
+    assert world.purchases
+E   assert []
+E    +  where [] = <test_independent_family_contracts.World object at 0x7d5a93c0e420>.purchases
+=========================== short test summary info ============================
+FAILED tests/test_single_r11_remediation.py::test_native_staged_normal_cart_has_no_preview_oscillation[primary-6]
+FAILED tests/test_single_six_remediation.py::test_null_output_is_typed_repaired_or_retained_unknown[primary-False-observe-conversions]
+FAILED tests/test_single_six_remediation.py::test_null_output_is_typed_repaired_or_retained_unknown[primary-False-observe-number_formats]
+FAILED tests/test_single_six_remediation.py::test_null_output_is_typed_repaired_or_retained_unknown[alternate-False-observe-conversions]
+FAILED tests/test_single_six_remediation.py::test_null_output_is_typed_repaired_or_retained_unknown[alternate-False-observe-number_formats]
+FAILED tests/test_single_six_remediation.py::test_required_decline_reason_is_grounded_after_actual_no_fit_proof[primary]
+FAILED tests/test_single_six_remediation.py::test_required_decline_reason_is_grounded_after_actual_no_fit_proof[alternate]
+FAILED tests/test_single_six_remediation.py::test_literal_numeric_one_unit_order_is_reachable[primary]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 8 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+8 failed, 647 passed in 55.04s

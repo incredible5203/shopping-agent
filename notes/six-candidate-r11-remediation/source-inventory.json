@@ -1,0 +1,72 @@
+{
+  "scope": "Frozen source inputs before generated builds; artifact equality and final preservation are separate gates.",
+  "original_files_checked": 8651,
+  "authorized_changed_originals": [
+    "AGENTS.md",
+    "implementations/mixed_adaptive/agent.py",
+    "implementations/mixed_adaptive/alternate.py",
+    "implementations/multi_optimizer/agent.py",
+    "implementations/multi_optimizer/alternate.py",
+    "implementations/single_precision/agent.py",
+    "implementations/single_precision/alternate.py",
+    "prepare_miners.py",
+    "prepare_six_miners.py",
+    "tests/test_mixed_alternate_contracts.py",
+    "tests/test_mixed_r10_remediation.py",
+    "tests/test_mixed_r8_remediation.py",
+    "tests/test_mixed_specialization_common.py",
+    "tests/test_multi_r8_remediation.py",
+    "tests/test_single_r10_remediation.py"
+  ],
+  "unexpected_original_changes": [],
+  "targets": [
+    {
+      "source": "implementations/single_precision/agent.py",
+      "artifact": "miners/01_single_precision/agent.py",
+      "identity": "single_precision.verification_fsm.v15",
+      "sha256": "8e612a51408aa9ab3ba432ed4fce995edd4fb4163cde18e7083779f09f222ef7",
+      "bytes": 349256,
+      "model_policy_ast_unchanged": true
+    },
+    {
+      "source": "implementations/single_precision/alternate.py",
+      "artifact": "miners/01_single_precision/agent_v1.py",
+      "identity": "single_precision.obligation_graph.v13",
+      "sha256": "b478e004f85a065f8191f1c3eb27ba3dc912503420d34aa36a869bb4e2c044f2",
+      "bytes": 281098,
+      "model_policy_ast_unchanged": true
+    },
+    {
+      "source": "implementations/multi_optimizer/agent.py",
+      "artifact": "miners/02_multi_optimizer/agent.py",
+      "identity": "multi_optimizer.constraint_table.v15",
+      "sha256": "3b9a9b6fd9450bd10fb658ff7ae677e1aa26a362c21fea5c3c026335e44cf4bb",
+      "bytes": 330048,
+      "model_policy_ast_unchanged": true
+    },
+    {
+      "source": "implementations/multi_optimizer/alternate.py",
+      "artifact": "miners/02_multi_optimizer/agent_v1.py",
+      "identity": "multi_optimizer.basket_frontier.v13",
+      "sha256": "6f366fc8835dd3e36de8aeb7c8ca32c828a06c729eedf2b8c5d322bd2a320b06",
+      "bytes": 244797,
+      "model_policy_ast_unchanged": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/agent.py",
+      "artifact": "miners/03_mixed_adaptive/agent.py",
+      "identity": "mixed_adaptive.orchestrator.v15",
+      "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+      "bytes": 508077,
+      "model_policy_ast_unchanged": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "artifact": "miners/03_mixed_adaptive/agent_v1.py",
+      "identity": "mixed_adaptive.transaction_workflow.v13",
+      "sha256": "eb227a608b6251037f25a55b84ec5d71dac7816bfc0936a623479535596dc418",
+      "bytes": 249074,
+      "model_policy_ast_unchanged": true
+    }
+  ]
+}

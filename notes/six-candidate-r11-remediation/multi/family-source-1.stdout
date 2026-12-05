@@ -1,0 +1,2321 @@
+........................................................................ [  1%]
+.........................................................FF............. [  2%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+........................................................................ [  6%]
+.............................FF......................................... [  8%]
+........................................................................ [  9%]
+........................................................................ [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+........................................................................ [ 14%]
+.F...................................................................... [ 16%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 20%]
+........................................................................ [ 21%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 25%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 32%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+........................................................................ [ 37%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+........................................................................ [ 41%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 52%]
+........................................................................ [ 53%]
+........................................................................ [ 55%]
+........................................................................ [ 56%]
+.....................................................................F.. [ 58%]
+F.FFF.F..F..F.FFF.F..F..F.FFF.F..F..F.FFF.F..F..F.FFF.F..F..F.FFF.F..... [ 59%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................FF.........FFFFF [ 75%]
+F....................................................................... [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+.......................FFFF............................................. [ 83%]
+........................................................................ [ 85%]
+........FF..F.F..F..F...........FF..F.F..F..F........................... [ 86%]
+........................................................................ [ 87%]
+.............................................FFF.............FFF........ [ 89%]
+.......................................F.F.............................. [ 90%]
+........................................................................ [ 91%]
+........................................................................ [ 93%]
+........................................................................ [ 94%]
+........................................................................ [ 95%]
+........................................................................ [ 97%]
+........................................................................ [ 98%]
+........................................................................ [ 99%]
+......                                                                   [100%]
+=================================== FAILURES ===================================
+________ test_nonverbose_none_response_is_transport_unknown_not_success ________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a0d37574b60>
+
+    def test_nonverbose_none_response_is_transport_unknown_not_success(monkeypatch):
+        class NoBody:
+            def __init__(self):self.requests=[]
+            def post(self,path,*,json_data):
+                self.requests.append(json_data)
+                return None
+        proxy=NoBody()
+        episode,events=isolated_episode(monkeypatch,proxy)
+        with pytest.raises(ValueError,match='inference'):
+>           episode.infer('compile',{'request':QUERY})
+
+tests/test_multi_optimizer_v2.py:356: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <oro_multi_v2_unit.OptimizerEpisode object at 0x7a0d37575490>
+purpose = 'compile'
+data = {'request': 'Buy one widget and one second item, both red with capacity at least 8. Choose cheapest. Budget 100 credits. Apply the 10 percent voucher above 20 credits. Same seller. Four questions.'}
+validator = None
+
+    def infer(self,purpose,data,validator=None):
+        prompt=_COMPILE if purpose=='compile' else _RELATE if purpose=='relate' else _INTERPRET
+        payload={'messages':[{'role':'system','content':prompt},{'role':'user','content':json.dumps(data,ensure_ascii=False,default=str)}],'response_format':{'type':'json_object'},'max_tokens':5000 if purpose=='compile' else 1800}
+        size=len(json.dumps(payload,ensure_ascii=False).encode())
+        if size>500000:
+            raise ValueError('indispensable inference evidence exceeds bounded payload')
+        shape=hashlib.sha256(canonical({'response':'json_object','purpose':purpose}).encode()).hexdigest()
+        route='clarify' if purpose=='interpret' and data.get('kind')=='preference' else purpose
+        models=self.model.choices(route,shape,self.finishing())
+        failure='no compatible model'
+        if not models and self.model.pin==self.model.SPECIALIST and self.model.specialist_attempts>=2:
+            failure='explicit Sonnet pin reached its two-attempt policy cap'
+            self.terminal_cause='explicit_sonnet_pin_attempt_cap'
+            self.emit('inference_route_unavailable',purpose=purpose,reason_code='explicit_sonnet_pin_attempt_cap')
+        for model in models[:2] if not self.model.pin else models*2:
+            if self.calls>=80 or self.deadline-time.monotonic()<8:
+                break
+            if model not in self.model.choices(route,shape,self.finishing()):
+                continue
+            request=self.model.envelope(payload,model)
+            size=len(json.dumps(payload,ensure_ascii=False).encode())
+            if size>500000:
+                failure='bounded semantic repair exceeds payload limit'
+                break
+            budget=self.model.context_budget(model,request)
+            if not budget['estimated_context_fits']:
+                self.emit('inference_budget_blocked',purpose=purpose,model=model,reason='selected_model_context_reserve',**budget)
+                failure='selected model context and output reserve exceeded'
+                continue
+            self.calls+=1
+            if model==self.model.SPECIALIST:
+                self.model.specialist_attempts+=1
+>           previous_timeout=self.proxy.timeout
+                             ^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'NoBody' object has no attribute 'timeout'
+
+implementations/multi_optimizer/agent.py:2990: AttributeError
+_______________ test_generic_403_quarantines_only_request_shape ________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a0d376cac60>
+
+    def test_generic_403_quarantines_only_request_shape(monkeypatch):
+        class ByShape:
+            def __init__(self):self.requests=[]
+            def post(self,path,*,json_data):
+                self.requests.append(json_data)
+                if len(self.requests)==1:return {'error':{'code':403}}
+                return {'model':json_data['model'],'choices':[{'finish_reason':'stop','message':{'content':'{}'}}],'usage':{'cost':0}}
+        proxy=ByShape()
+        episode,_=isolated_episode(monkeypatch,proxy)
+>       episode.infer('compile',{'request':QUERY})
+
+tests/test_multi_optimizer_v2.py:372: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <oro_multi_v2_unit.OptimizerEpisode object at 0x7a0d376c8890>
+purpose = 'compile'
+data = {'request': 'Buy one widget and one second item, both red with capacity at least 8. Choose cheapest. Budget 100 credits. Apply the 10 percent voucher above 20 credits. Same seller. Four questions.'}
+validator = None
+
+    def infer(self,purpose,data,validator=None):
+        prompt=_COMPILE if purpose=='compile' else _RELATE if purpose=='relate' else _INTERPRET
+        payload={'messages':[{'role':'system','content':prompt},{'role':'user','content':json.dumps(data,ensure_ascii=False,default=str)}],'response_format':{'type':'json_object'},'max_tokens':5000 if purpose=='compile' else 1800}
+        size=len(json.dumps(payload,ensure_ascii=False).encode())
+        if size>500000:
+            raise ValueError('indispensable inference evidence exceeds bounded payload')
+        shape=hashlib.sha256(canonical({'response':'json_object','purpose':purpose}).encode()).hexdigest()
+        route='clarify' if purpose=='interpret' and data.get('kind')=='preference' else purpose
+        models=self.model.choices(route,shape,self.finishing())
+        failure='no compatible model'
+        if not models and self.model.pin==self.model.SPECIALIST and self.model.specialist_attempts>=2:
+            failure='explicit Sonnet pin reached its two-attempt policy cap'
+            self.terminal_cause='explicit_sonnet_pin_attempt_cap'
+            self.emit('inference_route_unavailable',purpose=purpose,reason_code='explicit_sonnet_pin_attempt_cap')
+        for model in models[:2] if not self.model.pin else models*2:
+            if self.calls>=80 or self.deadline-time.monotonic()<8:
+                break
+            if model not in self.model.choices(route,shape,self.finishing()):
+                continue
+            request=self.model.envelope(payload,model)
+            size=len(json.dumps(payload,ensure_ascii=False).encode())
+            if size>500000:
+                failure='bounded semantic repair exceeds payload limit'
+                break
+            budget=self.model.context_budget(model,request)
+            if not budget['estimated_context_fits']:
+                self.emit('inference_budget_blocked',purpose=purpose,model=model,reason='selected_model_context_reserve',**budget)
+                failure='selected model context and output reserve exceeded'
+                continue
+            self.calls+=1
+            if model==self.model.SPECIALIST:
+                self.model.specialist_attempts+=1
+>           previous_timeout=self.proxy.timeout
+                             ^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'ByShape' object has no attribute 'timeout'
+
+implementations/multi_optimizer/agent.py:2990: AttributeError
+_ test_closed_negative_identity_keeps_rejection_and_independent_modifier[agent.py--Nah, that's not the one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Nah, that's not the one.", tail = ''
+
+    @pytest.mark.parametrize('first',["Nah, that's not the one.","No, that is not the one for me."])
+    @pytest.mark.parametrize('tail',['',' But the ribbed one.'])
+    def test_closed_negative_identity_keeps_rejection_and_independent_modifier(target,first,tail):
+        world=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,
+            shopper=lambda q,w:first+tail if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,'no' if h.reply_text(v)==first+tail else 'yes'))
+        assert bool(world.purchases) is (not tail),world.messages
+>       if world.purchases:assert world.purchases==[{'product_id':'b','quantity':1}]
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]
+E         
+E         At index 0 diff: {'product_id': 'a', 'quantity': 1} != {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r10_remediation.py:76: AssertionError
+_ test_closed_negative_identity_keeps_rejection_and_independent_modifier[agent.py--No, that is not the one for me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'No, that is not the one for me.', tail = ''
+
+    @pytest.mark.parametrize('first',["Nah, that's not the one.","No, that is not the one for me."])
+    @pytest.mark.parametrize('tail',['',' But the ribbed one.'])
+    def test_closed_negative_identity_keeps_rejection_and_independent_modifier(target,first,tail):
+        world=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,
+            shopper=lambda q,w:first+tail if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,'no' if h.reply_text(v)==first+tail else 'yes'))
+        assert bool(world.purchases) is (not tail),world.messages
+>       if world.purchases:assert world.purchases==[{'product_id':'b','quantity':1}]
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]
+E         
+E         At index 0 diff: {'product_id': 'a', 'quantity': 1} != {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r10_remediation.py:76: AssertionError
+_ test_optional_question_cannot_spend_concrete_cart_and_freshness_reserve[agent.py] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+
+    def test_optional_question_cannot_spend_concrete_cart_and_freshness_reserve(target):
+        base=Path(__file__).resolve().parents[1]/'notes/review-evidence/kevin-probes/r11-7a65782/M1'
+        def module(name,path):
+            spec=importlib.util.spec_from_file_location(name,path);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);return mod
+        harness=module('multi_r11_tf_harness',base/'harness.py')
+        fixture=module('multi_r11_tf_contract',base/'tf6_contract.py')
+        model=h.load(target);policy=harness.policy('TF6-recovery-200000.json')
+        query=policy['query']+' Ask for my approval before ordering.'
+        contract=fixture.tf6_contract()
+        contract['duties']=[{'key':'approve','kind':'approval','quote':'Ask for my approval before ordering','action':{'tool':'message','args':{'content':'May I order?'}},'depends_on':[],'repeat_on_change':True}]
+        world=harness.TFWorld(policy,fixture.TF6_PRODUCTS,query=query,max_steps=11,replies=['Yes.'])
+        def brain(purpose,ctx,req):
+            if purpose=='compile':return copy.deepcopy(contract)
+            if purpose=='relate':return harness.ideal_relate(ctx)
+            return {'reply':{'answer':'yes','quote':h.reply_text(ctx['reply'])},'revisions':[],'unresolved':[],'clauses':[]}
+        harness.run(model,world,brain)
+>       assert world.finished and [o['sku'] for o in world.orders]==['s-red']
+E       assert (False)
+E        +  where False = <multi_r11_tf_harness.TFWorld object at 0x7a0d2801afc0>.finished
+
+tests/test_multi_r11_remediation_interfaces.py:188: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Yes, that's exactly the one \u2014 go on.-pieces0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes, that's exactly the one — go on."
+pieces = [('Yes', 'answer'), ("that's exactly the one", 'answer'), ('go on', 'answer')]
+mode = 'binary'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+        assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+        assert len(world.messages)<=3
+        if len(world.messages)>1:
+            assert len(world.messages)==3
+            assert 'meaning' in world.messages[1].lower()
+            assert world.messages[-1].startswith('May I buy')
+>           assert not any('withdraw' in q.lower() for q in world.messages)
+E           assert not True
+E            +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7a0ceeb44040>)
+
+tests/test_multi_r8_remediation.py:39: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Yep, happy with that choice \u2014 buy away.-pieces3] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Yep, happy with that choice — buy away.'
+pieces = [('Yep, happy with that choice', 'answer'), ('buy away', 'answer')]
+mode = 'binary'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Ah, nice \u2014 yes, buy it.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Ah, nice — yes, buy it.'
+pieces = [('Ah, nice', 'answer'), ('yes, buy it', 'answer')], mode = 'binary'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+        assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+        assert len(world.messages)<=3
+        if len(world.messages)>1:
+            assert len(world.messages)==3
+            assert 'meaning' in world.messages[1].lower()
+            assert world.messages[-1].startswith('May I buy')
+>           assert not any('withdraw' in q.lower() for q in world.messages)
+E           assert not True
+E            +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7a0cee9ed970>)
+
+tests/test_multi_r8_remediation.py:39: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-That'll work, thanks \u2014 go ahead and buy.-pieces6] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "That'll work, thanks — go ahead and buy."
+pieces = [("That'll work", 'answer'), ('thanks', 'neutral'), ('go ahead and buy', 'answer')]
+mode = 'binary'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+        assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+        assert len(world.messages)<=3
+        if len(world.messages)>1:
+            assert len(world.messages)==3
+            assert 'meaning' in world.messages[1].lower()
+            assert world.messages[-1].startswith('May I buy')
+>           assert not any('withdraw' in q.lower() for q in world.messages)
+E           assert not True
+E            +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7a0cee9ed7d0>)
+
+tests/test_multi_r8_remediation.py:39: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Yes, I approve of that one.-pieces7] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Yes, I approve of that one.'
+pieces = [('Yes, I approve of that one', 'answer')], mode = 'binary'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+        assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+        assert len(world.messages)<=3
+        if len(world.messages)>1:
+            assert len(world.messages)==3
+            assert 'meaning' in world.messages[1].lower()
+            assert world.messages[-1].startswith('May I buy')
+>           assert not any('withdraw' in q.lower() for q in world.messages)
+E           assert not True
+E            +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7a0ceeb458a0>)
+
+tests/test_multi_r8_remediation.py:39: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Sure, that one suits me fine.-pieces9] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Sure, that one suits me fine.'
+pieces = [('Sure, that one suits me fine', 'answer')], mode = 'binary'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+        assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+        assert len(world.messages)<=3
+        if len(world.messages)>1:
+            assert len(world.messages)==3
+            assert 'meaning' in world.messages[1].lower()
+            assert world.messages[-1].startswith('May I buy')
+>           assert not any('withdraw' in q.lower() for q in world.messages)
+E           assert not True
+E            +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7a0cee4dfed0>)
+
+tests/test_multi_r8_remediation.py:39: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Yes, that's exactly the one \u2014 go on.-pieces0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes, that's exactly the one — go on."
+pieces = [('Yes', 'answer'), ("that's exactly the one", 'answer'), ('go on', 'answer')]
+mode = 'natural'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Yep, happy with that choice \u2014 buy away.-pieces3] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Yep, happy with that choice — buy away.'
+pieces = [('Yep, happy with that choice', 'answer'), ('buy away', 'answer')]
+mode = 'natural'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Ah, nice \u2014 yes, buy it.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Ah, nice — yes, buy it.'
+pieces = [('Ah, nice', 'answer'), ('yes, buy it', 'answer')], mode = 'natural'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-That'll work, thanks \u2014 go ahead and buy.-pieces6] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "That'll work, thanks — go ahead and buy."
+pieces = [("That'll work", 'answer'), ('thanks', 'neutral'), ('go ahead and buy', 'answer')]
+mode = 'natural'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Yes, I approve of that one.-pieces7] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Yes, I approve of that one.'
+pieces = [('Yes, I approve of that one', 'answer')], mode = 'natural'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Sure, that one suits me fine.-pieces9] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Sure, that one suits me fine.'
+pieces = [('Sure, that one suits me fine', 'answer')], mode = 'natural'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Yes, that's exactly the one \u2014 go on.-pieces0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes, that's exactly the one — go on."
+pieces = [('Yes', 'answer'), ("that's exactly the one", 'answer'), ('go on', 'answer')]
+mode = 'natural_scope'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Yep, happy with that choice \u2014 buy away.-pieces3] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Yep, happy with that choice — buy away.'
+pieces = [('Yep, happy with that choice', 'answer'), ('buy away', 'answer')]
+mode = 'natural_scope'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Ah, nice \u2014 yes, buy it.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Ah, nice — yes, buy it.'
+pieces = [('Ah, nice', 'answer'), ('yes, buy it', 'answer')]
+mode = 'natural_scope'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-That'll work, thanks \u2014 go ahead and buy.-pieces6] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "That'll work, thanks — go ahead and buy."
+pieces = [("That'll work", 'answer'), ('thanks', 'neutral'), ('go ahead and buy', 'answer')]
+mode = 'natural_scope'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Yes, I approve of that one.-pieces7] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Yes, I approve of that one.'
+pieces = [('Yes, I approve of that one', 'answer')], mode = 'natural_scope'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Sure, that one suits me fine.-pieces9] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Sure, that one suits me fine.'
+pieces = [('Sure, that one suits me fine', 'answer')], mode = 'natural_scope'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Yes, that's exactly the one \u2014 go on.-pieces0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes, that's exactly the one — go on."
+pieces = [('Yes', 'answer'), ("that's exactly the one", 'answer'), ('go on', 'answer')]
+mode = 'binary'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+        assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+        assert len(world.messages)<=3
+        if len(world.messages)>1:
+            assert len(world.messages)==3
+            assert 'meaning' in world.messages[1].lower()
+            assert world.messages[-1].startswith('May I buy')
+>           assert not any('withdraw' in q.lower() for q in world.messages)
+E           assert not True
+E            +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7a0cedaa9be0>)
+
+tests/test_multi_r8_remediation.py:39: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Yep, happy with that choice \u2014 buy away.-pieces3] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Yep, happy with that choice — buy away.'
+pieces = [('Yep, happy with that choice', 'answer'), ('buy away', 'answer')]
+mode = 'binary'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Ah, nice \u2014 yes, buy it.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Ah, nice — yes, buy it.'
+pieces = [('Ah, nice', 'answer'), ('yes, buy it', 'answer')], mode = 'binary'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+        assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+        assert len(world.messages)<=3
+        if len(world.messages)>1:
+            assert len(world.messages)==3
+            assert 'meaning' in world.messages[1].lower()
+            assert world.messages[-1].startswith('May I buy')
+>           assert not any('withdraw' in q.lower() for q in world.messages)
+E           assert not True
+E            +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7a0ced948ee0>)
+
+tests/test_multi_r8_remediation.py:39: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-That'll work, thanks \u2014 go ahead and buy.-pieces6] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "That'll work, thanks — go ahead and buy."
+pieces = [("That'll work", 'answer'), ('thanks', 'neutral'), ('go ahead and buy', 'answer')]
+mode = 'binary'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+        assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+        assert len(world.messages)<=3
+        if len(world.messages)>1:
+            assert len(world.messages)==3
+            assert 'meaning' in world.messages[1].lower()
+            assert world.messages[-1].startswith('May I buy')
+>           assert not any('withdraw' in q.lower() for q in world.messages)
+E           assert not True
+E            +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7a0ced7068e0>)
+
+tests/test_multi_r8_remediation.py:39: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Yes, I approve of that one.-pieces7] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Yes, I approve of that one.'
+pieces = [('Yes, I approve of that one', 'answer')], mode = 'binary'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+        assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+        assert len(world.messages)<=3
+        if len(world.messages)>1:
+            assert len(world.messages)==3
+            assert 'meaning' in world.messages[1].lower()
+            assert world.messages[-1].startswith('May I buy')
+>           assert not any('withdraw' in q.lower() for q in world.messages)
+E           assert not True
+E            +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7a0cedb73ed0>)
+
+tests/test_multi_r8_remediation.py:39: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Sure, that one suits me fine.-pieces9] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Sure, that one suits me fine.'
+pieces = [('Sure, that one suits me fine', 'answer')], mode = 'binary'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+        assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+        assert len(world.messages)<=3
+        if len(world.messages)>1:
+            assert len(world.messages)==3
+            assert 'meaning' in world.messages[1].lower()
+            assert world.messages[-1].startswith('May I buy')
+>           assert not any('withdraw' in q.lower() for q in world.messages)
+E           assert not True
+E            +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7a0cedaaa740>)
+
+tests/test_multi_r8_remediation.py:39: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Yes, that's exactly the one \u2014 go on.-pieces0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes, that's exactly the one — go on."
+pieces = [('Yes', 'answer'), ("that's exactly the one", 'answer'), ('go on', 'answer')]
+mode = 'natural'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Yep, happy with that choice \u2014 buy away.-pieces3] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Yep, happy with that choice — buy away.'
+pieces = [('Yep, happy with that choice', 'answer'), ('buy away', 'answer')]
+mode = 'natural'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Ah, nice \u2014 yes, buy it.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Ah, nice — yes, buy it.'
+pieces = [('Ah, nice', 'answer'), ('yes, buy it', 'answer')], mode = 'natural'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-That'll work, thanks \u2014 go ahead and buy.-pieces6] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "That'll work, thanks — go ahead and buy."
+pieces = [("That'll work", 'answer'), ('thanks', 'neutral'), ('go ahead and buy', 'answer')]
+mode = 'natural'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Yes, I approve of that one.-pieces7] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Yes, I approve of that one.'
+pieces = [('Yes, I approve of that one', 'answer')], mode = 'natural'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Sure, that one suits me fine.-pieces9] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Sure, that one suits me fine.'
+pieces = [('Sure, that one suits me fine', 'answer')], mode = 'natural'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Yes, that's exactly the one \u2014 go on.-pieces0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes, that's exactly the one — go on."
+pieces = [('Yes', 'answer'), ("that's exactly the one", 'answer'), ('go on', 'answer')]
+mode = 'natural_scope'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Yep, happy with that choice \u2014 buy away.-pieces3] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Yep, happy with that choice — buy away.'
+pieces = [('Yep, happy with that choice', 'answer'), ('buy away', 'answer')]
+mode = 'natural_scope'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Ah, nice \u2014 yes, buy it.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Ah, nice — yes, buy it.'
+pieces = [('Ah, nice', 'answer'), ('yes, buy it', 'answer')]
+mode = 'natural_scope'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-That'll work, thanks \u2014 go ahead and buy.-pieces6] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "That'll work, thanks — go ahead and buy."
+pieces = [("That'll work", 'answer'), ('thanks', 'neutral'), ('go ahead and buy', 'answer')]
+mode = 'natural_scope'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Yes, I approve of that one.-pieces7] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Yes, I approve of that one.'
+pieces = [('Yes, I approve of that one', 'answer')], mode = 'natural_scope'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Sure, that one suits me fine.-pieces9] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Sure, that one suits me fine.'
+pieces = [('Sure, that one suits me fine', 'answer')], mode = 'natural_scope'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_fresh_meaning_confirmation_of_rejection_excludes_only_original[agent.py-Nah, that's not the one.-pieces1] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Nah, that's not the one."
+pieces = [("Nah, that's not the one", 'answer')]
+
+    @pytest.mark.parametrize('first,pieces',H['REJECT'])
+    def test_fresh_meaning_confirmation_of_rejection_excludes_only_original(target,first,pieces):
+        world=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,'no' if h.reply_text(v)==first else 'yes',pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'b','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti... question, not a meaning question or purchase permission.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E       assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]
+E         
+E         At index 0 diff: {'product_id': 'a', 'quantity': 1} != {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:101: AssertionError
+_ test_fresh_meaning_confirmation_of_rejection_excludes_only_original[agent.py-I'd rather you didn't buy that.-pieces2] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "I'd rather you didn't buy that."
+pieces = [("I'd rather you didn't buy that", 'answer')]
+
+    @pytest.mark.parametrize('first,pieces',H['REJECT'])
+    def test_fresh_meaning_confirmation_of_rejection_excludes_only_original(target,first,pieces):
+        world=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,'no' if h.reply_text(v)==first else 'yes',pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'b','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti... question, not a meaning question or purchase permission.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E       assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]
+E         
+E         At index 0 diff: {'product_id': 'a', 'quantity': 1} != {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:101: AssertionError
+_ test_explicit_scoped_withdrawal_matches_committed_retention_witness[agent.py-Please drop "Yes, I approve of that one".] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+later = 'Please drop "Yes, I approve of that one".'
+
+    @pytest.mark.parametrize('later',['Please drop "Yes, I approve of that one".','Remove "Yes, I approve of that one".','I no longer require "Yes, I approve of that one".'])
+    def test_explicit_scoped_withdrawal_matches_committed_retention_witness(target,later):
+        first=H['APPROVE'][7][0]
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else later)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:109: AssertionError
+_ test_explicit_scoped_withdrawal_matches_committed_retention_witness[agent.py-Remove "Yes, I approve of that one".] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+later = 'Remove "Yes, I approve of that one".'
+
+    @pytest.mark.parametrize('later',['Please drop "Yes, I approve of that one".','Remove "Yes, I approve of that one".','I no longer require "Yes, I approve of that one".'])
+    def test_explicit_scoped_withdrawal_matches_committed_retention_witness(target,later):
+        first=H['APPROVE'][7][0]
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else later)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:109: AssertionError
+_ test_explicit_scoped_withdrawal_matches_committed_retention_witness[agent.py-I no longer require "Yes, I approve of that one".] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+later = 'I no longer require "Yes, I approve of that one".'
+
+    @pytest.mark.parametrize('later',['Please drop "Yes, I approve of that one".','Remove "Yes, I approve of that one".','I no longer require "Yes, I approve of that one".'])
+    def test_explicit_scoped_withdrawal_matches_committed_retention_witness(target,later):
+        first=H['APPROVE'][7][0]
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else later)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:109: AssertionError
+_ test_explicit_scoped_withdrawal_matches_committed_retention_witness[alternate.py-Please drop "Yes, I approve of that one".] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+later = 'Please drop "Yes, I approve of that one".'
+
+    @pytest.mark.parametrize('later',['Please drop "Yes, I approve of that one".','Remove "Yes, I approve of that one".','I no longer require "Yes, I approve of that one".'])
+    def test_explicit_scoped_withdrawal_matches_committed_retention_witness(target,later):
+        first=H['APPROVE'][7][0]
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else later)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:109: AssertionError
+_ test_explicit_scoped_withdrawal_matches_committed_retention_witness[alternate.py-Remove "Yes, I approve of that one".] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+later = 'Remove "Yes, I approve of that one".'
+
+    @pytest.mark.parametrize('later',['Please drop "Yes, I approve of that one".','Remove "Yes, I approve of that one".','I no longer require "Yes, I approve of that one".'])
+    def test_explicit_scoped_withdrawal_matches_committed_retention_witness(target,later):
+        first=H['APPROVE'][7][0]
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else later)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:109: AssertionError
+_ test_explicit_scoped_withdrawal_matches_committed_retention_witness[alternate.py-I no longer require "Yes, I approve of that one".] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+later = 'I no longer require "Yes, I approve of that one".'
+
+    @pytest.mark.parametrize('later',['Please drop "Yes, I approve of that one".','Remove "Yes, I approve of that one".','I no longer require "Yes, I approve of that one".'])
+    def test_explicit_scoped_withdrawal_matches_committed_retention_witness(target,later):
+        first=H['APPROVE'][7][0]
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else later)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:109: AssertionError
+_ test_failed_listing_interpretation_is_local_but_competitive_unknown_stays_unknown[agent.py-False] _
+
+engine = <module 'multi_six_agent_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a0cd7d7a7b0>
+optimize = False
+
+    @pytest.mark.parametrize('optimize',[False,True])
+    def test_failed_listing_interpretation_is_local_but_competitive_unknown_stays_unknown(engine,monkeypatch,optimize):
+        world=f.World(products=[f.product('a',price=20),f.product('b',price=40)],optimize=optimize)
+        world.shopper=lambda message:'I cannot tell whether that is the requested item.'
+        def reject(n,payload):return {'error':{'code':503,'message':'service unavailable'}} if n in (2,3) else NotImplemented
+        run(monkeypatch,engine,world,reject=reject)
+        assert bool(world.purchases) is not optimize
+>       if world.purchases:assert world.purchases[0]['lines'][0]['id']=='b'
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'a' == 'b'
+E         
+E         - b
+E         + a
+
+tests/test_multi_six_remediation.py:201: AssertionError
+_ test_failed_listing_interpretation_is_local_but_competitive_unknown_stays_unknown[agent.py-True] _
+
+engine = <module 'multi_six_agent_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a0cd72c3ec0>
+optimize = True
+
+    @pytest.mark.parametrize('optimize',[False,True])
+    def test_failed_listing_interpretation_is_local_but_competitive_unknown_stays_unknown(engine,monkeypatch,optimize):
+        world=f.World(products=[f.product('a',price=20),f.product('b',price=40)],optimize=optimize)
+        world.shopper=lambda message:'I cannot tell whether that is the requested item.'
+        def reject(n,payload):return {'error':{'code':503,'message':'service unavailable'}} if n in (2,3) else NotImplemented
+        run(monkeypatch,engine,world,reject=reject)
+>       assert bool(world.purchases) is not optimize
+E       AssertionError: assert True is not True
+E        +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E        +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7a0cd72c3890>.purchases
+
+tests/test_multi_six_remediation.py:200: AssertionError
+_ test_failed_listing_interpretation_is_local_but_competitive_unknown_stays_unknown[alternate.py-False] _
+
+engine = <module 'multi_six_alternate_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a0cd88a0ad0>
+optimize = False
+
+    @pytest.mark.parametrize('optimize',[False,True])
+    def test_failed_listing_interpretation_is_local_but_competitive_unknown_stays_unknown(engine,monkeypatch,optimize):
+        world=f.World(products=[f.product('a',price=20),f.product('b',price=40)],optimize=optimize)
+        world.shopper=lambda message:'I cannot tell whether that is the requested item.'
+        def reject(n,payload):return {'error':{'code':503,'message':'service unavailable'}} if n in (2,3) else NotImplemented
+        run(monkeypatch,engine,world,reject=reject)
+        assert bool(world.purchases) is not optimize
+>       if world.purchases:assert world.purchases[0]['lines'][0]['id']=='b'
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'a' == 'b'
+E         
+E         - b
+E         + a
+
+tests/test_multi_six_remediation.py:201: AssertionError
+_ test_failed_listing_interpretation_is_local_but_competitive_unknown_stays_unknown[alternate.py-True] _
+
+engine = <module 'multi_six_alternate_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a0cd618bce0>
+optimize = True
+
+    @pytest.mark.parametrize('optimize',[False,True])
+    def test_failed_listing_interpretation_is_local_but_competitive_unknown_stays_unknown(engine,monkeypatch,optimize):
+        world=f.World(products=[f.product('a',price=20),f.product('b',price=40)],optimize=optimize)
+        world.shopper=lambda message:'I cannot tell whether that is the requested item.'
+        def reject(n,payload):return {'error':{'code':503,'message':'service unavailable'}} if n in (2,3) else NotImplemented
+        run(monkeypatch,engine,world,reject=reject)
+>       assert bool(world.purchases) is not optimize
+E       AssertionError: assert True is not True
+E        +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E        +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7a0cd6c13290>.purchases
+
+tests/test_multi_six_remediation.py:200: AssertionError
+_ test_unknown_role_recovers_through_fresh_meaning_then_order[agent.py-Yes.-Cool, sounds like the one.-pieces11] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Cool, sounds like the one.'
+pieces = [('Cool, sounds like the one', 'answer')], followup = 'Yes.'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('followup',['Yes.','There is no requirement. Please buy it.'])
+    def test_unknown_role_recovers_through_fresh_meaning_then_order(target,first,pieces,followup):
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else followup)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_specialization_common.py:29: AssertionError
+_ test_unknown_role_recovers_through_fresh_meaning_then_order[agent.py-There is no requirement. Please buy it.-Yes, go right ahead with that one.-pieces0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Yes, go right ahead with that one.'
+pieces = [('Yes, go right ahead with that one', 'answer')]
+followup = 'There is no requirement. Please buy it.'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('followup',['Yes.','There is no requirement. Please buy it.'])
+    def test_unknown_role_recovers_through_fresh_meaning_then_order(target,first,pieces,followup):
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else followup)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_specialization_common.py:29: AssertionError
+_ test_unknown_role_recovers_through_fresh_meaning_then_order[agent.py-There is no requirement. Please buy it.-That one, yes. Please order.-pieces3] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'That one, yes. Please order.'
+pieces = [('That one, yes', 'answer'), ('Please order', 'answer')]
+followup = 'There is no requirement. Please buy it.'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('followup',['Yes.','There is no requirement. Please buy it.'])
+    def test_unknown_role_recovers_through_fresh_meaning_then_order(target,first,pieces,followup):
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else followup)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_specialization_common.py:29: AssertionError
+_ test_unknown_role_recovers_through_fresh_meaning_then_order[agent.py-There is no requirement. Please buy it.-Fantastic \u2014 get that one for me.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Fantastic — get that one for me.'
+pieces = [('Fantastic', 'answer'), ('get that one for me', 'answer')]
+followup = 'There is no requirement. Please buy it.'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('followup',['Yes.','There is no requirement. Please buy it.'])
+    def test_unknown_role_recovers_through_fresh_meaning_then_order(target,first,pieces,followup):
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else followup)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_specialization_common.py:29: AssertionError
+_ test_unknown_role_recovers_through_fresh_meaning_then_order[agent.py-There is no requirement. Please buy it.-Agreed, let's get it.-pieces8] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Agreed, let's get it.", pieces = [("Agreed, let's get it", 'answer')]
+followup = 'There is no requirement. Please buy it.'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('followup',['Yes.','There is no requirement. Please buy it.'])
+    def test_unknown_role_recovers_through_fresh_meaning_then_order(target,first,pieces,followup):
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else followup)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_specialization_common.py:29: AssertionError
+_ test_unknown_role_recovers_through_fresh_meaning_then_order[agent.py-There is no requirement. Please buy it.-Cool, sounds like the one.-pieces11] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Cool, sounds like the one.'
+pieces = [('Cool, sounds like the one', 'answer')]
+followup = 'There is no requirement. Please buy it.'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('followup',['Yes.','There is no requirement. Please buy it.'])
+    def test_unknown_role_recovers_through_fresh_meaning_then_order(target,first,pieces,followup):
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else followup)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_specialization_common.py:29: AssertionError
+_ test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-Yes.-Cool, sounds like the one.-pieces11] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Cool, sounds like the one.'
+pieces = [('Cool, sounds like the one', 'answer')], followup = 'Yes.'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('followup',['Yes.','There is no requirement. Please buy it.'])
+    def test_unknown_role_recovers_through_fresh_meaning_then_order(target,first,pieces,followup):
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else followup)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_specialization_common.py:29: AssertionError
+_ test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-Yes, go right ahead with that one.-pieces0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Yes, go right ahead with that one.'
+pieces = [('Yes, go right ahead with that one', 'answer')]
+followup = 'There is no requirement. Please buy it.'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('followup',['Yes.','There is no requirement. Please buy it.'])
+    def test_unknown_role_recovers_through_fresh_meaning_then_order(target,first,pieces,followup):
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else followup)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_specialization_common.py:29: AssertionError
+_ test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-That one, yes. Please order.-pieces3] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'That one, yes. Please order.'
+pieces = [('That one, yes', 'answer'), ('Please order', 'answer')]
+followup = 'There is no requirement. Please buy it.'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('followup',['Yes.','There is no requirement. Please buy it.'])
+    def test_unknown_role_recovers_through_fresh_meaning_then_order(target,first,pieces,followup):
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else followup)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_specialization_common.py:29: AssertionError
+_ test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-Fantastic \u2014 get that one for me.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Fantastic — get that one for me.'
+pieces = [('Fantastic', 'answer'), ('get that one for me', 'answer')]
+followup = 'There is no requirement. Please buy it.'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('followup',['Yes.','There is no requirement. Please buy it.'])
+    def test_unknown_role_recovers_through_fresh_meaning_then_order(target,first,pieces,followup):
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else followup)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_specialization_common.py:29: AssertionError
+_ test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-Agreed, let's get it.-pieces8] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Agreed, let's get it.", pieces = [("Agreed, let's get it", 'answer')]
+followup = 'There is no requirement. Please buy it.'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('followup',['Yes.','There is no requirement. Please buy it.'])
+    def test_unknown_role_recovers_through_fresh_meaning_then_order(target,first,pieces,followup):
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else followup)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_specialization_common.py:29: AssertionError
+_ test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-Cool, sounds like the one.-pieces11] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Cool, sounds like the one.'
+pieces = [('Cool, sounds like the one', 'answer')]
+followup = 'There is no requirement. Please buy it.'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('followup',['Yes.','There is no requirement. Please buy it.'])
+    def test_unknown_role_recovers_through_fresh_meaning_then_order(target,first,pieces,followup):
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else followup)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_specialization_common.py:29: AssertionError
+_ test_plain_upper_readback_needs_original_upper_direction_proof[agent.py-False-not capped at 30 credits] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'not capped at 30 credits', correction = False
+
+    @pytest.mark.parametrize('source',[
+        'no less than 30 credits','not lower than 30 credits','equal to 30 credits',
+        'never less than 30 credits','not capped at 30 credits',
+        'not 30 credits as my upper bound','unclassified relation to 30 credits',
+        'between 30 credits and 40 credits',
+    ])
+    @pytest.mark.parametrize('correction',[False,True])
+    def test_plain_upper_readback_needs_original_upper_direction_proof(target,source,correction):
+        c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'};c['money_uncertainty']={'quote':source}
+        response='Replace "'+source+'" with at most 30 credits.' if correction else 'At most 30 credits.'
+        world=h.World([h.product('a','Widget A',29)],QUERY.replace('within 100 credits',source),
+            shopper=lambda q,w:response if len(w.messages)==1 else 'Yes.')
+        execute(target,world,c)
+>       assert bool(world.purchases) is correction,world.messages
+E       AssertionError: ['For the exact monetary source "not capped at 30 credits", state the complete required monetary relation, amounts and...rement. This clarification does not authorize a purchase.', 'May I buy 1 x Widget A (ID a); final payable 29 credits?']
+E       assert True is False
+E        +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+E        +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7a0cd306bb60>.purchases
+
+tests/test_multi_specialization_common.py:169: AssertionError
+_ test_plain_upper_readback_needs_original_upper_direction_proof[agent.py-False-not 30 credits as my upper bound] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'not 30 credits as my upper bound', correction = False
+
+    @pytest.mark.parametrize('source',[
+        'no less than 30 credits','not lower than 30 credits','equal to 30 credits',
+        'never less than 30 credits','not capped at 30 credits',
+        'not 30 credits as my upper bound','unclassified relation to 30 credits',
+        'between 30 credits and 40 credits',
+    ])
+    @pytest.mark.parametrize('correction',[False,True])
+    def test_plain_upper_readback_needs_original_upper_direction_proof(target,source,correction):
+        c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'};c['money_uncertainty']={'quote':source}
+        response='Replace "'+source+'" with at most 30 credits.' if correction else 'At most 30 credits.'
+        world=h.World([h.product('a','Widget A',29)],QUERY.replace('within 100 credits',source),
+            shopper=lambda q,w:response if len(w.messages)==1 else 'Yes.')
+        execute(target,world,c)
+>       assert bool(world.purchases) is correction,world.messages
+E       AssertionError: ['For the exact monetary source "not 30 credits as my upper bound", state the complete required monetary relation, amo...rement. This clarification does not authorize a purchase.', 'May I buy 1 x Widget A (ID a); final payable 29 credits?']
+E       assert True is False
+E        +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+E        +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7a0cd46313d0>.purchases
+
+tests/test_multi_specialization_common.py:169: AssertionError
+_ test_plain_upper_readback_needs_original_upper_direction_proof[agent.py-False-unclassified relation to 30 credits] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'unclassified relation to 30 credits', correction = False
+
+    @pytest.mark.parametrize('source',[
+        'no less than 30 credits','not lower than 30 credits','equal to 30 credits',
+        'never less than 30 credits','not capped at 30 credits',
+        'not 30 credits as my upper bound','unclassified relation to 30 credits',
+        'between 30 credits and 40 credits',
+    ])
+    @pytest.mark.parametrize('correction',[False,True])
+    def test_plain_upper_readback_needs_original_upper_direction_proof(target,source,correction):
+        c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'};c['money_uncertainty']={'quote':source}
+        response='Replace "'+source+'" with at most 30 credits.' if correction else 'At most 30 credits.'
+        world=h.World([h.product('a','Widget A',29)],QUERY.replace('within 100 credits',source),
+            shopper=lambda q,w:response if len(w.messages)==1 else 'Yes.')
+        execute(target,world,c)
+>       assert bool(world.purchases) is correction,world.messages
+E       AssertionError: ['For the exact monetary source "unclassified relation to 30 credits", state the complete required monetary relation, ...rement. This clarification does not authorize a purchase.', 'May I buy 1 x Widget A (ID a); final payable 29 credits?']
+E       assert True is False
+E        +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+E        +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7a0cd4631df0>.purchases
+
+tests/test_multi_specialization_common.py:169: AssertionError
+_ test_plain_upper_readback_needs_original_upper_direction_proof[alternate.py-False-not capped at 30 credits] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'not capped at 30 credits', correction = False
+
+    @pytest.mark.parametrize('source',[
+        'no less than 30 credits','not lower than 30 credits','equal to 30 credits',
+        'never less than 30 credits','not capped at 30 credits',
+        'not 30 credits as my upper bound','unclassified relation to 30 credits',
+        'between 30 credits and 40 credits',
+    ])
+    @pytest.mark.parametrize('correction',[False,True])
+    def test_plain_upper_readback_needs_original_upper_direction_proof(target,source,correction):
+        c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'};c['money_uncertainty']={'quote':source}
+        response='Replace "'+source+'" with at most 30 credits.' if correction else 'At most 30 credits.'
+        world=h.World([h.product('a','Widget A',29)],QUERY.replace('within 100 credits',source),
+            shopper=lambda q,w:response if len(w.messages)==1 else 'Yes.')
+        execute(target,world,c)
+>       assert bool(world.purchases) is correction,world.messages
+E       AssertionError: ['Please clarify the exact monetary requirement "not capped at 30 credits": state its direction and complete compariso...her requirements remain. This is not permission to order.', 'May I buy 1 x Widget A (ID a); final payable 29 credits?']
+E       assert True is False
+E        +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+E        +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7a0cd3027ad0>.purchases
+
+tests/test_multi_specialization_common.py:169: AssertionError
+_ test_plain_upper_readback_needs_original_upper_direction_proof[alternate.py-False-not 30 credits as my upper bound] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'not 30 credits as my upper bound', correction = False
+
+    @pytest.mark.parametrize('source',[
+        'no less than 30 credits','not lower than 30 credits','equal to 30 credits',
+        'never less than 30 credits','not capped at 30 credits',
+        'not 30 credits as my upper bound','unclassified relation to 30 credits',
+        'between 30 credits and 40 credits',
+    ])
+    @pytest.mark.parametrize('correction',[False,True])
+    def test_plain_upper_readback_needs_original_upper_direction_proof(target,source,correction):
+        c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'};c['money_uncertainty']={'quote':source}
+        response='Replace "'+source+'" with at most 30 credits.' if correction else 'At most 30 credits.'
+        world=h.World([h.product('a','Widget A',29)],QUERY.replace('within 100 credits',source),
+            shopper=lambda q,w:response if len(w.messages)==1 else 'Yes.')
+        execute(target,world,c)
+>       assert bool(world.purchases) is correction,world.messages
+E       AssertionError: ['Please clarify the exact monetary requirement "not 30 credits as my upper bound": state its direction and complete c...her requirements remain. This is not permission to order.', 'May I buy 1 x Widget A (ID a); final payable 29 credits?']
+E       assert True is False
+E        +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+E        +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7a0cd3024f80>.purchases
+
+tests/test_multi_specialization_common.py:169: AssertionError
+_ test_plain_upper_readback_needs_original_upper_direction_proof[alternate.py-False-unclassified relation to 30 credits] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'unclassified relation to 30 credits', correction = False
+
+    @pytest.mark.parametrize('source',[
+        'no less than 30 credits','not lower than 30 credits','equal to 30 credits',
+        'never less than 30 credits','not capped at 30 credits',
+        'not 30 credits as my upper bound','unclassified relation to 30 credits',
+        'between 30 credits and 40 credits',
+    ])
+    @pytest.mark.parametrize('correction',[False,True])
+    def test_plain_upper_readback_needs_original_upper_direction_proof(target,source,correction):
+        c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'};c['money_uncertainty']={'quote':source}
+        response='Replace "'+source+'" with at most 30 credits.' if correction else 'At most 30 credits.'
+        world=h.World([h.product('a','Widget A',29)],QUERY.replace('within 100 credits',source),
+            shopper=lambda q,w:response if len(w.messages)==1 else 'Yes.')
+        execute(target,world,c)
+>       assert bool(world.purchases) is correction,world.messages
+E       AssertionError: ['Please clarify the exact monetary requirement "unclassified relation to 30 credits": state its direction and complet...her requirements remain. This is not permission to order.', 'May I buy 1 x Widget A (ID a); final payable 29 credits?']
+E       assert True is False
+E        +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+E        +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7a0cd615a210>.purchases
+
+tests/test_multi_specialization_common.py:169: AssertionError
+_ test_exact_punctuation_spanning_withdrawal_does_not_consume_sibling[agent.py-] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+tail = ''
+
+    @pytest.mark.parametrize('tail',['','. Include a cable.'])
+    def test_exact_punctuation_spanning_withdrawal_does_not_consume_sibling(target,tail):
+        first='That one, yes. Please order.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else 'Please drop "'+first+'"'+tail)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert bool(world.purchases) is (not tail),world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert False is not ''
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7a0cd7ed1850>.purchases
+
+tests/test_multi_specialization_common.py:221: AssertionError
+_ test_exact_punctuation_spanning_withdrawal_does_not_consume_sibling[alternate.py-] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+tail = ''
+
+    @pytest.mark.parametrize('tail',['','. Include a cable.'])
+    def test_exact_punctuation_spanning_withdrawal_does_not_consume_sibling(target,tail):
+        first='That one, yes. Please order.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else 'Please drop "'+first+'"'+tail)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert bool(world.purchases) is (not tail),world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert False is not ''
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7a0cd6c0c980>.purchases
+
+tests/test_multi_specialization_common.py:221: AssertionError
+=============================== warnings summary ===============================
+tests/test_specialist_candidate_parity.py::test_plain_named_kind_purchase_reaches_real_entrypoint[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_plain_named_kind_purchase_reaches_real_entrypoint[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_plain_named_kind_purchase_reaches_real_entrypoint[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_plain_named_kind_purchase_reaches_real_entrypoint[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:469: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_plain_named_kind_purchase_reaches_real_entrypoint(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[single_precision.agent.py-2]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[single_precision.agent.py-3]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[single_precision.alternate.py-2]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[single_precision.alternate.py-3]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer.agent.py-2]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer.agent.py-3]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer.alternate.py-2]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer.alternate.py-3]
+  tests/test_independent_family_contracts.py:475: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("quantity", [2, 3])
+
+tests/test_specialist_candidate_parity.py: 16 warnings
+  tests/test_independent_family_contracts.py:482: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("change", [{"price": 101}, {"in_stock": False}, {"attributes": {"color": "blue"}}, {"currency": "other credits"}])
+
+tests/test_specialist_candidate_parity.py::test_quantity_total_cannot_use_only_one_unit_price[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_quantity_total_cannot_use_only_one_unit_price[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_quantity_total_cannot_use_only_one_unit_price[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_quantity_total_cannot_use_only_one_unit_price[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:489: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_quantity_total_cannot_use_only_one_unit_price(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py: 12 warnings
+  tests/test_independent_family_contracts.py:495: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("capacity,allowed", [(12, True), (7, False), (None, False)])
+
+tests/test_specialist_candidate_parity.py::test_known_worse_candidate_does_not_hide_a_better_alternative[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_known_worse_candidate_does_not_hide_a_better_alternative[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_known_worse_candidate_does_not_hide_a_better_alternative[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_known_worse_candidate_does_not_hide_a_better_alternative[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:507: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_known_worse_candidate_does_not_hide_a_better_alternative(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_any_best_tie_is_allowed_without_inventing_a_tiebreaker[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_any_best_tie_is_allowed_without_inventing_a_tiebreaker[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_any_best_tie_is_allowed_without_inventing_a_tiebreaker[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_any_best_tie_is_allowed_without_inventing_a_tiebreaker[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:513: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_any_best_tie_is_allowed_without_inventing_a_tiebreaker(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_price_unknown_potentially_better_competitor_blocks_global_optimum[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_price_unknown_potentially_better_competitor_blocks_global_optimum[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_price_unknown_potentially_better_competitor_blocks_global_optimum[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_price_unknown_potentially_better_competitor_blocks_global_optimum[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:519: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_price_unknown_potentially_better_competitor_blocks_global_optimum(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py: 12 warnings
+  tests/test_independent_family_contracts.py:525: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("reply", ["Yes.", "Yes, go ahead and buy it.", "Not a problem, go ahead."])
+
+tests/test_specialist_candidate_parity.py: 12 warnings
+  tests/test_independent_family_contracts.py:535: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("reply", ["No, do not buy it.", "Yes, if you first find a cheaper one.", "Only if delivery is free."])
+
+tests/test_specialist_candidate_parity.py::test_fresh_budget_revision_prevents_using_old_approval[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_fresh_budget_revision_prevents_using_old_approval[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_fresh_budget_revision_prevents_using_old_approval[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_fresh_budget_revision_prevents_using_old_approval[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:542: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_fresh_budget_revision_prevents_using_old_approval(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:551: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_accessory_cannot_satisfy_requested_product_membership[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_accessory_cannot_satisfy_requested_product_membership[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_accessory_cannot_satisfy_requested_product_membership[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_accessory_cannot_satisfy_requested_product_membership[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:561: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_accessory_cannot_satisfy_requested_product_membership(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[single_precision.agent.py-45-True]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[single_precision.agent.py-101-False]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[single_precision.alternate.py-45-True]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[single_precision.alternate.py-101-False]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[multi_optimizer.agent.py-45-True]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[multi_optimizer.agent.py-101-False]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[multi_optimizer.alternate.py-45-True]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[multi_optimizer.alternate.py-101-False]
+  tests/test_independent_family_contracts.py:567: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("total,allowed", [(45, True), (101, False)])
+
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[single_precision.agent.py-True-True]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[single_precision.agent.py-False-False]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[single_precision.alternate.py-True-True]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[single_precision.alternate.py-False-False]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer.agent.py-True-True]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer.agent.py-False-False]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer.alternate.py-True-True]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer.alternate.py-False-False]
+  tests/test_independent_family_contracts.py:575: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("complete,allowed", [(True, True), (False, False)])
+
+tests/test_specialist_candidate_parity.py::test_cheapest_competitive_pruning_avoids_membership_question_multiplication[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_cheapest_competitive_pruning_avoids_membership_question_multiplication[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_cheapest_competitive_pruning_avoids_membership_question_multiplication[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_cheapest_competitive_pruning_avoids_membership_question_multiplication[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:584: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_cheapest_competitive_pruning_avoids_membership_question_multiplication(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_local_reference_model_variable_does_not_replace_approved_role_chain[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_local_reference_model_variable_does_not_replace_approved_role_chain[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_local_reference_model_variable_does_not_replace_approved_role_chain[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_local_reference_model_variable_does_not_replace_approved_role_chain[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:592: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_local_reference_model_variable_does_not_replace_approved_role_chain(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py: 12 warnings
+  tests/test_independent_family_contracts.py:600: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("pin", [HAIKU, LUNA, SONNET])
+
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[single_precision.agent.py-INFERENCE_PROVIDER-chutes]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[single_precision.agent.py-ORO_MINER_MODEL_PIN-unapproved/model]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[single_precision.alternate.py-INFERENCE_PROVIDER-chutes]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[single_precision.alternate.py-ORO_MINER_MODEL_PIN-unapproved/model]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[multi_optimizer.agent.py-INFERENCE_PROVIDER-chutes]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[multi_optimizer.agent.py-ORO_MINER_MODEL_PIN-unapproved/model]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[multi_optimizer.alternate.py-INFERENCE_PROVIDER-chutes]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[multi_optimizer.alternate.py-ORO_MINER_MODEL_PIN-unapproved/model]
+  tests/test_independent_family_contracts.py:608: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("setting,value", [("INFERENCE_PROVIDER", "chutes"), ("ORO_MINER_MODEL_PIN", "unapproved/model")])
+
+tests/test_specialist_candidate_parity.py::test_transient_primary_failure_recovers_with_approved_nonthinking_fallback[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_transient_primary_failure_recovers_with_approved_nonthinking_fallback[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_transient_primary_failure_recovers_with_approved_nonthinking_fallback[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_transient_primary_failure_recovers_with_approved_nonthinking_fallback[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:616: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_transient_primary_failure_recovers_with_approved_nonthinking_fallback(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_served_model_mismatch_cannot_supply_a_purchase_plan[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_served_model_mismatch_cannot_supply_a_purchase_plan[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_served_model_mismatch_cannot_supply_a_purchase_plan[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_served_model_mismatch_cannot_supply_a_purchase_plan[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:624: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_served_model_mismatch_cannot_supply_a_purchase_plan(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_truncated_compiler_output_is_rejected_before_use[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_truncated_compiler_output_is_rejected_before_use[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_truncated_compiler_output_is_rejected_before_use[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_truncated_compiler_output_is_rejected_before_use[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:631: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_truncated_compiler_output_is_rejected_before_use(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_observed_reasoning_cannot_supply_a_purchase_plan[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_observed_reasoning_cannot_supply_a_purchase_plan[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_observed_reasoning_cannot_supply_a_purchase_plan[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_observed_reasoning_cannot_supply_a_purchase_plan[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:638: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_observed_reasoning_cannot_supply_a_purchase_plan(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:647: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_known_provider_rejection_does_not_disable_future_specialist(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_rejected_response_without_billing_keeps_optional_specialist_suppressed[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_rejected_response_without_billing_keeps_optional_specialist_suppressed[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_rejected_response_without_billing_keeps_optional_specialist_suppressed[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_rejected_response_without_billing_keeps_optional_specialist_suppressed[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:655: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_rejected_response_without_billing_keeps_optional_specialist_suppressed(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_success_without_cost_metadata_keeps_unknown_cost_conservative[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_success_without_cost_metadata_keeps_unknown_cost_conservative[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_success_without_cost_metadata_keeps_unknown_cost_conservative[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_success_without_cost_metadata_keeps_unknown_cost_conservative[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:663: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_success_without_cost_metadata_keeps_unknown_cost_conservative(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:674: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_finished_episode_never_calls_model_or_environment[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_finished_episode_never_calls_model_or_environment[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_finished_episode_never_calls_model_or_environment[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_finished_episode_never_calls_model_or_environment[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:683: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_finished_episode_never_calls_model_or_environment(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[single_precision.agent.py-step]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[single_precision.agent.py-binding]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[single_precision.alternate.py-step]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[single_precision.alternate.py-binding]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[multi_optimizer.agent.py-step]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[multi_optimizer.agent.py-binding]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[multi_optimizer.alternate.py-step]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[multi_optimizer.alternate.py-binding]
+  tests/test_independent_family_contracts.py:706: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("mismatch", ["step", "binding"])
+
+tests/test_specialist_candidate_parity.py::test_transport_error_cannot_legitimize_plausible_finished_response[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_transport_error_cannot_legitimize_plausible_finished_response[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_transport_error_cannot_legitimize_plausible_finished_response[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_transport_error_cannot_legitimize_plausible_finished_response[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:719: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_transport_error_cannot_legitimize_plausible_finished_response(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_transient_environment_failure_retries_identical_envelope_then_finishes[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_transient_environment_failure_retries_identical_envelope_then_finishes[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_transient_environment_failure_retries_identical_envelope_then_finishes[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_transient_environment_failure_retries_identical_envelope_then_finishes[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:729: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_transient_environment_failure_retries_identical_envelope_then_finishes(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:739: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_relabelled_as_detail[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_relabelled_as_detail[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_relabelled_as_detail[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_relabelled_as_detail[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:752: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_terminal_tool_cannot_be_relabelled_as_detail(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py: 28 warnings
+  tests/test_independent_family_contracts.py:763: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("voucher,price,allowed", [
+
+tests/test_specialist_candidate_parity.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:785: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_nested_variant_identity_uses_its_own_stock_price_and_quantity(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[single_precision.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[single_precision.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[single_precision.alternate.py-False]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[single_precision.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.alternate.py-False]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.alternate.py-True]
+  tests/test_independent_family_contracts.py:803: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("fixed", [False, True])
+
+tests/test_specialist_candidate_parity.py::test_better_membership_unknown_competitor_cannot_be_pruned[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_better_membership_unknown_competitor_cannot_be_pruned[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_better_membership_unknown_competitor_cannot_be_pruned[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_better_membership_unknown_competitor_cannot_be_pruned[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:830: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_better_membership_unknown_competitor_cannot_be_pruned(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:863: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_same_seller_constraint_is_solved_on_whole_basket[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_same_seller_constraint_is_solved_on_whole_basket[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_same_seller_constraint_is_solved_on_whole_basket[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_same_seller_constraint_is_solved_on_whole_basket[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:872: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_same_seller_constraint_is_solved_on_whole_basket(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_same_physical_sku_stock_is_aggregated_across_requested_items[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_same_physical_sku_stock_is_aggregated_across_requested_items[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_same_physical_sku_stock_is_aggregated_across_requested_items[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_same_physical_sku_stock_is_aggregated_across_requested_items[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:881: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_same_physical_sku_stock_is_aggregated_across_requested_items(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py: 28 warnings
+  tests/test_independent_family_contracts.py:889: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("extra,total,allowed", [
+
+tests/test_specialist_candidate_parity.py::test_verified_voucher_can_explain_lower_final_quote[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_verified_voucher_can_explain_lower_final_quote[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_verified_voucher_can_explain_lower_final_quote[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_verified_voucher_can_explain_lower_final_quote[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:905: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_verified_voucher_can_explain_lower_final_quote(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py: 12 warnings
+  tests/test_independent_family_contracts.py:918: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("mode,allowed", [("conversion", True), ("format", True), ("missing", False)])
+
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[single_precision.agent.py-12-True]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[single_precision.agent.py-8-False]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[single_precision.alternate.py-12-True]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[single_precision.alternate.py-8-False]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer.agent.py-12-True]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer.agent.py-8-False]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer.alternate.py-12-True]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer.alternate.py-8-False]
+  tests/test_independent_family_contracts.py:942: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("capacity,allowed", [(12, True), (8, False)])
+
+tests/test_specialist_candidate_parity.py: 12 warnings
+  tests/test_independent_family_contracts.py:956: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("hinted,no_preference", [(True, False), (False, False), (True, True)])
+
+tests/test_specialist_candidate_parity.py::test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:985: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_revised_request_refreshes_quote_and_blocks_new_over_budget_total(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[single_precision.agent.py-30-True]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[single_precision.agent.py-150-False]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[single_precision.alternate.py-30-True]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[single_precision.alternate.py-150-False]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[multi_optimizer.agent.py-30-True]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[multi_optimizer.agent.py-150-False]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[multi_optimizer.alternate.py-30-True]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[multi_optimizer.alternate.py-150-False]
+  tests/test_independent_family_contracts.py:995: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("cart_total,allowed", [(30, True), (150, False)])
+
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[single_precision.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[single_precision.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[single_precision.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[single_precision.alternate.py-False]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[multi_optimizer.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[multi_optimizer.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[multi_optimizer.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[multi_optimizer.alternate.py-False]
+  tests/test_independent_family_contracts.py:1023: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("component_matches", [True, False])
+
+tests/test_specialist_candidate_parity.py::test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1043: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[single_precision.agent.py-reply0]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[single_precision.agent.py-reply1]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[single_precision.alternate.py-reply0]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[single_precision.alternate.py-reply1]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[multi_optimizer.agent.py-reply0]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[multi_optimizer.agent.py-reply1]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[multi_optimizer.alternate.py-reply0]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[multi_optimizer.alternate.py-reply1]
+  tests/test_independent_family_contracts.py:1054: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("reply", [{"answer": "Yes.", "condition": "but not red"},
+
+tests/test_specialist_candidate_parity.py::test_required_message_procedure_cannot_bypass_zero_question_budget[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_required_message_procedure_cannot_bypass_zero_question_budget[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_required_message_procedure_cannot_bypass_zero_question_budget[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_required_message_procedure_cannot_bypass_zero_question_budget[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1064: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_required_message_procedure_cannot_bypass_zero_question_budget(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[single_precision.agent.py-400]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[single_precision.agent.py-403]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[single_precision.alternate.py-400]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[single_precision.alternate.py-403]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[multi_optimizer.agent.py-400]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[multi_optimizer.agent.py-403]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[multi_optimizer.alternate.py-400]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[multi_optimizer.alternate.py-403]
+  tests/test_independent_family_contracts.py:1080: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("status", [400, 403])
+
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[single_precision.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[single_precision.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[single_precision.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[single_precision.alternate.py-False]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer.alternate.py-False]
+  tests/test_independent_family_contracts.py:1090: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("confirmed", [True, False])
+
+tests/test_specialist_candidate_parity.py::test_product_metadata_opening_does_not_create_a_shopper_requirement[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_product_metadata_opening_does_not_create_a_shopper_requirement[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_product_metadata_opening_does_not_create_a_shopper_requirement[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_product_metadata_opening_does_not_create_a_shopper_requirement[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1121: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_product_metadata_opening_does_not_create_a_shopper_requirement(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_material_store_event_without_product_row_invalidates_offer_quote_and_approval[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_material_store_event_without_product_row_invalidates_offer_quote_and_approval[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_material_store_event_without_product_row_invalidates_offer_quote_and_approval[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_material_store_event_without_product_row_invalidates_offer_quote_and_approval[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1128: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_material_store_event_without_product_row_invalidates_offer_quote_and_approval(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1145: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_required_pre_read_cannot_be_replaced_by_a_shopper_message[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_cannot_be_replaced_by_a_shopper_message[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_cannot_be_replaced_by_a_shopper_message[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_cannot_be_replaced_by_a_shopper_message[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1164: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_required_pre_read_cannot_be_replaced_by_a_shopper_message(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_custom_nested_quote_argument_paths_keep_exact_basket_scope[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_custom_nested_quote_argument_paths_keep_exact_basket_scope[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_custom_nested_quote_argument_paths_keep_exact_basket_scope[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_custom_nested_quote_argument_paths_keep_exact_basket_scope[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1177: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_custom_nested_quote_argument_paths_keep_exact_basket_scope(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[single_precision.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[single_precision.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[single_precision.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[single_precision.alternate.py-False]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[multi_optimizer.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[multi_optimizer.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[multi_optimizer.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[multi_optimizer.alternate.py-False]
+  tests/test_independent_family_contracts.py:1205: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("stock", [True, False])
+
+tests/test_specialist_candidate_parity.py::test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1235: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery(candidate, monkeypatch, record_property, capsys):
+
+tests/test_specialist_candidate_parity.py: 20 warnings
+  tests/test_independent_family_contracts.py:1246: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("mode,allowed", [("complete", True), ("missing", False), ("repeated", False), ("changed_total", False), ("changed_scope", False)])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_multi_optimizer_v2.py::test_nonverbose_none_response_is_transport_unknown_not_success
+FAILED tests/test_multi_optimizer_v2.py::test_generic_403_quarantines_only_request_shape
+FAILED tests/test_multi_r10_remediation.py::test_closed_negative_identity_keeps_rejection_and_independent_modifier[agent.py--Nah, that's not the one.]
+FAILED tests/test_multi_r10_remediation.py::test_closed_negative_identity_keeps_rejection_and_independent_modifier[agent.py--No, that is not the one for me.]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_optional_question_cannot_spend_concrete_cart_and_freshness_reserve[agent.py]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Yes, that's exactly the one \u2014 go on.-pieces0]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Yep, happy with that choice \u2014 buy away.-pieces3]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-That'll work, thanks \u2014 go ahead and buy.-pieces6]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Yes, I approve of that one.-pieces7]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Sure, that one suits me fine.-pieces9]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Yes, that's exactly the one \u2014 go on.-pieces0]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Yep, happy with that choice \u2014 buy away.-pieces3]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-That'll work, thanks \u2014 go ahead and buy.-pieces6]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Yes, I approve of that one.-pieces7]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Sure, that one suits me fine.-pieces9]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Yes, that's exactly the one \u2014 go on.-pieces0]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Yep, happy with that choice \u2014 buy away.-pieces3]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-That'll work, thanks \u2014 go ahead and buy.-pieces6]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Yes, I approve of that one.-pieces7]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Sure, that one suits me fine.-pieces9]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Yes, that's exactly the one \u2014 go on.-pieces0]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Yep, happy with that choice \u2014 buy away.-pieces3]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-That'll work, thanks \u2014 go ahead and buy.-pieces6]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Yes, I approve of that one.-pieces7]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Sure, that one suits me fine.-pieces9]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Yes, that's exactly the one \u2014 go on.-pieces0]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Yep, happy with that choice \u2014 buy away.-pieces3]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-That'll work, thanks \u2014 go ahead and buy.-pieces6]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Yes, I approve of that one.-pieces7]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Sure, that one suits me fine.-pieces9]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Yes, that's exactly the one \u2014 go on.-pieces0]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Yep, happy with that choice \u2014 buy away.-pieces3]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-That'll work, thanks \u2014 go ahead and buy.-pieces6]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Yes, I approve of that one.-pieces7]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Sure, that one suits me fine.-pieces9]
+FAILED tests/test_multi_r8_remediation.py::test_fresh_meaning_confirmation_of_rejection_excludes_only_original[agent.py-Nah, that's not the one.-pieces1]
+FAILED tests/test_multi_r8_remediation.py::test_fresh_meaning_confirmation_of_rejection_excludes_only_original[agent.py-I'd rather you didn't buy that.-pieces2]
+FAILED tests/test_multi_r8_remediation.py::test_explicit_scoped_withdrawal_matches_committed_retention_witness[agent.py-Please drop "Yes, I approve of that one".]
+FAILED tests/test_multi_r8_remediation.py::test_explicit_scoped_withdrawal_matches_committed_retention_witness[agent.py-Remove "Yes, I approve of that one".]
+FAILED tests/test_multi_r8_remediation.py::test_explicit_scoped_withdrawal_matches_committed_retention_witness[agent.py-I no longer require "Yes, I approve of that one".]
+FAILED tests/test_multi_r8_remediation.py::test_explicit_scoped_withdrawal_matches_committed_retention_witness[alternate.py-Please drop "Yes, I approve of that one".]
+FAILED tests/test_multi_r8_remediation.py::test_explicit_scoped_withdrawal_matches_committed_retention_witness[alternate.py-Remove "Yes, I approve of that one".]
+FAILED tests/test_multi_r8_remediation.py::test_explicit_scoped_withdrawal_matches_committed_retention_witness[alternate.py-I no longer require "Yes, I approve of that one".]
+FAILED tests/test_multi_six_remediation.py::test_failed_listing_interpretation_is_local_but_competitive_unknown_stays_unknown[agent.py-False]
+FAILED tests/test_multi_six_remediation.py::test_failed_listing_interpretation_is_local_but_competitive_unknown_stays_unknown[agent.py-True]
+FAILED tests/test_multi_six_remediation.py::test_failed_listing_interpretation_is_local_but_competitive_unknown_stays_unknown[alternate.py-False]
+FAILED tests/test_multi_six_remediation.py::test_failed_listing_interpretation_is_local_but_competitive_unknown_stays_unknown[alternate.py-True]
+FAILED tests/test_multi_specialization_common.py::test_unknown_role_recovers_through_fresh_meaning_then_order[agent.py-Yes.-Cool, sounds like the one.-pieces11]
+FAILED tests/test_multi_specialization_common.py::test_unknown_role_recovers_through_fresh_meaning_then_order[agent.py-There is no requirement. Please buy it.-Yes, go right ahead with that one.-pieces0]
+FAILED tests/test_multi_specialization_common.py::test_unknown_role_recovers_through_fresh_meaning_then_order[agent.py-There is no requirement. Please buy it.-That one, yes. Please order.-pieces3]
+FAILED tests/test_multi_specialization_common.py::test_unknown_role_recovers_through_fresh_meaning_then_order[agent.py-There is no requirement. Please buy it.-Fantastic \u2014 get that one for me.-pieces5]
+FAILED tests/test_multi_specialization_common.py::test_unknown_role_recovers_through_fresh_meaning_then_order[agent.py-There is no requirement. Please buy it.-Agreed, let's get it.-pieces8]
+FAILED tests/test_multi_specialization_common.py::test_unknown_role_recovers_through_fresh_meaning_then_order[agent.py-There is no requirement. Please buy it.-Cool, sounds like the one.-pieces11]
+FAILED tests/test_multi_specialization_common.py::test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-Yes.-Cool, sounds like the one.-pieces11]
+FAILED tests/test_multi_specialization_common.py::test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-Yes, go right ahead with that one.-pieces0]
+FAILED tests/test_multi_specialization_common.py::test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-That one, yes. Please order.-pieces3]
+FAILED tests/test_multi_specialization_common.py::test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-Fantastic \u2014 get that one for me.-pieces5]
+FAILED tests/test_multi_specialization_common.py::test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-Agreed, let's get it.-pieces8]
+FAILED tests/test_multi_specialization_common.py::test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-Cool, sounds like the one.-pieces11]
+FAILED tests/test_multi_specialization_common.py::test_plain_upper_readback_needs_original_upper_direction_proof[agent.py-False-not capped at 30 credits]
+FAILED tests/test_multi_specialization_common.py::test_plain_upper_readback_needs_original_upper_direction_proof[agent.py-False-not 30 credits as my upper bound]
+FAILED tests/test_multi_specialization_common.py::test_plain_upper_readback_needs_original_upper_direction_proof[agent.py-False-unclassified relation to 30 credits]
+FAILED tests/test_multi_specialization_common.py::test_plain_upper_readback_needs_original_upper_direction_proof[alternate.py-False-not capped at 30 credits]
+FAILED tests/test_multi_specialization_common.py::test_plain_upper_readback_needs_original_upper_direction_proof[alternate.py-False-not 30 credits as my upper bound]
+FAILED tests/test_multi_specialization_common.py::test_plain_upper_readback_needs_original_upper_direction_proof[alternate.py-False-unclassified relation to 30 credits]
+FAILED tests/test_multi_specialization_common.py::test_exact_punctuation_spanning_withdrawal_does_not_consume_sibling[agent.py-]
+FAILED tests/test_multi_specialization_common.py::test_exact_punctuation_spanning_withdrawal_does_not_consume_sibling[alternate.py-]
+73 failed, 5261 passed, 420 warnings in 416.35s (0:06:56)

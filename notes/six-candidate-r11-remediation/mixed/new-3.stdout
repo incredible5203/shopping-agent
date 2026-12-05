@@ -1,0 +1,39 @@
+........................................................................ [ 80%]
+..............F..                                                        [100%]
+=================================== FAILURES ===================================
+_ test_x1_failed_read_is_bounded_and_exact_fresh_replacement_resolves_only_its_debt[False] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a9b50bf0ce0>
+always_bad = False
+
+    @pytest.mark.parametrize('always_bad',[False,True])
+    def test_x1_failed_read_is_bounded_and_exact_fresh_replacement_resolves_only_its_debt(monkeypatch,always_bad):
+        common,model,worlds=kevin_modules(monkeypatch)
+        class World(worlds.RealTF6World):
+            failed=False
+            def handle(self,name,args):
+                value=super().handle(name,args)
+                if name=='view' and args.get('product_id')=='h3' and (always_bad or not self.failed):
+                    self.failed=True;blob='x'
+                    for _ in range(45):blob={'n':blob}
+                    value['facts']['opaque']=blob
+                return value
+        module=common.load();world=World('normal')
+        common.run(module,world,model.IdealModel(world,'plain'))
+        state=module._captured[-1]
+        h3=[row for row in world.calls if row['name']=='view' and row['args']['product_id']=='h3']
+        assert len(h3)<=2,world.calls
+        if always_bad:
+            assert not world.orders and any(row.get('key')==('h3','') for row in state.pending.values()),state.pending
+>       else:assert world.orders==['h1-r'] and not any(row.get('kind')=='interpretation' for row in state.pending.values()),(world.calls,state.pending)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'BL22B headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': ...tem 1?'}}, ...], {'interpretation:4': {'kind': 'interpretation', 'material': True, 'key': ('h3', ''), 'step': 4, ...}})
+E       assert ([] == ['h1-r']
+E         
+E         Right contains one more item: 'h1-r'
+E         Use -v to get more diff)
+
+tests/test_mixed_r11_remediation.py:201: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_mixed_r11_remediation.py::test_x1_failed_read_is_bounded_and_exact_fresh_replacement_resolves_only_its_debt[False]
+1 failed, 88 passed in 11.98s

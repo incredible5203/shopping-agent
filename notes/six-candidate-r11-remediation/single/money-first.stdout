@@ -1,0 +1,77 @@
+FFFFFF
+=================================== FAILURES ===================================
+_ test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-99-100 credits is my limit] _
+tests/test_single_r10_remediation.py:70: in test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent
+    world, client, events = money_case(candidate, monkeypatch, source=source, price=price, strict=strict)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_r10_remediation.py:62: in money_case
+    client, events = run(module, monkeypatch, world, mutate, Proxy)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_six_remediation.py:46: in run
+    assert not any(e.get("error_class") in {"TypeError", "AttributeError", "IndexError"} for e in events)
+E   assert not True
+E    +  where True = any(<generator object run.<locals>.<genexpr> at 0x77493bdc6190>)
+_ test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-99-A maximum spend of 100 credits] _
+tests/test_single_r10_remediation.py:70: in test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent
+    world, client, events = money_case(candidate, monkeypatch, source=source, price=price, strict=strict)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_r10_remediation.py:62: in money_case
+    client, events = run(module, monkeypatch, world, mutate, Proxy)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_six_remediation.py:46: in run
+    assert not any(e.get("error_class") in {"TypeError", "AttributeError", "IndexError"} for e in events)
+E   assert not True
+E    +  where True = any(<generator object run.<locals>.<genexpr> at 0x77493bdc5490>)
+_ test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-99-A 100 credits ceiling] _
+tests/test_single_r10_remediation.py:70: in test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent
+    world, client, events = money_case(candidate, monkeypatch, source=source, price=price, strict=strict)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_r10_remediation.py:62: in money_case
+    client, events = run(module, monkeypatch, world, mutate, Proxy)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_six_remediation.py:46: in run
+    assert not any(e.get("error_class") in {"TypeError", "AttributeError", "IndexError"} for e in events)
+E   assert not True
+E    +  where True = any(<generator object run.<locals>.<genexpr> at 0x77493be7bc60>)
+_ test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-99-My budget is around 100 credits] _
+tests/test_single_r10_remediation.py:70: in test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent
+    world, client, events = money_case(candidate, monkeypatch, source=source, price=price, strict=strict)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_r10_remediation.py:62: in money_case
+    client, events = run(module, monkeypatch, world, mutate, Proxy)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_six_remediation.py:46: in run
+    assert not any(e.get("error_class") in {"TypeError", "AttributeError", "IndexError"} for e in events)
+E   assert not True
+E    +  where True = any(<generator object run.<locals>.<genexpr> at 0x77493c2ec2b0>)
+_ test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-100-100 credits is my limit] _
+tests/test_single_r10_remediation.py:70: in test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent
+    world, client, events = money_case(candidate, monkeypatch, source=source, price=price, strict=strict)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_r10_remediation.py:62: in money_case
+    client, events = run(module, monkeypatch, world, mutate, Proxy)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_six_remediation.py:46: in run
+    assert not any(e.get("error_class") in {"TypeError", "AttributeError", "IndexError"} for e in events)
+E   assert not True
+E    +  where True = any(<generator object run.<locals>.<genexpr> at 0x77493bdc7850>)
+_ test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-100-A maximum spend of 100 credits] _
+tests/test_single_r10_remediation.py:70: in test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent
+    world, client, events = money_case(candidate, monkeypatch, source=source, price=price, strict=strict)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_r10_remediation.py:62: in money_case
+    client, events = run(module, monkeypatch, world, mutate, Proxy)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_six_remediation.py:46: in run
+    assert not any(e.get("error_class") in {"TypeError", "AttributeError", "IndexError"} for e in events)
+E   assert not True
+E    +  where True = any(<generator object run.<locals>.<genexpr> at 0x77493bdc6740>)
+=========================== short test summary info ============================
+FAILED tests/test_single_r10_remediation.py::test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-99-100 credits is my limit]
+FAILED tests/test_single_r10_remediation.py::test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-99-A maximum spend of 100 credits]
+FAILED tests/test_single_r10_remediation.py::test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-99-A 100 credits ceiling]
+FAILED tests/test_single_r10_remediation.py::test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-99-My budget is around 100 credits]
+FAILED tests/test_single_r10_remediation.py::test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-100-100 credits is my limit]
+FAILED tests/test_single_r10_remediation.py::test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-100-A maximum spend of 100 credits]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 6 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+6 failed in 1.12s

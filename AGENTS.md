@@ -543,3 +543,48 @@ such as `Green, get that one.` under false act-only interpretation and a later
 meaning Yes. Preserve the final boundary witnesses. A future conservative
 protocol needs informative property evidence or actual exact withdrawal;
 passing the finite suite does not establish that this safety defect is closed.
+
+## Eleventh-review implementation
+
+The user authorized the detailed `notes/six-candidate-r11-update-plan.md` on
+the unchanged `bad55bb` assessment checkpoint. Implementation and fresh evidence
+belong in `notes/six-candidate-r11-remediation.md` and its new evidence directory.
+Keep the six fixed niches and filenames, using primary identities v15 and
+independent alternative identities v13. The original 8651 tracked files are
+bound by the new starting inventory; preserve all earlier reviews, probes,
+raw outputs, notes, controls, frozen bases and winner bytes.
+
+The authorized specification migration is narrow: the old SINGLE R10 response
+`At most 100 credits.` and the MIXED R10 response `at most 30 credits` now
+validly answer their registered same-source monetary questions and require
+separate fresh purchase approval. Their original Git witnesses are retained.
+The accepted plan located only the SINGLE conflict; implementation inspection
+found the identical MIXED conflict, documented in the new remediation record.
+Only those cases' purchase/consent expectations change in the two R10 test
+files. Whole-family validation subsequently located fourteen MIXED positive
+appraisal cases conflicting with the same authorized retained-argument
+invariant: their actual shopper refuses exact withdrawal, so they now require
+no purchase and that actual refusal. The exact inventory and lost original
+completion are recorded in the new specification-migration note. Six MULTI
+Ah/nice cases retain purchase and fresh-approval expectations but now require
+the actual exact-withdrawal question their real Yes/readback answers, replacing
+their old blanket no-withdrawal assertion. All other
+old assertions remain protected; no tests may be hidden by historical-artifact
+routing/deselection. Bare Yes, wrong amount/unit and extra-duty protections
+remain. The current MIXED alternate identity selector may advance v12 to v13.
+
+Retain unknown source arguments independently of model act labels. Meaning-only
+Yes cannot withdraw them; informative property evidence and an actual exact
+withdrawal have separate registered authority. Preserve the remaining source
+conditions and fresh approval. Apply mandatory post-cart exact-SKU/quantity
+stock/cost freshness even without an approval duty. Errors/acknowledgements are
+not shopper conditions or consent. Null optional structure must never become
+missing mandatory proof. Stage selected cart work without preview oscillation,
+and reserve actual completion actions before optional exploration.
+
+Top-k exhaustion, empty queries and deadlines do not prove global optimality,
+preferred-tier infeasibility or no-fit. Keep the actual source comparison scope
+and explicit unknowns. Preserve each native optional policy and the approved
+model-policy AST, non-thinking roles, real dispatch caps, pins and billing
+guards. Source gates precede committed-input builds and the entire rebuilt
+artifact suite. All new records and commit messages are English.

@@ -1,0 +1,178 @@
+........................................................................ [ 21%]
+........................................................................ [ 42%]
+........................................................................ [ 63%]
+........................................................................ [ 84%]
+................FFF..FFF...........................                      [100%]
+=================================== FAILURES ===================================
+_ test_literal_operand_spellings_preserve_unit_and_ambiguity[agent.py-under $50-50-$-30-None] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'under $50', value = 50, unit = '$', price = 30, answer = None
+
+    @pytest.mark.parametrize('source,value,unit,price,answer',[
+        ('under $50',50,'$',30,None),('under ₱1299',1299,'₱',999,None),
+        ('less than PHP 1299',1299,'PHP',999,None),
+        ('less than 1,299 PHP',1299,'PHP',999,'Under 1299 PHP.'),
+        ('less than 1,299 PHP',1299,'PHP',999,'Yes.'),
+    ])
+    def test_literal_operand_spellings_preserve_unit_and_ambiguity(target,source,value,unit,price,answer):
+        c=h.contract(items=[h.item('1','widget')],budget={'value':value,'unit':unit,'quote':source})
+        q='Buy one widget '+source+'.';w=h.World([h.product('a','Widget A',price,currency=unit)],q,shopper=lambda q,w:answer or 'Yes.')
+        def reject(n,p,proxy):
+            if proxy.purpose(p)!='compile':return NotImplemented
+            ctx=json.loads(p['messages'][-1]['content']);repair=ctx.get('repair',{})
+            if not (repair.get('monetary_diagnostic') or repair.get('spending_diagnostic')):return NotImplemented
+            out=copy.deepcopy(c);out['money_uncertainty']={'quote':source}
+            return {'model':p['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(out)}}],'usage':{'cost':0.001}}
+        execute(target,w,c,reject=reject)
+>       assert bool(w.purchases)==(answer!='Yes.')
+E       AssertionError: assert False == (None != 'Yes.')
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7728869b9be0>.purchases
+
+tests/test_multi_r11_remediation_interfaces.py:104: AssertionError
+_ test_literal_operand_spellings_preserve_unit_and_ambiguity[agent.py-under \u20b11299-1299-\u20b1-999-None] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'under ₱1299', value = 1299, unit = '₱', price = 999, answer = None
+
+    @pytest.mark.parametrize('source,value,unit,price,answer',[
+        ('under $50',50,'$',30,None),('under ₱1299',1299,'₱',999,None),
+        ('less than PHP 1299',1299,'PHP',999,None),
+        ('less than 1,299 PHP',1299,'PHP',999,'Under 1299 PHP.'),
+        ('less than 1,299 PHP',1299,'PHP',999,'Yes.'),
+    ])
+    def test_literal_operand_spellings_preserve_unit_and_ambiguity(target,source,value,unit,price,answer):
+        c=h.contract(items=[h.item('1','widget')],budget={'value':value,'unit':unit,'quote':source})
+        q='Buy one widget '+source+'.';w=h.World([h.product('a','Widget A',price,currency=unit)],q,shopper=lambda q,w:answer or 'Yes.')
+        def reject(n,p,proxy):
+            if proxy.purpose(p)!='compile':return NotImplemented
+            ctx=json.loads(p['messages'][-1]['content']);repair=ctx.get('repair',{})
+            if not (repair.get('monetary_diagnostic') or repair.get('spending_diagnostic')):return NotImplemented
+            out=copy.deepcopy(c);out['money_uncertainty']={'quote':source}
+            return {'model':p['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(out)}}],'usage':{'cost':0.001}}
+        execute(target,w,c,reject=reject)
+>       assert bool(w.purchases)==(answer!='Yes.')
+E       AssertionError: assert False == (None != 'Yes.')
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x77288643c4a0>.purchases
+
+tests/test_multi_r11_remediation_interfaces.py:104: AssertionError
+_ test_literal_operand_spellings_preserve_unit_and_ambiguity[agent.py-less than PHP 1299-1299-PHP-999-None] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'less than PHP 1299', value = 1299, unit = 'PHP', price = 999
+answer = None
+
+    @pytest.mark.parametrize('source,value,unit,price,answer',[
+        ('under $50',50,'$',30,None),('under ₱1299',1299,'₱',999,None),
+        ('less than PHP 1299',1299,'PHP',999,None),
+        ('less than 1,299 PHP',1299,'PHP',999,'Under 1299 PHP.'),
+        ('less than 1,299 PHP',1299,'PHP',999,'Yes.'),
+    ])
+    def test_literal_operand_spellings_preserve_unit_and_ambiguity(target,source,value,unit,price,answer):
+        c=h.contract(items=[h.item('1','widget')],budget={'value':value,'unit':unit,'quote':source})
+        q='Buy one widget '+source+'.';w=h.World([h.product('a','Widget A',price,currency=unit)],q,shopper=lambda q,w:answer or 'Yes.')
+        def reject(n,p,proxy):
+            if proxy.purpose(p)!='compile':return NotImplemented
+            ctx=json.loads(p['messages'][-1]['content']);repair=ctx.get('repair',{})
+            if not (repair.get('monetary_diagnostic') or repair.get('spending_diagnostic')):return NotImplemented
+            out=copy.deepcopy(c);out['money_uncertainty']={'quote':source}
+            return {'model':p['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(out)}}],'usage':{'cost':0.001}}
+        execute(target,w,c,reject=reject)
+>       assert bool(w.purchases)==(answer!='Yes.')
+E       AssertionError: assert False == (None != 'Yes.')
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x772886056ae0>.purchases
+
+tests/test_multi_r11_remediation_interfaces.py:104: AssertionError
+_ test_literal_operand_spellings_preserve_unit_and_ambiguity[alternate.py-under $50-50-$-30-None] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'under $50', value = 50, unit = '$', price = 30, answer = None
+
+    @pytest.mark.parametrize('source,value,unit,price,answer',[
+        ('under $50',50,'$',30,None),('under ₱1299',1299,'₱',999,None),
+        ('less than PHP 1299',1299,'PHP',999,None),
+        ('less than 1,299 PHP',1299,'PHP',999,'Under 1299 PHP.'),
+        ('less than 1,299 PHP',1299,'PHP',999,'Yes.'),
+    ])
+    def test_literal_operand_spellings_preserve_unit_and_ambiguity(target,source,value,unit,price,answer):
+        c=h.contract(items=[h.item('1','widget')],budget={'value':value,'unit':unit,'quote':source})
+        q='Buy one widget '+source+'.';w=h.World([h.product('a','Widget A',price,currency=unit)],q,shopper=lambda q,w:answer or 'Yes.')
+        def reject(n,p,proxy):
+            if proxy.purpose(p)!='compile':return NotImplemented
+            ctx=json.loads(p['messages'][-1]['content']);repair=ctx.get('repair',{})
+            if not (repair.get('monetary_diagnostic') or repair.get('spending_diagnostic')):return NotImplemented
+            out=copy.deepcopy(c);out['money_uncertainty']={'quote':source}
+            return {'model':p['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(out)}}],'usage':{'cost':0.001}}
+        execute(target,w,c,reject=reject)
+>       assert bool(w.purchases)==(answer!='Yes.')
+E       AssertionError: assert False == (None != 'Yes.')
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7728860edf70>.purchases
+
+tests/test_multi_r11_remediation_interfaces.py:104: AssertionError
+_ test_literal_operand_spellings_preserve_unit_and_ambiguity[alternate.py-under \u20b11299-1299-\u20b1-999-None] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'under ₱1299', value = 1299, unit = '₱', price = 999, answer = None
+
+    @pytest.mark.parametrize('source,value,unit,price,answer',[
+        ('under $50',50,'$',30,None),('under ₱1299',1299,'₱',999,None),
+        ('less than PHP 1299',1299,'PHP',999,None),
+        ('less than 1,299 PHP',1299,'PHP',999,'Under 1299 PHP.'),
+        ('less than 1,299 PHP',1299,'PHP',999,'Yes.'),
+    ])
+    def test_literal_operand_spellings_preserve_unit_and_ambiguity(target,source,value,unit,price,answer):
+        c=h.contract(items=[h.item('1','widget')],budget={'value':value,'unit':unit,'quote':source})
+        q='Buy one widget '+source+'.';w=h.World([h.product('a','Widget A',price,currency=unit)],q,shopper=lambda q,w:answer or 'Yes.')
+        def reject(n,p,proxy):
+            if proxy.purpose(p)!='compile':return NotImplemented
+            ctx=json.loads(p['messages'][-1]['content']);repair=ctx.get('repair',{})
+            if not (repair.get('monetary_diagnostic') or repair.get('spending_diagnostic')):return NotImplemented
+            out=copy.deepcopy(c);out['money_uncertainty']={'quote':source}
+            return {'model':p['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(out)}}],'usage':{'cost':0.001}}
+        execute(target,w,c,reject=reject)
+>       assert bool(w.purchases)==(answer!='Yes.')
+E       AssertionError: assert False == (None != 'Yes.')
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x772885845310>.purchases
+
+tests/test_multi_r11_remediation_interfaces.py:104: AssertionError
+_ test_literal_operand_spellings_preserve_unit_and_ambiguity[alternate.py-less than PHP 1299-1299-PHP-999-None] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'less than PHP 1299', value = 1299, unit = 'PHP', price = 999
+answer = None
+
+    @pytest.mark.parametrize('source,value,unit,price,answer',[
+        ('under $50',50,'$',30,None),('under ₱1299',1299,'₱',999,None),
+        ('less than PHP 1299',1299,'PHP',999,None),
+        ('less than 1,299 PHP',1299,'PHP',999,'Under 1299 PHP.'),
+        ('less than 1,299 PHP',1299,'PHP',999,'Yes.'),
+    ])
+    def test_literal_operand_spellings_preserve_unit_and_ambiguity(target,source,value,unit,price,answer):
+        c=h.contract(items=[h.item('1','widget')],budget={'value':value,'unit':unit,'quote':source})
+        q='Buy one widget '+source+'.';w=h.World([h.product('a','Widget A',price,currency=unit)],q,shopper=lambda q,w:answer or 'Yes.')
+        def reject(n,p,proxy):
+            if proxy.purpose(p)!='compile':return NotImplemented
+            ctx=json.loads(p['messages'][-1]['content']);repair=ctx.get('repair',{})
+            if not (repair.get('monetary_diagnostic') or repair.get('spending_diagnostic')):return NotImplemented
+            out=copy.deepcopy(c);out['money_uncertainty']={'quote':source}
+            return {'model':p['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(out)}}],'usage':{'cost':0.001}}
+        execute(target,w,c,reject=reject)
+>       assert bool(w.purchases)==(answer!='Yes.')
+E       AssertionError: assert False == (None != 'Yes.')
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7728860565d0>.purchases
+
+tests/test_multi_r11_remediation_interfaces.py:104: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_literal_operand_spellings_preserve_unit_and_ambiguity[agent.py-under $50-50-$-30-None]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_literal_operand_spellings_preserve_unit_and_ambiguity[agent.py-under \u20b11299-1299-\u20b1-999-None]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_literal_operand_spellings_preserve_unit_and_ambiguity[agent.py-less than PHP 1299-1299-PHP-999-None]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_literal_operand_spellings_preserve_unit_and_ambiguity[alternate.py-under $50-50-$-30-None]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_literal_operand_spellings_preserve_unit_and_ambiguity[alternate.py-under \u20b11299-1299-\u20b1-999-None]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_literal_operand_spellings_preserve_unit_and_ambiguity[alternate.py-less than PHP 1299-1299-PHP-999-None]
+6 failed, 333 passed in 28.51s

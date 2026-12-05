@@ -88,8 +88,8 @@ def test_fixed_fake_complete_and_invalid_repair_records_make_no_environment_call
 @pytest.mark.parametrize("response", ["Yes.", "At most 100 credits.", 'Replace "100 credits is my limit" with At most 101 credits.', 'Replace "100 credits is my limit" with At most 100 tokens.', 'Replace "100 credits is my limit" with At most 100 credits. Include a spare cable.'])
 def test_diagnostic_money_recovery_cannot_invent_direction_amount_unit_or_own_new_duty(candidate, monkeypatch, response):
     world, _, _ = money_case(candidate, monkeypatch, response=response)
-    assert not world.purchases
-    assert world.reply_count == 1
+    assert bool(world.purchases) is (response == "At most 100 credits.")
+    assert world.reply_count == (2 if response == "At most 100 credits." else 1)
 
 
 @pytest.mark.parametrize("mode", ["uncovered", "approval_reserve"])

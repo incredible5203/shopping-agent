@@ -108,7 +108,7 @@ def test_ordinary_compiled_limit_enters_native_verification_before_consent(filen
 
 @pytest.mark.parametrize('filename,name',PAIRS)
 @pytest.mark.parametrize('answer,price',[
-    ('at most 30 credits',29), # no withdrawal of the unknown source relation
+    ('at most 30 credits',29), # registered same-source relation; consent remains separate
     ('Yes.',29),
     ('Replace "30 credits is my limit" with "under 30 credits"',30),
     ('Replace "30 credits is my limit" with "at most 30 CREDITS"',29),
@@ -119,7 +119,9 @@ def test_ordinary_compiled_limit_enters_native_verification_before_consent(filen
 ])
 def test_native_money_debt_cannot_default_direction_unit_or_relax_plan_restriction(filename,name,answer,price,monkeypatch):
     world,questions,state=money_episode(filename,name,monkeypatch,answer,price=price,claim=False,phrase='30 credits is my limit',cap=30)
-    assert not world.bought,(world.calls,questions)
+    assert bool(world.bought) is (answer=='at most 30 credits'),(world.calls,questions)
+    if world.bought:
+        assert len(questions)==2 and questions[-1][0].startswith('May I buy'),questions
     assert questions and not questions[0][0].startswith('May I buy'),questions
 
 

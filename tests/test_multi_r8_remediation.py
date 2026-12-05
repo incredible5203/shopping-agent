@@ -34,9 +34,15 @@ def test_published_assent_direct_or_registered_meaning_recovery(target,first,pie
     assert len(world.messages)<=3
     if len(world.messages)>1:
         assert len(world.messages)==3
-        assert 'meaning' in world.messages[1].lower()
         assert world.messages[-1].startswith('May I buy')
-        assert not any('withdraw' in q.lower() for q in world.messages)
+        if first=='Ah, nice — yes, buy it.':
+            # R11 asks actual scoped withdrawal; these scripted answers grant
+            # that authority. They still cannot grant purchase permission.
+            assert first in world.messages[1] and 'withdraw' in world.messages[1].lower()
+            assert any(scope in world.messages[1] for scope in ('unresolved additional selection arguments','exact unresolved selection cells'))
+        else:
+            assert 'meaning' in world.messages[1].lower()
+            assert not any('withdraw' in q.lower() for q in world.messages)
 
 ALL_CONDITIONS=[(f'r{n}-{i}',s,p) for n,c in CORPORA+[(14,H)] for i,(s,p) in enumerate(c['CONDITION'])]
 @pytest.mark.parametrize('case,first,pieces',ALL_CONDITIONS)

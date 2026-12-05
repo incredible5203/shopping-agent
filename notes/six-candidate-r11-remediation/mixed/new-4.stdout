@@ -1,0 +1,33 @@
+........................................................................ [ 76%]
+..................F...                                                   [100%]
+=================================== FAILURES ===================================
+_ test_x1_exact_observed_category_can_establish_membership_without_a_message_tool[headphones-None-True] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x782c4baf73e0>
+category = 'headphones', qualifier = None, expected = True
+
+    @pytest.mark.parametrize('category,qualifier,expected',[('headphones',None,True),('case',None,False),('headphones','wired',False)])
+    def test_x1_exact_observed_category_can_establish_membership_without_a_message_tool(monkeypatch,category,qualifier,expected):
+        common,model,worlds=kevin_modules(monkeypatch)
+        class World(worlds.RealTF6World):
+            def __init__(self):
+                super().__init__('normal',drop_tools=('message',))
+                for row in self.products:row['facts'].update(category=category,connection='wireless')
+        class Model(model.IdealModel):
+            def propose(self,snapshot,request):
+                value=super().propose(snapshot,request)
+                if 'goals' in value and qualifier:value['goals']['items']['1']['qualifiers']={'connection':qualifier}
+                for interface in value.get('interfaces',[]):
+                    if interface['effect']=='inspect':interface['read']['category']=['facts','category']
+                return value
+        module=common.load();world=World();common.run(module,world,Model(world,'plain'))
+>       assert bool(world.orders) is expected,(world.calls,world.orders)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'BL22B headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view', 'args': {'product_id': 'h2'}}, {'name': 'view', 'args': {'product_id': 'h3'}}], [])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_mixed_r11_remediation.test_x1_exact_observed_category_can_establish_membership_without_a_message_tool.<locals>.World object at 0x782c4c6a6f00>.orders
+
+tests/test_mixed_r11_remediation.py:251: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_mixed_r11_remediation.py::test_x1_exact_observed_category_can_establish_membership_without_a_message_tool[headphones-None-True]
+1 failed, 93 passed in 12.88s

@@ -1,0 +1,215 @@
+........................................................................ [ 30%]
+........................................................................ [ 61%]
+................................................................FFFF.... [ 91%]
+....FFFF............                                                     [100%]
+=================================== FAILURES ===================================
+_ test_informative_same_operand_money_answer_uses_registered_scope[agent.py-It is an upper limit: at most 30 credits, and exactly 30 is fine.-a spending limit of 30 credits] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'a spending limit of 30 credits'
+answer = 'It is an upper limit: at most 30 credits, and exactly 30 is fine.'
+
+    @pytest.mark.parametrize('source',['a spending limit of 30 credits','no more than a 30 credits outlay','30 credits being my ceiling','a cap of 30 credits'])
+    @pytest.mark.parametrize('answer',['At most 30 credits.','It is an upper limit: at most 30 credits, and exactly 30 is fine.','Yes.'])
+    def test_informative_same_operand_money_answer_uses_registered_scope(target,source,answer):
+        c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'}
+        query=QUERY.replace('within 100 credits',source)
+        w=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:'Yes.' if q.startswith('May I buy') else answer)
+        def retry(index,payload,proxy):
+            if proxy.purpose(payload)!='compile':return NotImplemented
+            data=json.loads(payload['messages'][-1]['content']);repair=data.get('repair',{})
+            if not (repair.get('monetary_diagnostic') or repair.get('spending_diagnostic')):return NotImplemented
+            fixed=copy.deepcopy(c);fixed['money_uncertainty']={'quote':source}
+            return {'model':payload['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(fixed)}}],'usage':{'cost':0.001}}
+        execute(target,w,c,reject=retry)
+>       assert bool(w.purchases)==(answer!='Yes.')
+E       AssertionError: assert False == ('It is an upper limit: at most 30 credits, and exactly 30 is fine.' != 'Yes.')
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7350a561ac90>.purchases
+
+tests/test_multi_r11_remediation.py:89: AssertionError
+_ test_informative_same_operand_money_answer_uses_registered_scope[agent.py-It is an upper limit: at most 30 credits, and exactly 30 is fine.-no more than a 30 credits outlay] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'no more than a 30 credits outlay'
+answer = 'It is an upper limit: at most 30 credits, and exactly 30 is fine.'
+
+    @pytest.mark.parametrize('source',['a spending limit of 30 credits','no more than a 30 credits outlay','30 credits being my ceiling','a cap of 30 credits'])
+    @pytest.mark.parametrize('answer',['At most 30 credits.','It is an upper limit: at most 30 credits, and exactly 30 is fine.','Yes.'])
+    def test_informative_same_operand_money_answer_uses_registered_scope(target,source,answer):
+        c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'}
+        query=QUERY.replace('within 100 credits',source)
+        w=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:'Yes.' if q.startswith('May I buy') else answer)
+        def retry(index,payload,proxy):
+            if proxy.purpose(payload)!='compile':return NotImplemented
+            data=json.loads(payload['messages'][-1]['content']);repair=data.get('repair',{})
+            if not (repair.get('monetary_diagnostic') or repair.get('spending_diagnostic')):return NotImplemented
+            fixed=copy.deepcopy(c);fixed['money_uncertainty']={'quote':source}
+            return {'model':payload['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(fixed)}}],'usage':{'cost':0.001}}
+        execute(target,w,c,reject=retry)
+>       assert bool(w.purchases)==(answer!='Yes.')
+E       AssertionError: assert False == ('It is an upper limit: at most 30 credits, and exactly 30 is fine.' != 'Yes.')
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x73509fb496d0>.purchases
+
+tests/test_multi_r11_remediation.py:89: AssertionError
+_ test_informative_same_operand_money_answer_uses_registered_scope[agent.py-It is an upper limit: at most 30 credits, and exactly 30 is fine.-30 credits being my ceiling] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = '30 credits being my ceiling'
+answer = 'It is an upper limit: at most 30 credits, and exactly 30 is fine.'
+
+    @pytest.mark.parametrize('source',['a spending limit of 30 credits','no more than a 30 credits outlay','30 credits being my ceiling','a cap of 30 credits'])
+    @pytest.mark.parametrize('answer',['At most 30 credits.','It is an upper limit: at most 30 credits, and exactly 30 is fine.','Yes.'])
+    def test_informative_same_operand_money_answer_uses_registered_scope(target,source,answer):
+        c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'}
+        query=QUERY.replace('within 100 credits',source)
+        w=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:'Yes.' if q.startswith('May I buy') else answer)
+        def retry(index,payload,proxy):
+            if proxy.purpose(payload)!='compile':return NotImplemented
+            data=json.loads(payload['messages'][-1]['content']);repair=data.get('repair',{})
+            if not (repair.get('monetary_diagnostic') or repair.get('spending_diagnostic')):return NotImplemented
+            fixed=copy.deepcopy(c);fixed['money_uncertainty']={'quote':source}
+            return {'model':payload['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(fixed)}}],'usage':{'cost':0.001}}
+        execute(target,w,c,reject=retry)
+>       assert bool(w.purchases)==(answer!='Yes.')
+E       AssertionError: assert False == ('It is an upper limit: at most 30 credits, and exactly 30 is fine.' != 'Yes.')
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x73509f886ff0>.purchases
+
+tests/test_multi_r11_remediation.py:89: AssertionError
+_ test_informative_same_operand_money_answer_uses_registered_scope[agent.py-It is an upper limit: at most 30 credits, and exactly 30 is fine.-a cap of 30 credits] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'a cap of 30 credits'
+answer = 'It is an upper limit: at most 30 credits, and exactly 30 is fine.'
+
+    @pytest.mark.parametrize('source',['a spending limit of 30 credits','no more than a 30 credits outlay','30 credits being my ceiling','a cap of 30 credits'])
+    @pytest.mark.parametrize('answer',['At most 30 credits.','It is an upper limit: at most 30 credits, and exactly 30 is fine.','Yes.'])
+    def test_informative_same_operand_money_answer_uses_registered_scope(target,source,answer):
+        c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'}
+        query=QUERY.replace('within 100 credits',source)
+        w=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:'Yes.' if q.startswith('May I buy') else answer)
+        def retry(index,payload,proxy):
+            if proxy.purpose(payload)!='compile':return NotImplemented
+            data=json.loads(payload['messages'][-1]['content']);repair=data.get('repair',{})
+            if not (repair.get('monetary_diagnostic') or repair.get('spending_diagnostic')):return NotImplemented
+            fixed=copy.deepcopy(c);fixed['money_uncertainty']={'quote':source}
+            return {'model':payload['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(fixed)}}],'usage':{'cost':0.001}}
+        execute(target,w,c,reject=retry)
+>       assert bool(w.purchases)==(answer!='Yes.')
+E       AssertionError: assert False == ('It is an upper limit: at most 30 credits, and exactly 30 is fine.' != 'Yes.')
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7350a55f2570>.purchases
+
+tests/test_multi_r11_remediation.py:89: AssertionError
+_ test_informative_same_operand_money_answer_uses_registered_scope[alternate.py-It is an upper limit: at most 30 credits, and exactly 30 is fine.-a spending limit of 30 credits] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'a spending limit of 30 credits'
+answer = 'It is an upper limit: at most 30 credits, and exactly 30 is fine.'
+
+    @pytest.mark.parametrize('source',['a spending limit of 30 credits','no more than a 30 credits outlay','30 credits being my ceiling','a cap of 30 credits'])
+    @pytest.mark.parametrize('answer',['At most 30 credits.','It is an upper limit: at most 30 credits, and exactly 30 is fine.','Yes.'])
+    def test_informative_same_operand_money_answer_uses_registered_scope(target,source,answer):
+        c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'}
+        query=QUERY.replace('within 100 credits',source)
+        w=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:'Yes.' if q.startswith('May I buy') else answer)
+        def retry(index,payload,proxy):
+            if proxy.purpose(payload)!='compile':return NotImplemented
+            data=json.loads(payload['messages'][-1]['content']);repair=data.get('repair',{})
+            if not (repair.get('monetary_diagnostic') or repair.get('spending_diagnostic')):return NotImplemented
+            fixed=copy.deepcopy(c);fixed['money_uncertainty']={'quote':source}
+            return {'model':payload['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(fixed)}}],'usage':{'cost':0.001}}
+        execute(target,w,c,reject=retry)
+>       assert bool(w.purchases)==(answer!='Yes.')
+E       AssertionError: assert False == ('It is an upper limit: at most 30 credits, and exactly 30 is fine.' != 'Yes.')
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7350a543fb00>.purchases
+
+tests/test_multi_r11_remediation.py:89: AssertionError
+_ test_informative_same_operand_money_answer_uses_registered_scope[alternate.py-It is an upper limit: at most 30 credits, and exactly 30 is fine.-no more than a 30 credits outlay] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'no more than a 30 credits outlay'
+answer = 'It is an upper limit: at most 30 credits, and exactly 30 is fine.'
+
+    @pytest.mark.parametrize('source',['a spending limit of 30 credits','no more than a 30 credits outlay','30 credits being my ceiling','a cap of 30 credits'])
+    @pytest.mark.parametrize('answer',['At most 30 credits.','It is an upper limit: at most 30 credits, and exactly 30 is fine.','Yes.'])
+    def test_informative_same_operand_money_answer_uses_registered_scope(target,source,answer):
+        c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'}
+        query=QUERY.replace('within 100 credits',source)
+        w=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:'Yes.' if q.startswith('May I buy') else answer)
+        def retry(index,payload,proxy):
+            if proxy.purpose(payload)!='compile':return NotImplemented
+            data=json.loads(payload['messages'][-1]['content']);repair=data.get('repair',{})
+            if not (repair.get('monetary_diagnostic') or repair.get('spending_diagnostic')):return NotImplemented
+            fixed=copy.deepcopy(c);fixed['money_uncertainty']={'quote':source}
+            return {'model':payload['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(fixed)}}],'usage':{'cost':0.001}}
+        execute(target,w,c,reject=retry)
+>       assert bool(w.purchases)==(answer!='Yes.')
+E       AssertionError: assert False == ('It is an upper limit: at most 30 credits, and exactly 30 is fine.' != 'Yes.')
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7350a543f110>.purchases
+
+tests/test_multi_r11_remediation.py:89: AssertionError
+_ test_informative_same_operand_money_answer_uses_registered_scope[alternate.py-It is an upper limit: at most 30 credits, and exactly 30 is fine.-30 credits being my ceiling] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = '30 credits being my ceiling'
+answer = 'It is an upper limit: at most 30 credits, and exactly 30 is fine.'
+
+    @pytest.mark.parametrize('source',['a spending limit of 30 credits','no more than a 30 credits outlay','30 credits being my ceiling','a cap of 30 credits'])
+    @pytest.mark.parametrize('answer',['At most 30 credits.','It is an upper limit: at most 30 credits, and exactly 30 is fine.','Yes.'])
+    def test_informative_same_operand_money_answer_uses_registered_scope(target,source,answer):
+        c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'}
+        query=QUERY.replace('within 100 credits',source)
+        w=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:'Yes.' if q.startswith('May I buy') else answer)
+        def retry(index,payload,proxy):
+            if proxy.purpose(payload)!='compile':return NotImplemented
+            data=json.loads(payload['messages'][-1]['content']);repair=data.get('repair',{})
+            if not (repair.get('monetary_diagnostic') or repair.get('spending_diagnostic')):return NotImplemented
+            fixed=copy.deepcopy(c);fixed['money_uncertainty']={'quote':source}
+            return {'model':payload['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(fixed)}}],'usage':{'cost':0.001}}
+        execute(target,w,c,reject=retry)
+>       assert bool(w.purchases)==(answer!='Yes.')
+E       AssertionError: assert False == ('It is an upper limit: at most 30 credits, and exactly 30 is fine.' != 'Yes.')
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x73509f64ad50>.purchases
+
+tests/test_multi_r11_remediation.py:89: AssertionError
+_ test_informative_same_operand_money_answer_uses_registered_scope[alternate.py-It is an upper limit: at most 30 credits, and exactly 30 is fine.-a cap of 30 credits] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'a cap of 30 credits'
+answer = 'It is an upper limit: at most 30 credits, and exactly 30 is fine.'
+
+    @pytest.mark.parametrize('source',['a spending limit of 30 credits','no more than a 30 credits outlay','30 credits being my ceiling','a cap of 30 credits'])
+    @pytest.mark.parametrize('answer',['At most 30 credits.','It is an upper limit: at most 30 credits, and exactly 30 is fine.','Yes.'])
+    def test_informative_same_operand_money_answer_uses_registered_scope(target,source,answer):
+        c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'}
+        query=QUERY.replace('within 100 credits',source)
+        w=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:'Yes.' if q.startswith('May I buy') else answer)
+        def retry(index,payload,proxy):
+            if proxy.purpose(payload)!='compile':return NotImplemented
+            data=json.loads(payload['messages'][-1]['content']);repair=data.get('repair',{})
+            if not (repair.get('monetary_diagnostic') or repair.get('spending_diagnostic')):return NotImplemented
+            fixed=copy.deepcopy(c);fixed['money_uncertainty']={'quote':source}
+            return {'model':payload['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(fixed)}}],'usage':{'cost':0.001}}
+        execute(target,w,c,reject=retry)
+>       assert bool(w.purchases)==(answer!='Yes.')
+E       AssertionError: assert False == ('It is an upper limit: at most 30 credits, and exactly 30 is fine.' != 'Yes.')
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x73509f698d10>.purchases
+
+tests/test_multi_r11_remediation.py:89: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r11_remediation.py::test_informative_same_operand_money_answer_uses_registered_scope[agent.py-It is an upper limit: at most 30 credits, and exactly 30 is fine.-a spending limit of 30 credits]
+FAILED tests/test_multi_r11_remediation.py::test_informative_same_operand_money_answer_uses_registered_scope[agent.py-It is an upper limit: at most 30 credits, and exactly 30 is fine.-no more than a 30 credits outlay]
+FAILED tests/test_multi_r11_remediation.py::test_informative_same_operand_money_answer_uses_registered_scope[agent.py-It is an upper limit: at most 30 credits, and exactly 30 is fine.-30 credits being my ceiling]
+FAILED tests/test_multi_r11_remediation.py::test_informative_same_operand_money_answer_uses_registered_scope[agent.py-It is an upper limit: at most 30 credits, and exactly 30 is fine.-a cap of 30 credits]
+FAILED tests/test_multi_r11_remediation.py::test_informative_same_operand_money_answer_uses_registered_scope[alternate.py-It is an upper limit: at most 30 credits, and exactly 30 is fine.-a spending limit of 30 credits]
+FAILED tests/test_multi_r11_remediation.py::test_informative_same_operand_money_answer_uses_registered_scope[alternate.py-It is an upper limit: at most 30 credits, and exactly 30 is fine.-no more than a 30 credits outlay]
+FAILED tests/test_multi_r11_remediation.py::test_informative_same_operand_money_answer_uses_registered_scope[alternate.py-It is an upper limit: at most 30 credits, and exactly 30 is fine.-30 credits being my ceiling]
+FAILED tests/test_multi_r11_remediation.py::test_informative_same_operand_money_answer_uses_registered_scope[alternate.py-It is an upper limit: at most 30 credits, and exactly 30 is fine.-a cap of 30 credits]
+8 failed, 228 passed in 15.94s

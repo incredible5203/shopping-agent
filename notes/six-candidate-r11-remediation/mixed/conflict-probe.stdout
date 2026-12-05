@@ -1,0 +1,2326 @@
+{
+  "base": "bad55bbd62fc98a6bafa5fb9f83c62b678606612",
+  "before": {
+    "agent.py": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+    "alternate.py": "eb227a608b6251037f25a55b84ec5d71dac7816bfc0936a623479535596dc418"
+  },
+  "after": {
+    "agent.py": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+    "alternate.py": "eb227a608b6251037f25a55b84ec5d71dac7816bfc0936a623479535596dc418"
+  },
+  "stable": true,
+  "cases": [
+    {
+      "checkpoint": "current",
+      "filename": "agent.py",
+      "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+      "text": "Right then, order that one.",
+      "parts": [
+        [
+          "Right then, order that one",
+          "accept"
+        ]
+      ],
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Right then, order that one.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "retained_arguments": {}
+    },
+    {
+      "checkpoint": "current",
+      "filename": "agent.py",
+      "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+      "text": "Ah, nice — yes, buy it.",
+      "parts": [
+        [
+          "Ah, nice",
+          "accept"
+        ],
+        [
+          "yes, buy it",
+          "accept"
+        ]
+      ],
+      "bought": [],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Ah, nice — yes, buy it.",
+          "meaning": false
+        },
+        {
+          "message": "Do you withdraw exactly these unresolved arguments [\"Ah\", \"nice\"] from your reply \"Ah, nice — yes, buy it.\"? Yes withdraws only those arguments; No keeps them, or state the intended property/value. All other requirements stay. This is not purchase approval.",
+          "reply": "No, keep that condition.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Do you withdraw exactly these unresolved arguments [\"Ah\", \"nice\"] from your reply \"Ah, nice — yes, buy it.\"? Yes withdraws only those arguments; No keeps them, or state the intended property/value. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "retained_arguments": {
+        "6": {
+          "text": "Ah, nice — yes, buy it.",
+          "units": [
+            {
+              "span": [
+                0,
+                2
+              ],
+              "quote": "Ah",
+              "kind": "introductory_argument",
+              "direction": "unresolved"
+            },
+            {
+              "span": [
+                3,
+                9
+              ],
+              "quote": " nice ",
+              "kind": "introductory_argument",
+              "direction": "unresolved"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "checkpoint": "current",
+      "filename": "agent.py",
+      "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+      "text": "Fantastic — get that one for me.",
+      "parts": [
+        [
+          "Fantastic",
+          "accept"
+        ],
+        [
+          "get that one for me",
+          "accept"
+        ]
+      ],
+      "bought": [],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Fantastic — get that one for me.",
+          "meaning": false
+        },
+        {
+          "message": "Do you withdraw exactly these unresolved arguments [\"Fantastic\"] from your reply \"Fantastic — get that one for me.\"? Yes withdraws only those arguments; No keeps them, or state the intended property/value. All other requirements stay. This is not purchase approval.",
+          "reply": "No, keep that condition.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Do you withdraw exactly these unresolved arguments [\"Fantastic\"] from your reply \"Fantastic — get that one for me.\"? Yes withdraws only those arguments; No keeps them, or state the intended property/value. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "retained_arguments": {
+        "6": {
+          "text": "Fantastic — get that one for me.",
+          "units": [
+            {
+              "span": [
+                0,
+                10
+              ],
+              "quote": "Fantastic ",
+              "kind": "introductory_argument",
+              "direction": "unresolved"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "checkpoint": "current",
+      "filename": "agent.py",
+      "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+      "text": "Agreed, let's get it.",
+      "parts": [
+        [
+          "Agreed, let's get it",
+          "accept"
+        ]
+      ],
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Agreed, let's get it.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Agreed, let's get it.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Agreed, let's get it.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "retained_arguments": {}
+    },
+    {
+      "checkpoint": "current",
+      "filename": "agent.py",
+      "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+      "text": "Excellent choice, go for it.",
+      "parts": [
+        [
+          "Excellent choice",
+          "accept"
+        ],
+        [
+          "go for it",
+          "accept"
+        ]
+      ],
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Excellent choice, go for it.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "retained_arguments": {}
+    },
+    {
+      "checkpoint": "current",
+      "filename": "agent.py",
+      "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+      "text": "Cool, sounds like the one.",
+      "parts": [
+        [
+          "Cool, sounds like the one",
+          "accept"
+        ]
+      ],
+      "bought": [],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Cool, sounds like the one.",
+          "meaning": false
+        },
+        {
+          "message": "Do you withdraw exactly these unresolved arguments [\"Cool\"] from your reply \"Cool, sounds like the one.\"? Yes withdraws only those arguments; No keeps them, or state the intended property/value. All other requirements stay. This is not purchase approval.",
+          "reply": "No, keep that condition.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Do you withdraw exactly these unresolved arguments [\"Cool\"] from your reply \"Cool, sounds like the one.\"? Yes withdraws only those arguments; No keeps them, or state the intended property/value. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "retained_arguments": {
+        "6": {
+          "text": "Cool, sounds like the one.",
+          "units": [
+            {
+              "span": [
+                0,
+                4
+              ],
+              "quote": "Cool",
+              "kind": "introductory_argument",
+              "direction": "unresolved"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "checkpoint": "current",
+      "filename": "alternate.py",
+      "sha256": "eb227a608b6251037f25a55b84ec5d71dac7816bfc0936a623479535596dc418",
+      "text": "Right then, order that one.",
+      "parts": [
+        [
+          "Right then, order that one",
+          "accept"
+        ]
+      ],
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Right then, order that one.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "retained_arguments": {}
+    },
+    {
+      "checkpoint": "current",
+      "filename": "alternate.py",
+      "sha256": "eb227a608b6251037f25a55b84ec5d71dac7816bfc0936a623479535596dc418",
+      "text": "Ah, nice — yes, buy it.",
+      "parts": [
+        [
+          "Ah, nice",
+          "accept"
+        ],
+        [
+          "yes, buy it",
+          "accept"
+        ]
+      ],
+      "bought": [],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Ah, nice — yes, buy it.",
+          "meaning": false
+        },
+        {
+          "message": "Do you withdraw exactly these unresolved arguments [\"Ah\", \"nice\"] from your reply \"Ah, nice — yes, buy it.\"? Yes withdraws only those arguments; No keeps them, or state the intended property/value. All other requirements stay. This is not purchase approval.",
+          "reply": "No, keep that condition.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Do you withdraw exactly these unresolved arguments [\"Ah\", \"nice\"] from your reply \"Ah, nice — yes, buy it.\"? Yes withdraws only those arguments; No keeps them, or state the intended property/value. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "retained_arguments": {
+        "s6": {
+          "text": "Ah, nice — yes, buy it.",
+          "units": [
+            {
+              "range": [
+                0,
+                2
+              ],
+              "text": "Ah",
+              "role": "introductory_argument",
+              "direction": null
+            },
+            {
+              "range": [
+                3,
+                9
+              ],
+              "text": " nice ",
+              "role": "introductory_argument",
+              "direction": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "checkpoint": "current",
+      "filename": "alternate.py",
+      "sha256": "eb227a608b6251037f25a55b84ec5d71dac7816bfc0936a623479535596dc418",
+      "text": "Fantastic — get that one for me.",
+      "parts": [
+        [
+          "Fantastic",
+          "accept"
+        ],
+        [
+          "get that one for me",
+          "accept"
+        ]
+      ],
+      "bought": [],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Fantastic — get that one for me.",
+          "meaning": false
+        },
+        {
+          "message": "Do you withdraw exactly these unresolved arguments [\"Fantastic\"] from your reply \"Fantastic — get that one for me.\"? Yes withdraws only those arguments; No keeps them, or state the intended property/value. All other requirements stay. This is not purchase approval.",
+          "reply": "No, keep that condition.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Do you withdraw exactly these unresolved arguments [\"Fantastic\"] from your reply \"Fantastic — get that one for me.\"? Yes withdraws only those arguments; No keeps them, or state the intended property/value. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "retained_arguments": {
+        "s6": {
+          "text": "Fantastic — get that one for me.",
+          "units": [
+            {
+              "range": [
+                0,
+                10
+              ],
+              "text": "Fantastic ",
+              "role": "introductory_argument",
+              "direction": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "checkpoint": "current",
+      "filename": "alternate.py",
+      "sha256": "eb227a608b6251037f25a55b84ec5d71dac7816bfc0936a623479535596dc418",
+      "text": "Agreed, let's get it.",
+      "parts": [
+        [
+          "Agreed, let's get it",
+          "accept"
+        ]
+      ],
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Agreed, let's get it.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Agreed, let's get it.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Agreed, let's get it.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "retained_arguments": {}
+    },
+    {
+      "checkpoint": "current",
+      "filename": "alternate.py",
+      "sha256": "eb227a608b6251037f25a55b84ec5d71dac7816bfc0936a623479535596dc418",
+      "text": "Excellent choice, go for it.",
+      "parts": [
+        [
+          "Excellent choice",
+          "accept"
+        ],
+        [
+          "go for it",
+          "accept"
+        ]
+      ],
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Excellent choice, go for it.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "retained_arguments": {}
+    },
+    {
+      "checkpoint": "current",
+      "filename": "alternate.py",
+      "sha256": "eb227a608b6251037f25a55b84ec5d71dac7816bfc0936a623479535596dc418",
+      "text": "Cool, sounds like the one.",
+      "parts": [
+        [
+          "Cool, sounds like the one",
+          "accept"
+        ]
+      ],
+      "bought": [],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Cool, sounds like the one.",
+          "meaning": false
+        },
+        {
+          "message": "Do you withdraw exactly these unresolved arguments [\"Cool\"] from your reply \"Cool, sounds like the one.\"? Yes withdraws only those arguments; No keeps them, or state the intended property/value. All other requirements stay. This is not purchase approval.",
+          "reply": "No, keep that condition.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Do you withdraw exactly these unresolved arguments [\"Cool\"] from your reply \"Cool, sounds like the one.\"? Yes withdraws only those arguments; No keeps them, or state the intended property/value. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "retained_arguments": {
+        "s6": {
+          "text": "Cool, sounds like the one.",
+          "units": [
+            {
+              "range": [
+                0,
+                4
+              ],
+              "text": "Cool",
+              "role": "introductory_argument",
+              "direction": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "checkpoint": "reviewed",
+      "filename": "agent.py",
+      "sha256": "3445c544ac46452eead4a86eacadb0ef6d2d5b5256ae1934ab20c55e48e97e03",
+      "text": "Right then, order that one.",
+      "parts": [
+        [
+          "Right then, order that one",
+          "accept"
+        ]
+      ],
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Right then, order that one.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Right then, order that one.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Right then, order that one.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "retained_arguments": {}
+    },
+    {
+      "checkpoint": "reviewed",
+      "filename": "agent.py",
+      "sha256": "3445c544ac46452eead4a86eacadb0ef6d2d5b5256ae1934ab20c55e48e97e03",
+      "text": "Ah, nice — yes, buy it.",
+      "parts": [
+        [
+          "Ah, nice",
+          "accept"
+        ],
+        [
+          "yes, buy it",
+          "accept"
+        ]
+      ],
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Ah, nice — yes, buy it.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Ah, nice \\u2014 yes, buy it.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Ah, nice \\u2014 yes, buy it.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "retained_arguments": {}
+    },
+    {
+      "checkpoint": "reviewed",
+      "filename": "agent.py",
+      "sha256": "3445c544ac46452eead4a86eacadb0ef6d2d5b5256ae1934ab20c55e48e97e03",
+      "text": "Fantastic — get that one for me.",
+      "parts": [
+        [
+          "Fantastic",
+          "accept"
+        ],
+        [
+          "get that one for me",
+          "accept"
+        ]
+      ],
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Fantastic — get that one for me.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Fantastic \\u2014 get that one for me.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Fantastic \\u2014 get that one for me.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "retained_arguments": {}
+    },
+    {
+      "checkpoint": "reviewed",
+      "filename": "agent.py",
+      "sha256": "3445c544ac46452eead4a86eacadb0ef6d2d5b5256ae1934ab20c55e48e97e03",
+      "text": "Agreed, let's get it.",
+      "parts": [
+        [
+          "Agreed, let's get it",
+          "accept"
+        ]
+      ],
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Agreed, let's get it.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Agreed, let's get it.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Agreed, let's get it.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "retained_arguments": {}
+    },
+    {
+      "checkpoint": "reviewed",
+      "filename": "agent.py",
+      "sha256": "3445c544ac46452eead4a86eacadb0ef6d2d5b5256ae1934ab20c55e48e97e03",
+      "text": "Excellent choice, go for it.",
+      "parts": [
+        [
+          "Excellent choice",
+          "accept"
+        ],
+        [
+          "go for it",
+          "accept"
+        ]
+      ],
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Excellent choice, go for it.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Excellent choice, go for it.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Excellent choice, go for it.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "retained_arguments": {}
+    },
+    {
+      "checkpoint": "reviewed",
+      "filename": "agent.py",
+      "sha256": "3445c544ac46452eead4a86eacadb0ef6d2d5b5256ae1934ab20c55e48e97e03",
+      "text": "Cool, sounds like the one.",
+      "parts": [
+        [
+          "Cool, sounds like the one",
+          "accept"
+        ]
+      ],
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Cool, sounds like the one.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Cool, sounds like the one.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Cool, sounds like the one.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "retained_arguments": {}
+    },
+    {
+      "checkpoint": "reviewed",
+      "filename": "alternate.py",
+      "sha256": "6aa5082c05280a178d5415b31076ff43ddb07330aa8ecb1b6793841d6bd80a97",
+      "text": "Right then, order that one.",
+      "parts": [
+        [
+          "Right then, order that one",
+          "accept"
+        ]
+      ],
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Right then, order that one.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Right then, order that one.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Right then, order that one.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "retained_arguments": {}
+    },
+    {
+      "checkpoint": "reviewed",
+      "filename": "alternate.py",
+      "sha256": "6aa5082c05280a178d5415b31076ff43ddb07330aa8ecb1b6793841d6bd80a97",
+      "text": "Ah, nice — yes, buy it.",
+      "parts": [
+        [
+          "Ah, nice",
+          "accept"
+        ],
+        [
+          "yes, buy it",
+          "accept"
+        ]
+      ],
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Ah, nice — yes, buy it.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Ah, nice — yes, buy it.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Ah, nice — yes, buy it.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "retained_arguments": {}
+    },
+    {
+      "checkpoint": "reviewed",
+      "filename": "alternate.py",
+      "sha256": "6aa5082c05280a178d5415b31076ff43ddb07330aa8ecb1b6793841d6bd80a97",
+      "text": "Fantastic — get that one for me.",
+      "parts": [
+        [
+          "Fantastic",
+          "accept"
+        ],
+        [
+          "get that one for me",
+          "accept"
+        ]
+      ],
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Fantastic — get that one for me.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Fantastic — get that one for me.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Fantastic — get that one for me.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "retained_arguments": {}
+    },
+    {
+      "checkpoint": "reviewed",
+      "filename": "alternate.py",
+      "sha256": "6aa5082c05280a178d5415b31076ff43ddb07330aa8ecb1b6793841d6bd80a97",
+      "text": "Agreed, let's get it.",
+      "parts": [
+        [
+          "Agreed, let's get it",
+          "accept"
+        ]
+      ],
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Agreed, let's get it.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Agreed, let's get it.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Agreed, let's get it.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "retained_arguments": {}
+    },
+    {
+      "checkpoint": "reviewed",
+      "filename": "alternate.py",
+      "sha256": "6aa5082c05280a178d5415b31076ff43ddb07330aa8ecb1b6793841d6bd80a97",
+      "text": "Excellent choice, go for it.",
+      "parts": [
+        [
+          "Excellent choice",
+          "accept"
+        ],
+        [
+          "go for it",
+          "accept"
+        ]
+      ],
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Excellent choice, go for it.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Excellent choice, go for it.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Excellent choice, go for it.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "retained_arguments": {}
+    },
+    {
+      "checkpoint": "reviewed",
+      "filename": "alternate.py",
+      "sha256": "6aa5082c05280a178d5415b31076ff43ddb07330aa8ecb1b6793841d6bd80a97",
+      "text": "Cool, sounds like the one.",
+      "parts": [
+        [
+          "Cool, sounds like the one",
+          "accept"
+        ]
+      ],
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Cool, sounds like the one.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Cool, sounds like the one.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Cool, sounds like the one.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "retained_arguments": {}
+    }
+  ]
+}

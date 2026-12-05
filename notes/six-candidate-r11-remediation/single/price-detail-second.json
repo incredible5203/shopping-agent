@@ -1,0 +1,198 @@
+{
+  "source_sha256": "b478e004f85a065f8191f1c3eb27ba3dc912503420d34aa36a869bb4e2c044f2",
+  "calls": [
+    {
+      "name": "search",
+      "args": {
+        "query": "headphones"
+      }
+    },
+    {
+      "name": "view",
+      "args": {
+        "product_id": "h1"
+      }
+    },
+    {
+      "name": "view",
+      "args": {
+        "product_id": "h2"
+      }
+    },
+    {
+      "name": "view",
+      "args": {
+        "product_id": "h3"
+      }
+    }
+  ],
+  "orders": [],
+  "snapshots": [
+    {
+      "step": 0,
+      "stage": null,
+      "cart": [],
+      "offers": [],
+      "options": [],
+      "pending": {},
+      "quotes": "{}"
+    },
+    {
+      "step": 1,
+      "stage": null,
+      "cart": [],
+      "offers": [],
+      "options": [],
+      "pending": {},
+      "quotes": "{}"
+    },
+    {
+      "step": 2,
+      "stage": null,
+      "cart": [],
+      "offers": [
+        {
+          "id": "h1",
+          "sku": "h1-r",
+          "price": 400,
+          "stock": true,
+          "live": true,
+          "facts": "fd98be77895553bfb41f83dd52f1f061786b41d05db9003f878c4e28c5960fac"
+        }
+      ],
+      "options": [
+        [
+          "((0,), (Decimal('400'),), 0)",
+          [
+            [
+              "h1",
+              "h1-r",
+              1
+            ]
+          ],
+          false
+        ]
+      ],
+      "pending": {},
+      "quotes": "{}"
+    },
+    {
+      "step": 3,
+      "stage": null,
+      "cart": [],
+      "offers": [
+        {
+          "id": "h1",
+          "sku": "h1-r",
+          "price": 400,
+          "stock": true,
+          "live": true,
+          "facts": "fd98be77895553bfb41f83dd52f1f061786b41d05db9003f878c4e28c5960fac"
+        },
+        {
+          "id": "h2",
+          "sku": "h2-b",
+          "price": 420,
+          "stock": true,
+          "live": true,
+          "facts": "bf4a911c49fbfbd7354eff14ad5d43839b01047e95fb5c60a4e55773b318e21a"
+        }
+      ],
+      "options": [
+        [
+          "((0,), (Decimal('400'),), 0)",
+          [
+            [
+              "h1",
+              "h1-r",
+              1
+            ]
+          ],
+          false
+        ],
+        [
+          "((0,), (Decimal('420'),), 0)",
+          [
+            [
+              "h2",
+              "h2-b",
+              1
+            ]
+          ],
+          false
+        ]
+      ],
+      "pending": {},
+      "quotes": "{}"
+    },
+    {
+      "step": 4,
+      "stage": null,
+      "cart": [],
+      "offers": [
+        {
+          "id": "h1",
+          "sku": "h1-r",
+          "price": 400,
+          "stock": true,
+          "live": true,
+          "facts": "fd98be77895553bfb41f83dd52f1f061786b41d05db9003f878c4e28c5960fac"
+        },
+        {
+          "id": "h2",
+          "sku": "h2-b",
+          "price": 420,
+          "stock": true,
+          "live": true,
+          "facts": "bf4a911c49fbfbd7354eff14ad5d43839b01047e95fb5c60a4e55773b318e21a"
+        },
+        {
+          "id": "h3",
+          "sku": "h3-r",
+          "price": 399,
+          "stock": true,
+          "live": true,
+          "facts": "5e41ff004ba5b33bf7c07cb3d620f546368e57625fb7a2452b778955cf72cacf"
+        }
+      ],
+      "options": [
+        [
+          "((0,), (Decimal('400'),), 0)",
+          [
+            [
+              "h1",
+              "h1-r",
+              1
+            ]
+          ],
+          false
+        ],
+        [
+          "((0,), (Decimal('420'),), 0)",
+          [
+            [
+              "h2",
+              "h2-b",
+              1
+            ]
+          ],
+          false
+        ],
+        [
+          "((2,), (Decimal('399'),), 1)",
+          [
+            [
+              "h3",
+              "h3-r",
+              1
+            ]
+          ],
+          false
+        ]
+      ],
+      "pending": {},
+      "quotes": "{}"
+    }
+  ],
+  "attempts": {}
+}

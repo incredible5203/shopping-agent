@@ -1,0 +1,37 @@
+FFFF
+=================================== FAILURES ===================================
+_ test_s0_decisive_proof_economy_has_native_target_benefit_and_adverse_controls[numeric_failure] _
+tests/test_single_specialization_policy.py:259: in test_s0_decisive_proof_economy_has_native_target_benefit_and_adverse_controls
+    assert bool(baseline["purchases"]) == bool(trial["purchases"]), (baseline, trial)
+E   AssertionError: ({'case': 'numeric_failure', 'family': 'S0', 'source_sha256': '081a1f482143b497d04256953fb60671a5cb97fe3e804ee7ab7dadc...e widget with capacity at least 10 within 100 credits. Ask for approval before buying. Use at most 4 questions.', ...})
+E   assert True == False
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}])
+E    +  and   False = bool([])
+_ test_s0_decisive_proof_economy_has_native_target_benefit_and_adverse_controls[renamed_numeric] _
+tests/test_single_specialization_policy.py:259: in test_s0_decisive_proof_economy_has_native_target_benefit_and_adverse_controls
+    assert bool(baseline["purchases"]) == bool(trial["purchases"]), (baseline, trial)
+E   AssertionError: ({'case': 'renamed_numeric', 'family': 'S0', 'source_sha256': '081a1f482143b497d04256953fb60671a5cb97fe3e804ee7ab7dadc...t with runtime measure at least 10 within 100 credits. Ask for approval before buying. Use at most 4 questions.', ...})
+E   assert True == False
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}])
+E    +  and   False = bool([])
+_ test_s0_decisive_proof_economy_has_native_target_benefit_and_adverse_controls[exact_failure] _
+tests/test_single_specialization_policy.py:259: in test_s0_decisive_proof_economy_has_native_target_benefit_and_adverse_controls
+    assert bool(baseline["purchases"]) == bool(trial["purchases"]), (baseline, trial)
+E   AssertionError: ({'case': 'exact_failure', 'family': 'S0', 'source_sha256': '081a1f482143b497d04256953fb60671a5cb97fe3e804ee7ab7dadc94...9cc', 'query': 'Buy one red widget within 100 credits. Ask for approval before buying. Use at most 4 questions.', ...})
+E   assert True == False
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}])
+E    +  and   False = bool([])
+_ test_s0_decisive_proof_economy_has_native_target_benefit_and_adverse_controls[all_pass] _
+tests/test_single_specialization_policy.py:259: in test_s0_decisive_proof_economy_has_native_target_benefit_and_adverse_controls
+    assert bool(baseline["purchases"]) == bool(trial["purchases"]), (baseline, trial)
+E   AssertionError: ({'case': 'all_pass', 'family': 'S0', 'source_sha256': '081a1f482143b497d04256953fb60671a5cb97fe3e804ee7ab7dadc948aa34...e widget with capacity at least 10 within 100 credits. Ask for approval before buying. Use at most 4 questions.', ...})
+E   assert True == False
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +  and   False = bool([])
+=========================== short test summary info ============================
+FAILED tests/test_single_specialization_policy.py::test_s0_decisive_proof_economy_has_native_target_benefit_and_adverse_controls[numeric_failure]
+FAILED tests/test_single_specialization_policy.py::test_s0_decisive_proof_economy_has_native_target_benefit_and_adverse_controls[renamed_numeric]
+FAILED tests/test_single_specialization_policy.py::test_s0_decisive_proof_economy_has_native_target_benefit_and_adverse_controls[exact_failure]
+FAILED tests/test_single_specialization_policy.py::test_s0_decisive_proof_economy_has_native_target_benefit_and_adverse_controls[all_pass]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 4 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+4 failed in 0.99s

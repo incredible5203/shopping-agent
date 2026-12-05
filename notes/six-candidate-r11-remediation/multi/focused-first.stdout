@@ -1,0 +1,66 @@
+........................................................................ [  9%]
+........................................................................ [ 18%]
+........................................................................ [ 27%]
+........................................................................ [ 36%]
+....................................FF.................................. [ 46%]
+........................................................................ [ 55%]
+........................................................................ [ 64%]
+........................................................................ [ 73%]
+........................................................................ [ 82%]
+........................................................................ [ 92%]
+.............................................................            [100%]
+=================================== FAILURES ===================================
+_ test_optional_question_cannot_spend_concrete_cart_and_freshness_reserve[agent.py] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+
+    def test_optional_question_cannot_spend_concrete_cart_and_freshness_reserve(target):
+        base=Path(__file__).resolve().parents[1]/'notes/review-evidence/kevin-probes/r11-7a65782/M1'
+        def module(name,path):
+            spec=importlib.util.spec_from_file_location(name,path);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);return mod
+        harness=module('multi_r11_tf_harness',base/'harness.py')
+        fixture=module('multi_r11_tf_contract',base/'tf6_contract.py')
+        model=h.load(target);policy=harness.policy('TF6-recovery-200000.json')
+        query=policy['query']+' Ask for my approval before ordering.'
+        contract=fixture.tf6_contract()
+        contract['duties']=[{'key':'approve','kind':'approval','quote':'Ask for my approval before ordering','action':{'tool':'message','args':{'content':'May I order?'}},'depends_on':[],'repeat_on_change':True}]
+        world=harness.TFWorld(policy,fixture.TF6_PRODUCTS,query=query,max_steps=11,replies=['Yes.'])
+        def brain(purpose,ctx,req):
+            if purpose=='compile':return copy.deepcopy(contract)
+            if purpose=='relate':return harness.ideal_relate(ctx)
+            return {'reply':{'answer':'yes','quote':ctx['reply']},'revisions':[],'unresolved':[],'clauses':[]}
+        harness.run(model,world,brain)
+>       assert world.finished and [o['sku'] for o in world.orders]==['s-red']
+E       assert (False)
+E        +  where False = <multi_r11_tf_harness.TFWorld object at 0x72e02a010140>.finished
+
+tests/test_multi_r11_remediation_interfaces.py:188: AssertionError
+_ test_optional_question_cannot_spend_concrete_cart_and_freshness_reserve[alternate.py] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+
+    def test_optional_question_cannot_spend_concrete_cart_and_freshness_reserve(target):
+        base=Path(__file__).resolve().parents[1]/'notes/review-evidence/kevin-probes/r11-7a65782/M1'
+        def module(name,path):
+            spec=importlib.util.spec_from_file_location(name,path);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);return mod
+        harness=module('multi_r11_tf_harness',base/'harness.py')
+        fixture=module('multi_r11_tf_contract',base/'tf6_contract.py')
+        model=h.load(target);policy=harness.policy('TF6-recovery-200000.json')
+        query=policy['query']+' Ask for my approval before ordering.'
+        contract=fixture.tf6_contract()
+        contract['duties']=[{'key':'approve','kind':'approval','quote':'Ask for my approval before ordering','action':{'tool':'message','args':{'content':'May I order?'}},'depends_on':[],'repeat_on_change':True}]
+        world=harness.TFWorld(policy,fixture.TF6_PRODUCTS,query=query,max_steps=11,replies=['Yes.'])
+        def brain(purpose,ctx,req):
+            if purpose=='compile':return copy.deepcopy(contract)
+            if purpose=='relate':return harness.ideal_relate(ctx)
+            return {'reply':{'answer':'yes','quote':ctx['reply']},'revisions':[],'unresolved':[],'clauses':[]}
+        harness.run(model,world,brain)
+>       assert world.finished and [o['sku'] for o in world.orders]==['s-red']
+E       assert (False)
+E        +  where False = <multi_r11_tf_harness.TFWorld object at 0x72e02a051b80>.finished
+
+tests/test_multi_r11_remediation_interfaces.py:188: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_optional_question_cannot_spend_concrete_cart_and_freshness_reserve[agent.py]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_optional_question_cannot_spend_concrete_cart_and_freshness_reserve[alternate.py]
+2 failed, 779 passed in 64.25s (0:01:04)

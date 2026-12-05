@@ -1,0 +1,22 @@
+........................................................................ [ 13%]
+........................................................................ [ 27%]
+..............F......................................................... [ 41%]
+........................................................................ [ 55%]
+........................................................................ [ 69%]
+........................................................................ [ 83%]
+........................................................................ [ 96%]
+................                                                         [100%]
+=================================== FAILURES ===================================
+_ test_failed_evidence_blocks_only_its_actual_remaining_dependencies[alternate-selected] _
+tests/test_single_r11_remediation.py:235: in test_failed_evidence_blocks_only_its_actual_remaining_dependencies
+    assert bool(world.purchases) is (mode == 'irrelevant'), (mode, world.calls, events)
+E   AssertionError: ('selected', [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': ...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v13', 'step': 1, ...}, ...])
+E   assert True is ('selected' == 'irrelevant'
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}])
+E    +    where [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7e99d8c948f0>.purchases
+E     
+E     - irrelevant
+E     + selected)
+=========================== short test summary info ============================
+FAILED tests/test_single_r11_remediation.py::test_failed_evidence_blocks_only_its_actual_remaining_dependencies[alternate-selected]
+1 failed, 519 passed in 44.75s

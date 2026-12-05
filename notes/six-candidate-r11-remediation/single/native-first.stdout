@@ -1,0 +1,22 @@
+..................F.F................................................... [ 21%]
+........................................................................ [ 43%]
+........................................................................ [ 65%]
+........................................................................ [ 87%]
+..........................................                               [100%]
+=================================== FAILURES ===================================
+_ test_absent_or_schema_impossible_optional_discovery_does_not_stop_purchase[primary-True-False] _
+tests/test_single_r11_remediation.py:80: in test_absent_or_schema_impossible_optional_discovery_does_not_stop_purchase
+    assert world.orders and world.orders[-1]['sku'] == 'h1-r', (world.calls, events)
+E   AssertionError: ([], [{'event': 'context_budget', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, {'event': 'compil...tage': 'compile', ...}, {'event': 'inference', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E   assert ([])
+E    +  where [] = <r3_tf6_world.RecordedTF6World object at 0x7370a794baa0>.orders
+_ test_absent_or_schema_impossible_optional_discovery_does_not_stop_purchase[alternate-True-False] _
+tests/test_single_r11_remediation.py:80: in test_absent_or_schema_impossible_optional_discovery_does_not_stop_purchase
+    assert world.orders and world.orders[-1]['sku'] == 'h1-r', (world.calls, events)
+E   AssertionError: ([], [{'event': 'inference', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v13', ...: 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v13', 'step': 0, ...}])
+E   assert ([])
+E    +  where [] = <r3_tf6_world.RecordedTF6World object at 0x7370a7957380>.orders
+=========================== short test summary info ============================
+FAILED tests/test_single_r11_remediation.py::test_absent_or_schema_impossible_optional_discovery_does_not_stop_purchase[primary-True-False]
+FAILED tests/test_single_r11_remediation.py::test_absent_or_schema_impossible_optional_discovery_does_not_stop_purchase[alternate-True-False]
+2 failed, 328 passed in 27.08s

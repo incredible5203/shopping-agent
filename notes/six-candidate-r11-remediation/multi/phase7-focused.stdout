@@ -1,0 +1,243 @@
+.....F...........F...........F...........F...........F...........F...... [ 59%]
+.................F..F....................F..F.....                       [100%]
+=================================== FAILURES ===================================
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Ah, nice \u2014 yes, buy it.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Ah, nice — yes, buy it.'
+pieces = [('Ah, nice', 'answer'), ('yes, buy it', 'answer')], mode = 'binary'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+        assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+        assert len(world.messages)<=3
+        if len(world.messages)>1:
+            assert len(world.messages)==3
+            assert 'meaning' in world.messages[1].lower()
+            assert world.messages[-1].startswith('May I buy')
+>           assert not any('withdraw' in q.lower() for q in world.messages)
+E           assert not True
+E            +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x748e4cb35a40>)
+
+tests/test_multi_r8_remediation.py:39: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Ah, nice \u2014 yes, buy it.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Ah, nice — yes, buy it.'
+pieces = [('Ah, nice', 'answer'), ('yes, buy it', 'answer')], mode = 'natural'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Ah, nice \u2014 yes, buy it.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Ah, nice — yes, buy it.'
+pieces = [('Ah, nice', 'answer'), ('yes, buy it', 'answer')]
+mode = 'natural_scope'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Ah, nice \u2014 yes, buy it.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Ah, nice — yes, buy it.'
+pieces = [('Ah, nice', 'answer'), ('yes, buy it', 'answer')], mode = 'binary'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+        assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+        assert len(world.messages)<=3
+        if len(world.messages)>1:
+            assert len(world.messages)==3
+            assert 'meaning' in world.messages[1].lower()
+            assert world.messages[-1].startswith('May I buy')
+>           assert not any('withdraw' in q.lower() for q in world.messages)
+E           assert not True
+E            +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x748e4a5f05f0>)
+
+tests/test_multi_r8_remediation.py:39: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Ah, nice \u2014 yes, buy it.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Ah, nice — yes, buy it.'
+pieces = [('Ah, nice', 'answer'), ('yes, buy it', 'answer')], mode = 'natural'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Ah, nice \u2014 yes, buy it.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Ah, nice — yes, buy it.'
+pieces = [('Ah, nice', 'answer'), ('yes, buy it', 'answer')]
+mode = 'natural_scope'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_unknown_role_recovers_through_fresh_meaning_then_order[agent.py-There is no requirement. Please buy it.-Fantastic \u2014 get that one for me.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Fantastic — get that one for me.'
+pieces = [('Fantastic', 'answer'), ('get that one for me', 'answer')]
+followup = 'There is no requirement. Please buy it.'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('followup',['Yes.','There is no requirement. Please buy it.'])
+    def test_unknown_role_recovers_through_fresh_meaning_then_order(target,first,pieces,followup):
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else followup)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_specialization_common.py:29: AssertionError
+_ test_unknown_role_recovers_through_fresh_meaning_then_order[agent.py-There is no requirement. Please buy it.-Agreed, let's get it.-pieces8] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Agreed, let's get it.", pieces = [("Agreed, let's get it", 'answer')]
+followup = 'There is no requirement. Please buy it.'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('followup',['Yes.','There is no requirement. Please buy it.'])
+    def test_unknown_role_recovers_through_fresh_meaning_then_order(target,first,pieces,followup):
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else followup)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_specialization_common.py:29: AssertionError
+_ test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-Fantastic \u2014 get that one for me.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Fantastic — get that one for me.'
+pieces = [('Fantastic', 'answer'), ('get that one for me', 'answer')]
+followup = 'There is no requirement. Please buy it.'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('followup',['Yes.','There is no requirement. Please buy it.'])
+    def test_unknown_role_recovers_through_fresh_meaning_then_order(target,first,pieces,followup):
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else followup)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_specialization_common.py:29: AssertionError
+_ test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-Agreed, let's get it.-pieces8] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Agreed, let's get it.", pieces = [("Agreed, let's get it", 'answer')]
+followup = 'There is no requirement. Please buy it.'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('followup',['Yes.','There is no requirement. Please buy it.'])
+    def test_unknown_role_recovers_through_fresh_meaning_then_order(target,first,pieces,followup):
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else followup)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_specialization_common.py:29: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_specialization_common.py::test_unknown_role_recovers_through_fresh_meaning_then_order[agent.py-There is no requirement. Please buy it.-Fantastic \u2014 get that one for me.-pieces5]
+FAILED tests/test_multi_specialization_common.py::test_unknown_role_recovers_through_fresh_meaning_then_order[agent.py-There is no requirement. Please buy it.-Agreed, let's get it.-pieces8]
+FAILED tests/test_multi_specialization_common.py::test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-Fantastic \u2014 get that one for me.-pieces5]
+FAILED tests/test_multi_specialization_common.py::test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-Agreed, let's get it.-pieces8]
+10 failed, 112 passed, 1478 deselected in 9.16s

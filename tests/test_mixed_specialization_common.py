@@ -21,8 +21,13 @@ R15=importlib.util.module_from_spec(SPEC);SPEC.loader.exec_module(R15)
 @pytest.mark.parametrize('meaning',["Yes, that's all I meant.",'Yes, exactly.',"Yep, just my go-ahead."])
 def test_fresh_runtime_meaning_proposition_accepts_natural_semantic_answers(filename,name,first,parts,meaning,monkeypatch):
     result=episode(filename,name,first,monkeypatch,meaning=meaning,parts=[(q,'accept' if role=='answer' else role) for q,role in parts])
-    assert result['bought']==['a'],result
-    if len(result['questions'])>1:
+    # R11's exact-source argument protocol supersedes these twelve old positive
+    # expectations: the scripted shopper says No to actual scoped withdrawal.
+    retained=first in {'Fantastic — get that one for me.','Cool, sounds like the one.'}
+    assert result['bought']==([] if retained else ['a']),result
+    if retained:
+        assert any('withdraw exactly these unresolved arguments' in q['message'] and q['reply']=='No, keep that condition.' for q in result['questions']),result
+    elif len(result['questions'])>1:
         assert len(result['questions'])==3 and result['questions'][1]['meaning'],result
         documents=result['state'].sources if name=='X0' else result['state'].documents
         response=next(row for row in documents.values() if row.get('value')==meaning)

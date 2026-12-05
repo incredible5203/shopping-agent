@@ -1,0 +1,44 @@
+{
+  "control_commit": "bad55bbd62fc98a6bafa5fb9f83c62b678606612",
+  "note": "Owned input sample taken after launch of post-event-affected gate; owner made no concurrent source/test edits. Not a pre-launch checkpoint.",
+  "inputs": {
+    "implementations/mixed_adaptive/agent.py": {
+      "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+      "bytes": 508077,
+      "control_sha256": "3445c544ac46452eead4a86eacadb0ef6d2d5b5256ae1934ab20c55e48e97e03",
+      "methods": {
+        "InferenceModelPolicy": {
+          "unchanged": true,
+          "sha256": "fa8347835f564f6b16f2a3a5ddc2655ebe9c640a617d6310af4f1dd9011161f8"
+        },
+        "schedule_observed_question": {
+          "unchanged": true,
+          "sha256": "b8052ed8a4b82c59f31da772259d4ab260311bd98cca41153cf5a8d0655dc07b"
+        }
+      }
+    },
+    "implementations/mixed_adaptive/alternate.py": {
+      "sha256": "eb227a608b6251037f25a55b84ec5d71dac7816bfc0936a623479535596dc418",
+      "bytes": 249074,
+      "control_sha256": "6aa5082c05280a178d5415b31076ff43ddb07330aa8ecb1b6793841d6bd80a97",
+      "methods": {
+        "InferenceModelPolicy": {
+          "unchanged": true,
+          "sha256": "ef25d998260a1fac2329de825b2d7b45137722fd5d84d2ea3d5b8ae13421a9cf"
+        },
+        "choose_action": {
+          "unchanged": true,
+          "sha256": "fbc36b1b973c855999ca05a0e6c13e920495965e36b4b8968d9be78c2bf43ff0"
+        },
+        "progress": {
+          "unchanged": true,
+          "sha256": "0d0adb233cfb5a7213f6e56b2aa33b8ec67fc23aa440a9c03fc0b1e9c1ccbfe8"
+        }
+      }
+    },
+    "tests/test_mixed_r11_remediation.py": {
+      "sha256": "f32117e2bf167df5fb073e223a8ad59e1f53e82dd508ae6be61f83fa81ae20bc",
+      "bytes": 22007
+    }
+  }
+}

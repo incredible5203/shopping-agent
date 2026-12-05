@@ -1,0 +1,65 @@
+{
+  "cmd": [
+    "/root/.pyenv/versions/3.12.15/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_mixed_r11_remediation.py",
+    "tests/test_mixed_r3_remediation.py::test_matched_suite_money_and_incompatible_unit_control",
+    "tests/test_mixed_r8_remediation.py::test_all_published_approvals_complete_directly_or_by_registered_meaning_and_fresh_approval",
+    "tests/test_mixed_specialization_common.py::test_fresh_runtime_meaning_proposition_accepts_natural_semantic_answers",
+    "tests/test_mixed_specialization_common.py::test_source_bound_money_question_precedes_purchase_approval",
+    "tests/test_mixed_specialization_policy.py",
+    "tests/test_mixed_alternate_contracts.py",
+    "tests/test_mixed_candidate_parity.py"
+  ],
+  "cwd": "/work/_tensor/oro/private/oro",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/tmp/oro-private-test-deps",
+    "ORO_PARITY_ARTIFACTS": "0"
+  },
+  "exit": 0,
+  "seconds": 47.77655093744397,
+  "inputs_stable": true,
+  "after": {
+    "implementations/mixed_adaptive/agent.py": {
+      "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+      "bytes": 508077
+    },
+    "implementations/mixed_adaptive/alternate.py": {
+      "sha256": "eb227a608b6251037f25a55b84ec5d71dac7816bfc0936a623479535596dc418",
+      "bytes": 249074
+    },
+    "tests/test_mixed_alternate_contracts.py": {
+      "sha256": "7c13b76b1d0bd35850ba59240497b63e8fde6561878c86f8f4ab2d44015e341b",
+      "bytes": 21926
+    },
+    "tests/test_mixed_candidate_parity.py": {
+      "sha256": "463f632e68b443b970e2c7628733d35dabbbc08d8f5dd049c0ad75eb07314adf",
+      "bytes": 3568
+    },
+    "tests/test_mixed_r11_remediation.py": {
+      "sha256": "4109f859a3c404fd1c6fdd5b0030b4b1c97da0e6838954699ffef4fd9fda1d54",
+      "bytes": 22135
+    },
+    "tests/test_mixed_r3_remediation.py": {
+      "sha256": "10d38a12242f8cac580415a37a19156419c0dbadbe59e1605766595202ba6c54",
+      "bytes": 26101
+    },
+    "tests/test_mixed_r8_remediation.py": {
+      "sha256": "89486a4e9f4ea22ad0109ca92f9253e45764f220e652a35e75e2fe151eb1f004",
+      "bytes": 27558
+    },
+    "tests/test_mixed_specialization_common.py": {
+      "sha256": "a939f2415b26390fef9165edf7fcdf7d420f7a335fbc91d9bc2123b3ba2ac324",
+      "bytes": 17079
+    },
+    "tests/test_mixed_specialization_policy.py": {
+      "sha256": "f8e56725d665489c6ac64b81e92671573e20c39360f35b023ce7ed4fdc4c2bad",
+      "bytes": 33746
+    }
+  }
+}

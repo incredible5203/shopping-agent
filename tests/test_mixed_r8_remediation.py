@@ -98,9 +98,14 @@ def episode(filename,name,first,monkeypatch,*,parts=None,meaning='Yes.',approval
 @pytest.mark.parametrize('text,parts',H.APPROVE)
 def test_all_published_approvals_complete_directly_or_by_registered_meaning_and_fresh_approval(filename,name,text,parts,monkeypatch):
     result=episode(filename,name,text,monkeypatch,parts=[(q,'accept' if role=='answer' else role) for q,role in parts])
-    assert result['bought']==['a'],result
+    # R11 retains the bare appraisal's unknown argument; this actual shopper
+    # explicitly refuses its exact withdrawal. A meaning vote cannot erase it.
+    retained=text=='Ah, nice — yes, buy it.'
+    assert result['bought']==([] if retained else ['a']),result
     assert len(result['questions'])<=3,result
-    if len(result['questions'])>1:
+    if retained:
+        assert any('withdraw exactly these unresolved arguments' in q['message'] and q['reply']=='No, keep that condition.' for q in result['questions']),result
+    elif len(result['questions'])>1:
         assert len(result['questions'])==3 and result['questions'][1]['meaning'],result
         assert result['questions'][-1]['message'].startswith('May I buy'),result
 

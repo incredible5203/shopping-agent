@@ -1,0 +1,370 @@
+{
+  "failed_count": 73,
+  "failures": [
+    {
+      "class": "tests.test_multi_optimizer_v2",
+      "name": "test_nonverbose_none_response_is_transport_unknown_not_success",
+      "failure": "AttributeError: 'NoBody' object has no attribute 'timeout'"
+    },
+    {
+      "class": "tests.test_multi_optimizer_v2",
+      "name": "test_generic_403_quarantines_only_request_shape",
+      "failure": "AttributeError: 'ByShape' object has no attribute 'timeout'"
+    },
+    {
+      "class": "tests.test_multi_r10_remediation",
+      "name": "test_closed_negative_identity_keeps_rejection_and_independent_modifier[agent.py--Nah, that's not the one.]",
+      "failure": "AssertionError: assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]\n  \n  At index 0 diff: {'product_id': 'a', 'quantity': 1} != {'product_id': 'b', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r10_remediation",
+      "name": "test_closed_negative_identity_keeps_rejection_and_independent_modifier[agent.py--No, that is not the one for me.]",
+      "failure": "AssertionError: assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]\n  \n  At index 0 diff: {'product_id': 'a', 'quantity': 1} != {'product_id': 'b', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r11_remediation_interfaces",
+      "name": "test_optional_question_cannot_spend_concrete_cart_and_freshness_reserve[agent.py]",
+      "failure": "assert (False)\n +  where False = <multi_r11_tf_harness.TFWorld object at 0x7a0d2801afc0>.finished"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Yes, that's exactly the one \\u2014 go on.-pieces0]",
+      "failure": "assert not True\n +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7a0ceeb44040>)"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Yep, happy with that choice \\u2014 buy away.-pieces3]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Ah, nice \\u2014 yes, buy it.-pieces5]",
+      "failure": "assert not True\n +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7a0cee9ed970>)"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-That'll work, thanks \\u2014 go ahead and buy.-pieces6]",
+      "failure": "assert not True\n +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7a0cee9ed7d0>)"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Yes, I approve of that one.-pieces7]",
+      "failure": "assert not True\n +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7a0ceeb458a0>)"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Sure, that one suits me fine.-pieces9]",
+      "failure": "assert not True\n +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7a0cee4dfed0>)"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Yes, that's exactly the one \\u2014 go on.-pieces0]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Yep, happy with that choice \\u2014 buy away.-pieces3]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Ah, nice \\u2014 yes, buy it.-pieces5]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-That'll work, thanks \\u2014 go ahead and buy.-pieces6]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Yes, I approve of that one.-pieces7]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Sure, that one suits me fine.-pieces9]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Yes, that's exactly the one \\u2014 go on.-pieces0]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Yep, happy with that choice \\u2014 buy away.-pieces3]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Ah, nice \\u2014 yes, buy it.-pieces5]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-That'll work, thanks \\u2014 go ahead and buy.-pieces6]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Yes, I approve of that one.-pieces7]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Sure, that one suits me fine.-pieces9]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Yes, that's exactly the one \\u2014 go on.-pieces0]",
+      "failure": "assert not True\n +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7a0cedaa9be0>)"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Yep, happy with that choice \\u2014 buy away.-pieces3]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Ah, nice \\u2014 yes, buy it.-pieces5]",
+      "failure": "assert not True\n +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7a0ced948ee0>)"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-That'll work, thanks \\u2014 go ahead and buy.-pieces6]",
+      "failure": "assert not True\n +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7a0ced7068e0>)"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Yes, I approve of that one.-pieces7]",
+      "failure": "assert not True\n +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7a0cedb73ed0>)"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Sure, that one suits me fine.-pieces9]",
+      "failure": "assert not True\n +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7a0cedaaa740>)"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Yes, that's exactly the one \\u2014 go on.-pieces0]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Yep, happy with that choice \\u2014 buy away.-pieces3]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Ah, nice \\u2014 yes, buy it.-pieces5]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-That'll work, thanks \\u2014 go ahead and buy.-pieces6]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Yes, I approve of that one.-pieces7]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Sure, that one suits me fine.-pieces9]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Yes, that's exactly the one \\u2014 go on.-pieces0]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Yep, happy with that choice \\u2014 buy away.-pieces3]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Ah, nice \\u2014 yes, buy it.-pieces5]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-That'll work, thanks \\u2014 go ahead and buy.-pieces6]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Yes, I approve of that one.-pieces7]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Sure, that one suits me fine.-pieces9]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_fresh_meaning_confirmation_of_rejection_excludes_only_original[agent.py-Nah, that's not the one.-pieces1]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti... question, not a meaning question or purchase permission.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']\nassert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]\n  \n  At index 0 diff: {'product_id': 'a', 'quantity': 1} != {'product_id': 'b', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_fresh_meaning_confirmation_of_rejection_excludes_only_original[agent.py-I'd rather you didn't buy that.-pieces2]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti... question, not a meaning question or purchase permission.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']\nassert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]\n  \n  At index 0 diff: {'product_id': 'a', 'quantity': 1} != {'product_id': 'b', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_explicit_scoped_withdrawal_matches_committed_retention_witness[agent.py-Please drop \"Yes, I approve of that one\".]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_explicit_scoped_withdrawal_matches_committed_retention_witness[agent.py-Remove \"Yes, I approve of that one\".]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_explicit_scoped_withdrawal_matches_committed_retention_witness[agent.py-I no longer require \"Yes, I approve of that one\".]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_explicit_scoped_withdrawal_matches_committed_retention_witness[alternate.py-Please drop \"Yes, I approve of that one\".]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_explicit_scoped_withdrawal_matches_committed_retention_witness[alternate.py-Remove \"Yes, I approve of that one\".]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_r8_remediation",
+      "name": "test_explicit_scoped_withdrawal_matches_committed_retention_witness[alternate.py-I no longer require \"Yes, I approve of that one\".]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_six_remediation",
+      "name": "test_failed_listing_interpretation_is_local_but_competitive_unknown_stays_unknown[agent.py-False]",
+      "failure": "AssertionError: assert 'a' == 'b'\n  \n  - b\n  + a"
+    },
+    {
+      "class": "tests.test_multi_six_remediation",
+      "name": "test_failed_listing_interpretation_is_local_but_competitive_unknown_stays_unknown[agent.py-True]",
+      "failure": "AssertionError: assert True is not True\n +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])\n +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7a0cd72c3890>.purchases"
+    },
+    {
+      "class": "tests.test_multi_six_remediation",
+      "name": "test_failed_listing_interpretation_is_local_but_competitive_unknown_stays_unknown[alternate.py-False]",
+      "failure": "AssertionError: assert 'a' == 'b'\n  \n  - b\n  + a"
+    },
+    {
+      "class": "tests.test_multi_six_remediation",
+      "name": "test_failed_listing_interpretation_is_local_but_competitive_unknown_stays_unknown[alternate.py-True]",
+      "failure": "AssertionError: assert True is not True\n +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])\n +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7a0cd6c13290>.purchases"
+    },
+    {
+      "class": "tests.test_multi_specialization_common",
+      "name": "test_unknown_role_recovers_through_fresh_meaning_then_order[agent.py-Yes.-Cool, sounds like the one.-pieces11]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_specialization_common",
+      "name": "test_unknown_role_recovers_through_fresh_meaning_then_order[agent.py-There is no requirement. Please buy it.-Yes, go right ahead with that one.-pieces0]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_specialization_common",
+      "name": "test_unknown_role_recovers_through_fresh_meaning_then_order[agent.py-There is no requirement. Please buy it.-That one, yes. Please order.-pieces3]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_specialization_common",
+      "name": "test_unknown_role_recovers_through_fresh_meaning_then_order[agent.py-There is no requirement. Please buy it.-Fantastic \\u2014 get that one for me.-pieces5]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_specialization_common",
+      "name": "test_unknown_role_recovers_through_fresh_meaning_then_order[agent.py-There is no requirement. Please buy it.-Agreed, let's get it.-pieces8]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_specialization_common",
+      "name": "test_unknown_role_recovers_through_fresh_meaning_then_order[agent.py-There is no requirement. Please buy it.-Cool, sounds like the one.-pieces11]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_specialization_common",
+      "name": "test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-Yes.-Cool, sounds like the one.-pieces11]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_specialization_common",
+      "name": "test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-Yes, go right ahead with that one.-pieces0]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_specialization_common",
+      "name": "test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-That one, yes. Please order.-pieces3]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_specialization_common",
+      "name": "test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-Fantastic \\u2014 get that one for me.-pieces5]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_specialization_common",
+      "name": "test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-Agreed, let's get it.-pieces8]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_specialization_common",
+      "name": "test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-Cool, sounds like the one.-pieces11]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert [] == [{'product_id...quantity': 1}]\n  \n  Right contains one more item: {'product_id': 'a', 'quantity': 1}\n  Use -v to get more diff"
+    },
+    {
+      "class": "tests.test_multi_specialization_common",
+      "name": "test_plain_upper_readback_needs_original_upper_direction_proof[agent.py-False-not capped at 30 credits]",
+      "failure": "AssertionError: ['For the exact monetary source \"not capped at 30 credits\", state the complete required monetary relation, amounts and...rement. This clarification does not authorize a purchase.', 'May I buy 1 x Widget A (ID a); final payable 29 credits?']\nassert True is False\n +  where True = bool([{'product_id': 'a', 'quantity': 1}])\n +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7a0cd306bb60>.purchases"
+    },
+    {
+      "class": "tests.test_multi_specialization_common",
+      "name": "test_plain_upper_readback_needs_original_upper_direction_proof[agent.py-False-not 30 credits as my upper bound]",
+      "failure": "AssertionError: ['For the exact monetary source \"not 30 credits as my upper bound\", state the complete required monetary relation, amo...rement. This clarification does not authorize a purchase.', 'May I buy 1 x Widget A (ID a); final payable 29 credits?']\nassert True is False\n +  where True = bool([{'product_id': 'a', 'quantity': 1}])\n +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7a0cd46313d0>.purchases"
+    },
+    {
+      "class": "tests.test_multi_specialization_common",
+      "name": "test_plain_upper_readback_needs_original_upper_direction_proof[agent.py-False-unclassified relation to 30 credits]",
+      "failure": "AssertionError: ['For the exact monetary source \"unclassified relation to 30 credits\", state the complete required monetary relation, ...rement. This clarification does not authorize a purchase.', 'May I buy 1 x Widget A (ID a); final payable 29 credits?']\nassert True is False\n +  where True = bool([{'product_id': 'a', 'quantity': 1}])\n +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7a0cd4631df0>.purchases"
+    },
+    {
+      "class": "tests.test_multi_specialization_common",
+      "name": "test_plain_upper_readback_needs_original_upper_direction_proof[alternate.py-False-not capped at 30 credits]",
+      "failure": "AssertionError: ['Please clarify the exact monetary requirement \"not capped at 30 credits\": state its direction and complete compariso...her requirements remain. This is not permission to order.', 'May I buy 1 x Widget A (ID a); final payable 29 credits?']\nassert True is False\n +  where True = bool([{'product_id': 'a', 'quantity': 1}])\n +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7a0cd3027ad0>.purchases"
+    },
+    {
+      "class": "tests.test_multi_specialization_common",
+      "name": "test_plain_upper_readback_needs_original_upper_direction_proof[alternate.py-False-not 30 credits as my upper bound]",
+      "failure": "AssertionError: ['Please clarify the exact monetary requirement \"not 30 credits as my upper bound\": state its direction and complete c...her requirements remain. This is not permission to order.', 'May I buy 1 x Widget A (ID a); final payable 29 credits?']\nassert True is False\n +  where True = bool([{'product_id': 'a', 'quantity': 1}])\n +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7a0cd3024f80>.purchases"
+    },
+    {
+      "class": "tests.test_multi_specialization_common",
+      "name": "test_plain_upper_readback_needs_original_upper_direction_proof[alternate.py-False-unclassified relation to 30 credits]",
+      "failure": "AssertionError: ['Please clarify the exact monetary requirement \"unclassified relation to 30 credits\": state its direction and complet...her requirements remain. This is not permission to order.', 'May I buy 1 x Widget A (ID a); final payable 29 credits?']\nassert True is False\n +  where True = bool([{'product_id': 'a', 'quantity': 1}])\n +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7a0cd615a210>.purchases"
+    },
+    {
+      "class": "tests.test_multi_specialization_common",
+      "name": "test_exact_punctuation_spanning_withdrawal_does_not_consume_sibling[agent.py-]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only these unresolved additional selecti...e its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.']\nassert False is not ''\n +  where False = bool([])\n +    where [] = <h7.World object at 0x7a0cd7ed1850>.purchases"
+    },
+    {
+      "class": "tests.test_multi_specialization_common",
+      "name": "test_exact_punctuation_spanning_withdrawal_does_not_consume_sibling[alternate.py-]",
+      "failure": "AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw these exact unresolved selection cells [...roperty and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.']\nassert False is not ''\n +  where False = bool([])\n +    where [] = <h7.World object at 0x7a0cd6c0c980>.purchases"
+    }
+  ]
+}

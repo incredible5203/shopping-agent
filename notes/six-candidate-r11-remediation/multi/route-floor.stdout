@@ -1,0 +1,48 @@
+..F.                                                                     [100%]
+=================================== FAILURES ===================================
+_ test_missing_route_on_one_row_cannot_rewrite_present_other_row[alternate.py-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+contradictory = False
+
+    @pytest.mark.parametrize('contradictory',[False,True])
+    def test_missing_route_on_one_row_cannot_rewrite_present_other_row(target,contradictory):
+        quote='Search returns full current records and attributes for each product.'
+        tools=h.plain_tools();tools[0]['function']['description']+=' '+quote
+        tools=[tool for tool in tools if tool['function']['name']!='view']
+        c=compiled();c['actions']=[a for a in c['actions'] if a['role']!='detail']
+        search=next(a for a in c['actions'] if a['role']=='search')
+        search['current_records']={'quote':quote};search['records']['stock']=['stock']
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,tools=tools)
+        def call(world,name,args):
+            if name!='search':return None
+            rows=copy.deepcopy(world.products)
+            rows[0]['stock']=not contradictory
+            # All rows expose a proposed route, but the first row already owns
+            # a possibly contrary value on its original route.
+            for row in rows:row['in_stock']=True
+            return {'results':rows}
+        w.on_call=call
+        requests=[]
+        def reject(n,p,proxy):
+            ctx=json.loads(p['messages'][-1]['content']);request=ctx.get('record_binding_request')
+            if not request:return NotImplemented
+            requests.append(request);out=proxy.model_output(p);fixed=copy.deepcopy(request['records']);fixed['stock']=['in_stock']
+            out['record_binding']={'source':ctx['source'],'tool':request['tool'],'role':request['role'],'records':fixed}
+            return {'model':p['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(out)}}],'usage':{'cost':0.001}}
+        result=execute(target,w,c,reject=reject)
+        assert requests
+        repaired=any(e['event'] in {'record_binding_repaired','record_routes_repaired'} for e in result.events)
+        assert repaired is (not contradictory)
+        assert bool(w.purchases) is (not contradictory)
+>       if w.purchases:assert w.purchases[0]['product_id']=='a'
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'b' == 'a'
+E         
+E         - a
+E         + b
+
+tests/test_multi_r11_remediation_interfaces.py:243: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_missing_route_on_one_row_cannot_rewrite_present_other_row[alternate.py-False]
+1 failed, 3 passed, 100 deselected in 0.50s
