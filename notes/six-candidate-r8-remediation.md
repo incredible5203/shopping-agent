@@ -1,8 +1,8 @@
 # Eighth six-candidate repair
 
-Status: implementation in progress. This record will be finalized only after
-stable source gates, committed-input builds and the complete generated-artifact
-suite pass. Current working sources are not a completed delivery.
+Status: implemented and verified offline. All six standalone candidates are
+rebuilt from committed inputs. The complete generated-artifact suite passed
+11702 tests with zero failures, errors or skips.
 
 The authorized scope is [the independent eighth assessment](wesley-six-candidate-r8-assessment.md),
 with [prepared feedback](wesley-six-candidate-r8-feedback.md) explaining the
@@ -127,7 +127,87 @@ UTF-8 size checks. The largest source is 473651 bytes. Actual source identities:
 | `mixed_adaptive.orchestrator.v11` | 473651 | `d8b0b15975dbbe3f91432a6036a2ff5f63a258ec85d1c02b964cfe10498b16f5` |
 | `mixed_adaptive.transaction_workflow.v9` | 194229 | `0d9982ccccd3dbaaf6dc3848366b068cc87f5915b0082d557932f846a5981c72` |
 
-These are scripted source-level results. Committed-input artifact generation
-and the complete generated-artifact gate remain required before delivery is
-complete. The [environment record](six-candidate-r8-remediation/environment.json)
-identifies the Python and temporary offline test dependencies actually used.
+These are scripted source-level results. The committed builds and complete
+artifact validation are recorded below. The
+[environment record](six-candidate-r8-remediation/environment.json) identifies
+the Python and temporary offline test dependencies actually used.
+
+
+## Committed builds and artifact checks
+
+The source/test checkpoint is `f9f646dd04ae759bbc64fe6cbb216183ab2914a3`.
+The committed primary build-input checkpoint is
+`897ca845e61881adfa1a16be106f4bd027c7554a`.
+The [actual build checkpoints](six-candidate-r8-remediation/build-checkpoints.json)
+bind the commands, stdout/stderr and source/test freeze. Primary outputs were
+committed before the six-candidate builder ran. All six standalone artifacts
+equal the exact frozen source bytes and retain their original development-base
+identities. The [current inventory](../miners/six-candidates.json) identifies the
+requested names and reproducible committed inputs.
+
+The committed-input candidate check, review-history preservation check,
+structural check and strategy delivery verifier all passed. Their actual
+invocations, raw outputs and exit codes are bound by
+[delivery-checks.json](six-candidate-r8-remediation/delivery-checks.json).
+The [structural report](six-candidate-r8-remediation/structure.json) covers all 15
+pairs and reports six distinct normalized architectures. Maximum structural
+Jaccard is 0.058853 and maximum prompt-word Jaccard is 0.038335.
+Shared helpers are disclosed; no cosmetic transformation or threshold-targeted
+rewriting was performed. These local measures do not reproduce an unknown
+server detector or certify acceptance.
+
+The complete [artifact invocation](six-candidate-r8-remediation/artifact-final-invocation.json)
+and [result](six-candidate-r8-remediation/artifact-final-result.json) bind the actual
+`ORO_PARITY_ARTIFACTS=1` run. It passed **11702 tests in 907.84 seconds**, with zero
+failures, errors or skips: 9066 preserved existing cases plus 684 SINGLE, 1170
+MULTI and 782 MIXED new R8 cases. All **83** source/test/artifact input records
+are identical before and after the run. This whole generated-artifact gate is
+separate from the overlapping source gates.
+
+
+## Final preservation and remaining limits
+
+The final recorder authenticates all 6001 starting paths against 4880 immutable
+Git blobs and permits only the enumerated current changes. The six inference
+model-policy ASTs remain unchanged. The sole previous-test edit changes the
+current MIXED alternative identity selector v8 to v9; every old behavioral
+assertion remains unchanged. Frozen development bases, preserved controls,
+original reviews, probe scripts, saved raw outputs and winner sources retain
+their original bytes. The public reference remains clean and pinned at
+`cded183d1f67b74677a2e5600734a5b1064f9e90`.
+
+Saved raw pytest failure outputs and JUnit retain their original whitespace.
+No formatter was applied to silence whitespace diagnostics in evidence. Five
+SINGLE pre-unit-fix files retain their exact historical snapshots and earlier
+seal. The metadata validator authenticates these against the committed source
+checkpoint and resolves the two relocated README snapshots' relative links in
+their original documented context. The
+[context-correction record](six-candidate-r8-remediation/record-validation-correction.json)
+explains the initial validator premise and its metadata-only correction. No
+miner, test, artifact or historical snapshot changed during that correction.
+
+The final evidence index is
+`notes/six-candidate-r8-remediation/manifest.json`. Its recorder rechecks actual
+source gates, committed build invocations/outputs, the complete artifact gate,
+all four delivery checks, structural hashes, model-policy preservation and
+authored-record syntax/links. The manifest excludes itself; the final Git
+commit binds it. Earlier failures and superseded passing checkpoints remain
+separately indexed and never substitute for final acceptance.
+
+The repaired guards combine fallible model interpretation with bounded source,
+argument, polarity, dependency and freshness checks. They do not prove arbitrary
+natural-language meaning or correctness under every dishonest model output.
+Unfamiliar substantive acts or financial roles may still need bounded
+clarification and can remain unresolved when the actual finishing reserve does
+not permit it. Exact initial-query normalization and later literal reply-unit
+requirements retain each controller's established scope. No currency ontology,
+unsourced conversion, arbitrary price headroom or invented reservation is added.
+A last stock/price observation cannot guarantee future availability or price.
+
+Direct recognition and recovered completion remain distinct in family records.
+All inference and store calls in validation are scripted and offline; no paid
+model inference, race, wallet operation, registration, submission, external
+message or push occurred. These finite development regressions do not establish
+live inference accuracy, cost/latency, race ranking, frozen-base superiority or
+server acceptance. Published R10-R14 is development evidence; no future unseen
+review corpus was inspected.

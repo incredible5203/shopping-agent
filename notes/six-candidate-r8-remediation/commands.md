@@ -59,6 +59,21 @@ python3 candidate_structure.py --output notes/six-candidate-r8-remediation/struc
 python3 verify_strategy_delivery.py --output notes/six-candidate-r8-remediation/strategy-delivery-validation.json
 ```
 
+The actual four independent checks ran through `checks.py`, which retains each
+argv, stdout/stderr and exit status under unique new paths:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 notes/six-candidate-r8-remediation/checks.py
+```
+
+Raw saved pytest failure outputs and JUnit retain their original whitespace.
+Do not normalize those evidence bytes to silence whitespace diagnostics.
+The metadata-only record validator authenticates relocated SINGLE snapshots
+against the committed source checkpoint and earlier seal, then resolves their
+relative links from the original documented paths. It does not rewrite a
+preserved README to match its temporary snapshot directory. The observed first
+context error and correction are recorded in `record-validation-correction.json`.
+
 No winner archive file is changed. Its preservation is authenticated against
 starting Git objects. Do not run `winners/verify_archive.py` in place merely as
 a read-only check: that existing verifier overwrites the historical

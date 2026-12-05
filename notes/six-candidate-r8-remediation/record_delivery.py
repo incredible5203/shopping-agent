@@ -11,6 +11,36 @@ import xml.etree.ElementTree as ET
 from integration import ROOT, OUT, START, SOURCES, NEW_TESTS, ALLOWED, git, record, preserve, write_new
 
 
+def historical_link_contexts():
+    """Resolve byte-preserved snapshot links in their authenticated origins."""
+    checkpoint = json.loads((OUT / "build-checkpoints.json").read_bytes())["source_checkpoint"]
+    folder = OUT / "single"
+    seal_path = folder / "seal.json"
+    assert git("show", checkpoint + ":" + str(seal_path.relative_to(ROOT))) == seal_path.read_bytes()
+    seal = json.loads(seal_path.read_bytes())
+    origins = {}
+    for name in ("manifest.json", "readme-manifest.json"):
+        path = folder / "literal-unit-before" / name
+        assert git("show", checkpoint + ":" + str(path.relative_to(ROOT))) == path.read_bytes()
+        manifest = json.loads(path.read_bytes())
+        for original, row in manifest["files"].items():
+            snapshot = ROOT / row["snapshot"]
+            assert row["original"] == seal["files"][original]
+            actual = record(snapshot)
+            assert {key: actual[key] for key in ("bytes", "sha256")} == row["original"]
+            assert git("show", checkpoint + ":" + row["snapshot"]) == snapshot.read_bytes()
+            origins[snapshot.resolve()] = (ROOT / original).resolve()
+    assert len(origins) == 5
+    return origins
+
+
+def local_link_target(path, value, origins):
+    origin = origins.get(path.resolve(), path.resolve())
+    target = (origin.parent / unquote(value.split("#", 1)[0])).resolve()
+    replacements = {original: snapshot for snapshot, original in origins.items()}
+    return replacements.get(target, target)
+
+
 def main():
     assert not (OUT / "manifest.json").exists()
     assert git("branch", "--show-current").decode().strip() == "master"
@@ -106,6 +136,7 @@ def main():
     preservation = preserve()
     authored = sorted(path for path in OUT.rglob("*") if path.is_file())
     documents = [ROOT / "notes/six-candidate-r8-remediation.md"]
+    historical_origins = historical_link_contexts()
     py_count = json_count = link_count = 0
     for path in authored:
         assert not path.is_symlink()
@@ -123,7 +154,7 @@ def main():
             value = value.strip().split(" \"", 1)[0].strip("<>")
             if not value or value.startswith(("#", "http://", "https://", "mailto:")):
                 continue
-            assert (path.parent / unquote(value.split("#", 1)[0])).exists(), (path, value)
+            assert local_link_target(path, value, historical_origins).exists(), (path, value)
             link_count += 1
     write_new(OUT / "preservation.json", preservation)
     paths = set(authored + documents + [OUT / "preservation.json"] + [ROOT / name for name in ALLOWED | set(NEW_TESTS) if (ROOT / name).is_file()])
@@ -137,7 +168,9 @@ def main():
                                            "totals": prior_suite["totals"]},
               "preservation": {key: value for key, value in preservation.items() if key != "authorized_changes"},
               "authored_record_validation": {"python_syntax_files": py_count, "json_files": json_count,
-                                              "markdown_documents": len(documents), "local_links": link_count},
+                                              "markdown_documents": len(documents), "local_links": link_count,
+                                              "snapshot_markdown_links_checked_in_authenticated_original_context":
+                                                  sum(path.suffix == ".md" for path in historical_origins)},
               "remaining_limits": "Bounded source and semantic evidence checks cannot prove arbitrary natural language or arbitrary dishonest model output. Unproved substantive content stays unresolved; direct and recovered completion differ. Offline tests do not establish live scores or server acceptance.",
               "scope": "Offline scripted actual-entrypoint and static verification only. No live inference, race, wallet, registration, submission, external message or push.",
               "future_corpus_policy": "Published R10-R14 is development evidence; no future unseen review corpus inspected.",
