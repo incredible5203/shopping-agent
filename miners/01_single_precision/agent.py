@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.verification_fsm.v11"
+IMPLEMENTATION_ID = "single_precision.verification_fsm.v12"
 MISSING = object()
 
 
@@ -350,6 +350,7 @@ PROTOCOLS["single.reply"] += " Also return source_clauses:[{quote,kind:answer|ne
 PROTOCOLS["single.reply"] += " Typed atomic transactions:[{changes:[{action:add|replace|withdraw|set_strength,target,field,op,value,unit,hard,quote}]}] may add a complete condition, replace a complete explicitly changed tuple, withdraw only its exact target, or set_strength with an explicit boolean hard. New conditions use target new:ITEM:FIELD. Compound changes must all validate or none apply. Objective replacement uses target objective and a complete sourced objective object; procedure updates use procedure:ID with a complete schema-valid duty. Preserve unrelated requirements, connectives and fallback tiers."
 PROTOCOLS["single.reply"] += " An explicitly changed complete condition tuple uses replace_tuple:true with its preserved field and explicit op,value,unit,hard; never rebind field identity through this path."
 PROTOCOLS["single.reply"] += " On a source clause, optional owner:{question_id,role:response|explanation|change,target} binds its local speech meaning to this exact delivered question and, for a changed-property explanation, its actual committed target. Explain past or contextual reasons separately from the answer and changed value. Include polarity in answers; a negative stance cannot be positive consent. A relation does not cover neighboring clauses or manufacture an absent scalar/property proof. Missing or contradictory ownership stays unresolved."
+PROTOCOLS["single.request"] += " For an otherwise fully validated request whose only unresolved source meaning is monetary, retain all other requirements and add money_debts:[{quote:complete exact sentence excluding final punctuation,amount,literal_unit,unit:literal_unit}]. Use partial_reason:monetary_relation, coverage_complete:true and complete:false only in that case; unresolved clause targets must be [budget]. Include every separate monetary operand; never use this path for missing product requirements, procedures, units or general incomplete interpretation. The runtime asks a separate bounded question; a decoder budget_strict flag cannot resolve a debt."
 PROTOCOLS["single.request"] += " A tool's declared result_contract may additionally bind accepted_path:[keys] and accepted_quote to an actual true flag explicitly guaranteeing an accepted order; this is separate from finished. An absent ledger preserves legacy flat input, but explicit coverage_complete:false always blocks compilation."
 PROTOCOLS["single.request"] += " Clause targets may be item/condition/duty/choice/relation IDs or reserved budget,objective,questions_limit,stock,steps. Give verbatim unique quotes; runtime may derive their spans. Null is not an empty obligation. Preserve source-bearing null/ambiguous duties as incomplete and repair them."
 PROTOCOLS["single.observe"] += " Optional shared_attributes:{field:{path:[keys],quote}} may expose parent facts to variants ONLY when the actual tool description explicitly declares those fields shared/invariant across variants; quote that declaration. Do not inherit parent price/stock. Events may include event_id_path and freshness_quote only when the actual result explicitly establishes occurrence identity or that the returned row is current AFTER that event. A recurring bare notice is not a new event identity."
@@ -461,6 +462,10 @@ class VerificationFSM:
         self.cart_view_attempts = Counter()
         self.quote_attempts = Counter()
         self.search_read_retries = Counter()
+        self.money_debts = []
+        self.money_questions = {}
+        self.money_attempted = set()
+        self.money_predicates = []
 
     def emit(self, event, **values):
         if self.events >= 512:
@@ -518,7 +523,8 @@ class VerificationFSM:
     def compile_checked(self, *, candidate=None):
         raw = candidate if candidate is not None else self.extract("single.request", {"query": self.query, "tools": list(self.schemas.values()), "opening": self.policy.get("opening")})
         self.last_compile = copy.deepcopy(raw)
-        if not raw or raw.get("complete") is not True:
+        partial_money = isinstance(raw, dict) and raw.get("complete") is False and raw.get("coverage_complete") is True and raw.get("partial_reason") == "monetary_relation" and isinstance(raw.get("money_debts"), list) and bool(raw["money_debts"]) and isinstance(raw.get("clauses"), list) and bool(raw["clauses"])
+        if not raw or raw.get("complete") is not True and not partial_money:
             self.emit("blocked", reason="request_compilation_incomplete")
             return False
         items = raw.get("items")
@@ -556,10 +562,35 @@ class VerificationFSM:
         self.rules = copy.deepcopy(rules)
         bound, unit = number(rules.get("budget")), str(rules.get("money_unit", ""))
         source_bounds = [strict for amount, strict, _ in self.money_operators(self.query) if amount == bound]
-        if self.unresolved_money_comparison(self.query) or self.money_operators(self.query) and (not source_bounds or any(amount < bound for amount,_,_ in self.money_operators(self.query))):
+        # Monetary uncertainty is a bounded proof debt after the rest of the
+        # request has validated, rather than a constructor failure. A foreign
+        # operand is never silently coerced to the compiler's selected unit.
+        discovered_debts = self.initial_money_debts()
+        declaration = raw.get("money_debts")
+        # A decoder claiming a complete inclusive contract for a source it has
+        # not interpreted is not a validated partial request. Explicit debt
+        # provenance is required before spending shopper resources on repair.
+        self.money_debts = discovered_debts if partial_money and isinstance(declaration, list) and len(declaration) == len(discovered_debts) and bool(declaration) and all(isinstance(row, dict) and row.get("quote") == debt["quote"] and number(row.get("amount")) == debt["amount"] and row.get("unit") == debt["unit"] for row, debt in zip(declaration, discovered_debts)) else []
+        self.money_predicates = [copy.deepcopy(debt["retained"]) for debt in self.money_debts if debt.get("retained")]
+        if self.uncovered_financial_unit(self.query):
+            self.compile_error = {"reason": "unowned_financial_unit", "source": self.query}
             return False
-        if source_bounds:
+        if not self.money_debts and self.unresolved_money_comparison(self.query):
+            return False
+        known_bounds = self.money_operators(self.query)
+        if known_bounds:
+            minimum = min(amount for amount, _, _ in known_bounds)
+            self.rules["budget"] = minimum
+            self.rules["budget_strict"] = any(strict for amount, strict, _ in known_bounds if amount == minimum)
+        elif self.money_debts:
+            self.rules["budget"] = None
+            self.rules["budget_strict"] = False
+        elif not self.money_debts and source_bounds:
             self.rules["budget_strict"] = any(source_bounds)
+        if partial_money:
+            declared = raw["money_debts"]
+            if len(declared) != len(self.money_debts) or any(not isinstance(row, dict) or row.get("quote") != debt["quote"] or number(row.get("amount")) != debt["amount"] or row.get("unit") != debt["unit"] for row, debt in zip(declared, self.money_debts)):
+                return False
         for duty in raw.get("procedures", []):
             if not isinstance(duty, dict) or duty.get("tool") not in self.schemas or not duty.get("quote") or duty["quote"] not in self.query or duty.get("when") not in {"before_search", "before_detail", "before_buy", "before_decline"} or not valid(duty.get("args"), self.schemas[duty["tool"]].get("parameters", {})):
                 return False
@@ -685,7 +716,8 @@ class VerificationFSM:
                 span = clause.get("span") if isinstance(clause, dict) else None
                 if not isinstance(span, list) or len(span) != 2 or any(type(n) is not int for n in span) or not 0 <= span[0] < span[1] <= len(self.query) or self.query[span[0]:span[1]] != clause.get("quote") or clause.get("kind") not in {"hard", "soft", "objective", "procedure", "context", "unresolved"} or not isinstance(clause.get("targets", []), list) or not set(clause.get("targets", [])) <= known:
                     return False
-                if clause["kind"] == "unresolved" or clause["kind"] != "context" and not clause.get("targets"):
+                money_only = clause["kind"] == "unresolved" and clause.get("targets") == ["budget"] and any(debt["quote"] == clause.get("quote") for debt in self.money_debts)
+                if clause["kind"] == "unresolved" and not money_only or clause["kind"] != "context" and not clause.get("targets"):
                     self.compile_error = {"reason": "unbound_clause", "row": clause_index, "clause": copy.deepcopy(clause), "known_targets": sorted(known)}
                     return False
                 covered.update(range(*span))
@@ -2102,7 +2134,9 @@ class VerificationFSM:
 
     def budget_exceeded(self, amount):
         bound = number(self.rules.get("budget"))
-        return bound is not None and (amount > bound or self.rules.get("budget_strict") is True and amount == bound)
+        if bound is not None and (amount > bound or self.rules.get("budget_strict") is True and amount == bound):
+            return True
+        return any(not {"ge": amount >= row["value"], "gt": amount > row["value"], "eq": amount == row["value"]}[row["op"]] for row in getattr(self, "money_predicates", []))
 
     def source_form(self, value):
         """Presentation comparison, never a product synonym or unit conversion."""
@@ -2113,10 +2147,10 @@ class VerificationFSM:
         unit = str(self.rules.get("money_unit", ""))
         if not unit:
             return []
-        inclusive = r"(?:less|lower|cheaper)\s+than\s+or\s+equal\s+to|at\s+or\s+(?:below|under)|at\s+most|(?:no|not|never)\s+(?:more|higher|greater|pricier|dearer)\s+than|(?:not|never)\s+exceeding|(?:does|do)\s+not\s+exceed|not\s+(?:going\s+)?(?:above|over)|up\s+to(?:\s+and\s+including)?|(?:a\s+)?maximum(?:\s+of)?|(?:an?\s+)?(?:hard\s+)?(?:upper\s+)?limit(?:\s+of)?|(?:a\s+)?ceiling(?:\s+of)?|within(?:\s+a)?"
-        exclusive = r"not\s+at\s+least|(?:strictly\s+)?(?:less\s+than|lower\s+than|cheaper\s+than|short\s+of|(?:under|below|beneath)(?:\s+the)?)"
+        inclusive = r"(?:less|lower|cheaper)\s+than\s+or\s+equal\s+to|at\s+or\s+(?:below|under)|at\s+(?:the\s+very\s+)?most|(?:no|not|never)\s+(?:more|higher|greater|pricier|dearer)\s+than|(?:not|never)\s+exceeding|(?:does|do)\s+not\s+exceed|not\s+(?:going\s+)?(?:above|over)|nothing\s+beyond|(?:a\s+)?budget\s+topping\s+out\s+at|up\s+to(?:\s+and\s+including)?|(?:a\s+)?maximum(?:\s+of)?|(?:an?\s+)?(?:hard\s+)?(?:upper\s+)?limit(?:\s+of)?|(?:a\s+)?ceiling(?:\s+of)?|within(?:\s+a)?"
+        exclusive = r"not\s+(?:at\s+least|reaching)|(?:strictly\s+)?(?:less\s+than|lower\s+(?:in\s+price\s+)?than|cheaper\s+than|short\s+of|(?:under|below|beneath)(?:\s+the)?)"
         lead = inclusive+"|"+exclusive
-        pattern = r"(?<![\w.+-])(?:(?P<operator>"+lead+r")\s+)?(?P<amount>\d+(?:\.\d+)?)\s+"+"(?-i:"+re.escape(unit)+")"+r"(?!\w)(?:\s+(?P<trailing>being\s+the\s+most\s+I(?:\x27ll|\s+will)\s+pay|cap|mark|or\s+(?:less|lower|cheaper|below|under)|at\s+most|max(?:imum)?|tops|inclusive|limit)(?!\w))?"
+        pattern = r"(?<![\w.+-])(?:(?P<operator>"+lead+r")\s+)?(?P<amount>\d+(?:\.\d+)?)\s+"+"(?-i:"+re.escape(unit)+")"+r"(?!\w)(?:\s+(?P<trailing>being\s+the\s+most\s+I(?:\x27ll|\s+will)\s+pay|as\s+(?:my|our|the)\s+upper\s+bound|cap|mark|line|or\s+(?:less|lower|cheaper|below|under)|at\s+most|max(?:imum)?|tops|inclusive|limit)(?!\w))?"
         bounds = []
         for match in re.finditer(pattern, text, re.I):
             operation = re.sub(r"\s+", " ", (match.group("operator") or "").casefold())
@@ -2131,10 +2165,49 @@ class VerificationFSM:
             if re.search(r"\b(?:not|no|never|don't|do not)\s+(?:\w+\s+){0,3}$", prefix, re.I):
                 continue
             strict = bool(re.fullmatch(exclusive, operation, re.I))
-            if trailing == "mark" and not re.fullmatch(exclusive, operation, re.I):
+            if trailing in {"mark", "line"} and not re.fullmatch(exclusive, operation, re.I):
                 continue
             bounds.append((number(match.group("amount")), strict, match.span()))
+        # A spending amount can be the local antecedent of a later ceiling.
+        # Keep the whole sentence and reject competing numeric referents; this
+        # is a relation between source spans, not a calendar/product template.
+        for operand in re.finditer(r"(?<![\w.+-])(\d+(?:\.\d+)?)\s+"+"(?-i:"+re.escape(unit)+")"+r"(?!\w)", text, re.I):
+            if any(a <= operand.start() and b >= operand.end() for _, _, (a, b) in bounds):
+                continue
+            start = max([0]+[m.end() for m in re.finditer(r"[;!?\n]|\.(?!\d)", text[:operand.start()])])
+            stop = re.search(r"[;!?\n]|\.(?!\d)", text[operand.end():])
+            end = operand.end()+stop.start() if stop else len(text)
+            before, after = text[start:operand.start()], text[operand.end():end]
+            spending = re.search(r"\b(?:I|we)\s+(?:can|may)\s+spend\s*$|\b(?:I(?:'ve| have)|we(?:'ve| have))\s+got\s*$", before, re.I)
+            available = spending and (re.search(r"\bspend\b", before, re.I) or re.match(r"\s+to\s+spend\b", after, re.I))
+            ceiling = re.search(r"\bnot\s+(?:a(?:\s+single)?|one)\s+\w+\s+(?:over|above)(?:\s+that)?\b|\b(?:that(?:'s| is)|my|our|the)\s+(?:my\s+|our\s+)?ceiling\b", after, re.I)
+            if available and ceiling and not re.search(r"\d|\b(?:at least|minimum|around|roughly|approximately|or more)\b", before[spending.start():]+after, re.I):
+                bounds.append((number(operand.group(1)), False, (start, end)))
         return bounds
+
+    def counted_operand(self, text, amount_start, amount_end, literal_unit):
+        """Prove this number belongs to an actual resource/item count."""
+        value = number(text[amount_start:amount_end])
+        left = re.split(r"[;.!?\n]", text[:amount_start])[-1]
+        right = text[amount_end:]
+        limit = self.rules.get("questions_limit")
+        # The source supplies both the communication dimension and agent-side
+        # ownership. The numeric value must match the validated limit; no unit
+        # name is globally exempt from financial checks.
+        communication = re.match(r"\s+(?:messages?|questions?)\b", right, re.I) and re.search(r"\b(?:from\s+your\s+side|you\s+(?:may|can|must|shall)\s+(?:send|ask))\b", left+right.split('.')[0], re.I)
+        if type(limit) is int and value == limit and communication:
+            return True
+        if hasattr(self, "limit") and value == self.limit:
+            if re.match(r"\s+steps?\b", right, re.I) and re.search(r"\b(?:you|your|agent|maximum|limit|total)\b", left+right.split('.')[0], re.I):
+                return True
+        if not re.search(r"\b(?:buy|purchase|order|get)\b[^;.!?]*\btotal\s+of\s*$", left, re.I):
+            return False
+        for item in self.items.values():
+            kind = str(item.get("kind", ""))
+            noun = re.search(r"(?<!\w)"+re.escape(kind)+r"s?(?!\w)", right.split('.')[0], re.I) if kind else None
+            if item.get("quantity") == value and noun and not re.search(r"\b(?:cost|price|pay|spend|budget|fee|charge)\b", right[:noun.start()], re.I):
+                return True
+        return False
 
     def uncovered_financial_unit(self, text):
         """Check literal financial operands independently of the chosen unit.
@@ -2152,6 +2225,8 @@ class VerificationFSM:
             literal = text[match.start("unit"):]
             if match.group("role").casefold()=="total" and re.match(r"(?:quantity|count|number)\b",match.group("relation"),re.I):
                 continue
+            if self.counted_operand(text, match.start("amount"), match.end("amount"), match.group("unit")):
+                continue
             if unit and match.group("amount")[:1] not in {"+","-"} and re.match(re.escape(unit)+r"(?!\w)",literal):
                 continue
             # A retained, source-quoted measurement keeps its property unit.
@@ -2159,6 +2234,85 @@ class VerificationFSM:
             if not owned:
                 return True
         return False
+
+    def initial_money_debts(self):
+        unit = str(self.rules.get("money_unit", ""))
+        if not unit:
+            return []
+        relations = self.money_operators(self.query)
+        debts = []
+        for match in re.finditer(r"(?<![\w.+-])(\d+(?:\.\d+)?)\s+"+"(?-i:"+re.escape(unit)+")"+r"(?!\w)", self.query, re.I):
+            if any(a <= match.start() and b >= match.end() for _, _, (a,b) in relations):
+                continue
+            start = max([0]+[m.end() for m in re.finditer(r"[;!?\n]|\.(?!\d)", self.query[:match.start()])])
+            tail = re.search(r"[;!?\n]|\.(?!\d)", self.query[match.end():])
+            end = match.end()+tail.start() if tail else len(self.query)
+            quote = self.query[start:end].strip()
+            if not self.unresolved_money_comparison(quote):
+                continue
+            # Each independent operand remains a separate debt. Duplicate or
+            # mixed-number sentences cannot be narrowed to one convenient cap.
+            operands = list(re.finditer(r"(?<![\w.+-])\d+(?:\.\d+)?", quote))
+            prefix = self.query[start:match.start()]
+            fixed = None
+            for operation, pattern in (("ge", r"\b(?:at\s+least|not\s+(?:under|below)|minimum(?:\s+of)?)\s*$"), ("gt", r"\b(?:more\s+than|above|over)\s*$"), ("eq", r"\b(?:exactly|equal\s+to)\s*$")):
+                found = re.search(pattern, prefix, re.I)
+                if found and not re.search(r"\b(?:not|no|never)\s*$", prefix[:found.start()], re.I):
+                    fixed = {"op": operation, "value": number(match.group(1)), "unit": unit, "quote": quote}
+                    break
+            debts.append({"quote": quote, "span": [match.start(), match.end()], "amount": number(match.group(1)), "unit": unit, "single_operand": len(operands) == 1, "resolved": False, "retained": fixed})
+        return debts
+
+    def clarify_initial_money(self):
+        """A registered budget interpretation is never purchase authority."""
+        debt = next((row for row in self.money_debts if not row["resolved"]), None)
+        if debt is None:
+            return True
+        key = fingerprint((debt, self.request_revision, self.meaning_request()))
+        if key in self.money_attempted or not debt["single_operand"]:
+            return False
+        # Earlier mandatory work and final consent retain their own budgets.
+        if any(d.get("approval") or d.get("expects_reply") for d in self.contract.get("procedures", []) if d["when"] in {"before_search", "before_detail"}) or not self.duty("before_search"):
+            return False
+        tool = self.tool("message")
+        steps, messages = self.reserve()
+        if tool is None or self.remaining() <= steps+1 or self.questions >= self.question_limit()-messages:
+            return False
+        message = "Budget meaning only. Please restate the exact allowed total with the literal amount and unit for '"+debt["quote"]+"'. State the complete comparison, not Yes. All other bounds and duties remain. This is not permission to buy."
+        try:
+            args = self.fit_message(tool, [message])
+        except ValueError:
+            return False
+        stamp = self.meaning_request()
+        self.money_attempted.add(key)
+        registration = {"debt": copy.deepcopy(debt), "tool": tool["name"], "args": copy.deepcopy(args), "step": self.step+1, "request": stamp, "revision": self.request_revision}
+        self.money_questions[key] = registration
+        response = self.send(tool["name"], args, "message")
+        actual = self.sources.get(self.step, {})
+        text = self.answer_text(response)
+        if actual.get("tool") != registration["tool"] or actual.get("args") != registration["args"] or self.step != registration["step"] or self.request_revision != registration["revision"] or self.meaning_request() != stamp or not isinstance(text, str):
+            return False
+        comparisons = self.money_operators(text)
+        if len(comparisons) != 1 or comparisons[0][0] != debt["amount"] or self.unresolved_money_comparison(text) or not self.budget_clause_owner(text):
+            self.emit("blocked", reason="monetary_clarification_unresolved", source=debt["quote"], reply=text)
+            return False
+        # A narrower comparison supplied freshly by the shopper is an exact
+        # interpretation of only this operand. Neighbouring duties never pass
+        # through this dedicated channel or become consent.
+        value, strict, _ = comparisons[0]
+        current = number(self.rules.get("budget"))
+        self.rules["budget"] = value if current is None else min(current, value)
+        if current is None or value < current:
+            self.rules["budget_strict"] = strict
+        elif value == current:
+            self.rules["budget_strict"] = self.rules.get("budget_strict") is True or strict
+        debt["resolved"] = True
+        self.request_revision += 1
+        self.quotes.clear()
+        self.finish_stamp = None
+        self.procedure_done = {k:v for k,v in self.procedure_done.items() if not any(d["id"] == k and (d.get("approval") or d.get("repeat_on_change")) for d in self.contract.get("procedures", []))}
+        self.emit("money_meaning_resolved", source=debt["quote"], reply=text, amount=str(value), strict=strict, unit=debt["unit"])
+        return True
 
     def unresolved_money_comparison(self, text):
         if self.uncovered_financial_unit(text):
@@ -2281,7 +2435,7 @@ class VerificationFSM:
                   r"I(?:'ll| will)\s+say\s+no\s+to\s+"+deictic,
                   deictic+r"\s+(?:isn't|is not)\s+for\s+(?:me|us)",
                   r"I(?:'ll| will)\s+pass", r"let's\s+not",
-                  r"I(?:'d| would)\s+rather\s+not\s+(?:buy|purchase|order)\s+"+deictic,
+                  r"I(?:'d| would)\s+rather\s+not(?:\s+(?:buy|purchase|order)\s+"+deictic+r")?",
                   r"not\s+(?:quite\s+)?what\s+(?:I(?:'m| am)|we(?:'re| are))\s+looking\s+for",
                   r"(?:nah[ ,:]+)?(?:this|that)(?:\x27s| is)\s+not\s+the\s+one",
                   r"I(?:\x27d| would)\s+rather\s+you\s+(?:didn\x27t|did not)\s+(?:buy|order|purchase)\s+"+deictic,
@@ -2867,8 +3021,15 @@ class VerificationFSM:
                     return None
                 local_role = any(isinstance(row,dict) and row.get("kind")=="answer" and isinstance(row.get("quote"),str) and core.casefold() in row["quote"].casefold() and len(re.findall(r"[a-z]+",row["quote"],re.I))<=2 for row in reading.get("source_clauses",[]))
                 discourse_particle = re.fullmatch(r"[a-z]+\s+then",core,re.I) is not None and any(isinstance(row,dict) and row.get("kind")=="answer" and core.lower() in str(row.get("quote","")).lower() for row in reading.get("source_clauses",[]))
-                dialogue = (local_role or discourse_particle) and len(core.split()) <= 2 and not re.search(r"[-\d]", core) and any(self.bound_purchase_act(c, question) for c in self.reply_clauses(text))
+                refusal_context = votes == {False} and any(self.proposal_refusal(c, question, reading) for c in self.reply_clauses(text))
+                scoped_context = refusal_context and any(isinstance(row, dict) and row.get("kind") == "neutral" and row.get("quote", "").strip().casefold() == core.casefold() for row in reading.get("source_clauses", []))
+                # An infinitival speaker aside can share the original refusal
+                # span. It is eligible for a separate meaning question only;
+                # no adjective/courtesy dictionary makes it accepted here.
+                scoped_context |= refusal_context and re.fullmatch(r"to\s+be\s+[a-z]+", core, re.I) is not None
+                dialogue = ((local_role or discourse_particle) and len(core.split()) <= 2 and any(self.bound_purchase_act(c, question) for c in self.reply_clauses(text)) or scoped_context) and not re.search(r"[-\d]", core)
                 values = [str(v) for listing in self.listings.values() for value in listing.attributes.values() for v in (value if isinstance(value, list) else [value]) if isinstance(v, (str, int, float))]
+                values += [str(name) for listing in self.listings.values() for name in listing.attributes]
                 dialogue &= not any(v and self.source_form(v) in self.source_form(core) for v in values)
                 if not dialogue:
                     return None
@@ -4268,6 +4429,11 @@ class VerificationFSM:
                         opening_ids(value)
             opening_ids(opening)
         while not self.done and self.remaining() > 0 and time.monotonic() < self.deadline-5:
+            if any(not row["resolved"] for row in self.money_debts):
+                self.stage = "budget_meaning"
+                if self.clarify_initial_money():
+                    continue
+                break
             if self.purchase_uncertain:
                 self.emit("blocked", reason="delivered_purchase_effect_remains_unknown")
                 break

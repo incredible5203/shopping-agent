@@ -1,7 +1,7 @@
 """Private ORO submission. Runtime-derived evidence; no archived agent imports."""
 from __future__ import annotations
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v11'
+IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v12'
 import json
 import math
 import re
@@ -233,10 +233,10 @@ def _source_money_comparisons(text, unit, *, complete=False, normalize_unit=Fals
     operator prevents a strict substring in `less than or equal to` or `not
     below` from reversing its meaning. No unit conversion is performed.
     """
-    inclusive=r'never more than|no (?:pricier|dearer) than|with a hard limit of|at (?:or )?(?:below|under)|at most|up to(?: and including)?|no (?:more|higher|greater) than|not (?:more|higher|greater) than|(?:at )?(?:a )?maximum of|(?:an? )?(?:upper limit|ceiling) of|less than or equal to|not (?:exceeding|to exceed)|not (?:going )?(?:above|over)|within(?: a)?'
-    strict=r'short of|below the|strictly (?:below|under|less than)|less than|cheaper than|lower than|beneath|under|below'
+    inclusive=r'capped at|never more than|no (?:pricier|dearer) than|with a hard limit of|at (?:or )?(?:below|under)|at most|up to(?: and including)?|no (?:more|higher|greater) than|not (?:more|higher|greater) than|(?:at )?(?:a )?maximum of|(?:an? )?(?:upper limit|ceiling) of|less than or equal to|not (?:exceeding|to exceed)|not (?:going )?(?:above|over)|within(?: a)?'
+    strict=r'not reaching|lower in price than|short of|below the|strictly (?:below|under|less than)|less than|cheaper than|lower than|beneath|under|below'
     lower=r'not (?:less than or equal to|at (?:or )?(?:below|under)|at most|below|under|less than|cheaper than|lower than|beneath)|no (?:less|lower|cheaper) than|at least|more than|greater than|above|over'
-    pattern=r'(?<!\w)(?P<op>'+inclusive+'|'+lower+'|'+strict+r')\s+(?:the\s+)?(?P<n>\d+(?:\.\d+)?)\s+'+r'(?'+('i' if normalize_unit else '-i')+':'+re.escape(unit)+r')\b(?P<inclusive_tail>\s+inclusive|\s+(?:limit|cap))?(?P<mark>\s+mark)?|(?P<post>\d+(?:\.\d+)?)\s+'+r'(?'+('i' if normalize_unit else '-i')+':'+re.escape(unit)+r')\s+(?P<tail>or (?:below|under|less|cheaper)|at most|tops|max(?:imum)?|being the most I(?:’|\')ll pay)\b|(?P<cap>\d+(?:\.\d+)?)\s+'+r'(?'+('i' if normalize_unit else '-i')+':'+re.escape(unit)+r')\s+cap\b'
+    pattern=r'(?<!\w)(?P<op>'+inclusive+'|'+lower+'|'+strict+r')\s+(?:the\s+)?(?P<n>\d+(?:\.\d+)?)\s+'+r'(?'+('i' if normalize_unit else '-i')+':'+re.escape(unit)+r')\b(?P<inclusive_tail>\s+inclusive|\s+(?:limit|cap))?(?P<mark>\s+mark)?|(?P<post>\d+(?:\.\d+)?)\s+'+r'(?'+('i' if normalize_unit else '-i')+':'+re.escape(unit)+r')\s+(?P<tail>or (?:below|under|less|cheaper)|at (?:the very )?most|tops|max(?:imum)?|being the most I(?:’|\')ll pay)\b|(?P<cap>\d+(?:\.\d+)?)\s+'+r'(?'+('i' if normalize_unit else '-i')+':'+re.escape(unit)+r')\s+cap\b'
     covered=[]
     for match in re.finditer(pattern,text,re.I):
         op=' '.join((match['op'] or match['tail'] or 'cap').casefold().split())
@@ -246,14 +246,14 @@ def _source_money_comparisons(text, unit, *, complete=False, normalize_unit=Fals
         prefix=re.split(r'[.!?;,—–](?!\d)',text[:match.start()])[-1]
         unsupported=bool(re.search(r"\b(?:not|no|never|don't|do not)\b",prefix,re.I)) or bool(match['inclusive_tail'] and match['inclusive_tail'].strip().casefold()=='inclusive' and (lower_bound or exclusive))
         covered.append(match.span())
-        yield {'value':match['n'] or match['post'] or match['cap'],'unit':unit,'strict':exclusive,'lower':lower_bound,'unresolved':unsupported or bool(match['mark'] and op!='below the')}
+        yield {'value':match['n'] or match['post'] or match['cap'],'unit':unit,'strict':exclusive,'lower':lower_bound,'unresolved':unsupported or bool(match['mark'] and op!='below the'),'span':list(match.span())}
     # An unowned exact monetary operand is a semantic debt, never an inclusive
     # budget merely because an interpreter supplied its numeric value.
     for operand in re.finditer(r'(?<![\w.])(\d+(?:\.\d+)?)\s+'+re.escape(unit)+r'\b',text,re.I if normalize_unit else 0):
         if any(a<=operand.start() and operand.end()<=b for a,b in covered):continue
         clause=re.split(r'[.!?;,](?!\d)',text[:operand.start()])[-1]
         default=bool(re.fullmatch(r"\s*(?:(?:actually|now)\s+)?(?:(?:(?:my|the|our)\s+)?budget\s*(?:is\s+)?(?:now\s+)?|(?:i|we)\s+can\s+(?:spend|pay|afford)\s+)",clause,re.I))
-        yield {'value':operand[1],'unit':unit,'strict':False,'lower':False,'unresolved':not default}
+        yield {'value':operand[1],'unit':unit,'strict':False,'lower':False,'unresolved':not default,'span':list(operand.span())}
 
 
 def _stock_fact(value):
@@ -2417,6 +2417,8 @@ class InferenceModelPolicy:
             return True
         return isinstance(content, list) and any((isinstance(block, dict) and block.get('type') in {'thinking', 'redacted_thinking', 'reasoning'} for block in content))
 
+_PLANNER += "\nFor a validated request whose sole remaining issue is one exact monetary relation, add money_uncertainties:[{source_id,quote,value,unit}]. Quote the actual uncertain spending clause and retain every other rule/procedure; this never means complete:false is acceptable. With unknown direction use budget:null, not an invented cap. The runtime may ask a bounded non-approval clarification. Sources whose reply_scope.kind is meaning contain a runtime-authored meaning proposition; interpret an answer to exactly that proposition with the usual source/action/parts and copied proposition. An accept/reject there confirms/rejects that meaning only, never purchase consent. If candidate_role is unknown, an explicit fresh explanation can supply meaning_resolution:{origin_source,fragment,role:permission|refusal,direction:boolean}; quote the exact original fragment and do not invent that interpretation for bare Yes. Preserve any independent condition, unknown span or residual separately."
+
 class PlanValidationError(ValueError):
     """A bounded, field-specific repair diagnostic without partial plan commits."""
 
@@ -2520,6 +2522,81 @@ class LivePlan:
         self.optional_probe_actions = set()
         self.retired_requirements, self.transaction_event_values = {}, {}
         self.implicit_cart_units, self.read_repetitions = {}, {}
+        self.money_uncertainties, self.money_questions, self.money_answers = {}, {}, {}
+        self.money_reasks = set()
+
+    def money_scope(self, source_id):
+        return _stable((self.sources.get(source_id,{}).get('value'),self.engine.requirement_revision,
+            self.plan.get('expected_quantities'),self.plan.get('money_unit'),self.procedure_specs,
+            bool(self.ambiguous_effects)))
+
+    def stage_money_uncertainty(self, patch):
+        """An explicit partial monetary record does not weaken other validation."""
+        for row in patch.get('money_uncertainties',[]) if isinstance(patch.get('money_uncertainties',[]),list) else []:
+            if not isinstance(row,dict):continue
+            source_id=str(row.get('source_id',''));source=self.sources.get(source_id,{})
+            text=_shopper_text(source.get('value'));quote=row.get('quote');unit=row.get('unit');value=str(row.get('value',''))
+            if source.get('role')!='shopper' or not isinstance(text,str) or not isinstance(quote,str) or not quote or quote not in text or not isinstance(unit,str) or unit!=self.plan.get('money_unit'):continue
+            if self.foreign_payable_unit(self.owned_budget_source(text,unit),unit,normalized=source_id=='query'):continue
+            parsed=list(_source_money_comparisons(quote,unit,normalize_unit=source_id=='query'))
+            if len(parsed)!=1 or not parsed[0].get('unresolved') or parsed[0]['value']!=value or text.count(quote)!=1 or 'span' not in parsed[0]:continue
+            key=_stable((source_id,text,quote,value,unit))
+            span=[text.index(quote)+offset for offset in parsed[0]['span']]
+            self.money_uncertainties.setdefault(key,{'source_id':source_id,'source_text':text,'quote':quote,'value':value,'unit':unit,'span':span})
+
+    def resolved_money_rows(self, source_id, rows):
+        output=[]
+        for row in rows:
+            matches=[(key,debt) for key,debt in self.money_uncertainties.items() if debt['source_id']==source_id and debt['value']==row['value'] and debt['unit']==row['unit'] and debt['span']==row.get('span') and debt['source_text']==_shopper_text(self.sources.get(source_id,{}).get('value'))]
+            replacement=self.money_answers.get(matches[0][0]) if row.get('unresolved') and len(matches)==1 else None
+            output.extend(deepcopy(replacement['rows']) if replacement and replacement['scope']==self.money_scope(source_id) else [row])
+        return output
+
+    def money_recovery(self):
+        if self.ambiguous_effects or self.confirmed_terminal_effects:return
+        for key,debt in self.money_uncertainties.items():
+            if key in self.money_answers:continue
+            signatures={signature for signature,row in self.money_questions.items() if row['key']==key}
+            if any(_stable((source.get('tool'),source.get('args'))) in signatures for source in self.sources.values() if source.get('role')=='shopper'):continue
+            if any(_stable((task.get('tool_name'),task.get('args'))) in signatures for task in self.work):continue
+            if debt['source_text']!=_shopper_text(self.sources.get(debt['source_id'],{}).get('value')):continue
+            if self.plan.get('questions_limit') is not None and self.plan['questions_limit']-self.questions_used<=self.reserve_plan()['questions']:continue
+            wording='Please clarify only the spending relation in '+json.dumps(debt['quote'])+'. State the exact required total or explicit lower/upper bound(s), each with the literal unit '+json.dumps(debt['unit'])+'. No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.'
+            action=self.message_action(wording)
+            if action is None:continue
+            name,args,_=action;self.money_reasks.add(key)
+            self.money_questions[_stable((name,args))]={'key':key,'scope':self.money_scope(debt['source_id']),'registered_step':self.current_step}
+            self.work.insert(0,{'kind':'question','required':True,'tool_name':name,'args':args,'benefit':12})
+            return
+
+    def observe_money_answer(self, source_id, name, args, observation):
+        registration=self.money_questions.get(_stable((name,args)))
+        if not registration or self.current_step<=registration['registered_step']:return False
+        debt=self.money_uncertainties[registration['key']]
+        if registration['scope']!=self.money_scope(debt['source_id']):return False
+        text=_shopper_text(observation)
+        if not isinstance(text,str):return False
+        rows=[]
+        for fragment in re.split(r'\s+and\s+|[;.!?](?!\d)',text):
+            fragment=fragment.strip()
+            if not fragment:continue
+            exact=re.fullmatch(r'exactly\s+(\d+(?:\.\d+)?)\s+'+re.escape(debt['unit']),fragment,re.I)
+            if exact:
+                # The unit remains literal, including its case.
+                if not fragment.endswith(debt['unit']):return False
+                rows.extend([{'value':exact[1],'unit':debt['unit'],'strict':False,'lower':side,'unresolved':False} for side in (False,True)])
+                continue
+            parsed=list(_source_money_comparisons(fragment,debt['unit'],complete=True))
+            if len(parsed)!=1 or parsed[0].get('unresolved'):return False
+            rows.extend(parsed)
+        if not rows or len(rows)>2:return False
+        self.approval_floor=self.current_step
+        for identifier,procedure in self.engine.procedures.items():
+            if procedure.repeat_on_change:self.engine.completed.pop(identifier,None)
+        self.cost_quotes.clear()
+        self.money_answers[registration['key']]={'rows':rows,'scope':self.money_scope(debt['source_id']),'answer_source':source_id}
+        self.reply_resolutions.add(source_id)
+        return True
 
     def source_step(self, source_id):
         source_id = str(source_id)
@@ -3121,10 +3198,15 @@ class LivePlan:
                 re.fullmatch(r"(?:this|that)(?:'s| is) (?:exactly )?(?:not )?(?:the )?one|[a-z]+ then",fragment.casefold().strip(' ,.!;:'))
                 for part in parts for fragment in re.split(r'[,;—–]|[.!?](?!\d)',part['quote']) if fragment.strip(' ,.!;:'))
             old=self.reply_action_ambiguities.get(source_id)
-            if conflict and not old and not reference_only:return
+            # A meaning question is not an eligibility or purchase decision.
+            # Do not require the original phrase to belong to a closed set of
+            # evaluative/deictic productions merely to ask what it meant.
+            if any(re.match(r'\s*(?:(?:and|but)\s+)?(?:an?\s+|the\s+(?!order\b|purchase\b)|in\s+|with\s+|without\s+|at\s+)',fragment,re.I) for fragment in re.split(r'[.!?;,—–](?!\d)',text) if fragment.strip()):return
+            if re.search(r'\d|[^\x00-\x7f\u2010-\u202f]|\b(?:two|three|four|five|six|seven|eight|nine|ten)\b',text,re.I):return
             # These are clause/argument boundaries, not product-kind rules.
-            material=(r'\b(?:rotate|repaint|paint|engrave|modify|configure|install|before|after|though|must|needs?|requires?|include|receipt)\b'
+            material=(r'\b(?:if|unless|provided|assuming|except|until|only|ensure|arriv\w*|deliver\w*|ship\w*|wrapp?\w*|warranty|seller|invoice|attach|add|spare|rotate|repaint|paint|engrave|modify|configure|install|before|after|though|must|needs?|requires?|include|receipt)\b|as long as'
                 r"|\bmake (?:sure|certain)\b|\bmake (?:it|this|that)\s+\S|\b(?:it|this|that) (?:can't|cannot)\b"
+                r'|\b(?:it|this|that) has to\b'
                 r'|\b(?:i|we) (?:want|need|require)\s+.+?\b'
                 r'|\b(?:with|in|to|at) (?:an?|the|my|our|[a-z]+er|plain)\b')
             if re.search(material,text,re.I):return
@@ -3171,8 +3253,14 @@ class LivePlan:
                 if action is not None:
                     name,args,_=action
                     self.reply_retry_contexts.add(root)
+                    meaning={'kind':'meaning','origin_source':source_id,'fragment':record['text'],
+                        'candidate_role':proposal['kind'] if proposal else 'unknown',
+                        'candidate_direction':proposal['vote'] if proposal else None,
+                        'origin_scope':deepcopy(proposal['scope']) if proposal else self.semantic_role_scope(source_id),
+                        'question':{'tool':name,'args':deepcopy(args)},'registered_step':self.current_step}
                     self.reply_condition_questions[_stable((name,args))]={'source_id':source_id,'registered_step':self.current_step,
-                        'semantic':True,'proposal':deepcopy(proposal),'scope':deepcopy(proposal['scope']) if proposal else None}
+                        'semantic':True,'proposal':deepcopy(proposal),'scope':deepcopy(proposal['scope']) if proposal else None,
+                        'meaning_proposition':meaning}
                     self.work.insert(0,{'kind':'question','required':True,'tool_name':name,'args':args,'benefit':11})
                 continue
             if any(row['source_id']==source_id for row in self.reply_condition_questions.values()):continue
@@ -3578,6 +3666,9 @@ class LivePlan:
                 self.reply_semantic_unknowns[source_id]=text
                 self.reply_explicit_unknowns.add(source_id)
                 continue
+            if source.get('reply_scope',{}).get('kind')=='meaning':
+                self.consume_meaning_record(source_id,record,text,vote_claims)
+                continue
             if not vote_claims and record.get('proposition') is None and self.model_property_reply(source_id,record,text,patch):
                 self.reply_interpretations[source_id]={'property':True,'text':text,'signature':_stable((source.get('tool'),source.get('args')))}
                 self.reply_semantic_unknowns.pop(source_id,None)
@@ -3601,6 +3692,52 @@ class LivePlan:
                 elif source_id.isdigit() and int(source_id)>self.approval_floor and snapshot==self.cart_fingerprint(lines) and not self.cart_dirty:
                     self.engine.complete_procedure(procedure,success=True,evidence=_stable(('interpreted',source_id,signature)))
                     self.approval_snapshots[procedure]=snapshot;self.approval_lines[procedure]=lines
+
+    def consume_meaning_record(self, source_id, record, text, votes):
+        """Interpret one fresh registered meaning answer, never transaction consent.
+
+        Source/action/span coverage has already been checked by the native
+        interpreter. A typed answer still cannot own a separate product,
+        quantity, procedure, conditional, opaque or explicitly unknown tail.
+        """
+        source=self.sources[source_id];signature=_stable((source.get('tool'),source.get('args')))
+        registration=self.reply_condition_questions.get(signature)
+        proposition=source.get('reply_scope')
+        if not registration or proposition!=registration.get('meaning_proposition') or record.get('proposition')!=proposition or not votes or len(set(votes))!=1:return
+        proposal=registration.get('proposal');original=registration['source_id']
+        if proposal is None:
+            resolution=record.get('meaning_resolution');origin=self.sources.get(original,{})
+            role=resolution.get('role') if isinstance(resolution,dict) else None
+            if not isinstance(resolution,dict) or resolution.get('origin_source')!=original or resolution.get('fragment')!=proposition['fragment'] or role not in {'permission','refusal'} or type(resolution.get('direction')) is not bool or resolution['direction'] is not (role=='permission'):return
+            original_text=_shopper_text(origin.get('value'))
+            if not isinstance(original_text,str) or proposition.get('origin_scope')!=self.semantic_role_scope(original):return
+            reconstructed={'proposition':origin.get('reply_scope'),'parts':[{'kind':'accept' if role=='permission' else 'reject','span':[0,len(original_text)],'quote':original_text}]}
+            self.propose_reply_role(original,reconstructed,original_text,{})
+            proposal=self.reply_role_proposals.get(original)
+        if proposal is None or original in self.reply_explicit_unknowns or not source_id.isdigit() or int(source_id)<=registration['registered_step']:return
+        current=self.semantic_role_scope(original,self.clarifications.questions.get(proposal['question_id'])) if proposal['kind']=='indifference' else self.semantic_role_scope(original)
+        if current!=proposal['scope'] or any(str(row.get('source_id'))==original for row in self.requirements.values()):return
+        if any(part['kind'] not in {'accept','reject','neutral'} for part in record['parts']):return
+        # These checks retain independent source debts, not a courtesy grammar.
+        normalized=text.casefold().replace('’',"'")
+        if re.search(r'\d|[^\x00-\x7f\u2010-\u202f]|\b(?:if|unless|provided|except|before|after|until|must|needs?|requires?|include|add|attach|deliver\w*|ship\w*|receipt|with|without|instead|change|replace|withdraw|drop|remove)\b',normalized):return
+        if re.search(r"\b(?:i|we) (?:want|need|require)\b|\bmake (?:it|this|that|sure)\b",normalized):return
+        if any(re.match(r'\s*(?:an?\s+|the\s+(?!order\b|purchase\b))',clause) for clause in re.split(r'[.!?;](?!\d)',normalized) if clause.strip()):return
+        observed=set().union(*(set(_words(field))|set(_words(str(value))) for product in self.profile.opened for field,value in product.attributes.items())) if self.profile.opened else set()
+        if (set(_words(normalized))&observed)-set('this that it one purchase order transaction selection selected proposed fine good'.split()):return
+        diagnosed=_reply_polarity(text)
+        if diagnosed is not None and diagnosed is not votes[0]:return
+        if votes[0] and re.search(r"\b(?:not|never|cannot|no)\b|n't\b",normalized):return
+        if votes[0]:
+            self.reply_semantic_unknowns.pop(original,None);self.reply_source_debts.pop(original,None)
+            self.reply_action_ambiguities.pop(original,None);self.pending_reply_conditions.pop(original,None)
+            self.reply_resolutions.add(original)
+            if proposal['kind']=='refusal':
+                _,_,procedure,_=self.reply_proposition(original)
+                if procedure:self.approval_refusals[procedure]=self.procedure_attempt_snapshots.get(procedure)
+            if proposal['kind']=='indifference':self.clarifications.record_response(proposal['question_id'],'no_preference',original)
+        self.reply_resolutions.add(source_id)
+        self.sources[source_id]['meaning_answer']={'proposition':deepcopy(proposition),'answer':votes[0]}
 
     def plain_reply_recovery(self):
         """One exact-proposition re-ask for a benign unclassified response."""
@@ -3814,11 +3951,18 @@ class LivePlan:
         source_id = str(evidence.get('source_id', 'query'))
         text = _shopper_text(self.sources.get(source_id, {}).get('value', self.sources['query']['value'])) or ''
         budget, unit = self.plan.get('budget'), str(self.plan.get('money_unit', ''))
-        bounds = list(self.reply_budget_bounds.values())
-        if budget is not None and unit:
+        bounds=[]
+        for (origin,clause),retained in self.reply_budget_bounds.items():
+            row=deepcopy(retained);full=_shopper_text(self.sources.get(origin,{}).get('value'))
+            local=re.sub(r"^(?:if |only if )?(?:it(?:'s| is) |the total is |it stays )?",'',clause,flags=re.I)
+            if isinstance(full,str) and full.count(clause)==1 and isinstance(row.get('span'),list):
+                offset=full.index(clause)+len(clause)-len(local)
+                row['span']=[offset+position for position in row['span']]
+            bounds.extend(self.resolved_money_rows(origin,[row]))
+        if unit and (budget is not None or any(debt['source_id']==source_id for debt in self.money_uncertainties.values())):
             document=self.owned_budget_source(text,unit)
             if self.foreign_payable_unit(document,unit,normalized=source_id=='query'):return False
-            bounds.extend(_source_money_comparisons(document,unit,normalize_unit=source_id=='query'))
+            bounds.extend(self.resolved_money_rows(source_id,list(_source_money_comparisons(document,unit,normalize_unit=source_id=='query'))))
         for row in bounds:
             if row.get('unresolved') or total is None or total.unit!=_label(row['unit']):return False
             actual,limit=_decimal(total.amount),_decimal(row['value'])
@@ -4849,6 +4993,8 @@ class LivePlan:
         self.plain_reply_recovery()
         self.condition_recovery()
         self.schedule_observed_question()
+        self.stage_money_uncertainty(patch)
+        self.money_recovery()
         for reconciliation in patch.get('effect_reconciliations', []):
             source = self.sources.get(str(reconciliation.get('source_id')), {})
             contract = self.result_contract(source.get('tool'), self.role(source.get('tool'), source.get('args', {})))
@@ -5255,6 +5401,7 @@ class LivePlan:
         self.normalize_result(observation, name, args, role, step, finished=finished)
         if kind == 'message':
             self.questions_used += 1
+            self.observe_money_answer(str(step),name,args,observation)
             signature = _stable((name,args))
             withdrawal = self.reply_condition_questions.get(signature)
             polarity = _reply_polarity(observation)
@@ -5382,6 +5529,8 @@ class LivePlan:
         if kind == 'message':
             self.observe_revision_answer(str(step), name, args, observation)
             scope=self.delivered_reply_scope(str(step))
+            meaning=self.reply_condition_questions.get(_stable((name,args)),{}).get('meaning_proposition')
+            if meaning is not None:scope=deepcopy(meaning)
             if scope is not None:self.sources[str(step)]['reply_scope']=scope
             if identifier and _reply_polarity(observation) is False:
                 self.approval_refusals[str(identifier)] = self.procedure_attempt_snapshots.get(str(identifier))
@@ -5510,6 +5659,8 @@ class LivePlan:
                 self.advisory_diagnostics.append('Blocking revision cannot consume the last required approval message. Use a complete direct grounded same-unit update where justified; otherwise retain pending intent and do not buy.')
             return (False, decision.reason)
         if kind == 'message':
+            if procedure_id and any(key not in self.money_answers or self.money_answers[key]['scope']!=self.money_scope(debt['source_id']) for key,debt in self.money_uncertainties.items()):
+                return False,'resolve the registered spending relation before consuming purchase approval'
             permitted, reason = self.decision_evidence().question_allowed(self, {**role, 'tool': name}, args)
             if not permitted:
                 return (False, reason)
