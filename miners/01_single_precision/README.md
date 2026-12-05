@@ -1,7 +1,7 @@
 # Single-attribute precision
 
-Current implementation: **`single_precision.verification_fsm.v8`**, an independent verification state machine.
-The standalone submission candidate is [agent.py](agent.py): **277,677
+Current implementation: **`single_precision.verification_fsm.v9`**, an independent verification state machine.
+The standalone submission candidate is [agent.py](agent.py): **287,087
 UTF-8 bytes**, strictly below 900,000. Status: `development_candidate`.
 
 The designated development base remains **`single_precision.v1`**;
@@ -48,6 +48,6 @@ acceptance. No live submission or automatic baseline promotion is implied.
 selected by the user; it is not the earlier reviewed v1 snapshot. That original
 is preserved under `controls/reviewed_agent_v1/` with Git witnesses.
 The [six-candidate manifest](../six-candidates.json) identifies the six current
-review targets across three families. See the [current repair and validation record](../../notes/six-candidate-r5-remediation.md).
+review targets across three families. See the [current repair and validation record](../../notes/six-candidate-r6-remediation.md).
 Build/check both slots with `python3 prepare_six_miners.py` after the active
 source/artifact inputs are committed. Neither slot is automatically registered.
