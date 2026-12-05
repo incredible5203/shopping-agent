@@ -1517,7 +1517,7 @@ class PrecisionProofs:
             return True
         for node in getattr(self, "monetary_requirements", []):
             operation, value = node["relation"], node["number"]
-            if operation == "ge" and amount < value or operation == "gt" and amount <= value or operation == "eq" and amount != value:
+            if operation == "ge" and amount < value or operation == "gt" and amount <= value or operation == "le" and amount > value or operation == "lt" and amount >= value or operation == "eq" and amount != value or operation == "ne" and amount == value:
                 return True
         return False
 
@@ -1647,14 +1647,37 @@ class PrecisionProofs:
                 count = len(re.findall(r"(?<![\w.+-])[0-9]+(?:\.[0-9]+)?", fragment))
                 leading = self.query[start:token.start()]
                 words = re.findall(r"[a-z]+", leading.lower())
-                prior = None
-                for endings, relation in (([["at", "least"], ["not", "under"], ["not", "below"], ["minimum"], ["minimum", "of"]], "ge"), ([["more", "than"], ["over"], ["above"]], "gt"), ([["exactly"], ["equal", "to"]], "eq")):
-                    suffix = next((ending for ending in endings if words[-len(ending):] == ending), None)
-                    if suffix and (len(words) == len(suffix) or words[-len(suffix)-1] not in {"not", "no", "never"}):
-                        prior = {"relation": relation, "number": decimal(token.group(1)), "currency": currency, "source": fragment}
-                        break
-                nodes.append({"source": fragment, "span": [token.start(), token.end()], "number": decimal(token.group(1)), "currency": currency, "isolated": count == 1, "proved": False, "prior_edge": prior})
+                prior = self.original_money_edge(words, decimal(token.group(1)), currency, fragment)
+                approximate = words[-1:] in [["around"], ["about"], ["roughly"], ["approximately"], ["near"], ["lowish"], ["highish"]] or words[-2:] in [["lowish", "at"], ["highish", "at"]]
+                width = 2 if words[-2:] in [["lowish", "at"], ["highish", "at"]] else 1
+                approximate &= len(words) <= width or words[-width-1] not in {"not", "no", "never"}
+                nodes.append({"source": fragment, "span": [token.start(), token.end()], "number": decimal(token.group(1)), "currency": currency, "isolated": count == 1, "proved": False, "prior_edge": prior, "approximate": approximate})
         return nodes
+
+    def original_money_edge(self, words, number, currency, source):
+        # A longest operator suffix owns its original direction. Exterior
+        # negation reverses that whole edge, never an inner strict word.
+        phrases = {
+            "ge": ["at least", "no less than", "no lower than", "no cheaper than", "not less than", "not lower than", "not cheaper than", "never less than", "never lower than", "never cheaper than", "not under", "not below", "not beneath", "minimum", "minimum of"],
+            "gt": ["more than", "greater than", "above", "over", "not less than or equal to", "not lower than or equal to", "not cheaper than or equal to", "not at most", "not at or below", "not at or under"],
+            "le": ["at most", "no more than", "not more than", "never more than", "no higher than", "not higher than", "no greater than", "not greater than", "not above", "not over"],
+            "lt": ["less than", "lower than", "cheaper than", "under", "below", "beneath", "not at least"],
+            "eq": ["exactly", "equal to", "the same as"],
+        }
+        choices = [(phrase.split(), relation) for relation, operators in phrases.items() for phrase in operators]
+        choices.sort(key=lambda pair: len(pair[0]), reverse=True)
+        for suffix, relation in choices:
+            if words[-len(suffix):] != suffix:
+                continue
+            exterior = words[:-len(suffix)]
+            negatives = 0
+            while exterior and exterior[-1] in {"not", "no", "never"}:
+                negatives += 1
+                exterior.pop()
+            if negatives % 2:
+                relation = {"ge": "lt", "gt": "le", "le": "gt", "lt": "ge", "eq": "ne"}[relation]
+            return {"relation": relation, "number": number, "currency": currency, "source": source}
+        return None
 
     def resolve_money_node(self, node):
         """One native graph proof, scoped to this source monetary operand."""
@@ -1665,7 +1688,7 @@ class PrecisionProofs:
         descriptor = self.action("message")
         if descriptor is None:
             return False
-        message = "Budget meaning only. Please restate the complete permitted spending comparison for '"+node["source"]+"' using its exact amount and literal unit. A bare Yes cannot resolve this. Retain every other bound and duty. This is not permission to buy."
+        message = "Budget meaning only. Please restate the complete permitted spending comparison for '"+node["source"]+"' using its exact amount and literal unit. A bare Yes cannot resolve this. To change an unparsed relation, write Replace "+wire(node["source"])+" with followed by the complete comparison. Retain every other bound and duty. This is not permission to buy."
         try:
             args = self.arguments(descriptor, message=message)
         except ValueError:
@@ -1678,11 +1701,24 @@ class PrecisionProofs:
         text = self.reply_text(observed, descriptor)
         if registration["source"] != self.step or actual.get("tool") != registration["tool"] or actual.get("args") != registration["args"] or self.revision != registration["revision"] or self.request_stamp() != stamp or not isinstance(text, str):
             return False
-        edges = self.monetary_comparisons(text)
-        if len(edges) != 1 or edges[0][0] != node["number"] or self.unproved_money_relation(text) or not self.monetary_assertion_edge(text):
+        relation_text, replace = text, False
+        prefix = re.match(r"\s*replace\s+", text, re.I)
+        if prefix:
+            try:
+                source_object, size = json.JSONDecoder().raw_decode(text[prefix.end():])
+            except (ValueError, TypeError):
+                source_object, size = None, 0
+            remainder = text[prefix.end()+size:]
+            delimiter = re.match(r"\s+with\s+", remainder, re.I)
+            if source_object == node["source"] and self.query.count(node["source"]) == 1 and delimiter:
+                relation_text, replace = remainder[delimiter.end():], True
+        edges = self.monetary_comparisons(relation_text)
+        if len(edges) != 1 or edges[0][0] != node["number"] or self.unproved_money_relation(relation_text) or not self.monetary_assertion_edge(relation_text) or not (node.get("prior_edge") or node.get("approximate") or replace):
             self.emit("blocked", reason="monetary_clarification_unresolved", source=node["source"], reply=text)
             return False
         number, strict, _ = edges[0]
+        if replace and node.get("prior_edge"):
+            self.monetary_requirements = [row for row in self.monetary_requirements if row != node["prior_edge"]]
         current = decimal(self.contract["rules"].get("budget"))
         self.contract["rules"]["budget"] = min(current, number) if current is not None else number
         if current is None or number < current:

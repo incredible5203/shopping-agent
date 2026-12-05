@@ -121,3 +121,12 @@ counterpart was independently checked rather than assumed defective.
 Original provisional outputs, source seals and unsuccessful fixtures remain
 available alongside the corrections. A passing run on those earlier bytes is
 not final corrected-source evidence.
+
+The first complete generated-artifact run finished on stable inputs with
+12,601 passes and 65 failures. All failures were in protected MULTI contracts:
+the new broad role recovery could misroute an established condition, lose an
+independent source unit, or fail to retire an exactly withdrawn pending detail.
+This build is also provisional, not C-common. The original failing output is
+retained as `common-artifact-suite-tests.log`; existing assertions are preserved.
+The next common correction must pass all MULTI contracts and a new entire
+generated-artifact suite before optional specialization begins.

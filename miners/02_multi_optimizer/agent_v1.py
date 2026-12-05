@@ -187,6 +187,22 @@ def money_operator(statement,amount,currency,plan=None,atomic=False):
     return next(iter(outcomes)) if outcomes else None
 
 
+def has_upper_money_direction(statement,amount,currency,plan):
+    """A fresh upper readback cannot erase an original non-upper relation."""
+    try:exclusive=money_operator(statement,amount,currency,plan)
+    except ValueError:return False
+    if exclusive is not None:return True
+    matches=list(re.finditer(r'(?<![\w.])(\d+(?:\.\d+)?)\s+'+re.escape(currency)+r'(?!\w)',statement))
+    if len(matches)!=1 or dec(matches[0][1])!=dec(amount):return False
+    term=matches[0];prefix=statement[:term.start()];suffix=statement[term.end():]
+    relation=re.search(r'(?:not to exceed|capped at|at the very most|nothing beyond|(?:a )?budget topping out at)\s*$',prefix,re.I)
+    if relation:return re.search(r"\b(?:not|never|no|do not|don't)\s*$",prefix[:relation.start()],re.I) is None
+    inside=re.search(r'\bwithin (?:a )?$',prefix,re.I)
+    if inside and re.match(r'\s+limit\b',suffix,re.I):return re.search(r'\b(?:not|never|no)\s*$',prefix[:inside.start()],re.I) is None
+    if re.match(r'\s+as (?:my|the|an?) upper bound\b',suffix,re.I):return re.search(r'\b(?:not|never|no)\s*$',prefix,re.I) is None
+    return False
+
+
 def reply_object(value):
     if not isinstance(value,dict):raise ValueError('reply object is required')
     vote=value.get('reply',{})
@@ -493,6 +509,7 @@ def explicit_scope_readback(text):
 
 
 def fresh_meaning_vote(record,statement,question,binding):
+    if response_polarity(statement) is False:return False
     answer=record.get('meaning_answer') if isinstance(record,dict) else None
     if not isinstance(answer,dict) or answer.get('question')!=question or answer.get('source')!=binding.get('source') or answer.get('clause')!=binding.get('clause') or answer.get('decision')!=('accept' if binding.get('vote') is True else 'reject') or answer.get('answer')!='only_act' or answer.get('quote')!=statement or answer.get('residual')!=[]:return False
     tail=(statement or '').replace(stable(binding.get('clause')),'').replace(stable(question),'')
@@ -1822,7 +1839,7 @@ class BasketFrontierAgent:
         finish=2+len(self.state.items)+len(due)+int(self.state.action('quote') is not None)
         if self.state.plan.get('requires_cart'):finish+=1+len(self.state.items)+len(self.state.cart or [])
         if self.maximum-self.step<=finish+1 or self.allowance()<=0:return False
-        question='Please clarify the exact monetary requirement '+stable(gap['quote'])+': give the upper amount, literal unit and strict or inclusive comparison. For a lower, exact, range or approximate requirement, an intended correction must say Replace '+stable(gap['quote'])+' with the complete new monetary requirement. Other requirements remain. This is not permission to order.'
+        question='Please clarify the exact monetary requirement '+stable(gap['quote'])+': state its direction and complete comparison, all amounts and literal units, including whether it is a lower limit, upper limit, equality, range or approximate target. A target alone is not a hard ceiling. An intended correction must say Replace '+stable(gap['quote'])+' with the complete new monetary requirement. Other requirements remain. This is not permission to order.'
         action=self.state.action('message');concrete=self.state.concrete(action,text=question)
         if not concrete:return False
         gap['registered']={'question':question,'origin':gap['source'],'epoch':self.state.epoch,'budget':deepcopy(self.state.budget)}
@@ -1833,8 +1850,8 @@ class BasketFrontierAgent:
         answer=raw.strip();replacement=re.fullmatch(r'\s*Replace\s+["\']'+re.escape(gap['quote'])+r'["\']\s+with\s+(.+)',answer,re.I|re.S)
         if replacement:answer=replacement[1].strip()
         origin_text=self.request if gap['source']=='query' else scalar_reply(self.state.journal.get(gap['source'],{}).get('observation')) or ''
-        protected=re.search(r'\b(?:around|near|approximately|about|between|exactly|at least|above|over|minimum|floor|not below|not under)\b',origin_text,re.I)
-        if (protected or not gap['single_operand']) and replacement is None:return False
+        upper_direction=has_upper_money_direction(origin_text,gap['original']['value'],gap['original']['unit'],self.state.plan)
+        if (not upper_direction or not gap['single_operand']) and replacement is None:return False
         currency=gap['original']['unit'];numbers=list(re.finditer(r'(?<![\w.])(\d+(?:\.\d+)?)\s+'+re.escape(currency)+r'(?!\w)',answer))
         if len(numbers)!=1:return False
         amount=dec(numbers[0][1])

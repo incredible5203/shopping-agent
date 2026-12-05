@@ -33,7 +33,7 @@ def files():
 
 def validate_final_gates():
     for stage in ("common", "final"):
-        report = json.loads((HERE / f"{stage}-artifact-suite.json").read_text())
+        report = json.loads((HERE / f"{stage}-artifact-suite-tests.json").read_text())
         assert report["returncode"] == 0
         assert report["before"] == report["after"], stage + " artifact inputs changed during tests"
     common = json.loads((HERE / "common-checkpoint.json").read_text())
