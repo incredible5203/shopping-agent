@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-specialization-audit/compare_specialists.py", line 66, in <module>
+    main()
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-specialization-audit/compare_specialists.py", line 58, in main
+    results = [run(family, slot, label, copy.deepcopy(params))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-specialization-audit/compare_specialists.py", line 40, in run
+    and world.purchases[0]["id"] in expected_ids
+        ~~~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'id'
