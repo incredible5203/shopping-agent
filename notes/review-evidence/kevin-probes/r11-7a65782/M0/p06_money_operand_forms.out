@@ -1,0 +1,8 @@
+'Buy one widget under 50 USD.'                     fin=True buys=1 env_steps=4 msgs=0 compile_errors=['']
+'Buy one widget under $50.'                        fin=False buys=0 env_steps=0 msgs=0 compile_errors=['', 'unresolved source monetary relation cannot authorize equality']
+'Buy one widget under $50.'                        fin=False buys=0 env_steps=0 msgs=0 compile_errors=['', 'unresolved source monetary relation cannot authorize equality']
+'Buy one widget for less than 1,299 PHP.'          fin=False buys=0 env_steps=0 msgs=0 compile_errors=['', 'unresolved source monetary relation cannot authorize equality']
+'Buy one widget for less than PHP 1299.'           fin=False buys=0 env_steps=0 msgs=0 compile_errors=['', 'unresolved source monetary relation cannot authorize equality']
+'Buy one widget for less than ₱1299.'              fin=False buys=0 env_steps=0 msgs=0 compile_errors=['', 'unresolved source monetary relation cannot authorize equality']
+'Buy one widget, max 50 USD.'                      fin=False buys=0 env_steps=1 msgs=1 compile_errors=['', 'the sourced money relation lacks native proof; only its exact source-d']
+'Buy one widget under 50 USD (about 2,800 PHP).'   fin=True buys=1 env_steps=4 msgs=0 compile_errors=['']

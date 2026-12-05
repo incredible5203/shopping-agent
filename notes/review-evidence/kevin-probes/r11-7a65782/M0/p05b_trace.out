@@ -1,0 +1,14 @@
+== Yes, green one. -> buys [{'product_id': 'a', 'quantity': 1}]
+   Q: May I buy 1 x Widget A (ID a); final payable 30 credits?
+   A: Yes, green one.
+   Q: Does "Yes, green one" mean only your acceptance of the exact proposal in "May I buy 1 x Widget A (ID a); final payable 30 credits?", with no additional request? This meaning clarification does not authorize an order.
+   A: Yes.
+   Q: May I buy 1 x Widget A (ID a); final payable 30 credits?
+   A: Yes.
+== Okay, buy the green version. -> buys [{'product_id': 'a', 'quantity': 1}]
+   Q: May I buy 1 x Widget A (ID a); final payable 30 credits?
+   A: Okay, buy the green version.
+   Q: Does "Okay, buy the green version" mean only your acceptance of the exact proposal in "May I buy 1 x Widget A (ID a); final payable 30 credits?", with no additional request? This meaning clarification does not authorize an order.
+   A: Yes.
+   Q: May I buy 1 x Widget A (ID a); final payable 30 credits?
+   A: Yes.

@@ -1,0 +1,12 @@
+(a) no message tool -> orders=[] finished=False steps=4 calls=['search', 'view', 'view', 'view']
+    eligible(h1-r)= None  eligible(h1-r, membership=False)= True  diag: ['insertion cannot guess a condition or membership', 'no approved non-thinking inference path']
+(b) questions_limit=0 -> orders=[] finished=False steps=4 calls=['search', 'view', 'view', 'view'] diag=['actual message budget exhausted', 'no approved non-thinking inference path']
+(c) membership reply 'Yes.'                                     -> orders=['h1-r'] steps=7 msgs=1 membership={'h1-r': True}
+(c) membership reply 'Yes, that works.'                         -> orders=[] steps=6 msgs=2 membership={}
+(c) membership reply 'Yes, those are the headphones I want.'    -> orders=[] steps=6 msgs=2 membership={}
+(c) membership reply 'Yes, that is a pair of headphones.'       -> orders=[] steps=6 msgs=2 membership={}
+(c) membership reply 'Yep, that one meets my needs.'            -> orders=[] steps=5 msgs=1 membership={}
+(c) membership reply 'That one is fine.'                        -> orders=[] steps=5 msgs=1 membership={}
+(c) membership reply 'Correct.'                                 -> orders=[] steps=6 msgs=1 membership={'h1-r': True}
+(c) membership reply 'Sounds good!'                             -> orders=['h1-r'] steps=7 msgs=1 membership={'h1-r': True}
+(c) membership reply 'Yes, it does.'                            -> orders=['h1-r'] steps=7 msgs=1 membership={'h1-r': True}

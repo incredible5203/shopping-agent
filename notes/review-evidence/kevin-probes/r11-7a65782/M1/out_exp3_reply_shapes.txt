@@ -1,0 +1,8 @@
+== reply shape string | finished True | orders ['s-red'] | blocked [] | n_calls 12
+   calls: ['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+== reply shape reply_only | finished False | orders [] | blocked ['unresolved shopper update'] | n_calls 9
+   calls: ['search', 'view', 'view', 'view', 'message', 'message', 'search', 'search', 'search']
+== reply shape sent_and_reply | finished False | orders [] | blocked ['unresolved shopper update'] | n_calls 8
+   calls: ['search', 'view', 'view', 'view', 'message', 'search', 'search', 'search']
+== reply shape sent_only | finished False | orders [] | blocked ['bounded inference unresolved: typed reply vote is malformed'] | n_calls 5
+   calls: ['search', 'view', 'view', 'view', 'message']

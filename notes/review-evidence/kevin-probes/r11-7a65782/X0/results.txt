@@ -1,0 +1,106 @@
+===== exp_tf6.py
+mode=normal          real_search=0 sent_only=0 -> BUY h1-r; env_steps=9 planner_calls=7 actor_calls=2 max_planner_request_bytes=56880 episode=[('finished', 9)]
+mode=normal          real_search=1 sent_only=0 -> BUY h1-r; env_steps=9 planner_calls=7 actor_calls=2 max_planner_request_bytes=56828 episode=[('finished', 9)]
+mode=normal          real_search=0 sent_only=1 -> UNFINISHED; env_steps=8 planner_calls=10 actor_calls=10 max_planner_request_bytes=57429 episode=[('unresolved', 8)]
+mode=stockout        real_search=0 sent_only=0 -> BUY h2-b; env_steps=11 planner_calls=9 actor_calls=2 max_planner_request_bytes=57632 episode=[('finished', 11)]
+mode=stockout        real_search=1 sent_only=0 -> UNFINISHED; env_steps=12 planner_calls=14 actor_calls=10 max_planner_request_bytes=57961 episode=[('unresolved', 12)]
+mode=stockout        real_search=0 sent_only=1 -> UNFINISHED; env_steps=8 planner_calls=10 actor_calls=10 max_planner_request_bytes=57429 episode=[('unresolved', 8)]
+===== exp_tf5.py
+TF5 complete_flag_injected=0 -> UNFINISHED  env_steps=15 calls=['search', 'view', 'view', 'view', 'message', 'message', 'message', 'add_to_cart', 'inspect_stock', 'message', 'inspect_stock', 'message', 'inspect_stock', 'message', 'inspect_stock']
+   last guard feedback: ['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound'] | episode: ['unresolved']
+TF5 complete_flag_injected=1 -> UNFINISHED  env_steps=15 calls=['search', 'view', 'view', 'view', 'message', 'message', 'message', 'add_to_cart', 'inspect_stock', 'message', 'inspect_stock', 'message', 'inspect_stock', 'message', 'inspect_stock']
+   last guard feedback: ['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound'] | episode: ['unresolved']
+===== exp_crash.py
+variant_bindings=omit  -> BUY; returned normally; calls=['search', 'view', 'inspect_stock', 'search', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order']
+   last feedback []
+variant_bindings=null  -> UNFINISHED; EXCEPTION ESCAPED agent_main: AttributeError: 'NoneType' object has no attribute 'get' @ [('agent_main', 6518), ('run_episode', 6425), ('guard', 5950)]; calls=['search', 'view', 'inspect_stock', 'search', 'message', 'add_to_cart', 'inspect_stock']
+   last feedback []
+===== exp_nomsg.py
+mode=normal          real_search=0 sent_only=0 -> UNFINISHED; env_steps=4 planner_calls=6 actor_calls=10 max_planner_request_bytes=47751 episode=[('unresolved', 4)]
+  calls: [('search', ''), ('view', 'h1'), ('view', 'h2'), ('view', 'h3')]
+  last guard feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+  last guard feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+  last guard feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+===== exp_desc.py
+'Add a specific variant to the cart. (original)'     -> BUY h1-r (env steps 9)
+'Add a variant to the cart.'                         -> UNFINISHED (env steps 9)
+'Add the specified variant to your shopping cart.'   -> UNFINISHED (env steps 9)
+'Put one variant into the cart.'                     -> UNFINISHED (env steps 9)
+'Adds a product variant to the cart.'                -> UNFINISHED (env steps 9)
+===== exp_msgmeta.py
+{"reply": r}                               -> BUY h1-r   steps=9 messages=3
+{"reply": r, "questions_remaining": 4}     -> UNFINISHED steps=8 messages=4
+{"shopper": r}                             -> UNFINISHED steps=8 messages=4
+{"from": "shopper", "text": r}             -> UNFINISHED steps=8 messages=4
+r (bare string)                            -> BUY h1-r   steps=9 messages=3
+===== exp_msgerr.py
+None                                                           -> BUY h1-r; calls=[('message', 'For your requested headphone'), ('message', 'For your requested headphone'), ('message', 'For your requested headphone'), ('add_to_cart', ''), ('place_test_order', '')]
+{'error': 'question budget exceeded; message not delivered'}   -> BUY h1-r; calls=[('message', 'For your requested headphone'), ('message', 'For your requested headphone'), ('message', 'For your requested headphone'), ('message', 'Do you withdraw this unresol'), ('add_to_cart', ''), ('place_test_order', '')]
+{'error': 'invalid arguments'}                                 -> BUY h1-r; calls=[('message', 'For your requested headphone'), ('message', 'For your requested headphone'), ('message', 'For your requested headphone'), ('message', 'Do you withdraw this unresol'), ('add_to_cart', ''), ('place_test_order', '')]
+'Error: message refused'                                       -> BUY h1-r; calls=[('message', 'For your requested headphone'), ('message', 'For your requested headphone'), ('message', 'For your requested headphone'), ('message', 'Do you withdraw this unresol'), ('add_to_cart', ''), ('place_test_order', '')]
+===== exp_msgerr2.py
+UNFINISHED [('search', ''), ('view', ''), ('view', ''), ('view', ''), ('message', 'For your requested headphones with'), ('message', 'For your requested headphones with'), ('message', 'For your requested headphones with'), ('message', 'Do you withdraw this unresolved co'), ('add_to_cart', '')]
+  last guard feedback: ['Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action 
+===== exp_strict.py
+valid baseline                                                 accepted; constraint_diagnostics=[]
+item_intents.kind singular "headphone"                         WHOLE PATCH REJECTED (ValueError: item_intents.kind: must occur as a phrase in the shopper quote)
+item_intents.generic true                                      WHOLE PATCH REJECTED (ValueError: item_intents.generic: a named product kind cannot become generic)
+item_intents.item "headphones" (expected_quantities key "1")   WHOLE PATCH REJECTED (ValueError: item_intents: expected a sourced requested item and kind)
+procedure quote paraphrased                                    WHOLE PATCH REJECTED (ValueError: procedural plan is unresolved: ungrounded procedure)
+fallback cites an ungrounded/omitted requirement id            WHOLE PATCH REJECTED (PlanValidationError: fallbacks: invalid fallback atom; expected scoped requirement IDs)
+criteria direction "desc"                                      WHOLE PATCH REJECTED (PlanValidationError: criteria[0].direction: ranking direction must be min or max; expected a typed criteria rec)
+money_unit null                                                WHOLE PATCH REJECTED (PlanValidationError: money_unit: money unit must be literal text; expected a typed money_unit value)
+budget "459" (string)                                          WHOLE PATCH REJECTED (PlanValidationError: budget: budget must be finite and nonnegative; expected a typed budget value)
+requirements_complete "true" (string)                          WHOLE PATCH REJECTED (PlanValidationError: requirements_complete: plan flag must be boolean: requirements_complete; expected a typed )
+record_bindings null                                           WHOLE PATCH REJECTED (PlanValidationError: record_bindings: plan field cannot be null: record_bindings; expected a typed record_bindi)
+candidate_items null                                           WHOLE PATCH REJECTED (PlanValidationError: candidate_items: plan field cannot be null: candidate_items; expected a typed candidate_it)
+objective kind "constraints"                                   WHOLE PATCH REJECTED (ValueError: objective: expected sourced kind and item/basket scope)
+clauses: one clause misses the word "firm"                     WHOLE PATCH REJECTED (PlanValidationError: clauses: invalid quoted span or target: I need headphones at or below 459 PHP, in stock. I)
+clauses: complete but one non-unique quote "PHP" w/o span      accepted; constraint_diagnostics=[]
+op "<=" instead of "le"                                        WHOLE PATCH REJECTED (PlanValidationError: requirements[0].op: unsupported constraint operator; expected a typed requirements record)
+requirement quote paraphrased ("under 459 PHP")                accepted; constraint_diagnostics=['ungrounded requirement was not installed']
+variant_bindings null                                          accepted; constraint_diagnostics=[]
+bootstrap allowed for this query? False
+===== exp_roles.py
+valid baseline                                                 accepted; constraint_diagnostics=[]
+item_intents.kind singular "headphone"                         WHOLE PATCH REJECTED (ValueError: item_intents.kind: must occur as a phrase in the shopper quote)
+item_intents.generic true                                      WHOLE PATCH REJECTED (ValueError: item_intents.generic: a named product kind cannot become generic)
+item_intents.item "headphones" (expected_quantities key "1")   WHOLE PATCH REJECTED (ValueError: item_intents: expected a sourced requested item and kind)
+procedure quote paraphrased                                    WHOLE PATCH REJECTED (ValueError: procedural plan is unresolved: ungrounded procedure)
+fallback cites an ungrounded/omitted requirement id            WHOLE PATCH REJECTED (PlanValidationError: fallbacks: invalid fallback atom; expected scoped requirement IDs)
+criteria direction "desc"                                      WHOLE PATCH REJECTED (PlanValidationError: criteria[0].direction: ranking direction must be min or max; expected a typed criteria rec)
+money_unit null                                                WHOLE PATCH REJECTED (PlanValidationError: money_unit: money unit must be literal text; expected a typed money_unit value)
+budget "459" (string)                                          WHOLE PATCH REJECTED (PlanValidationError: budget: budget must be finite and nonnegative; expected a typed budget value)
+requirements_complete "true" (string)                          WHOLE PATCH REJECTED (PlanValidationError: requirements_complete: plan flag must be boolean: requirements_complete; expected a typed )
+record_bindings null                                           WHOLE PATCH REJECTED (PlanValidationError: record_bindings: plan field cannot be null: record_bindings; expected a typed record_bindi)
+candidate_items null                                           WHOLE PATCH REJECTED (PlanValidationError: candidate_items: plan field cannot be null: candidate_items; expected a typed candidate_it)
+objective kind "constraints"                                   WHOLE PATCH REJECTED (ValueError: objective: expected sourced kind and item/basket scope)
+clauses: one clause misses the word "firm"                     WHOLE PATCH REJECTED (PlanValidationError: clauses: invalid quoted span or target: I need headphones at or below 459 PHP, in stock. I)
+clauses: complete but one non-unique quote "PHP" w/o span      accepted; constraint_diagnostics=[]
+op "<=" instead of "le"                                        WHOLE PATCH REJECTED (PlanValidationError: requirements[0].op: unsupported constraint operator; expected a typed requirements record)
+requirement quote paraphrased ("under 459 PHP")                accepted; constraint_diagnostics=['ungrounded requirement was not installed']
+variant_bindings null                                          accepted; constraint_diagnostics=[]
+bootstrap allowed for this query? False
+after initial compile  : place_test_order role = buy
+after concise patch    : place_test_order role = unknown | guard: (False, 'unclassified tool action must be resolved before execution')
+===== exp_fuzz.py
+cases 189 uncaught exceptions 0
+===== exp_time.py
+mode=normal   latency/call= 5.0s -> BUY h1-r   env_steps= 9 last_env_call_at=45.4s
+mode=normal   latency/call=10.0s -> BUY h1-r   env_steps= 9 last_env_call_at=90.4s
+mode=normal   latency/call=15.0s -> BUY h1-r   env_steps= 9 last_env_call_at=135.4s
+mode=normal   latency/call=20.0s -> BUY h1-r   env_steps= 9 last_env_call_at=180.5s
+mode=normal   latency/call=25.0s -> BUY h1-r   env_steps= 9 last_env_call_at=225.5s
+mode=stockout latency/call= 5.0s -> BUY h2-b   env_steps=11 last_env_call_at=55.5s
+mode=stockout latency/call=10.0s -> BUY h2-b   env_steps=11 last_env_call_at=110.5s
+mode=stockout latency/call=15.0s -> BUY h2-b   env_steps=11 last_env_call_at=165.6s
+mode=stockout latency/call=20.0s -> BUY h2-b   env_steps=11 last_env_call_at=220.6s
+mode=stockout latency/call=25.0s -> UNFINISHED env_steps=10 last_env_call_at=250.5s
+search query='gaming monitor' TF5 complete_flag_injected=0 -> UNFINISHED  env_steps=15 calls=['search', 'view', 'view', 'view', 'message', 'message', 'message', 'add_to_cart', 'inspect_stock', 'message', 'inspect_stock', 'message', 'inspect_stock', 'message', 'inspect_stock']
+                                  last guard feedback: ['Action withheld locally without a step: an optimum needs scoped observed inventory coverage'] | episode: ['unresolved']
+search query='gaming monitor' TF5 complete_flag_injected=1 -> UNFINISHED  env_steps=15 calls=['search', 'view', 'view', 'view', 'message', 'message', 'message', 'add_to_cart', 'inspect_stock', 'message', 'inspect_stock', 'message', 'inspect_stock', 'message', 'inspect_stock']
+                                  last guard feedback: ['Action withheld locally without a step: an optimum needs scoped observed inventory coverage'] | episode: ['unresolved']
+search query=''               TF5 complete_flag_injected=0 -> UNFINISHED  env_steps=15 calls=['search', 'view', 'view', 'view', 'message', 'message', 'message', 'add_to_cart', 'inspect_stock', 'message', 'inspect_stock', 'message', 'inspect_stock', 'message', 'inspect_stock']
+                                  last guard feedback: ['Action withheld locally without a step: an optimum needs scoped observed inventory coverage'] | episode: ['unresolved']
+search query=''               TF5 complete_flag_injected=1 -> BUY m3-a  env_steps=10 calls=['search', 'view', 'view', 'view', 'message', 'message', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order']
+                                  last guard feedback: [] | episode: ['finished']

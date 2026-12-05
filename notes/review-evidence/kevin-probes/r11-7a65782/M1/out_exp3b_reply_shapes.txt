@@ -1,0 +1,8 @@
+== message obs shape string | finished True | orders ['s-red'] | blocked []
+   calls: ['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+== message obs shape reply_only | finished True | orders ['s-red'] | blocked []
+   calls: ['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+== message obs shape sent_and_reply | finished False | orders [] | blocked ['unresolved shopper update']
+   calls: ['search', 'view', 'view', 'view', 'message', 'search', 'search', 'search']
+== message obs shape sent_only | finished False | orders [] | blocked ['required consent or procedure unresolved']
+   calls: ['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message']

@@ -1,0 +1,15 @@
+[agent.py] single {"reply"} | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=3 stop=[] esc=None hung=False cpu=0.01s 
+    ['search{"query": "widget"}', 'view{"product_id": "a"}', 'view{"product_id": "a"}', 'message{"content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"}', 'view{"product_id": "a"}', 'buy{"product_id": "a", "quantity": 1}']
+   stops []
+[agent.py] plain string | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=3 stop=[] esc=None hung=False cpu=0.01s 
+    ['search{"query": "widget"}', 'view{"product_id": "a"}', 'view{"product_id": "a"}', 'message{"content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"}', 'view{"product_id": "a"}', 'buy{"product_id": "a", "quantity": 1}']
+   stops []
+[agent.py] {"reply", "questions_remaining"} | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['identical resolved or unresolved proposal already asked', 'unresolved request revisions'] esc=None hung=False cpu=0.00s 
+    ['search{"query": "widget"}', 'view{"product_id": "a"}', 'view{"product_id": "a"}', 'message{"content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"}', 'message{"content": "Your requirement \\"{\\\\\\"questions_remaining\\\\\\":2,\\\\\\"reply\\\\\\":\\\\\\']
+   stops ['identical resolved or unresolved proposal already asked', 'unresolved request revisions']
+[agent.py] {"sent", "reply"} | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['identical resolved or unresolved proposal already asked', 'unresolved request revisions'] esc=None hung=False cpu=0.00s 
+    ['search{"query": "widget"}', 'view{"product_id": "a"}', 'view{"product_id": "a"}', 'message{"content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"}', 'message{"content": "Your requirement \\"{\\\\\\"reply\\\\\\":\\\\\\"Yes.\\\\\\",\\\\\\"sent\\\\\\":true}\\"']
+   stops ['identical resolved or unresolved proposal already asked', 'unresolved request revisions']
+[agent.py] {"from":"shopper","text"} | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['identical resolved or unresolved proposal already asked', 'unresolved request revisions'] esc=None hung=False cpu=0.00s 
+    ['search{"query": "widget"}', 'view{"product_id": "a"}', 'view{"product_id": "a"}', 'message{"content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"}', 'message{"content": "Your requirement \\"{\\\\\\"from\\\\\\":\\\\\\"shopper\\\\\\",\\\\\\"text\\\\\\":\\\\\\"Y']
+   stops ['identical resolved or unresolved proposal already asked', 'unresolved request revisions']

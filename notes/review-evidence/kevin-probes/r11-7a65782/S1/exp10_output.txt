@@ -1,0 +1,9 @@
+fenced=[]: outcome=BUY h1-r steps=10 inference_requests=13 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'view', 'inspect_cart', 'view', 'place_test_order']
+   tail: [('obligation', 'reconcile_actual_cart'), ('inference', 'success'), ('obligation', 'refresh:e2c01d4dc2d5ab629375542bb6bdf92e69cdd569f13c18741a28319d3c33a882'), ('inference', 'success'), ('obligation', 'goal'), ('episode', 'finished')]
+   inference outcomes: {'success': 13}
+fenced=['anthropic/claude-haiku-5.5']: outcome=BUY h1-r steps=10 inference_requests=26 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'view', 'inspect_cart', 'view', 'place_test_order']
+   tail: [('inference', 'success'), ('obligation', 'refresh:e2c01d4dc2d5ab629375542bb6bdf92e69cdd569f13c18741a28319d3c33a882'), ('inference', 'invalid_json'), ('inference', 'success'), ('obligation', 'goal'), ('episode', 'finished')]
+   inference outcomes: {'invalid_json': 13, 'success': 13}
+fenced=['anthropic/claude-haiku-5.5', 'anthropic/claude-sonnet-5', 'openai/gpt-6-luna']: outcome=UNFINISHED steps=0 inference_requests=4 calls=[]
+   tail: [('inference', 'invalid_json'), ('inference', 'invalid_json'), ('inference', 'invalid_json'), ('inference', 'invalid_json'), ('episode', 'request_compilation_failed')]
+   inference outcomes: {'invalid_json': 4}

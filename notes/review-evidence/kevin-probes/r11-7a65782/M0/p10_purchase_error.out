@@ -1,0 +1,3 @@
+buy-a observation={'error': 'Product a is out of stock.'}                      fin=False final_buys=[{'product_id': 'a', 'quantity': 1}] steps=5/30 stop=['order completion remains uncertain']
+buy-a observation={'error': 'Product a is out of stock.', 'recoverable': True} fin=True final_buys=[{'product_id': 'a', 'quantity': 1}, {'product_id': 'b', 'quantity': 1}] steps=8/30 stop=[]
+buy-a observation={'status': 'rejected', 'reason': 'out of stock'}             fin=False final_buys=[{'product_id': 'a', 'quantity': 1}] steps=5/30 stop=['order completion remains uncertain']
