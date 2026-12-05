@@ -466,6 +466,21 @@ def material_instruction(part,event,claims,offers=()):
         if row.get('kind')=='unresolved' and in_source(quote,event.get('text','')) and (part in quote or quote in part):return True
     form=words(part.replace('’',"'"))
     if event.get('vote') is False and re.fullmatch(r"I (?:do not|don't) want (?:it|this|that)(?: one)?|I(?: am|'m) going to say no (?:on|to) (?:it|this|that)(?: one)?",part.strip(' .!'),re.I):return False
+    # Separate local cells before an enclosing vote or final command can
+    # consume a property assertion, open manner or dependent complement.
+    cells=[match[0].strip() for match in re.finditer(r'[^.!?;\n,—–]+(?:[!?])?',part) if match[0].strip()]
+    frames=[selection_cell(cell,event.get('vote')) for cell in cells]
+    command_present=any(frame and re.fullmatch(r'(?:please )?(?:buy|order|purchase|acquire|obtain|get|take|pick|choose|select) (?:it|this|that)(?: one| selection| order| proposal)?',words(cell).strip(' .!')) for cell,frame in zip(cells,frames))
+    for cell,frame in zip(cells,frames):
+        if frame is not None:continue
+        surface=words(cell.replace('’',"'"))
+        surface=re.sub(r"\b(that|this|it)'s\b",r'\1 is',surface)
+        # A copular identity modifier belongs to the closed deictic noun
+        # phrase; it is not an unbound manner of carrying out a purchase.
+        if re.fullmatch(r'(?:this|that|it)(?: one)? is (?:[a-z]+ly )?(?:the )?one',surface):continue
+        if command_present and re.match(r'^(?:this|that|it)(?: one)? is [a-z]',surface):return True
+        if re.search(r'\b[a-z]+ly\b',surface):return True
+        if re.search(r'\b[a-z]+ing (?:this|that|it)(?: (?:one|selection|order|proposal))?\b',surface):return True
     argument_frame=re.sub(r'\bto (?:buy|order|purchase|acquire|obtain|get|take|pick|choose|select) (?:this|that|it)(?: one| selection| order| proposal)?\b','',form)
     imperative=re.match(r'^please ([a-z]+)\b',form)
     if imperative and imperative[1] not in {'buy','order','purchase','acquire','obtain','get','take','pick','choose','select','go','proceed'}:return True
@@ -2002,6 +2017,11 @@ class BasketFrontierAgent:
                 coverage['withdrawn_detail']=detail
                 whole=re.search(r'(?:(?:please\s+)?(?:drop|withdraw|remove)|I\s+no\s+longer\s+require)\s+["\']'+re.escape(detail)+r'["\']',actual,re.I)
                 if whole:coverage['withdrawal_span']=[whole.start(),whole.end()]
+                selected_clause=revision.get('clause',revision.get('detail'))
+                cue=re.search(r'\b(?:as long as|provided(?: that)?|only if|if|on condition that|only when)\s+(.+)',selected_clause,re.I)
+                prefix=selected_clause[:cue.start()] if cue else ''
+                owned_prefix=cue and cue[1].strip(' .!;,')==revision.get('detail') and all(selection_cell(match[0].strip(),self.state.journal.get(revision['source'],{}).get('vote')) is not None for match in re.finditer(r'[^.!?;\n,—–]+(?:[!?])?',prefix) if match[0].strip())
+                if selected_clause==revision.get('detail') or owned_prefix:self.state.instruction_coverage.setdefault(revision['source'],{'witnesses':[]}).setdefault('withdrawn_clauses',[]).append(selected_clause)
                 self.state.instruction_coverage.setdefault(revision['source'],{'witnesses':[]}).setdefault('withdrawn_clauses',[]).extend(row.get('clause',row.get('detail')) for row in self.state.pending if row.get('source')==revision['source'] and row.get('instruction_residue') and in_source(row.get('clause',row.get('detail')),detail))
                 self.state.pending=[x for x in self.state.pending if x is not revision];self.state.retain_instruction(source,(parsed or {}).get('clauses'));self.state.retain_instruction(revision['source']);self.state.epoch+=1;self.state.consent=None;self.state.quotes.clear()
                 self.state.done={k:v for k,v in self.state.done.items() if not self.state.duties[k].get('repeat_on_change',True)};answer=True
@@ -2272,7 +2292,7 @@ class BasketFrontierAgent:
                 detail_only=proposal.get('detail_only') or not all(row.get('op',row.get('action','replace'))=='withdraw' or row.get('new_value',row.get('proposed')) is not None for row in rows)
                 if detail_only:
                     proposal['detail_only']=True
-                    if proposal.get('response_scope'):
+                    if proposal.get('response_scope') and not proposal.get('material_cell') and not proposal.get('task_pace'):
                         event=self.state.journal.get(proposal['source'],{});decision='acceptance' if event.get('vote') is True else 'rejection'
                         question='Does '+stable(proposal['clause'])+' give only your decision of '+decision+' about the exact selection in '+stable(event.get('question'))+', with no additional request? This meaning answer is not permission to place an order.'
                         proposal['meaning_binding']={'source':proposal['source'],'clause':proposal['clause'],'vote':event.get('vote'),'selection':deepcopy(event.get('selection_event')),'question':question}

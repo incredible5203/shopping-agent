@@ -178,3 +178,90 @@ were zero failures, skips or errors. [Post-gate hash verification](multi-common/
 confirms both sources and the new acceptance file still match the final seal.
 No additional parser work or optional specialization follows this freeze until
 the root completes the rebuilt-artifact C-common gate.
+
+## Protected common floor correction after the provisional full suite
+
+The first rebuilt-artifact whole suite rejected this provisional checkpoint:
+**12,601 passed and 65 failed**. Every failure belonged to old protected MULTI
+tests. The 1,174-case focused gate above passed its exact inputs, but omitted
+the old R7 and earlier ownership/clarification cases that exposed these
+regressions. It is not evidence that the full common floor passed. The root
+preserved the raw whole-suite output and provisional artifacts at `379fa64`.
+No optional T-M0/T-M1 policy was implemented during this correction.
+
+The read-only native reproduction retained in
+[`protected-floor/`](multi-common/protected-floor/) reproduced 48 old R7 and
+scope failures, followed by 16 old condition/reminder/withdrawal failures;
+the existing stock/quick test supplied the remaining case. Independent source
+state traces show two distinct problems:
+
+- Broad eligibility for an unknown-role question had taken priority over
+  existing task-pace and unresolved-material questions. Conditional delivery
+  debts stayed safely unpurchased but received an ineffective role question;
+  reminder and explicitly withdrawn-condition completion also regressed.
+- The new independent material floor inspected only the final comma tail.
+  An enclosing answer followed by a purchase command could hide an earlier
+  unowned contracted property assertion. Unowned manner and dependent gerund
+  complements were also incorrectly cleared by a generic later meaning Yes.
+
+Both native implementations now inspect all local source units. Existing
+locally owned act frames remain valid; an independently unowned property unit
+beside a closed purchase command, an unbound manner adjunct or an open
+dependent complement stays a separate debt. There is no new catalog of
+published sentences, property names or refusal words. Broad unknown-act
+question eligibility remains available, but a material debt follows its exact
+property/detail question and the existing task-pace path retains priority.
+Meaning confirmation still cannot grant purchase consent.
+
+The exact-detail withdrawal path also had a separate regression: a tracked
+conditional detail such as `it arrives this week` could be withdrawn, while
+the encompassing `Yes, as long as it arrives this week` clause was regenerated.
+Retiring that owner now requires either the exact entire clause or a complete
+tracked conditional tail whose preceding units are all independently owned by
+the existing native act reducer. An independent cable instruction before the
+condition, after it, or outside the withdrawn quoted object stays live.
+Other sibling clauses still require exact containment in the withdrawn object.
+
+Fifty-two new entrypoint cases supplement all unchanged old assertions. They
+cover whole/split false roles, cable duties before/after/outside a withdrawn
+detail, successful exact short-detail withdrawal with fresh purchase consent,
+and additional unowned property/dependent-complement controls. The first 36
+additions produced **314 cases**; that native replay passed all 314 in 20.24
+seconds. The complete unchanged MULTI family and specialist-parity gate then
+passed 4,627 cases and failed six R8 identity cases on stable inputs
+([raw output](multi-common-protected-floor-source.log),
+[binding record](multi-common-protected-floor-source.json)). The provisional
+unbound-manner check incorrectly treated the modifier inside a closed deictic
+identity, such as `that is exactly the one`, as a manner of purchasing.
+
+The final local distinction binds a copular identity modifier to its closed
+noun phrase; it does not strip an adjunct from a purchase action. Sixteen fresh
+whole/split cases compare equivalent identity statements with unowned property
+assertions and surreptitious-action requests. All 16 pass independently. The
+new common file now contains **330 cases**. Provisional overlay failure/pass
+outputs remain separately
+recorded; the temporary loader used only for pre-application diagnosis was not
+used for the final native source gate.
+
+This remains a bounded ownership correction, not proof of arbitrary natural
+language understanding. An unrepresented whole copular statement can remain
+semantically ambiguous; source alignment and a same-call semantic label do not
+prove a new physical condition absent. No competition score or broad hidden
+need detection improvement is claimed. Final complete MULTI source and rebuilt
+artifact gates are recorded separately after stable source validation.
+
+The final native source gate passed **4,649 / 4,649 cases** in 305.24 seconds:
+all 14 `tests/test_multi*.py` files with old assertions unchanged, including
+the 330-case new common file, plus the 420-case specialist parity file. It had zero failures, skips or
+errors; the [exact binding record](multi-common-protected-floor-final-source.json)
+reports unchanged before/after inputs, return code zero and the raw log digest.
+The [raw output](multi-common-protected-floor-final-source.log) preserves the
+complete run. IDs stay at M0 v12 / M1 v10. Final source sizes are 305,102 and
+219,347 UTF-8 bytes; both remain strictly below 900,000 bytes. Approved model
+policy ASTs and the native optimizers/frontier, basket and possible-dominator
+algorithms are unchanged from `88f2826`, as separately checked in the
+[preservation record](multi-common/protected-floor/model-and-algorithm-preservation-final.json).
+The [post-gate hash record](multi-common/protected-floor/source-final-verification.json)
+binds both final sources and the 330-case new file. This is the common source
+freeze for the root's next committed-input build and complete artifact retry;
+it does not declare C-common artifact acceptance or authorize T specialization.

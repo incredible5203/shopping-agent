@@ -1,0 +1,408 @@
+FFFFFFFFFFFFFFFF                                                         [100%]
+=================================== FAILURES ===================================
+_ test_natural_reminder_scope_answer_still_requires_fresh_purchase_consent[agent.py] _
+
+engine = <module 'multi_six_agent_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d6ab17d0fe0>
+
+    def test_natural_reminder_scope_answer_still_requires_fresh_purchase_consent(engine,monkeypatch):
+        world=f.World(approval=True,replies=['Yes, but please be quick.','Yes, that was just a reminder.','Yes.'])
+        run(monkeypatch,engine,world)
+>       assert world.purchases and sum(a['name']=='AskShopper' for a in world.calls)==3
+E       assert ([])
+E        +  where [] = <test_independent_family_contracts.World object at 0x7d6ab1904bc0>.purchases
+
+tests/test_multi_six_remediation.py:114: AssertionError
+_ test_natural_reminder_scope_answer_still_requires_fresh_purchase_consent[alternate.py] _
+
+engine = <module 'multi_six_alternate_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d6ab17b7aa0>
+
+    def test_natural_reminder_scope_answer_still_requires_fresh_purchase_consent(engine,monkeypatch):
+        world=f.World(approval=True,replies=['Yes, but please be quick.','Yes, that was just a reminder.','Yes.'])
+        run(monkeypatch,engine,world)
+>       assert world.purchases and sum(a['name']=='AskShopper' for a in world.calls)==3
+E       assert ([])
+E        +  where [] = <test_independent_family_contracts.World object at 0x7d6ab17b5e20>.purchases
+
+tests/test_multi_six_remediation.py:114: AssertionError
+_ test_omitted_actual_condition_survives_generic_later_yes[agent.py-Yes, as long as it arrives this week.-False] _
+
+engine = <module 'multi_six_agent_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d6ab17b62d0>
+text = 'Yes, as long as it arrives this week.', budget = False
+
+    @pytest.mark.parametrize('text,budget',[
+        ('Yes, as long as it arrives this week.',False),
+        ('Yes, on condition that it arrives this week.',False),
+        ('Yes, only when it arrives this week.',False),
+        ('Yes, provided that it arrives this week.',False),
+        ('My budget is now 90 credits, but only if it arrives this week.',True),
+        ('My budget is now 90 credits. Delivery this week is required.',True),
+    ])
+    def test_omitted_actual_condition_survives_generic_later_yes(engine,monkeypatch,text,budget):
+        world=f.World(approval=True,replies=[text,'Yes.','Yes.','Yes.'])
+        def reply(context,value,system):
+            if context.get('reply')==text:value.update(reply={'answer':'yes','quote':text},revisions=[{'target':'budget','op':'replace','new_value':{'value':90,'unit':'credits'},'quote':'My budget is now 90 credits','explicit':True}] if budget else [],unresolved=[])
+            return value
+        run(monkeypatch,engine,world,reply=reply)
+        assert not world.purchases
+        messages=[a['args']['message'] for a in world.calls if a['name']=='AskShopper']
+>       assert any(('unresolved' in m or 'cannot establish' in m) and ('week' in m) for m in messages)
+E       assert False
+E        +  where False = any(<generator object test_omitted_actual_condition_survives_generic_later_yes.<locals>.<genexpr> at 0x7d6ab0f27510>)
+
+tests/test_multi_six_remediation.py:468: AssertionError
+_ test_omitted_actual_condition_survives_generic_later_yes[agent.py-Yes, on condition that it arrives this week.-False] _
+
+engine = <module 'multi_six_agent_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d6ab17a7800>
+text = 'Yes, on condition that it arrives this week.', budget = False
+
+    @pytest.mark.parametrize('text,budget',[
+        ('Yes, as long as it arrives this week.',False),
+        ('Yes, on condition that it arrives this week.',False),
+        ('Yes, only when it arrives this week.',False),
+        ('Yes, provided that it arrives this week.',False),
+        ('My budget is now 90 credits, but only if it arrives this week.',True),
+        ('My budget is now 90 credits. Delivery this week is required.',True),
+    ])
+    def test_omitted_actual_condition_survives_generic_later_yes(engine,monkeypatch,text,budget):
+        world=f.World(approval=True,replies=[text,'Yes.','Yes.','Yes.'])
+        def reply(context,value,system):
+            if context.get('reply')==text:value.update(reply={'answer':'yes','quote':text},revisions=[{'target':'budget','op':'replace','new_value':{'value':90,'unit':'credits'},'quote':'My budget is now 90 credits','explicit':True}] if budget else [],unresolved=[])
+            return value
+        run(monkeypatch,engine,world,reply=reply)
+        assert not world.purchases
+        messages=[a['args']['message'] for a in world.calls if a['name']=='AskShopper']
+>       assert any(('unresolved' in m or 'cannot establish' in m) and ('week' in m) for m in messages)
+E       assert False
+E        +  where False = any(<generator object test_omitted_actual_condition_survives_generic_later_yes.<locals>.<genexpr> at 0x7d6ab0f265a0>)
+
+tests/test_multi_six_remediation.py:468: AssertionError
+_ test_omitted_actual_condition_survives_generic_later_yes[agent.py-Yes, only when it arrives this week.-False] _
+
+engine = <module 'multi_six_agent_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d6ab138fb30>
+text = 'Yes, only when it arrives this week.', budget = False
+
+    @pytest.mark.parametrize('text,budget',[
+        ('Yes, as long as it arrives this week.',False),
+        ('Yes, on condition that it arrives this week.',False),
+        ('Yes, only when it arrives this week.',False),
+        ('Yes, provided that it arrives this week.',False),
+        ('My budget is now 90 credits, but only if it arrives this week.',True),
+        ('My budget is now 90 credits. Delivery this week is required.',True),
+    ])
+    def test_omitted_actual_condition_survives_generic_later_yes(engine,monkeypatch,text,budget):
+        world=f.World(approval=True,replies=[text,'Yes.','Yes.','Yes.'])
+        def reply(context,value,system):
+            if context.get('reply')==text:value.update(reply={'answer':'yes','quote':text},revisions=[{'target':'budget','op':'replace','new_value':{'value':90,'unit':'credits'},'quote':'My budget is now 90 credits','explicit':True}] if budget else [],unresolved=[])
+            return value
+        run(monkeypatch,engine,world,reply=reply)
+        assert not world.purchases
+        messages=[a['args']['message'] for a in world.calls if a['name']=='AskShopper']
+>       assert any(('unresolved' in m or 'cannot establish' in m) and ('week' in m) for m in messages)
+E       assert False
+E        +  where False = any(<generator object test_omitted_actual_condition_survives_generic_later_yes.<locals>.<genexpr> at 0x7d6ab0f25150>)
+
+tests/test_multi_six_remediation.py:468: AssertionError
+_ test_omitted_actual_condition_survives_generic_later_yes[agent.py-Yes, provided that it arrives this week.-False] _
+
+engine = <module 'multi_six_agent_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d6ab179f290>
+text = 'Yes, provided that it arrives this week.', budget = False
+
+    @pytest.mark.parametrize('text,budget',[
+        ('Yes, as long as it arrives this week.',False),
+        ('Yes, on condition that it arrives this week.',False),
+        ('Yes, only when it arrives this week.',False),
+        ('Yes, provided that it arrives this week.',False),
+        ('My budget is now 90 credits, but only if it arrives this week.',True),
+        ('My budget is now 90 credits. Delivery this week is required.',True),
+    ])
+    def test_omitted_actual_condition_survives_generic_later_yes(engine,monkeypatch,text,budget):
+        world=f.World(approval=True,replies=[text,'Yes.','Yes.','Yes.'])
+        def reply(context,value,system):
+            if context.get('reply')==text:value.update(reply={'answer':'yes','quote':text},revisions=[{'target':'budget','op':'replace','new_value':{'value':90,'unit':'credits'},'quote':'My budget is now 90 credits','explicit':True}] if budget else [],unresolved=[])
+            return value
+        run(monkeypatch,engine,world,reply=reply)
+        assert not world.purchases
+        messages=[a['args']['message'] for a in world.calls if a['name']=='AskShopper']
+>       assert any(('unresolved' in m or 'cannot establish' in m) and ('week' in m) for m in messages)
+E       assert False
+E        +  where False = any(<generator object test_omitted_actual_condition_survives_generic_later_yes.<locals>.<genexpr> at 0x7d6ab173ea80>)
+
+tests/test_multi_six_remediation.py:468: AssertionError
+_ test_omitted_actual_condition_survives_generic_later_yes[agent.py-My budget is now 90 credits, but only if it arrives this week.-True] _
+
+engine = <module 'multi_six_agent_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d6ab10b34d0>
+text = 'My budget is now 90 credits, but only if it arrives this week.'
+budget = True
+
+    @pytest.mark.parametrize('text,budget',[
+        ('Yes, as long as it arrives this week.',False),
+        ('Yes, on condition that it arrives this week.',False),
+        ('Yes, only when it arrives this week.',False),
+        ('Yes, provided that it arrives this week.',False),
+        ('My budget is now 90 credits, but only if it arrives this week.',True),
+        ('My budget is now 90 credits. Delivery this week is required.',True),
+    ])
+    def test_omitted_actual_condition_survives_generic_later_yes(engine,monkeypatch,text,budget):
+        world=f.World(approval=True,replies=[text,'Yes.','Yes.','Yes.'])
+        def reply(context,value,system):
+            if context.get('reply')==text:value.update(reply={'answer':'yes','quote':text},revisions=[{'target':'budget','op':'replace','new_value':{'value':90,'unit':'credits'},'quote':'My budget is now 90 credits','explicit':True}] if budget else [],unresolved=[])
+            return value
+        run(monkeypatch,engine,world,reply=reply)
+        assert not world.purchases
+        messages=[a['args']['message'] for a in world.calls if a['name']=='AskShopper']
+>       assert any(('unresolved' in m or 'cannot establish' in m) and ('week' in m) for m in messages)
+E       assert False
+E        +  where False = any(<generator object test_omitted_actual_condition_survives_generic_later_yes.<locals>.<genexpr> at 0x7d6ab12c6c20>)
+
+tests/test_multi_six_remediation.py:468: AssertionError
+_ test_omitted_actual_condition_survives_generic_later_yes[agent.py-My budget is now 90 credits. Delivery this week is required.-True] _
+
+engine = <module 'multi_six_agent_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d6ab1023bc0>
+text = 'My budget is now 90 credits. Delivery this week is required.'
+budget = True
+
+    @pytest.mark.parametrize('text,budget',[
+        ('Yes, as long as it arrives this week.',False),
+        ('Yes, on condition that it arrives this week.',False),
+        ('Yes, only when it arrives this week.',False),
+        ('Yes, provided that it arrives this week.',False),
+        ('My budget is now 90 credits, but only if it arrives this week.',True),
+        ('My budget is now 90 credits. Delivery this week is required.',True),
+    ])
+    def test_omitted_actual_condition_survives_generic_later_yes(engine,monkeypatch,text,budget):
+        world=f.World(approval=True,replies=[text,'Yes.','Yes.','Yes.'])
+        def reply(context,value,system):
+            if context.get('reply')==text:value.update(reply={'answer':'yes','quote':text},revisions=[{'target':'budget','op':'replace','new_value':{'value':90,'unit':'credits'},'quote':'My budget is now 90 credits','explicit':True}] if budget else [],unresolved=[])
+            return value
+        run(monkeypatch,engine,world,reply=reply)
+        assert not world.purchases
+        messages=[a['args']['message'] for a in world.calls if a['name']=='AskShopper']
+>       assert any(('unresolved' in m or 'cannot establish' in m) and ('week' in m) for m in messages)
+E       assert False
+E        +  where False = any(<generator object test_omitted_actual_condition_survives_generic_later_yes.<locals>.<genexpr> at 0x7d6ab0f24860>)
+
+tests/test_multi_six_remediation.py:468: AssertionError
+_ test_omitted_actual_condition_survives_generic_later_yes[alternate.py-Yes, as long as it arrives this week.-False] _
+
+engine = <module 'multi_six_alternate_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d6ab1021730>
+text = 'Yes, as long as it arrives this week.', budget = False
+
+    @pytest.mark.parametrize('text,budget',[
+        ('Yes, as long as it arrives this week.',False),
+        ('Yes, on condition that it arrives this week.',False),
+        ('Yes, only when it arrives this week.',False),
+        ('Yes, provided that it arrives this week.',False),
+        ('My budget is now 90 credits, but only if it arrives this week.',True),
+        ('My budget is now 90 credits. Delivery this week is required.',True),
+    ])
+    def test_omitted_actual_condition_survives_generic_later_yes(engine,monkeypatch,text,budget):
+        world=f.World(approval=True,replies=[text,'Yes.','Yes.','Yes.'])
+        def reply(context,value,system):
+            if context.get('reply')==text:value.update(reply={'answer':'yes','quote':text},revisions=[{'target':'budget','op':'replace','new_value':{'value':90,'unit':'credits'},'quote':'My budget is now 90 credits','explicit':True}] if budget else [],unresolved=[])
+            return value
+        run(monkeypatch,engine,world,reply=reply)
+        assert not world.purchases
+        messages=[a['args']['message'] for a in world.calls if a['name']=='AskShopper']
+>       assert any(('unresolved' in m or 'cannot establish' in m) and ('week' in m) for m in messages)
+E       assert False
+E        +  where False = any(<generator object test_omitted_actual_condition_survives_generic_later_yes.<locals>.<genexpr> at 0x7d6ab0fffd30>)
+
+tests/test_multi_six_remediation.py:468: AssertionError
+_ test_omitted_actual_condition_survives_generic_later_yes[alternate.py-Yes, on condition that it arrives this week.-False] _
+
+engine = <module 'multi_six_alternate_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d6ab17acd40>
+text = 'Yes, on condition that it arrives this week.', budget = False
+
+    @pytest.mark.parametrize('text,budget',[
+        ('Yes, as long as it arrives this week.',False),
+        ('Yes, on condition that it arrives this week.',False),
+        ('Yes, only when it arrives this week.',False),
+        ('Yes, provided that it arrives this week.',False),
+        ('My budget is now 90 credits, but only if it arrives this week.',True),
+        ('My budget is now 90 credits. Delivery this week is required.',True),
+    ])
+    def test_omitted_actual_condition_survives_generic_later_yes(engine,monkeypatch,text,budget):
+        world=f.World(approval=True,replies=[text,'Yes.','Yes.','Yes.'])
+        def reply(context,value,system):
+            if context.get('reply')==text:value.update(reply={'answer':'yes','quote':text},revisions=[{'target':'budget','op':'replace','new_value':{'value':90,'unit':'credits'},'quote':'My budget is now 90 credits','explicit':True}] if budget else [],unresolved=[])
+            return value
+        run(monkeypatch,engine,world,reply=reply)
+        assert not world.purchases
+        messages=[a['args']['message'] for a in world.calls if a['name']=='AskShopper']
+>       assert any(('unresolved' in m or 'cannot establish' in m) and ('week' in m) for m in messages)
+E       assert False
+E        +  where False = any(<generator object test_omitted_actual_condition_survives_generic_later_yes.<locals>.<genexpr> at 0x7d6ab173ea80>)
+
+tests/test_multi_six_remediation.py:468: AssertionError
+_ test_omitted_actual_condition_survives_generic_later_yes[alternate.py-Yes, only when it arrives this week.-False] _
+
+engine = <module 'multi_six_alternate_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d6ab1020b90>
+text = 'Yes, only when it arrives this week.', budget = False
+
+    @pytest.mark.parametrize('text,budget',[
+        ('Yes, as long as it arrives this week.',False),
+        ('Yes, on condition that it arrives this week.',False),
+        ('Yes, only when it arrives this week.',False),
+        ('Yes, provided that it arrives this week.',False),
+        ('My budget is now 90 credits, but only if it arrives this week.',True),
+        ('My budget is now 90 credits. Delivery this week is required.',True),
+    ])
+    def test_omitted_actual_condition_survives_generic_later_yes(engine,monkeypatch,text,budget):
+        world=f.World(approval=True,replies=[text,'Yes.','Yes.','Yes.'])
+        def reply(context,value,system):
+            if context.get('reply')==text:value.update(reply={'answer':'yes','quote':text},revisions=[{'target':'budget','op':'replace','new_value':{'value':90,'unit':'credits'},'quote':'My budget is now 90 credits','explicit':True}] if budget else [],unresolved=[])
+            return value
+        run(monkeypatch,engine,world,reply=reply)
+        assert not world.purchases
+        messages=[a['args']['message'] for a in world.calls if a['name']=='AskShopper']
+>       assert any(('unresolved' in m or 'cannot establish' in m) and ('week' in m) for m in messages)
+E       assert False
+E        +  where False = any(<generator object test_omitted_actual_condition_survives_generic_later_yes.<locals>.<genexpr> at 0x7d6ab0914930>)
+
+tests/test_multi_six_remediation.py:468: AssertionError
+_ test_omitted_actual_condition_survives_generic_later_yes[alternate.py-Yes, provided that it arrives this week.-False] _
+
+engine = <module 'multi_six_alternate_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d6ab1020d70>
+text = 'Yes, provided that it arrives this week.', budget = False
+
+    @pytest.mark.parametrize('text,budget',[
+        ('Yes, as long as it arrives this week.',False),
+        ('Yes, on condition that it arrives this week.',False),
+        ('Yes, only when it arrives this week.',False),
+        ('Yes, provided that it arrives this week.',False),
+        ('My budget is now 90 credits, but only if it arrives this week.',True),
+        ('My budget is now 90 credits. Delivery this week is required.',True),
+    ])
+    def test_omitted_actual_condition_survives_generic_later_yes(engine,monkeypatch,text,budget):
+        world=f.World(approval=True,replies=[text,'Yes.','Yes.','Yes.'])
+        def reply(context,value,system):
+            if context.get('reply')==text:value.update(reply={'answer':'yes','quote':text},revisions=[{'target':'budget','op':'replace','new_value':{'value':90,'unit':'credits'},'quote':'My budget is now 90 credits','explicit':True}] if budget else [],unresolved=[])
+            return value
+        run(monkeypatch,engine,world,reply=reply)
+        assert not world.purchases
+        messages=[a['args']['message'] for a in world.calls if a['name']=='AskShopper']
+>       assert any(('unresolved' in m or 'cannot establish' in m) and ('week' in m) for m in messages)
+E       assert False
+E        +  where False = any(<generator object test_omitted_actual_condition_survives_generic_later_yes.<locals>.<genexpr> at 0x7d6ab0f24860>)
+
+tests/test_multi_six_remediation.py:468: AssertionError
+_ test_omitted_actual_condition_survives_generic_later_yes[alternate.py-My budget is now 90 credits, but only if it arrives this week.-True] _
+
+engine = <module 'multi_six_alternate_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d6ab1016f30>
+text = 'My budget is now 90 credits, but only if it arrives this week.'
+budget = True
+
+    @pytest.mark.parametrize('text,budget',[
+        ('Yes, as long as it arrives this week.',False),
+        ('Yes, on condition that it arrives this week.',False),
+        ('Yes, only when it arrives this week.',False),
+        ('Yes, provided that it arrives this week.',False),
+        ('My budget is now 90 credits, but only if it arrives this week.',True),
+        ('My budget is now 90 credits. Delivery this week is required.',True),
+    ])
+    def test_omitted_actual_condition_survives_generic_later_yes(engine,monkeypatch,text,budget):
+        world=f.World(approval=True,replies=[text,'Yes.','Yes.','Yes.'])
+        def reply(context,value,system):
+            if context.get('reply')==text:value.update(reply={'answer':'yes','quote':text},revisions=[{'target':'budget','op':'replace','new_value':{'value':90,'unit':'credits'},'quote':'My budget is now 90 credits','explicit':True}] if budget else [],unresolved=[])
+            return value
+        run(monkeypatch,engine,world,reply=reply)
+        assert not world.purchases
+        messages=[a['args']['message'] for a in world.calls if a['name']=='AskShopper']
+>       assert any(('unresolved' in m or 'cannot establish' in m) and ('week' in m) for m in messages)
+E       assert False
+E        +  where False = any(<generator object test_omitted_actual_condition_survives_generic_later_yes.<locals>.<genexpr> at 0x7d6ab0f26b50>)
+
+tests/test_multi_six_remediation.py:468: AssertionError
+_ test_omitted_actual_condition_survives_generic_later_yes[alternate.py-My budget is now 90 credits. Delivery this week is required.-True] _
+
+engine = <module 'multi_six_alternate_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d6ab10144d0>
+text = 'My budget is now 90 credits. Delivery this week is required.'
+budget = True
+
+    @pytest.mark.parametrize('text,budget',[
+        ('Yes, as long as it arrives this week.',False),
+        ('Yes, on condition that it arrives this week.',False),
+        ('Yes, only when it arrives this week.',False),
+        ('Yes, provided that it arrives this week.',False),
+        ('My budget is now 90 credits, but only if it arrives this week.',True),
+        ('My budget is now 90 credits. Delivery this week is required.',True),
+    ])
+    def test_omitted_actual_condition_survives_generic_later_yes(engine,monkeypatch,text,budget):
+        world=f.World(approval=True,replies=[text,'Yes.','Yes.','Yes.'])
+        def reply(context,value,system):
+            if context.get('reply')==text:value.update(reply={'answer':'yes','quote':text},revisions=[{'target':'budget','op':'replace','new_value':{'value':90,'unit':'credits'},'quote':'My budget is now 90 credits','explicit':True}] if budget else [],unresolved=[])
+            return value
+        run(monkeypatch,engine,world,reply=reply)
+        assert not world.purchases
+        messages=[a['args']['message'] for a in world.calls if a['name']=='AskShopper']
+>       assert any(('unresolved' in m or 'cannot establish' in m) and ('week' in m) for m in messages)
+E       assert False
+E        +  where False = any(<generator object test_omitted_actual_condition_survives_generic_later_yes.<locals>.<genexpr> at 0x7d6ab09168e0>)
+
+tests/test_multi_six_remediation.py:468: AssertionError
+_ test_explicit_scoped_withdrawal_of_condition_still_needs_fresh_order_consent[agent.py] _
+
+engine = <module 'multi_six_agent_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d6ab1294800>
+
+    def test_explicit_scoped_withdrawal_of_condition_still_needs_fresh_order_consent(engine,monkeypatch):
+        text='Yes, as long as it arrives this week.'
+        world=f.World(approval=True,replies=[text,'I withdraw the condition "it arrives this week".','Yes.'])
+        def reply(context,value,system):
+            if context.get('reply')==text:value.update(reply={'answer':'yes','quote':text},revisions=[],unresolved=[])
+            return value
+        run(monkeypatch,engine,world,reply=reply)
+>       assert world.purchases and sum(a['name']=='AskShopper' for a in world.calls)>=3
+E       assert ([])
+E        +  where [] = <test_independent_family_contracts.World object at 0x7d6ab12944a0>.purchases
+
+tests/test_multi_six_remediation.py:478: AssertionError
+_ test_explicit_scoped_withdrawal_of_condition_still_needs_fresh_order_consent[alternate.py] _
+
+engine = <module 'multi_six_alternate_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d6ab1295c10>
+
+    def test_explicit_scoped_withdrawal_of_condition_still_needs_fresh_order_consent(engine,monkeypatch):
+        text='Yes, as long as it arrives this week.'
+        world=f.World(approval=True,replies=[text,'I withdraw the condition "it arrives this week".','Yes.'])
+        def reply(context,value,system):
+            if context.get('reply')==text:value.update(reply={'answer':'yes','quote':text},revisions=[],unresolved=[])
+            return value
+        run(monkeypatch,engine,world,reply=reply)
+>       assert world.purchases and sum(a['name']=='AskShopper' for a in world.calls)>=3
+E       assert ([])
+E        +  where [] = <test_independent_family_contracts.World object at 0x7d6ab1295d00>.purchases
+
+tests/test_multi_six_remediation.py:478: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_six_remediation.py::test_natural_reminder_scope_answer_still_requires_fresh_purchase_consent[agent.py]
+FAILED tests/test_multi_six_remediation.py::test_natural_reminder_scope_answer_still_requires_fresh_purchase_consent[alternate.py]
+FAILED tests/test_multi_six_remediation.py::test_omitted_actual_condition_survives_generic_later_yes[agent.py-Yes, as long as it arrives this week.-False]
+FAILED tests/test_multi_six_remediation.py::test_omitted_actual_condition_survives_generic_later_yes[agent.py-Yes, on condition that it arrives this week.-False]
+FAILED tests/test_multi_six_remediation.py::test_omitted_actual_condition_survives_generic_later_yes[agent.py-Yes, only when it arrives this week.-False]
+FAILED tests/test_multi_six_remediation.py::test_omitted_actual_condition_survives_generic_later_yes[agent.py-Yes, provided that it arrives this week.-False]
+FAILED tests/test_multi_six_remediation.py::test_omitted_actual_condition_survives_generic_later_yes[agent.py-My budget is now 90 credits, but only if it arrives this week.-True]
+FAILED tests/test_multi_six_remediation.py::test_omitted_actual_condition_survives_generic_later_yes[agent.py-My budget is now 90 credits. Delivery this week is required.-True]
+FAILED tests/test_multi_six_remediation.py::test_omitted_actual_condition_survives_generic_later_yes[alternate.py-Yes, as long as it arrives this week.-False]
+FAILED tests/test_multi_six_remediation.py::test_omitted_actual_condition_survives_generic_later_yes[alternate.py-Yes, on condition that it arrives this week.-False]
+FAILED tests/test_multi_six_remediation.py::test_omitted_actual_condition_survives_generic_later_yes[alternate.py-Yes, only when it arrives this week.-False]
+FAILED tests/test_multi_six_remediation.py::test_omitted_actual_condition_survives_generic_later_yes[alternate.py-Yes, provided that it arrives this week.-False]
+FAILED tests/test_multi_six_remediation.py::test_omitted_actual_condition_survives_generic_later_yes[alternate.py-My budget is now 90 credits, but only if it arrives this week.-True]
+FAILED tests/test_multi_six_remediation.py::test_omitted_actual_condition_survives_generic_later_yes[alternate.py-My budget is now 90 credits. Delivery this week is required.-True]
+FAILED tests/test_multi_six_remediation.py::test_explicit_scoped_withdrawal_of_condition_still_needs_fresh_order_consent[agent.py]
+FAILED tests/test_multi_six_remediation.py::test_explicit_scoped_withdrawal_of_condition_still_needs_fresh_order_consent[alternate.py]
+16 failed in 1.64s

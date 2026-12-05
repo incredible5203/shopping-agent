@@ -63,3 +63,42 @@ second command against 278 new common cases plus unchanged R6/parity/TF6 tests.
 Outputs are `correction-final-24.{out,err}`. The two read-only scope controls in
 `meaning-negative-audit.json` and the two natural negative reproductions in
 `meaning-negative-natural-audit.json` retain their original bytes.
+# Protected common floor correction
+
+The first complete rebuilt-artifact run (12,601 passed / 65 failed) and its
+provisional artifacts were retained by the root at `379fa64`. Native diagnosis
+stdout/stderr, state traces and temporary-overlay reproduction scripts are
+preserved under `protected-floor/`; their `/tmp` paths identify the original
+read-only diagnostic setup. Those overlays were not used for final acceptance.
+
+The first stable native family gate retained six deictic-identity regressions:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps \
+python3 notes/six-candidate-specialization-update/run_check.py \
+  multi-common-protected-floor-source -- \
+  python3 -m pytest -q tests/test_multi*.py tests/test_specialist_candidate_parity.py --tb=short
+```
+
+Result: 4,627 passed / 6 failed, 309.14 seconds; wrapper inputs stable.
+
+After the local closed-identity distinction and 16 positive/adverse controls,
+the complete stable native gate uses a separate label and preserves all old
+assertions:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps \
+python3 notes/six-candidate-specialization-update/run_check.py \
+  multi-common-protected-floor-final-source -- \
+  python3 -m pytest -q tests/test_multi*.py tests/test_specialist_candidate_parity.py --tb=short
+```
+
+See `../multi-common-protected-floor-final-source.json` for the final exact
+command, all before/after input hashes, raw-log digest and result.
+
+Final result: **4,649 passed**, zero failures/skips/errors, 305.24 seconds
+(309.27-second wrapper), return code zero and unchanged before/after inputs.
+The final post-gate source/test hash comparison is
+`protected-floor/source-final-verification.json`; approved model policy and
+native algorithm AST comparisons are
+`protected-floor/model-and-algorithm-preservation-final.json`.

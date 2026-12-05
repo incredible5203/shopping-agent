@@ -1,0 +1,27 @@
+{
+  "baseline": "88f282647cb10e13fd41212487a38966ab11844a",
+  "checks": {
+    "implementations/multi_optimizer/agent.py": {
+      "source_sha256": "e203f5f3b778db4b0a34b1e214d148dec4d616e260e874aaa79184d64783eafe",
+      "bytes": 305102,
+      "model_policy_ast_unchanged": true,
+      "unchanged_native_algorithms": {
+        "bounded_baskets": true,
+        "best_basket": true,
+        "competitive": true,
+        "possible_dominator": true
+      }
+    },
+    "implementations/multi_optimizer/alternate.py": {
+      "source_sha256": "f3697b2a76960f8ea69ff2bab4a1217f737bd0522c2274518fc8000aac71379e",
+      "bytes": 219347,
+      "model_policy_ast_unchanged": true,
+      "unchanged_native_algorithms": {
+        "frontier": true,
+        "_expand": true,
+        "basket": true,
+        "dominance_possible": true
+      }
+    }
+  }
+}

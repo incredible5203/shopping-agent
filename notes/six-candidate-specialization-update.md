@@ -130,3 +130,52 @@ This build is also provisional, not C-common. The original failing output is
 retained as `common-artifact-suite-tests.log`; existing assertions are preserved.
 The next common correction must pass all MULTI contracts and a new entire
 generated-artifact suite before optional specialization begins.
+
+The subsequent full native MULTI-plus-parity run retained 4,627 passes and six
+failures, all for the same closed deictic identity in three answer modes and
+both controllers. The structural material check had mistaken a modifier
+inside an identity noun phrase for a new action-manner condition. Its narrow
+correction must preserve the open manner/dependent-condition negative twins.
+That unsuccessful source run remains separately recorded; it is not acceptance.
+
+## Complete-suite execution method
+
+The first entire suite used one ordinary pytest process. Subsequent complete
+artifact runs use [run_artifact_suite.py](six-candidate-specialization-update/run_artifact_suite.py)
+to balance whole test files across three independent pytest processes. It first
+collects the entire `tests` directory, collects each shard again, verifies the
+exact disjoint node union, and checks JUnit execution counts against that union.
+All original assertions and fixtures execute; cache/temp directories are
+separate. Raw collection logs, run logs, XML and node inventories are retained.
+The outer create-only runner binds all source, artifact, test and helper inputs
+before and after the entire invocation. Sharding reduces elapsed time without
+sampling or excluding a failed test.
+
+## Accepted C-common
+
+The corrected common checkpoint is complete: **12,718 tests passed**, no
+failures, errors or skips, on the rebuilt six artifact bytes. The exact
+collection/disjoint execution proof is in
+[suite.json](six-candidate-specialization-update/common-suite-shards/suite.json);
+[outer metadata](six-candidate-specialization-update/common-artifact-suite-tests-2.json)
+confirms unchanged inputs throughout the 413.20-second invocation. Pytest's
+219 `record_property`/JUnit-format warnings are retained in the raw shard log;
+they do not remove or skip assertions.
+
+[common-checkpoint.json](six-candidate-specialization-update/common-checkpoint.json)
+authenticates all six source/artifact pairs, original model-policy ASTs and
+all 6,908 original Git paths against the finite authorized-change list. The
+public reference remains clean and pinned. Delivery/model/size validation,
+build reproducibility, review-history preservation and all 15 pair checks
+passed on these bytes. The prior provisional failures are retained unchanged.
+
+The accepted comparison sources are committed at `d90ceed`; their exact
+export bindings are in
+[common-control-export-final.json](six-candidate-specialization-update/common-control-export-final.json).
+Earlier provisional exports must not be used as C-common. The accepted
+[96-instance matrix](six-candidate-specialization-update/matrix-common-2.json)
+contains 576 executions: S0/S1/X0/X1 each complete 88/96, M0 86/96 and M1
+87/96. MIXED outcomes remain conditioned by scripted actions. Shared monetary
+wording and capped-retrieval stops, plus three MULTI unelicited-hidden-need
+misses under tight allowances, remain disclosed limits; none is a measured
+official score. Optional specialization begins only after this checkpoint.

@@ -1,0 +1,51 @@
+........................................................................ [  8%]
+........................................................................ [ 16%]
+........................................................................ [ 25%]
+........................................................................ [ 33%]
+........................................................................ [ 42%]
+........................................................................ [ 50%]
+........................................................................ [ 59%]
+........................................................................ [ 67%]
+........................................................................ [ 76%]
+........................................................................ [ 84%]
+........................F............F.......F.....F.................... [ 93%]
+......................................................FF...              [100%]
+=================================== FAILURES ===================================
+_ test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned[agent.py-That's rechargeable, buy it.] _
+tests/test_multi_r7_remediation.py:82: in test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned
+    assert not world.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x73cf307c20c0>.purchases
+_ test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned[alternate.py-That's rechargeable, buy it.] _
+tests/test_multi_r7_remediation.py:82: in test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned
+    assert not world.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x73cf3417f620>.purchases
+_ test_product_appraisal_never_gets_whole_selection_ownership[agent.py-False-That's rechargeable, buy it.-fields1] _
+tests/test_multi_r7_remediation.py:151: in test_product_appraisal_never_gets_whole_selection_ownership
+    assert not world.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x73cf30540770>.purchases
+_ test_product_appraisal_never_gets_whole_selection_ownership[alternate.py-False-That's rechargeable, buy it.-fields1] _
+tests/test_multi_r7_remediation.py:151: in test_product_appraisal_never_gets_whole_selection_ownership
+    assert not world.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x73cf3022b290>.purchases
+_ test_explicit_scoped_withdrawal_of_condition_still_needs_fresh_order_consent[agent.py] _
+tests/test_multi_six_remediation.py:478: in test_explicit_scoped_withdrawal_of_condition_still_needs_fresh_order_consent
+    assert world.purchases and sum(a['name']=='AskShopper' for a in world.calls)>=3
+E   assert ([])
+E    +  where [] = <test_independent_family_contracts.World object at 0x73cf31a0b950>.purchases
+_ test_explicit_scoped_withdrawal_of_condition_still_needs_fresh_order_consent[alternate.py] _
+tests/test_multi_six_remediation.py:478: in test_explicit_scoped_withdrawal_of_condition_still_needs_fresh_order_consent
+    assert world.purchases and sum(a['name']=='AskShopper' for a in world.calls)>=3
+E   assert ([])
+E    +  where [] = <test_independent_family_contracts.World object at 0x73cf2ebeac60>.purchases
+=========================== short test summary info ============================
+FAILED tests/test_multi_r7_remediation.py::test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned[agent.py-That's rechargeable, buy it.]
+FAILED tests/test_multi_r7_remediation.py::test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned[alternate.py-That's rechargeable, buy it.]
+FAILED tests/test_multi_r7_remediation.py::test_product_appraisal_never_gets_whole_selection_ownership[agent.py-False-That's rechargeable, buy it.-fields1]
+FAILED tests/test_multi_r7_remediation.py::test_product_appraisal_never_gets_whole_selection_ownership[alternate.py-False-That's rechargeable, buy it.-fields1]
+FAILED tests/test_multi_six_remediation.py::test_explicit_scoped_withdrawal_of_condition_still_needs_fresh_order_consent[agent.py]
+FAILED tests/test_multi_six_remediation.py::test_explicit_scoped_withdrawal_of_condition_still_needs_fresh_order_consent[alternate.py]
+6 failed, 845 passed in 57.65s

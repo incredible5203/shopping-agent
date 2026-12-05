@@ -1,0 +1,154 @@
+F...........F...........F...........F...........F...........F........... [100%]
+=================================== FAILURES ===================================
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Yes, that's exactly the one \u2014 go on.-pieces0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes, that's exactly the one — go on."
+pieces = [('Yes', 'answer'), ("that's exactly the one", 'answer'), ('go on', 'answer')]
+mode = 'binary'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Your requirement "Yes, that\'s exactly the one — go on" ... unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Yes, that's exactly the one \u2014 go on.-pieces0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes, that's exactly the one — go on."
+pieces = [('Yes', 'answer'), ("that's exactly the one", 'answer'), ('go on', 'answer')]
+mode = 'natural'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Your requirement "Yes, that\'s exactly the one — go on" ... unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Yes, that's exactly the one \u2014 go on.-pieces0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes, that's exactly the one — go on."
+pieces = [('Yes', 'answer'), ("that's exactly the one", 'answer'), ('go on', 'answer')]
+mode = 'natural_scope'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Your requirement "Yes, that\'s exactly the one — go on" ... unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Yes, that's exactly the one \u2014 go on.-pieces0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes, that's exactly the one — go on."
+pieces = [('Yes', 'answer'), ("that's exactly the one", 'answer'), ('go on', 'answer')]
+mode = 'binary'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'I still cannot establish unrepresented shopper clause fr... exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Yes, that's exactly the one \u2014 go on.-pieces0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes, that's exactly the one — go on."
+pieces = [('Yes', 'answer'), ("that's exactly the one", 'answer'), ('go on', 'answer')]
+mode = 'natural'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'I still cannot establish unrepresented shopper clause fr... exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Yes, that's exactly the one \u2014 go on.-pieces0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes, that's exactly the one — go on."
+pieces = [('Yes', 'answer'), ("that's exactly the one", 'answer'), ('go on', 'answer')]
+mode = 'natural_scope'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'I still cannot establish unrepresented shopper clause fr... exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Yes, that's exactly the one \u2014 go on.-pieces0]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Yes, that's exactly the one \u2014 go on.-pieces0]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Yes, that's exactly the one \u2014 go on.-pieces0]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Yes, that's exactly the one \u2014 go on.-pieces0]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Yes, that's exactly the one \u2014 go on.-pieces0]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Yes, that's exactly the one \u2014 go on.-pieces0]
+6 failed, 66 passed in 5.57s

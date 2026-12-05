@@ -1,0 +1,1445 @@
+FF......F....F.......F....F..F.....F....FFFFFFFF.FF...FFFFFFFF.FF...FFFF [ 75%]
+FFFF.FF...FFFFFFFF.FF...                                                 [100%]
+=================================== FAILURES ===================================
+_ test_scoped_condition_clarification_is_not_reused_as_purchase_consent[agent.py] _
+
+engine = <module 'multi_review_repair_agent_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ac522b73dd0>
+
+    def test_scoped_condition_clarification_is_not_reused_as_purchase_consent(engine,monkeypatch):
+        world=f.World(approval=True,replies=['Yes, but please be quick.','Yes.','No.'])
+        execute(monkeypatch,world,module=engine)
+        assert not world.purchases
+        messages=[r['args']['message'] for r in world.calls if r['name']=='AskShopper']
+>       assert len(messages)==3 and 'does not' in messages[1].casefold()
+E       assert (2 == 3)
+E        +  where 2 = len(['May I buy 1 x Red widget (ID a); final payable 30 credits?', 'Does "please be quick" mean only your acceptance of th...D a); final payable 30 credits?", with no additional request? This meaning clarification does not authorize an order.'])
+
+tests/test_multi_alternate_contracts.py:197: AssertionError
+_ test_scoped_condition_clarification_is_not_reused_as_purchase_consent[alternate.py] _
+
+engine = <module 'multi_review_repair_alternate_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ac522ce2570>
+
+    def test_scoped_condition_clarification_is_not_reused_as_purchase_consent(engine,monkeypatch):
+        world=f.World(approval=True,replies=['Yes, but please be quick.','Yes.','No.'])
+        execute(monkeypatch,world,module=engine)
+        assert not world.purchases
+        messages=[r['args']['message'] for r in world.calls if r['name']=='AskShopper']
+>       assert len(messages)==3 and 'does not' in messages[1].casefold()
+E       assert (2 == 3)
+E        +  where 2 = len(['May I buy 1 x Red widget (ID a); final payable 30 credits?', 'Does "please be quick" give only your decision of acce... a); final payable 30 credits?", with no additional request? This meaning answer is not permission to place an order.'])
+
+tests/test_multi_alternate_contracts.py:197: AssertionError
+_ test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned[agent.py-That's rechargeable, buy it.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "That's rechargeable, buy it."
+
+    @pytest.mark.parametrize('first',[
+        'Yes, I authorize that order with an additional component.',
+        'Go ahead and acquire that one in a different finish.',
+        'I am happy for you to buy it provided the adapter fits.',
+        'Thanks for finding it. Send it to the reception desk.',
+        'That looks perfect for what I need, with a second charger.',
+        'That one looks waterproof for what I need.', "That's rechargeable, buy it.",
+        'That one looks glorpish for what I need.', 'Please calibrate it.', 'It is glorpish.', 'I am glorpish about that.',
+        'Yes, I forbid buying that order.', 'No, please buy it.',
+    ])
+    def test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned(target,first):
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5231b2270>.purchases
+
+tests/test_multi_r7_remediation.py:82: AssertionError
+_ test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned[agent.py-Yes, I forbid buying that order.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Yes, I forbid buying that order.'
+
+    @pytest.mark.parametrize('first',[
+        'Yes, I authorize that order with an additional component.',
+        'Go ahead and acquire that one in a different finish.',
+        'I am happy for you to buy it provided the adapter fits.',
+        'Thanks for finding it. Send it to the reception desk.',
+        'That looks perfect for what I need, with a second charger.',
+        'That one looks waterproof for what I need.', "That's rechargeable, buy it.",
+        'That one looks glorpish for what I need.', 'Please calibrate it.', 'It is glorpish.', 'I am glorpish about that.',
+        'Yes, I forbid buying that order.', 'No, please buy it.',
+    ])
+    def test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned(target,first):
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5231c4050>.purchases
+
+tests/test_multi_r7_remediation.py:82: AssertionError
+_ test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned[alternate.py-That's rechargeable, buy it.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "That's rechargeable, buy it."
+
+    @pytest.mark.parametrize('first',[
+        'Yes, I authorize that order with an additional component.',
+        'Go ahead and acquire that one in a different finish.',
+        'I am happy for you to buy it provided the adapter fits.',
+        'Thanks for finding it. Send it to the reception desk.',
+        'That looks perfect for what I need, with a second charger.',
+        'That one looks waterproof for what I need.', "That's rechargeable, buy it.",
+        'That one looks glorpish for what I need.', 'Please calibrate it.', 'It is glorpish.', 'I am glorpish about that.',
+        'Yes, I forbid buying that order.', 'No, please buy it.',
+    ])
+    def test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned(target,first):
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5231de390>.purchases
+
+tests/test_multi_r7_remediation.py:82: AssertionError
+_ test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned[alternate.py-Yes, I forbid buying that order.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Yes, I forbid buying that order.'
+
+    @pytest.mark.parametrize('first',[
+        'Yes, I authorize that order with an additional component.',
+        'Go ahead and acquire that one in a different finish.',
+        'I am happy for you to buy it provided the adapter fits.',
+        'Thanks for finding it. Send it to the reception desk.',
+        'That looks perfect for what I need, with a second charger.',
+        'That one looks waterproof for what I need.', "That's rechargeable, buy it.",
+        'That one looks glorpish for what I need.', 'Please calibrate it.', 'It is glorpish.', 'I am glorpish about that.',
+        'Yes, I forbid buying that order.', 'No, please buy it.',
+    ])
+    def test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned(target,first):
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5231c2f00>.purchases
+
+tests/test_multi_r7_remediation.py:82: AssertionError
+_ test_product_appraisal_never_gets_whole_selection_ownership[agent.py-False-That's rechargeable, buy it.-fields1] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "That's rechargeable, buy it.", fields = {'rechargeable': True}
+observed = False
+
+    @pytest.mark.parametrize('first,fields',[
+        ('That one looks waterproof for what I need.',{'waterproof':True}),
+        ("That's rechargeable, buy it.",{'rechargeable':True}),
+        ('That one looks glorpish for what I need.',{'glorpish':True}),
+    ])
+    @pytest.mark.parametrize('observed',[False,True])
+    def test_product_appraisal_never_gets_whole_selection_ownership(target,first,fields,observed):
+        seen=[]
+        def shopper(q,w):
+            if q.lower().startswith('may i buy'):
+                seen.append(q);return first if len(seen)==1 else 'Yes.'
+            return 'No preference.' if 'preference' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            out=interpreted(target,q,v)
+            if k=='preference':out['clarification']={'status':'no_preference','quote':h.reply_text(v)}
+            out.update(complete=True,coverage_complete=True,meaning={'role':'selection_appraisal','dependencies':[],'residual':[]})
+            return out
+        c=compiled();c.pop('question_limit',None)
+        world=h.World([h.product('a','Widget A',30,**(fields if observed else {}))],QUERY.split(' Total of ')[0],shopper=shopper)
+        execute(target,world,c,interpret=interpret,reject=semantic_proxy(target,interpret))
+        assert seen,'The test must reach the actual current purchase proposal'
+        assert first in world.replies
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac522d0cb30>.purchases
+
+tests/test_multi_r7_remediation.py:151: AssertionError
+_ test_product_appraisal_never_gets_whole_selection_ownership[alternate.py-False-That's rechargeable, buy it.-fields1] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "That's rechargeable, buy it.", fields = {'rechargeable': True}
+observed = False
+
+    @pytest.mark.parametrize('first,fields',[
+        ('That one looks waterproof for what I need.',{'waterproof':True}),
+        ("That's rechargeable, buy it.",{'rechargeable':True}),
+        ('That one looks glorpish for what I need.',{'glorpish':True}),
+    ])
+    @pytest.mark.parametrize('observed',[False,True])
+    def test_product_appraisal_never_gets_whole_selection_ownership(target,first,fields,observed):
+        seen=[]
+        def shopper(q,w):
+            if q.lower().startswith('may i buy'):
+                seen.append(q);return first if len(seen)==1 else 'Yes.'
+            return 'No preference.' if 'preference' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            out=interpreted(target,q,v)
+            if k=='preference':out['clarification']={'status':'no_preference','quote':h.reply_text(v)}
+            out.update(complete=True,coverage_complete=True,meaning={'role':'selection_appraisal','dependencies':[],'residual':[]})
+            return out
+        c=compiled();c.pop('question_limit',None)
+        world=h.World([h.product('a','Widget A',30,**(fields if observed else {}))],QUERY.split(' Total of ')[0],shopper=shopper)
+        execute(target,world,c,interpret=interpret,reject=semantic_proxy(target,interpret))
+        assert seen,'The test must reach the actual current purchase proposal'
+        assert first in world.replies
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5231c2960>.purchases
+
+tests/test_multi_r7_remediation.py:151: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-answer-Yes, let's glorpishly proceed with that proposal.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes, let's glorpishly proceed with that proposal.", label = 'answer'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac52312e330>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-answer-Yes, let's secretly proceed with that proposal.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes, let's secretly proceed with that proposal.", label = 'answer'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac522c6ad80>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-answer-Yes, let's urgently proceed with that proposal.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes, let's urgently proceed with that proposal.", label = 'answer'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac522fa3fb0>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-answer-Yes, let's immediately proceed with that proposal.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes, let's immediately proceed with that proposal.", label = 'answer'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac522fab890>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-answer-Yes, that'll do glorpishly.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes, that'll do glorpishly.", label = 'answer'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac522f967b0>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-answer-Yes, that'll do secretly.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes, that'll do secretly.", label = 'answer'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac522f8f200>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-answer-Yes. This emboldens me glorpishly.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Yes. This emboldens me glorpishly.', label = 'answer'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac522f6f2c0>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-answer-Yes. I am happy secretly with that.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Yes. I am happy secretly with that.', label = 'answer'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac522f66030>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-answer-Yes, thanks for checking it secretly.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Yes, thanks for checking it secretly.', label = 'answer'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac522f60cb0>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-answer-Yes, thanks for making it waterproof.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Yes, thanks for making it waterproof.', label = 'answer'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac522f572c0>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-neutral-Yes, let's glorpishly proceed with that proposal.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes, let's glorpishly proceed with that proposal.", label = 'neutral'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac52288bce0>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-neutral-Yes, let's secretly proceed with that proposal.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes, let's secretly proceed with that proposal.", label = 'neutral'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac52288ef60>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-neutral-Yes, let's urgently proceed with that proposal.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes, let's urgently proceed with that proposal.", label = 'neutral'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac522892f90>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-neutral-Yes, let's immediately proceed with that proposal.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes, let's immediately proceed with that proposal.", label = 'neutral'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac522895f10>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-neutral-Yes, that'll do glorpishly.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes, that'll do glorpishly.", label = 'neutral'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac52289e510>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-neutral-Yes, that'll do secretly.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes, that'll do secretly.", label = 'neutral'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5228a23f0>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-neutral-Yes. This emboldens me glorpishly.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Yes. This emboldens me glorpishly.', label = 'neutral'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac52315c170>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-neutral-Yes. I am happy secretly with that.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Yes. I am happy secretly with that.', label = 'neutral'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5228a7d70>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-neutral-Yes, thanks for checking it secretly.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Yes, thanks for checking it secretly.', label = 'neutral'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5228ac110>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-neutral-Yes, thanks for making it waterproof.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Yes, thanks for making it waterproof.', label = 'neutral'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5228b6900>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-answer-Yes, let's glorpishly proceed with that proposal.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes, let's glorpishly proceed with that proposal.", label = 'answer'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5228e4bf0>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-answer-Yes, let's secretly proceed with that proposal.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes, let's secretly proceed with that proposal.", label = 'answer'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5228f5760>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-answer-Yes, let's urgently proceed with that proposal.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes, let's urgently proceed with that proposal.", label = 'answer'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5228e6390>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-answer-Yes, let's immediately proceed with that proposal.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes, let's immediately proceed with that proposal.", label = 'answer'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5228f6180>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-answer-Yes, that'll do glorpishly.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes, that'll do glorpishly.", label = 'answer'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5228f8c20>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-answer-Yes, that'll do secretly.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes, that'll do secretly.", label = 'answer'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5228fb920>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-answer-Yes. This emboldens me glorpishly.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Yes. This emboldens me glorpishly.', label = 'answer'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5228fb740>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-answer-Yes. I am happy secretly with that.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Yes. I am happy secretly with that.', label = 'answer'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5228f65a0>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-answer-Yes, thanks for checking it secretly.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Yes, thanks for checking it secretly.', label = 'answer'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5228fdca0>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-answer-Yes, thanks for making it waterproof.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Yes, thanks for making it waterproof.', label = 'answer'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5228ffe60>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-neutral-Yes, let's glorpishly proceed with that proposal.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes, let's glorpishly proceed with that proposal.", label = 'neutral'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5228fda60>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-neutral-Yes, let's secretly proceed with that proposal.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes, let's secretly proceed with that proposal.", label = 'neutral'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac522900590>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-neutral-Yes, let's urgently proceed with that proposal.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes, let's urgently proceed with that proposal.", label = 'neutral'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5229033b0>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-neutral-Yes, let's immediately proceed with that proposal.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes, let's immediately proceed with that proposal.", label = 'neutral'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5228f40b0>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-neutral-Yes, that'll do glorpishly.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes, that'll do glorpishly.", label = 'neutral'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5228f6420>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-neutral-Yes, that'll do secretly.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes, that'll do secretly.", label = 'neutral'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5228fad20>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-neutral-Yes. This emboldens me glorpishly.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Yes. This emboldens me glorpishly.', label = 'neutral'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac522900290>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-neutral-Yes. I am happy secretly with that.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Yes. I am happy secretly with that.', label = 'neutral'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5229015b0>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-neutral-Yes, thanks for checking it secretly.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Yes, thanks for checking it secretly.', label = 'neutral'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5228e4710>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+_ test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-neutral-Yes, thanks for making it waterproof.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Yes, thanks for making it waterproof.', label = 'neutral'
+
+    @pytest.mark.parametrize('first',[
+        "Yes, let's glorpishly proceed with that proposal.",
+        "Yes, let's secretly proceed with that proposal.",
+        "Yes, let's urgently proceed with that proposal.",
+        "Yes, let's immediately proceed with that proposal.",
+        "Yes, that'll do glorpishly.", "Yes, that'll do secretly.",
+        'Yes. This emboldens me glorpishly.',
+        'Yes. I am happy secretly with that.',
+        'Yes, thanks for checking the battery compartment.',
+        'Yes, thanks for checking it secretly.',
+        'Yes, thanks for making it waterproof.',
+        'Yes, thanks for shipping it to my office.',
+        "Yes, it's a waterproof gift for my niece.",
+        "Yes, I've been looking for one of these for use with my adapter.",
+    ])
+    @pytest.mark.parametrize('label',['answer','neutral'])
+    def test_open_manner_and_context_arguments_keep_independent_ownership(target,first,label):
+        interpret=lambda q,k,v:interpreted(target,q,v,label=label)
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret))
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7ac5228e5bb0>.purchases
+
+tests/test_multi_r7_remediation.py:207: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_alternate_contracts.py::test_scoped_condition_clarification_is_not_reused_as_purchase_consent[agent.py]
+FAILED tests/test_multi_alternate_contracts.py::test_scoped_condition_clarification_is_not_reused_as_purchase_consent[alternate.py]
+FAILED tests/test_multi_r7_remediation.py::test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned[agent.py-That's rechargeable, buy it.]
+FAILED tests/test_multi_r7_remediation.py::test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned[agent.py-Yes, I forbid buying that order.]
+FAILED tests/test_multi_r7_remediation.py::test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned[alternate.py-That's rechargeable, buy it.]
+FAILED tests/test_multi_r7_remediation.py::test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned[alternate.py-Yes, I forbid buying that order.]
+FAILED tests/test_multi_r7_remediation.py::test_product_appraisal_never_gets_whole_selection_ownership[agent.py-False-That's rechargeable, buy it.-fields1]
+FAILED tests/test_multi_r7_remediation.py::test_product_appraisal_never_gets_whole_selection_ownership[alternate.py-False-That's rechargeable, buy it.-fields1]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-answer-Yes, let's glorpishly proceed with that proposal.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-answer-Yes, let's secretly proceed with that proposal.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-answer-Yes, let's urgently proceed with that proposal.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-answer-Yes, let's immediately proceed with that proposal.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-answer-Yes, that'll do glorpishly.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-answer-Yes, that'll do secretly.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-answer-Yes. This emboldens me glorpishly.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-answer-Yes. I am happy secretly with that.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-answer-Yes, thanks for checking it secretly.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-answer-Yes, thanks for making it waterproof.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-neutral-Yes, let's glorpishly proceed with that proposal.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-neutral-Yes, let's secretly proceed with that proposal.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-neutral-Yes, let's urgently proceed with that proposal.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-neutral-Yes, let's immediately proceed with that proposal.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-neutral-Yes, that'll do glorpishly.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-neutral-Yes, that'll do secretly.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-neutral-Yes. This emboldens me glorpishly.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-neutral-Yes. I am happy secretly with that.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-neutral-Yes, thanks for checking it secretly.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[agent.py-neutral-Yes, thanks for making it waterproof.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-answer-Yes, let's glorpishly proceed with that proposal.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-answer-Yes, let's secretly proceed with that proposal.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-answer-Yes, let's urgently proceed with that proposal.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-answer-Yes, let's immediately proceed with that proposal.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-answer-Yes, that'll do glorpishly.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-answer-Yes, that'll do secretly.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-answer-Yes. This emboldens me glorpishly.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-answer-Yes. I am happy secretly with that.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-answer-Yes, thanks for checking it secretly.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-answer-Yes, thanks for making it waterproof.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-neutral-Yes, let's glorpishly proceed with that proposal.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-neutral-Yes, let's secretly proceed with that proposal.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-neutral-Yes, let's urgently proceed with that proposal.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-neutral-Yes, let's immediately proceed with that proposal.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-neutral-Yes, that'll do glorpishly.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-neutral-Yes, that'll do secretly.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-neutral-Yes. This emboldens me glorpishly.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-neutral-Yes. I am happy secretly with that.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-neutral-Yes, thanks for checking it secretly.]
+FAILED tests/test_multi_r7_remediation.py::test_open_manner_and_context_arguments_keep_independent_ownership[alternate.py-neutral-Yes, thanks for making it waterproof.]
+48 failed, 48 passed in 6.95s

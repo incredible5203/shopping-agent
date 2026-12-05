@@ -1,0 +1,29 @@
+{
+  "gate_record": "notes/six-candidate-specialization-update/multi-common-protected-floor-final-source.json",
+  "gate_record_sha256": "8f9eb253709a2ef70f2ad41b2cd3586212d142c34fc939801c9823ca80d5920f",
+  "result": "4649 passed in 305.24 seconds",
+  "inputs_stable": true,
+  "checks": {
+    "implementations/multi_optimizer/agent.py": {
+      "bytes": 305102,
+      "sha256": "e203f5f3b778db4b0a34b1e214d148dec4d616e260e874aaa79184d64783eafe",
+      "gate_before": "e203f5f3b778db4b0a34b1e214d148dec4d616e260e874aaa79184d64783eafe",
+      "gate_after": "e203f5f3b778db4b0a34b1e214d148dec4d616e260e874aaa79184d64783eafe",
+      "matches": true
+    },
+    "implementations/multi_optimizer/alternate.py": {
+      "bytes": 219347,
+      "sha256": "f3697b2a76960f8ea69ff2bab4a1217f737bd0522c2274518fc8000aac71379e",
+      "gate_before": "f3697b2a76960f8ea69ff2bab4a1217f737bd0522c2274518fc8000aac71379e",
+      "gate_after": "f3697b2a76960f8ea69ff2bab4a1217f737bd0522c2274518fc8000aac71379e",
+      "matches": true
+    },
+    "tests/test_multi_specialization_common.py": {
+      "bytes": 19626,
+      "sha256": "3cc4faf10a27f3d9768ef33c819b99559d50957ce0fdbdf910d21da8e1717fed",
+      "gate_before": "3cc4faf10a27f3d9768ef33c819b99559d50957ce0fdbdf910d21da8e1717fed",
+      "gate_after": "3cc4faf10a27f3d9768ef33c819b99559d50957ce0fdbdf910d21da8e1717fed",
+      "matches": true
+    }
+  }
+}
