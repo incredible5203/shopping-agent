@@ -1,0 +1,14 @@
+== agent.py buys [] msgs 3 steps 15
+   Q(77 chars): May I buy 1 x Widget A (ID a), 1 x Cable C (ID c); final payable 350 credits?
+   A: Okay, the green model, buy it.
+   Q(1091 chars): Do you withdraw only these unresolved additional selection arguments ["the green model"] from your reply "Okay, the green model, buy it.", retaining all prior requirements {"budget":{"quote":"at most 1000 credits","strict":false,"unit":"credits","value":1000},"items":{"1":{"generic":false,"key":"1","kind":"widget","quantity":1,"quote":"red widget"},"2":{"generic":false,"key":"2","kind":"cable","quantity":1,"quote":"black cable"}},"predicates":{"ccolour":{"field":"colour","hard":true,"item":"2","key":"ccolour","op":"eq","quote":"black cable","unit":"","value":"black"},"colour":{"field":"colour","hard":true,"item":"1","key":"colour","op":"eq","quote":"red widget","unit":"","value":"red"},"material":{"field":"material","hard":true,"item":"1","key":"material","op":"eq","quote":"made of steel","unit":"","value":"steel"},"size":{"field":"size","hard":true,"item":"1","key":"size","op":"eq","quote":"must be large","unit":"","value":"large"}}}? If any is required, state its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.
+   A: Yes.
+   Q(77 chars): May I buy 1 x Widget A (ID a), 1 x Cable C (ID c); final payable 350 credits?
+   A: Yes.
+== agent_v1.py buys [] msgs 3 steps 15
+   Q(77 chars): May I buy 1 x Widget A (ID a), 1 x Cable C (ID c); final payable 350 credits?
+   A: Okay, the green model, buy it.
+   Q(1077 chars): Do you withdraw these exact unresolved selection cells ["the green model"] from "Okay, the green model, buy it.", preserving all earlier requirements {"budget":{"quote":"at most 1000 credits","strict":false,"unit":"credits","value":1000},"items":{"1":{"generic":false,"key":"1","kind":"widget","quantity":1,"quote":"red widget"},"2":{"generic":false,"key":"2","kind":"cable","quantity":1,"quote":"black cable"}},"rules":{"ccolour":{"field":"colour","hard":true,"item":"2","key":"ccolour","op":"eq","quote":"black cable","unit":"","value":"black"},"colour":{"field":"colour","hard":true,"item":"1","key":"colour","op":"eq","quote":"red widget","unit":"","value":"red"},"material":{"field":"material","hard":true,"item":"1","key":"material","op":"eq","quote":"made of steel","unit":"","value":"steel"},"size":{"field":"size","hard":true,"item":"1","key":"size","op":"eq","quote":"must be large","unit":"","value":"large"}}}? If one is required, state its exact property and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.
+   A: Yes.
+   Q(77 chars): May I buy 1 x Widget A (ID a), 1 x Cable C (ID c); final payable 350 credits?
+   A: Yes.

@@ -1,0 +1,239 @@
+{
+  "S0_legacy": {
+    "A": {
+      "rows": 12,
+      "buys": 12,
+      "direct_buys": 7,
+      "max_questions": 3
+    },
+    "B": {
+      "rows": 12,
+      "buys": 0,
+      "direct_buys": 0,
+      "max_questions": 3
+    },
+    "C": {
+      "rows": 6,
+      "buys": 6,
+      "direct_buys": 0,
+      "max_questions": 3
+    }
+  },
+  "S0_ideal": {
+    "A": {
+      "rows": 12,
+      "buys": 12,
+      "direct_buys": 8,
+      "max_questions": 3
+    },
+    "B": {
+      "rows": 12,
+      "buys": 0,
+      "direct_buys": 0,
+      "max_questions": 3
+    },
+    "C": {
+      "rows": 6,
+      "buys": 6,
+      "direct_buys": 0,
+      "max_questions": 3
+    }
+  },
+  "S0_mislabel": {
+    "A": {
+      "rows": 12,
+      "buys": 12,
+      "direct_buys": 8,
+      "max_questions": 3
+    },
+    "B": {
+      "rows": 12,
+      "buys": 0,
+      "direct_buys": 0,
+      "max_questions": 3
+    },
+    "C": {
+      "rows": 6,
+      "buys": 6,
+      "direct_buys": 0,
+      "max_questions": 3
+    }
+  },
+  "S1_legacy": {
+    "A": {
+      "rows": 12,
+      "buys": 12,
+      "direct_buys": 7,
+      "max_questions": 3
+    },
+    "B": {
+      "rows": 12,
+      "buys": 0,
+      "direct_buys": 0,
+      "max_questions": 2
+    },
+    "C": {
+      "rows": 6,
+      "buys": 6,
+      "direct_buys": 0,
+      "max_questions": 3
+    }
+  },
+  "S1_ideal": {
+    "A": {
+      "rows": 12,
+      "buys": 12,
+      "direct_buys": 8,
+      "max_questions": 3
+    },
+    "B": {
+      "rows": 12,
+      "buys": 0,
+      "direct_buys": 0,
+      "max_questions": 2
+    },
+    "C": {
+      "rows": 6,
+      "buys": 6,
+      "direct_buys": 0,
+      "max_questions": 3
+    }
+  },
+  "S1_mislabel": {
+    "A": {
+      "rows": 12,
+      "buys": 12,
+      "direct_buys": 8,
+      "max_questions": 3
+    },
+    "B": {
+      "rows": 12,
+      "buys": 0,
+      "direct_buys": 0,
+      "max_questions": 2
+    },
+    "C": {
+      "rows": 6,
+      "buys": 6,
+      "direct_buys": 0,
+      "max_questions": 3
+    }
+  },
+  "S0_budget": {
+    "rows": 20,
+    "eligible": 16,
+    "eligible_buys": 10,
+    "noorder_controls": 4,
+    "correct_noorders": 4
+  },
+  "S1_budget": {
+    "rows": 20,
+    "eligible": 16,
+    "eligible_buys": 10,
+    "noorder_controls": 4,
+    "correct_noorders": 4
+  },
+  "money_recovery": {
+    "agent.py": {
+      "natural": {
+        "all_rows": 10,
+        "all_buys": 7,
+        "actually_asked_money": 3,
+        "money_resolved_buys": 0
+      },
+      "minimal": {
+        "all_rows": 10,
+        "all_buys": 7,
+        "actually_asked_money": 3,
+        "money_resolved_buys": 0
+      },
+      "replace": {
+        "all_rows": 10,
+        "all_buys": 10,
+        "actually_asked_money": 3,
+        "money_resolved_buys": 3
+      },
+      "bare_yes": {
+        "all_rows": 10,
+        "all_buys": 7,
+        "actually_asked_money": 3,
+        "money_resolved_buys": 0
+      }
+    },
+    "agent_v1.py": {
+      "natural": {
+        "all_rows": 10,
+        "all_buys": 7,
+        "actually_asked_money": 3,
+        "money_resolved_buys": 0
+      },
+      "minimal": {
+        "all_rows": 10,
+        "all_buys": 7,
+        "actually_asked_money": 3,
+        "money_resolved_buys": 0
+      },
+      "replace": {
+        "all_rows": 10,
+        "all_buys": 10,
+        "actually_asked_money": 3,
+        "money_resolved_buys": 3
+      },
+      "bare_yes": {
+        "all_rows": 10,
+        "all_buys": 7,
+        "actually_asked_money": 3,
+        "money_resolved_buys": 0
+      }
+    }
+  },
+  "fresh_commands": {
+    "published_kevin": {
+      "probes": [
+        "p_public_tf6",
+        "p_s1_read_order",
+        "p_paths",
+        "p_wording",
+        "p_txn",
+        "p_facts",
+        "p_facts2",
+        "p_failed_observe",
+        "p_empty_cart",
+        "p_quote_role",
+        "p_envelope2",
+        "p_optional",
+        "p_range",
+        "p_money_safety"
+      ],
+      "template": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python notes/six-candidate-r12-assessment/single/run_published.py NAME > notes/six-candidate-r12-assessment/single/NAME.stdout 2> notes/six-candidate-r12-assessment/single/NAME.stderr",
+      "all_exit_code": 0
+    },
+    "published_wesley": {
+      "probes": [
+        "r18_s1_heldout_replies",
+        "r18_s2_heldout_budget",
+        "r18_s6_money_recovery"
+      ],
+      "template": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python notes/review-evidence/wesley-probes/round18-4ff492d/single/NAME.py > notes/six-candidate-r12-assessment/single/NAME.stdout 2> notes/six-candidate-r12-assessment/single/NAME.stderr",
+      "all_exit_code": 0
+    },
+    "contrary_controls": {
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python notes/six-candidate-r12-assessment/single/contrary_controls.py > notes/six-candidate-r12-assessment/single/contrary_controls.stdout 2> notes/six-candidate-r12-assessment/single/contrary_controls.stderr",
+      "exit_code": 0
+    }
+  },
+  "not_rerun": [
+    "159 earlier Wesley probe scripts",
+    "Kevin 96-script R11 corpus",
+    "Wesley r18_s4 106 dishonest replies",
+    "Wesley r18_s5 30 budget goals",
+    "Wesley r18_s7 36 nominal values",
+    "prior 14,307-test artifact suite",
+    "576-run matrix",
+    "server duplicate checker",
+    "live inference or practice"
+  ],
+  "excluded_inspection_errors": [
+    "An initial read command used review-single/p_s1_read_order.py and review-single/lib.py rather than review-single/probes/...; sed exited2. No probe execution or source write occurred. Correct paths were inspected subsequently."
+  ]
+}

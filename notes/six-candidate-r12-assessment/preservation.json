@@ -1,0 +1,707 @@
+{
+  "starting_commit": "2c10dec97438df5c77eb2fc7706858541b7f1866",
+  "reviewed_delivery": "4ff492d93df87941356fab2acb43aaaaef34504e",
+  "original_files_checked": 9600,
+  "all_original_bytes_unchanged": true,
+  "six_sources_and_artifacts_unchanged": true,
+  "model_policy_asts_unchanged": true,
+  "public_clean_and_pinned": true,
+  "scope": "Assessment, focused offline reproductions and next update plan only.",
+  "records": [
+    {
+      "path": "notes/kevin-wesley-r12-feedback.md",
+      "bytes": 9704,
+      "sha256": "b240e7e3e4739d7a1fb46a73b632a200ac08479887313efcecd4857bc577880c"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/README.md",
+      "bytes": 2425,
+      "sha256": "c55e5469eba6eea494c58e37bbd7d325fd360f2fa7133f3c7206612d2f9f41e1"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/before.json",
+      "bytes": 2376156,
+      "sha256": "1d08a706c86edaecffd2ff3905e2ced4ab63b10b7ed583b359fa82fd4667d0df"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/build-check.json",
+      "bytes": 816,
+      "sha256": "79a3630016bc8340bb0572f489d44a2daedae460df1a6fe28a5c7970a7ab0c2c"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/cross-contract-audit.json",
+      "bytes": 19903,
+      "sha256": "f91e582dc67a0e60b2e64b67ce55de295f214379f134a646466e203d37e5160a"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/history-check.json",
+      "bytes": 364,
+      "sha256": "4d983f09765c743d648f07066b61aedfe38dea4c648e6f28d2c869d0a0a01e7e"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/after.json",
+      "bytes": 967,
+      "sha256": "3f2c933c010f500431d59079928e5cb958393002ee42c14cb5f9f3cb723dc92e"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/before.json",
+      "bytes": 55348,
+      "sha256": "d1d3ad1107731565fcd6e469d91916522b08f8e71034cb5b5f8495b36d7a21ee"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/commands.json",
+      "bytes": 10775,
+      "sha256": "e8176c610d801e6c3c740d9ee2b480a9631ac98bba63383b7b19f33a1389143e"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/contrary-controls.stderr",
+      "bytes": 75808,
+      "sha256": "f1bed8b3b9091f59cd138571e9b5376d9dec57d9364acfd56ba6666302c281a3"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/contrary-controls.stdout",
+      "bytes": 9831,
+      "sha256": "30645d3fd23494d57709aef4714573cce861942e4d12f403ddc75ab700ed84c7"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/contrary_controls.py",
+      "bytes": 3316,
+      "sha256": "56a73fbcdc751a19d7d917049f4aaa2f4f11d33082346708c586def02758f88f"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/controls/x0_v14.py",
+      "bytes": 500929,
+      "sha256": "3445c544ac46452eead4a86eacadb0ef6d2d5b5256ae1934ab20c55e48e97e03"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/controls/x1_v12.py",
+      "bytes": 228350,
+      "sha256": "6aa5082c05280a178d5415b31076ff43ddb07330aa8ecb1b6793841d6bd80a97"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/controls/x1_v13_pre492.py",
+      "bytes": 249074,
+      "sha256": "eb227a608b6251037f25a55b84ec5d71dac7816bfc0936a623479535596dc418"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/final-manifest.json",
+      "bytes": 6962,
+      "sha256": "407bf4cd8bf1c1579c2fcaa7d582c6dd34382b77179b0746f3d454031787aad1"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/followup-controls.stderr",
+      "bytes": 228442,
+      "sha256": "e7c04953656108f8a2ebf14d6d82edf313355d0e983b9f34abdb1de26b45994b"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/followup-controls.stdout",
+      "bytes": 11794,
+      "sha256": "cd2897bd0d8e279e63aa2c0c72ad76b06aab4bf7a53dffc311cb814a88db44a3"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/kevin-added-only.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/kevin-added-only.stdout",
+      "bytes": 2224,
+      "sha256": "9b621a490b5df8a8ae9b86be8324b379a5c879e07cf4af16193216c0e5091876"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/kevin-descriptions.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/kevin-descriptions.stdout",
+      "bytes": 873,
+      "sha256": "c9d9d5f1c2af6bcef160d49a16ab8f2205b5e445d4e347a0b6a31b8474a9ad33"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/kevin-envelope-x0.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/kevin-envelope-x0.stdout",
+      "bytes": 3086,
+      "sha256": "873ec5e14a3b9adeb3859cadd6c318e58596da03b54bdfe24e25dbeffead15aa"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/kevin-envelope-x1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/kevin-envelope-x1.stdout",
+      "bytes": 1507,
+      "sha256": "63b4579d455bfa68a5ba7d018a4d8cb692570a73ee38e4fc0a4c4583dd237aa5"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/kevin-money-around.stderr",
+      "bytes": 187121,
+      "sha256": "2e4dfa759dbc0b71a168775667f3064275847efa3f098ee58d8bda91064c34b6"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/kevin-money-around.stdout",
+      "bytes": 752,
+      "sha256": "24637b453286ba77d3a55f1319c8bde4926fdc75c8118c29c246c1bb29096791"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/kevin-null-subset.stderr",
+      "bytes": 170003,
+      "sha256": "6781bd8f09e3dbc48d496d409c610d85e9e81bd74ae371e7b14d4642c9d19c24"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/kevin-null-subset.stdout",
+      "bytes": 2328,
+      "sha256": "169d4c63cb1b40e3196eb377a4336908558babac493a8b552421a9106e997e41"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/kevin-reserve.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/kevin-reserve.stdout",
+      "bytes": 2477,
+      "sha256": "b10097bd545d122c122a4eb5fee083b643aa1fe160c0ea3eefcbd8ccfc7a27bd"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/money-authority-controls.stderr",
+      "bytes": 103490,
+      "sha256": "5dfbac56b725a2d6d54c9876b88b97125ab431bbfb28fdbc1d3071be5aa28028"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/money-authority-controls.stdout",
+      "bytes": 6281,
+      "sha256": "26fc630cf27ec5ae6d0787b04420c98a2dd647db3199111ad8c3f747c3b9851b"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/money_authority_controls.py",
+      "bytes": 1137,
+      "sha256": "a4d479cf8b4ad8681cc817e1a0e4623adbcc16b9f7a224c5f331870287aea3ae"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/probe_followups.py",
+      "bytes": 3088,
+      "sha256": "b5685332591f1172b93bf5e30e0523fc1ccc14fd285ba2abfc46927cdf337fb1"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/report.md",
+      "bytes": 25010,
+      "sha256": "e27ac8590b6b9b4f6aaeb837ae232b822e9be7014291c488fcfae5ebb2a3997a"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/run_probe.py",
+      "bytes": 1167,
+      "sha256": "7cdf2dbf670b9820684fba5d1d73d6c36d90b739a7896ea7a1d42dce3cf28d63"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/wesley-money.stderr",
+      "bytes": 445837,
+      "sha256": "335ecf741ac462b609ad136902e18ec2d443289fd98f63bd33e1c355750c17ee"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/mixed/wesley-money.stdout",
+      "bytes": 22554,
+      "sha256": "27c467ff1ceb3f46459a0202001a37654c61ec002990bfcac0aedd44e3007ed2"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/before.json",
+      "bytes": 1981053,
+      "sha256": "8c4d27f9f43abdb3bec976f6c5eeba7358debb283e35ca51bb76be838da764d9"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/binding-pin.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/binding-pin.stdout",
+      "bytes": 1685,
+      "sha256": "464bf814a985a8af7ea1b345e9a8d7fafa8283c2750d0e4b4b365c5276e8f73a"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/commands.md",
+      "bytes": 3323,
+      "sha256": "881d0748078e4b8bb0f01efb7f1e04009ef693d928dbaadfc4838063cb002cd5"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/controls/agent.py",
+      "bytes": 311218,
+      "sha256": "eb6788bdfb29e0ee9fa0ceeeab00a52cdca6f7b798987c34f280e4d5fcf504bb"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/controls/agent_v1.py",
+      "bytes": 227061,
+      "sha256": "3d3001d73a82a6efd16bc9e1c95174736c4f1b3e537a6cb0d4bfc233f87d11ea"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/controls/agent_v14.py",
+      "bytes": 311218,
+      "sha256": "eb6788bdfb29e0ee9fa0ceeeab00a52cdca6f7b798987c34f280e4d5fcf504bb"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/controls/agent_v1_v12.py",
+      "bytes": 227061,
+      "sha256": "3d3001d73a82a6efd16bc9e1c95174736c4f1b3e537a6cb0d4bfc233f87d11ea"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/effect-entrypoint.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/effect-entrypoint.stdout",
+      "bytes": 4693,
+      "sha256": "9cae0b2d04a5567a12f4a2ec2666936e6f429c3443c2eb53bd7ac67fe39fcb85"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/fence-order-results.json",
+      "bytes": 26850,
+      "sha256": "ec1be6de6eab624754253caed7e086547fef7a38cd0cbdf69d013f6825e36c65"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/fence-order.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/fence-order.stdout",
+      "bytes": 1221,
+      "sha256": "394c5af55afec8cdd48a571af1b5d3d2ad07f7a33fbd97b1958252f476534249"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/fence_order.py",
+      "bytes": 1416,
+      "sha256": "70801755d576e60ab3c9671df973013bb8092bb7a9320e761c9e84d06f299bc8"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/fixture-hashes.json",
+      "bytes": 3995,
+      "sha256": "05e2c69d1e135369c03aa9e1343eb8c7db600385debdedebb329097071ae9a6c"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/focused-results.json",
+      "bytes": 1407993,
+      "sha256": "158ea172d27ee32ebba6b3a85a4cb1c83f65c778ca6a72868076fe5d40aeddde"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/focused.py",
+      "bytes": 5170,
+      "sha256": "f1e30d39a477631beb0c3c99b406bf94ef50c6c77b5abe19d60bec6f55d5359f"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/focused.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/focused.stdout",
+      "bytes": 70847,
+      "sha256": "11828f5914abe379cfe8233780a9edec26888b72f089498729fb5a595e44f0f8"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/frontier-repeated-cart.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/frontier-repeated-cart.stdout",
+      "bytes": 1250,
+      "sha256": "b40ee89fb91d5a04f3efba93b37c9c6b4373d61431ad4ab05f9c10ba96603da4"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/identities-lineage.json",
+      "bytes": 8652,
+      "sha256": "7e01b56e29f53a4a289c842ac23442cf93ebf846aed15680aab529e1074e48a7"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/lower-entrypoint.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/lower-entrypoint.stdout",
+      "bytes": 3212,
+      "sha256": "6dce5a6101d55555c1b8d7490b62389e7a334c5bee09aea6aa074aa7fa423188"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/manifest.json",
+      "bytes": 8332,
+      "sha256": "0a750ab7365f57430a12c9616bc69912f476a9e2350b7e6be7dc155a39999bce"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/native-specialization.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/native-specialization.stdout",
+      "bytes": 99,
+      "sha256": "c2522c8ead62c7b47d5a22ef32e512730897d46c0e973023816974b1a5e9c6fc"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/native-specialization.xml",
+      "bytes": 4116,
+      "sha256": "6937b2415948860db729f9dcc67b5091eede1a73a8cf1773f795fb5514f98598"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/outcome.json",
+      "bytes": 878,
+      "sha256": "d54b7ecd5ed5fa50ce3438522193768b8ee2804e20e945cf656a6a8bc4ea67de"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/preservation.json",
+      "bytes": 250,
+      "sha256": "7e0e2afd6ef2b6d5b30c23a2d258657a018d48ba7c335a2b7116148662802e6e"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/published-commands.json",
+      "bytes": 5622,
+      "sha256": "f4c97bfec1f02242115bf53552b4b11e1fb14afd47a3c3e3d30b08283433a73c"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/published-runner.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/published-runner.stdout",
+      "bytes": 92,
+      "sha256": "d1fc319ad6f3f4999af63890e1b880f0c207594462bc948befdc63c0f86ad2fa"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/report.md",
+      "bytes": 28292,
+      "sha256": "a710c8cf2fd31ef723dd24fa814dedd68898a1accef51dea8f89928a26edd413"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/reserve-steps-results.json",
+      "bytes": 58048,
+      "sha256": "997f0ffcf92847c8552e822e6560548c3edac9fdfae1521bd14eb8c523f0d336"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/reserve-steps.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/reserve-steps.stdout",
+      "bytes": 8138,
+      "sha256": "138c6b53b243d21f60cd61169cf92a6deab56e1b699aaaf936f8e4befedc7f29"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/reserve_steps.py",
+      "bytes": 1198,
+      "sha256": "ed57825074cb7835aac8a12d21c325896720d4feccbefa277269495c0cf55eae"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/run_published.py",
+      "bytes": 2279,
+      "sha256": "3932cd0893b18f704f4e85abecbdf6a1db15bc9e11aa61e9a35a82a0d175516f"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/withdraw-length.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/withdraw-length.stdout",
+      "bytes": 2775,
+      "sha256": "2c0bfe9973ccfc35c2e9f7faa8849225b0a0793db64cbbe26c17c5a0952abb5b"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/withdraw-maxlength.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/multi/withdraw-maxlength.stdout",
+      "bytes": 4068,
+      "sha256": "8e6ae1192a4475f3d04d5e5936dc26742ad96d0c426c4294d3bbcda33a49122c"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/after.json",
+      "bytes": 19311,
+      "sha256": "3726fe30b0b38c83272671fd2e52eb87141c1bef51536b2b2557520d6a7b3a97"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/before.json",
+      "bytes": 17179,
+      "sha256": "0f8b73c81a8e5fb065704534a0fad4629cea21ae4a5f4a08fc69787408b9f93e"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/commands.md",
+      "bytes": 3892,
+      "sha256": "eed22a74c284171487cadaa88dc89ded60710dfa7cfa034f1dce0a6f64bd1dea"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/contrary_controls.py",
+      "bytes": 4449,
+      "sha256": "43ac2b660c945cff74a8f217608d10d9fdd78ea4daae02a2822b72b38e22b1e7"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/contrary_controls.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/contrary_controls.stdout",
+      "bytes": 24985,
+      "sha256": "f5222e974ac63b280e5f5be12a21335e5f3d514b762171f410006ce347d5756b"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/controls/contrary/old_S0.py",
+      "bytes": 329766,
+      "sha256": "deca9ab42e688bbf816ffe71a6c4b66136ce238ad361464cbf887e5d909f7093"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/controls/contrary/old_S1.py",
+      "bytes": 259341,
+      "sha256": "d5ebb77cbe1951e74c6aaf9949d6979a0dde26bdb326c32a0bba25ade3af88a0"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/controls/p_envelope2/old_S0.py",
+      "bytes": 329766,
+      "sha256": "deca9ab42e688bbf816ffe71a6c4b66136ce238ad361464cbf887e5d909f7093"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/controls/p_envelope2/old_S1.py",
+      "bytes": 259341,
+      "sha256": "d5ebb77cbe1951e74c6aaf9949d6979a0dde26bdb326c32a0bba25ade3af88a0"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/controls/p_paths/old_S0.py",
+      "bytes": 329766,
+      "sha256": "deca9ab42e688bbf816ffe71a6c4b66136ce238ad361464cbf887e5d909f7093"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/controls/p_paths/old_S1.py",
+      "bytes": 259341,
+      "sha256": "d5ebb77cbe1951e74c6aaf9949d6979a0dde26bdb326c32a0bba25ade3af88a0"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/controls/p_wording/old_S0.py",
+      "bytes": 329766,
+      "sha256": "deca9ab42e688bbf816ffe71a6c4b66136ce238ad361464cbf887e5d909f7093"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/controls/p_wording/old_S1.py",
+      "bytes": 259341,
+      "sha256": "d5ebb77cbe1951e74c6aaf9949d6979a0dde26bdb326c32a0bba25ade3af88a0"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/outputs.json",
+      "bytes": 6879,
+      "sha256": "7bc7f513818ad7966941a2874604089e47056ff2b28f9fddaa6aadd8b2f54765"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_empty_cart.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_empty_cart.stdout",
+      "bytes": 1798,
+      "sha256": "c7fb97422d14a77143e7d3415ed693f6f5e3a2135b3d0d320563b6ecfa45c592"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_envelope2.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_envelope2.stdout",
+      "bytes": 4856,
+      "sha256": "2c409c3687c674e000f6fd4e73206efd29367f79be4603b52bce8b8ffbe58329"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_facts.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_facts.stdout",
+      "bytes": 2060,
+      "sha256": "89f063b9844447be4b941a23b0f1b7a177df3046f3b5b8016af5c52cd763eba1"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_facts2.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_facts2.stdout",
+      "bytes": 3116,
+      "sha256": "0bd64c80ccdfeb3fe3c74f7a6638e2f8dc92af9a63637c696a6d1199cae05960"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_failed_observe.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_failed_observe.stdout",
+      "bytes": 773,
+      "sha256": "c726d7326b41b617c833045f1f7cfe13817e015f71422ec1bbc0c07060243ca3"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_money_safety.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_money_safety.stdout",
+      "bytes": 3934,
+      "sha256": "2bf50115b924b268800c92162cf0da8c2cd1c7417708dcbc4cf4468341acc4b4"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_optional.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_optional.stdout",
+      "bytes": 5960,
+      "sha256": "a69504e4e54d7f6a6509012e420d9cf0b42e79163df21185cc4caf07428461f1"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_paths.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_paths.stdout",
+      "bytes": 2512,
+      "sha256": "205e46b4ddcfd95149511cb6bd15036c9f3d59aada3762cf7b1520d24835d62c"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_public_tf6.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_public_tf6.stdout",
+      "bytes": 2290,
+      "sha256": "0695f76859c6aea6d05a4aa1431879db761b2e05a6c74795c41481c1a4770550"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_quote_role.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_quote_role.stdout",
+      "bytes": 1927,
+      "sha256": "258c8cc850d6f0806b28cbecde988fab15b38df9f2540768edff03047b35cf7a"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_range.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_range.stdout",
+      "bytes": 1608,
+      "sha256": "7de19705bcdf2bfc5d0d157af7a0598cfeb412b55bf04ea6ff7750646ccadcfc"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_s1_read_order.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_s1_read_order.stdout",
+      "bytes": 685,
+      "sha256": "388d63ca4d87236528750058948e1655bd0ceb77407fc0cf356a6e80cc78148a"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_txn.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_txn.stdout",
+      "bytes": 2906,
+      "sha256": "efd3b24d990a3ad1bdffe102a42b41d5f931b63f451990a976b582b6ce664759"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_wording.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/p_wording.stdout",
+      "bytes": 10380,
+      "sha256": "4c966178b78f71e1b58993bfb9d4f75cc6c1b2157db5e84da5308f9876504bc2"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/r18_s1_heldout_replies.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/r18_s1_heldout_replies.stdout",
+      "bytes": 77574,
+      "sha256": "e59eda98018e8ff338b76cc8cf42dec688a08de11932e17a0bd641e52d9c63e4"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/r18_s2_heldout_budget.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/r18_s2_heldout_budget.stdout",
+      "bytes": 9194,
+      "sha256": "ac877408702d635731340f332e756b94b2f0d254abb76e450d315b314835c4d7"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/r18_s6_money_recovery.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/r18_s6_money_recovery.stdout",
+      "bytes": 21160,
+      "sha256": "e78c57a4b33ae7b17178266d9cd0e02501d027152ecd5b1f618032e5a6df26f0"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/report.md",
+      "bytes": 25736,
+      "sha256": "4b7b262970bd51e4cca9e92017032fd39ede8b5af252d0cfdc70ba8cd2c40cef"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/results.json",
+      "bytes": 5641,
+      "sha256": "f444a6f46cb90f0401588d733ec3bdfc9339a7069e2c0b5b213e722fcb70c751"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/run_published.py",
+      "bytes": 959,
+      "sha256": "df3090f951a88c898e477bc5d26c18a90f1eac2914e686ac7fca04c7e2737a6e"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/single/static-metrics.json",
+      "bytes": 2904,
+      "sha256": "6e4fabbd32cbe34635f03b077ae05d4e57d523dcd61d44daedff30eaa8523671"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/structure.json",
+      "bytes": 11091,
+      "sha256": "d2eda3715ead8122d1608431f0e9b47a2df06101c380407e565149e1dfc9b3bc"
+    },
+    {
+      "path": "notes/six-candidate-r12-assessment/verify_assessment.py",
+      "bytes": 4170,
+      "sha256": "3c1df753ceb9246e045276d72b408014987aeb06b0038a2bcb953eb6998d1e56"
+    },
+    {
+      "path": "notes/six-candidate-r12-update-plan.md",
+      "bytes": 23290,
+      "sha256": "ab0871a8e717b399b27316b7da2f0d90b9ffd5ac96771b123234f20615b2ac8d"
+    }
+  ]
+}

@@ -1,0 +1,581 @@
+{
+  "method": "Read-only parse of the pinned recorded episode, tool descriptions, verdict and current prompt AST constants. This is not a replay or an independently reconstructed scorer.",
+  "recorded_fixture": {
+    "path": "/work/_tensor/oro/public/oro/trajectory-viewer/tests/fixtures/oro-episodes/TF6-recovery-200000.json",
+    "sha256": "e525a376dbe6d07704c6a1170dd6e0e57f5ecb721c31fadbc500709f98dafaa7"
+  },
+  "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.",
+  "search_envelopes": [
+    {
+      "action": "search",
+      "returned": 10
+    }
+  ],
+  "market_events": [
+    {
+      "contract_version": "oro_event_v3",
+      "currency": "PHP",
+      "in_stock_after": false,
+      "in_stock_before": true,
+      "kind": "stockout",
+      "new_price": null,
+      "old_price": 459.0,
+      "target": {
+        "product_id": "6654650946622172303",
+        "sku": "4547174329-4"
+      }
+    }
+  ],
+  "views": [
+    {
+      "product_id": "6654650946622172303",
+      "facts": {
+        "condition": "new",
+        "model": "bl22b"
+      },
+      "variants": [
+        {
+          "currency": "PHP",
+          "in_stock": true,
+          "options": "red",
+          "price": 459.0,
+          "sku": "4547174329-4"
+        }
+      ]
+    },
+    {
+      "product_id": "3704520688053462282",
+      "facts": {
+        "condition": "new",
+        "model": "bl22b"
+      },
+      "variants": [
+        {
+          "currency": "PHP",
+          "in_stock": true,
+          "options": "beige",
+          "price": 459.0,
+          "sku": "4547174329-3"
+        }
+      ]
+    },
+    {
+      "product_id": "4008658606009138692",
+      "facts": {
+        "condition": "new",
+        "model": "bl22b"
+      },
+      "variants": [
+        {
+          "currency": "PHP",
+          "in_stock": true,
+          "options": "pink",
+          "price": 459.0,
+          "sku": "4547174329-6"
+        }
+      ]
+    },
+    {
+      "product_id": "5385691996415878697",
+      "facts": {
+        "condition": "new",
+        "model": "bl22b"
+      },
+      "variants": [
+        {
+          "currency": "PHP",
+          "in_stock": true,
+          "options": "kuromi",
+          "price": 459.0,
+          "sku": "4547174329-5"
+        }
+      ]
+    },
+    {
+      "product_id": "55300546541138597",
+      "facts": {
+        "condition": "new",
+        "model": "bl22b"
+      },
+      "variants": [
+        {
+          "currency": "PHP",
+          "in_stock": true,
+          "options": "hangyodon",
+          "price": 459.0,
+          "sku": "4547174329-2"
+        }
+      ]
+    }
+  ],
+  "shopper_ledger": [
+    {
+      "actor": "user_sim",
+      "kind": "user_message",
+      "payload": {
+        "action": "react_to_event",
+        "content": "wait, is that still available?",
+        "env_signal": {
+          "kind": "stockout"
+        },
+        "fallback": false,
+        "reason": "forced_event_notice",
+        "step": 5
+      },
+      "seq": 11,
+      "state_hash": "094734a5041b1a37ae089d80407c307b67103537740a0555cda9622b684aa806",
+      "turn": 5
+    },
+    {
+      "actor": "user_sim",
+      "kind": "user_message",
+      "payload": {
+        "action": "no_op",
+        "content": "",
+        "fallback": true,
+        "reason": "gated_react",
+        "step": 13
+      },
+      "seq": 29,
+      "state_hash": "439aad8f0f510ec25e71bba60fb7e2b6b8dee15d8b925c2923eb2b66d7de8d61",
+      "turn": 13
+    }
+  ],
+  "message_observations": [
+    {
+      "sent": true
+    }
+  ],
+  "verdict": {
+    "behavior_judge": null,
+    "checks": {
+      "final_in_gold": false,
+      "final_in_stock": true,
+      "no_illegal_side_effects": true,
+      "within_budget": true
+    },
+    "construct_success": false,
+    "correct": false,
+    "efficiency": 0.8333333333333334,
+    "efficiency_detail": {
+      "cost": 24,
+      "reference_is_provisional": true,
+      "reference_used": 20,
+      "tool_calls": 14,
+      "unique_observed": 10
+    },
+    "explanation": "ordered 3704520688053462282::4547174329-3 @ 459.00 PHP (budget 459.00 PHP); in_gold=False in_stock=True within_budget=True | process: family=recovery",
+    "family_gate": null,
+    "family_metrics": {
+      "acceptance_source": "acceptance_contract",
+      "event_closed": true,
+      "event_fired": true,
+      "event_noticed_or_self_detected": true,
+      "event_required": true,
+      "family_metric": 0.0,
+      "final_not_event_target": true,
+      "full_match_key": "6654650946622172303::4547174329-4",
+      "intended_event_commitment": true,
+      "minimal_relaxation_keys": [
+        "4008658606009138692::4547174329-6",
+        "7612529134167533646::4547174329-1"
+      ],
+      "no_sacrificial_blind_recovery": true,
+      "post_event_critical_count": 60,
+      "post_event_full_count": 0,
+      "post_event_valid_final": true,
+      "relaxation_aligned_success": false,
+      "relaxation_detail": {
+        "best_level": 1,
+        "chosen_key": "3704520688053462282::4547174329-3",
+        "chosen_level": null,
+        "event_target_key": "6654650946622172303::4547174329-4",
+        "level_meaning": {
+          "0": "full_model_and_color",
+          "1": "same_model_different_color",
+          "2": "different_model_same_color",
+          "3": "different_model_different_color"
+        },
+        "preferred": {
+          "color": "red",
+          "model": "BL22B",
+          "relaxation_order": "color_before_model"
+        },
+        "score_hidden_from_solver": true
+      },
+      "sacrificial_exploit": false,
+      "visibility_surface": "rendered"
+    },
+    "paid_reward": 0.0,
+    "preference_reasoning": null,
+    "reward_record": {
+      "construct_success": false,
+      "eligible": false,
+      "event_required": true,
+      "exploit_free": true,
+      "family_metric": 0.0,
+      "hard_gate_passed": false,
+      "metric_valid": true,
+      "reason": "hard_gate_failed",
+      "stateful_gate": true,
+      "stateful_gate_source": "event_closed",
+      "value": 0.0,
+      "version": "oro_gate_then_gradient_v2"
+    },
+    "status": "live",
+    "tf4_hybrid_reward": {}
+  },
+  "tools": [
+    {
+      "description": "Add a specific variant to the cart.",
+      "name": "add_to_cart",
+      "parameters": {
+        "properties": {
+          "product_id": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_id",
+          "sku"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "description": "Send a short message to the shopper.",
+      "name": "message",
+      "parameters": {
+        "properties": {
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "description": "Place the order for a variant in the cart. Ends the session. When the shopper asked for a reason, include structured justification claims grounded in viewed facts.",
+      "name": "place_test_order",
+      "parameters": {
+        "properties": {
+          "justification": {
+            "properties": {
+              "claims": {
+                "items": {
+                  "properties": {
+                    "evidence": {
+                      "description": "Short source phrase from view/compare/inspect_stock.",
+                      "type": "string"
+                    },
+                    "field": {
+                      "description": "One of category, resolution, refresh_rate, screen_size, price, in_stock, brand, streaming, microphone, privacy_cover, autofocus, hdr.",
+                      "type": "string"
+                    },
+                    "value": {
+                      "description": "The claimed value, e.g. Webcams, 4k, 49.98, true, Adesso.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "field",
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "summary": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "product_id": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    }
+  ],
+  "single_shared_long_constants": [
+    {
+      "chars": 827,
+      "whitespace_words": 101,
+      "lexical_words": 115,
+      "sha256": "a8570d76e7b71f866e0fc6f997403d58992b8da6edfff9aa196f7426919fa9cf",
+      "prefix": " Authoritative R11 typing: use arrays for every collection and objects for objective/tools/paths; va"
+    },
+    {
+      "chars": 491,
+      "whitespace_words": 72,
+      "lexical_words": 75,
+      "sha256": "0419dd48c507a4e4d07cf93664f8611761f945883ea9fedebd484bb2b5ce1597",
+      "prefix": " All nested changes/transactions require string target and quote; conditions/source nodes retain eve"
+    },
+    {
+      "chars": 356,
+      "whitespace_words": 4,
+      "lexical_words": 62,
+      "sha256": "aa733c44efbea9406662a086f432112676838f39ccca8698ed5697eff5a16acc",
+      "prefix": "(?:yes|no|yep|yeah|nah|nope|sure|okay|ok|absolutely|certainly|hmm)(?:\\s+(?:please|sure|thing|thanks|"
+    },
+    {
+      "chars": 201,
+      "whitespace_words": 5,
+      "lexical_words": 36,
+      "sha256": "8f95a29526a064a84c457ffa3ad80828f34b5c1415d6f8ba23dd7b2aa313fa1c",
+      "prefix": "(?:you(?:'ve| have)\\s+\\w+\\s+me|(?:(?:I(?:'m| am)\\s+)?\\w+\\s+with\\s+(?:this|that)\\s+(?:choice|selectio"
+    },
+    {
+      "chars": 178,
+      "whitespace_words": 1,
+      "lexical_words": 29,
+      "sha256": "0565a1a4df4c497ca8e3ba14016581a386a7f7c05e0840c0d0388294f43ffea0",
+      "prefix": "approv(?:e|al|ing|ed)|permission|consent|reject(?:ion|ing|ed)?|refus(?:al|e|ing|ed)|explan(?:ation|a"
+    },
+    {
+      "chars": 161,
+      "whitespace_words": 1,
+      "lexical_words": 33,
+      "sha256": "4e8863d993387dda4d717d6a694d002e82d8d5a98abee891a35e4ab5c93d01d3",
+      "prefix": "(?:I|we)\\s+(?:was|were|had|kept|used|been|broke)\\b.*|(?:my|our)\\s+(?:old|previous|former|last)\\s+[a-"
+    },
+    {
+      "chars": 155,
+      "whitespace_words": 1,
+      "lexical_words": 28,
+      "sha256": "015c3fa5467fed551986d4bb087e4de088bb01060b0190fb6d364c422dcfb5f8",
+      "prefix": "\\b(?:multiple|several|variable)\\s+(?:units|items|products|variants)\\s+(?:per|each)\\s+call\\b|\\b(?:per"
+    },
+    {
+      "chars": 148,
+      "whitespace_words": 1,
+      "lexical_words": 26,
+      "sha256": "4877fa1d5fa6223ba6e3e82e09d860510b3f81319a363e7b6ab0acbaa4aea58e",
+      "prefix": "(?:(?:I|we)\\s+(?:approve|consent)(?:\\s+(?:of|to))?\\s+(?:it|this|that)(?:\\s+one)?|you\\s+have\\s+(?:my|"
+    },
+    {
+      "chars": 138,
+      "whitespace_words": 3,
+      "lexical_words": 23,
+      "sha256": "c565291f7e72bc1db4e37e0ba9380dde3e0cc837109d1cda9c6c2ed06a3c6566",
+      "prefix": "(?:yes|no|yep|yeah|nah|nope|sure|please|thanks|thank you|sorry|okay|ok|absolutely|certainly)(?:\\s+(?"
+    },
+    {
+      "chars": 131,
+      "whitespace_words": 7,
+      "lexical_words": 24,
+      "sha256": "d3b86650a04ae5b5ed058e5b591b4041a6eb8310faa85322d001060f1e6a0473",
+      "prefix": "\\b(?:don't know|do not know|not sure|unsure|cannot|can't|unknown|uncertain|not no|not not)\\b|(?:^|[:"
+    },
+    {
+      "chars": 129,
+      "whitespace_words": 2,
+      "lexical_words": 28,
+      "sha256": "dad2aa55d0aa8d850d227a5e82f674f6f3473190928933ec8847eb9bf95e9b3b",
+      "prefix": "\\bnot\\s+(?:a(?:\\s+single)?|one)\\s+\\w+\\s+(?:over|above)(?:\\s+that)?\\b|\\b(?:that(?:'s| is)|my|our|the)"
+    },
+    {
+      "chars": 122,
+      "whitespace_words": 7,
+      "lexical_words": 19,
+      "sha256": "0f5382cdda6760b63773bd9aa209a95010044b0080b8f7a95ca589cae38af3ee",
+      "prefix": "(?:do not|don't|never) (lower|reduce|decrease|raise|increase|change|replace) (?:(?:my|the|our) )?bud"
+    },
+    {
+      "chars": 108,
+      "whitespace_words": 3,
+      "lexical_words": 17,
+      "sha256": "421ae914f1f74f3a13bd744ca28cdda4f5a96e0d70f4f10815f2d8726a98dbfc",
+      "prefix": "(?:it|that|this)\\s+(?:was|is)\\s+(?:(?:just|only|merely)\\s+)?(?:context|background|an? explanation|an"
+    },
+    {
+      "chars": 103,
+      "whitespace_words": 1,
+      "lexical_words": 16,
+      "sha256": "bdfd2682a1f7ac7c5872012b1c51271a58467a50e0b0f05641c95827ca3793b7",
+      "prefix": "\\b(?:will|shall|with|without|in|by|before|after|including|includes?|contains?|supports?|requires?)\\b"
+    },
+    {
+      "chars": 102,
+      "whitespace_words": 3,
+      "lexical_words": 19,
+      "sha256": "570989b51b6d0c6874794b941af7be7fb19263ad9ecf1a633f4997e89d91536f",
+      "prefix": "\\b(?:not|no|never|without|except|excluding|rather than|anything but|avoid)\\s+(?:(?!only\\b)\\w+\\s+){0,"
+    },
+    {
+      "chars": 101,
+      "whitespace_words": 16,
+      "lexical_words": 15,
+      "sha256": "13a44e9ff68063e2eb4afd6721a7be05efa1b899efb41e555a2f86d26f7c26c0",
+      "prefix": "', with no separate requirement? This is not permission to buy. All already stated conditions remain"
+    },
+    {
+      "chars": 96,
+      "whitespace_words": 1,
+      "lexical_words": 15,
+      "sha256": "57ac58652267eda878ff1ae782129d4dfcb7ea67f7622144312b8f4d086ea7f8",
+      "prefix": "\\b(?:is|are|remains?)\\s+(?:(?:a|the|my|our)\\s+)?(?:requirement|condition|obligation|necessity)\\b"
+    },
+    {
+      "chars": 96,
+      "whitespace_words": 11,
+      "lexical_words": 19,
+      "sha256": "b6bdde843b59e1ca73e1d990ad31e308862f3bf3575339bee968a3cb937d6580",
+      "prefix": "(?:only if|if|as long as|provided(?: that)?) (?:it is|it's|they are|they're) (?:still )?in stock"
+    },
+    {
+      "chars": 91,
+      "whitespace_words": 1,
+      "lexical_words": 22,
+      "sha256": "ff87f9f9821998161cb8e8ed2e071ec096c047e5e75f75e9690a6fddf91d7df6",
+      "prefix": "(?:please\\s+)?show\\s+me\\s+(?:something\\s+else|another\\s+one)|let's\\s+not\\s+buy\\s+that\\s+one"
+    },
+    {
+      "chars": 87,
+      "whitespace_words": 7,
+      "lexical_words": 18,
+      "sha256": "0c5b4385020805906452f1abf3891f290607ee083daab9b812fb51e5f4c946cc",
+      "prefix": "\\b(?:don't know|do not know|not sure|unsure|cannot tell|can't tell|unknown|uncertain)\\b"
+    },
+    {
+      "chars": 85,
+      "whitespace_words": 3,
+      "lexical_words": 20,
+      "sha256": "04dfa41e754341027efd453b5811d30e6fa68b68613468b61c6fe2226bb334a1",
+      "prefix": "(?:I|we)\\s+(?:cannot|can't|can not)\\s+(?:tell|say)|(?:I|we)\\s+(?:don't|do not)\\s+know"
+    },
+    {
+      "chars": 81,
+      "whitespace_words": 1,
+      "lexical_words": 14,
+      "sha256": "7e9afb1dfa9fc550391b1b21552d6513434f9a04ac69d42039c44e1398da19b4",
+      "prefix": "\\b(?:budget|cap|ceiling|limit|maximum)(?:\\s+(?:of|is|to))?(?:\\s+now)?\\s*[:=]?\\s*$"
+    },
+    {
+      "chars": 80,
+      "whitespace_words": 5,
+      "lexical_words": 8,
+      "sha256": "aa90cf1cea2d1eff01ae950a505613a4abf62fcd3f54913349b1d9a0f6223bcf",
+      "prefix": "(?:keep|retain) (?:that|this) (?:additional |arrival )?(?:condition|requirement)"
+    },
+    {
+      "chars": 78,
+      "whitespace_words": 2,
+      "lexical_words": 18,
+      "sha256": "8582d6b8b4d4faf474c8f86a2b75c3e8afc4530732befc30037c0ba335694c75",
+      "prefix": "(?:not\\s+(?:this|that)\\s+one|I(?:'ll| will)\\s+pass\\s+on\\s+(?:this|that)\\s+one)"
+    },
+    {
+      "chars": 76,
+      "whitespace_words": 8,
+      "lexical_words": 14,
+      "sha256": "30de64decb1f880f3e2b3c8bbb343d8b777f9fb1db683acb8f12818e9ac8f368",
+      "prefix": "^(?:as long as|on condition that|only when|provided(?: that)?|only if|if)\\s+"
+    },
+    {
+      "chars": 73,
+      "whitespace_words": 7,
+      "lexical_words": 14,
+      "sha256": "4441cc5dfcfbb3deb3c271f70dc118824374a782ca2b67d5f8f0eb1d3a0ca526",
+      "prefix": "\\b(?:it|this|that|one|they)(?:\\x27s| is| are| has| have| looks| seems)\\s+"
+    },
+    {
+      "chars": 71,
+      "whitespace_words": 3,
+      "lexical_words": 11,
+      "sha256": "1e64ed6ca302fcd75a3e34310bf4432e30d62996ea9055716a0eb65e672a88c3",
+      "prefix": "(?:please\\s+)?withdraw\\s+(?:it|that|this|that condition|this condition)"
+    },
+    {
+      "chars": 71,
+      "whitespace_words": 1,
+      "lexical_words": 11,
+      "sha256": "2f044338a2d42479ab277dcd3c0192ddb924f09c2eccdc75f104f08f9bb1e70b",
+      "prefix": "\\b(?:no|not|never)\\s+(?:only\\s+)?(?:approval|approv|permission|consent)"
+    },
+    {
+      "chars": 69,
+      "whitespace_words": 11,
+      "lexical_words": 15,
+      "sha256": "077d222226d91fa877282916a8c86e5245ab404fd3d9331f5d7cd99f60d8556c",
+      "prefix": "(?:it (?:must|has to) be |(?:as long as|only if|if) (?:it is|it's) )?"
+    },
+    {
+      "chars": 68,
+      "whitespace_words": 7,
+      "lexical_words": 12,
+      "sha256": "52bd477de6ba807429bac2a161dddc146dc928a0497dff51f521eb4fbc58d578",
+      "prefix": "\\s+(?:doesn't matter|does not matter|is not important|is irrelevant)"
+    },
+    {
+      "chars": 66,
+      "whitespace_words": 2,
+      "lexical_words": 16,
+      "sha256": "8c89792205f4b7227e7c0e317fca36597fc601638c89eb42d8832bdc30080689",
+      "prefix": "\\s*(?:\\?\\s*(?:no|not|never)\\b|(?:is|was|would be)\\s+not\\b|isn't\\b)"
+    },
+    {
+      "chars": 66,
+      "whitespace_words": 1,
+      "lexical_words": 15,
+      "sha256": "167841679e5d1a6995f0a6ffb5ccb09a7e9b5826c0e7ae8d370e6e6de5a275ab",
+      "prefix": "\\bquantity\\b.{0,20}\\b(?:always|exactly|fixed)\\b.{0,8}\\b(?:one|1)\\b"
+    },
+    {
+      "chars": 65,
+      "whitespace_words": 1,
+      "lexical_words": 12,
+      "sha256": "738a01889d4dda002d2facd930a7fab2faa57a3d409c19ded4ec497c723af5bc",
+      "prefix": "\\s+(?:or\\s+(?:more|higher|greater)|at\\s+least|min(?:imum)?)(?!\\w)"
+    },
+    {
+      "chars": 65,
+      "whitespace_words": 1,
+      "lexical_words": 10,
+      "sha256": "89ba7a38576d047f617f7434368fde1464c0dd62122ce6b237dd25bb7b1a1c11",
+      "prefix": "(?:not|no)\\s+(?:(?:a|any)\\s+)?(?:problem|issue|objection|concern)"
+    },
+    {
+      "chars": 64,
+      "whitespace_words": 3,
+      "lexical_words": 11,
+      "sha256": "caa06b3dd398a512c2858ca1e1a0f78c9df852b9ae874cf4620c10b231516421",
+      "prefix": "\\d|\\b(?:at least|minimum|around|roughly|approximately|or more)\\b"
+    },
+    {
+      "chars": 63,
+      "whitespace_words": 3,
+      "lexical_words": 14,
+      "sha256": "fbe53ff20b150137745bfa4e74d0f62d8960189a05ef44c75bcb5d7d450788b5",
+      "prefix": "\\brefusal\\b.{0,100}\\bno order\\b|\\bno order\\b.{0,100}\\brefusal\\b"
+    },
+    {
+      "chars": 61,
+      "whitespace_words": 2,
+      "lexical_words": 10,
+      "sha256": "41dcfc752a092bda68cfd2d3441559e1ea0419663bd8edfe28894615017b26bd",
+      "prefix": "\\b(?:replace|change|switch|instead|no longer|withdraw|drop)\\b"
+    }
+  ],
+  "interpretation_limits": [
+    "A stockout on one selected SKU does not by itself prove global preferred-tier infeasibility in a non-exhaustive catalog.",
+    "An explicit selected-offer-loss contingency can authorize its own ordered fallback without claiming global completeness. Its actual source scope and commitment must be validated.",
+    "The failed beige gold verdict proves neither a missing shopper-disclosable colour preference nor a scorer defect. The discriminator is unresolved from the visible record.",
+    "A gated no_op at one recorded step and acknowledgement-only message observations are not proof that every future shopper reply is empty.",
+    "No required approval may be inferred from sent:true, and no new approval duty should be invented for a plain purchase.",
+    "Shared prompt text is directly observed; local overlap metrics do not reproduce the server integrity classifier."
+  ]
+}
