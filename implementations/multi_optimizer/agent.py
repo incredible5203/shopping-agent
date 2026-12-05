@@ -290,6 +290,21 @@ def source_obligation(clause,ledger,claims,offers=()):
     if any(isinstance(c,dict) and c.get('kind')=='unresolved' and quoted(c.get('quote'),ledger.get('text','')) and (clause in c['quote'] or c['quote'] in clause) for c in claims or []):return True
     text=normalized(clause.replace('’',"'"))
     if ledger.get('answer') is False and re.fullmatch(r"I (?:do not|don't) want (?:it|this|that)(?: one)?|I(?: am|'m) going to say no (?:on|to) (?:it|this|that)(?: one)?",clause.strip(' .!'),re.I):return False
+    # Inspect every source unit before a final purchase command can obscure
+    # an independent predicate, manner adjunct or dependent complement.
+    units=[raw for _,raw in proposal_source_units(clause)]
+    roles=[proposal_unit_role(raw,ledger.get('answer')) for raw in units]
+    command_present=any(role and re.fullmatch(r'(?:please )?(?:buy|order|purchase|acquire|obtain|get|take|pick|choose|select) (?:it|this|that)(?: one| selection| order| proposal)?',normalized(raw).strip(' .!')) for raw,role in zip(units,roles))
+    for raw,role in zip(units,roles):
+        if role is not None:continue
+        surface=normalized(raw.replace('’',"'"))
+        surface=re.sub(r"\b(that|this|it)'s\b",r'\1 is',surface)
+        # A copular identity modifier belongs to the closed deictic noun
+        # phrase; it is not an unbound manner of carrying out a purchase.
+        if re.fullmatch(r'(?:this|that|it)(?: one)? is (?:[a-z]+ly )?(?:the )?one',surface):continue
+        if command_present and re.match(r'^(?:this|that|it)(?: one)? is [a-z]',surface):return True
+        if re.search(r'\b[a-z]+ly\b',surface):return True
+        if re.search(r'\b[a-z]+ing\s+(?:this|that|it)(?:\s+(?:one|selection|order|proposal))?\b',surface):return True
     prep_scope=re.sub(r'\bto (?:buy|order|purchase|acquire|obtain|get|take|pick|choose|select) (?:this|that|it)(?: one| selection| order| proposal)?\b','',text)
     imperative=re.match(r'^please\s+([a-z]+)\b',text)
     if imperative and imperative[1] not in {'buy','order','purchase','acquire','obtain','get','take','pick','choose','select','go','proceed'}:return True
@@ -3211,6 +3226,11 @@ class OptimizerEpisode:
                 whole=re.search(r'(?:(?:please\s+)?(?:drop|withdraw|remove)|I\s+no\s+longer\s+require)\s+["\']'+re.escape(detail)+r'["\']',actual_text,re.I)
                 if whole:current['withdrawal_span']=[whole.start(),whole.end()]
                 prior=self.table.source_accounting.setdefault(revision['source'],{'covered':[],'clauses':[]})
+                selected_clause=revision.get('clause',revision.get('detail'))
+                cue=re.search(r'\b(?:only if|if|unless|as long as|so long as|on condition(?: that)?|only when|provided(?: that)?)\b',selected_clause,re.I)
+                prefix=selected_clause[:cue.start()] if cue else ''
+                owned_prefix=cue and conditional_tail(selected_clause)==revision.get('detail') and all(proposal_unit_role(raw,self.table.source_accounting.get(revision['source'],{}).get('answer')) is not None for _,raw in proposal_source_units(prefix))
+                if selected_clause==revision.get('detail') or owned_prefix:prior.setdefault('withdrawn_clauses',[]).append(selected_clause)
                 prior.setdefault('withdrawn_clauses',[]).extend(row.get('clause',row.get('detail')) for row in self.table.pending if row.get('source')==revision['source'] and row.get('source_residual') and quoted(row.get('clause',row.get('detail')),detail))
                 self.table.pending=[row for row in self.table.pending if row is not revision]
                 self.table.retain_source_conditions(source,(interpreted or {}).get('clauses'),kind)
@@ -3408,7 +3428,7 @@ class OptimizerEpisode:
             rows=revision.get('proposed_rows') or [revision]
             if revision.get('detail_only') or not all(row.get('op',row.get('action','replace'))=='withdraw' or row.get('new_value',row.get('proposed',row.get('value'))) is not None for row in rows):
                 revision['detail_only']=True
-                if revision.get('reply_scope'):
+                if revision.get('reply_scope') and not revision.get('material_dependency') and not revision.get('task_pace'):
                     origin=self.table.source_accounting.get(revision['source'],{})
                     direction='acceptance' if origin.get('answer') is True else 'rejection'
                     prompt='Does '+canonical(revision['clause'])+' mean only your '+direction+' of the exact proposal in '+canonical(origin.get('question'))+', with no additional request? This meaning clarification does not authorize an order.'

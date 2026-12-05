@@ -241,3 +241,76 @@ def test_refusal_with_committed_need_preserves_three_message_finish(target,first
     execute(target,world,c,interpret=interpret)
     assert world.purchases==[{'product_id':'b','quantity':1}],world.messages
     if limited:assert len(world.messages)<=3
+
+
+@pytest.mark.parametrize('labels',['whole','split'])
+@pytest.mark.parametrize('first',[
+    'Yes, as long as it arrives this week and includes a cable.',
+    'Yes, as long as it arrives this week. Include a cable.',
+    'Yes, include a cable, as long as it arrives this week.',
+    'Include a cable if it arrives this week.',
+])
+def test_short_conditional_withdrawal_cannot_discharge_independent_cable(target,labels,first):
+    withdrawal='I withdraw the condition "it arrives this week".'
+    world=h.World([h.product('a','Widget A',30)],QUERY,
+        shopper=lambda q,w:first if len(w.messages)==1 else withdrawal if len(w.messages)==2 else 'Yes.')
+    def interpret(q,k,v):
+        text=h.reply_text(v)
+        pieces=[(part.strip(' .!;,'),'answer') for part in __import__('re').split(r'[.!;]|\band\b',text) if part.strip(' .!;,')] if labels=='split' and text==first else None
+        return interpreted(target,q,v,pieces=pieces)
+    execute(target,world,compiled(),interpret=interpret)
+    assert not world.purchases,world.messages
+
+
+@pytest.mark.parametrize('tail',['','. Include a cable.'])
+def test_short_conditional_withdrawal_has_exact_owner_and_needs_new_purchase_consent(target,tail):
+    first='Okay, as long as it arrives this week.'
+    withdrawal='I withdraw the condition "it arrives this week".'+tail
+    world=h.World([h.product('a','Widget A',30)],QUERY,
+        shopper=lambda q,w:first if len(w.messages)==1 else withdrawal if len(w.messages)==2 else 'Yes.')
+    execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+    assert bool(world.purchases) is (not tail),world.messages
+    if world.purchases:
+        assert len(world.messages)==3
+        assert 'unresolved' in world.messages[1] or 'cannot establish' in world.messages[1]
+        assert world.messages[-1].startswith('May I buy')
+
+
+@pytest.mark.parametrize('first',[
+    "That's self-cleaning, order it.",
+    'It is refillable, purchase that.',
+    'Yes, I prohibit purchasing that selection.',
+    'Yes, thanks for turning it translucent.',
+])
+@pytest.mark.parametrize('labels',['whole','split'])
+def test_owned_final_command_does_not_consume_unowned_predicate_or_complement(target,first,labels):
+    world=h.World([h.product('a','Widget A',30)],QUERY,
+        shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+    def interpret(q,k,v):
+        text=h.reply_text(v)
+        pieces=[(part.strip(' .!;,'),'answer') for part in text.split(',') if part.strip(' .!;,')] if labels=='split' and text==first else None
+        return interpreted(target,q,v,pieces=pieces)
+    execute(target,world,compiled(),interpret=interpret)
+    assert not world.purchases,world.messages
+
+
+@pytest.mark.parametrize('labels',['whole','split'])
+@pytest.mark.parametrize('first,allowed',[
+    ("Yes, that's plainly the one — go on.",True),
+    ('It is certainly the one, order it.',True),
+    ('It is unusually stable, order it.',False),
+    ("Yes, let's surreptitiously proceed with that proposal.",False),
+])
+def test_closed_identity_modifier_is_distinct_from_unowned_purchase_manner(target,labels,first,allowed):
+    world=h.World([h.product('a','Widget A',30)],QUERY,
+        shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+    def interpret(q,k,v):
+        text=h.reply_text(v)
+        pieces=[(part.strip(' .!;,'),'answer') for part in __import__('re').split(r'[,—–]',text) if part.strip(' .!;,')] if labels=='split' and text==first else None
+        return interpreted(target,q,v,pieces=pieces)
+    execute(target,world,compiled(),interpret=interpret)
+    assert bool(world.purchases) is allowed,world.messages
+    if world.purchases and len(world.messages)>1:
+        assert len(world.messages)==3
+        assert 'meaning' in world.messages[1].lower()
+        assert world.messages[-1].startswith('May I buy')

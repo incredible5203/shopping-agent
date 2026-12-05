@@ -33,7 +33,8 @@ def files():
 
 def validate_final_gates():
     for stage in ("common", "final"):
-        report = json.loads((HERE / f"{stage}-artifact-suite-tests.json").read_text())
+        label = "common-artifact-suite-tests-2.json" if stage == "common" else "final-artifact-suite-tests.json"
+        report = json.loads((HERE / label).read_text())
         assert report["returncode"] == 0
         assert report["before"] == report["after"], stage + " artifact inputs changed during tests"
     common = json.loads((HERE / "common-checkpoint.json").read_text())
@@ -42,7 +43,7 @@ def validate_final_gates():
     assert common["starting_commit"] == final["starting_commit"]
     comparison = json.loads((HERE / "matrix-comparison.json").read_text())
     assert len(comparison["cells"]) == 36
-    for label in ("matrix-common.json", "matrix-final.json"):
+    for label in ("matrix-common-2.json", "matrix-final.json"):
         matrix = json.loads((HERE / label).read_text())
         assert len(matrix["results"]) == 576
     subprocess.check_call(["python3", str(HERE / "checkpoint.py"), "final"], cwd=ROOT)
