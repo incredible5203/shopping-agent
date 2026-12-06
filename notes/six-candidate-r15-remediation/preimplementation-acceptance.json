@@ -1,0 +1,86 @@
+{
+  "starting_commit": "48a70f10f152f7cd0da564a1cb2a50a3d385e87e",
+  "sources_before_any_edit": {
+    "implementations/single_precision/agent.py": "ae0c87648d2ede0328391b1225d8a3bc404f7cae378fb88394c6f92c25cd3dc6",
+    "implementations/single_precision/alternate.py": "4265d887a0a8b9cd5b36af5dfa2612590a3e470c47b74ea92d448b44a6cdd46a",
+    "implementations/multi_optimizer/agent.py": "2b664c31c7fa659f53f510d1784a2c308e8b59e7b9cf815885cb3847752b195d",
+    "implementations/multi_optimizer/alternate.py": "e1572fa6b202e9d2f26a955bd8cf4485ac8db00ee48a65982ac30cb3208b3d0a",
+    "implementations/mixed_adaptive/agent.py": "24e96a969b0753572007a00bfa0370e88e5e2970899d126ecfc03d0c67e50fa0",
+    "implementations/mixed_adaptive/alternate.py": "eca4d2c6bafa431e9ae0290ccc5cb75c6b66c5b9277e83e0479175dc9d0d0e0e"
+  },
+  "fixtures": [
+    {
+      "path": "tests/test_six_candidate_r15_single_acceptance.py",
+      "bytes": 38512,
+      "sha256": "7f35c4ad5a086c72e1c4cb6dfaf2b78e88b06cee16436cd79a205a300cee117e",
+      "collected_cases": 544,
+      "role": "Prospective visible native positive/adverse development acceptance; frozen before any implementation edit."
+    },
+    {
+      "path": "tests/r15_single_worlds.py",
+      "bytes": 28174,
+      "sha256": "2732fabf81b63cc490121a8bf2d65700508c0c02d0c98335ea2bf0446673e7c2",
+      "collected_cases": 0,
+      "role": "Test-local world/proxy helper imported by the frozen acceptance file; frozen with it."
+    },
+    {
+      "path": "tests/test_six_candidate_r15_multi_acceptance.py",
+      "bytes": 38920,
+      "sha256": "e8adc3dcc7480e59731392c6177bf7153a958722ff7d44deb367f0912aa16a8c",
+      "collected_cases": 382,
+      "role": "Prospective visible native positive/adverse development acceptance; frozen before any implementation edit."
+    },
+    {
+      "path": "tests/r15_multi_worlds.py",
+      "bytes": 19122,
+      "sha256": "4376135f256aa395587ce40619e4081f562106fdf6d04b784cec258ec8d301c7",
+      "collected_cases": 0,
+      "role": "Test-local world/proxy helper imported by the frozen acceptance file; frozen with it."
+    },
+    {
+      "path": "tests/test_six_candidate_r15_mixed_acceptance.py",
+      "bytes": 25346,
+      "sha256": "b8451cd2351139dfd6e1de89fb30479eeb0d665c80274998ea76f4b541d28030",
+      "collected_cases": 146,
+      "role": "Prospective visible native positive/adverse development acceptance; frozen before any implementation edit."
+    },
+    {
+      "path": "tests/r15_mixed_worlds.py",
+      "bytes": 47182,
+      "sha256": "24011b06443e5bf75ab12de62dd5fdb0356bb0b81d77c2f857ab809a1885cab9",
+      "collected_cases": 0,
+      "role": "Test-local world/proxy helper imported by the frozen acceptance file; frozen with it."
+    }
+  ],
+  "total_collected_cases": 1072,
+  "current_source_red_runs": {
+    "single": {
+      "stdout": "notes/six-candidate-r15-remediation/single/preimplementation-run.stdout",
+      "stdout_sha256": "acd22205f3a4e49c05d305a54dcf2ec23387a0e9b4e858d5f9c3c08644505760",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": "258 failed, 286 passed in 47.16s",
+      "failed": 258,
+      "passed": 286,
+      "independent_rerun_identical_failing_node_set": true
+    },
+    "multi": {
+      "stdout": "notes/six-candidate-r15-remediation/multi/preimplementation-run.stdout",
+      "stdout_sha256": "46344d40206fee2c170c4325c36b993b06b1225df9a4e1519625186510f76b94",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": "198 failed, 184 passed in 32.76s",
+      "failed": 198,
+      "passed": 184,
+      "independent_rerun_identical_failing_node_set": true
+    },
+    "mixed": {
+      "stdout": "notes/six-candidate-r15-remediation/mixed/preimplementation-run.stdout",
+      "stdout_sha256": "7556cb1b0e1342a823036094195737ce0c87cadf3eb0cea607a23a4a06adf7bc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": "68 failed, 78 passed in 22.19s",
+      "failed": 68,
+      "passed": 78,
+      "independent_rerun_identical_failing_node_set": true
+    }
+  },
+  "scope": "All three independently authored prospective R15 fixtures and their test-local helpers, frozen before any of the six source edits. Failures on the unchanged v18/v16 sources are the confirmed or plan-scoped defects; every must-keep control passes. A second independent run reproduced identical failing node sets. Visible development evidence, not unseen race/model evaluation."
+}
