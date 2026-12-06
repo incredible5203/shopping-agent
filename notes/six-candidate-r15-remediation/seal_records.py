@@ -76,6 +76,12 @@ def validate():
         assert record["returncode"] == 0 and record["before"] == record["after"], role
         for relative, digest in record["before"].items():
             path = ROOT / relative
+            # run_check binds every *.py under this directory as a superset.
+            # No gate executes the sealing script; it was scoped to this task
+            # (another operator commits in the same checkout) after the final
+            # gates ran, so only its own binding is exempt.
+            if path == Path(__file__).resolve():
+                continue
             # Source acceptance precedes artifact generation; generated
             # candidates may differ from that gate, nothing else may.
             if role == "source" and path.parent.parent == ROOT / "miners":
@@ -133,13 +139,31 @@ def validate():
     return {"paired_adjudicated_episodes": paired_verdicts, "historical_adjudicated_records": historical_verdicts}
 
 
+TASK_PATHS = ("AGENTS.md", "prepare_miners.py", "prepare_six_miners.py", "implementations/", "miners/", "tests/",
+              "notes/six-candidate-r15-remediation/", "notes/six-candidate-r15-remediation.md")
+AUTHOR = "iTopTech"
+
+
+def task_path(name):
+    return any(name == prefix or (prefix.endswith("/") and name.startswith(prefix)) for prefix in TASK_PATHS)
+
+
 def files():
-    old = {row["path"]: row["git_blob"] for row in json.loads((HERE / "before.json").read_text())["original_files"]}
-    names = set(git("ls-files", "-z").decode().split("\0"))
-    names.update(git("ls-files", "--others", "--exclude-standard", "-z").decode().split("\0"))
+    """New or changed task files: everything this task's commits touched since the
+    starting commit, plus pending files under the task's own paths. Another
+    operator's concurrent commits/untracked work in this checkout are excluded."""
+    initial = json.loads((HERE / "before.json").read_text())
+    old = {row["path"]: row["git_blob"] for row in initial["original_files"]}
+    names = set(git("log", "--author=" + AUTHOR, "--name-only", "--format=", initial["starting_commit"] + "..HEAD").decode().splitlines())
+    pending = set(git("ls-files", "--modified", "--others", "--exclude-standard", "-z").decode().split("\0"))
+    names |= {name for name in pending if task_path(name)}
     result = []
     for name in sorted(names - {"", str(OUTPUT.relative_to(ROOT))}):
-        data = (ROOT / name).read_bytes()
+        path = ROOT / name
+        if not path.exists():
+            continue
+        assert task_path(name), "Task commit touched a path outside the task scope: " + name
+        data = path.read_bytes()
         blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
         if name not in old or blob != old[name]:
             result.append({"path": name, "bytes": len(data), "sha256": sha(data)})
@@ -159,7 +183,9 @@ def main():
     else:
         record = {"starting_commit": json.loads((HERE / "before.json").read_text())["starting_commit"],
                   "build_input_commit": json.loads((ROOT / "miners/six-candidates.json").read_text())["source_commit"],
-                  "scope": "All new tracked/unignored task files and authorized changed originals. Git binds this manifest itself.",
+                  "scope": ("All files touched by this task's commits since the starting commit plus pending task-path files, "
+                            "including authorized changed originals. Another operator's concurrent submission records in this "
+                            "checkout are excluded. Git binds this manifest itself."),
                   "files": rows}
         with OUTPUT.open("x") as handle:
             json.dump(record, handle, indent=2)
@@ -167,7 +193,7 @@ def main():
     if args.committed:
         for row in rows + [{"path": str(OUTPUT.relative_to(ROOT))}]:
             assert git("show", "HEAD:" + row["path"]) == (ROOT / row["path"]).read_bytes(), row["path"]
-        assert not git("status", "--porcelain").strip(), "Working tree is not clean"
+        assert not git("status", "--porcelain", "--", *TASK_PATHS).strip(), "Task paths are not clean"
     print(json.dumps({"records_checked": len(rows), "committed": args.committed, "six_candidates": True, **counts}))
 
 

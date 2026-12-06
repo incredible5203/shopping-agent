@@ -766,3 +766,58 @@ migration retains the original fixture, actual purchase, native verified-commit,
 saved duplicate selected read and every other one-call saving assertion.
 The original Git witness and 30-row immutable-control ruling belong in the new
 R14 specification migration; no other old behavioral expectations are waived.
+
+## Fifteenth-review implementation
+
+The user authorized `notes/six-candidate-r15-update-plan.md`, which consolidates
+Kevin R15, Anthony R15 and Wesley R13 on delivery `62b7640`, at planning commit
+`48a70f10f152f7cd0da564a1cb2a50a3d385e87e`. Implementation and fresh evidence
+belong in `notes/six-candidate-r15-remediation.md` and its evidence directory.
+The immutable inventory binds all 19373 original tracked files. Prospective
+native positive/adverse acceptance fixtures (1072 cases) were committed at
+`5ccaad15df910a6e006df2e72d16581b270497c5` before any source changed; they and
+all published review probes are visible development evidence, not unseen
+race/model evaluation.
+
+Use primary v19 and independent alternative v17 identities, retaining exactly
+each family's `agent.py` and `agent_v1.py`. Preserve the six native specialist
+policies, model-policy ASTs, OpenRouter-only non-thinking roles, actual dispatch
+caps, pins, accounting, deadlines, M1's shared 20000-work bound and X1's
+at-most-four independently checked choices. The protected native optional-method
+ASTs remain the controls; a change requires a demonstrated defect, an exact
+entry in the R15 `native-method-deltas.json` and retained-cohort evidence. The
+only R15 delta is S1 `optional_question`'s owner-aware input inventory.
+
+Complete declared effects, payable authority, real prohibitions, raw refusal,
+retained shopper arguments, explanation duties, same-receipt price conflicts,
+changed fallback coordinates and declared scalar reply authority before widening
+liveness. Hidden-need discovery uses actual observed product-, variant- and
+option-owned fields with owner/path/revision; it never invents a product
+ontology, property list, title inference or answer, and limited budgets cannot
+guarantee every hidden need. A model `optional` flag cannot spend mandatory
+approval/ending reserves, while a genuinely source-required question stays
+mandatory. Fresh unchanged reads advance freshness without manufacturing a
+semantic change; actual post-approval changes still require fresh consent.
+
+Behavioral test changes need independent adjudication and exact recorded
+transforms with their Git witness: `approved-test-transforms.json` for original
+tests and `frozen-fixture-transforms.json` for defects in the frozen R15
+fixtures. Never weaken a test to make a run green. Source gates with stable
+bytes precede committed-input builds and the entire rebuilt-artifact suite.
+
+R15 adds a paired native behavioral gate under the remediation `paired/`
+directory: isolated control trees from immutable `62b7640` and current trees from
+the committed sources, normalized per-episode order/quantity/payable, dialogue
+and resource records, and the historical driver corpus with recorded,
+diff-bound current-slot pin relaxations only. Exit status and console text are
+never success. Every changed record needs adjudication; a previously unsafe
+order becoming a justified stop is not a lost completion, while a valid lost
+completion needs a contract explanation or repair. In R15 the first release
+checkpoint passed every test suite, but the paired historical gate exposed
+R15-introduced regressions and a non-preferred-model order; run and adjudicate it
+before accepting a delivery, then repeat the full gate chain after any repair.
+Compare the frozen matrix with the unchanged adapter/scorer separately from
+native niche evidence. No
+paid call, live practice, registration, submission, push, external message or
+automatic baseline promotion is authorized. Keep readable UTF-8 sources strictly
+below 900000 bytes and record all work and commits in English.

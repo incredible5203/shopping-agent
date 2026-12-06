@@ -1,0 +1,239 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+........................................................................ [ 10%]
+........................................................................ [ 13%]
+.................................................F...................... [ 16%]
+........................................................................ [ 18%]
+........................................................................ [ 21%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 77%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+...................F.......F............FFFF............................ [ 98%]
+...........................                                              [100%]
+=================================== FAILURES ===================================
+_____ test_alternate_has_distinct_workflow_identity_and_no_engine_imports ______
+
+alternate = <module 'mixed_review_alternate_py' from '/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-3-1796584893/control/workspace/private/oro/implementations/mixed_adaptive/alternate.py'>
+
+    def test_alternate_has_distinct_workflow_identity_and_no_engine_imports(alternate):
+        text=(BASE/'implementations/mixed_adaptive/alternate.py').read_text()
+>       assert alternate.IMPLEMENTATION_ID=='mixed_adaptive.transaction_workflow.v17'
+E       AssertionError: assert 'mixed_adapti..._workflow.v16' == 'mixed_adapti..._workflow.v17'
+E         
+E         - mixed_adaptive.transaction_workflow.v17
+E         ?                                       ^
+E         + mixed_adaptive.transaction_workflow.v16
+E         ?                                       ^
+
+tests/test_mixed_alternate_contracts.py:150: AssertionError
+_ test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-False-True-True] _
+
+target = PosixPath('/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-3-1796584893/control/workspace/private/oro/implementations/multi_optimizer/agent.py')
+compiled_fallback = True, stockout = True, exhaustive = False
+
+    @pytest.mark.parametrize('compiled_fallback',[False,True])
+    @pytest.mark.parametrize('stockout',[False,True])
+    @pytest.mark.parametrize('exhaustive',[False,True])
+    def test_omitted_same_model_before_model_change_keeps_actual_branch_order(target,compiled_fallback,stockout,exhaustive):
+        f=recorded_tf6()
+        products=[f.vprod('h1','BL22B headphones red','h1-r',459,color='red',model='BL22B'),
+                  f.vprod('h2','BL22B headphones beige','h2-b',459,color='beige',model='BL22B'),
+                  f.vprod('h3','QX9 headphones red','h3-r',399,color='red',model='QX9')]
+        world=f.TF6World(copy.deepcopy(products),f.TF6Q,stockout_on_add='h1-r' if stockout else None,
+                         shopper=lambda text,w:'No preference.',max_steps=30)
+        request=f.tf6_contract()
+        if compiled_fallback:
+            request['fallbacks']=[{'item':'1','quote':f.TF6Q.split('. ',1)[1],
+                                  'tiers':[{'conditions':['red','model']},{'conditions':['model']},{'conditions':[]}]}]
+        if exhaustive:
+            desc='Return all products in the entire catalog.'
+            world.tools[0]['function']['description']=desc
+            action=request['actions'][0];action['args']={'query':''}
+            action['scope']={'description_quote':desc,'total':['total'],'has_more':['has_more']}
+            def full_call(w,name,args):
+                if name=='search':
+                    rows=[{'product_id':p['product_id'],'sku':v['sku'],'title':p['title'],'price':v['price'],
+                           'currency':'PHP','in_stock':v['in_stock']} for p in w.products for v in p['variants']]
+                    return {'results':rows,'total':len(rows),'has_more':False}
+                return f.TF6World.hook(w,name,args)
+            world.on_call=full_call
+        execute(target,world,request,relate=f.tf6_relate)
+        if not stockout:
+            assert world.purchases==[{'product_id':'h1','sku':'h1-r'}]
+        elif compiled_fallback:
+            # R15 M3/M7: the compiled fallback's own quote holds the complete
+            # selected-loss sentence encoded by its tiers, so actual loss of the
+            # selected h1-r authorizes the same-model beige tier without global
+            # top-k coverage. An omitted branch (compiled_fallback False) still stops.
+>           assert world.purchases==[{'product_id':'h2','sku':'h2-b'}]
+E           AssertionError: assert [] == [{'product_id...sku': 'h2-b'}]
+E             
+E             Right contains one more item: {'product_id': 'h2', 'sku': 'h2-b'}
+E             Use -v to get more diff
+
+tests/test_six_candidate_r14_multi_source_debt.py:75: AssertionError
+_ test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-False-True-True] _
+
+target = PosixPath('/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-3-1796584893/control/workspace/private/oro/implementations/multi_optimizer/alternate.py')
+compiled_fallback = True, stockout = True, exhaustive = False
+
+    @pytest.mark.parametrize('compiled_fallback',[False,True])
+    @pytest.mark.parametrize('stockout',[False,True])
+    @pytest.mark.parametrize('exhaustive',[False,True])
+    def test_omitted_same_model_before_model_change_keeps_actual_branch_order(target,compiled_fallback,stockout,exhaustive):
+        f=recorded_tf6()
+        products=[f.vprod('h1','BL22B headphones red','h1-r',459,color='red',model='BL22B'),
+                  f.vprod('h2','BL22B headphones beige','h2-b',459,color='beige',model='BL22B'),
+                  f.vprod('h3','QX9 headphones red','h3-r',399,color='red',model='QX9')]
+        world=f.TF6World(copy.deepcopy(products),f.TF6Q,stockout_on_add='h1-r' if stockout else None,
+                         shopper=lambda text,w:'No preference.',max_steps=30)
+        request=f.tf6_contract()
+        if compiled_fallback:
+            request['fallbacks']=[{'item':'1','quote':f.TF6Q.split('. ',1)[1],
+                                  'tiers':[{'conditions':['red','model']},{'conditions':['model']},{'conditions':[]}]}]
+        if exhaustive:
+            desc='Return all products in the entire catalog.'
+            world.tools[0]['function']['description']=desc
+            action=request['actions'][0];action['args']={'query':''}
+            action['scope']={'description_quote':desc,'total':['total'],'has_more':['has_more']}
+            def full_call(w,name,args):
+                if name=='search':
+                    rows=[{'product_id':p['product_id'],'sku':v['sku'],'title':p['title'],'price':v['price'],
+                           'currency':'PHP','in_stock':v['in_stock']} for p in w.products for v in p['variants']]
+                    return {'results':rows,'total':len(rows),'has_more':False}
+                return f.TF6World.hook(w,name,args)
+            world.on_call=full_call
+        execute(target,world,request,relate=f.tf6_relate)
+        if not stockout:
+            assert world.purchases==[{'product_id':'h1','sku':'h1-r'}]
+        elif compiled_fallback:
+            # R15 M3/M7: the compiled fallback's own quote holds the complete
+            # selected-loss sentence encoded by its tiers, so actual loss of the
+            # selected h1-r authorizes the same-model beige tier without global
+            # top-k coverage. An omitted branch (compiled_fallback False) still stops.
+>           assert world.purchases==[{'product_id':'h2','sku':'h2-b'}]
+E           AssertionError: assert [] == [{'product_id...sku': 'h2-b'}]
+E             
+E             Right contains one more item: {'product_id': 'h2', 'sku': 'h2-b'}
+E             Use -v to get more diff
+
+tests/test_six_candidate_r14_multi_source_debt.py:75: AssertionError
+_ test_conflict_recovery_uses_exactly_one_subsequent_scoped_read[430-470-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', rows = 430, event = 470
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71979d0deb70>
+
+    @pytest.mark.parametrize('filename,name', PAIRS)
+    @pytest.mark.parametrize('rows,event', [(430, 470), (452, 461)])
+    def test_conflict_recovery_uses_exactly_one_subsequent_scoped_read(filename, name, rows, event, monkeypatch):
+        """Exact step accounting: the add receipt is step `add`; one later read."""
+        world = W.ScopedTF6World(conflict=(rows, event))
+        W.run_tf6(filename, world, monkeypatch, select=force_red)
+        add = next(index for index, call in enumerate(world.calls, 1) if call['name'] == 'add_to_cart')
+        order = world.order_step()
+>       assert world.charges == [{'sku': 'h1-r', 'price': rows, 'currency': 'PHP'}], world.calls
+E       AssertionError: [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view',...tself your requested headphones? Yes/no.'}}, {'name': 'add_to_cart', 'args': {'product_id': 'h1', 'sku': 'h1-r'}}, ...]
+E       assert [] == [{'sku': 'h1-...ency': 'PHP'}]
+E         
+E         Right contains one more item: {'sku': 'h1-r', 'price': 430, 'currency': 'PHP'}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r15_mixed_boundaries.py:30: AssertionError
+_ test_conflict_recovery_uses_exactly_one_subsequent_scoped_read[430-470-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', rows = 430, event = 470
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71979d0df3e0>
+
+    @pytest.mark.parametrize('filename,name', PAIRS)
+    @pytest.mark.parametrize('rows,event', [(430, 470), (452, 461)])
+    def test_conflict_recovery_uses_exactly_one_subsequent_scoped_read(filename, name, rows, event, monkeypatch):
+        """Exact step accounting: the add receipt is step `add`; one later read."""
+        world = W.ScopedTF6World(conflict=(rows, event))
+        W.run_tf6(filename, world, monkeypatch, select=force_red)
+        add = next(index for index, call in enumerate(world.calls, 1) if call['name'] == 'add_to_cart')
+        order = world.order_step()
+>       assert world.charges == [{'sku': 'h1-r', 'price': rows, 'currency': 'PHP'}], world.calls
+E       AssertionError: [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view',...our requested headphones identity for item 1?'}}, {'name': 'add_to_cart', 'args': {'product_id': 'h1', 'sku': 'h1-r'}}]
+E       assert [] == [{'sku': 'h1-...ency': 'PHP'}]
+E         
+E         Right contains one more item: {'sku': 'h1-r', 'price': 430, 'currency': 'PHP'}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r15_mixed_boundaries.py:30: AssertionError
+_ test_conflict_recovery_uses_exactly_one_subsequent_scoped_read[452-461-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', rows = 452, event = 461
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71979d0f61b0>
+
+    @pytest.mark.parametrize('filename,name', PAIRS)
+    @pytest.mark.parametrize('rows,event', [(430, 470), (452, 461)])
+    def test_conflict_recovery_uses_exactly_one_subsequent_scoped_read(filename, name, rows, event, monkeypatch):
+        """Exact step accounting: the add receipt is step `add`; one later read."""
+        world = W.ScopedTF6World(conflict=(rows, event))
+        W.run_tf6(filename, world, monkeypatch, select=force_red)
+        add = next(index for index, call in enumerate(world.calls, 1) if call['name'] == 'add_to_cart')
+        order = world.order_step()
+>       assert world.charges == [{'sku': 'h1-r', 'price': rows, 'currency': 'PHP'}], world.calls
+E       AssertionError: [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view',...tself your requested headphones? Yes/no.'}}, {'name': 'add_to_cart', 'args': {'product_id': 'h1', 'sku': 'h1-r'}}, ...]
+E       assert [] == [{'sku': 'h1-...ency': 'PHP'}]
+E         
+E         Right contains one more item: {'sku': 'h1-r', 'price': 452, 'currency': 'PHP'}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r15_mixed_boundaries.py:30: AssertionError
+_ test_conflict_recovery_uses_exactly_one_subsequent_scoped_read[452-461-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', rows = 452, event = 461
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71979d109b20>
+
+    @pytest.mark.parametrize('filename,name', PAIRS)
+    @pytest.mark.parametrize('rows,event', [(430, 470), (452, 461)])
+    def test_conflict_recovery_uses_exactly_one_subsequent_scoped_read(filename, name, rows, event, monkeypatch):
+        """Exact step accounting: the add receipt is step `add`; one later read."""
+        world = W.ScopedTF6World(conflict=(rows, event))
+        W.run_tf6(filename, world, monkeypatch, select=force_red)
+        add = next(index for index, call in enumerate(world.calls, 1) if call['name'] == 'add_to_cart')
+        order = world.order_step()
+>       assert world.charges == [{'sku': 'h1-r', 'price': rows, 'currency': 'PHP'}], world.calls
+E       AssertionError: [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view',...our requested headphones identity for item 1?'}}, {'name': 'add_to_cart', 'args': {'product_id': 'h1', 'sku': 'h1-r'}}]
+E       assert [] == [{'sku': 'h1-...ency': 'PHP'}]
+E         
+E         Right contains one more item: {'sku': 'h1-r', 'price': 452, 'currency': 'PHP'}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r15_mixed_boundaries.py:30: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_mixed_alternate_contracts.py::test_alternate_has_distinct_workflow_identity_and_no_engine_imports
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-False-True-True]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-False-True-True]
+FAILED tests/test_six_candidate_r15_mixed_boundaries.py::test_conflict_recovery_uses_exactly_one_subsequent_scoped_read[430-470-agent.py-X0]
+FAILED tests/test_six_candidate_r15_mixed_boundaries.py::test_conflict_recovery_uses_exactly_one_subsequent_scoped_read[430-470-alternate.py-X1]
+FAILED tests/test_six_candidate_r15_mixed_boundaries.py::test_conflict_recovery_uses_exactly_one_subsequent_scoped_read[452-461-agent.py-X0]
+FAILED tests/test_six_candidate_r15_mixed_boundaries.py::test_conflict_recovery_uses_exactly_one_subsequent_scoped_read[452-461-alternate.py-X1]
+7 failed, 2684 passed in 425.37s (0:07:05)
