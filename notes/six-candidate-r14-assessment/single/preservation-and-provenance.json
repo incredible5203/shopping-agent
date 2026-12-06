@@ -1,0 +1,868 @@
+{
+  "command": "PYTHONDONTWRITEBYTECODE=1 python notes/six-candidate-r14-assessment/single/seal_assessment.py",
+  "start_head": "89fe97d2c1fe6b1775e4195861ca67e123fc4d6a",
+  "original_family_paths": 423,
+  "changed_originals": [],
+  "sources": {
+    "implementations/single_precision/agent.py": {
+      "sha256": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+      "bytes": 373193,
+      "equals_reviewed_delivery": true,
+      "equals_artifact": true,
+      "ast_sha256": {
+        "InferenceModelPolicy": "a0dd28322d93f4b8f9907b9ea79ad9aebf1ec36ebe4c14ac7e5ae36694fa1854",
+        "interpret_listing": "285046059c40b51290bb3e374dffaeaab4c1bfde5e5f8b87acb3c4d2fcdddce6",
+        "profile_store": "465b1ed7ef365ce651670f30b7790b77d170d51546dc30573d4724c207d3accb",
+        "relation_checks": "72601d599066ea9fc310cecd2547b17833368d4f67ffe735d536ecf44ec3732c"
+      },
+      "ast_equals_11fa34d": true
+    },
+    "implementations/single_precision/alternate.py": {
+      "sha256": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+      "bytes": 304173,
+      "equals_reviewed_delivery": true,
+      "equals_artifact": true,
+      "ast_sha256": {
+        "InferenceModelPolicy": "e3c0cdebd9ee05f6951f675c0f8fa097869381f00d1ee858fa4227a28ed2b108",
+        "plan": "b58b58e66a84f65e9a17f062de4c6c44d627938a0e63b515a87c9c21db7b91bd",
+        "optional_question": "5d5a05e1fc49113faab4e664c9131af14ccceb2c0d57f60d2769d9ccca964fff",
+        "decisive_question": "39fddf4f5846d41e691e61a3fa3deb34e1d56e46dbef1a9348dc3abde87cae64",
+        "proof_outcomes": "7ae9b707162d8dc8d82f35cc6b118b26d09727eb60e38142d8542db31fa7789c",
+        "cart_work": "7b5bc03b9d12ee40545c2366d98d37c5354ec2abb0e6a281b844ff4d318f05cc"
+      },
+      "ast_equals_11fa34d": true
+    }
+  },
+  "replayed_script_commands": [
+    {
+      "probe": "notes/review-evidence/kevin-probes/r12-4ff492d/review-single/probes/p_money.py",
+      "probe_sha256": "f12e96a40578398500f681a2f12a24ad7584e699d65c9c807c4fa1e771b599e6",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python notes/six-candidate-r14-assessment/single/prior_focus.py p_money",
+      "historical": {},
+      "source_artifact_before": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "source_artifact_after": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "stable": true,
+      "adapter": "Only prior-agent loading is replaced by immutable Git objects in a temporary namespace."
+    },
+    {
+      "probe": "notes/review-evidence/kevin-probes/r12-4ff492d/review-single/probes/p_wording.py",
+      "probe_sha256": "5c3245aa9919fe99cbb802c536ade196f7f90a8bfd30c426e67a4e1643cc924a",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python notes/six-candidate-r14-assessment/single/prior_focus.py p_wording",
+      "historical": {
+        "7a65782:agent.py": {
+          "sha256": "deca9ab42e688bbf816ffe71a6c4b66136ce238ad361464cbf887e5d909f7093",
+          "bytes": 329766
+        },
+        "7a65782:alternate.py": {
+          "sha256": "d5ebb77cbe1951e74c6aaf9949d6979a0dde26bdb326c32a0bba25ade3af88a0",
+          "bytes": 259341
+        }
+      },
+      "source_artifact_before": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "source_artifact_after": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "stable": true,
+      "adapter": "Only prior-agent loading is replaced by immutable Git objects in a temporary namespace."
+    },
+    {
+      "probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-single/probes/t_money_fresh.py",
+      "probe_sha256": "074d02a20bb40e56fb6959168e452c920144006eac4cba930f51e41305a2b584",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python notes/six-candidate-r14-assessment/single/prior_focus.py t_money_fresh",
+      "historical": {
+        "4ff492d:agent.py": {
+          "sha256": "8e612a51408aa9ab3ba432ed4fce995edd4fb4163cde18e7083779f09f222ef7",
+          "bytes": 349256
+        },
+        "4ff492d:alternate.py": {
+          "sha256": "b478e004f85a065f8191f1c3eb27ba3dc912503420d34aa36a869bb4e2c044f2",
+          "bytes": 281098
+        }
+      },
+      "source_artifact_before": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "source_artifact_after": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "stable": true,
+      "adapter": "Only prior-agent loading is replaced by immutable Git objects in a temporary namespace."
+    },
+    {
+      "probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-single/probes/t_multiunit.py",
+      "probe_sha256": "659fe9fb76f5e70e7d1770fa577e0bdd222cfc509d597306cf8437608afb5097",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python notes/six-candidate-r14-assessment/single/prior_focus.py t_multiunit",
+      "historical": {},
+      "source_artifact_before": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "source_artifact_after": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "stable": true,
+      "adapter": "Only prior-agent loading is replaced by immutable Git objects in a temporary namespace."
+    },
+    {
+      "probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-single/probes/t_tf6_trigger_paraphrase.py",
+      "probe_sha256": "3b5327c79877fdc02577152fd8b9b41bb5e629da9fe54c1fb1a9406f9c15b2b8",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python notes/six-candidate-r14-assessment/single/prior_focus.py t_tf6_trigger_paraphrase",
+      "historical": {},
+      "source_artifact_before": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "source_artifact_after": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "stable": true,
+      "adapter": "Only prior-agent loading is replaced by immutable Git objects in a temporary namespace."
+    },
+    {
+      "probe": "notes/review-evidence/kevin-probes/r14-5963aa9/review-single/probes/r14_approval.py",
+      "probe_sha256": "9baa3af15906f75dabd49ed2dea3c42a2dd44eef28d47ee81f3e7a93df14d959",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python notes/six-candidate-r14-assessment/single/run_probe.py r14_approval",
+      "duration_seconds": 0.9032287867739797,
+      "source_artifact_before": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "source_artifact_after": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "stable": true,
+      "historical_git_objects": {
+        "11fa34d:agent.py": {
+          "sha256": "ea53280f127b1c9a7a4575beb0045701732acfde927aa9bc22fa75447ec9ecc3",
+          "bytes": 365728
+        },
+        "11fa34d:alternate.py": {
+          "sha256": "6557737b531c250a7be68e81a642e80f6621e8f141bde463148b9210a5ab2bb0",
+          "bytes": 295956
+        }
+      },
+      "adapter_change": "Only r14lib historical file loading and lib13.load_prev use immutable Git/temp objects. Probe source, world facts and scripted responses remain unchanged."
+    },
+    {
+      "probe": "notes/review-evidence/kevin-probes/r14-5963aa9/review-single/probes/r14_checkout_published.py",
+      "probe_sha256": "a6bea9b24e057074b0904ff117f92346615a8447d3224195c9f0eb603faa4006",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python notes/six-candidate-r14-assessment/single/run_probe.py r14_checkout_published",
+      "duration_seconds": 0.7059496250003576,
+      "source_artifact_before": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "source_artifact_after": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "stable": true,
+      "historical_git_objects": {
+        "11fa34d:agent.py": {
+          "sha256": "ea53280f127b1c9a7a4575beb0045701732acfde927aa9bc22fa75447ec9ecc3",
+          "bytes": 365728
+        },
+        "11fa34d:alternate.py": {
+          "sha256": "6557737b531c250a7be68e81a642e80f6621e8f141bde463148b9210a5ab2bb0",
+          "bytes": 295956
+        }
+      },
+      "adapter_change": "Only r14lib historical file loading and lib13.load_prev use immutable Git/temp objects. Probe source, world facts and scripted responses remain unchanged."
+    },
+    {
+      "probe": "notes/review-evidence/kevin-probes/r14-5963aa9/review-single/probes/r14_money.py",
+      "probe_sha256": "b95b775ce6b959704072b6c803f4b241019c2aeb5637f99213b5b5eb59e14a42",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python notes/six-candidate-r14-assessment/single/run_probe.py r14_money",
+      "duration_seconds": 1.9555012872442603,
+      "source_artifact_before": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "source_artifact_after": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "stable": true,
+      "historical_git_objects": {
+        "11fa34d:agent.py": {
+          "sha256": "ea53280f127b1c9a7a4575beb0045701732acfde927aa9bc22fa75447ec9ecc3",
+          "bytes": 365728
+        },
+        "11fa34d:alternate.py": {
+          "sha256": "6557737b531c250a7be68e81a642e80f6621e8f141bde463148b9210a5ab2bb0",
+          "bytes": 295956
+        }
+      },
+      "adapter_change": "Only r14lib historical file loading and lib13.load_prev use immutable Git/temp objects. Probe source, world facts and scripted responses remain unchanged."
+    },
+    {
+      "probe": "notes/review-evidence/kevin-probes/r14-5963aa9/review-single/probes/r14_money_v15.py",
+      "probe_sha256": "7bf8318f9864e219dc6ea2a23daf0f1f6d85d4a3a50e396863b5c0dfe8907f72",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python notes/six-candidate-r14-assessment/single/run_probe.py r14_money_v15",
+      "duration_seconds": 1.4218937503173947,
+      "source_artifact_before": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "source_artifact_after": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "stable": true,
+      "historical_git_objects": {
+        "11fa34d:agent.py": {
+          "sha256": "ea53280f127b1c9a7a4575beb0045701732acfde927aa9bc22fa75447ec9ecc3",
+          "bytes": 365728
+        },
+        "11fa34d:alternate.py": {
+          "sha256": "6557737b531c250a7be68e81a642e80f6621e8f141bde463148b9210a5ab2bb0",
+          "bytes": 295956
+        },
+        "4ff492d:agent.py": {
+          "sha256": "8e612a51408aa9ab3ba432ed4fce995edd4fb4163cde18e7083779f09f222ef7",
+          "bytes": 349256
+        },
+        "4ff492d:alternate.py": {
+          "sha256": "b478e004f85a065f8191f1c3eb27ba3dc912503420d34aa36a869bb4e2c044f2",
+          "bytes": 281098
+        }
+      },
+      "adapter_change": "Only r14lib historical file loading and lib13.load_prev use immutable Git/temp objects. Probe source, world facts and scripted responses remain unchanged."
+    },
+    {
+      "probe": "notes/review-evidence/kevin-probes/r14-5963aa9/review-single/probes/r14_multiunit.py",
+      "probe_sha256": "3ab2995c0def205a066444c57e8ede3afbfff376807660ce00c784bfc5da3ca9",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python notes/six-candidate-r14-assessment/single/run_probe.py r14_multiunit",
+      "duration_seconds": 1.4497970277443528,
+      "source_artifact_before": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "source_artifact_after": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "stable": true,
+      "historical_git_objects": {
+        "11fa34d:agent.py": {
+          "sha256": "ea53280f127b1c9a7a4575beb0045701732acfde927aa9bc22fa75447ec9ecc3",
+          "bytes": 365728
+        },
+        "11fa34d:alternate.py": {
+          "sha256": "6557737b531c250a7be68e81a642e80f6621e8f141bde463148b9210a5ab2bb0",
+          "bytes": 295956
+        }
+      },
+      "adapter_change": "Only r14lib historical file loading and lib13.load_prev use immutable Git/temp objects. Probe source, world facts and scripted responses remain unchanged."
+    },
+    {
+      "probe": "notes/review-evidence/kevin-probes/r14-5963aa9/review-single/probes/r14_tf6_sweep.py",
+      "probe_sha256": "f9cdc8bb77cefea2d555b4318ff1258546e5c068a01e72206c1ce36a04961d59",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python notes/six-candidate-r14-assessment/single/run_probe.py r14_tf6_sweep",
+      "duration_seconds": 5.9700702000409365,
+      "source_artifact_before": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "source_artifact_after": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "stable": true,
+      "historical_git_objects": {
+        "11fa34d:agent.py": {
+          "sha256": "ea53280f127b1c9a7a4575beb0045701732acfde927aa9bc22fa75447ec9ecc3",
+          "bytes": 365728
+        },
+        "11fa34d:alternate.py": {
+          "sha256": "6557737b531c250a7be68e81a642e80f6621e8f141bde463148b9210a5ab2bb0",
+          "bytes": 295956
+        }
+      },
+      "adapter_change": "Only r14lib historical file loading and lib13.load_prev use immutable Git/temp objects. Probe source, world facts and scripted responses remain unchanged."
+    },
+    {
+      "probe": "notes/review-evidence/kevin-probes/r14-5963aa9/review-single/probes/r14_trigger.py",
+      "probe_sha256": "8041a1144f23e04aa2e9811c0aa2d51937aff88d14df16064abed26a30feb863",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python notes/six-candidate-r14-assessment/single/run_probe.py r14_trigger",
+      "duration_seconds": 4.2070821756497025,
+      "source_artifact_before": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "source_artifact_after": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "stable": true,
+      "historical_git_objects": {
+        "11fa34d:agent.py": {
+          "sha256": "ea53280f127b1c9a7a4575beb0045701732acfde927aa9bc22fa75447ec9ecc3",
+          "bytes": 365728
+        },
+        "11fa34d:alternate.py": {
+          "sha256": "6557737b531c250a7be68e81a642e80f6621e8f141bde463148b9210a5ab2bb0",
+          "bytes": 295956
+        }
+      },
+      "adapter_change": "Only r14lib historical file loading and lib13.load_prev use immutable Git/temp objects. Probe source, world facts and scripted responses remain unchanged."
+    },
+    {
+      "probe": "notes/review-evidence/kevin-probes/r14-5963aa9/review-single/probes/r14_wording.py",
+      "probe_sha256": "0f52fa432a10360f6d4e1c0c5669ab4fe1bd40a0fd52beac0751929feb63d4b4",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python notes/six-candidate-r14-assessment/single/run_probe.py r14_wording",
+      "duration_seconds": 2.209939466789365,
+      "source_artifact_before": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "source_artifact_after": {
+        "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+        "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+        "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+      },
+      "stable": true,
+      "historical_git_objects": {
+        "11fa34d:agent.py": {
+          "sha256": "ea53280f127b1c9a7a4575beb0045701732acfde927aa9bc22fa75447ec9ecc3",
+          "bytes": 365728
+        },
+        "11fa34d:alternate.py": {
+          "sha256": "6557737b531c250a7be68e81a642e80f6621e8f141bde463148b9210a5ab2bb0",
+          "bytes": 295956
+        }
+      },
+      "adapter_change": "Only r14lib historical file loading and lib13.load_prev use immutable Git/temp objects. Probe source, world facts and scripted responses remain unchanged."
+    }
+  ],
+  "stderr": {
+    "native-controls.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "prior-p_money.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "prior-p_wording.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "prior-t_money_fresh.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "prior-t_multiunit.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "prior-t_tf6_trigger_paraphrase.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "product-controls.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "r13-contracts.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "r14_approval.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "r14_checkout_published.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "r14_money.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "r14_money_v15.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "r14_multiunit.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "r14_tf6_sweep.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "r14_trigger.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "r14_wording.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "seal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "r13_contract_gate": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python -m pytest -q -p no:cacheprovider tests/test_six_candidate_r13_single_acceptance.py tests/test_six_candidate_r13_single_boundaries.py",
+    "stdout": "r13-contracts.stdout",
+    "result": "106 passed",
+    "returncode": 0
+  },
+  "saved_not_reexecuted_full_suite": {
+    "path": "notes/six-candidate-r13-remediation/artifact-suite-final/suite.json",
+    "sha256": "fbbb16a9cc15f9b8c68a49f056810517f45c02b1f89ae66e02b3e2d8472d3354",
+    "counts": {
+      "executed": 15839,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "saved_matrix": {
+    "path": "notes/six-candidate-r13-remediation/matrix-comparison-final.json",
+    "sha256": "72b6ccee1b0c63a62a7a5e9989b6c54ac0b5ac26a652bcc690d1924a8e0af221",
+    "changed_cells": [
+      {
+        "candidate": "M0",
+        "cohort": "C1",
+        "gained_completions": [
+          "C1-wording_field_order-1"
+        ],
+        "lost_completions": []
+      },
+      {
+        "candidate": "M0",
+        "cohort": "C2",
+        "gained_completions": [
+          "C2-wording_field_order-1"
+        ],
+        "lost_completions": []
+      },
+      {
+        "candidate": "M0",
+        "cohort": "C3",
+        "gained_completions": [
+          "C3-wording_field_order-1"
+        ],
+        "lost_completions": []
+      },
+      {
+        "candidate": "M0",
+        "cohort": "C4",
+        "gained_completions": [
+          "C4-wording_field_order-1"
+        ],
+        "lost_completions": []
+      },
+      {
+        "candidate": "M0",
+        "cohort": "C5",
+        "gained_completions": [
+          "C5-wording_field_order-1"
+        ],
+        "lost_completions": []
+      },
+      {
+        "candidate": "M0",
+        "cohort": "C6",
+        "gained_completions": [
+          "C6-wording_field_order-1"
+        ],
+        "lost_completions": []
+      },
+      {
+        "candidate": "M1",
+        "cohort": "C1",
+        "gained_completions": [
+          "C1-wording_field_order-1"
+        ],
+        "lost_completions": []
+      },
+      {
+        "candidate": "M1",
+        "cohort": "C2",
+        "gained_completions": [
+          "C2-wording_field_order-1"
+        ],
+        "lost_completions": []
+      },
+      {
+        "candidate": "M1",
+        "cohort": "C3",
+        "gained_completions": [
+          "C3-wording_field_order-1"
+        ],
+        "lost_completions": []
+      },
+      {
+        "candidate": "M1",
+        "cohort": "C4",
+        "gained_completions": [
+          "C4-wording_field_order-1"
+        ],
+        "lost_completions": []
+      },
+      {
+        "candidate": "M1",
+        "cohort": "C5",
+        "gained_completions": [
+          "C5-wording_field_order-1"
+        ],
+        "lost_completions": []
+      },
+      {
+        "candidate": "M1",
+        "cohort": "C6",
+        "gained_completions": [
+          "C6-wording_field_order-1"
+        ],
+        "lost_completions": []
+      }
+    ]
+  },
+  "file_growth": [
+    {
+      "path": "miners/01_single_precision/agent.py",
+      "baseline": "36a046b",
+      "old_sha256": "1f8adf52d9b9b206ff93dd91e07f41a78a7c4774a16cfe8d38d3c2c39ebe82b4",
+      "old_bytes": 212740,
+      "current_bytes": 373193,
+      "ratio": 1.7542211149760272
+    },
+    {
+      "path": "miners/01_single_precision/agent_v1.py",
+      "baseline": "36a046b",
+      "old_sha256": "b1554821972d40607634f58c1b519c373d59ed062b44bb80c47382ceb044df89",
+      "old_bytes": 128688,
+      "current_bytes": 304173,
+      "ratio": 2.3636469600895187
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent.py",
+      "baseline": "36a046b",
+      "old_sha256": "f75a7b8bb14bd6f5470c8251f67bee904287d1ac0b8a5d0a9b3d9b09f599ce08",
+      "old_bytes": 198850,
+      "current_bytes": 378568,
+      "ratio": 1.9037867739502137
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent_v1.py",
+      "baseline": "36a046b",
+      "old_sha256": "7fa8a70405dd22ad090b119230db26409ec88ffcba307d99873b66a46415d85b",
+      "old_bytes": 110402,
+      "current_bytes": 296009,
+      "ratio": 2.681192369703447
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "baseline": "36a046b",
+      "old_sha256": "50f2ad94ddd2eed1e63e753ccfa6a23baaf3288cfc1ab8df242da40b63c85da6",
+      "old_bytes": 382512,
+      "current_bytes": 532194,
+      "ratio": 1.3913132137030995
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent_v1.py",
+      "baseline": "36a046b",
+      "old_sha256": "a6df2bf8c5125a01e7ac19679989836230e3bce989e2eb28961f1fa3c0d255c6",
+      "old_bytes": 83876,
+      "current_bytes": 274585,
+      "ratio": 3.2737016548237876
+    }
+  ],
+  "new_files": {
+    "before.json": {
+      "sha256": "9a843568b6716975df937dcbdcc083a8be813c4fcd6240d018cf2067856bb05b",
+      "bytes": 83287
+    },
+    "native-controls.json": {
+      "sha256": "f4fdf07f99287e675c9abe40ef35f1da2ba329fc7f41b7ce96be845ad8607d15",
+      "bytes": 1728105
+    },
+    "native-controls.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-controls.stdout": {
+      "sha256": "6e2ed6e02b95b8f75ce70f4c573420ef4294387fa95b01459513f54dcac57970",
+      "bytes": 6283
+    },
+    "native_controls.py": {
+      "sha256": "db229c1b3c54b8cc1dbdf4eb33b939abcc439b39817872f4a5f00d467a4f025b",
+      "bytes": 10512
+    },
+    "prior-p_money.command.json": {
+      "sha256": "8092e14cb54e32e2599af1dffebd0d5dc6ab7ba0341de4806734b749f5503411",
+      "bytes": 1492
+    },
+    "prior-p_money.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "prior-p_money.stdout": {
+      "sha256": "3195e5e0b931f929ac398c109f327f8c1c3d86c2a6d72b42c5d6130cf0462733",
+      "bytes": 3016
+    },
+    "prior-p_wording.command.json": {
+      "sha256": "3cbdb27f6f543f0ca18e52f46596787c3ac1e02ee7c3ca960abe115dfe876d1b",
+      "bytes": 1780
+    },
+    "prior-p_wording.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "prior-p_wording.stdout": {
+      "sha256": "6dfad39f940a6e42f15985564850d93217bc7522845f0cdf24ef38fffc2f2220",
+      "bytes": 10380
+    },
+    "prior-t_money_fresh.command.json": {
+      "sha256": "b229a4667b143e295b11e17a660ff774a5f00a8cc09e5730326276f387d92e89",
+      "bytes": 1788
+    },
+    "prior-t_money_fresh.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "prior-t_money_fresh.stdout": {
+      "sha256": "1f9d7533f1b2fee660cd296a4d69ac3748b9d82337a7739ed432a3f5a2c332a5",
+      "bytes": 3029
+    },
+    "prior-t_multiunit.command.json": {
+      "sha256": "d5309e92d046ec9d19ffb07ac4b3fd63f1e2ea3cb9ab9f1e0d4dc8294b0a7cd3",
+      "bytes": 1500
+    },
+    "prior-t_multiunit.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "prior-t_multiunit.stdout": {
+      "sha256": "a135f414a601944203031a38f2b8eb4428905ddd60006c75f11c51aeba8ef053",
+      "bytes": 1497
+    },
+    "prior-t_tf6_trigger_paraphrase.command.json": {
+      "sha256": "311987148341801ed63ebe6de537bf25aa9607788a871698e40a7eea51aff02c",
+      "bytes": 1526
+    },
+    "prior-t_tf6_trigger_paraphrase.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "prior-t_tf6_trigger_paraphrase.stdout": {
+      "sha256": "136d83ea82efee20adf01ed2ea6d6e2218f3b15482ca5540a0f15ec3837b755a",
+      "bytes": 2700
+    },
+    "prior_focus.py": {
+      "sha256": "338f75a80ce71eeb8b9d04439f030f039f6a151949bfe382593ad3cf524259b6",
+      "bytes": 3048
+    },
+    "product-controls.json": {
+      "sha256": "c33d821bb9cde39298b05e5b842d65faf86a3f7c3bdc3825cb908458d300ab50",
+      "bytes": 238607
+    },
+    "product-controls.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "product-controls.stdout": {
+      "sha256": "03a414cfc34e1de0bbfd7b868a7205722cff55601094848aed145cdb4d2ac6b7",
+      "bytes": 3574
+    },
+    "product_controls.py": {
+      "sha256": "fc5dd3b7695814f8af42cbd5fb869f2969df41b1dee00edae25cd923dda2226f",
+      "bytes": 3505
+    },
+    "r13-contracts.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "r13-contracts.stdout": {
+      "sha256": "3f44a50bdde75d77f9d1e1615ce83e8f5370b8d2964179359a3499fdc5eb3ec1",
+      "bytes": 180
+    },
+    "r14_approval.command.json": {
+      "sha256": "d5760ae72f9811882e3be697613e8b0872c10d69d91b2ad066f0dc82526067c4",
+      "bytes": 1912
+    },
+    "r14_approval.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "r14_approval.stdout": {
+      "sha256": "8b66f98e314dd6e80cb7bfa53d714ce9b8b41b0796ce1704c624403440d50b92",
+      "bytes": 1890
+    },
+    "r14_checkout_published.command.json": {
+      "sha256": "6893f62992e86fda2bdb41db6e83c60d7e51ae027d93927449b56f3d86b4c12c",
+      "bytes": 1932
+    },
+    "r14_checkout_published.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "r14_checkout_published.stdout": {
+      "sha256": "3a7eb437dd0ff6616448cb57a8bc884d4fc3a59d230b667900975a7614ab7392",
+      "bytes": 4020
+    },
+    "r14_money.command.json": {
+      "sha256": "6c9e6db5f25a4bfe7fe8650e43229944c629962e3b9eacfc4cb0763148901758",
+      "bytes": 1906
+    },
+    "r14_money.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "r14_money.stdout": {
+      "sha256": "a03f999dc11ebc2362ba089be63b07b278162afb4ee4f8d9a5a9d62e8c37f1b6",
+      "bytes": 8083
+    },
+    "r14_money_v15.command.json": {
+      "sha256": "55a3f8845ad1cdeba1cbf4787fdc493ecb35c8fe11faacf6c98ef819de88d87c",
+      "bytes": 2196
+    },
+    "r14_money_v15.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "r14_money_v15.stdout": {
+      "sha256": "f36a39b6ac98b00ce0259e70dc7067f203a2b1308a52ce8868acd9f32b835662",
+      "bytes": 3216
+    },
+    "r14_multiunit.command.json": {
+      "sha256": "bbb9040f6311af83da9b787d59bd83f73aa0949439e58a082f925a8effe80abc",
+      "bytes": 1914
+    },
+    "r14_multiunit.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "r14_multiunit.stdout": {
+      "sha256": "2afb74c91c93216fce213fcb3637d783dcaa9597093de4a359e928dcde044b0d",
+      "bytes": 15702
+    },
+    "r14_tf6_sweep.command.json": {
+      "sha256": "192a9acd67fe551d45f70db3cbf96f58d2045f141908bba56955f05fbb10f1e8",
+      "bytes": 1914
+    },
+    "r14_tf6_sweep.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "r14_tf6_sweep.stdout": {
+      "sha256": "fa9c1c67b1915d7704b1d178da50cd959402f91efb9cd39daeee65df19057ceb",
+      "bytes": 3086
+    },
+    "r14_trigger.command.json": {
+      "sha256": "a180473e3160a3b54b5f178e0b99ee9b807fb1ae2b01806445dc49cc111b31f7",
+      "bytes": 1910
+    },
+    "r14_trigger.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "r14_trigger.stdout": {
+      "sha256": "3f0c1aef815a2b7d4aec1de25ac4cff3024baac210e93f2ffb3be3d30c86dda8",
+      "bytes": 12336
+    },
+    "r14_wording.command.json": {
+      "sha256": "4982f8881fc2b033210dc47ded55360e705c3f0747c333175b8282b34776311c",
+      "bytes": 1909
+    },
+    "r14_wording.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "r14_wording.stdout": {
+      "sha256": "fd7d386ace08ab9ce695b2beab024f9ee9ddbc334071a53041523ea22c5a2543",
+      "bytes": 25587
+    },
+    "report.md": {
+      "sha256": "de6c4f09b8c538a0e0d2a4fcfb53296e3ea6ef98cb7d4f920b07d9a4d188da0d",
+      "bytes": 25852
+    },
+    "run_probe.py": {
+      "sha256": "01a60938b787c352344af0fd99e9b6d7431005f6ffa0ce81392f2b8f6be6b579",
+      "bytes": 4268
+    },
+    "seal.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "seal.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "seal_assessment.py": {
+      "sha256": "384c616c553242b1d455e583531262b0c36d752cac0a002bff9da6ea813acd08",
+      "bytes": 4589
+    }
+  }
+}

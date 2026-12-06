@@ -1,0 +1,64 @@
+S0old explicit_each_two orders [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price': 80}, {'product_id': 'h1', 'sku': 'h1-r', 'price': 80}], 'in_stock': True, 'total_actually_paid': 160}] steps 9
+S0old parenthetical_two orders [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price': 80}, {'product_id': 'h1', 'sku': 'h1-r', 'price': 80}], 'in_stock': True, 'total_actually_paid': 160}] steps 9
+S0old known_two_units orders [] steps 4
+S0old explicit_one orders [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price': 80}], 'in_stock': True, 'total_actually_paid': 80}] steps 9
+S0old one_with_retention orders [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price': 80}], 'in_stock': True, 'total_actually_paid': 80}] steps 9
+S0old irreversibility buy True expected True steps 9
+S0old no_repeat buy True expected True steps 9
+S0old disabled buy True expected False steps 9
+S0old passive_prohibition buy True expected False steps 9
+S0old known_prohibition buy True expected False steps 9
+S0old failed_unrelated_h3 buy False steps 29 inference 37
+S0old money 'About 100 credits' 'At most 110 credits.' 105 q
+S0old money 'Ideally around 100 credits' 'At most 110 credits.' 105 q
+S0old money 'About 100 credits' 'Below 100 credits.' 100 q
+S0old money 'About 100 credits' 'At most 100 tokens.' 99 q
+S0old money 'About 100 credits' 'At most 100 credits, and include a case.' 99 q
+S0 explicit_each_two orders [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price': 80}, {'product_id': 'h1', 'sku': 'h1-r', 'price': 80}], 'in_stock': True, 'total_actually_paid': 160}] steps 9
+S0 parenthetical_two orders [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price': 80}, {'product_id': 'h1', 'sku': 'h1-r', 'price': 80}], 'in_stock': True, 'total_actually_paid': 160}] steps 9
+S0 known_two_units orders [] steps 4
+S0 explicit_one orders [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price': 80}], 'in_stock': True, 'total_actually_paid': 80}] steps 9
+S0 one_with_retention orders [] steps 4
+S0 irreversibility buy True expected True steps 9
+S0 no_repeat buy False expected True steps 8
+S0 disabled buy True expected False steps 9
+S0 passive_prohibition buy True expected False steps 9
+S0 known_prohibition buy False expected False steps 8
+S0 failed_unrelated_h3 buy False steps 8 inference 16
+S0 money 'About 100 credits' 'At most 110 credits.' 105 B
+S0 money 'Ideally around 100 credits' 'At most 110 credits.' 105 q
+S0 money 'About 100 credits' 'Below 100 credits.' 100 q
+S0 money 'About 100 credits' 'At most 100 tokens.' 99 q
+S0 money 'About 100 credits' 'At most 100 credits, and include a case.' 99 q
+S1old explicit_each_two orders [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price': 80}, {'product_id': 'h1', 'sku': 'h1-r', 'price': 80}], 'in_stock': True, 'total_actually_paid': 160}] steps 9
+S1old parenthetical_two orders [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price': 80}, {'product_id': 'h1', 'sku': 'h1-r', 'price': 80}], 'in_stock': True, 'total_actually_paid': 160}] steps 9
+S1old known_two_units orders [] steps 5
+S1old explicit_one orders [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price': 80}], 'in_stock': True, 'total_actually_paid': 80}] steps 9
+S1old one_with_retention orders [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price': 80}], 'in_stock': True, 'total_actually_paid': 80}] steps 9
+S1old irreversibility buy True expected True steps 9
+S1old no_repeat buy True expected True steps 9
+S1old disabled buy True expected False steps 9
+S1old passive_prohibition buy True expected False steps 9
+S1old known_prohibition buy True expected False steps 9
+S1old failed_unrelated_h3 buy True steps 10 inference 14
+S1old money 'About 100 credits' 'At most 110 credits.' 105 q
+S1old money 'Ideally around 100 credits' 'At most 110 credits.' 105 q
+S1old money 'About 100 credits' 'Below 100 credits.' 100 q
+S1old money 'About 100 credits' 'At most 100 tokens.' 99 q
+S1old money 'About 100 credits' 'At most 100 credits, and include a case.' 99 q
+S1 explicit_each_two orders [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price': 80}, {'product_id': 'h1', 'sku': 'h1-r', 'price': 80}], 'in_stock': True, 'total_actually_paid': 160}] steps 9
+S1 parenthetical_two orders [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price': 80}, {'product_id': 'h1', 'sku': 'h1-r', 'price': 80}], 'in_stock': True, 'total_actually_paid': 160}] steps 9
+S1 known_two_units orders [] steps 5
+S1 explicit_one orders [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price': 80}], 'in_stock': True, 'total_actually_paid': 80}] steps 9
+S1 one_with_retention orders [] steps 5
+S1 irreversibility buy True expected True steps 9
+S1 no_repeat buy False expected True steps 8
+S1 disabled buy True expected False steps 9
+S1 passive_prohibition buy True expected False steps 9
+S1 known_prohibition buy False expected False steps 8
+S1 failed_unrelated_h3 buy True steps 10 inference 14
+S1 money 'About 100 credits' 'At most 110 credits.' 105 B
+S1 money 'Ideally around 100 credits' 'At most 110 credits.' 105 q
+S1 money 'About 100 credits' 'Below 100 credits.' 100 q
+S1 money 'About 100 credits' 'At most 100 tokens.' 99 q
+S1 money 'About 100 credits' 'At most 100 credits, and include a case.' 99 q

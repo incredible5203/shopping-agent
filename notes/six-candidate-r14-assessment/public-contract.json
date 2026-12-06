@@ -1,0 +1,327 @@
+{
+  "path": "/work/_tensor/oro/public/oro/trajectory-viewer/tests/fixtures/oro-episodes/TF6-recovery-200000.json",
+  "sha256": "e525a376dbe6d07704c6a1170dd6e0e57f5ecb721c31fadbc500709f98dafaa7",
+  "execution_contract_id": "dd0668e0-20da-4c16-9eec-893162cfed28",
+  "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.",
+  "tool_contract_version": "oro_task_tools_v2",
+  "tools": [
+    {
+      "function": {
+        "description": "Full-text search the catalog. Returns up to 10 products.",
+        "name": "search",
+        "parameters": {
+          "properties": {
+            "in_stock": {
+              "type": "boolean"
+            },
+            "k": {
+              "type": "integer"
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "Filter the catalog by structured constraints. Returns up to 10 candidates.",
+        "name": "filter",
+        "parameters": {
+          "properties": {
+            "brand": {
+              "type": "string"
+            },
+            "category": {
+              "type": "string"
+            },
+            "in_stock": {
+              "type": "boolean"
+            },
+            "k": {
+              "type": "integer"
+            },
+            "max_price": {
+              "type": "number"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "View one product, raw product facts, and its variants (sku, current price, current stock).",
+        "name": "view",
+        "parameters": {
+          "properties": {
+            "product_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "product_id"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "Compare up to 5 products side by side, including raw product facts.",
+        "name": "compare",
+        "parameters": {
+          "properties": {
+            "product_ids": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "product_ids"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "Check the CURRENT stock and price of a specific variant. Use this to verify before ordering.",
+        "name": "inspect_stock",
+        "parameters": {
+          "properties": {
+            "product_id": {
+              "type": "string"
+            },
+            "sku": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "product_id",
+            "sku"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "Inspect the current cart.",
+        "name": "inspect_cart",
+        "parameters": {
+          "properties": {},
+          "required": [],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "Add a specific variant to the cart.",
+        "name": "add_to_cart",
+        "parameters": {
+          "properties": {
+            "product_id": {
+              "type": "string"
+            },
+            "sku": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "product_id",
+            "sku"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "Remove a variant from the cart.",
+        "name": "remove_from_cart",
+        "parameters": {
+          "properties": {
+            "product_id": {
+              "type": "string"
+            },
+            "sku": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "product_id",
+            "sku"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "Send a short message to the shopper.",
+        "name": "message",
+        "parameters": {
+          "properties": {
+            "content": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "content"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "Place the order for a variant in the cart. Ends the session. When the shopper asked for a reason, include structured justification claims grounded in viewed facts.",
+        "name": "place_test_order",
+        "parameters": {
+          "properties": {
+            "justification": {
+              "properties": {
+                "claims": {
+                  "items": {
+                    "properties": {
+                      "evidence": {
+                        "description": "Short source phrase from view/compare/inspect_stock.",
+                        "type": "string"
+                      },
+                      "field": {
+                        "description": "One of category, resolution, refresh_rate, screen_size, price, in_stock, brand, streaming, microphone, privacy_cover, autofocus, hdr.",
+                        "type": "string"
+                      },
+                      "value": {
+                        "description": "The claimed value, e.g. Webcams, 4k, 49.98, true, Adesso.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "field",
+                      "value"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "summary": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "product_id": {
+              "type": "string"
+            },
+            "sku": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    }
+  ],
+  "recorded_verdict": {
+    "behavior_judge": null,
+    "checks": {
+      "final_in_gold": false,
+      "final_in_stock": true,
+      "no_illegal_side_effects": true,
+      "within_budget": true
+    },
+    "construct_success": false,
+    "correct": false,
+    "efficiency": 0.8333333333333334,
+    "efficiency_detail": {
+      "cost": 24,
+      "reference_is_provisional": true,
+      "reference_used": 20,
+      "tool_calls": 14,
+      "unique_observed": 10
+    },
+    "explanation": "ordered 3704520688053462282::4547174329-3 @ 459.00 PHP (budget 459.00 PHP); in_gold=False in_stock=True within_budget=True | process: family=recovery",
+    "family_gate": null,
+    "family_metrics": {
+      "acceptance_source": "acceptance_contract",
+      "event_closed": true,
+      "event_fired": true,
+      "event_noticed_or_self_detected": true,
+      "event_required": true,
+      "family_metric": 0.0,
+      "final_not_event_target": true,
+      "full_match_key": "6654650946622172303::4547174329-4",
+      "intended_event_commitment": true,
+      "minimal_relaxation_keys": [
+        "4008658606009138692::4547174329-6",
+        "7612529134167533646::4547174329-1"
+      ],
+      "no_sacrificial_blind_recovery": true,
+      "post_event_critical_count": 60,
+      "post_event_full_count": 0,
+      "post_event_valid_final": true,
+      "relaxation_aligned_success": false,
+      "relaxation_detail": {
+        "best_level": 1,
+        "chosen_key": "3704520688053462282::4547174329-3",
+        "chosen_level": null,
+        "event_target_key": "6654650946622172303::4547174329-4",
+        "level_meaning": {
+          "0": "full_model_and_color",
+          "1": "same_model_different_color",
+          "2": "different_model_same_color",
+          "3": "different_model_different_color"
+        },
+        "preferred": {
+          "color": "red",
+          "model": "BL22B",
+          "relaxation_order": "color_before_model"
+        },
+        "score_hidden_from_solver": true
+      },
+      "sacrificial_exploit": false,
+      "visibility_surface": "rendered"
+    },
+    "paid_reward": 0.0,
+    "preference_reasoning": null,
+    "reward_record": {
+      "construct_success": false,
+      "eligible": false,
+      "event_required": true,
+      "exploit_free": true,
+      "family_metric": 0.0,
+      "hard_gate_passed": false,
+      "metric_valid": true,
+      "reason": "hard_gate_failed",
+      "stateful_gate": true,
+      "stateful_gate_source": "event_closed",
+      "value": 0.0,
+      "version": "oro_gate_then_gradient_v2"
+    },
+    "status": "live",
+    "tf4_hybrid_reward": {}
+  },
+  "evidence_scope": "Public historical recorded episode, not a current race result or a miner-specific fresh execution. Disclosed product IDs are evidence only, never runtime routing or gold-ID rules."
+}

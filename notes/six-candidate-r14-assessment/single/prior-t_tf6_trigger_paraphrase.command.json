@@ -1,0 +1,20 @@
+{
+  "probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-single/probes/t_tf6_trigger_paraphrase.py",
+  "probe_sha256": "3b5327c79877fdc02577152fd8b9b41bb5e629da9fe54c1fb1a9406f9c15b2b8",
+  "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python notes/six-candidate-r14-assessment/single/prior_focus.py t_tf6_trigger_paraphrase",
+  "historical": {},
+  "source_artifact_before": {
+    "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+    "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+    "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+    "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+  },
+  "source_artifact_after": {
+    "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+    "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+    "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+    "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+  },
+  "stable": true,
+  "adapter": "Only prior-agent loading is replaced by immutable Git objects in a temporary namespace."
+}

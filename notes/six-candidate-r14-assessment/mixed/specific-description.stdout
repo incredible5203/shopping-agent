@@ -1,0 +1,292 @@
+{
+  "command": [
+    "/root/.pyenv/versions/3.12.15/bin/python",
+    "notes/six-candidate-r14-assessment/mixed/specific_description.py"
+  ],
+  "helper_sha256": "325543f4ae2bf7b0d1ede8050cb0d016fe6b17a873be4d5c98f3d5ef17d7a493",
+  "environment": {
+    "ORO_PARITY_ARTIFACTS": "0",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/tmp/oro-private-test-deps"
+  },
+  "source_before": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+  "source_after": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+  "stable": true,
+  "records": [
+    {
+      "version": "v16",
+      "source_sha256": "711fca10c26c583831dc15fdfdb254d5d6fabaffd1fc2f9239f3931f2eac0f1f",
+      "description": "Add the given variant to the cart. Each call adds one unit.",
+      "bought": [
+        {
+          "product_id": "h1",
+          "sku": "h1-r",
+          "price": 459,
+          "currency": "PHP"
+        }
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "BL22B headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "h1"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "h2"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "h3"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Is BL22B headphones red (h1, SKU h1-r) itself your requested headphones? Yes/no."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no."
+          }
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "h1",
+            "sku": "h1-r"
+          }
+        },
+        {
+          "name": "place_test_order",
+          "args": {
+            "product_id": "h1",
+            "sku": "h1-r"
+          }
+        }
+      ]
+    },
+    {
+      "version": "v16",
+      "source_sha256": "711fca10c26c583831dc15fdfdb254d5d6fabaffd1fc2f9239f3931f2eac0f1f",
+      "description": "Add a single variant to the cart. Each call adds one unit.",
+      "bought": [
+        {
+          "product_id": "h1",
+          "sku": "h1-r",
+          "price": 459,
+          "currency": "PHP"
+        }
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "BL22B headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "h1"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "h2"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "h3"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Is BL22B headphones red (h1, SKU h1-r) itself your requested headphones? Yes/no."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no."
+          }
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "h1",
+            "sku": "h1-r"
+          }
+        },
+        {
+          "name": "place_test_order",
+          "args": {
+            "product_id": "h1",
+            "sku": "h1-r"
+          }
+        }
+      ]
+    },
+    {
+      "version": "new",
+      "source_sha256": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+      "description": "Add the given variant to the cart. Each call adds one unit.",
+      "bought": [],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "BL22B headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "h1"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "h2"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "h3"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Is BL22B headphones red (h1, SKU h1-r) itself your requested headphones? Yes/no."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "For the requested item, do you have a requirement for model? Please give the value or limit, or say you have no preference."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference."
+          }
+        }
+      ]
+    },
+    {
+      "version": "new",
+      "source_sha256": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+      "description": "Add a single variant to the cart. Each call adds one unit.",
+      "bought": [
+        {
+          "product_id": "h1",
+          "sku": "h1-r",
+          "price": 459,
+          "currency": "PHP"
+        }
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "BL22B headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "h1"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "h2"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "h3"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Is BL22B headphones red (h1, SKU h1-r) itself your requested headphones? Yes/no."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no."
+          }
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "h1",
+            "sku": "h1-r"
+          }
+        },
+        {
+          "name": "place_test_order",
+          "args": {
+            "product_id": "h1",
+            "sku": "h1-r"
+          }
+        }
+      ]
+    }
+  ]
+}

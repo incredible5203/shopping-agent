@@ -1,0 +1,13 @@
+{"probe": "/work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r14-5963aa9/review-multi/p15_m1_event_scope.py", "probe_sha256": "b9c439686f3e7f97e5a8aa369b98574a679730f6a3d5b9ad2fcb380686980c3c", "flags": ["--old"], "targets": {"M0v17": {"sha256": "8367b69d5cc292bbefe4d9969a1592961f73e2e37faaff27dd6cbe6e53832111", "bytes": 378568}, "M0v16": {"sha256": "60e484931dc7daae13eb1dd5e49a12f28064d46a8e0fdb059df2e271a070bf69", "bytes": 358657}, "M1v15": {"sha256": "332806a804b8120ac202a9af1f5d3c5a138549fb944ee76f4e0936b0224e7e72", "bytes": 296009}, "M1v14": {"sha256": "32bfd4687b6d29f057637d59e474afcd68f79bac5bca0709780c1325181845cc", "bytes": 274181}}}
+M0v17  change=20    views=['a', 'b', 'a'] event_at_call=3 final={'a': (20, True), 'b': (40, True)} -> ok       buys=['a'] env=5 stop=[] err=None
+M0v17  change=50    views=['a', 'b', 'a', 'b'] event_at_call=3 final={'a': (50, True), 'b': (40, True)} -> ok       buys=['b'] env=6 stop=[] err=None
+M0v17  change=None  views=['a', 'b', 'a', 'b'] event_at_call=3 final={'a': (30, False), 'b': (40, True)} -> ok       buys=['b'] env=6 stop=[] err=None
+M0v16  change=20    views=['a', 'b', 'a'] event_at_call=3 final={'a': (20, True), 'b': (40, True)} -> ok       buys=['a'] env=5 stop=[] err=None
+M0v16  change=50    views=['a', 'b', 'a', 'b'] event_at_call=3 final={'a': (50, True), 'b': (40, True)} -> ok       buys=['b'] env=6 stop=[] err=None
+M0v16  change=None  views=['a', 'b', 'a', 'b'] event_at_call=3 final={'a': (30, False), 'b': (40, True)} -> ok       buys=['b'] env=6 stop=[] err=None
+M1v15  change=20    views=['a', 'b', 'a'] event_at_call=3 final={'a': (20, True), 'b': (40, True)} -> ok       buys=['a'] env=5 stop=[] err=None
+M1v15  change=50    views=['a', 'b', 'a', 'b'] event_at_call=3 final={'a': (50, True), 'b': (40, True)} -> ok       buys=['b'] env=6 stop=[] err=None
+M1v15  change=None  views=['a', 'b', 'a', 'b'] event_at_call=3 final={'a': (30, False), 'b': (40, True)} -> ok       buys=['b'] env=6 stop=[] err=None
+M1v14  change=20    views=['a', 'b', 'a', 'b', 'a'] event_at_call=3 final={'a': (20, True), 'b': (40, True)} -> ok       buys=['a'] env=7 stop=[] err=None
+M1v14  change=50    views=['a', 'b', 'a', 'b'] event_at_call=3 final={'a': (50, True), 'b': (40, True)} -> ok       buys=['b'] env=6 stop=[] err=None
+M1v14  change=None  views=['a', 'b', 'a', 'b'] event_at_call=3 final={'a': (30, False), 'b': (40, True)} -> ok       buys=['b'] env=6 stop=[] err=None

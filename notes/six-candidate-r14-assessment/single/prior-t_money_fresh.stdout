@@ -1,0 +1,50 @@
+responses:
+  r0 = 'At most 100 credits.'
+  r1 = 'Max 100 credits.'
+  r2 = '100 credits at most, please.'
+  r3 = 'Nothing above 100 credits.'
+  r4 = 'My ceiling is 100 credits.'
+  r5 = 'The cap is 100 credits.'
+  r6 = '100 credits, no more.'
+  r7 = 'Yes, at most 100 credits.'
+  r8 = 'At most 100 credits. Thank you so much!'
+  r9 = 'Up to 100 credits, inclusive.'
+===== S0p (price 100)
+  B q B q q q q B q q   100 credits is my limit
+  B q B q q q q B q q   My budget is around 100 credits
+  B q B q q q q B q q   I can spend about 100 credits
+  B q B q q q q B q q   Approximately 100 credits total
+  B q B q q q q B q q   I have roughly 100 credits to spend
+  B q B q q q q B q q   Spend about 100 credits
+  B q B q q q q B q q   My ceiling is about 100 credits
+  B q B q q q q B q q   Keep the price around 100 credits
+===== S0 (price 100)
+  B B B q B B q B B q   100 credits is my limit
+  B B B q B B q B B q   My budget is around 100 credits
+  B B B q B B q B B q   I can spend about 100 credits
+  B B B q B B q B B q   Approximately 100 credits total
+  B B B q B B q B B q   I have roughly 100 credits to spend
+  B B B q B B q B B q   Spend about 100 credits
+  B B B q B B q B B q   My ceiling is about 100 credits
+  B B B q B B q B B q   Keep the price around 100 credits
+===== S1p (price 100)
+  B q B q q q q B q q   100 credits is my limit
+  B q B q q q q B q q   My budget is around 100 credits
+  B q B q q q q B q q   I can spend about 100 credits
+  B q B q q q q B q q   Approximately 100 credits total
+  B q B q q q q B q q   I have roughly 100 credits to spend
+  B q B q q q q B q q   Spend about 100 credits
+  B q B q q q q B q q   My ceiling is about 100 credits
+  B q B q q q q B q q   Keep the price around 100 credits
+===== S1 (price 100)
+  B B B q B B q B B q   100 credits is my limit
+  B B B q B B q B B q   My budget is around 100 credits
+  B B B q B B q B B q   I can spend about 100 credits
+  B B B q B B q B B q   Approximately 100 credits total
+  B B B q B B q B B q   I have roughly 100 credits to spend
+  B B B q B B q B B q   Spend about 100 credits
+  B B B q B B q B B q   My ceiling is about 100 credits
+  B B B q B B q B B q   Keep the price around 100 credits
+===== safety twins (price 101 / lower-bound / wrong unit) on v16/v14
+  S0 [('100 credits is my limi', 'My limit is 101 credits.', 101, 'q'), ('I can spend about 100 ', 'At most 120 credits.', 110, 'B'), ('My budget is around 10', 'At least 100 credits.', 99, 'q'), ('My budget is around 10', 'Max 100 tokens.', 100, 'q'), ('100 credits is my limi', 'Yes, at most 100 credits.', 101, 'q'), ('My budget is around 10', '100 credits, no more.', 101, 'q')]
+  S1 [('100 credits is my limi', 'My limit is 101 credits.', 101, 'q'), ('I can spend about 100 ', 'At most 120 credits.', 110, 'B'), ('My budget is around 10', 'At least 100 credits.', 99, 'q'), ('My budget is around 10', 'Max 100 tokens.', 100, 'q'), ('100 credits is my limi', 'Yes, at most 100 credits.', 101, 'q'), ('My budget is around 10', '100 credits, no more.', 101, 'q')]

@@ -1,0 +1,60 @@
+{
+  "head_before": "89fe97d2c1fe6b1775e4195861ca67e123fc4d6a",
+  "head_after": "89fe97d2c1fe6b1775e4195861ca67e123fc4d6a",
+  "reviewed_delivery": "5963aa96f9d0cbae403afd515328bdd2a075d564",
+  "tracked_file_count_checked": 12010,
+  "changed_originals": [],
+  "missing_originals": [],
+  "all_originals_unchanged": true,
+  "sources_and_artifacts": {
+    "implementations/mixed_adaptive/agent.py": {
+      "sha256": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+      "bytes": 532194
+    },
+    "implementations/mixed_adaptive/alternate.py": {
+      "sha256": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750",
+      "bytes": 274585
+    },
+    "miners/03_mixed_adaptive/agent.py": {
+      "sha256": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+      "bytes": 532194
+    },
+    "miners/03_mixed_adaptive/agent_v1.py": {
+      "sha256": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750",
+      "bytes": 274585
+    }
+  },
+  "source_artifact_equality": true,
+  "reviewed_policy_and_niche_AST": [
+    {
+      "path": "implementations/mixed_adaptive/agent.py",
+      "current": {
+        "InferenceModelPolicy": "fa8347835f564f6b16f2a3a5ddc2655ebe9c640a617d6310af4f1dd9011161f8",
+        "schedule_observed_question": "b8052ed8a4b82c59f31da772259d4ab260311bd98cca41153cf5a8d0655dc07b"
+      },
+      "reviewed_delivery": {
+        "InferenceModelPolicy": "fa8347835f564f6b16f2a3a5ddc2655ebe9c640a617d6310af4f1dd9011161f8",
+        "schedule_observed_question": "b8052ed8a4b82c59f31da772259d4ab260311bd98cca41153cf5a8d0655dc07b"
+      },
+      "equal": true
+    },
+    {
+      "path": "implementations/mixed_adaptive/alternate.py",
+      "current": {
+        "InferenceModelPolicy": "ef25d998260a1fac2329de825b2d7b45137722fd5d84d2ea3d5b8ae13421a9cf",
+        "progress": "0d0adb233cfb5a7213f6e56b2aa33b8ec67fc23aa440a9c03fc0b1e9c1ccbfe8",
+        "choose_action": "fbc36b1b973c855999ca05a0e6c13e920495965e36b4b8968d9be78c2bf43ff0"
+      },
+      "reviewed_delivery": {
+        "InferenceModelPolicy": "ef25d998260a1fac2329de825b2d7b45137722fd5d84d2ea3d5b8ae13421a9cf",
+        "progress": "0d0adb233cfb5a7213f6e56b2aa33b8ec67fc23aa440a9c03fc0b1e9c1ccbfe8",
+        "choose_action": "fbc36b1b973c855999ca05a0e6c13e920495965e36b4b8968d9be78c2bf43ff0"
+      },
+      "equal": true
+    }
+  ],
+  "broken_report_links": [
+    "commands.json"
+  ],
+  "scope": "New assessment outputs only; no miner/test/build/config/review/probe edits."
+}

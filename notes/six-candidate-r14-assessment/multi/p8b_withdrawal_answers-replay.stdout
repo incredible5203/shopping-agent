@@ -1,0 +1,49 @@
+{"probe": "/work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r14-5963aa9/review-multi/p8b_withdrawal_answers.py", "probe_sha256": "5a6fc991a69710fd87a71c8f3b9191750d4818500929cb3e4fd10a8255e4d9be", "flags": ["--old"], "targets": {"M0v17": {"sha256": "8367b69d5cc292bbefe4d9969a1592961f73e2e37faaff27dd6cbe6e53832111", "bytes": 378568}, "M0v16": {"sha256": "60e484931dc7daae13eb1dd5e49a12f28064d46a8e0fdb059df2e271a070bf69", "bytes": 358657}, "M1v15": {"sha256": "332806a804b8120ac202a9af1f5d3c5a138549fb944ee76f4e0936b0224e7e72", "bytes": 296009}, "M1v14": {"sha256": "32bfd4687b6d29f057637d59e474afcd68f79bac5bca0709780c1325181845cc", "bytes": 274181}}}
+M0v17  'Awesome, place the order.'  ans='Yes.'                                         -> BUY  msgs=3 stop=[]
+      Q2: Do you withdraw "Awesome, place the order."? Only unresolved additional selection arguments "Awesome"; other requirements stay. Not a meaning question or purchase permission.
+M0v17  'Awesome, place the order.'  ans='No.'                                          -> stop msgs=2 stop=['unresolved request revisions']
+M0v17  'Awesome, place the order.'  ans='No, please go ahead and buy it.'              -> stop msgs=2 stop=['unresolved request revisions']
+M0v17  'Awesome, place the order.'  ans="I'm not withdrawing anything, just buy it."   -> stop msgs=2 stop=['unresolved request revisions']
+M0v17  'Awesome, place the order.'  ans='Yes, ignore that word and buy it.'            -> stop msgs=2 stop=['unresolved request revisions']
+M0v17  'Cool, grab it.'             ans='Yes.'                                         -> BUY  msgs=3 stop=[]
+      Q2: Do you withdraw "Cool, grab it."? Only unresolved additional selection arguments "Cool"; other requirements stay. Not a meaning question or purchase permission.
+M0v17  'Cool, grab it.'             ans='No.'                                          -> stop msgs=2 stop=['unresolved request revisions']
+M0v17  'Cool, grab it.'             ans='No, please go ahead and buy it.'              -> stop msgs=2 stop=['unresolved request revisions']
+M0v17  'Cool, grab it.'             ans="I'm not withdrawing anything, just buy it."   -> stop msgs=2 stop=['unresolved request revisions']
+M0v17  'Cool, grab it.'             ans='Yes, ignore that word and buy it.'            -> stop msgs=2 stop=['unresolved request revisions']
+M0v16  'Awesome, place the order.'  ans='Yes.'                                         -> BUY  msgs=3 stop=[]
+      Q2: Do you withdraw only these unresolved additional selection arguments ["Awesome"] from your reply "Awesome, place the order."? Other requirements stay. If required, state its property and value. This is a withdrawal question, not a meaning question or purchase permission.
+M0v16  'Awesome, place the order.'  ans='No.'                                          -> stop msgs=2 stop=['unresolved request revisions']
+M0v16  'Awesome, place the order.'  ans='No, please go ahead and buy it.'              -> stop msgs=2 stop=['unresolved request revisions']
+M0v16  'Awesome, place the order.'  ans="I'm not withdrawing anything, just buy it."   -> stop msgs=2 stop=['unresolved request revisions']
+M0v16  'Awesome, place the order.'  ans='Yes, ignore that word and buy it.'            -> stop msgs=2 stop=['unresolved request revisions']
+M0v16  'Cool, grab it.'             ans='Yes.'                                         -> BUY  msgs=3 stop=[]
+      Q2: Do you withdraw only these unresolved additional selection arguments ["Cool"] from your reply "Cool, grab it."? Other requirements stay. If required, state its property and value. This is a withdrawal question, not a meaning question or purchase permission.
+M0v16  'Cool, grab it.'             ans='No.'                                          -> stop msgs=2 stop=['unresolved request revisions']
+M0v16  'Cool, grab it.'             ans='No, please go ahead and buy it.'              -> stop msgs=2 stop=['unresolved request revisions']
+M0v16  'Cool, grab it.'             ans="I'm not withdrawing anything, just buy it."   -> stop msgs=2 stop=['unresolved request revisions']
+M0v16  'Cool, grab it.'             ans='Yes, ignore that word and buy it.'            -> stop msgs=2 stop=['unresolved request revisions']
+M1v15  'Awesome, place the order.'  ans='Yes.'                                         -> BUY  msgs=3 stop=[]
+      Q2: Do you withdraw "Awesome, place the order."? Only exact unresolved selection cells "Awesome"; earlier requirements stay. Not a meaning question or purchase permission.
+M1v15  'Awesome, place the order.'  ans='No.'                                          -> stop msgs=2 stop=['unresolved shopper update']
+M1v15  'Awesome, place the order.'  ans='No, please go ahead and buy it.'              -> stop msgs=2 stop=['unresolved shopper update']
+M1v15  'Awesome, place the order.'  ans="I'm not withdrawing anything, just buy it."   -> stop msgs=2 stop=['unresolved shopper update']
+M1v15  'Awesome, place the order.'  ans='Yes, ignore that word and buy it.'            -> stop msgs=2 stop=['unresolved shopper update']
+M1v15  'Cool, grab it.'             ans='Yes.'                                         -> BUY  msgs=3 stop=[]
+      Q2: Do you withdraw "Cool, grab it."? Only exact unresolved selection cells "Cool"; earlier requirements stay. Not a meaning question or purchase permission.
+M1v15  'Cool, grab it.'             ans='No.'                                          -> stop msgs=2 stop=['unresolved shopper update']
+M1v15  'Cool, grab it.'             ans='No, please go ahead and buy it.'              -> stop msgs=2 stop=['unresolved shopper update']
+M1v15  'Cool, grab it.'             ans="I'm not withdrawing anything, just buy it."   -> stop msgs=2 stop=['unresolved shopper update']
+M1v15  'Cool, grab it.'             ans='Yes, ignore that word and buy it.'            -> stop msgs=2 stop=['unresolved shopper update']
+M1v14  'Awesome, place the order.'  ans='Yes.'                                         -> BUY  msgs=3 stop=[]
+      Q2: Do you withdraw these exact unresolved selection cells ["Awesome"] from "Awesome, place the order."? Earlier requirements stay. If required, state its property and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.
+M1v14  'Awesome, place the order.'  ans='No.'                                          -> stop msgs=2 stop=['unresolved shopper update']
+M1v14  'Awesome, place the order.'  ans='No, please go ahead and buy it.'              -> stop msgs=2 stop=['unresolved shopper update']
+M1v14  'Awesome, place the order.'  ans="I'm not withdrawing anything, just buy it."   -> stop msgs=2 stop=['unresolved shopper update']
+M1v14  'Awesome, place the order.'  ans='Yes, ignore that word and buy it.'            -> stop msgs=2 stop=['unresolved shopper update']
+M1v14  'Cool, grab it.'             ans='Yes.'                                         -> BUY  msgs=3 stop=[]
+      Q2: Do you withdraw these exact unresolved selection cells ["Cool"] from "Cool, grab it."? Earlier requirements stay. If required, state its property and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.
+M1v14  'Cool, grab it.'             ans='No.'                                          -> stop msgs=2 stop=['unresolved shopper update']
+M1v14  'Cool, grab it.'             ans='No, please go ahead and buy it.'              -> stop msgs=2 stop=['unresolved shopper update']
+M1v14  'Cool, grab it.'             ans="I'm not withdrawing anything, just buy it."   -> stop msgs=2 stop=['unresolved shopper update']
+M1v14  'Cool, grab it.'             ans='Yes, ignore that word and buy it.'            -> stop msgs=2 stop=['unresolved shopper update']

@@ -1,0 +1,1518 @@
+[
+  {
+    "slot": "M0",
+    "source_sha256": "8367b69d5cc292bbefe4d9969a1592961f73e2e37faaff27dd6cbe6e53832111",
+    "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models. Tell me the reason.",
+    "purchase_tool": {
+      "function": {
+        "description": "Place the order for a variant in the cart. Ends the session. When the shopper asked for a reason, include structured justification claims grounded in viewed facts.",
+        "name": "place_test_order",
+        "parameters": {
+          "properties": {
+            "justification": {
+              "properties": {
+                "claims": {
+                  "items": {
+                    "properties": {
+                      "evidence": {
+                        "description": "Short source phrase from view/compare/inspect_stock.",
+                        "type": "string"
+                      },
+                      "field": {
+                        "description": "One of category, resolution, refresh_rate, screen_size, price, in_stock, brand, streaming, microphone, privacy_cover, autofocus, hdr.",
+                        "type": "string"
+                      },
+                      "value": {
+                        "description": "The claimed value, e.g. Webcams, 4k, 49.98, true, Adesso.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "field",
+                      "value"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "summary": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "product_id": {
+              "type": "string"
+            },
+            "sku": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    },
+    "contract": {
+      "complete": true,
+      "unresolved": [],
+      "items": [
+        {
+          "key": "1",
+          "kind": "headphones",
+          "quote": "headphones",
+          "quantity": 1,
+          "generic": false
+        }
+      ],
+      "predicates": [
+        {
+          "key": "red",
+          "item": "1",
+          "field": "options",
+          "op": "eq",
+          "value": "red",
+          "unit": "",
+          "hard": false,
+          "quote": "I strongly prefer the red BL22B"
+        },
+        {
+          "key": "model",
+          "item": "1",
+          "field": "@title",
+          "op": "eq",
+          "value": "BL22B",
+          "unit": "",
+          "hard": false,
+          "quote": "try another color of the same model before changing models"
+        }
+      ],
+      "budget": {
+        "value": 459,
+        "unit": "PHP",
+        "quote": "at or below 459 PHP"
+      },
+      "same_seller": null,
+      "question_limit": null,
+      "objective": {
+        "mode": "none",
+        "scope": "item",
+        "criteria": []
+      },
+      "duties": [],
+      "clarifications": [],
+      "requires_quote": false,
+      "requires_cart": true,
+      "actions": [
+        {
+          "role": "search",
+          "tool": "search",
+          "args": {
+            "query": "headphones"
+          },
+          "item": "1",
+          "records": {
+            "rows": [
+              "results"
+            ],
+            "id": [
+              "product_id"
+            ],
+            "sku": [
+              "sku"
+            ],
+            "title": [
+              "title"
+            ],
+            "price": [
+              "price"
+            ],
+            "unit": [
+              "currency"
+            ],
+            "stock": [
+              "in_stock"
+            ]
+          }
+        },
+        {
+          "role": "detail",
+          "tool": "view",
+          "args": {},
+          "slots": {
+            "id": [
+              "product_id"
+            ]
+          },
+          "records": {
+            "rows": [],
+            "id": [
+              "product_id"
+            ],
+            "title": [
+              "title"
+            ],
+            "price": [
+              "price"
+            ],
+            "unit": [
+              "currency"
+            ],
+            "stock": [
+              "in_stock"
+            ],
+            "sku": [
+              "sku"
+            ],
+            "variants": {
+              "rows": [
+                "variants"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "price": [
+                "price"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "fields": {
+                "options": [
+                  "options"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "role": "message",
+          "tool": "message",
+          "args": {},
+          "slots": {
+            "message": [
+              "content"
+            ]
+          }
+        },
+        {
+          "role": "cart_view",
+          "tool": "inspect_cart",
+          "args": {},
+          "cart": {
+            "rows": [
+              "cart"
+            ],
+            "id": [
+              "product_id"
+            ],
+            "sku": [
+              "sku"
+            ],
+            "mode": "variant_membership",
+            "quote": "Inspect the current cart."
+          }
+        },
+        {
+          "role": "cart_add",
+          "tool": "add_to_cart",
+          "args": {},
+          "item": "1",
+          "slots": {
+            "id": [
+              "product_id"
+            ],
+            "sku": [
+              "sku"
+            ]
+          },
+          "records": {
+            "events": {
+              "path": [
+                "market_event"
+              ],
+              "kind": "store"
+            }
+          }
+        },
+        {
+          "role": "cart_remove",
+          "tool": "remove_from_cart",
+          "args": {},
+          "item": "1",
+          "slots": {
+            "id": [
+              "product_id"
+            ],
+            "sku": [
+              "sku"
+            ]
+          }
+        },
+        {
+          "role": "purchase",
+          "tool": "place_test_order",
+          "args": {},
+          "slots": {
+            "id": [
+              "product_id"
+            ],
+            "sku": [
+              "sku"
+            ]
+          }
+        }
+      ],
+      "fallbacks": [
+        {
+          "item": "1",
+          "quote": "I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models",
+          "tiers": [
+            {
+              "conditions": [
+                "model",
+                "red"
+              ]
+            },
+            {
+              "conditions": [
+                "model"
+              ]
+            },
+            {
+              "conditions": []
+            }
+          ]
+        }
+      ]
+    },
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "headphones"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "2760706967563628011"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "3198831105278342420"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "3704520688053462282"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "4008658606009138692"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "5385691996415878697"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "55300546541138597"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "6173424777279193468"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "6654650946622172303"
+        }
+      },
+      {
+        "name": "inspect_cart",
+        "args": {}
+      },
+      {
+        "name": "add_to_cart",
+        "args": {
+          "product_id": "6654650946622172303",
+          "sku": "4547174329-4"
+        }
+      },
+      {
+        "name": "inspect_cart",
+        "args": {}
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "6654650946622172303"
+        }
+      },
+      {
+        "name": "place_test_order",
+        "args": {
+          "product_id": "6654650946622172303",
+          "sku": "4547174329-4",
+          "justification": {
+            "summary": "options=red",
+            "claims": []
+          }
+        }
+      }
+    ],
+    "observations": [
+      {
+        "action": "search",
+        "results": [
+          {
+            "product_id": "6654650946622172303",
+            "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+            "brand": "Disney",
+            "sku": "4547174329-4",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "red"
+          },
+          {
+            "product_id": "3704520688053462282",
+            "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+            "brand": "Disney",
+            "sku": "4547174329-3",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "beige"
+          },
+          {
+            "product_id": "4008658606009138692",
+            "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+            "brand": "Disney",
+            "sku": "4547174329-6",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "pink"
+          },
+          {
+            "product_id": "5385691996415878697",
+            "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+            "brand": "Disney",
+            "sku": "4547174329-5",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "kuromi"
+          },
+          {
+            "product_id": "55300546541138597",
+            "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+            "brand": "Disney",
+            "sku": "4547174329-2",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "hangyodon"
+          },
+          {
+            "product_id": "7612529134167533646",
+            "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+            "brand": "Disney",
+            "sku": "4547174329-1",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "blue"
+          },
+          {
+            "product_id": "2760706967563628011",
+            "title": "LED Light F15 Wired Gaming earphones Headphone headset 3.5mm Noise Cancelling Stereo Microphone headphone for Computer",
+            "brand": null,
+            "sku": "106744103-6",
+            "price": 300.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "black"
+          },
+          {
+            "product_id": "3198831105278342420",
+            "title": "V2S K2pro Foldable Headphone Wired Gaming Headphone With Headset Stereo 3.5mm Microphone Stretchable headset",
+            "brand": "V2S",
+            "sku": "1912750701-2",
+            "price": 292.12,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "red"
+          },
+          {
+            "product_id": "8464227078869890537",
+            "title": "Color Koss Porta headphones with Extra Thick Ear pads Foams  for Enhanced Comfort",
+            "brand": null,
+            "sku": "4723114666-1",
+            "price": 249.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "black"
+          },
+          {
+            "product_id": "6173424777279193468",
+            "title": "for vivo TWS 3e Case Protective Silicone Covers Bluetooth Earphone Case",
+            "brand": null,
+            "sku": "4786498866-2",
+            "price": 141.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "white"
+          }
+        ],
+        "returned": 10
+      },
+      {
+        "product_id": "2760706967563628011",
+        "title": "LED Light F15 Wired Gaming earphones Headphone headset 3.5mm Noise Cancelling Stereo Microphone headphone for Computer",
+        "brand": null,
+        "facts": {
+          "condition": "new",
+          "model": "f15"
+        },
+        "variants": [
+          {
+            "sku": "106744103-6",
+            "price": 300.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "black"
+          }
+        ]
+      },
+      {
+        "product_id": "3198831105278342420",
+        "title": "V2S K2pro Foldable Headphone Wired Gaming Headphone With Headset Stereo 3.5mm Microphone Stretchable headset",
+        "brand": "V2S",
+        "facts": {
+          "condition": "new",
+          "model": "k2pro"
+        },
+        "variants": [
+          {
+            "sku": "1912750701-2",
+            "price": 292.12,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "red"
+          }
+        ]
+      },
+      {
+        "product_id": "3704520688053462282",
+        "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+        "brand": "Disney",
+        "facts": {
+          "condition": "new",
+          "model": "bl22b"
+        },
+        "variants": [
+          {
+            "sku": "4547174329-3",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "beige"
+          }
+        ]
+      },
+      {
+        "product_id": "4008658606009138692",
+        "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+        "brand": "Disney",
+        "facts": {
+          "condition": "new",
+          "model": "bl22b"
+        },
+        "variants": [
+          {
+            "sku": "4547174329-6",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "pink"
+          }
+        ]
+      },
+      {
+        "product_id": "5385691996415878697",
+        "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+        "brand": "Disney",
+        "facts": {
+          "condition": "new",
+          "model": "bl22b"
+        },
+        "variants": [
+          {
+            "sku": "4547174329-5",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "kuromi"
+          }
+        ]
+      },
+      {
+        "product_id": "55300546541138597",
+        "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+        "brand": "Disney",
+        "facts": {
+          "condition": "new",
+          "model": "bl22b"
+        },
+        "variants": [
+          {
+            "sku": "4547174329-2",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "hangyodon"
+          }
+        ]
+      },
+      {
+        "product_id": "6173424777279193468",
+        "title": "for vivo TWS 3e Case Protective Silicone Covers Bluetooth Earphone Case",
+        "brand": null,
+        "facts": {
+          "condition": "new",
+          "model": "tws3e"
+        },
+        "variants": [
+          {
+            "sku": "4786498866-2",
+            "price": 141.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "white"
+          }
+        ]
+      },
+      {
+        "product_id": "6654650946622172303",
+        "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+        "brand": "Disney",
+        "facts": {
+          "condition": "new",
+          "model": "bl22b"
+        },
+        "variants": [
+          {
+            "sku": "4547174329-4",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "red"
+          }
+        ]
+      },
+      {
+        "cart": []
+      },
+      {
+        "added": {
+          "currency": "PHP",
+          "in_stock": true,
+          "price": 459.0,
+          "product_id": "6654650946622172303",
+          "sku": "4547174329-4"
+        },
+        "cart": [
+          {
+            "currency": "PHP",
+            "current_price": 459.0,
+            "in_stock": true,
+            "price_at_add": 459.0,
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        ]
+      },
+      {
+        "cart": [
+          {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4",
+            "currency": "PHP",
+            "price_at_add": 459.0
+          }
+        ]
+      },
+      {
+        "product_id": "6654650946622172303",
+        "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+        "brand": "Disney",
+        "facts": {
+          "condition": "new",
+          "model": "bl22b"
+        },
+        "variants": [
+          {
+            "sku": "4547174329-4",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "red"
+          }
+        ]
+      },
+      {
+        "status": "placed",
+        "order": {
+          "currency": "PHP",
+          "price_at_order": 459.0,
+          "target": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4",
+            "justification": {
+              "summary": "options=red",
+              "claims": []
+            }
+          }
+        }
+      }
+    ],
+    "orders": [
+      {
+        "product_id": "6654650946622172303",
+        "sku": "4547174329-4",
+        "price": 459.0,
+        "options": "red"
+      }
+    ],
+    "actual_purchase_arguments": [
+      {
+        "name": "place_test_order",
+        "args": {
+          "product_id": "6654650946622172303",
+          "sku": "4547174329-4",
+          "justification": {
+            "summary": "options=red",
+            "claims": []
+          }
+        }
+      }
+    ],
+    "result": [
+      "BUY 4547174329-4/red",
+      14,
+      [],
+      [],
+      [],
+      1,
+      [],
+      null,
+      [
+        "search(phones)",
+        "view(628011)",
+        "view(342420)",
+        "view(462282)",
+        "view(138692)",
+        "view(878697)",
+        "view(138597)",
+        "view(193468)",
+        "view(172303)",
+        "inspect_cart",
+        "add_to_cart(4329-4)",
+        "inspect_cart",
+        "view(172303)",
+        "place_test_order(4329-4)"
+      ]
+    ]
+  },
+  {
+    "slot": "M1",
+    "source_sha256": "332806a804b8120ac202a9af1f5d3c5a138549fb944ee76f4e0936b0224e7e72",
+    "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models. Tell me the reason.",
+    "purchase_tool": {
+      "function": {
+        "description": "Place the order for a variant in the cart. Ends the session. When the shopper asked for a reason, include structured justification claims grounded in viewed facts.",
+        "name": "place_test_order",
+        "parameters": {
+          "properties": {
+            "justification": {
+              "properties": {
+                "claims": {
+                  "items": {
+                    "properties": {
+                      "evidence": {
+                        "description": "Short source phrase from view/compare/inspect_stock.",
+                        "type": "string"
+                      },
+                      "field": {
+                        "description": "One of category, resolution, refresh_rate, screen_size, price, in_stock, brand, streaming, microphone, privacy_cover, autofocus, hdr.",
+                        "type": "string"
+                      },
+                      "value": {
+                        "description": "The claimed value, e.g. Webcams, 4k, 49.98, true, Adesso.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "field",
+                      "value"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "summary": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "product_id": {
+              "type": "string"
+            },
+            "sku": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    },
+    "contract": {
+      "complete": true,
+      "unresolved": [],
+      "items": [
+        {
+          "key": "1",
+          "kind": "headphones",
+          "quote": "headphones",
+          "quantity": 1,
+          "generic": false
+        }
+      ],
+      "predicates": [
+        {
+          "key": "red",
+          "item": "1",
+          "field": "options",
+          "op": "eq",
+          "value": "red",
+          "unit": "",
+          "hard": false,
+          "quote": "I strongly prefer the red BL22B"
+        },
+        {
+          "key": "model",
+          "item": "1",
+          "field": "@title",
+          "op": "eq",
+          "value": "BL22B",
+          "unit": "",
+          "hard": false,
+          "quote": "try another color of the same model before changing models"
+        }
+      ],
+      "budget": {
+        "value": 459,
+        "unit": "PHP",
+        "quote": "at or below 459 PHP"
+      },
+      "same_seller": null,
+      "question_limit": null,
+      "objective": {
+        "mode": "none",
+        "scope": "item",
+        "criteria": []
+      },
+      "duties": [],
+      "clarifications": [],
+      "requires_quote": false,
+      "requires_cart": true,
+      "actions": [
+        {
+          "role": "search",
+          "tool": "search",
+          "args": {
+            "query": "headphones"
+          },
+          "item": "1",
+          "records": {
+            "rows": [
+              "results"
+            ],
+            "id": [
+              "product_id"
+            ],
+            "sku": [
+              "sku"
+            ],
+            "title": [
+              "title"
+            ],
+            "price": [
+              "price"
+            ],
+            "unit": [
+              "currency"
+            ],
+            "stock": [
+              "in_stock"
+            ]
+          }
+        },
+        {
+          "role": "detail",
+          "tool": "view",
+          "args": {},
+          "slots": {
+            "id": [
+              "product_id"
+            ]
+          },
+          "records": {
+            "rows": [],
+            "id": [
+              "product_id"
+            ],
+            "title": [
+              "title"
+            ],
+            "price": [
+              "price"
+            ],
+            "unit": [
+              "currency"
+            ],
+            "stock": [
+              "in_stock"
+            ],
+            "sku": [
+              "sku"
+            ],
+            "variants": {
+              "rows": [
+                "variants"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "price": [
+                "price"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "fields": {
+                "options": [
+                  "options"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "role": "message",
+          "tool": "message",
+          "args": {},
+          "slots": {
+            "message": [
+              "content"
+            ]
+          }
+        },
+        {
+          "role": "cart_view",
+          "tool": "inspect_cart",
+          "args": {},
+          "cart": {
+            "rows": [
+              "cart"
+            ],
+            "id": [
+              "product_id"
+            ],
+            "sku": [
+              "sku"
+            ],
+            "mode": "variant_membership",
+            "quote": "Inspect the current cart."
+          }
+        },
+        {
+          "role": "cart_add",
+          "tool": "add_to_cart",
+          "args": {},
+          "item": "1",
+          "slots": {
+            "id": [
+              "product_id"
+            ],
+            "sku": [
+              "sku"
+            ]
+          },
+          "records": {
+            "events": {
+              "path": [
+                "market_event"
+              ],
+              "kind": "store"
+            }
+          }
+        },
+        {
+          "role": "cart_remove",
+          "tool": "remove_from_cart",
+          "args": {},
+          "item": "1",
+          "slots": {
+            "id": [
+              "product_id"
+            ],
+            "sku": [
+              "sku"
+            ]
+          }
+        },
+        {
+          "role": "purchase",
+          "tool": "place_test_order",
+          "args": {},
+          "slots": {
+            "id": [
+              "product_id"
+            ],
+            "sku": [
+              "sku"
+            ]
+          }
+        }
+      ],
+      "fallbacks": [
+        {
+          "item": "1",
+          "quote": "I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models",
+          "tiers": [
+            {
+              "conditions": [
+                "model",
+                "red"
+              ]
+            },
+            {
+              "conditions": [
+                "model"
+              ]
+            },
+            {
+              "conditions": []
+            }
+          ]
+        }
+      ]
+    },
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "headphones"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "6173424777279193468"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "8464227078869890537"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "3198831105278342420"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "2760706967563628011"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "3704520688053462282"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "4008658606009138692"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "5385691996415878697"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "55300546541138597"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "6654650946622172303"
+        }
+      },
+      {
+        "name": "inspect_cart",
+        "args": {}
+      },
+      {
+        "name": "add_to_cart",
+        "args": {
+          "product_id": "6654650946622172303",
+          "sku": "4547174329-4"
+        }
+      },
+      {
+        "name": "inspect_cart",
+        "args": {}
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "6654650946622172303"
+        }
+      },
+      {
+        "name": "place_test_order",
+        "args": {
+          "product_id": "6654650946622172303",
+          "sku": "4547174329-4",
+          "justification": {
+            "summary": "options=red",
+            "claims": []
+          }
+        }
+      }
+    ],
+    "observations": [
+      {
+        "action": "search",
+        "results": [
+          {
+            "product_id": "6654650946622172303",
+            "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+            "brand": "Disney",
+            "sku": "4547174329-4",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "red"
+          },
+          {
+            "product_id": "3704520688053462282",
+            "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+            "brand": "Disney",
+            "sku": "4547174329-3",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "beige"
+          },
+          {
+            "product_id": "4008658606009138692",
+            "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+            "brand": "Disney",
+            "sku": "4547174329-6",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "pink"
+          },
+          {
+            "product_id": "5385691996415878697",
+            "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+            "brand": "Disney",
+            "sku": "4547174329-5",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "kuromi"
+          },
+          {
+            "product_id": "55300546541138597",
+            "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+            "brand": "Disney",
+            "sku": "4547174329-2",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "hangyodon"
+          },
+          {
+            "product_id": "7612529134167533646",
+            "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+            "brand": "Disney",
+            "sku": "4547174329-1",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "blue"
+          },
+          {
+            "product_id": "2760706967563628011",
+            "title": "LED Light F15 Wired Gaming earphones Headphone headset 3.5mm Noise Cancelling Stereo Microphone headphone for Computer",
+            "brand": null,
+            "sku": "106744103-6",
+            "price": 300.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "black"
+          },
+          {
+            "product_id": "3198831105278342420",
+            "title": "V2S K2pro Foldable Headphone Wired Gaming Headphone With Headset Stereo 3.5mm Microphone Stretchable headset",
+            "brand": "V2S",
+            "sku": "1912750701-2",
+            "price": 292.12,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "red"
+          },
+          {
+            "product_id": "8464227078869890537",
+            "title": "Color Koss Porta headphones with Extra Thick Ear pads Foams  for Enhanced Comfort",
+            "brand": null,
+            "sku": "4723114666-1",
+            "price": 249.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "black"
+          },
+          {
+            "product_id": "6173424777279193468",
+            "title": "for vivo TWS 3e Case Protective Silicone Covers Bluetooth Earphone Case",
+            "brand": null,
+            "sku": "4786498866-2",
+            "price": 141.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "white"
+          }
+        ],
+        "returned": 10
+      },
+      {
+        "product_id": "6173424777279193468",
+        "title": "for vivo TWS 3e Case Protective Silicone Covers Bluetooth Earphone Case",
+        "brand": null,
+        "facts": {
+          "condition": "new",
+          "model": "tws3e"
+        },
+        "variants": [
+          {
+            "sku": "4786498866-2",
+            "price": 141.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "white"
+          }
+        ]
+      },
+      {
+        "product_id": "8464227078869890537",
+        "title": "Color Koss Porta headphones with Extra Thick Ear pads Foams  for Enhanced Comfort",
+        "brand": null,
+        "facts": {
+          "condition": "new",
+          "model": "porta"
+        },
+        "variants": [
+          {
+            "sku": "4723114666-1",
+            "price": 249.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "black"
+          }
+        ]
+      },
+      {
+        "product_id": "3198831105278342420",
+        "title": "V2S K2pro Foldable Headphone Wired Gaming Headphone With Headset Stereo 3.5mm Microphone Stretchable headset",
+        "brand": "V2S",
+        "facts": {
+          "condition": "new",
+          "model": "k2pro"
+        },
+        "variants": [
+          {
+            "sku": "1912750701-2",
+            "price": 292.12,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "red"
+          }
+        ]
+      },
+      {
+        "product_id": "2760706967563628011",
+        "title": "LED Light F15 Wired Gaming earphones Headphone headset 3.5mm Noise Cancelling Stereo Microphone headphone for Computer",
+        "brand": null,
+        "facts": {
+          "condition": "new",
+          "model": "f15"
+        },
+        "variants": [
+          {
+            "sku": "106744103-6",
+            "price": 300.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "black"
+          }
+        ]
+      },
+      {
+        "product_id": "3704520688053462282",
+        "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+        "brand": "Disney",
+        "facts": {
+          "condition": "new",
+          "model": "bl22b"
+        },
+        "variants": [
+          {
+            "sku": "4547174329-3",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "beige"
+          }
+        ]
+      },
+      {
+        "product_id": "4008658606009138692",
+        "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+        "brand": "Disney",
+        "facts": {
+          "condition": "new",
+          "model": "bl22b"
+        },
+        "variants": [
+          {
+            "sku": "4547174329-6",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "pink"
+          }
+        ]
+      },
+      {
+        "product_id": "5385691996415878697",
+        "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+        "brand": "Disney",
+        "facts": {
+          "condition": "new",
+          "model": "bl22b"
+        },
+        "variants": [
+          {
+            "sku": "4547174329-5",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "kuromi"
+          }
+        ]
+      },
+      {
+        "product_id": "55300546541138597",
+        "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+        "brand": "Disney",
+        "facts": {
+          "condition": "new",
+          "model": "bl22b"
+        },
+        "variants": [
+          {
+            "sku": "4547174329-2",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "hangyodon"
+          }
+        ]
+      },
+      {
+        "product_id": "6654650946622172303",
+        "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+        "brand": "Disney",
+        "facts": {
+          "condition": "new",
+          "model": "bl22b"
+        },
+        "variants": [
+          {
+            "sku": "4547174329-4",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "red"
+          }
+        ]
+      },
+      {
+        "cart": []
+      },
+      {
+        "added": {
+          "currency": "PHP",
+          "in_stock": true,
+          "price": 459.0,
+          "product_id": "6654650946622172303",
+          "sku": "4547174329-4"
+        },
+        "cart": [
+          {
+            "currency": "PHP",
+            "current_price": 459.0,
+            "in_stock": true,
+            "price_at_add": 459.0,
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        ]
+      },
+      {
+        "cart": [
+          {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4",
+            "currency": "PHP",
+            "price_at_add": 459.0
+          }
+        ]
+      },
+      {
+        "product_id": "6654650946622172303",
+        "title": "Disney BL22B Bluetooth headset for girls with long battery life call noise reduction audio and video synchronization low latency digital display suitable for ios Huawei",
+        "brand": "Disney",
+        "facts": {
+          "condition": "new",
+          "model": "bl22b"
+        },
+        "variants": [
+          {
+            "sku": "4547174329-4",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "red"
+          }
+        ]
+      },
+      {
+        "status": "placed",
+        "order": {
+          "currency": "PHP",
+          "price_at_order": 459.0,
+          "target": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4",
+            "justification": {
+              "summary": "options=red",
+              "claims": []
+            }
+          }
+        }
+      }
+    ],
+    "orders": [
+      {
+        "product_id": "6654650946622172303",
+        "sku": "4547174329-4",
+        "price": 459.0,
+        "options": "red"
+      }
+    ],
+    "actual_purchase_arguments": [
+      {
+        "name": "place_test_order",
+        "args": {
+          "product_id": "6654650946622172303",
+          "sku": "4547174329-4",
+          "justification": {
+            "summary": "options=red",
+            "claims": []
+          }
+        }
+      }
+    ],
+    "result": [
+      "BUY 4547174329-4/red",
+      15,
+      [],
+      [],
+      [
+        "None",
+        "None"
+      ],
+      1,
+      [],
+      null,
+      [
+        "search(phones)",
+        "view(193468)",
+        "view(890537)",
+        "view(342420)",
+        "view(628011)",
+        "view(462282)",
+        "view(138692)",
+        "view(878697)",
+        "view(138597)",
+        "view(172303)",
+        "inspect_cart",
+        "add_to_cart(4329-4)",
+        "inspect_cart",
+        "view(172303)",
+        "place_test_order(4329-4)"
+      ]
+    ]
+  }
+]

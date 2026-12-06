@@ -1,0 +1,54 @@
+{
+  "command": [
+    "/root/.pyenv/versions/3.12.15/bin/python",
+    "notes/six-candidate-r14-assessment/mixed/replay.py",
+    "events-x1",
+    "x1",
+    "t1_events.py",
+    "new"
+  ],
+  "cwd": "/work/_tensor/oro/private/oro",
+  "environment": {
+    "ORO_PARITY_ARTIFACTS": "0",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/tmp/oro-private-test-deps"
+  },
+  "probe": {
+    "path": "notes/review-evidence/kevin-probes/r14-5963aa9/review-mixed/t1_events.py",
+    "sha256": "27835460cc134b02cd570549912529c20c63a6da7dbb2924a922571e3e8ae14a"
+  },
+  "before": {
+    "implementations/mixed_adaptive/agent.py": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+    "implementations/mixed_adaptive/alternate.py": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750",
+    "miners/03_mixed_adaptive/agent.py": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+    "miners/03_mixed_adaptive/agent_v1.py": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750"
+  },
+  "comparison_export": {
+    "commit": "11fa34dbcec78102f0cec1ee11e06cd1d62ca1fc",
+    "git_path": "miners/03_mixed_adaptive/agent_v1.py",
+    "blob": "daf91645a915a95444e4875fe81797039c4490f1",
+    "sha256": "a63e63151f774f6e112e2407c688508ac09efd5e80f73180197a1746e097308e",
+    "bytes": 270548,
+    "temporary_path": "/tmp/oro-r14-mixed-assessment-tjhvfyy2/agent_v1.py",
+    "method": "Immutable git show into new temporary namespace; no original restoration."
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 0.6725492477416992,
+  "after": {
+    "implementations/mixed_adaptive/agent.py": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+    "implementations/mixed_adaptive/alternate.py": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750",
+    "miners/03_mixed_adaptive/agent.py": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+    "miners/03_mixed_adaptive/agent_v1.py": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750"
+  },
+  "stable": true,
+  "outputs": {
+    "stdout": {
+      "path": "notes/six-candidate-r14-assessment/mixed/events-x1.stdout",
+      "sha256": "9a9c159e1405234d72195273f432a20594e406dd26e63fd92358cbf330b4ab77"
+    },
+    "stderr": {
+      "path": "notes/six-candidate-r14-assessment/mixed/events-x1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

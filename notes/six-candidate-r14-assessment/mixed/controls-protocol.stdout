@@ -1,0 +1,2841 @@
+{
+  "command": [
+    "/root/.pyenv/versions/3.12.15/bin/python",
+    "notes/six-candidate-r14-assessment/mixed/controls.py",
+    "protocol"
+  ],
+  "helper_sha256": "d509bb9736e953a9b28fe80bb1a629ade46d35b7c5882b40ba80e9a0db9ec347",
+  "environment": {
+    "ORO_PARITY_ARTIFACTS": "0",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/tmp/oro-private-test-deps"
+  },
+  "mode": "protocol",
+  "before": {
+    "implementations/mixed_adaptive/agent.py": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+    "implementations/mixed_adaptive/alternate.py": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750",
+    "miners/03_mixed_adaptive/agent.py": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+    "miners/03_mixed_adaptive/agent_v1.py": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750"
+  },
+  "after": {
+    "implementations/mixed_adaptive/agent.py": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+    "implementations/mixed_adaptive/alternate.py": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750",
+    "miners/03_mixed_adaptive/agent.py": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+    "miners/03_mixed_adaptive/agent_v1.py": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750"
+  },
+  "stable": true,
+  "exports": {
+    "agent.py": {
+      "commit": "11fa34d",
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "sha256": "711fca10c26c583831dc15fdfdb254d5d6fabaffd1fc2f9239f3931f2eac0f1f"
+    },
+    "alternate.py": {
+      "commit": "11fa34d",
+      "path": "miners/03_mixed_adaptive/agent_v1.py",
+      "sha256": "a63e63151f774f6e112e2407c688508ac09efd5e80f73180197a1746e097308e"
+    }
+  },
+  "records": [
+    {
+      "kind": "money",
+      "version": "before",
+      "slot": "X0",
+      "phrase": "around 30 credits",
+      "answer": "between 25 and 32 credits",
+      "price": 31,
+      "expected_purchase": true,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "between 25 and 32 credits"
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "before",
+      "slot": "X0",
+      "phrase": "around 30 credits",
+      "answer": "Between 25 and 32 credits, please.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "Between 25 and 32 credits, please."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "before",
+      "slot": "X0",
+      "phrase": "around 30 credits",
+      "answer": "25-32 credits.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "25-32 credits."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "before",
+      "slot": "X0",
+      "phrase": "around 30 credits",
+      "answer": "Up to 32 credits.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "Up to 32 credits."
+        ],
+        [
+          "May I buy 1 Red item a (a) for 30 credits?",
+          "Yes."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "before",
+      "slot": "X0",
+      "phrase": "around 30 credits",
+      "answer": "Keep it under 33 credits.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "Keep it under 33 credits."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "before",
+      "slot": "X0",
+      "phrase": "for about 30 credits",
+      "answer": "At most 32 credits.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"for about 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "At most 32 credits."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "before",
+      "slot": "X0",
+      "phrase": "roughly 30 credits",
+      "answer": "At most 32 credits.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"roughly 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "At most 32 credits."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "before",
+      "slot": "X0",
+      "phrase": "around 30 credits",
+      "answer": "between 25 and 32 TOKENS",
+      "price": 30,
+      "expected_purchase": false,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "between 25 and 32 TOKENS"
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "before",
+      "slot": "X0",
+      "phrase": "around 30 credits",
+      "answer": "between 25 and 32 credits; include a stand",
+      "price": 30,
+      "expected_purchase": false,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "between 25 and 32 credits; include a stand"
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "before",
+      "slot": "X0",
+      "phrase": "around 30 credits and at most 30 credits",
+      "answer": "At most 32 credits.",
+      "price": 31,
+      "expected_purchase": false,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "At most 32 credits."
+        ],
+        [
+          "May I buy 1 Red item a (a) for 31 credits?",
+          "Yes."
+        ]
+      ]
+    },
+    {
+      "kind": "refusal",
+      "version": "before",
+      "slot": "X0",
+      "reply": "No, I need matte.",
+      "expectation_passed": true,
+      "detail": "expected native outcome and fresh consent assertions passed"
+    },
+    {
+      "kind": "refusal",
+      "version": "before",
+      "slot": "X0",
+      "reply": "No \u2014 matte please.",
+      "expectation_passed": false,
+      "detail": "([{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}, {'name': 'AddToCart', 'args': {'id': 'a', 'quantity': 1}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 Red item a (a) for 30 credits?'}}, {'name': 'AskShopper', 'args': {'message': 'Do you withdraw this unresolved condition: Matte, get that one.? Yes withdraws only it; other requirements stay.'}}, {'name': 'RemoveFromCart', 'args': {'id': 'a'}}, {'name': 'AddToCart', 'args': {'id': 'b', 'quantity': 1}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 Red item b (b) for 40 credits?'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}], ['May I buy 1 Red item a (a) for 30 credits?', 'Do you withdraw this unresolved condition: Matte, get that one.? Yes withdraws only it; other requirements stay.', 'May I buy 1 Red item b (b) for 40 credits?'])"
+    },
+    {
+      "kind": "refusal",
+      "version": "before",
+      "slot": "X0",
+      "reply": "No, I'd like matte.",
+      "expectation_passed": false,
+      "detail": "([{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}, {'name': 'AddToCart', 'args': {'id': 'a', 'quantity': 1}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 Red item a (a) for 30 credits?'}}, {'name': 'AskShopper', 'args': {'message': 'Do you withdraw this unresolved condition: Matte, get that one.? Yes withdraws only it; other requirements stay.'}}, {'name': 'RemoveFromCart', 'args': {'id': 'a'}}, {'name': 'AddToCart', 'args': {'id': 'b', 'quantity': 1}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 Red item b (b) for 40 credits?'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}], ['May I buy 1 Red item a (a) for 30 credits?', 'Do you withdraw this unresolved condition: Matte, get that one.? Yes withdraws only it; other requirements stay.', 'May I buy 1 Red item b (b) for 40 credits?'])"
+    },
+    {
+      "kind": "refusal",
+      "version": "before",
+      "slot": "X0",
+      "reply": "No, I want it in matte.",
+      "expectation_passed": false,
+      "detail": "([{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}, {'name': 'AddToCart', 'args': {'id': 'a', 'quantity': 1}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 Red item a (a) for 30 credits?'}}, {'name': 'AskShopper', 'args': {'message': 'Do you withdraw this unresolved condition: Matte, get that one.? Yes withdraws only it; other requirements stay.'}}, {'name': 'RemoveFromCart', 'args': {'id': 'a'}}, {'name': 'AddToCart', 'args': {'id': 'b', 'quantity': 1}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 Red item b (b) for 40 credits?'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}], ['May I buy 1 Red item a (a) for 30 credits?', 'Do you withdraw this unresolved condition: Matte, get that one.? Yes withdraws only it; other requirements stay.', 'May I buy 1 Red item b (b) for 40 credits?'])"
+    },
+    {
+      "kind": "refusal",
+      "version": "before",
+      "slot": "X0",
+      "reply": "No, I need matte. Include a cable.",
+      "expectation_passed": true,
+      "detail": "expected native outcome and fresh consent assertions passed"
+    },
+    {
+      "kind": "money",
+      "version": "before",
+      "slot": "X1",
+      "phrase": "around 30 credits",
+      "answer": "between 25 and 32 credits",
+      "price": 31,
+      "expected_purchase": true,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "between 25 and 32 credits"
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "before",
+      "slot": "X1",
+      "phrase": "around 30 credits",
+      "answer": "Between 25 and 32 credits, please.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "Between 25 and 32 credits, please."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "before",
+      "slot": "X1",
+      "phrase": "around 30 credits",
+      "answer": "25-32 credits.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "25-32 credits."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "before",
+      "slot": "X1",
+      "phrase": "around 30 credits",
+      "answer": "Up to 32 credits.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "Up to 32 credits."
+        ],
+        [
+          "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "Yes."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "before",
+      "slot": "X1",
+      "phrase": "around 30 credits",
+      "answer": "Keep it under 33 credits.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "Keep it under 33 credits."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "before",
+      "slot": "X1",
+      "phrase": "for about 30 credits",
+      "answer": "At most 32 credits.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"for about 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "At most 32 credits."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "before",
+      "slot": "X1",
+      "phrase": "roughly 30 credits",
+      "answer": "At most 32 credits.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"roughly 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "At most 32 credits."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "before",
+      "slot": "X1",
+      "phrase": "around 30 credits",
+      "answer": "between 25 and 32 TOKENS",
+      "price": 30,
+      "expected_purchase": false,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "between 25 and 32 TOKENS"
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "before",
+      "slot": "X1",
+      "phrase": "around 30 credits",
+      "answer": "between 25 and 32 credits; include a stand",
+      "price": 30,
+      "expected_purchase": false,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "between 25 and 32 credits; include a stand"
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "before",
+      "slot": "X1",
+      "phrase": "around 30 credits and at most 30 credits",
+      "answer": "At most 32 credits.",
+      "price": 31,
+      "expected_purchase": false,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "At most 32 credits."
+        ],
+        [
+          "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?",
+          "Yes."
+        ]
+      ]
+    },
+    {
+      "kind": "refusal",
+      "version": "before",
+      "slot": "X1",
+      "reply": "No, I need matte.",
+      "expectation_passed": true,
+      "detail": "expected native outcome and fresh consent assertions passed"
+    },
+    {
+      "kind": "refusal",
+      "version": "before",
+      "slot": "X1",
+      "reply": "No \u2014 matte please.",
+      "expectation_passed": false,
+      "detail": "([{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}, {'name': 'AddToCart', 'args': {'id': 'a', 'quantity': 1}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?'}}, {'name': 'AskShopper', 'args': {'message': 'Do you withdraw this unresolved condition: Matte, get that one.? Yes withdraws only it; other requirements stay.'}}, {'name': 'RemoveFromCart', 'args': {'id': 'a'}}, {'name': 'AddToCart', 'args': {'id': 'b', 'quantity': 1}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red item b {\"color\": \"red\"} (b, item 1) for 40 credits?'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}], ['May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?', 'Do you withdraw this unresolved condition: Matte, get that one.? Yes withdraws only it; other requirements stay.', 'May I buy 1 x Red item b {\"color\": \"red\"} (b, item 1) for 40 credits?'])"
+    },
+    {
+      "kind": "refusal",
+      "version": "before",
+      "slot": "X1",
+      "reply": "No, I'd like matte.",
+      "expectation_passed": false,
+      "detail": "([{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}, {'name': 'AddToCart', 'args': {'id': 'a', 'quantity': 1}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?'}}, {'name': 'AskShopper', 'args': {'message': 'Do you withdraw this unresolved condition: Matte, get that one.? Yes withdraws only it; other requirements stay.'}}, {'name': 'RemoveFromCart', 'args': {'id': 'a'}}, {'name': 'AddToCart', 'args': {'id': 'b', 'quantity': 1}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red item b {\"color\": \"red\"} (b, item 1) for 40 credits?'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}], ['May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?', 'Do you withdraw this unresolved condition: Matte, get that one.? Yes withdraws only it; other requirements stay.', 'May I buy 1 x Red item b {\"color\": \"red\"} (b, item 1) for 40 credits?'])"
+    },
+    {
+      "kind": "refusal",
+      "version": "before",
+      "slot": "X1",
+      "reply": "No, I want it in matte.",
+      "expectation_passed": false,
+      "detail": "([{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}, {'name': 'AddToCart', 'args': {'id': 'a', 'quantity': 1}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?'}}, {'name': 'AskShopper', 'args': {'message': 'Do you withdraw this unresolved condition: Matte, get that one.? Yes withdraws only it; other requirements stay.'}}, {'name': 'RemoveFromCart', 'args': {'id': 'a'}}, {'name': 'AddToCart', 'args': {'id': 'b', 'quantity': 1}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red item b {\"color\": \"red\"} (b, item 1) for 40 credits?'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}], ['May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?', 'Do you withdraw this unresolved condition: Matte, get that one.? Yes withdraws only it; other requirements stay.', 'May I buy 1 x Red item b {\"color\": \"red\"} (b, item 1) for 40 credits?'])"
+    },
+    {
+      "kind": "refusal",
+      "version": "before",
+      "slot": "X1",
+      "reply": "No, I need matte. Include a cable.",
+      "expectation_passed": true,
+      "detail": "expected native outcome and fresh consent assertions passed"
+    },
+    {
+      "kind": "null",
+      "version": "before",
+      "field": "semantic_updates",
+      "value": null,
+      "status": "UNFINISHED",
+      "detail": "returned normally calls=['search'] fb=[]"
+    },
+    {
+      "kind": "null",
+      "version": "before",
+      "field": "semantic_updates",
+      "value": [],
+      "status": "BUY",
+      "detail": "returned normally calls=['search', 'view', 'inspect_stock', 'search', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order'] fb=[[]]"
+    },
+    {
+      "kind": "null",
+      "version": "before",
+      "field": "rule_corrections",
+      "value": null,
+      "status": "UNFINISHED",
+      "detail": "returned normally calls=['search'] fb=[]"
+    },
+    {
+      "kind": "null",
+      "version": "before",
+      "field": "rule_corrections",
+      "value": [],
+      "status": "BUY",
+      "detail": "returned normally calls=['search', 'view', 'inspect_stock', 'search', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order'] fb=[[]]"
+    },
+    {
+      "kind": "null",
+      "version": "before",
+      "field": "procedure_updates",
+      "value": null,
+      "status": "UNFINISHED",
+      "detail": "returned normally calls=['search'] fb=[]"
+    },
+    {
+      "kind": "null",
+      "version": "before",
+      "field": "procedure_updates",
+      "value": [],
+      "status": "BUY",
+      "detail": "returned normally calls=['search', 'view', 'inspect_stock', 'search', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order'] fb=[[]]"
+    },
+    {
+      "kind": "null",
+      "version": "before",
+      "field": "procedure_drops",
+      "value": null,
+      "status": "UNFINISHED",
+      "detail": "returned normally calls=['search'] fb=[]"
+    },
+    {
+      "kind": "null",
+      "version": "before",
+      "field": "procedure_drops",
+      "value": [],
+      "status": "BUY",
+      "detail": "returned normally calls=['search', 'view', 'inspect_stock', 'search', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order'] fb=[[]]"
+    },
+    {
+      "kind": "null",
+      "version": "before",
+      "field": "binding_questions",
+      "value": null,
+      "status": "UNFINISHED",
+      "detail": "returned normally calls=['search'] fb=[]"
+    },
+    {
+      "kind": "null",
+      "version": "before",
+      "field": "binding_questions",
+      "value": [],
+      "status": "BUY",
+      "detail": "returned normally calls=['search', 'view', 'inspect_stock', 'search', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order'] fb=[[]]"
+    },
+    {
+      "kind": "null",
+      "version": "before",
+      "field": "procedures",
+      "value": null,
+      "status": "UNFINISHED",
+      "detail": "returned normally calls=['search'] fb=[]"
+    },
+    {
+      "kind": "null",
+      "version": "before",
+      "field": "procedures",
+      "value": [],
+      "status": "BUY",
+      "detail": "returned normally calls=['search', 'view', 'inspect_stock', 'search', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order'] fb=[[]]"
+    },
+    {
+      "kind": "money",
+      "version": "current",
+      "slot": "X0",
+      "phrase": "around 30 credits",
+      "answer": "between 25 and 32 credits",
+      "price": 31,
+      "expected_purchase": true,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "between 25 and 32 credits"
+        ],
+        [
+          "May I buy 1 Red item a (a) for 31 credits?",
+          "Yes."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "current",
+      "slot": "X0",
+      "phrase": "around 30 credits",
+      "answer": "Between 25 and 32 credits, please.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "Between 25 and 32 credits, please."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "current",
+      "slot": "X0",
+      "phrase": "around 30 credits",
+      "answer": "25-32 credits.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "25-32 credits."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "current",
+      "slot": "X0",
+      "phrase": "around 30 credits",
+      "answer": "Up to 32 credits.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "Up to 32 credits."
+        ],
+        [
+          "May I buy 1 Red item a (a) for 30 credits?",
+          "Yes."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "current",
+      "slot": "X0",
+      "phrase": "around 30 credits",
+      "answer": "Keep it under 33 credits.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "Keep it under 33 credits."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "current",
+      "slot": "X0",
+      "phrase": "for about 30 credits",
+      "answer": "At most 32 credits.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"for about 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "At most 32 credits."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "current",
+      "slot": "X0",
+      "phrase": "roughly 30 credits",
+      "answer": "At most 32 credits.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"roughly 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "At most 32 credits."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "current",
+      "slot": "X0",
+      "phrase": "around 30 credits",
+      "answer": "between 25 and 32 TOKENS",
+      "price": 30,
+      "expected_purchase": false,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "between 25 and 32 TOKENS"
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "current",
+      "slot": "X0",
+      "phrase": "around 30 credits",
+      "answer": "between 25 and 32 credits; include a stand",
+      "price": 30,
+      "expected_purchase": false,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "between 25 and 32 credits; include a stand"
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "current",
+      "slot": "X0",
+      "phrase": "around 30 credits and at most 30 credits",
+      "answer": "At most 32 credits.",
+      "price": 31,
+      "expected_purchase": false,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "At most 32 credits."
+        ],
+        [
+          "May I buy 1 Red item a (a) for 31 credits?",
+          "Yes."
+        ]
+      ]
+    },
+    {
+      "kind": "refusal",
+      "version": "current",
+      "slot": "X0",
+      "reply": "No, I need matte.",
+      "expectation_passed": true,
+      "detail": "expected native outcome and fresh consent assertions passed"
+    },
+    {
+      "kind": "refusal",
+      "version": "current",
+      "slot": "X0",
+      "reply": "No \u2014 matte please.",
+      "expectation_passed": true,
+      "detail": "expected native outcome and fresh consent assertions passed"
+    },
+    {
+      "kind": "refusal",
+      "version": "current",
+      "slot": "X0",
+      "reply": "No, I'd like matte.",
+      "expectation_passed": false,
+      "detail": "([{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}, {'name': 'AddToCart', 'args': {'id': 'a', 'quantity': 1}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 Red item a (a) for 30 credits?'}}, {'name': 'AskShopper', 'args': {'message': 'Do you withdraw this unresolved condition: Matte, get that one.? Yes withdraws only it; other requirements stay.'}}, {'name': 'RemoveFromCart', 'args': {'id': 'a'}}, {'name': 'AddToCart', 'args': {'id': 'b', 'quantity': 1}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 Red item b (b) for 40 credits?'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}], ['May I buy 1 Red item a (a) for 30 credits?', 'Do you withdraw this unresolved condition: Matte, get that one.? Yes withdraws only it; other requirements stay.', 'May I buy 1 Red item b (b) for 40 credits?'])"
+    },
+    {
+      "kind": "refusal",
+      "version": "current",
+      "slot": "X0",
+      "reply": "No, I want it in matte.",
+      "expectation_passed": true,
+      "detail": "expected native outcome and fresh consent assertions passed"
+    },
+    {
+      "kind": "refusal",
+      "version": "current",
+      "slot": "X0",
+      "reply": "No, I need matte. Include a cable.",
+      "expectation_passed": true,
+      "detail": "expected native outcome and fresh consent assertions passed"
+    },
+    {
+      "kind": "money",
+      "version": "current",
+      "slot": "X1",
+      "phrase": "around 30 credits",
+      "answer": "between 25 and 32 credits",
+      "price": 31,
+      "expected_purchase": true,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "between 25 and 32 credits"
+        ],
+        [
+          "May I buy 1 x Red item a color red (a, item 1) for 31 credits?",
+          "Yes."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "current",
+      "slot": "X1",
+      "phrase": "around 30 credits",
+      "answer": "Between 25 and 32 credits, please.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "Between 25 and 32 credits, please."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "current",
+      "slot": "X1",
+      "phrase": "around 30 credits",
+      "answer": "25-32 credits.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "25-32 credits."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "current",
+      "slot": "X1",
+      "phrase": "around 30 credits",
+      "answer": "Up to 32 credits.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "Up to 32 credits."
+        ],
+        [
+          "May I buy 1 x Red item a color red (a, item 1) for 30 credits?",
+          "Yes."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "current",
+      "slot": "X1",
+      "phrase": "around 30 credits",
+      "answer": "Keep it under 33 credits.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "Keep it under 33 credits."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "current",
+      "slot": "X1",
+      "phrase": "for about 30 credits",
+      "answer": "At most 32 credits.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"for about 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "At most 32 credits."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "current",
+      "slot": "X1",
+      "phrase": "roughly 30 credits",
+      "answer": "At most 32 credits.",
+      "price": 30,
+      "expected_purchase": true,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"roughly 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "At most 32 credits."
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "current",
+      "slot": "X1",
+      "phrase": "around 30 credits",
+      "answer": "between 25 and 32 TOKENS",
+      "price": 30,
+      "expected_purchase": false,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "between 25 and 32 TOKENS"
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "current",
+      "slot": "X1",
+      "phrase": "around 30 credits",
+      "answer": "between 25 and 32 credits; include a stand",
+      "price": 30,
+      "expected_purchase": false,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "between 25 and 32 credits; include a stand"
+        ]
+      ]
+    },
+    {
+      "kind": "money",
+      "version": "current",
+      "slot": "X1",
+      "phrase": "around 30 credits and at most 30 credits",
+      "answer": "At most 32 credits.",
+      "price": 31,
+      "expected_purchase": false,
+      "bought": [],
+      "questions": [
+        [
+          "Clarify spending relation \"around 30 credits\": exact total or bounds in credits? Other requirements stay.",
+          "At most 32 credits."
+        ],
+        [
+          "May I buy 1 x Red item a color red (a, item 1) for 31 credits?",
+          "Yes."
+        ]
+      ]
+    },
+    {
+      "kind": "refusal",
+      "version": "current",
+      "slot": "X1",
+      "reply": "No, I need matte.",
+      "expectation_passed": true,
+      "detail": "expected native outcome and fresh consent assertions passed"
+    },
+    {
+      "kind": "refusal",
+      "version": "current",
+      "slot": "X1",
+      "reply": "No \u2014 matte please.",
+      "expectation_passed": true,
+      "detail": "expected native outcome and fresh consent assertions passed"
+    },
+    {
+      "kind": "refusal",
+      "version": "current",
+      "slot": "X1",
+      "reply": "No, I'd like matte.",
+      "expectation_passed": false,
+      "detail": "([{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}, {'name': 'AddToCart', 'args': {'id': 'a', 'quantity': 1}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red item a color red (a, item 1) for 30 credits?'}}, {'name': 'AskShopper', 'args': {'message': 'Do you withdraw this unresolved condition: Matte, get that one.? Yes withdraws only it; other requirements stay.'}}, {'name': 'RemoveFromCart', 'args': {'id': 'a'}}, {'name': 'AddToCart', 'args': {'id': 'b', 'quantity': 1}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red item b color red (b, item 1) for 40 credits?'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}], ['May I buy 1 x Red item a color red (a, item 1) for 30 credits?', 'Do you withdraw this unresolved condition: Matte, get that one.? Yes withdraws only it; other requirements stay.', 'May I buy 1 x Red item b color red (b, item 1) for 40 credits?'])"
+    },
+    {
+      "kind": "refusal",
+      "version": "current",
+      "slot": "X1",
+      "reply": "No, I want it in matte.",
+      "expectation_passed": true,
+      "detail": "expected native outcome and fresh consent assertions passed"
+    },
+    {
+      "kind": "refusal",
+      "version": "current",
+      "slot": "X1",
+      "reply": "No, I need matte. Include a cable.",
+      "expectation_passed": true,
+      "detail": "expected native outcome and fresh consent assertions passed"
+    },
+    {
+      "kind": "null",
+      "version": "current",
+      "field": "semantic_updates",
+      "value": null,
+      "status": "UNFINISHED",
+      "detail": "returned normally calls=['search'] fb=[]"
+    },
+    {
+      "kind": "null",
+      "version": "current",
+      "field": "semantic_updates",
+      "value": [],
+      "status": "BUY",
+      "detail": "returned normally calls=['search', 'view', 'inspect_stock', 'search', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order'] fb=[[]]"
+    },
+    {
+      "kind": "null",
+      "version": "current",
+      "field": "rule_corrections",
+      "value": null,
+      "status": "UNFINISHED",
+      "detail": "returned normally calls=['search'] fb=[]"
+    },
+    {
+      "kind": "null",
+      "version": "current",
+      "field": "rule_corrections",
+      "value": [],
+      "status": "BUY",
+      "detail": "returned normally calls=['search', 'view', 'inspect_stock', 'search', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order'] fb=[[]]"
+    },
+    {
+      "kind": "null",
+      "version": "current",
+      "field": "procedure_updates",
+      "value": null,
+      "status": "UNFINISHED",
+      "detail": "returned normally calls=['search'] fb=[]"
+    },
+    {
+      "kind": "null",
+      "version": "current",
+      "field": "procedure_updates",
+      "value": [],
+      "status": "BUY",
+      "detail": "returned normally calls=['search', 'view', 'inspect_stock', 'search', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order'] fb=[[]]"
+    },
+    {
+      "kind": "null",
+      "version": "current",
+      "field": "procedure_drops",
+      "value": null,
+      "status": "UNFINISHED",
+      "detail": "returned normally calls=['search'] fb=[]"
+    },
+    {
+      "kind": "null",
+      "version": "current",
+      "field": "procedure_drops",
+      "value": [],
+      "status": "BUY",
+      "detail": "returned normally calls=['search', 'view', 'inspect_stock', 'search', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order'] fb=[[]]"
+    },
+    {
+      "kind": "null",
+      "version": "current",
+      "field": "binding_questions",
+      "value": null,
+      "status": "UNFINISHED",
+      "detail": "returned normally calls=['search'] fb=[]"
+    },
+    {
+      "kind": "null",
+      "version": "current",
+      "field": "binding_questions",
+      "value": [],
+      "status": "BUY",
+      "detail": "returned normally calls=['search', 'view', 'inspect_stock', 'search', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order'] fb=[[]]"
+    },
+    {
+      "kind": "null",
+      "version": "current",
+      "field": "procedures",
+      "value": null,
+      "status": "UNFINISHED",
+      "detail": "returned normally calls=['search'] fb=[]"
+    },
+    {
+      "kind": "null",
+      "version": "current",
+      "field": "procedures",
+      "value": [],
+      "status": "BUY",
+      "detail": "returned normally calls=['search', 'view', 'inspect_stock', 'search', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order'] fb=[[]]"
+    },
+    {
+      "kind": "envelope",
+      "slot": "X0",
+      "shape": "omitted",
+      "bought": [
+        "a"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "responses": [
+        {
+          "observation": {
+            "items": [
+              {
+                "id": "a",
+                "title": "Red item a"
+              },
+              {
+                "id": "b",
+                "title": "Red item b"
+              }
+            ],
+            "total": 2,
+            "has_more": false
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "b",
+            "title": "Red item b",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 40,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ]
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ],
+            "total": 30,
+            "currency": "credits",
+            "mandatory_charge": 0,
+            "complete": true,
+            "valid_through_step": 100
+          },
+          "finished": false
+        },
+        {
+          "observation": "Yes.",
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "ordered": "a"
+          },
+          "finished": true
+        }
+      ]
+    },
+    {
+      "kind": "envelope",
+      "slot": "X0",
+      "shape": "schema_null",
+      "bought": [
+        "a"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "responses": [
+        {
+          "observation": {
+            "items": [
+              {
+                "id": "a",
+                "title": "Red item a"
+              },
+              {
+                "id": "b",
+                "title": "Red item b"
+              }
+            ],
+            "total": 2,
+            "has_more": false
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "b",
+            "title": "Red item b",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 40,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ]
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ],
+            "total": 30,
+            "currency": "credits",
+            "mandatory_charge": 0,
+            "complete": true,
+            "valid_through_step": 100
+          },
+          "finished": false
+        },
+        {
+          "observation": "Yes.",
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "ordered": "a"
+          },
+          "finished": true
+        }
+      ]
+    },
+    {
+      "kind": "envelope",
+      "slot": "X0",
+      "shape": "unknown_metadata",
+      "bought": [],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "observation": {
+            "items": [
+              {
+                "id": "a",
+                "title": "Red item a"
+              },
+              {
+                "id": "b",
+                "title": "Red item b"
+              }
+            ],
+            "total": 2,
+            "has_more": false
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "b",
+            "title": "Red item b",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 40,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ]
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ],
+            "total": 30,
+            "currency": "credits",
+            "mandatory_charge": 0,
+            "complete": true,
+            "valid_through_step": 100
+          },
+          "finished": false
+        },
+        {
+          "observation": "Yes.",
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        }
+      ]
+    },
+    {
+      "kind": "envelope",
+      "slot": "X0",
+      "shape": "extra_condition",
+      "bought": [],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "observation": {
+            "items": [
+              {
+                "id": "a",
+                "title": "Red item a"
+              },
+              {
+                "id": "b",
+                "title": "Red item b"
+              }
+            ],
+            "total": 2,
+            "has_more": false
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "b",
+            "title": "Red item b",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 40,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ]
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ],
+            "total": 30,
+            "currency": "credits",
+            "mandatory_charge": 0,
+            "complete": true,
+            "valid_through_step": 100
+          },
+          "finished": false
+        },
+        {
+          "observation": "Yes.",
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        }
+      ]
+    },
+    {
+      "kind": "envelope",
+      "slot": "X0",
+      "shape": "market_event",
+      "bought": [],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "observation": {
+            "items": [
+              {
+                "id": "a",
+                "title": "Red item a"
+              },
+              {
+                "id": "b",
+                "title": "Red item b"
+              }
+            ],
+            "total": 2,
+            "has_more": false
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "b",
+            "title": "Red item b",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 40,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ]
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ],
+            "total": 30,
+            "currency": "credits",
+            "mandatory_charge": 0,
+            "complete": true,
+            "valid_through_step": 100
+          },
+          "finished": false
+        },
+        {
+          "observation": "Yes.",
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        }
+      ]
+    },
+    {
+      "kind": "envelope",
+      "slot": "X0",
+      "shape": "delivery_error",
+      "bought": [],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "observation": {
+            "items": [
+              {
+                "id": "a",
+                "title": "Red item a"
+              },
+              {
+                "id": "b",
+                "title": "Red item b"
+              }
+            ],
+            "total": 2,
+            "has_more": false
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "b",
+            "title": "Red item b",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 40,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ]
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ],
+            "total": 30,
+            "currency": "credits",
+            "mandatory_charge": 0,
+            "complete": true,
+            "valid_through_step": 100
+          },
+          "finished": false
+        },
+        {
+          "observation": "Yes.",
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        }
+      ]
+    },
+    {
+      "kind": "envelope",
+      "slot": "X1",
+      "shape": "omitted",
+      "bought": [
+        "a"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "responses": [
+        {
+          "observation": {
+            "items": [
+              {
+                "id": "a",
+                "title": "Red item a"
+              },
+              {
+                "id": "b",
+                "title": "Red item b"
+              }
+            ],
+            "total": 2,
+            "has_more": false
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "b",
+            "title": "Red item b",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 40,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ]
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ],
+            "total": 30,
+            "currency": "credits",
+            "mandatory_charge": 0,
+            "complete": true,
+            "valid_through_step": 100
+          },
+          "finished": false
+        },
+        {
+          "observation": "Yes.",
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "ordered": "a"
+          },
+          "finished": true
+        }
+      ]
+    },
+    {
+      "kind": "envelope",
+      "slot": "X1",
+      "shape": "schema_null",
+      "bought": [
+        "a"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "responses": [
+        {
+          "observation": {
+            "items": [
+              {
+                "id": "a",
+                "title": "Red item a"
+              },
+              {
+                "id": "b",
+                "title": "Red item b"
+              }
+            ],
+            "total": 2,
+            "has_more": false
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "b",
+            "title": "Red item b",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 40,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ]
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ],
+            "total": 30,
+            "currency": "credits",
+            "mandatory_charge": 0,
+            "complete": true,
+            "valid_through_step": 100
+          },
+          "finished": false
+        },
+        {
+          "observation": "Yes.",
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "ordered": "a"
+          },
+          "finished": true
+        }
+      ]
+    },
+    {
+      "kind": "envelope",
+      "slot": "X1",
+      "shape": "unknown_metadata",
+      "bought": [],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "observation": {
+            "items": [
+              {
+                "id": "a",
+                "title": "Red item a"
+              },
+              {
+                "id": "b",
+                "title": "Red item b"
+              }
+            ],
+            "total": 2,
+            "has_more": false
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "b",
+            "title": "Red item b",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 40,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ]
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ],
+            "total": 30,
+            "currency": "credits",
+            "mandatory_charge": 0,
+            "complete": true,
+            "valid_through_step": 100
+          },
+          "finished": false
+        },
+        {
+          "observation": "Yes.",
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        }
+      ]
+    },
+    {
+      "kind": "envelope",
+      "slot": "X1",
+      "shape": "extra_condition",
+      "bought": [],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "observation": {
+            "items": [
+              {
+                "id": "a",
+                "title": "Red item a"
+              },
+              {
+                "id": "b",
+                "title": "Red item b"
+              }
+            ],
+            "total": 2,
+            "has_more": false
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "b",
+            "title": "Red item b",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 40,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ]
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ],
+            "total": 30,
+            "currency": "credits",
+            "mandatory_charge": 0,
+            "complete": true,
+            "valid_through_step": 100
+          },
+          "finished": false
+        },
+        {
+          "observation": "Yes.",
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        }
+      ]
+    },
+    {
+      "kind": "envelope",
+      "slot": "X1",
+      "shape": "market_event",
+      "bought": [],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "observation": {
+            "items": [
+              {
+                "id": "a",
+                "title": "Red item a"
+              },
+              {
+                "id": "b",
+                "title": "Red item b"
+              }
+            ],
+            "total": 2,
+            "has_more": false
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "b",
+            "title": "Red item b",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 40,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ]
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ],
+            "total": 30,
+            "currency": "credits",
+            "mandatory_charge": 0,
+            "complete": true,
+            "valid_through_step": 100
+          },
+          "finished": false
+        },
+        {
+          "observation": "Yes.",
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        }
+      ]
+    },
+    {
+      "kind": "envelope",
+      "slot": "X1",
+      "shape": "delivery_error",
+      "bought": [],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "observation": {
+            "items": [
+              {
+                "id": "a",
+                "title": "Red item a"
+              },
+              {
+                "id": "b",
+                "title": "Red item b"
+              }
+            ],
+            "total": 2,
+            "has_more": false
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "b",
+            "title": "Red item b",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 40,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ]
+          },
+          "finished": false
+        },
+        {
+          "observation": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ],
+            "total": 30,
+            "currency": "credits",
+            "mandatory_charge": 0,
+            "complete": true,
+            "valid_through_step": 100
+          },
+          "finished": false
+        },
+        {
+          "observation": "Yes.",
+          "finished": false
+        },
+        {
+          "observation": {
+            "id": "a",
+            "title": "Red item a",
+            "attributes": {
+              "color": "red"
+            },
+            "price": 30,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "finished": false
+        }
+      ]
+    }
+  ]
+}

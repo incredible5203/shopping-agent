@@ -1,0 +1,38 @@
+{
+  "probe": "notes/review-evidence/kevin-probes/r14-5963aa9/review-single/probes/r14_money_v15.py",
+  "probe_sha256": "7bf8318f9864e219dc6ea2a23daf0f1f6d85d4a3a50e396863b5c0dfe8907f72",
+  "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python notes/six-candidate-r14-assessment/single/run_probe.py r14_money_v15",
+  "duration_seconds": 1.4218937503173947,
+  "source_artifact_before": {
+    "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+    "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+    "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+    "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+  },
+  "source_artifact_after": {
+    "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+    "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+    "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+    "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+  },
+  "stable": true,
+  "historical_git_objects": {
+    "11fa34d:agent.py": {
+      "sha256": "ea53280f127b1c9a7a4575beb0045701732acfde927aa9bc22fa75447ec9ecc3",
+      "bytes": 365728
+    },
+    "11fa34d:alternate.py": {
+      "sha256": "6557737b531c250a7be68e81a642e80f6621e8f141bde463148b9210a5ab2bb0",
+      "bytes": 295956
+    },
+    "4ff492d:agent.py": {
+      "sha256": "8e612a51408aa9ab3ba432ed4fce995edd4fb4163cde18e7083779f09f222ef7",
+      "bytes": 349256
+    },
+    "4ff492d:alternate.py": {
+      "sha256": "b478e004f85a065f8191f1c3eb27ba3dc912503420d34aa36a869bb4e2c044f2",
+      "bytes": 281098
+    }
+  },
+  "adapter_change": "Only r14lib historical file loading and lib13.load_prev use immutable Git/temp objects. Probe source, world facts and scripted responses remain unchanged."
+}

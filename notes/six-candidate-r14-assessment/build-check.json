@@ -1,0 +1,45 @@
+{
+  "label": "build-check",
+  "command": [
+    "/root/.pyenv/versions/3.12.15/bin/python3",
+    "prepare_six_miners.py",
+    "--check"
+  ],
+  "cwd": "/work/_tensor/oro/private/oro",
+  "head": "89fe97d2c1fe6b1775e4195861ca67e123fc4d6a",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "returncode": 0,
+  "elapsed_seconds": 7.299149247817695,
+  "before": {
+    "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+    "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+    "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+    "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+    "implementations/multi_optimizer/agent.py": "8367b69d5cc292bbefe4d9969a1592961f73e2e37faaff27dd6cbe6e53832111",
+    "miners/02_multi_optimizer/agent.py": "8367b69d5cc292bbefe4d9969a1592961f73e2e37faaff27dd6cbe6e53832111",
+    "implementations/multi_optimizer/alternate.py": "332806a804b8120ac202a9af1f5d3c5a138549fb944ee76f4e0936b0224e7e72",
+    "miners/02_multi_optimizer/agent_v1.py": "332806a804b8120ac202a9af1f5d3c5a138549fb944ee76f4e0936b0224e7e72",
+    "implementations/mixed_adaptive/agent.py": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+    "miners/03_mixed_adaptive/agent.py": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+    "implementations/mixed_adaptive/alternate.py": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750",
+    "miners/03_mixed_adaptive/agent_v1.py": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750"
+  },
+  "after": {
+    "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+    "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+    "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+    "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+    "implementations/multi_optimizer/agent.py": "8367b69d5cc292bbefe4d9969a1592961f73e2e37faaff27dd6cbe6e53832111",
+    "miners/02_multi_optimizer/agent.py": "8367b69d5cc292bbefe4d9969a1592961f73e2e37faaff27dd6cbe6e53832111",
+    "implementations/multi_optimizer/alternate.py": "332806a804b8120ac202a9af1f5d3c5a138549fb944ee76f4e0936b0224e7e72",
+    "miners/02_multi_optimizer/agent_v1.py": "332806a804b8120ac202a9af1f5d3c5a138549fb944ee76f4e0936b0224e7e72",
+    "implementations/mixed_adaptive/agent.py": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+    "miners/03_mixed_adaptive/agent.py": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+    "implementations/mixed_adaptive/alternate.py": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750",
+    "miners/03_mixed_adaptive/agent_v1.py": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750"
+  },
+  "stdout_stderr_sha256": "330ef8086de95aa3a2783f883d3d794957d08ba38288c48e24d1159340f262ea",
+  "log": "notes/six-candidate-r14-assessment/build-check.log"
+}

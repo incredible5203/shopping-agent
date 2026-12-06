@@ -1,0 +1,54 @@
+{
+  "command": [
+    "/root/.pyenv/versions/3.12.15/bin/python",
+    "notes/six-candidate-r14-assessment/mixed/replay.py",
+    "rivals-before",
+    "x0",
+    "t0_rivals.py",
+    "v16"
+  ],
+  "cwd": "/work/_tensor/oro/private/oro",
+  "environment": {
+    "ORO_PARITY_ARTIFACTS": "0",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/tmp/oro-private-test-deps"
+  },
+  "probe": {
+    "path": "notes/review-evidence/kevin-probes/r14-5963aa9/review-mixed/t0_rivals.py",
+    "sha256": "0dd87a44a24eca6904e4a0a71885d243cdb869288fde141c2da81712928ac7b9"
+  },
+  "before": {
+    "implementations/mixed_adaptive/agent.py": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+    "implementations/mixed_adaptive/alternate.py": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750",
+    "miners/03_mixed_adaptive/agent.py": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+    "miners/03_mixed_adaptive/agent_v1.py": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750"
+  },
+  "comparison_export": {
+    "commit": "11fa34dbcec78102f0cec1ee11e06cd1d62ca1fc",
+    "git_path": "miners/03_mixed_adaptive/agent.py",
+    "blob": "6144839f88020d2ec4fc6eb42e6e7ebcb7b1f0be",
+    "sha256": "711fca10c26c583831dc15fdfdb254d5d6fabaffd1fc2f9239f3931f2eac0f1f",
+    "bytes": 521132,
+    "temporary_path": "/tmp/oro-r14-mixed-assessment-89dihfu7/agent.py",
+    "method": "Immutable git show into new temporary namespace; no original restoration."
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 1.4932756423950195,
+  "after": {
+    "implementations/mixed_adaptive/agent.py": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+    "implementations/mixed_adaptive/alternate.py": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750",
+    "miners/03_mixed_adaptive/agent.py": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+    "miners/03_mixed_adaptive/agent_v1.py": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750"
+  },
+  "stable": true,
+  "outputs": {
+    "stdout": {
+      "path": "notes/six-candidate-r14-assessment/mixed/rivals-before.stdout",
+      "sha256": "1fb9edfff1e07d3aba27445e12d9bc10d8fbb78faa29c26a43a3ffcd259414ba"
+    },
+    "stderr": {
+      "path": "notes/six-candidate-r14-assessment/mixed/rivals-before.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
