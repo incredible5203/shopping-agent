@@ -1490,6 +1490,30 @@ def isolated_loss_shortcut(trigger,fallback,source):
     return alternative_found
 
 
+def retained_source_order(source,plan):
+    """Retain an omitted ordered loss branch without inventing its tiers."""
+    guards={}
+    for match in re.finditer(r'(?:^|[.!?\n])\s*((?:if|should)\b[^.!?\n]*)',source,re.I):
+        clause=match[1].strip()
+        if not re.search(r'\bbefore\s+(?:changing|switching)\b',clause,re.I):continue
+        if not isolated_loss_shortcut({'quote':clause},{'quote':source},source):raise ValueError('ordered conditional source is not independent of preferred work')
+        if any(quoted(clause,row.get('quote','')) for row in plan.get('fallbacks',[]) or []):continue
+        prior=source[:match.start(1)].rstrip().rstrip('.!?\n ')
+        preference=re.fullmatch(r'I\s+(?:strongly\s+)?prefer\s+(?:the\s+)?(.+)',re.split(r'[.!?\n]',prior)[-1].strip(),re.I)
+        if not preference or len(plan.get('items',[]))!=1 or plan.get('choice_groups') or plan.get('eligibility_by_item') or plan.get('eligibility'):raise ValueError('omitted ordered branch has no independently bound preferred scope')
+        item=str(plan['items'][0]['key']);rest=preference[1];conditions={}
+        for rule in plan.get('predicates',[]):
+            value=rule.get('value')
+            if str(rule.get('item'))!=item or rule.get('hard',True) is not False or rule.get('op')!='eq' or not isinstance(value,str) or not value:continue
+            pattern=r'(?<!\w)'+re.escape(value)+r'(?!\w)'
+            if re.search(pattern,rest,re.I):
+                conditions[str(rule['key'])]=deepcopy(rule);rest=re.sub(pattern,' ',rest,flags=re.I)
+        rest=re.sub(r'\b(?:the|and)\b',' ',rest,flags=re.I)
+        if not conditions or rest.strip(' ,/&-'):raise ValueError('preferred source values remain unrepresented')
+        guards[item]={'quote':clause,'conditions':conditions}
+    return guards
+
+
 def declared_nonexecution(contract,description,observation):
     """Use only a declared, affirmative typed non-execution result contract."""
     row=contract.get('nonexecution')
@@ -1548,6 +1572,7 @@ def source_objective_contract(source,plan):
     acquire the payable coordinate. Unknown residual meaning stays unresolved.
     """
     objective=deepcopy(plan.get('objective') or {'mode':'none','scope':'item','criteria':[]})
+    objective.pop('_source_debt',None)
     for row in objective.get('criteria',[]):
         if isinstance(row,dict):row.pop('_source_total',None)
     def subsequent(rest,criteria,index):
@@ -1601,6 +1626,12 @@ def source_objective_contract(source,plan):
                             except ValueError:pass
                 if matched:row['_source_total']=True
             if not matched:raise ValueError('named aggregate cannot inherit an omitted or mismatched coordinate')
+    for match in re.finditer(r'\bcheapest\b',source,re.I):
+        criteria=objective.get('criteria',[]);quote=objective.get('quote','')
+        owned=quoted(quote,source) and bool(re.search(r'\bcheapest\b',quote,re.I))
+        represented=objective.get('mode')!='none' and criteria and criteria[0].get('field') in {'@price','@payable_total'} and criteria[0].get('direction','min')=='min' and not criteria[0].get('order')
+        represented=represented and (objective.get('mode')=='lexicographic' or len(criteria)==1)
+        if not owned or not represented:objective['_source_debt']={'target':'objective','quote':match[0],'source':'request','attempted':True,'reason':'explicit monetary superlative has no faithful compiled coordinate'}
     return objective
 
 
@@ -1697,6 +1728,7 @@ class CandidateTable:
                 self.budget['unresolved']=True
             else:self.budget['strict']=strict
         self.objective = deepcopy(c.get('objective') or {'mode':'none','scope':'item','criteria':[]})
+        if self.objective.get('_source_debt'):self.pending.append(deepcopy(self.objective['_source_debt']))
         self.source_total_objective=canonical((self.objective,sorted((key,row['quantity']) for key,row in self.items.items())))
         if self.objective.get('mode') not in {'none','lexicographic','pareto','frontier'} or self.objective.get('scope') not in {'item','basket'}:
             raise ValueError('unknown objective semantics')
@@ -1825,6 +1857,7 @@ class CandidateTable:
             chosen.update(members)
         self.optional_items=chosen
         self.fallbacks={}
+        self.source_order_guards=retained_source_order(self.query,c)
         for row in c.get('fallbacks',[]):
             item=str(row.get('item','')); tiers=row.get('tiers')
             if item not in self.items or item in self.fallbacks or not quoted(row.get('quote'),self.query) or not isinstance(tiers,list) or not 2<=len(tiers)<=8:
@@ -2009,6 +2042,23 @@ class CandidateTable:
         if not offer or not offer.opened or self.source_steps.get(offer.source,0)<=event['step']:return False
         availability=self.stock_value(offer)
         return availability is False or number(availability) is not None and number(availability)<event['quantity']
+
+    def retained_order_loss(self,item):
+        """An omitted conditional stays latent until its owned selection loses stock."""
+        guard=self.source_order_guards.get(item)
+        if not guard:return False
+        if guard.get('loss'):return True
+        selected=getattr(self,'selected_offer_events',{}).get(item)
+        if not selected or selected['request_revision']!=self.request_revision:return False
+        offer=self.offers.get(tuple(selected['key']))
+        if not offer or not offer.opened:return True
+        available=self.stock_value(offer)
+        if available is not True and available is not False and number(available) is None:return True
+        if self.source_steps.get(offer.source,0)<=selected['step']:return False
+        if available is False or number(available) is not None and number(available)<selected['quantity']:
+            guard['loss']={**deepcopy(selected),'observed_source':offer.source,'store_revision':self.store_revision}
+            return True
+        return False
 
     def fallback_rank(self,lines):
         result={}
@@ -2642,6 +2692,8 @@ class CandidateTable:
         quantity=self.items[item]['quantity'] if quantity is None else quantity
         failed=[]
         unknown=[]
+        guard=self.source_order_guards.get(item)
+        if guard and self.retained_order_loss(item) and any(self.predicates.get(name)!=rule or self.predicate_result({**rule,'hard':True},offer)!='pass' for name,rule in guard['conditions'].items()):unknown.append('omitted ordered alternative remains unresolved')
         if not offer.opened or offer.parent:
             unknown.append('full purchasable SKU')
         stock=self.stock_value(offer)
@@ -4897,7 +4949,9 @@ class OptimizerEpisode:
                 if not hasattr(self.table,'selected_offer_events'):self.table.selected_offer_events={}
                 for line in lines:
                     item=str(line['item'])
-                    if self.table.fallback_rank([line]).get(item)==0:
+                    guard=self.table.source_order_guards.get(item)
+                    preferred=guard and all(self.table.predicates.get(name)==rule and self.table.predicate_result({**rule,'hard':True},self.table.offers[(line['id'],line.get('sku',''))])=='pass' for name,rule in guard['conditions'].items())
+                    if self.table.fallback_rank([line]).get(item)==0 or preferred:
                         prior=self.table.selected_offer_events.get(item)
                         if not prior or tuple(prior['key'])!=(line['id'],line.get('sku','')) or prior['request_revision']!=self.table.request_revision:
                             self.table.selected_offer_events[item]={'key':[line['id'],line.get('sku','')],'quantity':line['quantity'],'request_revision':self.table.request_revision,'step':self.step}
