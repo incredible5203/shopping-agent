@@ -5890,9 +5890,18 @@ class LivePlan:
                     if field in base or field in owned or not isinstance(field, str) or field.startswith('@') or isinstance(value, (dict, list)) or value is None:
                         continue
                     record[field] = value
-                records.append(record)
-            inventory.setdefault(str(item), []).extend(records or [base])
-        return inventory
+                records.append((record, set(record) - set(base)))
+            inventory.setdefault(str(item), []).extend(records or [(base, set())])
+        # A variant-only field joins discovery only where it carries an actual
+        # observed difference for the item or the request names it. A uniform
+        # unrelated variant field must not crowd out request-relevant work.
+        query = set(_words(self.sources.get('query', {}).get('value', '')))
+        output: dict[str, list[dict[str, Any]]] = {}
+        for item, rows in inventory.items():
+            widened = {field for _, added in rows for field in added}
+            keep = {field for field in widened if len({_stable(record[field]) for record, added in rows if field in added}) > 1 or set(_words(field)) & query}
+            output[item] = [{name: value for name, value in record.items() if name not in added or name in keep} for record, added in rows]
+        return output
 
     def compile_clarifications(self, patch: dict[str, Any]) -> None:
         for result in patch.get('clarification_results', []):

@@ -1,7 +1,7 @@
 # Mixed adaptive strategy
 
 Current implementation: **`mixed_adaptive.orchestrator.v19`**, a separately versioned broad evidence and procedure orchestrator.
-The standalone submission candidate is [agent.py](agent.py): **562,631
+The standalone submission candidate is [agent.py](agent.py): **563,440
 UTF-8 bytes**, strictly below 900,000. Status: `development_candidate`.
 
 The designated development base remains **`mixed_adaptive.v1`**;
