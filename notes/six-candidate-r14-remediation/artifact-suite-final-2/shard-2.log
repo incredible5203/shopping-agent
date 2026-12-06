@@ -1,0 +1,157 @@
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  3%]
+........................................................................ [  5%]
+........................................................................ [  6%]
+........................................................................ [  7%]
+........................................................................ [  9%]
+........................................................................ [ 10%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+........................................................................ [ 14%]
+........................................................................ [ 15%]
+........................................................................ [ 16%]
+........................................................................ [ 18%]
+........................................................................ [ 19%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 23%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 32%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+........................................................................ [ 37%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+........................................................................ [ 41%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 50%]
+........................................................................ [ 52%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 57%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 70%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 75%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 83%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+..FF.................................................................... [ 87%]
+........................................................................ [ 88%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+........................................................................ [ 95%]
+........................................................................ [ 96%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+....................................................                     [100%]
+=================================== FAILURES ===================================
+_ test_optional_question_cannot_spend_concrete_cart_and_freshness_reserve[agent.py] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/miners/02_multi_optimizer/agent.py')
+
+    def test_optional_question_cannot_spend_concrete_cart_and_freshness_reserve(target):
+        base=Path(__file__).resolve().parents[1]/'notes/review-evidence/kevin-probes/r11-7a65782/M1'
+        def module(name,path):
+            spec=importlib.util.spec_from_file_location(name,path);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);return mod
+        harness=module('multi_r11_tf_harness',base/'harness.py')
+        fixture=module('multi_r11_tf_contract',base/'tf6_contract.py')
+        model=h.load(target);policy=harness.policy('TF6-recovery-200000.json')
+        query=policy['query']+' Ask for my approval before ordering.'
+        contract=fixture.tf6_contract()
+        contract['duties']=[{'key':'approve','kind':'approval','quote':'Ask for my approval before ordering','action':{'tool':'message','args':{'content':'May I order?'}},'depends_on':[],'repeat_on_change':True}]
+        world=harness.TFWorld(policy,fixture.TF6_PRODUCTS,query=query,max_steps=11,replies=['Yes.'])
+        def brain(purpose,ctx,req):
+            if purpose=='compile':return copy.deepcopy(contract)
+            if purpose=='relate':
+                raw=ctx['observation'];out=harness.ideal_relate(ctx)
+                # M0 requires the actual exact-SKU membership/value witnesses;
+                # the published M1-only adapter supplied the parent only.
+                for variant in raw.get('variants',[]):
+                    child=harness.ideal_relate({**ctx,'observation':{**raw,**variant}})
+                    for key in ('meanings','values'):out[key].extend(child[key])
+                return out
+            return {'reply':{'answer':'yes','quote':h.reply_text(ctx['reply'])},'revisions':[],'unresolved':[],'clauses':[]}
+        harness.run(model,world,brain)
+>       assert world.finished and [o['sku'] for o in world.orders]==['s-red']
+E       assert (False)
+E        +  where False = <multi_r11_tf_harness.TFWorld object at 0x7587afbe7b90>.finished
+
+tests/test_multi_r11_remediation_interfaces.py:195: AssertionError
+_ test_optional_question_cannot_spend_concrete_cart_and_freshness_reserve[alternate.py] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/miners/02_multi_optimizer/agent_v1.py')
+
+    def test_optional_question_cannot_spend_concrete_cart_and_freshness_reserve(target):
+        base=Path(__file__).resolve().parents[1]/'notes/review-evidence/kevin-probes/r11-7a65782/M1'
+        def module(name,path):
+            spec=importlib.util.spec_from_file_location(name,path);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);return mod
+        harness=module('multi_r11_tf_harness',base/'harness.py')
+        fixture=module('multi_r11_tf_contract',base/'tf6_contract.py')
+        model=h.load(target);policy=harness.policy('TF6-recovery-200000.json')
+        query=policy['query']+' Ask for my approval before ordering.'
+        contract=fixture.tf6_contract()
+        contract['duties']=[{'key':'approve','kind':'approval','quote':'Ask for my approval before ordering','action':{'tool':'message','args':{'content':'May I order?'}},'depends_on':[],'repeat_on_change':True}]
+        world=harness.TFWorld(policy,fixture.TF6_PRODUCTS,query=query,max_steps=11,replies=['Yes.'])
+        def brain(purpose,ctx,req):
+            if purpose=='compile':return copy.deepcopy(contract)
+            if purpose=='relate':
+                raw=ctx['observation'];out=harness.ideal_relate(ctx)
+                # M0 requires the actual exact-SKU membership/value witnesses;
+                # the published M1-only adapter supplied the parent only.
+                for variant in raw.get('variants',[]):
+                    child=harness.ideal_relate({**ctx,'observation':{**raw,**variant}})
+                    for key in ('meanings','values'):out[key].extend(child[key])
+                return out
+            return {'reply':{'answer':'yes','quote':h.reply_text(ctx['reply'])},'revisions':[],'unresolved':[],'clauses':[]}
+        harness.run(model,world,brain)
+>       assert world.finished and [o['sku'] for o in world.orders]==['s-red']
+E       assert (False)
+E        +  where False = <multi_r11_tf_harness.TFWorld object at 0x7587b4e1b860>.finished
+
+tests/test_multi_r11_remediation_interfaces.py:195: AssertionError
+=============================== warnings summary ===============================
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[primary-0]
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[primary-20]
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[primary-30]
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[alternate-0]
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[alternate-20]
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[alternate-30]
+  tests/test_single_r3_remediation.py:361: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize('seconds',[0,20,30])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_optional_question_cannot_spend_concrete_cart_and_freshness_reserve[agent.py]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_optional_question_cannot_spend_concrete_cart_and_freshness_reserve[alternate.py]
+2 failed, 5522 passed, 6 warnings in 768.95s (0:12:48)

@@ -1,0 +1,30 @@
+{
+  "status": "all eleven Python frozen; root source-final-5 and rebuilt artifact acceptance pending",
+  "local_source_gate": {
+    "record": "../../multi-tier0-source-1.json",
+    "executed": 101,
+    "passed": 101,
+    "failed": 0,
+    "skipped": 0,
+    "stable": true
+  },
+  "native_replay": {
+    "record": "native-controls.json",
+    "executed": 24,
+    "passed": 24,
+    "stable": true,
+    "overlaps_source_gate": true
+  },
+  "prior_artifact_gate": {
+    "executed": 16572,
+    "passed": 16569,
+    "failed": 3,
+    "historical_checkpoint_only": true
+  },
+  "limitations": [
+    "Finite source/first-tier ownership checks; unsupported source stays unresolved.",
+    "Lower-tier global proof, exact-loss debt, fresh consent and all prior resource gates remain required.",
+    "Scripted offline inference and permissive terminal harness; no score or live-model guarantee."
+  ],
+  "model_and_native_asts_exact": true
+}

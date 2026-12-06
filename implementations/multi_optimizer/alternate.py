@@ -1292,7 +1292,7 @@ def conditional_tier_permission(trigger,fallback,source):
     return alternative_found
 
 
-def source_order_cells(source,plan):
+def source_order_cells(source,plan,validated_fallbacks=None):
     """Retain an omitted ordered loss branch without inventing its tiers."""
     guards={}
     for match in re.finditer(r'(?:^|[.!?\n])\s*((?:if|should)\b[^.!?\n]*)',source,re.I):
@@ -1304,9 +1304,15 @@ def source_order_cells(source,plan):
         preference=re.fullmatch(r'I\s+(?:strongly\s+)?prefer\s+(?:the\s+)?(.+)',re.split(r'[.!?\n]',prior)[-1].strip(),re.I)
         if not preference or len(plan.get('items',[]))!=1 or plan.get('choice_groups') or plan.get('eligibility_by_item') or plan.get('eligibility'):raise ValueError('omitted ordered branch has no independently bound preferred scope')
         item=str(plan['items'][0]['key']);rest=preference[1];conditions={}
+        fallback=(validated_fallbacks or {}).get(item)
+        commands=[part.strip().rstrip(' .!') for part in clause.split(',',1)[1].split(';')]
+        scope=fallback.get('quote','').strip().rstrip(' .!') if fallback else ''
+        # A hard atom can belong to a validated preference tier. The exact
+        # complete alternative command owns that role, never a generic label.
+        owned=set(fallback['tiers'][0]['conditions']) if scope in commands and re.search(r'\bbefore\s+(?:changing|switching)\b',scope,re.I) else set()
         for rule in plan.get('predicates',[]):
             value=rule.get('value')
-            if str(rule.get('item'))!=item or rule.get('hard',True) is not False or rule.get('op')!='eq' or not isinstance(value,str) or not value:continue
+            if str(rule.get('item'))!=item or rule.get('hard',True) is not False and str(rule.get('key')) not in owned or rule.get('op')!='eq' or not isinstance(value,str) or not value:continue
             pattern=r'(?<!\w)'+re.escape(value)+r'(?!\w)'
             if re.search(pattern,rest,re.I):
                 conditions[str(rule['key'])]=deepcopy(rule);rest=re.sub(pattern,' ',rest,flags=re.I)
@@ -1529,7 +1535,6 @@ class FrontierLedger:
             if not ids or len(set(ids))!=len(ids) or set(ids)-set(self.items) or set(ids)&grouped or type(group.get('min')) is not int or type(group.get('max')) is not int or not 1<=group['min']<=group['max']<=len(ids) or not in_source(group.get('quote'),self.request):raise ValueError('invalid item-choice cardinality')
             grouped|=set(ids)
         self.optional=grouped;self.fallback={}
-        self.source_branch_guards=source_order_cells(self.request,c)
         for fallback in c.get('fallbacks',[]):
             item=str(fallback.get('item'));tiers=fallback.get('tiers',[])
             if item not in self.items or item in self.fallback or not 2<=len(tiers)<=8 or not in_source(fallback.get('quote'),self.request):raise ValueError('unbound ordered preference')
@@ -1545,6 +1550,7 @@ class FrontierLedger:
                 if not conditional_tier_permission(trigger,fallback,self.request):raise ValueError('unknown conditional may constrain preferred purchase')
                 unknown=deepcopy(trigger)
             self.fallback[item]={**deepcopy(fallback),'trigger':None if unknown else trigger,'unresolved_trigger':unknown};self.owned[item]|=used
+        self.source_branch_guards=source_order_cells(self.request,c,self.fallback)
         self.relations=deepcopy(c.get('relations',[]))
         for row in self.relations:
             if not in_source(row.get('quote'),self.request) or row.get('op') not in ('eq','ne','lt','le','gt','ge') or type(row.get('hard',True)) is not bool:raise ValueError('unbound selected relation')

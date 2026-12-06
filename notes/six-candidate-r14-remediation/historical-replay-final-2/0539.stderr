@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r14-remediation/historical_child.py", line 155, in main
+    runpy.run_path(str(script), run_name="__main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round7-5447b8e/independence/winners_alt.py", line 24, in <module>
+    o = sh(p)
+        ^^^^^
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round7-5447b8e/independence/winners_alt.py", line 15, in sh
+    try: t = N().visit(ast.parse(open(p, encoding='utf-8', errors='replace').read()))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r14-remediation/historical_child.py", line 78, in guarded_open
+    return original_open(remap(file), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r14-remediation/historical_child.py", line 107, in audit
+    raise PermissionError("R14_REPLAY_BLOCKED_WINNER_SOURCE")
+PermissionError: R14_REPLAY_BLOCKED_WINNER_SOURCE

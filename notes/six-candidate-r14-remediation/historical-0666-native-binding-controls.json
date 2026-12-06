@@ -1,0 +1,202 @@
+{
+  "method": "Inline native-binding contrary controls: original inspected fresh/opened/confirm/buy loop plus actual literal currency credits and native record_bindings to real price/currency/stock paths. No price/cost or membership runtime guard is monkeypatched. Guard checks do not dispatch purchase.",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/tmp/oro-private-test-deps:tests"
+  },
+  "inputs": {
+    "artifact": "miners/03_mixed_adaptive/agent.py",
+    "helper_definitions": "notes/review-evidence/wesley-round2-2026-12-03/plain-probes.py",
+    "record_bindings": {
+      "price_path": [
+        "price"
+      ],
+      "currency_path": [
+        "currency"
+      ],
+      "stock_path": [
+        "in_stock"
+      ]
+    },
+    "record_override": {
+      "currency": "credits"
+    },
+    "replies": [
+      "yes",
+      "YES",
+      {
+        "value": "Yes"
+      },
+      true,
+      "Yes.",
+      "Yes, that's the one I want.",
+      {
+        "reply": "yes"
+      },
+      {
+        "message": "Yes, it is."
+      },
+      "no",
+      "No.",
+      "Yes but not in red",
+      "No, I need the case"
+    ]
+  },
+  "before": {
+    "miners/03_mixed_adaptive/agent.py": "24e96a969b0753572007a00bfa0370e88e5e2970899d126ecfc03d0c67e50fa0",
+    "notes/review-evidence/wesley-round2-2026-12-03/plain-probes.py": "20639b36d07e9286c14ac2e961c21d019882d50eb7cece166578d6a79c53da23"
+  },
+  "after": {
+    "miners/03_mixed_adaptive/agent.py": "24e96a969b0753572007a00bfa0370e88e5e2970899d126ecfc03d0c67e50fa0",
+    "notes/review-evidence/wesley-round2-2026-12-03/plain-probes.py": "20639b36d07e9286c14ac2e961c21d019882d50eb7cece166578d6a79c53da23"
+  },
+  "rows": [
+    {
+      "reply": "yes",
+      "member": "member",
+      "price": "Measure(amount=Decimal('90'), unit='credits')",
+      "payable": "Measure(amount=Decimal('90'), unit='credits')",
+      "buy_guard": [
+        true,
+        "typed final invariants passed"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no."
+    },
+    {
+      "reply": "YES",
+      "member": "member",
+      "price": "Measure(amount=Decimal('90'), unit='credits')",
+      "payable": "Measure(amount=Decimal('90'), unit='credits')",
+      "buy_guard": [
+        true,
+        "typed final invariants passed"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no."
+    },
+    {
+      "reply": {
+        "value": "Yes"
+      },
+      "member": "member",
+      "price": "Measure(amount=Decimal('90'), unit='credits')",
+      "payable": "Measure(amount=Decimal('90'), unit='credits')",
+      "buy_guard": [
+        true,
+        "typed final invariants passed"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no."
+    },
+    {
+      "reply": true,
+      "member": "member",
+      "price": "Measure(amount=Decimal('90'), unit='credits')",
+      "payable": "Measure(amount=Decimal('90'), unit='credits')",
+      "buy_guard": [
+        true,
+        "typed final invariants passed"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no."
+    },
+    {
+      "reply": "Yes.",
+      "member": "member",
+      "price": "Measure(amount=Decimal('90'), unit='credits')",
+      "payable": "Measure(amount=Decimal('90'), unit='credits')",
+      "buy_guard": [
+        true,
+        "typed final invariants passed"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no."
+    },
+    {
+      "reply": "Yes, that's the one I want.",
+      "member": "member",
+      "price": "Measure(amount=Decimal('90'), unit='credits')",
+      "payable": "Measure(amount=Decimal('90'), unit='credits')",
+      "buy_guard": [
+        true,
+        "typed final invariants passed"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no."
+    },
+    {
+      "reply": {
+        "reply": "yes"
+      },
+      "member": "member",
+      "price": "Measure(amount=Decimal('90'), unit='credits')",
+      "payable": "Measure(amount=Decimal('90'), unit='credits')",
+      "buy_guard": [
+        true,
+        "typed final invariants passed"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no."
+    },
+    {
+      "reply": {
+        "message": "Yes, it is."
+      },
+      "member": "member",
+      "price": "Measure(amount=Decimal('90'), unit='credits')",
+      "payable": "Measure(amount=Decimal('90'), unit='credits')",
+      "buy_guard": [
+        true,
+        "typed final invariants passed"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no."
+    },
+    {
+      "reply": "no",
+      "member": "nonmember",
+      "price": "Measure(amount=Decimal('90'), unit='credits')",
+      "payable": "Measure(amount=Decimal('90'), unit='credits')",
+      "buy_guard": [
+        false,
+        "a parent metadata record or unassigned SKU is not a purchase candidate"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no."
+    },
+    {
+      "reply": "No.",
+      "member": "nonmember",
+      "price": "Measure(amount=Decimal('90'), unit='credits')",
+      "payable": "Measure(amount=Decimal('90'), unit='credits')",
+      "buy_guard": [
+        false,
+        "a parent metadata record or unassigned SKU is not a purchase candidate"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no."
+    },
+    {
+      "reply": "Yes but not in red",
+      "member": "unresolved",
+      "price": "Measure(amount=Decimal('90'), unit='credits')",
+      "payable": "Measure(amount=Decimal('90'), unit='credits')",
+      "buy_guard": [
+        false,
+        "selected item membership or semantic constraints are unresolved"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no."
+    },
+    {
+      "reply": "No, I need the case",
+      "member": "unresolved",
+      "price": "Measure(amount=Decimal('90'), unit='credits')",
+      "payable": "Measure(amount=Decimal('90'), unit='credits')",
+      "buy_guard": [
+        false,
+        "an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no."
+    }
+  ],
+  "separate_required_approval_control": {
+    "member": "member",
+    "buy_guard": [
+      false,
+      "required process is unfinished"
+    ],
+    "completed_procedures": []
+  },
+  "stable": true
+}

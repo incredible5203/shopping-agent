@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r14-remediation/historical_child.py", line 155, in main
+    runpy.run_path(str(script), run_name="__main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-round4-2026-12-03/single-probes.py", line 325, in <module>
+    completed_seed = subprocess.run([sys.executable, "-c", hash_snippet, str(PRIVATE)],
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.12.15/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.12.15/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/root/.pyenv/versions/3.12.15/lib/python3.12/subprocess.py", line 1823, in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r14-remediation/historical_child.py", line 126, in audit
+    raise PermissionError("R14_REPLAY_BLOCKED_PROCESS: " + repr(command))
+PermissionError: R14_REPLAY_BLOCKED_PROCESS: ['/root/.pyenv/versions/3.12.15/bin/python3', '-c', "\nimport importlib.util,json,sys\nfrom pathlib import Path\nprivate=Path(sys.argv[1]);sys.path.insert(0,str(private/'tests'))\nfrom test_independent_family_contracts import World\nspec=importlib.util.spec_from_file_location('single_hash_probe',private/'implementations/single_precision/agent.py')\na=importlib.util.module_from_spec(spec);sys.modules[spec.name]=a;spec.loader.exec_module(a)\na.ProxyClient=lambda **kwargs:None\nm=a.VerificationFSM(World().episode(),a.InferenceModelPolicy(),[])\nm.items={'1':{'id':'1','kind':'item','quote':'item','quantity':1,'generic':True,'constraints':[]}}\nm.rules={'questions_limit':4};m.tools={'message':[{'name':'AskShopper','args':{},'paths':{'message':['message']}}]}\nfor index in (0,1):\n attrs={'id':str(index),'title':'Title '+str(index),'price':index+30,'color':['red','blue'][index],'voltage':['5V','12V'][index]}\n p=a.Listing(str(index),'',attrs['title'],'',attrs,index+30,'credits',True,'S',attrs,1)\n m.listings[p.key]=p\nmessages=[]\ndef send(name,args,role):\n messages.append(args['message']);return 'No preference.'\nm.send=send;m.extract=lambda *args,**kwargs:{'no_preference':True}\nm.clarify_observed_hint()\nprint(json.dumps(messages))\n", '/work/_tensor/oro/private/oro']

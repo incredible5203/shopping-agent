@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r14-remediation/historical_child.py", line 155, in main
+    runpy.run_path(str(script), run_name="__main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round2-6280bf1/probe_competitors.py", line 4, in <module>
+    import probe_new as P
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round2-6280bf1/probe_new.py", line 67, in <module>
+    s = named_state(B, family)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round2-6280bf1/probe_new.py", line 50, in named_state
+    s = B.LivePlan(query, copy.deepcopy(tools or TOOLS), family)
+        ^^^^^^^^^^
+AttributeError: module 'probe_single_precision' has no attribute 'LivePlan'

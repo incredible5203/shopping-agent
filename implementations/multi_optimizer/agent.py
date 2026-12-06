@@ -1490,7 +1490,7 @@ def isolated_loss_shortcut(trigger,fallback,source):
     return alternative_found
 
 
-def retained_source_order(source,plan):
+def retained_source_order(source,plan,validated_fallbacks=None):
     """Retain an omitted ordered loss branch without inventing its tiers."""
     guards={}
     for match in re.finditer(r'(?:^|[.!?\n])\s*((?:if|should)\b[^.!?\n]*)',source,re.I):
@@ -1502,9 +1502,15 @@ def retained_source_order(source,plan):
         preference=re.fullmatch(r'I\s+(?:strongly\s+)?prefer\s+(?:the\s+)?(.+)',re.split(r'[.!?\n]',prior)[-1].strip(),re.I)
         if not preference or len(plan.get('items',[]))!=1 or plan.get('choice_groups') or plan.get('eligibility_by_item') or plan.get('eligibility'):raise ValueError('omitted ordered branch has no independently bound preferred scope')
         item=str(plan['items'][0]['key']);rest=preference[1];conditions={}
+        fallback=(validated_fallbacks or {}).get(item)
+        commands=[part.strip().rstrip(' .!') for part in clause.split(',',1)[1].split(';')]
+        scope=fallback.get('quote','').strip().rstrip(' .!') if fallback else ''
+        # A hard atom can belong to a validated preference tier. The exact
+        # complete alternative command owns that role, never a generic label.
+        owned=set(fallback['tiers'][0]['conditions']) if scope in commands and re.search(r'\bbefore\s+(?:changing|switching)\b',scope,re.I) else set()
         for rule in plan.get('predicates',[]):
             value=rule.get('value')
-            if str(rule.get('item'))!=item or rule.get('hard',True) is not False or rule.get('op')!='eq' or not isinstance(value,str) or not value:continue
+            if str(rule.get('item'))!=item or rule.get('hard',True) is not False and str(rule.get('key')) not in owned or rule.get('op')!='eq' or not isinstance(value,str) or not value:continue
             pattern=r'(?<!\w)'+re.escape(value)+r'(?!\w)'
             if re.search(pattern,rest,re.I):
                 conditions[str(rule['key'])]=deepcopy(rule);rest=re.sub(pattern,' ',rest,flags=re.I)
@@ -1857,7 +1863,6 @@ class CandidateTable:
             chosen.update(members)
         self.optional_items=chosen
         self.fallbacks={}
-        self.source_order_guards=retained_source_order(self.query,c)
         for row in c.get('fallbacks',[]):
             item=str(row.get('item','')); tiers=row.get('tiers')
             if item not in self.items or item in self.fallbacks or not quoted(row.get('quote'),self.query) or not isinstance(tiers,list) or not 2<=len(tiers)<=8:
@@ -1878,6 +1883,7 @@ class CandidateTable:
                 if not isolated_loss_shortcut(trigger,row,self.query):raise ValueError('unsupported conditional instruction is not independent of preferred work')
                 unresolved=deepcopy(trigger)
             self.fallbacks[item]={**deepcopy(row),'atoms':atoms,'trigger':None if unresolved else trigger,'unresolved_trigger':unresolved}
+        self.source_order_guards=retained_source_order(self.query,c,self.fallbacks)
         self.relations=deepcopy(c.get('relations',[]))
         for row in self.relations:
             if not quoted(row.get('quote'),self.query) or row.get('op') not in {'eq','ne','lt','le','gt','ge'} or type(row.get('hard',True)) is not bool:

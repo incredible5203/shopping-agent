@@ -85,6 +85,34 @@ unsupported lower branch. Unrelated or stale events and guessed global absence
 cannot create or erase that state. Add adjacent actual-loss/no-loss controls
 and correct code; no original test migration is justified.
 
+## Artifact-suite-final-2: represented tier-zero preference regression
+
+The complete rebuilt-artifact run executed 16572 cases with stable inputs:
+16569 passed and three failed, with no error or skip. The failures are the
+original M1 cooperative route-repair case in `test_multi_r12_interfaces.py`
+and the two native approval/reserve cases in
+`test_multi_r11_remediation_interfaces.py`. All use a normal in-stock preferred
+offer, with no selected stockout.
+
+Their valid extracted fallback represents three tiers, quotes the actual
+ordered consequence, and owns model/color predicates in tier zero. Those
+predicates use `hard:true` inside the fallback, where native tier ownership
+gives them preference semantics. The new guard considered only standalone
+`hard:false` predicates, so it rejected the constructor before any tool work.
+Expanding the fixture's quote to the entire source conditional restores normal
+M1 route repair and purchase in ten calls without changing source code. This
+isolates a real representation-compatibility regression, not an incorrect old
+expectation or permission to ignore source debt.
+
+The narrow repair may recognize validated same-item tier-zero atom ownership
+as a source-bound preferred representation. It must not trust a tier label,
+skip source residuals, grant an unproved lower route, or alter global fallback
+proof. Preserve all three old expectations and add adjacent valid/invalid
+ownership and actual-loss controls. No test migration is justified. The two
+interface files are added to source acceptance; subsequent source and artifact
+runs use six disjoint shards on the available sixteen CPUs, retaining exact
+node identities and every original assertion.
+
 The family addendum must bind native positive/adverse reproductions, revised
 source/test hashes and exact controls. Stable source acceptance, a new
 committed-input build and the complete revised artifact suite are required

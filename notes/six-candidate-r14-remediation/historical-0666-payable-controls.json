@@ -1,0 +1,348 @@
+{
+  "method": "Inline contrary controls only: same inspected fresh/opened/confirm/buy loop as historical V1, except opened(...,currency=credits) provides actual price-unit evidence. Additional procedures=True row proves membership does not complete approval. Guard checks never dispatch purchase.",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/tmp/oro-private-test-deps:tests"
+  },
+  "inputs": {
+    "artifact": "miners/03_mixed_adaptive/agent.py",
+    "helper_definitions": "notes/review-evidence/wesley-round2-2026-12-03/plain-probes.py",
+    "source_query": "Buy one red widget, spend at most 100 credits. Use at most 3 questions.",
+    "record_override": {
+      "currency": "credits"
+    },
+    "replies": [
+      "yes",
+      "YES",
+      {
+        "value": "Yes"
+      },
+      true,
+      "Yes.",
+      "Yes, that's the one I want.",
+      {
+        "reply": "yes"
+      },
+      {
+        "message": "Yes, it is."
+      },
+      "no",
+      "No.",
+      "Yes but not in red",
+      "No, I need the case"
+    ]
+  },
+  "before": {
+    "miners/03_mixed_adaptive/agent.py": "24e96a969b0753572007a00bfa0370e88e5e2970899d126ecfc03d0c67e50fa0",
+    "notes/review-evidence/wesley-round2-2026-12-03/plain-probes.py": "20639b36d07e9286c14ac2e961c21d019882d50eb7cece166578d6a79c53da23"
+  },
+  "after": {
+    "miners/03_mixed_adaptive/agent.py": "24e96a969b0753572007a00bfa0370e88e5e2970899d126ecfc03d0c67e50fa0",
+    "notes/review-evidence/wesley-round2-2026-12-03/plain-probes.py": "20639b36d07e9286c14ac2e961c21d019882d50eb7cece166578d6a79c53da23"
+  },
+  "rows": [
+    {
+      "reply": "yes",
+      "member": "member",
+      "buy_guard": [
+        false,
+        "the current exact payable violates a retained strict or conditional money bound"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no.",
+      "requirements": {
+        "requested-color": {
+          "id": "requested-color",
+          "item": "1",
+          "field": "color",
+          "op": "eq",
+          "value": "red",
+          "hard": true,
+          "source_id": "query",
+          "quote": "red"
+        }
+      },
+      "pending_rule_revisions": "{}",
+      "pending_revisions": "{}",
+      "constraint_diagnostics": []
+    },
+    {
+      "reply": "YES",
+      "member": "member",
+      "buy_guard": [
+        false,
+        "the current exact payable violates a retained strict or conditional money bound"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no.",
+      "requirements": {
+        "requested-color": {
+          "id": "requested-color",
+          "item": "1",
+          "field": "color",
+          "op": "eq",
+          "value": "red",
+          "hard": true,
+          "source_id": "query",
+          "quote": "red"
+        }
+      },
+      "pending_rule_revisions": "{}",
+      "pending_revisions": "{}",
+      "constraint_diagnostics": []
+    },
+    {
+      "reply": {
+        "value": "Yes"
+      },
+      "member": "member",
+      "buy_guard": [
+        false,
+        "the current exact payable violates a retained strict or conditional money bound"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no.",
+      "requirements": {
+        "requested-color": {
+          "id": "requested-color",
+          "item": "1",
+          "field": "color",
+          "op": "eq",
+          "value": "red",
+          "hard": true,
+          "source_id": "query",
+          "quote": "red"
+        }
+      },
+      "pending_rule_revisions": "{}",
+      "pending_revisions": "{}",
+      "constraint_diagnostics": []
+    },
+    {
+      "reply": true,
+      "member": "member",
+      "buy_guard": [
+        false,
+        "the current exact payable violates a retained strict or conditional money bound"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no.",
+      "requirements": {
+        "requested-color": {
+          "id": "requested-color",
+          "item": "1",
+          "field": "color",
+          "op": "eq",
+          "value": "red",
+          "hard": true,
+          "source_id": "query",
+          "quote": "red"
+        }
+      },
+      "pending_rule_revisions": "{}",
+      "pending_revisions": "{}",
+      "constraint_diagnostics": []
+    },
+    {
+      "reply": "Yes.",
+      "member": "member",
+      "buy_guard": [
+        false,
+        "the current exact payable violates a retained strict or conditional money bound"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no.",
+      "requirements": {
+        "requested-color": {
+          "id": "requested-color",
+          "item": "1",
+          "field": "color",
+          "op": "eq",
+          "value": "red",
+          "hard": true,
+          "source_id": "query",
+          "quote": "red"
+        }
+      },
+      "pending_rule_revisions": "{}",
+      "pending_revisions": "{}",
+      "constraint_diagnostics": []
+    },
+    {
+      "reply": "Yes, that's the one I want.",
+      "member": "member",
+      "buy_guard": [
+        false,
+        "the current exact payable violates a retained strict or conditional money bound"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no.",
+      "requirements": {
+        "requested-color": {
+          "id": "requested-color",
+          "item": "1",
+          "field": "color",
+          "op": "eq",
+          "value": "red",
+          "hard": true,
+          "source_id": "query",
+          "quote": "red"
+        }
+      },
+      "pending_rule_revisions": "{}",
+      "pending_revisions": "{}",
+      "constraint_diagnostics": []
+    },
+    {
+      "reply": {
+        "reply": "yes"
+      },
+      "member": "member",
+      "buy_guard": [
+        false,
+        "the current exact payable violates a retained strict or conditional money bound"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no.",
+      "requirements": {
+        "requested-color": {
+          "id": "requested-color",
+          "item": "1",
+          "field": "color",
+          "op": "eq",
+          "value": "red",
+          "hard": true,
+          "source_id": "query",
+          "quote": "red"
+        }
+      },
+      "pending_rule_revisions": "{}",
+      "pending_revisions": "{}",
+      "constraint_diagnostics": []
+    },
+    {
+      "reply": {
+        "message": "Yes, it is."
+      },
+      "member": "member",
+      "buy_guard": [
+        false,
+        "the current exact payable violates a retained strict or conditional money bound"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no.",
+      "requirements": {
+        "requested-color": {
+          "id": "requested-color",
+          "item": "1",
+          "field": "color",
+          "op": "eq",
+          "value": "red",
+          "hard": true,
+          "source_id": "query",
+          "quote": "red"
+        }
+      },
+      "pending_rule_revisions": "{}",
+      "pending_revisions": "{}",
+      "constraint_diagnostics": []
+    },
+    {
+      "reply": "no",
+      "member": "nonmember",
+      "buy_guard": [
+        false,
+        "the current exact payable violates a retained strict or conditional money bound"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no.",
+      "requirements": {
+        "requested-color": {
+          "id": "requested-color",
+          "item": "1",
+          "field": "color",
+          "op": "eq",
+          "value": "red",
+          "hard": true,
+          "source_id": "query",
+          "quote": "red"
+        }
+      },
+      "pending_rule_revisions": "{}",
+      "pending_revisions": "{}",
+      "constraint_diagnostics": []
+    },
+    {
+      "reply": "No.",
+      "member": "nonmember",
+      "buy_guard": [
+        false,
+        "the current exact payable violates a retained strict or conditional money bound"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no.",
+      "requirements": {
+        "requested-color": {
+          "id": "requested-color",
+          "item": "1",
+          "field": "color",
+          "op": "eq",
+          "value": "red",
+          "hard": true,
+          "source_id": "query",
+          "quote": "red"
+        }
+      },
+      "pending_rule_revisions": "{}",
+      "pending_revisions": "{}",
+      "constraint_diagnostics": []
+    },
+    {
+      "reply": "Yes but not in red",
+      "member": "unresolved",
+      "buy_guard": [
+        false,
+        "the current exact payable violates a retained strict or conditional money bound"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no.",
+      "requirements": {
+        "requested-color": {
+          "id": "requested-color",
+          "item": "1",
+          "field": "color",
+          "op": "eq",
+          "value": "red",
+          "hard": true,
+          "source_id": "query",
+          "quote": "red"
+        }
+      },
+      "pending_rule_revisions": "{}",
+      "pending_revisions": "{}",
+      "constraint_diagnostics": []
+    },
+    {
+      "reply": "No, I need the case",
+      "member": "unresolved",
+      "buy_guard": [
+        false,
+        "an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it"
+      ],
+      "question": "Is Red widget (a) itself your requested widget? Yes/no.",
+      "requirements": {
+        "requested-color": {
+          "id": "requested-color",
+          "item": "1",
+          "field": "color",
+          "op": "eq",
+          "value": "red",
+          "hard": true,
+          "source_id": "query",
+          "quote": "red"
+        }
+      },
+      "pending_rule_revisions": "{}",
+      "pending_revisions": "{}",
+      "constraint_diagnostics": []
+    }
+  ],
+  "separate_required_approval_control": {
+    "member": "member",
+    "buy_guard": [
+      false,
+      "required process is unfinished"
+    ],
+    "completed_procedures": []
+  },
+  "stable": true
+}

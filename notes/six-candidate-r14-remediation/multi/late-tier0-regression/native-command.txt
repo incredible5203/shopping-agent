@@ -1,0 +1,21 @@
+ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps:tests python - <<'PY'
+import hashlib, importlib.util, json, sys
+from pathlib import Path
+root=Path.cwd(); directory=root/'notes/six-candidate-r14-remediation/multi/late-tier0-regression'
+snapshot=json.loads((directory/'frozen-python.json').read_text())
+def bindings():return {name:hashlib.sha256((root/name).read_bytes()).hexdigest() for name in snapshot['files']}
+before=bindings(); path=root/'tests/test_six_candidate_r14_multi_tier0_scope.py'
+spec=importlib.util.spec_from_file_location('r14_tier0_final_native_fixture',path);fixture=importlib.util.module_from_spec(spec);sys.modules[spec.name]=fixture;spec.loader.exec_module(fixture)
+modes=['normal','reserve','missing_route','loss','wrong_item','missing_atom','invalid_atom','wrong_quote','unrelated_command','wrong_value','unconditional_atom','otherwise']
+runs=[]
+for target in [root/'implementations/multi_optimizer/agent.py',root/'implementations/multi_optimizer/alternate.py']:
+ for mode in modes:
+  world,events,proxy,history=fixture.native_case(target,mode)
+  positive=mode in ['normal','reserve','missing_route']
+  correct=(world.finished and [o['sku'] for o in world.orders]==['s-red'] and len(world.calls)<=(11 if mode=='reserve' else 12)) if positive else (not world.orders and (any(c['name']=='add_to_cart' and c['args'].get('sku')=='s-red' for c in world.calls) if mode=='loss' else not world.calls))
+  runs.append({'target':str(target.relative_to(root)),'mode':mode,'assertion':bool(correct),'query':world.query,'stockout_remaining':sorted(world.stockout_on_add),'products':world.products,'calls':world.calls,'orders':world.orders,'finished':world.finished,'messages':world.messages,'events':events,'history':history,'requests':proxy.requests})
+after=bindings();result={'before':before,'after':after,'stable':before==after,'runs':runs,'passed':sum(x['assertion'] for x in runs),'executed':len(runs),'limitations':'Scripted native entrypoints and permissive terminal harness; no independent scorer or live model claim.'}
+with (directory/'native-controls.json').open('x') as out:json.dump(result,out,indent=2,default=str);out.write('\n')
+print(json.dumps({'executed':len(runs),'passed':result['passed'],'stable':result['stable'],'cases':[{'target':x['target'],'mode':x['mode'],'assertion':x['assertion'],'calls':len(x['calls']),'orders':x['orders'],'questions':len(x['messages'])} for x in runs]},indent=2))
+assert result['passed']==result['executed'] and result['stable']
+PY

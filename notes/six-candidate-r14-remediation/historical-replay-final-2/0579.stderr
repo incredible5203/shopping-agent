@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r14-remediation/historical_child.py", line 155, in main
+    runpy.run_path(str(script), run_name="__main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round7-5447b8e/single/q08_replies.py", line 2, in <module>
+    from base7 import *
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round7-5447b8e/single/base7.py", line 48, in <module>
+    AGENTS = {w: load_agent(w) for w in ("S0", "S1")}
+                 ^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round7-5447b8e/single/base7.py", line 38, in load_agent
+    assert digest.startswith(EXPECT[which]), (which, digest)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('S0', 'ae0c87648d2ede0328391b1225d8a3bc404f7cae378fb88394c6f92c25cd3dc6')

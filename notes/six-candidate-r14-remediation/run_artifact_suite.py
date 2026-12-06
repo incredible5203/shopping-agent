@@ -1,4 +1,4 @@
-"""Run the entire tests directory in three authenticated, file-disjoint shards.
+"""Run the entire tests directory in six authenticated, file-disjoint shards.
 
 Collection is checked twice; every collected node must execute exactly once.
 Each process retains raw collection/run output and JUnit results. Test assertions,
@@ -42,7 +42,7 @@ def main():
     groups = {}
     for node in all_nodes:
         groups.setdefault(node.split("::", 1)[0], []).append(node)
-    shards = [{"paths": [], "nodes": []} for _ in range(3)]
+    shards = [{"paths": [], "nodes": []} for _ in range(6)]
     for path, nodes in sorted(groups.items(), key=lambda row: (-len(row[1]), row[0])):
         shard = min(shards, key=lambda row: len(row["nodes"]))
         shard["paths"].append(path)
@@ -86,8 +86,8 @@ def main():
         print(json.dumps({key: record[key] for key in ("index", "returncode", "elapsed_seconds", "counts")}), flush=True)
         return record
 
-    with ThreadPoolExecutor(max_workers=3) as executor:
-        rows = list(executor.map(execute, range(3)))
+    with ThreadPoolExecutor(max_workers=6) as executor:
+        rows = list(executor.map(execute, range(6)))
     union = [node for row in rows for node in row["nodes"]]
     assert len(union) == len(set(union)) and sorted(union) == sorted(all_nodes)
     report = {"full_collection": full_collect, "full_nodes": all_nodes,

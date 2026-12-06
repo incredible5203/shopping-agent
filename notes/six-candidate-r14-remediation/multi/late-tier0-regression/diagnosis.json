@@ -1,0 +1,2093 @@
+{
+  "purpose": "Read-only exact cooperative missing price-route fixture plus complete-conditional quote contrary control; no live calls.",
+  "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.",
+  "policy": {
+    "max_calls_per_turn": 16,
+    "max_steps": 30,
+    "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.",
+    "tool_contract_version": "oro_task_tools_v2",
+    "tools": [
+      {
+        "function": {
+          "description": "Full-text search the catalog. Returns up to 10 products.",
+          "name": "search",
+          "parameters": {
+            "properties": {
+              "in_stock": {
+                "type": "boolean"
+              },
+              "k": {
+                "type": "integer"
+              },
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Filter the catalog by structured constraints. Returns up to 10 candidates.",
+          "name": "filter",
+          "parameters": {
+            "properties": {
+              "brand": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "in_stock": {
+                "type": "boolean"
+              },
+              "k": {
+                "type": "integer"
+              },
+              "max_price": {
+                "type": "number"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "View one product, raw product facts, and its variants (sku, current price, current stock).",
+          "name": "view",
+          "parameters": {
+            "properties": {
+              "product_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "product_id"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Compare up to 5 products side by side, including raw product facts.",
+          "name": "compare",
+          "parameters": {
+            "properties": {
+              "product_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "product_ids"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Check the CURRENT stock and price of a specific variant. Use this to verify before ordering.",
+          "name": "inspect_stock",
+          "parameters": {
+            "properties": {
+              "product_id": {
+                "type": "string"
+              },
+              "sku": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "product_id",
+              "sku"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Inspect the current cart.",
+          "name": "inspect_cart",
+          "parameters": {
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Add a specific variant to the cart.",
+          "name": "add_to_cart",
+          "parameters": {
+            "properties": {
+              "product_id": {
+                "type": "string"
+              },
+              "sku": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "product_id",
+              "sku"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Remove a variant from the cart.",
+          "name": "remove_from_cart",
+          "parameters": {
+            "properties": {
+              "product_id": {
+                "type": "string"
+              },
+              "sku": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "product_id",
+              "sku"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Send a short message to the shopper.",
+          "name": "message",
+          "parameters": {
+            "properties": {
+              "content": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "content"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Place the order for a variant in the cart. Ends the session. When the shopper asked for a reason, include structured justification claims grounded in viewed facts.",
+          "name": "place_test_order",
+          "parameters": {
+            "properties": {
+              "justification": {
+                "properties": {
+                  "claims": {
+                    "items": {
+                      "properties": {
+                        "evidence": {
+                          "description": "Short source phrase from view/compare/inspect_stock.",
+                          "type": "string"
+                        },
+                        "field": {
+                          "description": "One of category, resolution, refresh_rate, screen_size, price, in_stock, brand, streaming, microphone, privacy_cover, autofocus, hdr.",
+                          "type": "string"
+                        },
+                        "value": {
+                          "description": "The claimed value, e.g. Webcams, 4k, 49.98, true, Adesso.",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "field",
+                        "value"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "summary": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "product_id": {
+                "type": "string"
+              },
+              "sku": {
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      }
+    ]
+  },
+  "full_conditional": "If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models",
+  "before": {
+    "implementations/multi_optimizer/agent.py": "72cfe1012489309d130735cfe5e98f5b159579ecf19ce669c7f5c940a804a84c",
+    "implementations/multi_optimizer/alternate.py": "a3cb29bca1bd1298c353736664d7d9980d858f4915d49935f15e7c1bf42f59de",
+    "miners/02_multi_optimizer/agent.py": "72cfe1012489309d130735cfe5e98f5b159579ecf19ce669c7f5c940a804a84c",
+    "miners/02_multi_optimizer/agent_v1.py": "a3cb29bca1bd1298c353736664d7d9980d858f4915d49935f15e7c1bf42f59de",
+    "notes/review-evidence/kevin-probes/r11-7a65782/M1/harness.py": "498e0b7e729b4b10481f49bc5ced12c64e6ed521d1cd7927ed9ac97ee6c1d13b",
+    "notes/review-evidence/kevin-probes/r11-7a65782/M1/tf6_contract.py": "bf1094be641c71429738513bd49021521a2f791e97cf2b2ad7d4c60b5434d77f",
+    "/work/_tensor/oro/public/oro/trajectory-viewer/tests/fixtures/oro-episodes/TF6-recovery-200000.json": "e525a376dbe6d07704c6a1170dd6e0e57f5ecb721c31fadbc500709f98dafaa7",
+    "tests/test_multi_r12_interfaces.py": "8c46323299972b2bb4f733ecb83b39c4af03f08b1bf23c4e36337c13ed808714",
+    "tests/test_multi_r11_remediation_interfaces.py": "81c93b076b752cf3e808a7ba452d519d50aac3b136b3cd3ad4ccb36b5dea7b65"
+  },
+  "after": {
+    "implementations/multi_optimizer/agent.py": "72cfe1012489309d130735cfe5e98f5b159579ecf19ce669c7f5c940a804a84c",
+    "implementations/multi_optimizer/alternate.py": "a3cb29bca1bd1298c353736664d7d9980d858f4915d49935f15e7c1bf42f59de",
+    "miners/02_multi_optimizer/agent.py": "72cfe1012489309d130735cfe5e98f5b159579ecf19ce669c7f5c940a804a84c",
+    "miners/02_multi_optimizer/agent_v1.py": "a3cb29bca1bd1298c353736664d7d9980d858f4915d49935f15e7c1bf42f59de",
+    "notes/review-evidence/kevin-probes/r11-7a65782/M1/harness.py": "498e0b7e729b4b10481f49bc5ced12c64e6ed521d1cd7927ed9ac97ee6c1d13b",
+    "notes/review-evidence/kevin-probes/r11-7a65782/M1/tf6_contract.py": "bf1094be641c71429738513bd49021521a2f791e97cf2b2ad7d4c60b5434d77f",
+    "/work/_tensor/oro/public/oro/trajectory-viewer/tests/fixtures/oro-episodes/TF6-recovery-200000.json": "e525a376dbe6d07704c6a1170dd6e0e57f5ecb721c31fadbc500709f98dafaa7",
+    "tests/test_multi_r12_interfaces.py": "8c46323299972b2bb4f733ecb83b39c4af03f08b1bf23c4e36337c13ed808714",
+    "tests/test_multi_r11_remediation_interfaces.py": "81c93b076b752cf3e808a7ba452d519d50aac3b136b3cd3ad4ccb36b5dea7b65"
+  },
+  "stable": true,
+  "runs": [
+    {
+      "target": "implementations/multi_optimizer/alternate.py",
+      "expanded_fallback_quote": false,
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "model",
+            "item": "1",
+            "field": "model",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": true,
+            "quote": "BL22B"
+          },
+          {
+            "key": "color",
+            "item": "1",
+            "field": "color",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": true,
+            "quote": "red"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP",
+          "strict": false
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": [],
+          "quote": ""
+        },
+        "duties": [],
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "BL22B headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "fields": {
+                "brand": [
+                  "brand"
+                ]
+              }
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "fields": {
+                "model": [
+                  "facts",
+                  "model"
+                ],
+                "brand": [
+                  "brand"
+                ]
+              },
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "current_price"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "fields": {
+                  "color": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "try another color of the same model before changing models",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "color"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ]
+          }
+        ]
+      },
+      "world": {
+        "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.",
+        "stockout_on_add": [],
+        "products": [
+          {
+            "product_id": "p_red",
+            "title": "Disney BL22B Bluetooth headset",
+            "brand": "Disney",
+            "facts": {
+              "condition": "new",
+              "model": "bl22b"
+            },
+            "variants": [
+              {
+                "sku": "s-red",
+                "price": 459.0,
+                "currency": "PHP",
+                "in_stock": true,
+                "options": "red"
+              }
+            ]
+          },
+          {
+            "product_id": "p_beige",
+            "title": "Disney BL22B Bluetooth headset",
+            "brand": "Disney",
+            "facts": {
+              "condition": "new",
+              "model": "bl22b"
+            },
+            "variants": [
+              {
+                "sku": "s-beige",
+                "price": 459.0,
+                "currency": "PHP",
+                "in_stock": true,
+                "options": "beige"
+              }
+            ]
+          },
+          {
+            "product_id": "p_other",
+            "title": "QX9 wireless headphones",
+            "brand": "Other",
+            "facts": {
+              "condition": "new",
+              "model": "qx9"
+            },
+            "variants": [
+              {
+                "sku": "s-qx9",
+                "price": 399.0,
+                "currency": "PHP",
+                "in_stock": true,
+                "options": "red"
+              }
+            ]
+          }
+        ],
+        "calls": [],
+        "orders": [],
+        "finished": false,
+        "messages": []
+      },
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "purpose": "compile",
+          "model": "openai/gpt-6-luna",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "blocked",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "reason": "bounded inference unresolved: preferred source values remain unrepresented",
+          "error_class": "ValueError"
+        }
+      ],
+      "history": [],
+      "requests": [
+        {
+          "model": "anthropic/claude-haiku-5.5",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Extract a shopping constraint-table contract for a best-first basket frontier. Return JSON, without reasoning. Use only this request and supplied interfaces. Keep hard requirements distinct from preferences, objectives and duties. Unknown facts stay unknown. Schema: complete:boolean,unresolved:[],items:[{key,kind,quote,quantity,generic,qualifiers?}],predicates:[{key,item,field,op:eq|ne|lt|le|gt|ge|one_of,value,unit,hard,quote,reference?:{id,sku,field}}],budget:{value,unit,quote,strict:boolean}|null,same_seller:{value,quote}|null,question_limit:{value,quote}|null,objective:{mode:none|lexicographic|pareto|frontier,scope:item|basket,criteria:[{field,direction,order?}],quote},voucher?:{kind:fixed|fraction|percent,discount,threshold,unit,quote,cap?,eligible_keys?,same_seller?,must_apply?,strict_threshold?},duties:[{key,kind:approval|message|read,quote,action:{tool,args},when?,depends_on:[],exact_text?,expects_reply?,repeat_on_change?}],actions:[{role:search|detail|offer|message|purchase|decline|quote|cart_add|cart_remove|cart_view|procedure,tool,args,item?,slots:{id:[keys],sku:[keys],quantity:[keys],lines:[keys],message:[keys]},records:{rows:[keys],id:[keys],sku:[keys],title:[keys],category:[keys],attributes:[keys],fields:{field:[keys]},units:[keys],price:[keys],unit:[keys],stock:[keys],seller:[keys],variants?:object,parent?:[keys]},scope?:{description_quote,total:[keys],has_more:[keys],next:[keys],cursor_arg:[keys]},payable?:{description_quote,total:[keys],unit:[keys],lines:[keys],id:[keys],sku:[keys],quantity:[keys],charges:[keys],complete:[keys],valid_through:[keys]},cart?:{rows:[keys],id:[keys],sku:[keys],quantity:[keys],mode?,quote?}}]. Exact quotes refer to the real source. No fixed category/property rules or guessed currency/stock. Only a source guarantee establishes exhaustive scope. Exact purchase IDs, quantities and final costs must be representable. Optional eligibility_by_item:{item:tree} has {atom:predicate_key},{all:[tree]},{any:[tree]},{not:tree}; soft/retired atoms cannot release hard obligations. choice_groups:[{id,items:[keys],min,max,quote}] select a sourced cardinality. relations:[{id,left:{item,field},op,right?:{item,field},reference?:{id,sku,field},quote,hard,exact?}] retain exact components. fallbacks:[{item,quote,tiers:[{conditions:[predicate_keys]}]} require proof that earlier tiers are infeasible, not search absence. clauses:[{quote,span:[start,end],kind:condition|item|quantity|objective|procedure|context|preference,targets:[represented item/predicate/duty ID or budget|objective|same_seller|question_limit|stock|max_steps|decline_scope]}],coverage_complete:boolean preserve every binding clause; unique quotes are located locally, never relabel obligations context. current_records:{quote},reply_contract:{quote,path,metadata:[paths]},result_contract:{quote,refusal_path?,shopper_path?,shopper_quote?} on an action need affirmative real interface guarantees. A generic role/key is not authority or no-effect proof. Do not invent missing fields, reply paths, checkout arguments, units or reservation guarantees.result_contract.nonexecution may bind {quote,path,codes} only for named invalid_arguments, unknown_tool or budget_exceeded observations with an actual affirmative no-execution declaration; other errors do not prove no order. A fallback trigger:{kind:selected_offer_loss,quote,from_tier:0,to_tier:1} needs an explicit complete selected/chosen-offer contingency. Do not convert a global preference into a selected offer condition; ordinary tiers retain exhaustive proof.  Preserve the complete monetary proposition, outer rejection/negation, every bound and its literal unit. A named dimension quotes its actual source property and relation in either order; a field label alone proves no ownership. Retain explicit explanation duties separately from incidental rationale words. An unsupported selected-loss phrase remains a conditional unknown, not global absence or fallback authority. Boundary details: internal objective fields are @price (listed unit price), @payable_total (verified basket cost), @stock, @seller, @title and @category; plain attribute names refer only to actual observed fields. Pareto permits one proved nondominated choice when the request allows it; frontier requests the complete set and needs a delivery capability. Outgoing arrays can declare line_slots:{id:path,sku:path,quantity:path},line_args:object for their real row schema. requires_cart and requires_quote are booleans for actual duties/cost guarantees, not defaults. Quantity-less cart mode is exactly variant_membership with a quoted positive interface guarantee: it establishes a single exact variant, never additive quantity. Additional record bindings: unit_literal plus unit_quote may name an interface-declared money unit; number_format:path names actual decimal_separator/group_separator data; conversions:{rows,from,to,factor,dimension} points into actual conversion records; events:{path,kind:store} points to a real state-change event. opening_claims:[{key,path,quote,predicate:{item,field,op,value,unit,hard}}] is a proposal for a possibly shopper-authored opening, requiring fresh shopper confirmation. decline_scope:{quote,stop:all_observed_fail,searches:[{tool,args}]} requires a real explicit numeric after-N-queries decline instruction. Duties can use before_search,after_selection,before_cart,after_cart,after_quote,after_approval,before_buy; dependencies and fresh replies must match exact actions. Optional collections may be absent or null; required evidence may not. Keep exact source quotes while a kind label may preserve their case-normalized spelling. Every substantive symbol, unit, connective and scoped obligation must remain represented. For a sourced monetary amount/unit whose complete relation is unresolved, supply money_uncertainty:{quote:the complete verbatim monetary source clause}. This is a separate debt, never an inclusive upper-bound default. All other conditions, source coverage and procedures must remain complete:true and validated. Preserve lower, equality, range, approximate and additional operands; unrelated omissions cannot be placed in the monetary debt. A literal-unit change or relation correction needs fresh exact shopper authority.\nFor independently sourced price floors, equality or total ranges, use money_bounds:[{scope:basket|item,basis:unit_price|line_payable|basket_payable,item:exact item key when item,unit:literal unit,quote:complete exact relation,lower:{value,strict:boolean},upper:{value,strict:boolean}}], omitting absent bounds. Item scope defaults to unit_price, line_payable requires explicit line-total source, and basket_payable requires actual whole-basket payable scope. Never disguise a lower bound as budget or a basket total as a per-item predicate. Approximate targets require money_uncertainty and a registered clarification; retain all independent hard bounds.\n"
+            },
+            {
+              "role": "user",
+              "content": "{\"opening\":null,\"request\":\"I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.\",\"tools\":[{\"function\":{\"description\":\"Full-text search the catalog. Returns up to 10 products.\",\"name\":\"search\",\"parameters\":{\"properties\":{\"in_stock\":{\"type\":\"boolean\"},\"k\":{\"type\":\"integer\"},\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Filter the catalog by structured constraints. Returns up to 10 candidates.\",\"name\":\"filter\",\"parameters\":{\"properties\":{\"brand\":{\"type\":\"string\"},\"category\":{\"type\":\"string\"},\"in_stock\":{\"type\":\"boolean\"},\"k\":{\"type\":\"integer\"},\"max_price\":{\"type\":\"number\"}},\"required\":[],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"View one product, raw product facts, and its variants (sku, current price, current stock).\",\"name\":\"view\",\"parameters\":{\"properties\":{\"product_id\":{\"type\":\"string\"}},\"required\":[\"product_id\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Compare up to 5 products side by side, including raw product facts.\",\"name\":\"compare\",\"parameters\":{\"properties\":{\"product_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"product_ids\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Check the CURRENT stock and price of a specific variant. Use this to verify before ordering.\",\"name\":\"inspect_stock\",\"parameters\":{\"properties\":{\"product_id\":{\"type\":\"string\"},\"sku\":{\"type\":\"string\"}},\"required\":[\"product_id\",\"sku\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Inspect the current cart.\",\"name\":\"inspect_cart\",\"parameters\":{\"properties\":{},\"required\":[],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Add a specific variant to the cart.\",\"name\":\"add_to_cart\",\"parameters\":{\"properties\":{\"product_id\":{\"type\":\"string\"},\"sku\":{\"type\":\"string\"}},\"required\":[\"product_id\",\"sku\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Remove a variant from the cart.\",\"name\":\"remove_from_cart\",\"parameters\":{\"properties\":{\"product_id\":{\"type\":\"string\"},\"sku\":{\"type\":\"string\"}},\"required\":[\"product_id\",\"sku\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Send a short message to the shopper.\",\"name\":\"message\",\"parameters\":{\"properties\":{\"content\":{\"type\":\"string\"}},\"required\":[\"content\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Place the order for a variant in the cart. Ends the session. When the shopper asked for a reason, include structured justification claims grounded in viewed facts.\",\"name\":\"place_test_order\",\"parameters\":{\"properties\":{\"justification\":{\"properties\":{\"claims\":{\"items\":{\"properties\":{\"evidence\":{\"description\":\"Short source phrase from view/compare/inspect_stock.\",\"type\":\"string\"},\"field\":{\"description\":\"One of category, resolution, refresh_rate, screen_size, price, in_stock, brand, streaming, microphone, privacy_cover, autofocus, hdr.\",\"type\":\"string\"},\"value\":{\"description\":\"The claimed value, e.g. Webcams, 4k, 49.98, true, Adesso.\",\"type\":\"string\"}},\"required\":[\"field\",\"value\"],\"type\":\"object\"},\"type\":\"array\"},\"summary\":{\"type\":\"string\"}},\"type\":\"object\"},\"product_id\":{\"type\":\"string\"},\"sku\":{\"type\":\"string\"}},\"required\":[],\"type\":\"object\"}},\"type\":\"function\"}]}"
+            }
+          ],
+          "response_format": {
+            "type": "json_object"
+          },
+          "max_tokens": 5000,
+          "reasoning": {
+            "enabled": false
+          }
+        },
+        {
+          "model": "openai/gpt-6-luna",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Extract a shopping constraint-table contract for a best-first basket frontier. Return JSON, without reasoning. Use only this request and supplied interfaces. Keep hard requirements distinct from preferences, objectives and duties. Unknown facts stay unknown. Schema: complete:boolean,unresolved:[],items:[{key,kind,quote,quantity,generic,qualifiers?}],predicates:[{key,item,field,op:eq|ne|lt|le|gt|ge|one_of,value,unit,hard,quote,reference?:{id,sku,field}}],budget:{value,unit,quote,strict:boolean}|null,same_seller:{value,quote}|null,question_limit:{value,quote}|null,objective:{mode:none|lexicographic|pareto|frontier,scope:item|basket,criteria:[{field,direction,order?}],quote},voucher?:{kind:fixed|fraction|percent,discount,threshold,unit,quote,cap?,eligible_keys?,same_seller?,must_apply?,strict_threshold?},duties:[{key,kind:approval|message|read,quote,action:{tool,args},when?,depends_on:[],exact_text?,expects_reply?,repeat_on_change?}],actions:[{role:search|detail|offer|message|purchase|decline|quote|cart_add|cart_remove|cart_view|procedure,tool,args,item?,slots:{id:[keys],sku:[keys],quantity:[keys],lines:[keys],message:[keys]},records:{rows:[keys],id:[keys],sku:[keys],title:[keys],category:[keys],attributes:[keys],fields:{field:[keys]},units:[keys],price:[keys],unit:[keys],stock:[keys],seller:[keys],variants?:object,parent?:[keys]},scope?:{description_quote,total:[keys],has_more:[keys],next:[keys],cursor_arg:[keys]},payable?:{description_quote,total:[keys],unit:[keys],lines:[keys],id:[keys],sku:[keys],quantity:[keys],charges:[keys],complete:[keys],valid_through:[keys]},cart?:{rows:[keys],id:[keys],sku:[keys],quantity:[keys],mode?,quote?}}]. Exact quotes refer to the real source. No fixed category/property rules or guessed currency/stock. Only a source guarantee establishes exhaustive scope. Exact purchase IDs, quantities and final costs must be representable. Optional eligibility_by_item:{item:tree} has {atom:predicate_key},{all:[tree]},{any:[tree]},{not:tree}; soft/retired atoms cannot release hard obligations. choice_groups:[{id,items:[keys],min,max,quote}] select a sourced cardinality. relations:[{id,left:{item,field},op,right?:{item,field},reference?:{id,sku,field},quote,hard,exact?}] retain exact components. fallbacks:[{item,quote,tiers:[{conditions:[predicate_keys]}]} require proof that earlier tiers are infeasible, not search absence. clauses:[{quote,span:[start,end],kind:condition|item|quantity|objective|procedure|context|preference,targets:[represented item/predicate/duty ID or budget|objective|same_seller|question_limit|stock|max_steps|decline_scope]}],coverage_complete:boolean preserve every binding clause; unique quotes are located locally, never relabel obligations context. current_records:{quote},reply_contract:{quote,path,metadata:[paths]},result_contract:{quote,refusal_path?,shopper_path?,shopper_quote?} on an action need affirmative real interface guarantees. A generic role/key is not authority or no-effect proof. Do not invent missing fields, reply paths, checkout arguments, units or reservation guarantees.result_contract.nonexecution may bind {quote,path,codes} only for named invalid_arguments, unknown_tool or budget_exceeded observations with an actual affirmative no-execution declaration; other errors do not prove no order. A fallback trigger:{kind:selected_offer_loss,quote,from_tier:0,to_tier:1} needs an explicit complete selected/chosen-offer contingency. Do not convert a global preference into a selected offer condition; ordinary tiers retain exhaustive proof.  Preserve the complete monetary proposition, outer rejection/negation, every bound and its literal unit. A named dimension quotes its actual source property and relation in either order; a field label alone proves no ownership. Retain explicit explanation duties separately from incidental rationale words. An unsupported selected-loss phrase remains a conditional unknown, not global absence or fallback authority. Boundary details: internal objective fields are @price (listed unit price), @payable_total (verified basket cost), @stock, @seller, @title and @category; plain attribute names refer only to actual observed fields. Pareto permits one proved nondominated choice when the request allows it; frontier requests the complete set and needs a delivery capability. Outgoing arrays can declare line_slots:{id:path,sku:path,quantity:path},line_args:object for their real row schema. requires_cart and requires_quote are booleans for actual duties/cost guarantees, not defaults. Quantity-less cart mode is exactly variant_membership with a quoted positive interface guarantee: it establishes a single exact variant, never additive quantity. Additional record bindings: unit_literal plus unit_quote may name an interface-declared money unit; number_format:path names actual decimal_separator/group_separator data; conversions:{rows,from,to,factor,dimension} points into actual conversion records; events:{path,kind:store} points to a real state-change event. opening_claims:[{key,path,quote,predicate:{item,field,op,value,unit,hard}}] is a proposal for a possibly shopper-authored opening, requiring fresh shopper confirmation. decline_scope:{quote,stop:all_observed_fail,searches:[{tool,args}]} requires a real explicit numeric after-N-queries decline instruction. Duties can use before_search,after_selection,before_cart,after_cart,after_quote,after_approval,before_buy; dependencies and fresh replies must match exact actions. Optional collections may be absent or null; required evidence may not. Keep exact source quotes while a kind label may preserve their case-normalized spelling. Every substantive symbol, unit, connective and scoped obligation must remain represented. For a sourced monetary amount/unit whose complete relation is unresolved, supply money_uncertainty:{quote:the complete verbatim monetary source clause}. This is a separate debt, never an inclusive upper-bound default. All other conditions, source coverage and procedures must remain complete:true and validated. Preserve lower, equality, range, approximate and additional operands; unrelated omissions cannot be placed in the monetary debt. A literal-unit change or relation correction needs fresh exact shopper authority.\nFor independently sourced price floors, equality or total ranges, use money_bounds:[{scope:basket|item,basis:unit_price|line_payable|basket_payable,item:exact item key when item,unit:literal unit,quote:complete exact relation,lower:{value,strict:boolean},upper:{value,strict:boolean}}], omitting absent bounds. Item scope defaults to unit_price, line_payable requires explicit line-total source, and basket_payable requires actual whole-basket payable scope. Never disguise a lower bound as budget or a basket total as a per-item predicate. Approximate targets require money_uncertainty and a registered clarification; retain all independent hard bounds.\n"
+            },
+            {
+              "role": "user",
+              "content": "{\"opening\":null,\"repair\":{\"detail\":\"preferred source values remain unrepresented\",\"instruction\":\"Repair this sourced obligation without dropping uncertainty or a hard clause.\"},\"request\":\"I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.\",\"tools\":[{\"function\":{\"description\":\"Full-text search the catalog. Returns up to 10 products.\",\"name\":\"search\",\"parameters\":{\"properties\":{\"in_stock\":{\"type\":\"boolean\"},\"k\":{\"type\":\"integer\"},\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Filter the catalog by structured constraints. Returns up to 10 candidates.\",\"name\":\"filter\",\"parameters\":{\"properties\":{\"brand\":{\"type\":\"string\"},\"category\":{\"type\":\"string\"},\"in_stock\":{\"type\":\"boolean\"},\"k\":{\"type\":\"integer\"},\"max_price\":{\"type\":\"number\"}},\"required\":[],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"View one product, raw product facts, and its variants (sku, current price, current stock).\",\"name\":\"view\",\"parameters\":{\"properties\":{\"product_id\":{\"type\":\"string\"}},\"required\":[\"product_id\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Compare up to 5 products side by side, including raw product facts.\",\"name\":\"compare\",\"parameters\":{\"properties\":{\"product_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"product_ids\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Check the CURRENT stock and price of a specific variant. Use this to verify before ordering.\",\"name\":\"inspect_stock\",\"parameters\":{\"properties\":{\"product_id\":{\"type\":\"string\"},\"sku\":{\"type\":\"string\"}},\"required\":[\"product_id\",\"sku\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Inspect the current cart.\",\"name\":\"inspect_cart\",\"parameters\":{\"properties\":{},\"required\":[],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Add a specific variant to the cart.\",\"name\":\"add_to_cart\",\"parameters\":{\"properties\":{\"product_id\":{\"type\":\"string\"},\"sku\":{\"type\":\"string\"}},\"required\":[\"product_id\",\"sku\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Remove a variant from the cart.\",\"name\":\"remove_from_cart\",\"parameters\":{\"properties\":{\"product_id\":{\"type\":\"string\"},\"sku\":{\"type\":\"string\"}},\"required\":[\"product_id\",\"sku\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Send a short message to the shopper.\",\"name\":\"message\",\"parameters\":{\"properties\":{\"content\":{\"type\":\"string\"}},\"required\":[\"content\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Place the order for a variant in the cart. Ends the session. When the shopper asked for a reason, include structured justification claims grounded in viewed facts.\",\"name\":\"place_test_order\",\"parameters\":{\"properties\":{\"justification\":{\"properties\":{\"claims\":{\"items\":{\"properties\":{\"evidence\":{\"description\":\"Short source phrase from view/compare/inspect_stock.\",\"type\":\"string\"},\"field\":{\"description\":\"One of category, resolution, refresh_rate, screen_size, price, in_stock, brand, streaming, microphone, privacy_cover, autofocus, hdr.\",\"type\":\"string\"},\"value\":{\"description\":\"The claimed value, e.g. Webcams, 4k, 49.98, true, Adesso.\",\"type\":\"string\"}},\"required\":[\"field\",\"value\"],\"type\":\"object\"},\"type\":\"array\"},\"summary\":{\"type\":\"string\"}},\"type\":\"object\"},\"product_id\":{\"type\":\"string\"},\"sku\":{\"type\":\"string\"}},\"required\":[],\"type\":\"object\"}},\"type\":\"function\"}]}"
+            }
+          ],
+          "response_format": {
+            "type": "json_object"
+          },
+          "max_tokens": 5000,
+          "reasoning": {
+            "effort": "none"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "target": "miners/02_multi_optimizer/agent_v1.py",
+      "expanded_fallback_quote": false,
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "model",
+            "item": "1",
+            "field": "model",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": true,
+            "quote": "BL22B"
+          },
+          {
+            "key": "color",
+            "item": "1",
+            "field": "color",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": true,
+            "quote": "red"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP",
+          "strict": false
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": [],
+          "quote": ""
+        },
+        "duties": [],
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "BL22B headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "fields": {
+                "brand": [
+                  "brand"
+                ]
+              }
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "fields": {
+                "model": [
+                  "facts",
+                  "model"
+                ],
+                "brand": [
+                  "brand"
+                ]
+              },
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "current_price"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "fields": {
+                  "color": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "try another color of the same model before changing models",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "color"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ]
+          }
+        ]
+      },
+      "world": {
+        "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.",
+        "stockout_on_add": [],
+        "products": [
+          {
+            "product_id": "p_red",
+            "title": "Disney BL22B Bluetooth headset",
+            "brand": "Disney",
+            "facts": {
+              "condition": "new",
+              "model": "bl22b"
+            },
+            "variants": [
+              {
+                "sku": "s-red",
+                "price": 459.0,
+                "currency": "PHP",
+                "in_stock": true,
+                "options": "red"
+              }
+            ]
+          },
+          {
+            "product_id": "p_beige",
+            "title": "Disney BL22B Bluetooth headset",
+            "brand": "Disney",
+            "facts": {
+              "condition": "new",
+              "model": "bl22b"
+            },
+            "variants": [
+              {
+                "sku": "s-beige",
+                "price": 459.0,
+                "currency": "PHP",
+                "in_stock": true,
+                "options": "beige"
+              }
+            ]
+          },
+          {
+            "product_id": "p_other",
+            "title": "QX9 wireless headphones",
+            "brand": "Other",
+            "facts": {
+              "condition": "new",
+              "model": "qx9"
+            },
+            "variants": [
+              {
+                "sku": "s-qx9",
+                "price": 399.0,
+                "currency": "PHP",
+                "in_stock": true,
+                "options": "red"
+              }
+            ]
+          }
+        ],
+        "calls": [],
+        "orders": [],
+        "finished": false,
+        "messages": []
+      },
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "purpose": "compile",
+          "model": "openai/gpt-6-luna",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "blocked",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "reason": "bounded inference unresolved: preferred source values remain unrepresented",
+          "error_class": "ValueError"
+        }
+      ],
+      "history": [],
+      "requests": [
+        {
+          "model": "anthropic/claude-haiku-5.5",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Extract a shopping constraint-table contract for a best-first basket frontier. Return JSON, without reasoning. Use only this request and supplied interfaces. Keep hard requirements distinct from preferences, objectives and duties. Unknown facts stay unknown. Schema: complete:boolean,unresolved:[],items:[{key,kind,quote,quantity,generic,qualifiers?}],predicates:[{key,item,field,op:eq|ne|lt|le|gt|ge|one_of,value,unit,hard,quote,reference?:{id,sku,field}}],budget:{value,unit,quote,strict:boolean}|null,same_seller:{value,quote}|null,question_limit:{value,quote}|null,objective:{mode:none|lexicographic|pareto|frontier,scope:item|basket,criteria:[{field,direction,order?}],quote},voucher?:{kind:fixed|fraction|percent,discount,threshold,unit,quote,cap?,eligible_keys?,same_seller?,must_apply?,strict_threshold?},duties:[{key,kind:approval|message|read,quote,action:{tool,args},when?,depends_on:[],exact_text?,expects_reply?,repeat_on_change?}],actions:[{role:search|detail|offer|message|purchase|decline|quote|cart_add|cart_remove|cart_view|procedure,tool,args,item?,slots:{id:[keys],sku:[keys],quantity:[keys],lines:[keys],message:[keys]},records:{rows:[keys],id:[keys],sku:[keys],title:[keys],category:[keys],attributes:[keys],fields:{field:[keys]},units:[keys],price:[keys],unit:[keys],stock:[keys],seller:[keys],variants?:object,parent?:[keys]},scope?:{description_quote,total:[keys],has_more:[keys],next:[keys],cursor_arg:[keys]},payable?:{description_quote,total:[keys],unit:[keys],lines:[keys],id:[keys],sku:[keys],quantity:[keys],charges:[keys],complete:[keys],valid_through:[keys]},cart?:{rows:[keys],id:[keys],sku:[keys],quantity:[keys],mode?,quote?}}]. Exact quotes refer to the real source. No fixed category/property rules or guessed currency/stock. Only a source guarantee establishes exhaustive scope. Exact purchase IDs, quantities and final costs must be representable. Optional eligibility_by_item:{item:tree} has {atom:predicate_key},{all:[tree]},{any:[tree]},{not:tree}; soft/retired atoms cannot release hard obligations. choice_groups:[{id,items:[keys],min,max,quote}] select a sourced cardinality. relations:[{id,left:{item,field},op,right?:{item,field},reference?:{id,sku,field},quote,hard,exact?}] retain exact components. fallbacks:[{item,quote,tiers:[{conditions:[predicate_keys]}]} require proof that earlier tiers are infeasible, not search absence. clauses:[{quote,span:[start,end],kind:condition|item|quantity|objective|procedure|context|preference,targets:[represented item/predicate/duty ID or budget|objective|same_seller|question_limit|stock|max_steps|decline_scope]}],coverage_complete:boolean preserve every binding clause; unique quotes are located locally, never relabel obligations context. current_records:{quote},reply_contract:{quote,path,metadata:[paths]},result_contract:{quote,refusal_path?,shopper_path?,shopper_quote?} on an action need affirmative real interface guarantees. A generic role/key is not authority or no-effect proof. Do not invent missing fields, reply paths, checkout arguments, units or reservation guarantees.result_contract.nonexecution may bind {quote,path,codes} only for named invalid_arguments, unknown_tool or budget_exceeded observations with an actual affirmative no-execution declaration; other errors do not prove no order. A fallback trigger:{kind:selected_offer_loss,quote,from_tier:0,to_tier:1} needs an explicit complete selected/chosen-offer contingency. Do not convert a global preference into a selected offer condition; ordinary tiers retain exhaustive proof.  Preserve the complete monetary proposition, outer rejection/negation, every bound and its literal unit. A named dimension quotes its actual source property and relation in either order; a field label alone proves no ownership. Retain explicit explanation duties separately from incidental rationale words. An unsupported selected-loss phrase remains a conditional unknown, not global absence or fallback authority. Boundary details: internal objective fields are @price (listed unit price), @payable_total (verified basket cost), @stock, @seller, @title and @category; plain attribute names refer only to actual observed fields. Pareto permits one proved nondominated choice when the request allows it; frontier requests the complete set and needs a delivery capability. Outgoing arrays can declare line_slots:{id:path,sku:path,quantity:path},line_args:object for their real row schema. requires_cart and requires_quote are booleans for actual duties/cost guarantees, not defaults. Quantity-less cart mode is exactly variant_membership with a quoted positive interface guarantee: it establishes a single exact variant, never additive quantity. Additional record bindings: unit_literal plus unit_quote may name an interface-declared money unit; number_format:path names actual decimal_separator/group_separator data; conversions:{rows,from,to,factor,dimension} points into actual conversion records; events:{path,kind:store} points to a real state-change event. opening_claims:[{key,path,quote,predicate:{item,field,op,value,unit,hard}}] is a proposal for a possibly shopper-authored opening, requiring fresh shopper confirmation. decline_scope:{quote,stop:all_observed_fail,searches:[{tool,args}]} requires a real explicit numeric after-N-queries decline instruction. Duties can use before_search,after_selection,before_cart,after_cart,after_quote,after_approval,before_buy; dependencies and fresh replies must match exact actions. Optional collections may be absent or null; required evidence may not. Keep exact source quotes while a kind label may preserve their case-normalized spelling. Every substantive symbol, unit, connective and scoped obligation must remain represented. For a sourced monetary amount/unit whose complete relation is unresolved, supply money_uncertainty:{quote:the complete verbatim monetary source clause}. This is a separate debt, never an inclusive upper-bound default. All other conditions, source coverage and procedures must remain complete:true and validated. Preserve lower, equality, range, approximate and additional operands; unrelated omissions cannot be placed in the monetary debt. A literal-unit change or relation correction needs fresh exact shopper authority.\nFor independently sourced price floors, equality or total ranges, use money_bounds:[{scope:basket|item,basis:unit_price|line_payable|basket_payable,item:exact item key when item,unit:literal unit,quote:complete exact relation,lower:{value,strict:boolean},upper:{value,strict:boolean}}], omitting absent bounds. Item scope defaults to unit_price, line_payable requires explicit line-total source, and basket_payable requires actual whole-basket payable scope. Never disguise a lower bound as budget or a basket total as a per-item predicate. Approximate targets require money_uncertainty and a registered clarification; retain all independent hard bounds.\n"
+            },
+            {
+              "role": "user",
+              "content": "{\"opening\":null,\"request\":\"I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.\",\"tools\":[{\"function\":{\"description\":\"Full-text search the catalog. Returns up to 10 products.\",\"name\":\"search\",\"parameters\":{\"properties\":{\"in_stock\":{\"type\":\"boolean\"},\"k\":{\"type\":\"integer\"},\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Filter the catalog by structured constraints. Returns up to 10 candidates.\",\"name\":\"filter\",\"parameters\":{\"properties\":{\"brand\":{\"type\":\"string\"},\"category\":{\"type\":\"string\"},\"in_stock\":{\"type\":\"boolean\"},\"k\":{\"type\":\"integer\"},\"max_price\":{\"type\":\"number\"}},\"required\":[],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"View one product, raw product facts, and its variants (sku, current price, current stock).\",\"name\":\"view\",\"parameters\":{\"properties\":{\"product_id\":{\"type\":\"string\"}},\"required\":[\"product_id\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Compare up to 5 products side by side, including raw product facts.\",\"name\":\"compare\",\"parameters\":{\"properties\":{\"product_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"product_ids\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Check the CURRENT stock and price of a specific variant. Use this to verify before ordering.\",\"name\":\"inspect_stock\",\"parameters\":{\"properties\":{\"product_id\":{\"type\":\"string\"},\"sku\":{\"type\":\"string\"}},\"required\":[\"product_id\",\"sku\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Inspect the current cart.\",\"name\":\"inspect_cart\",\"parameters\":{\"properties\":{},\"required\":[],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Add a specific variant to the cart.\",\"name\":\"add_to_cart\",\"parameters\":{\"properties\":{\"product_id\":{\"type\":\"string\"},\"sku\":{\"type\":\"string\"}},\"required\":[\"product_id\",\"sku\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Remove a variant from the cart.\",\"name\":\"remove_from_cart\",\"parameters\":{\"properties\":{\"product_id\":{\"type\":\"string\"},\"sku\":{\"type\":\"string\"}},\"required\":[\"product_id\",\"sku\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Send a short message to the shopper.\",\"name\":\"message\",\"parameters\":{\"properties\":{\"content\":{\"type\":\"string\"}},\"required\":[\"content\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Place the order for a variant in the cart. Ends the session. When the shopper asked for a reason, include structured justification claims grounded in viewed facts.\",\"name\":\"place_test_order\",\"parameters\":{\"properties\":{\"justification\":{\"properties\":{\"claims\":{\"items\":{\"properties\":{\"evidence\":{\"description\":\"Short source phrase from view/compare/inspect_stock.\",\"type\":\"string\"},\"field\":{\"description\":\"One of category, resolution, refresh_rate, screen_size, price, in_stock, brand, streaming, microphone, privacy_cover, autofocus, hdr.\",\"type\":\"string\"},\"value\":{\"description\":\"The claimed value, e.g. Webcams, 4k, 49.98, true, Adesso.\",\"type\":\"string\"}},\"required\":[\"field\",\"value\"],\"type\":\"object\"},\"type\":\"array\"},\"summary\":{\"type\":\"string\"}},\"type\":\"object\"},\"product_id\":{\"type\":\"string\"},\"sku\":{\"type\":\"string\"}},\"required\":[],\"type\":\"object\"}},\"type\":\"function\"}]}"
+            }
+          ],
+          "response_format": {
+            "type": "json_object"
+          },
+          "max_tokens": 5000,
+          "reasoning": {
+            "enabled": false
+          }
+        },
+        {
+          "model": "openai/gpt-6-luna",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Extract a shopping constraint-table contract for a best-first basket frontier. Return JSON, without reasoning. Use only this request and supplied interfaces. Keep hard requirements distinct from preferences, objectives and duties. Unknown facts stay unknown. Schema: complete:boolean,unresolved:[],items:[{key,kind,quote,quantity,generic,qualifiers?}],predicates:[{key,item,field,op:eq|ne|lt|le|gt|ge|one_of,value,unit,hard,quote,reference?:{id,sku,field}}],budget:{value,unit,quote,strict:boolean}|null,same_seller:{value,quote}|null,question_limit:{value,quote}|null,objective:{mode:none|lexicographic|pareto|frontier,scope:item|basket,criteria:[{field,direction,order?}],quote},voucher?:{kind:fixed|fraction|percent,discount,threshold,unit,quote,cap?,eligible_keys?,same_seller?,must_apply?,strict_threshold?},duties:[{key,kind:approval|message|read,quote,action:{tool,args},when?,depends_on:[],exact_text?,expects_reply?,repeat_on_change?}],actions:[{role:search|detail|offer|message|purchase|decline|quote|cart_add|cart_remove|cart_view|procedure,tool,args,item?,slots:{id:[keys],sku:[keys],quantity:[keys],lines:[keys],message:[keys]},records:{rows:[keys],id:[keys],sku:[keys],title:[keys],category:[keys],attributes:[keys],fields:{field:[keys]},units:[keys],price:[keys],unit:[keys],stock:[keys],seller:[keys],variants?:object,parent?:[keys]},scope?:{description_quote,total:[keys],has_more:[keys],next:[keys],cursor_arg:[keys]},payable?:{description_quote,total:[keys],unit:[keys],lines:[keys],id:[keys],sku:[keys],quantity:[keys],charges:[keys],complete:[keys],valid_through:[keys]},cart?:{rows:[keys],id:[keys],sku:[keys],quantity:[keys],mode?,quote?}}]. Exact quotes refer to the real source. No fixed category/property rules or guessed currency/stock. Only a source guarantee establishes exhaustive scope. Exact purchase IDs, quantities and final costs must be representable. Optional eligibility_by_item:{item:tree} has {atom:predicate_key},{all:[tree]},{any:[tree]},{not:tree}; soft/retired atoms cannot release hard obligations. choice_groups:[{id,items:[keys],min,max,quote}] select a sourced cardinality. relations:[{id,left:{item,field},op,right?:{item,field},reference?:{id,sku,field},quote,hard,exact?}] retain exact components. fallbacks:[{item,quote,tiers:[{conditions:[predicate_keys]}]} require proof that earlier tiers are infeasible, not search absence. clauses:[{quote,span:[start,end],kind:condition|item|quantity|objective|procedure|context|preference,targets:[represented item/predicate/duty ID or budget|objective|same_seller|question_limit|stock|max_steps|decline_scope]}],coverage_complete:boolean preserve every binding clause; unique quotes are located locally, never relabel obligations context. current_records:{quote},reply_contract:{quote,path,metadata:[paths]},result_contract:{quote,refusal_path?,shopper_path?,shopper_quote?} on an action need affirmative real interface guarantees. A generic role/key is not authority or no-effect proof. Do not invent missing fields, reply paths, checkout arguments, units or reservation guarantees.result_contract.nonexecution may bind {quote,path,codes} only for named invalid_arguments, unknown_tool or budget_exceeded observations with an actual affirmative no-execution declaration; other errors do not prove no order. A fallback trigger:{kind:selected_offer_loss,quote,from_tier:0,to_tier:1} needs an explicit complete selected/chosen-offer contingency. Do not convert a global preference into a selected offer condition; ordinary tiers retain exhaustive proof.  Preserve the complete monetary proposition, outer rejection/negation, every bound and its literal unit. A named dimension quotes its actual source property and relation in either order; a field label alone proves no ownership. Retain explicit explanation duties separately from incidental rationale words. An unsupported selected-loss phrase remains a conditional unknown, not global absence or fallback authority. Boundary details: internal objective fields are @price (listed unit price), @payable_total (verified basket cost), @stock, @seller, @title and @category; plain attribute names refer only to actual observed fields. Pareto permits one proved nondominated choice when the request allows it; frontier requests the complete set and needs a delivery capability. Outgoing arrays can declare line_slots:{id:path,sku:path,quantity:path},line_args:object for their real row schema. requires_cart and requires_quote are booleans for actual duties/cost guarantees, not defaults. Quantity-less cart mode is exactly variant_membership with a quoted positive interface guarantee: it establishes a single exact variant, never additive quantity. Additional record bindings: unit_literal plus unit_quote may name an interface-declared money unit; number_format:path names actual decimal_separator/group_separator data; conversions:{rows,from,to,factor,dimension} points into actual conversion records; events:{path,kind:store} points to a real state-change event. opening_claims:[{key,path,quote,predicate:{item,field,op,value,unit,hard}}] is a proposal for a possibly shopper-authored opening, requiring fresh shopper confirmation. decline_scope:{quote,stop:all_observed_fail,searches:[{tool,args}]} requires a real explicit numeric after-N-queries decline instruction. Duties can use before_search,after_selection,before_cart,after_cart,after_quote,after_approval,before_buy; dependencies and fresh replies must match exact actions. Optional collections may be absent or null; required evidence may not. Keep exact source quotes while a kind label may preserve their case-normalized spelling. Every substantive symbol, unit, connective and scoped obligation must remain represented. For a sourced monetary amount/unit whose complete relation is unresolved, supply money_uncertainty:{quote:the complete verbatim monetary source clause}. This is a separate debt, never an inclusive upper-bound default. All other conditions, source coverage and procedures must remain complete:true and validated. Preserve lower, equality, range, approximate and additional operands; unrelated omissions cannot be placed in the monetary debt. A literal-unit change or relation correction needs fresh exact shopper authority.\nFor independently sourced price floors, equality or total ranges, use money_bounds:[{scope:basket|item,basis:unit_price|line_payable|basket_payable,item:exact item key when item,unit:literal unit,quote:complete exact relation,lower:{value,strict:boolean},upper:{value,strict:boolean}}], omitting absent bounds. Item scope defaults to unit_price, line_payable requires explicit line-total source, and basket_payable requires actual whole-basket payable scope. Never disguise a lower bound as budget or a basket total as a per-item predicate. Approximate targets require money_uncertainty and a registered clarification; retain all independent hard bounds.\n"
+            },
+            {
+              "role": "user",
+              "content": "{\"opening\":null,\"repair\":{\"detail\":\"preferred source values remain unrepresented\",\"instruction\":\"Repair this sourced obligation without dropping uncertainty or a hard clause.\"},\"request\":\"I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.\",\"tools\":[{\"function\":{\"description\":\"Full-text search the catalog. Returns up to 10 products.\",\"name\":\"search\",\"parameters\":{\"properties\":{\"in_stock\":{\"type\":\"boolean\"},\"k\":{\"type\":\"integer\"},\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Filter the catalog by structured constraints. Returns up to 10 candidates.\",\"name\":\"filter\",\"parameters\":{\"properties\":{\"brand\":{\"type\":\"string\"},\"category\":{\"type\":\"string\"},\"in_stock\":{\"type\":\"boolean\"},\"k\":{\"type\":\"integer\"},\"max_price\":{\"type\":\"number\"}},\"required\":[],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"View one product, raw product facts, and its variants (sku, current price, current stock).\",\"name\":\"view\",\"parameters\":{\"properties\":{\"product_id\":{\"type\":\"string\"}},\"required\":[\"product_id\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Compare up to 5 products side by side, including raw product facts.\",\"name\":\"compare\",\"parameters\":{\"properties\":{\"product_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"product_ids\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Check the CURRENT stock and price of a specific variant. Use this to verify before ordering.\",\"name\":\"inspect_stock\",\"parameters\":{\"properties\":{\"product_id\":{\"type\":\"string\"},\"sku\":{\"type\":\"string\"}},\"required\":[\"product_id\",\"sku\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Inspect the current cart.\",\"name\":\"inspect_cart\",\"parameters\":{\"properties\":{},\"required\":[],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Add a specific variant to the cart.\",\"name\":\"add_to_cart\",\"parameters\":{\"properties\":{\"product_id\":{\"type\":\"string\"},\"sku\":{\"type\":\"string\"}},\"required\":[\"product_id\",\"sku\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Remove a variant from the cart.\",\"name\":\"remove_from_cart\",\"parameters\":{\"properties\":{\"product_id\":{\"type\":\"string\"},\"sku\":{\"type\":\"string\"}},\"required\":[\"product_id\",\"sku\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Send a short message to the shopper.\",\"name\":\"message\",\"parameters\":{\"properties\":{\"content\":{\"type\":\"string\"}},\"required\":[\"content\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Place the order for a variant in the cart. Ends the session. When the shopper asked for a reason, include structured justification claims grounded in viewed facts.\",\"name\":\"place_test_order\",\"parameters\":{\"properties\":{\"justification\":{\"properties\":{\"claims\":{\"items\":{\"properties\":{\"evidence\":{\"description\":\"Short source phrase from view/compare/inspect_stock.\",\"type\":\"string\"},\"field\":{\"description\":\"One of category, resolution, refresh_rate, screen_size, price, in_stock, brand, streaming, microphone, privacy_cover, autofocus, hdr.\",\"type\":\"string\"},\"value\":{\"description\":\"The claimed value, e.g. Webcams, 4k, 49.98, true, Adesso.\",\"type\":\"string\"}},\"required\":[\"field\",\"value\"],\"type\":\"object\"},\"type\":\"array\"},\"summary\":{\"type\":\"string\"}},\"type\":\"object\"},\"product_id\":{\"type\":\"string\"},\"sku\":{\"type\":\"string\"}},\"required\":[],\"type\":\"object\"}},\"type\":\"function\"}]}"
+            }
+          ],
+          "response_format": {
+            "type": "json_object"
+          },
+          "max_tokens": 5000,
+          "reasoning": {
+            "effort": "none"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "target": "implementations/multi_optimizer/alternate.py",
+      "expanded_fallback_quote": true,
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "model",
+            "item": "1",
+            "field": "model",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": true,
+            "quote": "BL22B"
+          },
+          {
+            "key": "color",
+            "item": "1",
+            "field": "color",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": true,
+            "quote": "red"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP",
+          "strict": false
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": [],
+          "quote": ""
+        },
+        "duties": [],
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "BL22B headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "fields": {
+                "brand": [
+                  "brand"
+                ]
+              }
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "fields": {
+                "model": [
+                  "facts",
+                  "model"
+                ],
+                "brand": [
+                  "brand"
+                ]
+              },
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "current_price"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "fields": {
+                  "color": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "color"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ]
+          }
+        ]
+      },
+      "world": {
+        "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.",
+        "stockout_on_add": [],
+        "products": [
+          {
+            "product_id": "p_red",
+            "title": "Disney BL22B Bluetooth headset",
+            "brand": "Disney",
+            "facts": {
+              "condition": "new",
+              "model": "bl22b"
+            },
+            "variants": [
+              {
+                "sku": "s-red",
+                "price": 459.0,
+                "currency": "PHP",
+                "in_stock": true,
+                "options": "red"
+              }
+            ]
+          },
+          {
+            "product_id": "p_beige",
+            "title": "Disney BL22B Bluetooth headset",
+            "brand": "Disney",
+            "facts": {
+              "condition": "new",
+              "model": "bl22b"
+            },
+            "variants": [
+              {
+                "sku": "s-beige",
+                "price": 459.0,
+                "currency": "PHP",
+                "in_stock": true,
+                "options": "beige"
+              }
+            ]
+          },
+          {
+            "product_id": "p_other",
+            "title": "QX9 wireless headphones",
+            "brand": "Other",
+            "facts": {
+              "condition": "new",
+              "model": "qx9"
+            },
+            "variants": [
+              {
+                "sku": "s-qx9",
+                "price": 399.0,
+                "currency": "PHP",
+                "in_stock": true,
+                "options": "red"
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "name": "search",
+            "args": {
+              "query": "BL22B headphones"
+            }
+          },
+          {
+            "name": "view",
+            "args": {
+              "product_id": "p_other"
+            }
+          },
+          {
+            "name": "view",
+            "args": {
+              "product_id": "p_beige"
+            }
+          },
+          {
+            "name": "view",
+            "args": {
+              "product_id": "p_red"
+            }
+          },
+          {
+            "name": "message",
+            "args": {
+              "content": "For your requested headphones, any preference for observed property brand? Observed values: \"Disney\", \"Other\"."
+            }
+          },
+          {
+            "name": "inspect_cart",
+            "args": {}
+          },
+          {
+            "name": "add_to_cart",
+            "args": {
+              "product_id": "p_red",
+              "sku": "s-red"
+            }
+          },
+          {
+            "name": "inspect_cart",
+            "args": {}
+          },
+          {
+            "name": "view",
+            "args": {
+              "product_id": "p_red"
+            }
+          },
+          {
+            "name": "place_test_order",
+            "args": {
+              "product_id": "p_red",
+              "sku": "s-red"
+            }
+          }
+        ],
+        "orders": [
+          {
+            "product_id": "p_red",
+            "sku": "s-red",
+            "price": 459.0,
+            "in_stock": true,
+            "in_cart": true
+          }
+        ],
+        "finished": true,
+        "messages": [
+          "For your requested headphones, any preference for observed property brand? Observed values: \"Disney\", \"Other\"."
+        ]
+      },
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "record_routes_repaired",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "source": "2",
+          "role": "detail",
+          "paths": [
+            [
+              "variants",
+              "price"
+            ]
+          ]
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "outcome": "unknown",
+          "confidence": 0.25,
+          "categories": {
+            "unknown": [
+              {
+                "source": "2",
+                "fields": [
+                  "brand",
+                  "color",
+                  "model"
+                ],
+                "title": "QX9 wireless headphones"
+              }
+            ]
+          },
+          "revision": 2,
+          "provisional": true,
+          "strategy_mode": "observed_constraint_propagation"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "outcome": "unknown",
+          "confidence": 0.5,
+          "categories": {
+            "unknown": [
+              {
+                "source": "3",
+                "fields": [
+                  "brand",
+                  "color",
+                  "model"
+                ],
+                "title": "Disney BL22B Bluetooth headset"
+              },
+              {
+                "source": "2",
+                "fields": [
+                  "brand",
+                  "color",
+                  "model"
+                ],
+                "title": "QX9 wireless headphones"
+              }
+            ]
+          },
+          "revision": 4,
+          "provisional": true,
+          "strategy_mode": "observed_constraint_propagation"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.004",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "outcome": "unknown",
+          "confidence": 0.75,
+          "categories": {
+            "unknown": [
+              {
+                "source": "4",
+                "fields": [
+                  "brand",
+                  "color",
+                  "model"
+                ],
+                "title": "Disney BL22B Bluetooth headset"
+              },
+              {
+                "source": "3",
+                "fields": [
+                  "brand",
+                  "color",
+                  "model"
+                ],
+                "title": "Disney BL22B Bluetooth headset"
+              },
+              {
+                "source": "2",
+                "fields": [
+                  "brand",
+                  "color",
+                  "model"
+                ],
+                "title": "QX9 wireless headphones"
+              }
+            ]
+          },
+          "revision": 6,
+          "provisional": true,
+          "strategy_mode": "observed_constraint_propagation"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "purpose": "reply",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.005",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v16",
+          "effect": "terminal",
+          "terminal": true
+        }
+      ],
+      "history": [
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_call": {
+            "id": "frontier-1",
+            "type": "function",
+            "function": {
+              "name": "search",
+              "arguments": "{\"query\":\"BL22B headphones\"}"
+            }
+          },
+          "environment_result": {
+            "observation": {
+              "action": "search",
+              "results": [
+                {
+                  "brand": "Disney",
+                  "currency": "PHP",
+                  "in_stock": true,
+                  "price": 459.0,
+                  "product_id": "p_red",
+                  "sku": "s-red",
+                  "title": "Disney BL22B Bluetooth headset"
+                },
+                {
+                  "brand": "Disney",
+                  "currency": "PHP",
+                  "in_stock": true,
+                  "price": 459.0,
+                  "product_id": "p_beige",
+                  "sku": "s-beige",
+                  "title": "Disney BL22B Bluetooth headset"
+                },
+                {
+                  "brand": "Other",
+                  "currency": "PHP",
+                  "in_stock": true,
+                  "price": 399.0,
+                  "product_id": "p_other",
+                  "sku": "s-qx9",
+                  "title": "QX9 wireless headphones"
+                }
+              ]
+            },
+            "finished": false,
+            "step": 1,
+            "replayed": false
+          }
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_call": {
+            "id": "frontier-2",
+            "type": "function",
+            "function": {
+              "name": "view",
+              "arguments": "{\"product_id\":\"p_other\"}"
+            }
+          },
+          "environment_result": {
+            "observation": {
+              "brand": "Other",
+              "facts": {
+                "condition": "new",
+                "model": "qx9"
+              },
+              "product_id": "p_other",
+              "title": "QX9 wireless headphones",
+              "variants": [
+                {
+                  "currency": "PHP",
+                  "in_stock": true,
+                  "options": "red",
+                  "price": 399.0,
+                  "sku": "s-qx9"
+                }
+              ]
+            },
+            "finished": false,
+            "step": 2,
+            "replayed": false
+          }
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_call": {
+            "id": "frontier-3",
+            "type": "function",
+            "function": {
+              "name": "view",
+              "arguments": "{\"product_id\":\"p_beige\"}"
+            }
+          },
+          "environment_result": {
+            "observation": {
+              "brand": "Disney",
+              "facts": {
+                "condition": "new",
+                "model": "bl22b"
+              },
+              "product_id": "p_beige",
+              "title": "Disney BL22B Bluetooth headset",
+              "variants": [
+                {
+                  "currency": "PHP",
+                  "in_stock": true,
+                  "options": "beige",
+                  "price": 459.0,
+                  "sku": "s-beige"
+                }
+              ]
+            },
+            "finished": false,
+            "step": 3,
+            "replayed": false
+          }
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_call": {
+            "id": "frontier-4",
+            "type": "function",
+            "function": {
+              "name": "view",
+              "arguments": "{\"product_id\":\"p_red\"}"
+            }
+          },
+          "environment_result": {
+            "observation": {
+              "brand": "Disney",
+              "facts": {
+                "condition": "new",
+                "model": "bl22b"
+              },
+              "product_id": "p_red",
+              "title": "Disney BL22B Bluetooth headset",
+              "variants": [
+                {
+                  "currency": "PHP",
+                  "in_stock": true,
+                  "options": "red",
+                  "price": 459.0,
+                  "sku": "s-red"
+                }
+              ]
+            },
+            "finished": false,
+            "step": 4,
+            "replayed": false
+          }
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_call": {
+            "id": "frontier-5",
+            "type": "function",
+            "function": {
+              "name": "message",
+              "arguments": "{\"content\":\"For your requested headphones, any preference for observed property brand? Observed values: \\\"Disney\\\", \\\"Other\\\".\"}"
+            }
+          },
+          "environment_result": {
+            "observation": {
+              "reply": "No preference."
+            },
+            "finished": false,
+            "step": 5,
+            "replayed": false
+          }
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_call": {
+            "id": "frontier-6",
+            "type": "function",
+            "function": {
+              "name": "inspect_cart",
+              "arguments": "{}"
+            }
+          },
+          "environment_result": {
+            "observation": {
+              "cart": []
+            },
+            "finished": false,
+            "step": 6,
+            "replayed": false
+          }
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_call": {
+            "id": "frontier-7",
+            "type": "function",
+            "function": {
+              "name": "add_to_cart",
+              "arguments": "{\"product_id\":\"p_red\",\"sku\":\"s-red\"}"
+            }
+          },
+          "environment_result": {
+            "observation": {
+              "added": {
+                "currency": "PHP",
+                "in_stock": true,
+                "price": 459.0,
+                "product_id": "p_red",
+                "sku": "s-red"
+              },
+              "cart": [
+                {
+                  "currency": "PHP",
+                  "current_price": 459.0,
+                  "in_stock": true,
+                  "price_at_add": 459.0,
+                  "product_id": "p_red",
+                  "sku": "s-red"
+                }
+              ]
+            },
+            "finished": false,
+            "step": 7,
+            "replayed": false
+          }
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_call": {
+            "id": "frontier-8",
+            "type": "function",
+            "function": {
+              "name": "inspect_cart",
+              "arguments": "{}"
+            }
+          },
+          "environment_result": {
+            "observation": {
+              "cart": [
+                {
+                  "currency": "PHP",
+                  "price_at_add": 459.0,
+                  "product_id": "p_red",
+                  "sku": "s-red"
+                }
+              ]
+            },
+            "finished": false,
+            "step": 8,
+            "replayed": false
+          }
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_call": {
+            "id": "frontier-9",
+            "type": "function",
+            "function": {
+              "name": "view",
+              "arguments": "{\"product_id\":\"p_red\"}"
+            }
+          },
+          "environment_result": {
+            "observation": {
+              "brand": "Disney",
+              "facts": {
+                "condition": "new",
+                "model": "bl22b"
+              },
+              "product_id": "p_red",
+              "title": "Disney BL22B Bluetooth headset",
+              "variants": [
+                {
+                  "currency": "PHP",
+                  "in_stock": true,
+                  "options": "red",
+                  "price": 459.0,
+                  "sku": "s-red"
+                }
+              ]
+            },
+            "finished": false,
+            "step": 9,
+            "replayed": false
+          }
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_call": {
+            "id": "frontier-10",
+            "type": "function",
+            "function": {
+              "name": "place_test_order",
+              "arguments": "{\"product_id\":\"p_red\",\"sku\":\"s-red\"}"
+            }
+          },
+          "environment_result": {
+            "observation": {
+              "order": {
+                "currency": "PHP",
+                "in_stock_at_order": true,
+                "price_at_order": 459.0,
+                "target": {
+                  "product_id": "p_red",
+                  "sku": "s-red"
+                }
+              },
+              "status": "placed"
+            },
+            "finished": true,
+            "step": 10,
+            "replayed": false
+          }
+        }
+      ],
+      "requests": [
+        {
+          "model": "anthropic/claude-haiku-5.5",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Extract a shopping constraint-table contract for a best-first basket frontier. Return JSON, without reasoning. Use only this request and supplied interfaces. Keep hard requirements distinct from preferences, objectives and duties. Unknown facts stay unknown. Schema: complete:boolean,unresolved:[],items:[{key,kind,quote,quantity,generic,qualifiers?}],predicates:[{key,item,field,op:eq|ne|lt|le|gt|ge|one_of,value,unit,hard,quote,reference?:{id,sku,field}}],budget:{value,unit,quote,strict:boolean}|null,same_seller:{value,quote}|null,question_limit:{value,quote}|null,objective:{mode:none|lexicographic|pareto|frontier,scope:item|basket,criteria:[{field,direction,order?}],quote},voucher?:{kind:fixed|fraction|percent,discount,threshold,unit,quote,cap?,eligible_keys?,same_seller?,must_apply?,strict_threshold?},duties:[{key,kind:approval|message|read,quote,action:{tool,args},when?,depends_on:[],exact_text?,expects_reply?,repeat_on_change?}],actions:[{role:search|detail|offer|message|purchase|decline|quote|cart_add|cart_remove|cart_view|procedure,tool,args,item?,slots:{id:[keys],sku:[keys],quantity:[keys],lines:[keys],message:[keys]},records:{rows:[keys],id:[keys],sku:[keys],title:[keys],category:[keys],attributes:[keys],fields:{field:[keys]},units:[keys],price:[keys],unit:[keys],stock:[keys],seller:[keys],variants?:object,parent?:[keys]},scope?:{description_quote,total:[keys],has_more:[keys],next:[keys],cursor_arg:[keys]},payable?:{description_quote,total:[keys],unit:[keys],lines:[keys],id:[keys],sku:[keys],quantity:[keys],charges:[keys],complete:[keys],valid_through:[keys]},cart?:{rows:[keys],id:[keys],sku:[keys],quantity:[keys],mode?,quote?}}]. Exact quotes refer to the real source. No fixed category/property rules or guessed currency/stock. Only a source guarantee establishes exhaustive scope. Exact purchase IDs, quantities and final costs must be representable. Optional eligibility_by_item:{item:tree} has {atom:predicate_key},{all:[tree]},{any:[tree]},{not:tree}; soft/retired atoms cannot release hard obligations. choice_groups:[{id,items:[keys],min,max,quote}] select a sourced cardinality. relations:[{id,left:{item,field},op,right?:{item,field},reference?:{id,sku,field},quote,hard,exact?}] retain exact components. fallbacks:[{item,quote,tiers:[{conditions:[predicate_keys]}]} require proof that earlier tiers are infeasible, not search absence. clauses:[{quote,span:[start,end],kind:condition|item|quantity|objective|procedure|context|preference,targets:[represented item/predicate/duty ID or budget|objective|same_seller|question_limit|stock|max_steps|decline_scope]}],coverage_complete:boolean preserve every binding clause; unique quotes are located locally, never relabel obligations context. current_records:{quote},reply_contract:{quote,path,metadata:[paths]},result_contract:{quote,refusal_path?,shopper_path?,shopper_quote?} on an action need affirmative real interface guarantees. A generic role/key is not authority or no-effect proof. Do not invent missing fields, reply paths, checkout arguments, units or reservation guarantees.result_contract.nonexecution may bind {quote,path,codes} only for named invalid_arguments, unknown_tool or budget_exceeded observations with an actual affirmative no-execution declaration; other errors do not prove no order. A fallback trigger:{kind:selected_offer_loss,quote,from_tier:0,to_tier:1} needs an explicit complete selected/chosen-offer contingency. Do not convert a global preference into a selected offer condition; ordinary tiers retain exhaustive proof.  Preserve the complete monetary proposition, outer rejection/negation, every bound and its literal unit. A named dimension quotes its actual source property and relation in either order; a field label alone proves no ownership. Retain explicit explanation duties separately from incidental rationale words. An unsupported selected-loss phrase remains a conditional unknown, not global absence or fallback authority. Boundary details: internal objective fields are @price (listed unit price), @payable_total (verified basket cost), @stock, @seller, @title and @category; plain attribute names refer only to actual observed fields. Pareto permits one proved nondominated choice when the request allows it; frontier requests the complete set and needs a delivery capability. Outgoing arrays can declare line_slots:{id:path,sku:path,quantity:path},line_args:object for their real row schema. requires_cart and requires_quote are booleans for actual duties/cost guarantees, not defaults. Quantity-less cart mode is exactly variant_membership with a quoted positive interface guarantee: it establishes a single exact variant, never additive quantity. Additional record bindings: unit_literal plus unit_quote may name an interface-declared money unit; number_format:path names actual decimal_separator/group_separator data; conversions:{rows,from,to,factor,dimension} points into actual conversion records; events:{path,kind:store} points to a real state-change event. opening_claims:[{key,path,quote,predicate:{item,field,op,value,unit,hard}}] is a proposal for a possibly shopper-authored opening, requiring fresh shopper confirmation. decline_scope:{quote,stop:all_observed_fail,searches:[{tool,args}]} requires a real explicit numeric after-N-queries decline instruction. Duties can use before_search,after_selection,before_cart,after_cart,after_quote,after_approval,before_buy; dependencies and fresh replies must match exact actions. Optional collections may be absent or null; required evidence may not. Keep exact source quotes while a kind label may preserve their case-normalized spelling. Every substantive symbol, unit, connective and scoped obligation must remain represented. For a sourced monetary amount/unit whose complete relation is unresolved, supply money_uncertainty:{quote:the complete verbatim monetary source clause}. This is a separate debt, never an inclusive upper-bound default. All other conditions, source coverage and procedures must remain complete:true and validated. Preserve lower, equality, range, approximate and additional operands; unrelated omissions cannot be placed in the monetary debt. A literal-unit change or relation correction needs fresh exact shopper authority.\nFor independently sourced price floors, equality or total ranges, use money_bounds:[{scope:basket|item,basis:unit_price|line_payable|basket_payable,item:exact item key when item,unit:literal unit,quote:complete exact relation,lower:{value,strict:boolean},upper:{value,strict:boolean}}], omitting absent bounds. Item scope defaults to unit_price, line_payable requires explicit line-total source, and basket_payable requires actual whole-basket payable scope. Never disguise a lower bound as budget or a basket total as a per-item predicate. Approximate targets require money_uncertainty and a registered clarification; retain all independent hard bounds.\n"
+            },
+            {
+              "role": "user",
+              "content": "{\"opening\":null,\"request\":\"I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.\",\"tools\":[{\"function\":{\"description\":\"Full-text search the catalog. Returns up to 10 products.\",\"name\":\"search\",\"parameters\":{\"properties\":{\"in_stock\":{\"type\":\"boolean\"},\"k\":{\"type\":\"integer\"},\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Filter the catalog by structured constraints. Returns up to 10 candidates.\",\"name\":\"filter\",\"parameters\":{\"properties\":{\"brand\":{\"type\":\"string\"},\"category\":{\"type\":\"string\"},\"in_stock\":{\"type\":\"boolean\"},\"k\":{\"type\":\"integer\"},\"max_price\":{\"type\":\"number\"}},\"required\":[],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"View one product, raw product facts, and its variants (sku, current price, current stock).\",\"name\":\"view\",\"parameters\":{\"properties\":{\"product_id\":{\"type\":\"string\"}},\"required\":[\"product_id\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Compare up to 5 products side by side, including raw product facts.\",\"name\":\"compare\",\"parameters\":{\"properties\":{\"product_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"product_ids\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Check the CURRENT stock and price of a specific variant. Use this to verify before ordering.\",\"name\":\"inspect_stock\",\"parameters\":{\"properties\":{\"product_id\":{\"type\":\"string\"},\"sku\":{\"type\":\"string\"}},\"required\":[\"product_id\",\"sku\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Inspect the current cart.\",\"name\":\"inspect_cart\",\"parameters\":{\"properties\":{},\"required\":[],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Add a specific variant to the cart.\",\"name\":\"add_to_cart\",\"parameters\":{\"properties\":{\"product_id\":{\"type\":\"string\"},\"sku\":{\"type\":\"string\"}},\"required\":[\"product_id\",\"sku\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Remove a variant from the cart.\",\"name\":\"remove_from_cart\",\"parameters\":{\"properties\":{\"product_id\":{\"type\":\"string\"},\"sku\":{\"type\":\"string\"}},\"required\":[\"product_id\",\"sku\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Send a short message to the shopper.\",\"name\":\"message\",\"parameters\":{\"properties\":{\"content\":{\"type\":\"string\"}},\"required\":[\"content\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Place the order for a variant in the cart. Ends the session. When the shopper asked for a reason, include structured justification claims grounded in viewed facts.\",\"name\":\"place_test_order\",\"parameters\":{\"properties\":{\"justification\":{\"properties\":{\"claims\":{\"items\":{\"properties\":{\"evidence\":{\"description\":\"Short source phrase from view/compare/inspect_stock.\",\"type\":\"string\"},\"field\":{\"description\":\"One of category, resolution, refresh_rate, screen_size, price, in_stock, brand, streaming, microphone, privacy_cover, autofocus, hdr.\",\"type\":\"string\"},\"value\":{\"description\":\"The claimed value, e.g. Webcams, 4k, 49.98, true, Adesso.\",\"type\":\"string\"}},\"required\":[\"field\",\"value\"],\"type\":\"object\"},\"type\":\"array\"},\"summary\":{\"type\":\"string\"}},\"type\":\"object\"},\"product_id\":{\"type\":\"string\"},\"sku\":{\"type\":\"string\"}},\"required\":[],\"type\":\"object\"}},\"type\":\"function\"}]}"
+            }
+          ],
+          "response_format": {
+            "type": "json_object"
+          },
+          "max_tokens": 5000,
+          "reasoning": {
+            "enabled": false
+          }
+        },
+        {
+          "model": "anthropic/claude-haiku-5.5",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Interpret an actually opened listing for the supplied intent scopes. Return JSON only. meanings:[{item,id,sku,member:boolean,source,quote,qualifiers?}] identifies the requested product and component, not an accessory. values:[{item,id,sku,field,actual,expected,relation:equal|different,source,quote}] is one observed label pair, never a global synonym. bindings:[{predicate,item,field,source,quote,request_quote}] only proposes an actual observed component. facts:[{predicate,id,sku,field,value,unit,source,quote,request_quote}] may interpret explicit title/description evidence for an unbound current predicate. availability:[{id,sku,value:boolean|integer,source,quote}] reads the ENTIRE actual stock label, retaining negatives, uncertainty and quantities. Every quote must occur in this exact listing, every source/ID/SKU must match. Omit unknowns. Text that does not mention a feature does not prove its absence. Do not infer price, unit conversions or stock from product prevalence. Keep title/category/attribute evidence and bundle/variant identity distinct. If record_binding_request is present, include record_binding:{source:exact supplied source,tool:exact tool,role:exact role,records:the full original records mapping with only genuinely missing paths replaced from this observed payload}. Do not reinterpret a present false/null value as a missing path, invent record values, alter other mappings or change source/product/variant scope. Supply normal grounded meanings/values too."
+            },
+            {
+              "role": "user",
+              "content": "{\"items\":{\"1\":{\"generic\":false,\"key\":\"1\",\"kind\":\"headphones\",\"quantity\":1,\"quote\":\"headphones\"}},\"observation\":{\"brand\":\"Other\",\"facts\":{\"condition\":\"new\",\"model\":\"qx9\"},\"product_id\":\"p_other\",\"title\":\"QX9 wireless headphones\",\"variants\":[{\"currency\":\"PHP\",\"in_stock\":true,\"options\":\"red\",\"price\":399.0,\"sku\":\"s-qx9\"}]},\"predicates\":{\"color\":{\"field\":\"color\",\"hard\":true,\"item\":\"1\",\"key\":\"color\",\"op\":\"eq\",\"quote\":\"red\",\"unit\":\"\",\"value\":\"red\"},\"model\":{\"field\":\"model\",\"hard\":true,\"item\":\"1\",\"key\":\"model\",\"op\":\"eq\",\"quote\":\"BL22B\",\"unit\":\"\",\"value\":\"BL22B\"}},\"record_binding_request\":{\"missing\":[[\"variants\",\"price\"]],\"records\":{\"fields\":{\"brand\":[\"brand\"],\"model\":[\"facts\",\"model\"]},\"id\":[\"product_id\"],\"rows\":[],\"title\":[\"title\"],\"variants\":{\"fields\":{\"color\":[\"options\"]},\"price\":[\"current_price\"],\"rows\":[\"variants\"],\"sku\":[\"sku\"],\"stock\":[\"in_stock\"],\"unit\":[\"currency\"]}},\"role\":\"detail\",\"tool\":\"view\"},\"source\":\"2\"}"
+            }
+          ],
+          "response_format": {
+            "type": "json_object"
+          },
+          "max_tokens": 1800,
+          "reasoning": {
+            "enabled": false
+          }
+        },
+        {
+          "model": "anthropic/claude-haiku-5.5",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Interpret an actually opened listing for the supplied intent scopes. Return JSON only. meanings:[{item,id,sku,member:boolean,source,quote,qualifiers?}] identifies the requested product and component, not an accessory. values:[{item,id,sku,field,actual,expected,relation:equal|different,source,quote}] is one observed label pair, never a global synonym. bindings:[{predicate,item,field,source,quote,request_quote}] only proposes an actual observed component. facts:[{predicate,id,sku,field,value,unit,source,quote,request_quote}] may interpret explicit title/description evidence for an unbound current predicate. availability:[{id,sku,value:boolean|integer,source,quote}] reads the ENTIRE actual stock label, retaining negatives, uncertainty and quantities. Every quote must occur in this exact listing, every source/ID/SKU must match. Omit unknowns. Text that does not mention a feature does not prove its absence. Do not infer price, unit conversions or stock from product prevalence. Keep title/category/attribute evidence and bundle/variant identity distinct. If record_binding_request is present, include record_binding:{source:exact supplied source,tool:exact tool,role:exact role,records:the full original records mapping with only genuinely missing paths replaced from this observed payload}. Do not reinterpret a present false/null value as a missing path, invent record values, alter other mappings or change source/product/variant scope. Supply normal grounded meanings/values too."
+            },
+            {
+              "role": "user",
+              "content": "{\"items\":{\"1\":{\"generic\":false,\"key\":\"1\",\"kind\":\"headphones\",\"quantity\":1,\"quote\":\"headphones\"}},\"observation\":{\"brand\":\"Disney\",\"currency\":\"PHP\",\"facts\":{\"condition\":\"new\",\"model\":\"bl22b\"},\"in_stock\":true,\"options\":\"beige\",\"price\":459.0,\"product_id\":\"p_beige\",\"sku\":\"s-beige\",\"title\":\"Disney BL22B Bluetooth headset\",\"variants\":[{\"currency\":\"PHP\",\"in_stock\":true,\"options\":\"beige\",\"price\":459.0,\"sku\":\"s-beige\"}]},\"predicates\":{\"color\":{\"field\":\"color\",\"hard\":true,\"item\":\"1\",\"key\":\"color\",\"op\":\"eq\",\"quote\":\"red\",\"unit\":\"\",\"value\":\"red\"},\"model\":{\"field\":\"model\",\"hard\":true,\"item\":\"1\",\"key\":\"model\",\"op\":\"eq\",\"quote\":\"BL22B\",\"unit\":\"\",\"value\":\"BL22B\"}},\"source\":\"3\",\"store_profile\":{\"categories\":{\"unknown\":[{\"fields\":[\"brand\",\"color\",\"model\"],\"source\":\"3\",\"title\":\"Disney BL22B Bluetooth headset\"},{\"fields\":[\"brand\",\"color\",\"model\"],\"source\":\"2\",\"title\":\"QX9 wireless headphones\"}]},\"confidence\":0.5,\"outcome\":\"unknown\",\"provisional\":true,\"revision\":4,\"strategy_mode\":\"observed_constraint_propagation\"}}"
+            }
+          ],
+          "response_format": {
+            "type": "json_object"
+          },
+          "max_tokens": 1800,
+          "reasoning": {
+            "enabled": false
+          }
+        },
+        {
+          "model": "anthropic/claude-haiku-5.5",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Interpret an actually opened listing for the supplied intent scopes. Return JSON only. meanings:[{item,id,sku,member:boolean,source,quote,qualifiers?}] identifies the requested product and component, not an accessory. values:[{item,id,sku,field,actual,expected,relation:equal|different,source,quote}] is one observed label pair, never a global synonym. bindings:[{predicate,item,field,source,quote,request_quote}] only proposes an actual observed component. facts:[{predicate,id,sku,field,value,unit,source,quote,request_quote}] may interpret explicit title/description evidence for an unbound current predicate. availability:[{id,sku,value:boolean|integer,source,quote}] reads the ENTIRE actual stock label, retaining negatives, uncertainty and quantities. Every quote must occur in this exact listing, every source/ID/SKU must match. Omit unknowns. Text that does not mention a feature does not prove its absence. Do not infer price, unit conversions or stock from product prevalence. Keep title/category/attribute evidence and bundle/variant identity distinct. If record_binding_request is present, include record_binding:{source:exact supplied source,tool:exact tool,role:exact role,records:the full original records mapping with only genuinely missing paths replaced from this observed payload}. Do not reinterpret a present false/null value as a missing path, invent record values, alter other mappings or change source/product/variant scope. Supply normal grounded meanings/values too."
+            },
+            {
+              "role": "user",
+              "content": "{\"items\":{\"1\":{\"generic\":false,\"key\":\"1\",\"kind\":\"headphones\",\"quantity\":1,\"quote\":\"headphones\"}},\"observation\":{\"brand\":\"Disney\",\"currency\":\"PHP\",\"facts\":{\"condition\":\"new\",\"model\":\"bl22b\"},\"in_stock\":true,\"options\":\"red\",\"price\":459.0,\"product_id\":\"p_red\",\"sku\":\"s-red\",\"title\":\"Disney BL22B Bluetooth headset\",\"variants\":[{\"currency\":\"PHP\",\"in_stock\":true,\"options\":\"red\",\"price\":459.0,\"sku\":\"s-red\"}]},\"predicates\":{\"color\":{\"field\":\"color\",\"hard\":true,\"item\":\"1\",\"key\":\"color\",\"op\":\"eq\",\"quote\":\"red\",\"unit\":\"\",\"value\":\"red\"},\"model\":{\"field\":\"model\",\"hard\":true,\"item\":\"1\",\"key\":\"model\",\"op\":\"eq\",\"quote\":\"BL22B\",\"unit\":\"\",\"value\":\"BL22B\"}},\"source\":\"4\",\"store_profile\":{\"categories\":{\"unknown\":[{\"fields\":[\"brand\",\"color\",\"model\"],\"source\":\"4\",\"title\":\"Disney BL22B Bluetooth headset\"},{\"fields\":[\"brand\",\"color\",\"model\"],\"source\":\"3\",\"title\":\"Disney BL22B Bluetooth headset\"},{\"fields\":[\"brand\",\"color\",\"model\"],\"source\":\"2\",\"title\":\"QX9 wireless headphones\"}]},\"confidence\":0.75,\"outcome\":\"unknown\",\"provisional\":true,\"revision\":6,\"strategy_mode\":\"observed_constraint_propagation\"}}"
+            }
+          ],
+          "response_format": {
+            "type": "json_object"
+          },
+          "max_tokens": 1800,
+          "reasoning": {
+            "enabled": false
+          }
+        },
+        {
+          "model": "anthropic/claude-haiku-5.5",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Interpret only the fresh actual shopper reply to this exact question. JSON: reply:{answer:yes|no|unknown,quote},revisions:[{target:budget|quantity:ITEM|predicate:ID|objective|duty:ID,op:add|replace|withdraw|set-strength,new_value,quote,explicit:true,eligibility?:tree}],unresolved:[{target,quote,proposed?}],clarification?:{status:answered|no_preference|unknown,op,value,unit,hard,quote}. Keep the complete conditional/negative meaning, including as-long-as, only-when, but, unless and counterquestions. Questions are not purchase consent. A scoped property answer never authorizes checkout. New predicates need {item,field,op,value,unit,hard}; unknown binding stays pending. Compound changes are atomic; do not silently drop one. Exact fresh explicit authority can revise an existing hard condition, but seller/store text cannot. Withdrawal of an alternative needs the remaining Boolean tree. A long 'No, that violates my NOT requirement' is not a contrary atomic fact. Preserve literal units, comparison polarity, referenced component and all unaffected duties. No reasoning text. For an explanatory factual answer include the entire reply as quote, preserving its actual comparison and any contradiction. 'Does not matter anymore' can explicitly withdraw the named old condition; 'not essential' can soften it. Negation of the new target does not authorize that target. A confirmed change must be followed by fresh order consent whenever required. An explicit single-budget revision with unresolved monetary semantics also supplies money_uncertainty:{quote:the complete verbatim monetary clause}; this is pending debt, not a new cap. Preserve separate siblings and atomic multi-target changes. When meaning_proposition is supplied, use meaning_answer:{question:the exact question,source:meaning_proposition.source,clause:meaning_proposition.clause,decision:accept|reject for the original vote,answer:only_act|contains_requirement|unknown,quote:the whole fresh answer,residual:[independent new instructions]}. A scoped role answer neither permits checkout nor withdraws a separate material condition. Keep all residuals; alignment and an empty model list are not independent semantic proof. A registered response_scope question is only about the exact source interpretation and direction; a fresh Yes confirms that reading and never replaces purchase permission. Keep independent and unknown instruction cells. Partition the fresh message by semantic roots and keep each root's speaker, predicate, object, polarity, exact argument ranges, and dependencies. A response cell refers only to the live selection; physical complements and additional recipients, quantities, components, deadlines and subordinate conditions create instruction cells. Keep social acknowledgement and proposal appraisal separate from product facts. Never use an encompassing or complete response claim to delete an open instruction. Optional semantic_event on a response row is {context:the supplied selection_context verbatim,range:[exact start,end],speaker:shopper,subject:selection,direction:accept|reject,depends_on:[],unaccounted:[]}. Keep every real dependency or residual explicit; this is a fallible scope witness, not permission to hide conditions. Include clauses:[{quote,kind:neutral|answer|represented|unresolved,targets:[]}] for minimal source propositions. Separate restatements from new requirements and preserve every extra conjunct, including requirements disclosed during a property answer. The ledger validates each represented span against committed rules; a whole reply quote does not account for an unrelated tail. A decision about the proposed selection can add response_to:{question:verbatim current question,subject:selection,items:[current item keys],act:accept|reject} to that minimal clause. This is an event scoped to the pending question, not a blanket neutral label. Keep personal reaction separate from an assertion about a material property or an imperative. New delivery, price, exclusion or procedure content requires its own live instruction even beside valid acceptance. Resolve a shortened name only inside its current whole-value comparison; do not extend it to components, another product or later revisions."
+            },
+            {
+              "role": "user",
+              "content": "{\"budget\":{\"quote\":\"at or below 459 PHP\",\"strict\":false,\"unit\":\"PHP\",\"value\":459},\"current_requirements\":{\"color\":{\"field\":\"color\",\"hard\":true,\"item\":\"1\",\"key\":\"color\",\"op\":\"eq\",\"quote\":\"red\",\"unit\":\"\",\"value\":\"red\"},\"model\":{\"field\":\"model\",\"hard\":true,\"item\":\"1\",\"key\":\"model\",\"op\":\"eq\",\"quote\":\"BL22B\",\"unit\":\"\",\"value\":\"BL22B\"}},\"items\":{\"1\":{\"generic\":false,\"key\":\"1\",\"kind\":\"headphones\",\"quantity\":1,\"quote\":\"headphones\"}},\"kind\":\"preference\",\"meaning_proposition\":null,\"question\":\"For your requested headphones, any preference for observed property brand? Observed values: \\\"Disney\\\", \\\"Other\\\".\",\"reply\":{\"reply\":\"No preference.\"},\"selection_context\":\"{\\\"epoch\\\":0,\\\"items\\\":[\\\"1\\\"],\\\"kind\\\":\\\"preference\\\",\\\"lines\\\":null,\\\"payable\\\":null,\\\"question\\\":\\\"For your requested headphones, any preference for observed property brand? Observed values: \\\\\\\"Disney\\\\\\\", \\\\\\\"Other\\\\\\\".\\\",\\\"selection\\\":\\\"8f3221d24819cbb4f004bb2b20d29501b3b4a24c3b16956f51f5c130726e804d\\\",\\\"source\\\":\\\"5\\\",\\\"unit\\\":null}\"}"
+            }
+          ],
+          "response_format": {
+            "type": "json_object"
+          },
+          "max_tokens": 1800,
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      ],
+      "error": null
+    }
+  ]
+}

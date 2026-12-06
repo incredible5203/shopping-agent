@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r14-remediation/historical_child.py", line 155, in main
+    runpy.run_path(str(script), run_name="__main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-round2-2026-12-03/plain-probes.py", line 217, in <module>
+    main()
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-round2-2026-12-03/plain-probes.py", line 207, in main
+    output["bundles"][family] = {"path": str(path.relative_to(PRIVATE)), "bytes": len(path.read_bytes()), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "planner_characters": len(module._PLANNER), "probes": probes(module)}
+                                                                                                                                                                                             ^^^^^^^^^^^^^^^
+AttributeError: module 'wesley_round2_plain_single_precision' has no attribute '_PLANNER'
