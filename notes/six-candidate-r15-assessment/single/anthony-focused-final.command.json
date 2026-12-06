@@ -1,0 +1,13 @@
+{
+  "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python notes/six-candidate-r15-assessment/single/focus_anthony.py > notes/six-candidate-r15-assessment/single/anthony-focused-final.stdout 2> notes/six-candidate-r15-assessment/single/anthony-focused-final.stderr",
+  "exit_code": 0,
+  "helper_sha256": "c0223849594524e6e6707647e7393cde644cf5ea091c927ef13fdc762c088101",
+  "definition_only_imports": [
+    "h01_hidden_needs.py: before ROWS = []",
+    "t02_surfaces.py: before ROWS = []"
+  ],
+  "raw_result": "anthony-focused-final.json",
+  "records": 26,
+  "scope": "Native agent_main with truthful scripted observations/replies and protocol model; no runtime method patches. Initial anthony-focused.json is retained, but its natural-decline cases incorrectly supplied unsupported decline_scope and are excluded; final helper corrects those cases to scope=False. Other initial observations are not counted in addition to final traces.",
+  "originals_changed": []
+}

@@ -1,0 +1,19 @@
+{
+  "scope": "Root assessment-verifier development checkpoint, not a miner result.",
+  "attempted_command": [
+    "python3",
+    "notes/six-candidate-r15-assessment/verify_assessment.py",
+    "--seal"
+  ],
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "returncode": 1,
+  "verifier_sha256": "11dd14a09c825cd655c6866a4ece4e28f300b3da31dd5ab58a137052ee915d4b",
+  "stage": "finding identity validation, before either seal output was written",
+  "diagnostic": "Initial verifier assumed globally unique bare finding IDs. MULTI uses Recommendation once per distinct reviewer; the correct identity is (reviewer, id).",
+  "corrective_change": "Validate reviewer-qualified identities without altering any frozen family evidence.",
+  "miner_code_executed": false,
+  "verification_json_exists": false,
+  "records_manifest_exists": false
+}

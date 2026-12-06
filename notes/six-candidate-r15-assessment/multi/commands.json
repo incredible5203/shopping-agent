@@ -1,0 +1,240 @@
+{
+  "commands": [
+    {
+      "stage": "initial",
+      "phase": "selection",
+      "cwd": "/work/_tensor/oro/private/oro",
+      "command": [
+        "python",
+        "notes/six-candidate-r15-assessment/multi/focused_native.py",
+        "selection"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/tmp/oro-private-test-deps:tests"
+      },
+      "stdout": "selection.stdout",
+      "stderr": "selection.stderr",
+      "exit_code": 1,
+      "helper": "focused_native.initial.txt",
+      "helper_sha256": "8b5fd4d7bd96bd70f6e25a6887d62efac93a5ee81b571b8621b353c039046231",
+      "initial_failure_reason": "Assessment helper wrong root; rc15 import failed before candidate execution.",
+      "exact_shell_command": "set -o noclobber\nORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps:tests python notes/six-candidate-r15-assessment/multi/focused_native.py selection > notes/six-candidate-r15-assessment/multi/selection.stdout 2> notes/six-candidate-r15-assessment/multi/selection.stderr"
+    },
+    {
+      "stage": "final",
+      "phase": "selection",
+      "cwd": "/work/_tensor/oro/private/oro",
+      "command": [
+        "python",
+        "notes/six-candidate-r15-assessment/multi/focused_native.py",
+        "selection"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/tmp/oro-private-test-deps:tests"
+      },
+      "stdout": "selection-final.stdout",
+      "stderr": "selection-final.stderr",
+      "exit_code": 0,
+      "helper": "focused_native.py",
+      "helper_sha256": "d5817c5b3a26436de06b65c1e861e6f3bd769df1a60efaa5b3a9985c1c09a200",
+      "initial_failure_reason": null,
+      "exact_shell_command": "set -o noclobber\nORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps:tests python notes/six-candidate-r15-assessment/multi/focused_native.py selection > notes/six-candidate-r15-assessment/multi/selection-final.stdout 2> notes/six-candidate-r15-assessment/multi/selection-final.stderr"
+    },
+    {
+      "stage": "initial",
+      "phase": "effects",
+      "cwd": "/work/_tensor/oro/private/oro",
+      "command": [
+        "python",
+        "notes/six-candidate-r15-assessment/multi/focused_native.py",
+        "effects"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/tmp/oro-private-test-deps:tests"
+      },
+      "stdout": "effects.stdout",
+      "stderr": "effects.stderr",
+      "exit_code": 1,
+      "helper": "focused_native.initial.txt",
+      "helper_sha256": "8b5fd4d7bd96bd70f6e25a6887d62efac93a5ee81b571b8621b353c039046231",
+      "initial_failure_reason": "Assessment helper wrong root; rc15 import failed before candidate execution.",
+      "exact_shell_command": "set -o noclobber\nORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps:tests python notes/six-candidate-r15-assessment/multi/focused_native.py effects > notes/six-candidate-r15-assessment/multi/effects.stdout 2> notes/six-candidate-r15-assessment/multi/effects.stderr"
+    },
+    {
+      "stage": "final",
+      "phase": "effects",
+      "cwd": "/work/_tensor/oro/private/oro",
+      "command": [
+        "python",
+        "notes/six-candidate-r15-assessment/multi/focused_native.py",
+        "effects"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/tmp/oro-private-test-deps:tests"
+      },
+      "stdout": "effects-final.stdout",
+      "stderr": "effects-final.stderr",
+      "exit_code": 0,
+      "helper": "focused_native.py",
+      "helper_sha256": "d5817c5b3a26436de06b65c1e861e6f3bd769df1a60efaa5b3a9985c1c09a200",
+      "initial_failure_reason": null,
+      "exact_shell_command": "set -o noclobber\nORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps:tests python notes/six-candidate-r15-assessment/multi/focused_native.py effects > notes/six-candidate-r15-assessment/multi/effects-final.stdout 2> notes/six-candidate-r15-assessment/multi/effects-final.stderr"
+    },
+    {
+      "stage": "initial",
+      "phase": "source",
+      "cwd": "/work/_tensor/oro/private/oro",
+      "command": [
+        "python",
+        "notes/six-candidate-r15-assessment/multi/focused_native.py",
+        "source"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/tmp/oro-private-test-deps:tests"
+      },
+      "stdout": "source.stdout",
+      "stderr": "source.stderr",
+      "exit_code": 1,
+      "helper": "focused_native.initial.txt",
+      "helper_sha256": "8b5fd4d7bd96bd70f6e25a6887d62efac93a5ee81b571b8621b353c039046231",
+      "initial_failure_reason": "Assessment helper wrong root; rc15 import failed before candidate execution.",
+      "exact_shell_command": "set -o noclobber\nORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps:tests python notes/six-candidate-r15-assessment/multi/focused_native.py source > notes/six-candidate-r15-assessment/multi/source.stdout 2> notes/six-candidate-r15-assessment/multi/source.stderr"
+    },
+    {
+      "stage": "final",
+      "phase": "source",
+      "cwd": "/work/_tensor/oro/private/oro",
+      "command": [
+        "python",
+        "notes/six-candidate-r15-assessment/multi/focused_native.py",
+        "source"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/tmp/oro-private-test-deps:tests"
+      },
+      "stdout": "source-final.stdout",
+      "stderr": "source-final.stderr",
+      "exit_code": 0,
+      "helper": "focused_native.py",
+      "helper_sha256": "d5817c5b3a26436de06b65c1e861e6f3bd769df1a60efaa5b3a9985c1c09a200",
+      "initial_failure_reason": null,
+      "exact_shell_command": "set -o noclobber\nORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps:tests python notes/six-candidate-r15-assessment/multi/focused_native.py source > notes/six-candidate-r15-assessment/multi/source-final.stdout 2> notes/six-candidate-r15-assessment/multi/source-final.stderr"
+    },
+    {
+      "stage": "initial",
+      "phase": "hidden",
+      "cwd": "/work/_tensor/oro/private/oro",
+      "command": [
+        "python",
+        "notes/six-candidate-r15-assessment/multi/focused_native.py",
+        "hidden"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/tmp/oro-private-test-deps:tests"
+      },
+      "stdout": "hidden.stdout",
+      "stderr": "hidden.stderr",
+      "exit_code": 1,
+      "helper": "focused_native.initial.txt",
+      "helper_sha256": "8b5fd4d7bd96bd70f6e25a6887d62efac93a5ee81b571b8621b353c039046231",
+      "initial_failure_reason": "Assessment helper wrong root; rc15 import failed before candidate execution.",
+      "exact_shell_command": "set -o noclobber\nORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps:tests python notes/six-candidate-r15-assessment/multi/focused_native.py hidden > notes/six-candidate-r15-assessment/multi/hidden.stdout 2> notes/six-candidate-r15-assessment/multi/hidden.stderr"
+    },
+    {
+      "stage": "final",
+      "phase": "hidden",
+      "cwd": "/work/_tensor/oro/private/oro",
+      "command": [
+        "python",
+        "notes/six-candidate-r15-assessment/multi/focused_native.py",
+        "hidden"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/tmp/oro-private-test-deps:tests"
+      },
+      "stdout": "hidden-final.stdout",
+      "stderr": "hidden-final.stderr",
+      "exit_code": 0,
+      "helper": "focused_native.py",
+      "helper_sha256": "d5817c5b3a26436de06b65c1e861e6f3bd769df1a60efaa5b3a9985c1c09a200",
+      "initial_failure_reason": null,
+      "exact_shell_command": "set -o noclobber\nORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps:tests python notes/six-candidate-r15-assessment/multi/focused_native.py hidden > notes/six-candidate-r15-assessment/multi/hidden-final.stdout 2> notes/six-candidate-r15-assessment/multi/hidden-final.stderr"
+    },
+    {
+      "stage": "initial",
+      "phase": "money",
+      "cwd": "/work/_tensor/oro/private/oro",
+      "command": [
+        "python",
+        "notes/six-candidate-r15-assessment/multi/focused_native.py",
+        "money"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/tmp/oro-private-test-deps:tests"
+      },
+      "stdout": "money.stdout",
+      "stderr": "money.stderr",
+      "exit_code": 1,
+      "helper": "focused_native.initial.txt",
+      "helper_sha256": "8b5fd4d7bd96bd70f6e25a6887d62efac93a5ee81b571b8621b353c039046231",
+      "initial_failure_reason": "Assessment helper wrong root; rc15 import failed before candidate execution.",
+      "exact_shell_command": "set -o noclobber\nORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps:tests python notes/six-candidate-r15-assessment/multi/focused_native.py money > notes/six-candidate-r15-assessment/multi/money.stdout 2> notes/six-candidate-r15-assessment/multi/money.stderr"
+    },
+    {
+      "stage": "final",
+      "phase": "money",
+      "cwd": "/work/_tensor/oro/private/oro",
+      "command": [
+        "python",
+        "notes/six-candidate-r15-assessment/multi/focused_native.py",
+        "money"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/tmp/oro-private-test-deps:tests"
+      },
+      "stdout": "money-final.stdout",
+      "stderr": "money-final.stderr",
+      "exit_code": 0,
+      "helper": "focused_native.py",
+      "helper_sha256": "d5817c5b3a26436de06b65c1e861e6f3bd769df1a60efaa5b3a9985c1c09a200",
+      "initial_failure_reason": null,
+      "exact_shell_command": "set -o noclobber\nORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps:tests python notes/six-candidate-r15-assessment/multi/focused_native.py money > notes/six-candidate-r15-assessment/multi/money-final.stdout 2> notes/six-candidate-r15-assessment/multi/money-final.stderr"
+    },
+    {
+      "stage": "final",
+      "phase": "explanation",
+      "command_file": "explanation-command.txt",
+      "result": "explanation.json",
+      "exit_code": 0,
+      "stdout_capture": "Tool transcript only; full actual calls/observations/requests are in result JSON.",
+      "orchestration_error_after_success": "Store of undefined session ID failed after completed subprocess; no miner/runtime exception and no source mutation."
+    },
+    {
+      "stage": "read-only",
+      "phase": "lineage",
+      "command": "git show <each recorded commit>:implementations/multi_optimizer/{agent.py,alternate.py}; ast.parse and extract named functions",
+      "result": "lineage.json",
+      "old_sources_executed": false
+    }
+  ]
+}

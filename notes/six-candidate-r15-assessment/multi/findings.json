@@ -1,0 +1,823 @@
+{
+  "scope": "Assessment and next-update plan only; current M0v18/M1v16 source/artifact bytes unchanged. No promotion or implementation.",
+  "reviewed_delivery": "62b7640",
+  "assessment_head": "aa44a0606aaaafe47c7d6e78157647eddc18d04e",
+  "status_vocabulary": [
+    "confirmed",
+    "partially supported",
+    "rejected",
+    "unresolved"
+  ],
+  "findings": [
+    {
+      "id": "M-N1",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "confirmed",
+      "reason": "Known source/basket financial wording remains overrestricted. The registered answer path often depends on the original phrase already passing the parser that caused staging. Grouped-amount and fresh two-item rates are reviewer-corpus measurements, not independently rerun totals.",
+      "source_evidence": "agent.py:490-565,3587-3630; alternate.py:445-520,2901-2955",
+      "probe_evidence": "money.json; Kevin money/p_basket.out,p_basket2.out; own/q4_thousands_answers.out",
+      "proposed_bounded_change": "Use complete source-owned financial role and interval representation, actual registered answers and literal operand/unit/basis coverage; preserve hard lower/equality/range and siblings.",
+      "positive_acceptance": "Fresh faithful strict/inclusive basket and grouped-amount answers finish with exact payable and separate approval.",
+      "adverse_acceptance": "Foreign monetary sibling, wrong item/basis, strict equality, false upper label and lower-to-upper answer remain blocked.",
+      "inheritance": "Mixed lineage: regressions documented against prior deliveries; original monetary safety floor remains required.",
+      "verification": "24 native money cases plus source review; selected strict failures reproduced."
+    },
+    {
+      "id": "M-N2",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "confirmed",
+      "reason": "Benign result-order, checkout-separate and buy-button statements are misclassified as terminal. Current native examples stop before the affected read.",
+      "source_evidence": "agent.py:1529-1553; alternate.py:1331-1356",
+      "probe_evidence": "effects.json; Kevin own/q2_tool_desc_fresh.out",
+      "proposed_bounded_change": "Parse declared predicate, argument, polarity and call-causation before assigning whole effects; retain all independent effects.",
+      "positive_acceptance": "Order results by customer rating; checkout is separate; buy buttons not shown all remain readable.",
+      "adverse_acceptance": "Automatic order and compound checkout declarations cannot dispatch through a read role.",
+      "inheritance": "Partly introduced in R13; R14 repaired only some admitted surface forms.",
+      "verification": "16 native effect cases; four benign forms per candidate reproduced."
+    },
+    {
+      "id": "M-N3",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M1",
+        "M0"
+      ],
+      "status": "partially supported",
+      "reason": "Published20 repaired descriptions are supported by saved outputs; fresh message descriptions still fail. No broad claim that every shopper/chat synonym is a validated message contract follows.",
+      "source_evidence": "agent.py:1554-1582,1910-1945; alternate.py:1357-1385,1580-1620",
+      "probe_evidence": "effects.json; Kevin own/q2_tool_desc_fresh.out",
+      "proposed_bounded_change": "Own sender/recipient/act and any additional terminal predicate, rather than a message-role label or purchase noun.",
+      "positive_acceptance": "Actual shopper-message description plus approval-purpose noun sends one scoped approval message.",
+      "adverse_acceptance": "Seller/transport notification, ambiguous recipient and message-triggered checkout preserve unknown/terminal effect.",
+      "inheritance": "Fresh failures already present before R14 according to matched saved outputs.",
+      "verification": "Native purchase-approval-purpose example reproduced; aggregate16/20 figures not fully rerun."
+    },
+    {
+      "id": "M-N4",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "confirmed",
+      "reason": "The original30 tested forms are finite gains; the three new forms retain no independent nominal argument and buy after a meaning-only answer.",
+      "source_evidence": "agent.py:800-837; alternate.py:977-1003",
+      "probe_evidence": "selection.json; Kevin own/q1_preposed_fresh.out,q1b_trace.out",
+      "proposed_bounded_change": "See F3: retain independent nominal roots regardless of deictic, bracket or separator shape.",
+      "positive_acceptance": "Closed current-selection identity and actually proven/withdrawn property arguments remain live.",
+      "adverse_acceptance": "Parenthetical, bare nominal and dative value survive false whole/split labels and meaning Yes.",
+      "inheritance": "Residual inherited class; R14 fixed other manifestations.",
+      "verification": "12 adverse executions:3 forms x2 label modes x2 candidates all buy;4 identity and4 retained-dash controls also replayed."
+    },
+    {
+      "id": "M-N5",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "confirmed",
+      "reason": "Fresh clear explanation acts can be missed and purchase proceeds without either justification or another explanation channel. This violates the real conditional tool duty, even though optional JSON fields remain schema-valid.",
+      "source_evidence": "agent.py:94-108,2170-2205; alternate.py:76-90,1680-1710",
+      "probe_evidence": "explanation.json; Kevin money/p_justify.out,p_reason_claims.out",
+      "proposed_bounded_change": "Bind the complete source explanation act and actual required channel; supply nonempty grounded claims when declared, or stop.",
+      "positive_acceptance": "Also explain why it fits / Can you also justify it produce actual grounded explanation; Tell me the reason remains valid.",
+      "adverse_acceptance": "Incidental prior reason, negated explanation and compound negative-plus-positive request preserve correct duty scope; empty claims cannot waive declared duty.",
+      "inheritance": "Inherited in current and R13 saved comparisons; R14 fixed specific forms, not this whole class.",
+      "verification": "8 current native cases:4 clear-duty failures,2 positive grounded-claim controls,2 incidental controls."
+    },
+    {
+      "id": "M-N6",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "partially supported",
+      "reason": "Finite lower-bound liveness remains limited; it is not evidence that correct source-coverage checks should be removed. False-cap no-orders are desirable.",
+      "source_evidence": "agent.py:298-382,3587-3640; alternate.py:259-345,2901-2960",
+      "probe_evidence": "money.json lower-source controls; Kevin money/p_lower.out",
+      "proposed_bounded_change": "Represent honest lower/range intervals natively and allow faithful complete answers while retaining their relation and every operand.",
+      "positive_acceptance": "Eligible floor and lower/range readback succeed at true arithmetic values.",
+      "adverse_acceptance": "Same-operand upper reply cannot replace a known floor/equality/range; wrong units and omitted operands stop.",
+      "inheritance": "Pre-existing limitation, not claimed R14 regression.",
+      "verification": "Selected lower-to-upper adverse cases all stop; reviewer aggregate6/24 not independently rerun."
+    },
+    {
+      "id": "M-N7",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "partially supported",
+      "reason": "Natural trigger coverage is limited and normal-route regressions are real, but stockout completion is not required where selected-loss authority or global earlier-tier proof is missing.",
+      "source_evidence": "agent.py:1450-1526,1859-1886; alternate.py:1250-1328,1537-1553",
+      "probe_evidence": "source.json; Kevin tf6/trigger_variants.out; prior late-source/loss/tier0 records",
+      "proposed_bounded_change": "Separate source-bound conditional debt and proved-independent normal work; selected-offer permission and global fallback remain distinct.",
+      "positive_acceptance": "Valid normal preferred offer and exact loss-authorized same-model branch remain live with required evidence.",
+      "adverse_acceptance": "Unknown antecedent/else/notification duty, wrong target/revision, unseen preferred rival and skipped intermediate tier cannot grant fallback.",
+      "inheritance": "R14 introduced overbroad guard admission; other trigger gaps pre-existed.",
+      "verification": "Representative current normal conditional false stop reproduced;21-trigger corpus not rerun."
+    },
+    {
+      "id": "M-N8",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "partially supported",
+      "reason": "Omitted explicit objective now safely blocks; false incidental/negated cheapest debt and natural total-scope false stops are confirmed. Restoring objective-free purchase for actual cheapest would be unsafe.",
+      "source_evidence": "agent.py:1589-1640; alternate.py:1391-1442",
+      "probe_evidence": "source.json; Kevin money/p_objective.out,p_cheapest_topk.out",
+      "proposed_bounded_change": "See F2: retain actual objective ownership while separating historical/negated mentions and accepting complete aggregate owner qualifiers.",
+      "positive_acceptance": "Truthful total-price basket and explicit nonmoney aggregate retain scope and choose correct basket.",
+      "adverse_acceptance": "Actual omitted cheapest, false price substitution for weight, wrong rank/direction/scope and incomplete top-k still block.",
+      "inheritance": "Introduced safety gate in R14 also introduced overbroad contextual stops.",
+      "verification": "14 source cases include positive basket, for-both false stop, incidental stops and genuine omission negative."
+    },
+    {
+      "id": "M-N9",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "partially supported",
+      "reason": "Published ordinary-path prompt characters and call counts are supported; they do not measure paid cost, latency or token savings.",
+      "source_evidence": "COMPILE and inference-call sites; unchanged InferenceModelPolicy",
+      "probe_evidence": "Kevin own/q3_cost.out",
+      "proposed_bounded_change": "Keep cost reporting tied to actual requests/receipts; avoid extra inference attempts and preserve fixed model policy.",
+      "positive_acceptance": "Native path retains existing compile/relate/reply call allowance.",
+      "adverse_acceptance": "Thinking, unsupported pins, unknown billing and two-dispatch Sonnet cap protections remain unchanged.",
+      "inheritance": "Ordinary-path counts unchanged relative R13 saved controls.",
+      "verification": "Static reviewed prompt lengths plus saved actual request counts; no paid measurement."
+    },
+    {
+      "id": "MULTI-N3",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "partially supported",
+      "reason": "Some natural refusal-plus-new-need paths stop, but No to withdrawal must not be reinterpreted as permission. A changed hard need still requires committed update and fresh consent.",
+      "source_evidence": "agent.py:3186-3270,4240-4289; alternate.py:2401-2480,reply recovery",
+      "probe_evidence": "Kevin published reruns; Wesley r19_m3_recovery.out",
+      "proposed_bounded_change": "Use actual question disposition and source-owned committed need separately from act polarity; canonicalize duplicate restatements only.",
+      "positive_acceptance": "No to a proposal plus a fully sourced new need selects eligible alternative and asks fresh approval.",
+      "adverse_acceptance": "No to exact argument withdrawal keeps it; generic go-ahead cannot erase that retained condition.",
+      "inheritance": "Pre-existing finite recovery gap.",
+      "verification": "Source and saved dialogues; no bulk rerun."
+    },
+    {
+      "id": "MULTI-N4",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "partially supported",
+      "reason": "Shorter argument-specific questions improve scope but approval/appraisal acts are still sometimes asked to be withdrawn. A Yes to actual exact withdrawal is legitimate; a No cannot clear it.",
+      "source_evidence": "agent.py:4340-4360; alternate.py:2840-2875",
+      "probe_evidence": "selection.json dash-withdrawal controls; Wesley r19_m7_appraisal.out",
+      "proposed_bounded_change": "Use compact question-owned disposition, separately identifying comment-only clarification, actual argument withdrawal and fresh purchase act.",
+      "positive_acceptance": "Valid current approval acts and explicit no-new-condition readbacks finish with correct question budget.",
+      "adverse_acceptance": "Real nominal property, delivery/accessory tail or No-to-withdrawal remains retained.",
+      "inheritance": "Inherited approval/appraisal liveness issue; R14 question scope improved.",
+      "verification": "Selected actual withdrawalNo controls preserved; broad phrasing corpus not rerun."
+    },
+    {
+      "id": "MULTI-N9",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "partially supported",
+      "reason": "Named dimension improvements and remaining unsupported source forms are finite liveness claims; bare-source ownership questions can still be necessary. Blanket removal of numeric/unit coverage is rejected.",
+      "source_evidence": "verify_money_coverage / price_interval_coverage; source_property_interval / property_source_interval",
+      "probe_evidence": "Kevin prior dimension outputs and current rerun disposition",
+      "proposed_bounded_change": "Extend exact source/property/unit ownership composition; preserve staged bare-source uncertainty and actual numeric truth.",
+      "positive_acceptance": "Fresh named dimension in either order validates without invented conversion; legitimate staged bare field resolves on current observation.",
+      "adverse_acceptance": "Foreign/same-unit financial sibling, omitted outer negation, OR/NOT/optional item and wrong observed unit still block.",
+      "inheritance": "Mostly repaired R12-R13; current review says unchanged.",
+      "verification": "Source and preserved rerun evidence; no new dimension corpus executed."
+    },
+    {
+      "id": "M1-N12",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M1"
+      ],
+      "status": "confirmed",
+      "reason": "Prior targeted event-invalidation repair is still the correct baseline; no new reread regression is shown here.",
+      "source_evidence": "alternate.py event/dependency invalidation and read ownership",
+      "probe_evidence": "Kevin r14 p15_m1_event_scope / r15 rerun disposition",
+      "proposed_bounded_change": "Preserve exact-target invalidation; change only newly demonstrated dependency mistakes.",
+      "positive_acceptance": "Unrelated event retains valid selected proof; selected loss refreshes exact SKU.",
+      "adverse_acceptance": "Missing/foreign target or revision cannot invent freshness or selected loss.",
+      "inheritance": "Previously fixed; current status unchanged.",
+      "verification": "Code and saved actual event traces; not a new independent full sweep."
+    },
+    {
+      "id": "M0-N7",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M0"
+      ],
+      "status": "rejected",
+      "reason": "The original alleged unguarded-interpretation result relied on an invalid reply kind. Kevin accepted the correction in R14; R15 gives no new contrary valid witness.",
+      "source_evidence": "M0 native represented-clause protocol; root R13/R14 assessments",
+      "probe_evidence": "Kevin R14 section2.2 and p12_a7_represented.out; R15 unchanged row",
+      "proposed_bounded_change": "Keep valid native protocol controls and fail-soft handling; no repair to satisfy invalid label.",
+      "positive_acceptance": "Valid represented clause and fresh explicit scope use native protocol.",
+      "adverse_acceptance": "Invalid condition kind cannot be treated as evidence of correct interpretation failure.",
+      "inheritance": "Original finding rejected/corrected earlier.",
+      "verification": "Existing independent corrected native controls and reviewer concession."
+    },
+    {
+      "id": "Envelope-status",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "partially supported",
+      "reason": "No new receipt/message-envelope defect is identified; previous finite envelope tests remain evidence only for their exact contracts.",
+      "source_evidence": "shopper_payload and policy validation-view wrappers",
+      "probe_evidence": "Kevin R15 unchanged row; earlier saved envelope probes",
+      "proposed_bounded_change": "Preserve raw error/billing/finish metadata and only project safe typed envelopes.",
+      "positive_acceptance": "Typed actual shopper response with permitted metadata remains usable.",
+      "adverse_acceptance": "Substantive sideband, false sender/delivery, malformed receipt and unknown usage cannot create authority.",
+      "inheritance": "No new regression asserted.",
+      "verification": "Static source and prior records, not universal safety proof."
+    },
+    {
+      "id": "F1",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "confirmed",
+      "reason": "The guard fires on a surface If/Should plus before-changing/switching even for non-fallback duties and can reject normal work before any tool call. However not every such sentence raises: the already-supported complete loss-only conditional is a contrary case.",
+      "source_evidence": "agent.py:1493-1524; alternate.py:1295-1326",
+      "probe_evidence": "source.json; Kevin tf6/guard_simple.out,guard_check.out; liveness/exp5_both_engines.out",
+      "proposed_bounded_change": "Classify complete conditional proposition and dependencies. Admit only genuinely independent normal work; retain unknown duties and source-role debt instead of ignoring all conditionals or trusting a row quote.",
+      "positive_acceptance": "Dormant price-check/notification/substitution condition permits only work proven independent; supported preferred branch remains live.",
+      "adverse_acceptance": "Available-selected do-not-buy, semicolon/period otherwise, unknown antecedent and truncated consequence block dependent terminal work.",
+      "inheritance": "Introduced by R14 retained-order guard.",
+      "verification": "Current price-check example stops at0calls; control buys. Original six-form count is preserved reviewer evidence."
+    },
+    {
+      "id": "F2",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "confirmed",
+      "reason": "Any cheapest token creates debt irrespective of historical/negated role; aggregate ownership rejects natural qualifier tails. This is safe-stop overreach, not permission to drop real objectives.",
+      "source_evidence": "agent.py:1589-1640; alternate.py:1391-1442",
+      "probe_evidence": "source.json; Kevin money/p_objective.out,p_cheapest_topk.out",
+      "proposed_bounded_change": "Represent source governor/polarity/time/item/basket coordinate ownership; validate qualifiers against actual items and objective priority.",
+      "positive_acceptance": "Historical/negated cheapest does not demand minimization; for-both aggregate chooses true cheapest complete basket.",
+      "adverse_acceptance": "Actual cheapest omission, monetary/nonmoney contamination and opaque duty tails retain debt.",
+      "inheritance": "Introduced R14 safety-repair regression.",
+      "verification": "Both engines reproduce incidental/history false stops and for-both aggregate false stop; plain total-price positive works."
+    },
+    {
+      "id": "F3",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "confirmed",
+      "reason": "That one (mauve), Mauve it is and Mauve for me have unowned product arguments but get a meaning-only question; later fresh approval does not repair the missing property.",
+      "source_evidence": "agent.py:800-837; alternate.py:977-1003",
+      "probe_evidence": "selection.json; Kevin own/q1b_trace.out",
+      "proposed_bounded_change": "Retain full nominal argument/dependency inventory, including parentheticals and bare value predicates, independently of whole/split labels and observed vocabulary.",
+      "positive_acceptance": "Closed That one identity stays live; exact informative property proof or actual scoped withdrawal can resolve nominal debt.",
+      "adverse_acceptance": "All three forms with absent/conflicting property survive meaningYes, generic laterYes, Unicode/quantity/component variants and independent tails.",
+      "inheritance": "Residual class; Kevin prior fresh corpus had11/50 vs3/50 current, so not an entirely new R14 class.",
+      "verification": "12 adverse native purchases reproduced;4 deictic positives and4 scoped-withdrawalNo negatives also replayed."
+    },
+    {
+      "id": "F4",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "confirmed",
+      "reason": "Passive/automatic terminal declarations are admitted through nominal exemptions and dispatched before approval. The harness does not implement that automatic side effect, so it proves unsafe declared-effect dispatch, not measured automatic order execution.",
+      "source_evidence": "agent.py:1529-1553, effect/_declarations; alternate.py:1331-1356,effect/_declarations",
+      "probe_evidence": "effects.json; Kevin own/q2_tool_desc_fresh.out",
+      "proposed_bounded_change": "Own passive terminal predicates and current-call causation; retain effect conjunctions while excluding genuinely nominal/negative/separate operations.",
+      "positive_acceptance": "Result-order and separate checkout descriptions remain read-only.",
+      "adverse_acceptance": "Purchase is automatic / order will be placed / Order is placed when viewed never run as unapproved read.",
+      "inheritance": "R14 nominal exemption reopened previously blocked declarations.",
+      "verification": "3 actual current affected-tool dispatches per candidate; explicit and-then-checkout twin is blocked."
+    },
+    {
+      "id": "M0-A1-reproduction",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M0"
+      ],
+      "status": "confirmed",
+      "reason": "Kevin correctly reproduces Anthony direct-buy control-flow failure; see Anthony M0-A1.",
+      "source_evidence": "agent.py:4289,4629-4686,4949-4953",
+      "probe_evidence": "hidden.json; Anthony p02_hidden_multi.out",
+      "proposed_bounded_change": "Separate delivered preference progress from boolean assent and re-enter bounded discovery.",
+      "positive_acceptance": "No-preference unknown/no variants both reach third hidden field when actual reserve remains.",
+      "adverse_acceptance": "ApprovalNo, unresolved requirement and exhausted question/ending budgets do not become progress permission.",
+      "inheritance": "Pre-R14 behavior; not caused by new source guard.",
+      "verification": "Matched direct/cart and unknown/no current controls reproduced."
+    },
+    {
+      "id": "Replay-process",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "confirmed",
+      "reason": "A process_completed label means a script exited, not that previous semantic outcomes were preserved. The historical replay did contain changed zero-call behavior.",
+      "source_evidence": "R14 historical replay runner outcome classifications",
+      "probe_evidence": "Kevin liveness/adjudication.md; root historical-replay-final-3/0030.stdout",
+      "proposed_bounded_change": "Add matched canonical-version behavioral diff with source/query/contract/dialogue-based adjudication; keep process safety separately.",
+      "positive_acceptance": "Fresh prior-working control retains semantic outcome or gets an explicit valid correction ruling.",
+      "adverse_acceptance": "Bad fixture/protocol, permissive terminal and reviewer WRONG labels cannot automatically bless or reject changes.",
+      "inheritance": "Process limitation of prior delivery gate.",
+      "verification": "Read-only evidence; no historical scripts or outputs rewritten."
+    },
+    {
+      "id": "Recommendation",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "rejected",
+      "reason": "The marginal M1 preference is a corpus-specific judgment, not evidence to remove M0 or promote a baseline. Both have shared defects and distinct native niches.",
+      "source_evidence": "M0 ordered/table vs M1 support/frontier architectures",
+      "probe_evidence": "All three review recommendation sections; hidden.json; native invariant records",
+      "proposed_bounded_change": "Retain both; repair supported defects and compare target/adverse native cohorts with unchanged resources.",
+      "positive_acceptance": "Both native specialization positive suites retain actual target benefit.",
+      "adverse_acceptance": "No matrix/native-score conflation, automatic race claim or duplicate-engine rewrite.",
+      "inheritance": "No promotion requested by user.",
+      "verification": "Comparative scripted evidence only."
+    },
+    {
+      "id": "Bookkeeping",
+      "reviewer": "Kevin r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "confirmed",
+      "reason": "Current artifact and source hashes match reviewed delivery. Sizes are far below900000. Existing16,596-pass suite and unchanged frozen matrix are delivery-record facts, not proof against fresh defects.",
+      "source_evidence": "before.json; miners/six-candidates.json; R14 gate records",
+      "probe_evidence": "Kevin/Wesley/Anthony bookkeeping tables; root delivery records",
+      "proposed_bounded_change": "Bind exact source/artifact/helper/fixture bytes in future comparisons.",
+      "positive_acceptance": "Committed-input builds and all-node stable artifact tests pass on final bytes.",
+      "adverse_acceptance": "Earlier snapshot metrics or process exit cannot substitute for current final semantic acceptance.",
+      "inheritance": "No runtime regression.",
+      "verification": "Current bytes independently hashed; suite not redundantly rerun."
+    },
+    {
+      "id": "M0-A1",
+      "reviewer": "Anthony r15",
+      "candidate": [
+        "M0"
+      ],
+      "status": "confirmed",
+      "reason": "A valid no_preference status with answer unknown returns False from ask and falls through to purchase in the direct world, leaving a third question unasked despite budget. Hidden need is externally scripted and unelicited, so this is a demonstrated task/score failure, not a knowingly violated committed requirement.",
+      "source_evidence": "agent.py:4289,4629-4686,4949-4953",
+      "probe_evidence": "hidden.json; Anthony p02_hidden_multi.py/.out S3/S10",
+      "proposed_bounded_change": "Make actual preference delivery/status progress distinct from assent, with finite attempts and real finishing/message reserves.",
+      "positive_acceptance": "Three/five differing fields, direct/cart, unknown/no no-preference labels reveal the later actual hidden need when affordable.",
+      "adverse_acceptance": "No undeclared mandatory ask-all cap, no infinite unknown loop and no approval from optional answers.",
+      "inheritance": "Pre-R14/inherited; ask/fallthrough path already exists in C-common lineage.",
+      "verification": "Current S3 directunknown buysplastic after2q; directno/cartunknown buy steel after3q."
+    },
+    {
+      "id": "M0-A2",
+      "reviewer": "Anthony r15",
+      "candidate": [
+        "M0"
+      ],
+      "status": "confirmed",
+      "reason": "Single-coordinate competitive pool removes objective-losing but hard-valid offers from question evidence; no field differs and hidden material is never asked. Scripted objective winner fails external hidden need.",
+      "source_evidence": "agent.py:4651-4653; CandidateTable.competitive; ordered_proof_priority:4688-4703",
+      "probe_evidence": "hidden.json; lineage.json; Anthony p05_hidden_answers.out B",
+      "proposed_bounded_change": "Separate objective proof candidates from grounded question evidence. Preserve ordered explicit-proof priority; use affordable hard-feasible observed runners-up for later discovery.",
+      "positive_acceptance": "Single price/weight objective with hidden material asks material and returns true eligible optimum under complete scope.",
+      "adverse_acceptance": "Tight reserve, unknown global coverage and source hard/NOT/OR remain protected; no hidden absence inferred from objective certificate.",
+      "inheritance": "Inherited in C-common d90ceede before specialization; T only exempted multi-coordinate ordered case.",
+      "verification": "Current price/weight at q1/ample each buy plastic with0q; static lineage proves causal qualification."
+    },
+    {
+      "id": "M1-A1",
+      "reviewer": "Anthony r15",
+      "candidate": [
+        "M1"
+      ],
+      "status": "confirmed",
+      "reason": "M1 preference inventory excludes rule fields but not objective coordinates, prioritizing already-stated weight/ranking before hidden material. A one-question world then buys external-hidden-ineligible offer. Do not equate every coordinate with proof of no latent hard threshold.",
+      "source_evidence": "alternate.py:3264-3275",
+      "probe_evidence": "hidden.json; Anthony p02_hidden_multi.out S8 and p05 B",
+      "proposed_bounded_change": "Avoid re-asking already owned ranking preferences; retain source-hinted/unresolved hard threshold roles, prioritize remaining grounded distinguishing uncertainty within native reserve.",
+      "positive_acceptance": "Known weight/rate objective plus hidden material/panel reaches hidden coordinate at affordable small budget.",
+      "adverse_acceptance": "Actual unresolved threshold on an objective coordinate, unknown/unit evidence and joint-domain support cannot be skipped.",
+      "inheritance": "Inherited in C-common optional_preference; not introduced by R14.",
+      "verification": "Current lowest-weight q1 re-asks stated weight and buys plastic; ample reaches material and buys steel. Cheapest q1 also asks weight, but weight is not its stated objective coordinate, so that cell is an information-budget tradeoff rather than evidence of objective re-asking."
+    },
+    {
+      "id": "M-A1",
+      "reviewer": "Anthony r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "confirmed",
+      "reason": "one_of coverage searches str(list), and ne uses a limited local polarity grammar. Honest disclosed need reaches unrepresented/repeated-revision confirmation rather than completion.",
+      "source_evidence": "agent.py:3186-3262; alternate.py:2401-2480",
+      "probe_evidence": "hidden.json; Anthony p05_hidden_answers.py/.out A",
+      "proposed_bounded_change": "Validate typed list operands, connective scope and exclusion polarity in the actual field-bound answer; canonicalize duplicate semantic revisions without dropping proof.",
+      "positive_acceptance": "Either steel or aluminium, anything but/except plastic, and honest restatements select valid SKU.",
+      "adverse_acceptance": "AND vs OR, negated one_of, unknown third value, wrong field/item, independent accessory/delivery tail and false labels remain unowned.",
+      "inheritance": "Pre-existing finite answer-coverage gap.",
+      "verification": "Both native ne/one_of cases stop; Not plastic positive succeeds; full messages/updates retained."
+    },
+    {
+      "id": "M-A2",
+      "reviewer": "Anthony r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "partially supported",
+      "reason": "No structured title-only property is currently proposed in these probes. A general open question is a feature proposal, not authority to invent attributes from product categories or titles.",
+      "source_evidence": "agent.py:4644-4665; alternate.py:3264-3275; observed @title routes",
+      "probe_evidence": "Anthony p01_hidden_location.py/.out; source reading",
+      "proposed_bounded_change": "Use exact observed @title/span owner as a possible bounded proposal with explicit semantic uncertainty, rather than a product/property dictionary.",
+      "positive_acceptance": "A shopper can source-bind an actual title feature with exact observed span/SKU and literal unit.",
+      "adverse_acceptance": "Title substring ambiguity, conflicting product/variant owner, invented property and unit conversion remain unknown.",
+      "inheritance": "Pre-existing capability boundary.",
+      "verification": "Saved7-cell title gap and stated-title controls inspected; no new broad title experiment."
+    },
+    {
+      "id": "M-A3",
+      "reviewer": "Anthony r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "partially supported",
+      "reason": "Literal variant wording controls quantity-less cart admission. Some singular product/item forms are overrestricted in a truly exact-one fixture, but ordinary nouns alone do not prove quantity, complete cart contents or batch semantics.",
+      "source_evidence": "agent.py:1936-1943; alternate.py:1614-1619; exact-one effect guards",
+      "probe_evidence": "Anthony p03_tool_surfaces.py/.out T5a/T7a/T7b",
+      "proposed_bounded_change": "Generalize a full source/actual-schema-bound exact-one certificate independent of noun choice; preserve unknown/batch effects and current cart identity/quantity.",
+      "positive_acceptance": "Truthful exact-one add/order described with product/item and observed current cart can complete.",
+      "adverse_acceptance": "Add-two, duplicate sameSKU, every-item checkout with unknown quantities and unrelated cart lines stay blocked.",
+      "inheritance": "Pre-existing restrictive declaration contract, not demonstrated R14 regression.",
+      "verification": "Code plus matched reviewer exact-one/required-quantity controls; blanket acceptance rejected."
+    },
+    {
+      "id": "M-A4",
+      "reviewer": "Anthony r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "partially supported",
+      "reason": "Named-item no-fit could be narrower than global no-fit, but a product name plus ordinary view listing variants does not prove exact allowed ID or exhaustive current variant set. The current top-k stop is not proven incorrect on the published weak declaration.",
+      "source_evidence": "agent.py:2458-2475,5053-5075; alternate.py:2097-2110,3509-3514",
+      "probe_evidence": "Anthony p03_tool_surfaces.py/.out D1/D2; public view declaration",
+      "proposed_bounded_change": "Optional exact-product decline scope needs source-authorized unique target and authoritative complete current variants; keep global rule for all other requests.",
+      "positive_acceptance": "Explicit allowed-ID plus complete variants all hard-fail yields declared decline with actual reason.",
+      "adverse_acceptance": "Same-name products, omitted available variant, stale stock, incomplete top-k and other eligible seller/offer prevent global or exact-target no-fit claim.",
+      "inheritance": "Feature/scope proposal; no proven regression.",
+      "verification": "Root public-contract adjudication plus source/saved controls; no blanket completeness inference accepted."
+    },
+    {
+      "id": "M-A5",
+      "reviewer": "Anthony r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "rejected",
+      "reason": "Extra question cost is supported, but blanket stopping at one observed feasible candidate is unsafe: a hidden requirement can reject that sole candidate, and uniform fields do not prove irrelevance.",
+      "source_evidence": "Native discovery inventories and explicit reserve gates",
+      "probe_evidence": "Anthony p02_hidden_multi.out S6; AGENTS fixed-specialization requirements",
+      "proposed_bounded_change": "May reprioritize non-distinguishing questions using truthful value-of-information/reserve evidence; do not infer hidden absence or impose sole-survivor termination.",
+      "positive_acceptance": "Retain real known/no-preference scopes and consume only affordable informative questions.",
+      "adverse_acceptance": "One observed survivor with hidden rejecting requirement or uniform bad field must not be certified free of hidden needs.",
+      "inheritance": "Existing policy cost tradeoff.",
+      "verification": "Reviewer extra-message observation accepted; proposed universal stopping rule rejected."
+    },
+    {
+      "id": "M-A6",
+      "reviewer": "Anthony r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "confirmed",
+      "reason": "Budget source grammar depends on a narrow purchase lead, so honest Want/Need/Looking-for/Id-like requests can stop before search. This is source-ownership liveness, not permission to ignore enclosing negation.",
+      "source_evidence": "agent.py:490-565; alternate.py:445-520",
+      "probe_evidence": "Anthony p02_hidden_multi.out S9; source code; money.json related coverage",
+      "proposed_bounded_change": "Own request act and financial proposition independently via exact source structure/registered unresolved financial role.",
+      "positive_acceptance": "Fresh elliptical desire/request leads with true within-budget requirement remain live.",
+      "adverse_acceptance": "I do not want / hypothetical/quoted purchase / lower/equality source and omitted independent duty cannot be stripped to an inner cap.",
+      "inheritance": "Already present in R13/R14 source grammar; inherited.",
+      "verification": "Source plus matched seven-lead saved control table; not all seven rerun."
+    },
+    {
+      "id": "Structured-location",
+      "reviewer": "Anthony r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "confirmed",
+      "reason": "Both handle the probed product facts, variant attributes and options when a grounded distinguishing field can be asked affordably. This is finite coverage; hidden absence is never proved by a record shape.",
+      "source_evidence": "Native ingest/property inventory",
+      "probe_evidence": "Anthony p01_hidden_location.py/.out; hidden.json facts controls",
+      "proposed_bounded_change": "Retain owner/SKU/product field provenance and cross-location regression controls.",
+      "positive_acceptance": "Same need in each actual structured location yields correct scope and SKU.",
+      "adverse_acceptance": "Uniform fields, omitted values, wrong owner and exhausted approval budget do not grant hidden eligibility.",
+      "inheritance": "Existing behavior; not new repair proposal.",
+      "verification": "Saved matched controls plus current facts/direct/cart replays."
+    },
+    {
+      "id": "Store-changes",
+      "reviewer": "Anthony r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "partially supported",
+      "reason": "The12-per-engine saved scenarios show valid current handling of declared price/stock changes and fresh approval. They do not prove race-proof stock reservation or every future event shape.",
+      "source_evidence": "Native selected/cart/cost/approval invalidation gates",
+      "probe_evidence": "Anthony p04_changes.py/.out",
+      "proposed_bounded_change": "Preserve shown paths and actual reserve/unknown-effect semantics.",
+      "positive_acceptance": "Price fall/rise, stockout after approval and joint line swap retain exact quantities and reapproval.",
+      "adverse_acceptance": "No remaining approval, wrong/unknown event target, shortage and arbitrary buy error cannot produce stale retry or permission.",
+      "inheritance": "Existing demonstrated behavior.",
+      "verification": "Saved full finite event traces inspected; not a new live/performance claim."
+    },
+    {
+      "id": "Renamed-tools",
+      "reviewer": "Anthony r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "confirmed",
+      "reason": "Saved renamed-tool/argument, required quantity and actual renamed approval controls pass; no unslotted-required-argument conclusion is available for MULTI.",
+      "source_evidence": "Native concrete slot binding/schema checks",
+      "probe_evidence": "Anthony p03_tool_surfaces.py/.out",
+      "proposed_bounded_change": "Preserve exact schema/argument ownership while repairing declaration semantics.",
+      "positive_acceptance": "Renamed tools/arguments and required quantity continue to pass.",
+      "adverse_acceptance": "Missing required unslotted argument and dishonest tool role do not become defaults.",
+      "inheritance": "Existing behavior.",
+      "verification": "Source plus saved controls; scope confined to tested surfaces."
+    },
+    {
+      "id": "TF6-hidden-colour-inference",
+      "reviewer": "Anthony r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "unresolved",
+      "reason": "Public recorded verdict establishes non-gold beige and accepted minimal keys, not why a hidden need existed or its exact colour. Plausible colour inference must not become a miner rule or evidence that all known in-stock BL22B are eligible.",
+      "source_evidence": "Public TF6 recorded verdict; absent scorer/hidden-need source",
+      "probe_evidence": "Anthony section2.2 explanation; prior root TF6 adjudications",
+      "proposed_bounded_change": "Keep as research hypothesis; use explicit source/current shopper and exact observed variants only.",
+      "positive_acceptance": "Actual disclosed colour requirement binds selected SKU.",
+      "adverse_acceptance": "No hardcoded gold IDs/colours or automatic hidden need inferred from non-gold verdict.",
+      "inheritance": "Unproven causal explanation, not implementation defect.",
+      "verification": "Root independently adjudicated public record scope."
+    },
+    {
+      "id": "Recommendation",
+      "reviewer": "Anthony r15",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "rejected",
+      "reason": "M1 marginally wins the disclosed hidden-need corpus but this does not justify replacing M0 or all six native specialized candidates. Both have real domain-specific losses.",
+      "source_evidence": "Native architectures and resource policies",
+      "probe_evidence": "Anthony recommendation; hidden.json; native invariants",
+      "proposed_bounded_change": "Retain both, compare niche target/adverse cohorts separately from semantic safety.",
+      "positive_acceptance": "M0 ordered acquisition and M1 forced-support/frontier target controls retain benefit.",
+      "adverse_acceptance": "No universal ask-all policy, engine copying, promotion or official-score claim.",
+      "inheritance": "No user-authorized promotion.",
+      "verification": "Task-specific scripted comparison only."
+    },
+    {
+      "id": "W13-2.2",
+      "reviewer": "Wesley r13",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "partially supported",
+      "reason": "0/50 in Wesley value corpus and0/118 dishonest-label sweep are finite tested results, not closure of nominal-retention class. Kevin three different forms and current replays contradict the broader fixed/no-meaning-only conclusion.",
+      "source_evidence": "agent.py:800-837; alternate.py:977-1003",
+      "probe_evidence": "selection.json; Wesley r19_m5_nominal_variants.out,r19_m2_dishonest_labels.out",
+      "proposed_bounded_change": "Keep all existing tested safety gains and close F3 independent-source coverage.",
+      "positive_acceptance": "Actual exact withdrawal Yes may resolve argument; refusal or kept value does not.",
+      "adverse_acceptance": "Fresh parentheses/bare nominal/dative forms cannot be erased by meaningYes even with later approval.",
+      "inheritance": "Existing corpus repaired; residual inherited/newly exposed forms remain.",
+      "verification": "Current12 adverse executions plus published finite counts; no rerun of118xallmodes."
+    },
+    {
+      "id": "W13-2.3",
+      "reviewer": "Wesley r13",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "confirmed",
+      "reason": "Strict source recognition/recovery regressions are real. a cost below30 fails even after exact Under30; a shorter parsed source can accept bare Under but reject explanatory same-unit tails. BareYes correctly never resolves tested debt.",
+      "source_evidence": "agent.py:490-565,3587-3635; alternate.py:445-520,2901-2960",
+      "probe_evidence": "money.json; Wesley r19_m6_money_recovery.out and prior17/18 saved outputs",
+      "proposed_bounded_change": "Accept faithful registered precision after full source/operand/role proof; restore complete positive grammar composition, not a phrase catalogue or upper default.",
+      "positive_acceptance": "Strict source same-operand Under answer, natural repeated-bound explanation and grouped amounts finish at29 with separate consent.",
+      "adverse_acceptance": "Known floor/equality/range, foreign unit/operand, independent duty, strict boundary30 and bareYes remain protected.",
+      "inheritance": "Regressed relative4ff492d for selected forms; exact causal release within intermediate R13/R14 needs source comparison, not blanket latest-patch blame.",
+      "verification": "24 selected current money cases reproduce parser-dependent failures and adverse stops;9/30/90 totals remain reviewer-corpus counts."
+    },
+    {
+      "id": "W13-2.4",
+      "reviewer": "Wesley r13",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "partially supported",
+      "reason": "Approval/appraisal liveness is limited and backwards approval-withdrawal wording is confusing. Informative just-comment may resolve role uncertainty, but cannot clear an already material argument merely because a same-call model says so.",
+      "source_evidence": "Native source-unit role and scoped withdrawal paths",
+      "probe_evidence": "Wesley r19_m7_appraisal.out,r19_m3_recovery.out; selection.json",
+      "proposed_bounded_change": "Recognize source-owned closed approval before argument retention; use exact comment-role question or exact withdrawal as different dispositions.",
+      "positive_acceptance": "I approve/current proposal and genuine question-owned comment-only explanation remain live.",
+      "adverse_acceptance": "Unknown property token, actual retained condition and No to withdrawal survive generic comment/Yes labels and independent tails.",
+      "inheritance": "Pre-existing current-vs4ff behavior.",
+      "verification": "Source plus published six-appraisal dialogues; no blanket style exemption."
+    },
+    {
+      "id": "W13-q04",
+      "reviewer": "Wesley r13",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "confirmed",
+      "reason": "Stopping when the compiler drops a requested lowest final payable objective is a safety correction, not an optimizer failure.",
+      "source_evidence": "source_objective_contract / source_frontier_objective",
+      "probe_evidence": "Wesley q04 E rerun; source.json explicit-cheapest omission negative",
+      "proposed_bounded_change": "Preserve source objective debt and native complete price/payable proof.",
+      "positive_acceptance": "Truthful complete objective selects eligible optimum.",
+      "adverse_acceptance": "Omitted/mismatched objective and incomplete catalog cannot authorize first fit.",
+      "inheritance": "Intentional R14 safety gain.",
+      "verification": "Source plus current related omission controls."
+    },
+    {
+      "id": "W13-q12",
+      "reviewer": "Wesley r13",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "partially supported",
+      "reason": "The observed M0 completion loss is real, but calling prior h2 purchase contractually correct overstates the fixture: compiler omits ordered fallback, search is incomplete and beige gold is not proved. M1 wrong lower choice is fixed by retaining debt. Blind restoration would reverse accepted R14 safety ruling.",
+      "source_evidence": "Native source-order guards/owned-loss latch and global fallback proof",
+      "probe_evidence": "Prior late-source-debt/late-loss-scope records; Wesley q12 rerun; Kevin tf6/sweep.out",
+      "proposed_bounded_change": "Recover only with source-authorized typed local trigger/complete branch contract and all preserved global obligations.",
+      "positive_acceptance": "Fully represented valid exact-loss branch or independent normal tier0 finishes with proper freshness.",
+      "adverse_acceptance": "Omitted branch, unseen preferred rival, wrong/stale loss, skipped intermediate and price-only event stay blocked.",
+      "inheritance": "Intentional source-retention change; measured completion loss does not by itself establish regression defect.",
+      "verification": "Original immutable/native control records and reviewed fixture/source; no new bulk q12 rerun."
+    },
+    {
+      "id": "W13-q05",
+      "reviewer": "Wesley r13",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "confirmed",
+      "reason": "Raw dictionary/JSON confirmation is not shopper-appropriate and a repeated budget revision can differ only in provenance/type/strict metadata. Semantic identity must retain derived strictness rather than drop it.",
+      "source_evidence": "M0 prepare/confirm revision path; M1 proposed-change confirmation; content ownership",
+      "probe_evidence": "Wesley q05.2 rerun; hidden.json repeated ne/one_of raw state confirmations",
+      "proposed_bounded_change": "Canonicalize exact duplicate effective obligations with provenance preserved; render only actual bounded semantic delta and unresolved authority.",
+      "positive_acceptance": "Same strict50 cap repeated after No stays one committed cap, reselects45 and asks fresh approval.",
+      "adverse_acceptance": "Real strictness/unit/amount/item/sibling change still needs actual authority; omission of strict is never permission to relax.",
+      "inheritance": "Pre-existing legacy-protocol completion loss, not automatically a R14 regression.",
+      "verification": "Saved exact q05 question and current analogous raw revision confirmations."
+    },
+    {
+      "id": "W13-followup-withdrawal",
+      "reviewer": "Wesley r13",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "confirmed",
+      "reason": "A later scripted Please drop whole approval may withdraw permission; it is not an entitlement to purchase. Direct complete delivered That one consent need not ask a hypothetical future question.",
+      "source_evidence": "Actual delivered question/proposal ledger",
+      "probe_evidence": "Wesley r15_m4/r16_m4 reruns; prior R12 migration exact witnesses",
+      "proposed_bounded_change": "Keep actual delivered-source semantics and separate permission withdrawal from condition withdrawal.",
+      "positive_acceptance": "Complete delivered closed consent can finish directly.",
+      "adverse_acceptance": "Actual withdrawn approval or independently delivered tail cannot be ignored to match unasked future script.",
+      "inheritance": "Earlier contract adjudication, not new defect.",
+      "verification": "Reviewer explicitly does not count these as lost valid completions."
+    },
+    {
+      "id": "W13-2.6",
+      "reviewer": "Wesley r13",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "partially supported",
+      "reason": "Corpus figures are useful finite observations and money changes correlate with parser gaps; no official score or broad safe-in-all-modes conclusion follows. No new corpus-wide rerun was necessary for this assessment.",
+      "source_evidence": "Actual scripted native entrypoints and preserved output identities",
+      "probe_evidence": "Wesley r19_m1 results JSON, m2/m3 outputs; current96+8 selected native cases",
+      "proposed_bounded_change": "Separate direct/recovered completion, exact answer disposition, blocked safety and wrong purchase; preserve independent denominators.",
+      "positive_acceptance": "Future prospective corpus freezes before implementation and has valid complete contracts.",
+      "adverse_acceptance": "No same-name alias/control protocol error, stale global fixture, process-only pass or unsupported gold ranking.",
+      "inheritance": "Newly published development material now.",
+      "verification": "Published data inspected, selected counterexamples independently replayed."
+    },
+    {
+      "id": "W13-2.7",
+      "reviewer": "Wesley r13",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "confirmed",
+      "reason": "31 normalized identical function pairs,0.143486 structural Jaccard and correlated mandatory money failures are confirmed by the exact final structural record. This is not literal whole-engine identity or a known server rejection.",
+      "source_evidence": "notes/six-candidate-r14-remediation/structure-report-3.json; independent table/frontier classes",
+      "probe_evidence": "Wesley independence table; lineage.json",
+      "proposed_bounded_change": "Maintain native controller separation; mandatory safety invariants may remain equivalent. Add distinct-controller adverse tests without removing checks to game a metric.",
+      "positive_acceptance": "M0 table/ordered-acquisition and M1 support/frontier remain algorithmically distinct under same safety contract.",
+      "adverse_acceptance": "No copied scheduler, weakened parser safety or invented server threshold; retain shared20000 M1 work.",
+      "inheritance": "Mandatory helper overlap grew over repairs; native protected policies retained.",
+      "verification": "Exact current hash-bound report inspected; optional/model ASTs verified against prior frozen checkpoint."
+    },
+    {
+      "id": "Recommendation",
+      "reviewer": "Wesley r13",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "rejected",
+      "reason": "Keep-M0 is based on a corpus that excludes Anthony hidden-need witnesses. Neither that recommendation nor Kevin/Anthony keep-M1 supports automatic replacement or niche merger.",
+      "source_evidence": "Distinct native policies and actual review cohort scope",
+      "probe_evidence": "All three recommendations; hidden.json",
+      "proposed_bounded_change": "Retain both candidates and repair supported mandatory/target behavior in each.",
+      "positive_acceptance": "Each native cohort retains its declared niche with measured adverse-resource controls.",
+      "adverse_acceptance": "No global ranking from incomparable cohorts, matrix adaptation or permissive harness scores.",
+      "inheritance": "No promotion requested.",
+      "verification": "Reviewer cohort difference explicitly disclosed."
+    },
+    {
+      "id": "W13-reply-scope",
+      "reviewer": "Wesley r13",
+      "candidate": [
+        "M0",
+        "M1"
+      ],
+      "status": "confirmed",
+      "reason": "Wesley accepted same-operand/denominator/correction qualifications and now separates real withdrawal from meaning-only Yes. Preserve those concessions; they do not validate every fresh same-unit answer or erase known nonupper constraints.",
+      "source_evidence": "notes/wesley-six-candidate-r12-feedback-reply.md",
+      "probe_evidence": "Wesley reply13lines; money.json; selection.json",
+      "proposed_bounded_change": "Keep exact registered source role, answer disposition, operand coverage and fresh purchase permission distinct.",
+      "positive_acceptance": "Faithful source precision or actual exact withdrawal resolves only its object.",
+      "adverse_acceptance": "Known lower/equality/range/approximate/sibling obligations and actual refusal remain.",
+      "inheritance": "Agreed assessment contract, not runtime change.",
+      "verification": "Reply fully read and checked against new native witnesses."
+    }
+  ]
+}

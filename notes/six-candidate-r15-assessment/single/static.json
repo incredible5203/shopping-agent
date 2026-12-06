@@ -1,0 +1,66 @@
+{
+  "head": "aa44a0606aaaafe47c7d6e78157647eddc18d04e",
+  "reference_delivery": "62b7640",
+  "controls": "5963aa9",
+  "method": "Read-only Git bytes and AST dumps, no source imports or paid inference.",
+  "targets": {
+    "implementations/single_precision/agent.py": {
+      "sha256": "ae0c87648d2ede0328391b1225d8a3bc404f7cae378fb88394c6f92c25cd3dc6",
+      "bytes": 383410,
+      "artifact_sha256": "ae0c87648d2ede0328391b1225d8a3bc404f7cae378fb88394c6f92c25cd3dc6",
+      "source_artifact_equal": true,
+      "delivery_bytes_equal": true,
+      "model_policy_ast": "a0dd28322d93f4b8f9907b9ea79ad9aebf1ec36ebe4c14ac7e5ae36694fa1854",
+      "model_policy_unchanged_vs_5963aa9": true,
+      "native_policy_asts": {
+        "VerificationFSM.interpret_listing": {
+          "sha256": "285046059c40b51290bb3e374dffaeaab4c1bfde5e5f8b87acb3c4d2fcdddce6",
+          "unchanged_from_R14_frozen_native_AST": true
+        },
+        "VerificationFSM.profile_store": {
+          "sha256": "465b1ed7ef365ce651670f30b7790b77d170d51546dc30573d4724c207d3accb",
+          "unchanged_from_R14_frozen_native_AST": true
+        },
+        "VerificationFSM.relation_checks": {
+          "sha256": "72601d599066ea9fc310cecd2547b17833368d4f67ffe735d536ecf44ec3732c",
+          "unchanged_from_R14_frozen_native_AST": true
+        }
+      }
+    },
+    "implementations/single_precision/alternate.py": {
+      "sha256": "4265d887a0a8b9cd5b36af5dfa2612590a3e470c47b74ea92d448b44a6cdd46a",
+      "bytes": 311630,
+      "artifact_sha256": "4265d887a0a8b9cd5b36af5dfa2612590a3e470c47b74ea92d448b44a6cdd46a",
+      "source_artifact_equal": true,
+      "delivery_bytes_equal": true,
+      "model_policy_ast": "e3c0cdebd9ee05f6951f675c0f8fa097869381f00d1ee858fa4227a28ed2b108",
+      "model_policy_unchanged_vs_5963aa9": true,
+      "native_policy_asts": {
+        "PrecisionProofs.plan": {
+          "sha256": "b58b58e66a84f65e9a17f062de4c6c44d627938a0e63b515a87c9c21db7b91bd",
+          "unchanged_from_R14_frozen_native_AST": true
+        },
+        "PrecisionProofs.optional_question": {
+          "sha256": "5d5a05e1fc49113faab4e664c9131af14ccceb2c0d57f60d2769d9ccca964fff",
+          "unchanged_from_R14_frozen_native_AST": true
+        },
+        "PrecisionProofs.decisive_question": {
+          "sha256": "39fddf4f5846d41e691e61a3fa3deb34e1d56e46dbef1a9348dc3abde87cae64",
+          "unchanged_from_R14_frozen_native_AST": true
+        },
+        "PrecisionProofs.proof_outcomes": {
+          "sha256": "7ae9b707162d8dc8d82f35cc6b118b26d09727eb60e38142d8542db31fa7789c",
+          "unchanged_from_R14_frozen_native_AST": true
+        },
+        "PrecisionProofs.cart_work": {
+          "sha256": "7b5bc03b9d12ee40545c2366d98d37c5354ec2abb0e6a281b844ff4d318f05cc",
+          "unchanged_from_R14_frozen_native_AST": true
+        }
+      }
+    }
+  },
+  "command": "PYTHONDONTWRITEBYTECODE=1 python - <<PY (read-only AST and preservation audit; see static.json method)",
+  "originals_changed": [],
+  "all_97_frozen_originals_preserved": true,
+  "count": 97
+}

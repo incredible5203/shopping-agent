@@ -1,0 +1,46 @@
+{
+  "sources": {
+    "implementations/multi_optimizer/agent.py": {
+      "sha256": "2b664c31c7fa659f53f510d1784a2c308e8b59e7b9cf815885cb3847752b195d",
+      "bytes": 394201,
+      "model_policy_ast_sha256": "1ada900f19ac916df1f5fa5f41cd6fa9c4d63d4c9b677bf429ecb6eb06dd8887",
+      "model_policy_unchanged": true,
+      "native_method_asts": {
+        "CandidateTable.acquisition_priority": {
+          "sha256": "a299b522e5b58ab00fa8ade3c22beb2a90ae0f38908ea63f00a18767c644861f",
+          "unchanged": true
+        },
+        "CandidateTable.competitive": {
+          "sha256": "18a32cd009e0e00f6cada85dd36fdb33b0833fda6224a3c42789fffae38577b9",
+          "unchanged": true
+        },
+        "CandidateTable.bounded_baskets": {
+          "sha256": "89e097261b5f7740f876fa1728c813583564f1d3a875df364bdc6d715edbd8eb",
+          "unchanged": true
+        },
+        "OptimizerEpisode.ordered_proof_priority": {
+          "sha256": "cc01402eab9b0537b1f398fb6cc19d5b32ad5da8fde2c98e07ae5fc440adef81",
+          "unchanged": true
+        }
+      }
+    },
+    "implementations/multi_optimizer/alternate.py": {
+      "sha256": "e1572fa6b202e9d2f26a955bd8cf4485ac8db00ee48a65982ac30cb3208b3d0a",
+      "bytes": 311428,
+      "model_policy_ast_sha256": "357dea6904d86007c0113307e6a2813a7eff27e0caae4993d384ec166502ed8a",
+      "model_policy_unchanged": true,
+      "native_method_asts": {
+        "FrontierLedger.frontier": {
+          "sha256": "73b59d100a2f76c4c1f5bef9c47cab5e63e47f77b2dcad3b118fa884f800d827",
+          "unchanged": true
+        },
+        "FrontierLedger.support_domains": {
+          "sha256": "cd9c7179ceef71c6c71ba215cf572fe5e8358a01196ca8837f8eb83e5a911368",
+          "unchanged": true
+        }
+      }
+    }
+  },
+  "all_exact": true,
+  "M1_work_scope": "FrontierLedger.frontier default limit=20000; protected support/frontier ASTs exactly match accepted delivery."
+}

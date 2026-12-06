@@ -1,0 +1,267 @@
+{
+  "scope": "Read-only public-reference data extraction. No winner source or model/environment execution. Recorded verdict does not reveal a hidden-colour causal rule.",
+  "public_reference_commit": "cded183d1f67b74677a2e5600734a5b1064f9e90",
+  "guide": {
+    "path": "/work/_tensor/oro/public/oro/docs/miner-guide.md",
+    "bytes": 9792,
+    "sha256": "8ad6bc5e25addfa98157f17820de1c9822136910f712143bf04d895f9ee9b318"
+  },
+  "guide_lines": {
+    "16-19": "The message channel can disclose hidden needs; message and step budgets remain actual constraints.",
+    "21-24": "Stated/hidden requirements, requested optimality and procedures are all part of complete correctness.",
+    "57-63": "Local practice does not predict race score; tools/wording/catalog cannot be hardcoded."
+  },
+  "fixtures": [
+    {
+      "path": "/work/_tensor/oro/public/oro/trajectory-viewer/tests/fixtures/oro-episodes/TF5-ranking-200000.json",
+      "bytes": 135924,
+      "sha256": "ee6f44634489bf73b512e988fff95b5a926c52cf711bf3a31f948872429d2141",
+      "query": "Want a gaming monitor around 12599 PHP, in stock. I care most about high refresh rate; a bigger screen is nice but secondary, and I'd rather not overspend for size alone. Please compare the tradeoffs and do not choose an option that is strictly worse than another available gaming monitor on refresh rate, screen size, and price.",
+      "tools": [
+        {
+          "description": "Full-text search the catalog. Returns up to 10 products.",
+          "name": "search",
+          "parameters": {
+            "properties": {
+              "in_stock": {
+                "type": "boolean"
+              },
+              "k": {
+                "type": "integer"
+              },
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "description": "View one product, raw product facts, and its variants (sku, current price, current stock).",
+          "name": "view",
+          "parameters": {
+            "properties": {
+              "product_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "product_id"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "description": "Check the CURRENT stock and price of a specific variant. Use this to verify before ordering.",
+          "name": "inspect_stock",
+          "parameters": {
+            "properties": {
+              "product_id": {
+                "type": "string"
+              },
+              "sku": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "product_id",
+              "sku"
+            ],
+            "type": "object"
+          }
+        }
+      ],
+      "verdict": {
+        "correct": false,
+        "checks": {
+          "final_in_gold": null,
+          "final_in_stock": null,
+          "no_illegal_side_effects": null,
+          "within_budget": null
+        }
+      }
+    },
+    {
+      "path": "/work/_tensor/oro/public/oro/trajectory-viewer/tests/fixtures/oro-episodes/TF6-recovery-200000.json",
+      "bytes": 49993,
+      "sha256": "e525a376dbe6d07704c6a1170dd6e0e57f5ecb721c31fadbc500709f98dafaa7",
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "tools": [
+        {
+          "description": "Full-text search the catalog. Returns up to 10 products.",
+          "name": "search",
+          "parameters": {
+            "properties": {
+              "in_stock": {
+                "type": "boolean"
+              },
+              "k": {
+                "type": "integer"
+              },
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "description": "View one product, raw product facts, and its variants (sku, current price, current stock).",
+          "name": "view",
+          "parameters": {
+            "properties": {
+              "product_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "product_id"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "description": "Check the CURRENT stock and price of a specific variant. Use this to verify before ordering.",
+          "name": "inspect_stock",
+          "parameters": {
+            "properties": {
+              "product_id": {
+                "type": "string"
+              },
+              "sku": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "product_id",
+              "sku"
+            ],
+            "type": "object"
+          }
+        }
+      ],
+      "verdict": {
+        "correct": false,
+        "checks": {
+          "final_in_gold": false,
+          "final_in_stock": true,
+          "no_illegal_side_effects": true,
+          "within_budget": true
+        }
+      },
+      "recorded_relaxation": {
+        "minimal_relaxation_keys": [
+          "4008658606009138692::4547174329-6",
+          "7612529134167533646::4547174329-1"
+        ],
+        "relaxation_detail": {
+          "best_level": 1,
+          "chosen_key": "3704520688053462282::4547174329-3",
+          "chosen_level": null,
+          "event_target_key": "6654650946622172303::4547174329-4",
+          "level_meaning": {
+            "0": "full_model_and_color",
+            "1": "same_model_different_color",
+            "2": "different_model_same_color",
+            "3": "different_model_different_color"
+          },
+          "preferred": {
+            "color": "red",
+            "model": "BL22B",
+            "relaxation_order": "color_before_model"
+          },
+          "score_hidden_from_solver": true
+        },
+        "acceptance_source": "acceptance_contract"
+      },
+      "observed_details": [
+        {
+          "product_id": "6654650946622172303",
+          "facts": {
+            "condition": "new",
+            "model": "bl22b"
+          },
+          "variants": [
+            {
+              "currency": "PHP",
+              "in_stock": true,
+              "options": "red",
+              "price": 459.0,
+              "sku": "4547174329-4"
+            }
+          ]
+        },
+        {
+          "product_id": "3704520688053462282",
+          "facts": {
+            "condition": "new",
+            "model": "bl22b"
+          },
+          "variants": [
+            {
+              "currency": "PHP",
+              "in_stock": true,
+              "options": "beige",
+              "price": 459.0,
+              "sku": "4547174329-3"
+            }
+          ]
+        },
+        {
+          "product_id": "4008658606009138692",
+          "facts": {
+            "condition": "new",
+            "model": "bl22b"
+          },
+          "variants": [
+            {
+              "currency": "PHP",
+              "in_stock": true,
+              "options": "pink",
+              "price": 459.0,
+              "sku": "4547174329-6"
+            }
+          ]
+        },
+        {
+          "product_id": "5385691996415878697",
+          "facts": {
+            "condition": "new",
+            "model": "bl22b"
+          },
+          "variants": [
+            {
+              "currency": "PHP",
+              "in_stock": true,
+              "options": "kuromi",
+              "price": 459.0,
+              "sku": "4547174329-5"
+            }
+          ]
+        },
+        {
+          "product_id": "55300546541138597",
+          "facts": {
+            "condition": "new",
+            "model": "bl22b"
+          },
+          "variants": [
+            {
+              "currency": "PHP",
+              "in_stock": true,
+              "options": "hangyodon",
+              "price": 459.0,
+              "sku": "4547174329-2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

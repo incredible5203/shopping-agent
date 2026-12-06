@@ -1,0 +1,1118 @@
+{
+  "scope": "MIXED independent assessment and next update plan only; all original review/probe/source bytes preserved. Shared other-family details are qualified/delegated, not independently affirmed.",
+  "reviewed_delivery": "62b7640",
+  "assessment_head": "aa44a06",
+  "counts": {
+    "confirmed": 23,
+    "partially_supported": 20,
+    "rejected": 2,
+    "unresolved": 4
+  },
+  "findings": [
+    {
+      "id": "K15-NEW-X1-N1",
+      "reviewer": "Kevin r15",
+      "original_finding_id_or_section": "X1-N1",
+      "candidates": [
+        "X1"
+      ],
+      "status": "confirmed",
+      "reason": "Fresh native runs buy actual470 against459 with both natural and forced planner while event430 overwrites agreeing current470 row witnesses. Contradictory observation narrows prevalence but does not authorize the order.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/alternate.py:2494",
+        "implementations/mixed_adaptive/alternate.py:2550",
+        "implementations/mixed_adaptive/alternate.py:2562"
+      ],
+      "probe_evidence": [
+        "kevin-conflict-x1.stdout",
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_conflict.py"
+      ],
+      "proposed_bounded_change": "Reconcile all same-receipt exact price/unit/quantity/target witnesses, make conflict pending, and require a subsequent actual exact read before approval/commit.",
+      "positive_acceptance": "Agreeing current cart/add/event witnesses and genuine subsequent470->430 read may complete.",
+      "adverse_acceptance": "470 rows versus430 event, reverse conflict, foreign target/unit, stale/reused revision, wrong quantity must not authorize stale/over-cap order.",
+      "inheritance": "Old published v15 native outputs reproduce the same wrong purchase; immutable5963 source inspection finds the same event-over-row pattern, although the enclosing method changed."
+    },
+    {
+      "id": "K15-NEW-X0-N2",
+      "reviewer": "Kevin r15",
+      "original_finding_id_or_section": "X0-N2",
+      "candidates": [
+        "X0"
+      ],
+      "status": "confirmed",
+      "reason": "Fresh trace repeats parent view after a targetless event: unresolved(h1,emptySKU) refresh remains while detail returns variant stock.15calls reproduce unnecessary work; selected offer eventually becomes known.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:4543",
+        "implementations/mixed_adaptive/agent.py:4552"
+      ],
+      "probe_evidence": [
+        "kevin-refresh-x0.stdout",
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/d0_v1b.py"
+      ],
+      "proposed_bounded_change": "Discharge parent-placeholder debt only via actual current complete variant coverage, transferring each required exact key floor rather than inventing parent stock.",
+      "positive_acceptance": "One subsequent complete/current parent detail fills the relevant exact SKUs and retires only that debt.",
+      "adverse_acceptance": "Partial variants, missing SKU, stale result, repeated/new receipt and mixed available/unavailable siblings retain unresolved exact debts.",
+      "inheritance": "queue_stock_refresh is absent at5963; this queue path is introduced in R14, independently supported by immutable source inspection."
+    },
+    {
+      "id": "K15-NEW-X0-N3",
+      "reviewer": "Kevin r15",
+      "original_finding_id_or_section": "X0-N3; shared X1 pre-existing",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "confirmed",
+      "reason": "Both current native paths admit undeclared bareTrue as approval. Declared booleanTrue succeeds, while False,1 and sent-only ack stop. A raw scalar is not independently attributable shopper text without a real reply contract.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:14",
+        "implementations/mixed_adaptive/agent.py:5612",
+        "implementations/mixed_adaptive/alternate.py:385"
+      ],
+      "probe_evidence": [
+        "kevin-bool-x0.stdout",
+        "kevin-bool-x1.stdout",
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_bool.py"
+      ],
+      "proposed_bounded_change": "Require actual declared scalar reply schema/channel for nontext values before semantic vote/completion, outside unchanged model policy. Preserve genuine natural textual shopper responses.",
+      "positive_acceptance": "Declared booleanTrue and ordinary sourced text Yes answer exact fresh approval.",
+      "adverse_acceptance": "UndeclaredTrue, sent-only ack, malformed/wrong declared type, numeric1, metadata/error envelope cannot grant consent.",
+      "inheritance": "X0 wrapper changed at R14; X1 prior wrapper already forwards scalars. Published old controls support Kevin attribution; exact old episode was not rerun."
+    },
+    {
+      "id": "K15-NEW-X0-N4",
+      "reviewer": "Kevin r15",
+      "original_finding_id_or_section": "X0-N4",
+      "candidates": [
+        "X0"
+      ],
+      "status": "confirmed",
+      "reason": "Current X0 safely marks contradictory price unknown but normal/forced actor does not get a mandatory price reread; four fresh rows stop. Script dependence qualifies universal nonrecovery, not the missing debt route.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:4574",
+        "implementations/mixed_adaptive/agent.py:4552"
+      ],
+      "probe_evidence": [
+        "kevin-conflict-x0.stdout",
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/s0_sweeps.v18.out"
+      ],
+      "proposed_bounded_change": "Add native exact current-price acquisition debt parallel to stock recovery, with deduplication and real reserves.",
+      "positive_acceptance": "Conflicting receipt followed by a scoped agreeing current read can resume/requote/reapprove.",
+      "adverse_acceptance": "No read, old cached summary, wrong SKU/quantity/unit or read before conflict cannot repair price.",
+      "inheritance": "R14 conflict-safe handling introduced the current safe stop; do not restore old completion by trusting a contradictory event."
+    },
+    {
+      "id": "K15-NEW-MIXED-N5",
+      "reviewer": "Kevin r15",
+      "original_finding_id_or_section": "MIXED-N5",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "confirmed",
+      "reason": "Both native current entrypoints buy same-colour h3-r after selected red loss although source says another color and beige is observed. Parsed changed-coordinate is stored but only retained/same-coordinate is checked.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:3105",
+        "implementations/mixed_adaptive/agent.py:3136",
+        "implementations/mixed_adaptive/alternate.py:1000",
+        "implementations/mixed_adaptive/alternate.py:1047"
+      ],
+      "probe_evidence": [
+        "kevin-another-x0.stdout",
+        "kevin-another-x1.stdout",
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_another.py"
+      ],
+      "proposed_bounded_change": "Bind another/different coordinate as an actual selected-reference inequality and enforce it on permitted next-tier purchase, independent of missing compiled next-tier conditions.",
+      "positive_acceptance": "Source-bound red loss plus beige candidate with proven different colour can use the permitted first next tier.",
+      "adverse_acceptance": "Same colour/different model, unknown colour, missing mapping, wrong/stale loss, skipped intermediate tier and visible better preferred candidate must not pass.",
+      "inheritance": "Published5963 controls reproduce this omission; current/old selected_loss_contract structure retains same-coordinate checking without a changed-coordinate guard."
+    },
+    {
+      "id": "K15-NEW-MIXED-N6",
+      "reviewer": "Kevin r15",
+      "original_finding_id_or_section": "MIXED-N6",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "partially_supported",
+      "reason": "Broad continuation guard rejects later If/When/Should at compile, including separable clauses. But fast shipping is a preference, message-if-questions is a duty and Otherwise may be a dependent else; calling all harmless and deleting them is invalid.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:3090",
+        "implementations/mixed_adaptive/alternate.py:1000"
+      ],
+      "probe_evidence": [
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_trig.py",
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_trig.x0_v18.out",
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_trig.x1_v16.out"
+      ],
+      "proposed_bounded_change": "Use source-owned full conditional and separately represented continuation dependencies. Continue normal work only when active duties are proved represented/independent; otherwise clarify or stop.",
+      "positive_acceptance": "Independent represented later duty and ordinary source-valid red route can run without licensing fallback.",
+      "adverse_acceptance": "Else/otherwise across punctuation, notify-before-buy, active prohibition, global preferred-tier condition and unknown residual must remain blocking where relevant.",
+      "inheritance": "See exact source-method comparison and reviewed outputs; no old main executed."
+    },
+    {
+      "id": "K15-R14-MIXED-N1",
+      "reviewer": "Kevin r15",
+      "original_finding_id_or_section": "r14 MIXED-N1",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "partially_supported",
+      "reason": "Published fresh consequences1/14 and antecedent7/10normal4/10loss expose a narrow native grammar; unsupported complete effects currently stop rather than buy incorrectly. A script that keeps repeating rejected compile measures finite recovery, not all LLM behaviour.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:3090",
+        "implementations/mixed_adaptive/agent.py:3119",
+        "implementations/mixed_adaptive/alternate.py:1000",
+        "implementations/mixed_adaptive/alternate.py:1024"
+      ],
+      "probe_evidence": [
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_trig.py",
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_trig2.py",
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_trig.x0_v18.out",
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_trig.x1_v16.out"
+      ],
+      "proposed_bounded_change": "Replace sentence-template permission with grounded typed transition/retain/change effects validated against full actual source; bounded repair diagnostics, no silent trigger deletion.",
+      "positive_acceptance": "Paraphrases with identical proven ordered effects preserve normal and exact-loss routes.",
+      "adverse_acceptance": "False selected-loss label on global/prohibited source, missing/extra tail, wrong target/revision and skipped tier remain pending/rejected.",
+      "inheritance": "See exact source-method comparison and reviewed outputs; no old main executed."
+    },
+    {
+      "id": "K15-R14-X0-N2",
+      "reviewer": "Kevin r15",
+      "original_finding_id_or_section": "r14 X0-N2",
+      "candidates": [
+        "X0"
+      ],
+      "status": "confirmed",
+      "reason": "Published current rise sweeps and fresh conflict runs show old over-cap path closed in the reported shapes.0/15 is safety for this development sample, not universal recovery.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:4574"
+      ],
+      "probe_evidence": [
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p0_price.v18.out",
+        "kevin-conflict-x0.stdout"
+      ],
+      "proposed_bounded_change": "Retain current-price safety; add exact acquisition/recovery, not old permissive pricing.",
+      "positive_acceptance": "Valid cheaper substitute or fresh eligible current offer can finish.",
+      "adverse_acceptance": "Forced old470 offer under459 cannot buy.",
+      "inheritance": "See exact source-method comparison and reviewed outputs; no old main executed."
+    },
+    {
+      "id": "K15-R14-X1-N3",
+      "reviewer": "Kevin r15",
+      "original_finding_id_or_section": "r14 X1-N3",
+      "candidates": [
+        "X1"
+      ],
+      "status": "confirmed",
+      "reason": "Published8fresh event variants retain targetless/scope safety. This does not cover the separately confirmed price-conflict bug.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/alternate.py:2448",
+        "implementations/mixed_adaptive/alternate.py:2461",
+        "implementations/mixed_adaptive/alternate.py:2494"
+      ],
+      "probe_evidence": [
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p1_events.v16.out"
+      ],
+      "proposed_bounded_change": "Preserve scoped event ownership and subsequent-read floors.",
+      "positive_acceptance": "Targetless then actual available read may complete.",
+      "adverse_acceptance": "Targetless/SKU-only/receipt-ID conflict cannot fabricate selected loss.",
+      "inheritance": "See exact source-method comparison and reviewed outputs; no old main executed."
+    },
+    {
+      "id": "K15-R14-X0-N4",
+      "reviewer": "Kevin r15",
+      "original_finding_id_or_section": "r14 X0-N4",
+      "candidates": [
+        "X0"
+      ],
+      "status": "confirmed",
+      "reason": "Reported description improvement5/14 and5negative stops agree with bounded whole-effect certification; remaining ambiguous frame stops are liveness, not permission to assume one.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:6220"
+      ],
+      "probe_evidence": [
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p0_desc.py",
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p0_desc.out"
+      ],
+      "proposed_bounded_change": "Retain whole-effect certificate; broaden only independently proved one-unit semantics.",
+      "positive_acceptance": "Unambiguous complete one-unit add and exact fresh cart count.",
+      "adverse_acceptance": "Later extra mutation/terminal/batch/unknown cardinality cannot be discarded.",
+      "inheritance": "See exact source-method comparison and reviewed outputs; no old main executed."
+    },
+    {
+      "id": "K15-R14-X0-N5",
+      "reviewer": "Kevin r15",
+      "original_finding_id_or_section": "r14 X0-N5 open every row",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "partially_supported",
+      "reason": "Reported unchanged rich sweeps are fixture evidence. Mandatory rival evidence and initial few observations remain; opening all rows is not a generally optimal policy proof.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:4397",
+        "implementations/mixed_adaptive/alternate.py:1419"
+      ],
+      "probe_evidence": [
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/s0_sweeps.v18.out",
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/s1_sweeps.v16.out"
+      ],
+      "proposed_bounded_change": "Preserve source/rival proof; keep distinct optional policies rather than removing reads on fixture efficiency grounds.",
+      "positive_acceptance": "Native target/adverse-resource comparisons with same observed scope.",
+      "adverse_acceptance": "Unopened rival, uncertain membership and global objective cannot be excluded from a title/sample.",
+      "inheritance": "See exact source-method comparison and reviewed outputs; no old main executed."
+    },
+    {
+      "id": "K15-R14-MIXED-N6",
+      "reviewer": "Kevin r15",
+      "original_finding_id_or_section": "r14 MIXED-N6 scalar schemas",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "partially_supported",
+      "reason": "Genuinely declared scalar schemas work; fresh p_bool independently confirms the adjacent undeclared-True authority gap, so fixed must be restricted to actual valid declared contract.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:14",
+        "implementations/mixed_adaptive/alternate.py:385"
+      ],
+      "probe_evidence": [
+        "kevin-bool-x0.stdout",
+        "kevin-bool-x1.stdout"
+      ],
+      "proposed_bounded_change": "Preserve valid schema projection while closing undeclared nontext authorization.",
+      "positive_acceptance": "Declared boolean/string/number reply retains exact type and current proposition.",
+      "adverse_acceptance": "Schema:null/missing is not affirmative scalar-channel proof.",
+      "inheritance": "See exact source-method comparison and reviewed outputs; no old main executed."
+    },
+    {
+      "id": "K15-R14-MIXED-N7",
+      "reviewer": "Kevin r15",
+      "original_finding_id_or_section": "r14 MIXED-N7 misc events",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "partially_supported",
+      "reason": "Published own-ID/targetless/view cases improve, while message-plus-event and sibling recovery remain finite unsupported paths. New X0 parent refresh loop is a real adjacent cost.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:4520",
+        "implementations/mixed_adaptive/alternate.py:2461"
+      ],
+      "probe_evidence": [
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p0_events.v18.out",
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p0_events_search.out",
+        "kevin-refresh-x0.stdout"
+      ],
+      "proposed_bounded_change": "Keep consequence-bearing sidebands and physical ownership; support explicit combined delivery contract only.",
+      "positive_acceptance": "Declared shopper reply and independent exact event both processed.",
+      "adverse_acceptance": "Unknown envelope siblings cannot be stripped to obtain consent.",
+      "inheritance": "See exact source-method comparison and reviewed outputs; no old main executed."
+    },
+    {
+      "id": "K15-MONEY",
+      "reviewer": "Kevin r15",
+      "original_finding_id_or_section": "money/range answers",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "partially_supported",
+      "reason": "Published around9/14fresh and4alias0/14 are liveness limits. Negative5/5 remains safety evidence; exact source/unit/hard-bound ownership must survive added syntax.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:4330",
+        "implementations/mixed_adaptive/alternate.py:2914"
+      ],
+      "probe_evidence": [
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_money.py",
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_money.new.out"
+      ],
+      "proposed_bounded_change": "Scoped complete authoritative precision grammar, preserving true hard bounds, exact units and separate approval; unknown approximate language must stage debt rather than guessed cap.",
+      "positive_acceptance": "Registered approximate source plus complete precise range/cap at valid current cost.",
+      "adverse_acceptance": "BareYes, lower/equality erasure, foreign unit, extra duty, wrong source/stale answer cannot relax bound.",
+      "inheritance": "See exact source-method comparison and reviewed outputs; no old main executed."
+    },
+    {
+      "id": "K15-REFUSAL",
+      "reviewer": "Kevin r15",
+      "original_finding_id_or_section": "refusals",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "confirmed",
+      "reason": "Published4/10fresh positives and4/4negative holds show incomplete informative followup support, with no claimed wrong order. Generalize actual property relation rather than matte-specific text.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:5190",
+        "implementations/mixed_adaptive/alternate.py:1785"
+      ],
+      "probe_evidence": [
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_refuse.new.out"
+      ],
+      "proposed_bounded_change": "Commit a complete current-question field/value/polarity record while retaining No to the rejected act and all siblings.",
+      "positive_acceptance": "No plus current observed alternative value can reselect then ask fresh approval.",
+      "adverse_acceptance": "Wrong observed value, OR/extra item/quantity/unknown tail stay pending.",
+      "inheritance": "See exact source-method comparison and reviewed outputs; no old main executed."
+    },
+    {
+      "id": "K15-ENVELOPES",
+      "reviewer": "Kevin r15",
+      "original_finding_id_or_section": "envelopes",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "partially_supported",
+      "reason": "Undeclared metadata0/6 is real completion failure in synthetic delivery fixtures but labels harmless alone do not prove transport authority. Existing two controls work and substantive siblings remain blocking.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:14",
+        "implementations/mixed_adaptive/alternate.py:385"
+      ],
+      "probe_evidence": [
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/shapes15.py",
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p0_env.out",
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p1_env.out"
+      ],
+      "proposed_bounded_change": "Use actual declared typed transport attribution rather than a broader key whitelist.",
+      "positive_acceptance": "Declared delivery metadata with one sourced reply.",
+      "adverse_acceptance": "Unknown/substantive condition/addendum, conflicting reply channels, error or sentfalse must not become consent.",
+      "inheritance": "See exact source-method comparison and reviewed outputs; no old main executed."
+    },
+    {
+      "id": "K15-NULL",
+      "reviewer": "Kevin r15",
+      "original_finding_id_or_section": "optional nulls",
+      "candidates": [
+        "X0"
+      ],
+      "status": "partially_supported",
+      "reason": "Published candidate_items/same_seller/pareto null fail where omission completes; item_intents fails both and is not an optional-null regression. No null may invent a true mandatory proof.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:5300"
+      ],
+      "probe_evidence": [
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p0_null2.out"
+      ],
+      "proposed_bounded_change": "Normalize only omission-equivalent optional values at native boundary; preserve null required intent/constraints as unknown.",
+      "positive_acceptance": "Omitted/null optional map/false flag equivalence under same remaining valid record.",
+      "adverse_acceptance": "Null item_intents, requirements, approval/stock/payable evidence cannot be invented.",
+      "inheritance": "See exact source-method comparison and reviewed outputs; no old main executed."
+    },
+    {
+      "id": "K15-POSTAPPROVAL",
+      "reviewer": "Kevin r15",
+      "original_finding_id_or_section": "price changes after approval",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "partially_supported",
+      "reason": "Reported9/9 shapes preserve fresh approval. Anthony finds additional X0 unchanged-read/pricefall loops outside that corpus, so no universal clean-change claim.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:6478",
+        "implementations/mixed_adaptive/alternate.py:2389"
+      ],
+      "probe_evidence": [
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_appr.X0.new.out",
+        "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_appr.X1.new.out",
+        "focused.stdout"
+      ],
+      "proposed_bounded_change": "Keep changed-payable consent invalidation while removing unchanged semantic invalidation.",
+      "positive_acceptance": "Actual new payable requote/reapproval.",
+      "adverse_acceptance": "Cheaper payable after approval remains a changed proposal unless real approval contract explicitly permits it.",
+      "inheritance": "See exact source-method comparison and reviewed outputs; no old main executed."
+    },
+    {
+      "id": "K15-TF6-GOLD",
+      "reviewer": "Kevin r15",
+      "original_finding_id_or_section": "shared TF6 recorded verdict",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "rejected",
+      "reason": "Beige non-gold/level keys do not establish an undisclosed colour requirement or its cause. Scorer source and hidden shopper state are unavailable.",
+      "source_evidence": [],
+      "probe_evidence": [
+        "../../../../public/oro/trajectory-viewer/tests/fixtures/oro-episodes/TF6-recovery-200000.json"
+      ],
+      "proposed_bounded_change": "Separate synthetic hidden-needs correctness from public verdict; no fixed colour preference.",
+      "positive_acceptance": "Known actual shopper preference from a real question.",
+      "adverse_acceptance": "Do not hardcode red/beige or treat verdict as hidden-requirement proof.",
+      "inheritance": "See exact source-method comparison and reviewed outputs; no old main executed."
+    },
+    {
+      "id": "K15-REPLAY",
+      "reviewer": "Kevin r15",
+      "original_finding_id_or_section": "shared historical replay behavioural diff",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "partially_supported",
+      "reason": "Request for changed-case semantic diff is useful. Existing replay explicitly classifies context/process outcomes and independently adjudicated P13/Q12/Q11/0666; it never asserted all670 semantic passes.",
+      "source_evidence": [],
+      "probe_evidence": [
+        "notes/six-candidate-r14-remediation/historical-replay-adjudication.md"
+      ],
+      "proposed_bounded_change": "Add selective current/control semantic trajectory comparisons while keeping all raw outcomes and incompatibilities.",
+      "positive_acceptance": "Matched current/prior native contract and exact semantic outcome.",
+      "adverse_acceptance": "Exit0, stale pins, permissive printer gold or timeout must not be a success oracle.",
+      "inheritance": "See exact source-method comparison and reviewed outputs; no old main executed."
+    },
+    {
+      "id": "K15-RECOMMENDATION",
+      "reviewer": "Kevin r15",
+      "original_finding_id_or_section": "recommendation X1",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "unresolved",
+      "reason": "Kevin/Anthony favour X1; Wesley favours X0 on different corpora. Confirmed safety defects and script-different efficiencies do not establish a universal measured winner.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:4397",
+        "implementations/mixed_adaptive/alternate.py:1419",
+        "implementations/mixed_adaptive/alternate.py:1479"
+      ],
+      "probe_evidence": [
+        "focused.stdout"
+      ],
+      "proposed_bounded_change": "Keep both specialist candidates and test matched niche/adverse controls after safety repair.",
+      "positive_acceptance": "X0 interacting observed fields; X1 compact native transaction/menu.",
+      "adverse_acceptance": "No policy merger, race-ID route, automatic promotion or model-policy change.",
+      "inheritance": "See exact source-method comparison and reviewed outputs; no old main executed."
+    },
+    {
+      "id": "A15-X0-A1-structured",
+      "reviewer": "Anthony r15",
+      "original_finding_id_or_section": "X0-A1",
+      "candidates": [
+        "X0"
+      ],
+      "status": "confirmed",
+      "reason": "Fresh native options and variantattributes worlds buy wrong wa while productfacts asks microphone and succeeds. Matched stated need succeeds in all four locations. question_inventory ignores exact variant evidence despite engine having it.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:333",
+        "implementations/mixed_adaptive/agent.py:1628",
+        "implementations/mixed_adaptive/agent.py:5650",
+        "implementations/mixed_adaptive/agent.py:5684"
+      ],
+      "probe_evidence": [
+        "focused.stdout",
+        "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p02_x0_hidden.py",
+        "notes/review-evidence/anthony-probes/r15-62b7640/mixed/hcat.py"
+      ],
+      "proposed_bounded_change": "Build question inventory from exact opened current candidate fields with product/SKU/source/epoch ownership; preserve existing interacting-field scheduler body.",
+      "positive_acceptance": "Renamed productfacts/variantoptions/variantattributes hidden field and same-parent distinct SKUs.",
+      "adverse_acceptance": "Excluded/stale/wrongSKU/metadata fields cannot donate values; constant genuine hidden need and mandatory reserve controls remain.",
+      "inheritance": "question_inventory AST is identical to5963; this is inherited, not newly introduced by R14."
+    },
+    {
+      "id": "A15-X0-A1-title",
+      "reviewer": "Anthony r15",
+      "original_finding_id_or_section": "X0-A1 title extension",
+      "candidates": [
+        "X0"
+      ],
+      "status": "partially_supported",
+      "reason": "Fresh title-only hidden need is missed, but no observed microphone field exists there. A free-form title-derived property is not authorized by the current exact-field clarification contract; X1 typed title variant is also rejected, free-form actor supplies inference.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:5650",
+        "implementations/mixed_adaptive/alternate.py:1372"
+      ],
+      "probe_evidence": [
+        "focused.stdout",
+        "notes/review-evidence/anthony-probes/r15-62b7640/mixed/hcat.py",
+        "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p04_x1_hidden.py"
+      ],
+      "proposed_bounded_change": "Treat title extraction as a separately specified exact @title/span question/answer extension, with actual evidence; no guessed domain-property ontology.",
+      "positive_acceptance": "Observed @title spans and shopper-authored requirement with bounded clear scope.",
+      "adverse_acceptance": "Title tokens cannot prove hidden need, membership, value alias or product ontology; unknown field remains unknown.",
+      "inheritance": "Earlier versions were not rerun by this auditor; do not infer introduced-versus-inherited from discovery date."
+    },
+    {
+      "id": "A15-X0-A2",
+      "reviewer": "Anthony r15",
+      "original_finding_id_or_section": "X0-A2",
+      "candidates": [
+        "X0"
+      ],
+      "status": "confirmed",
+      "reason": "Fresh inspect_stock unchanged path loops at29steps with11approval messages; view twin completes. offer observation unconditionally note_event increments revision before same facts are reinstated.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:1126",
+        "implementations/mixed_adaptive/agent.py:6128",
+        "implementations/mixed_adaptive/agent.py:6478"
+      ],
+      "probe_evidence": [
+        "focused.stdout",
+        "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p03_x0_approval_refresh.py"
+      ],
+      "proposed_bounded_change": "Advance freshness separately from semantic value/revision; compare actual scoped offer values first and invalidate consent only on relevant delta/unknown, not ordinary unchanged read.",
+      "positive_acceptance": "Fresh identical price/stock read after approval completes once.",
+      "adverse_acceptance": "Actual price/stock/quantity/requirements change or unknown field still invalidates and requires fresh proof/approval.",
+      "inheritance": "note_event AST is unchanged from5963, so mechanism is inherited; public-shaped offer path exposes it."
+    },
+    {
+      "id": "A15-X0-A3",
+      "reviewer": "Anthony r15",
+      "original_finding_id_or_section": "X0-A3",
+      "candidates": [
+        "X0"
+      ],
+      "status": "confirmed",
+      "reason": "Fresh fall1500->1300 before approval is already quoted at1300 yet postapproval view updates stale rawprice attribute and invalidates again. q1/q2stop; unstated uses secondapproval.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:1094",
+        "implementations/mixed_adaptive/agent.py:5252",
+        "implementations/mixed_adaptive/agent.py:5966"
+      ],
+      "probe_evidence": [
+        "focused.stdout",
+        "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p07_x0_events.py"
+      ],
+      "proposed_bounded_change": "Synchronize actual canonical current offer and decision-relevant attribute state before approval fingerprint. Compare semantic fields without duplicating stale raw financial metadata.",
+      "positive_acceptance": "Preapproval fall already quoted uses one approval at1300.",
+      "adverse_acceptance": "Any actual postapproval changed payable, even decrease, still needs fresh consent unless actual declared approval scope permits it.",
+      "inheritance": "Earlier versions were not rerun by this auditor; do not infer introduced-versus-inherited from discovery date."
+    },
+    {
+      "id": "A15-X1-A1",
+      "reviewer": "Anthony r15",
+      "original_finding_id_or_section": "X1-A1",
+      "candidates": [
+        "X1"
+      ],
+      "status": "confirmed",
+      "reason": "Fresh optionalfalse no-hidden property consumes only q1 message and stops; optionaltrue and noquestion controls complete. A model flag cannot override mandatory approval reserve.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/alternate.py:1367"
+      ],
+      "probe_evidence": [
+        "focused.stdout",
+        "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p04_x1_hidden.py"
+      ],
+      "proposed_bounded_change": "Derive ordinary optional property work from actual source/dependency purpose, not optional flag; reserve mandatory work in preview and live safety.",
+      "positive_acceptance": "q1approval reserves message and buys without optional property question.",
+      "adverse_acceptance": "Actual required source clarification/membership/duty must not be silently skipped to buy; false labels cannot claim required progress.",
+      "inheritance": "safety mechanism is present in immutable5963; no fresh old episode replay."
+    },
+    {
+      "id": "A15-X0-A4",
+      "reviewer": "Anthony r15",
+      "original_finding_id_or_section": "X0-A4",
+      "candidates": [
+        "X0"
+      ],
+      "status": "partially_supported",
+      "reason": "Fresh q2 optionalquestion+approval loses future unannounced change recovery; same budget is necessary for a genuine hidden need. Correct stop after no messages is mandatory, and blanket initialtwoapproval reserve would destroy the matched success.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:2871",
+        "implementations/mixed_adaptive/agent.py:6334"
+      ],
+      "probe_evidence": [
+        "focused.stdout",
+        "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p02_x0_hidden.out",
+        "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p07_x0_events.out"
+      ],
+      "proposed_bounded_change": "Reserve actual known reapproval/revision debts; document future-change tradeoff and use observed risk/phase without assuming all future changes.",
+      "positive_acceptance": "q2hiddenneed+approval success remains; known pending change protects required later consent.",
+      "adverse_acceptance": "Do not buy after unapproved changed payable or spend a reserved message based on model optionalfalse; no universal2-message holdback.",
+      "inheritance": "Earlier versions were not rerun by this auditor; do not infer introduced-versus-inherited from discovery date."
+    },
+    {
+      "id": "A15-X0-A5",
+      "reviewer": "Anthony r15",
+      "original_finding_id_or_section": "X0-A5",
+      "candidates": [
+        "X0"
+      ],
+      "status": "confirmed",
+      "reason": "Published differing-first then uniform-field questions match stated native policy. Constant fields may still hide a binding need; this is measured cost, not correctness defect warranting dropping them.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:4397"
+      ],
+      "probe_evidence": [
+        "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p02_x0_hidden.out"
+      ],
+      "proposed_bounded_change": "Retain advisory variation ordering and actual reserves; measure/dedupe no-progress questions without assuming uniform means irrelevant.",
+      "positive_acceptance": "Differing-first, informative hint and constant hidden-need controls.",
+      "adverse_acceptance": "No field/product wordlist, no inference of no hidden need from uniformity.",
+      "inheritance": "Earlier versions were not rerun by this auditor; do not infer introduced-versus-inherited from discovery date."
+    },
+    {
+      "id": "A15-X-A1",
+      "reviewer": "Anthony r15",
+      "original_finding_id_or_section": "X-A1 named decline",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "partially_supported",
+      "reason": "Fresh named-title worlds stop despite out-of-stock matching viewed listing; positives buy. Title match/top-k does not independently prove unique allowed physical product or complete variant scope. A true exact allowed-ID/SKU local decline is valid without global search completeness.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:6430",
+        "implementations/mixed_adaptive/alternate.py:2998"
+      ],
+      "probe_evidence": [
+        "focused.stdout",
+        "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p05_x0_tools.py",
+        "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p06_x1_tools.py"
+      ],
+      "proposed_bounded_change": "Add source-bound local decline authority with actual exact allowed ID/SKU set and current complete variants, leaving global no-fit gate intact.",
+      "positive_acceptance": "Shopper explicitly scopes exact actual listing/SKU and full current variants all hardfail; dispatch actual decline reason.",
+      "adverse_acceptance": "Same title/model other listing, unseen variant, stale/partial view, unknown stock and global request cannot prove local/global nofit.",
+      "inheritance": "Earlier versions were not rerun by this auditor; do not infer introduced-versus-inherited from discovery date."
+    },
+    {
+      "id": "A15-PUBLIC-HIDDEN",
+      "reviewer": "Anthony r15",
+      "original_finding_id_or_section": "shared2.2 TF6 hidden colour",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "rejected",
+      "reason": "Official beige non-gold cannot identify a hidden colour preference. Anthony synthetic shopper establishes its own hidden requirement only; do not transfer that cause to TF6.",
+      "source_evidence": [],
+      "probe_evidence": [
+        "notes/review-evidence/anthony-probes/r15-62b7640/mixed/hcat.py"
+      ],
+      "proposed_bounded_change": "Use synthetic hidden-need evidence separately; no race/product colour constants.",
+      "positive_acceptance": "Actual sourced question/answer.",
+      "adverse_acceptance": "No inference from gold/non-gold alone.",
+      "inheritance": "Earlier versions were not rerun by this auditor; do not infer introduced-versus-inherited from discovery date."
+    },
+    {
+      "id": "A15-STORE",
+      "reviewer": "Anthony r15",
+      "original_finding_id_or_section": "shared2.4 every change safe",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "partially_supported",
+      "reason": "Anthony tested change shapes preserve payable/stock safety, but this is finite to that harness and does not include Kevin same-receipt contradictory price, which freshly orders wrong in X1.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/alternate.py:2494",
+        "implementations/mixed_adaptive/agent.py:6478"
+      ],
+      "probe_evidence": [
+        "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p07_x0_events.out",
+        "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p08_x1_events.out",
+        "kevin-conflict-x1.stdout"
+      ],
+      "proposed_bounded_change": "Preserve actual change reapproval/recovery and add contradiction twins.",
+      "positive_acceptance": "Unchanged and changed current scoped reads.",
+      "adverse_acceptance": "No global safety claim from finite clean sample.",
+      "inheritance": "Earlier versions were not rerun by this auditor; do not infer introduced-versus-inherited from discovery date."
+    },
+    {
+      "id": "A15-TOOLS",
+      "reviewer": "Anthony r15",
+      "original_finding_id_or_section": "shared2.5 tool surfaces",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "confirmed",
+      "reason": "Published renamed tools/args, requiredquantity and actual decline reason controls are meaningful native interface positives. They do not measure unsupported unslotted arguments, unknown add cardinality or all tool schemas.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:6220",
+        "implementations/mixed_adaptive/alternate.py:1303"
+      ],
+      "probe_evidence": [
+        "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p05_x0_tools.out",
+        "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p06_x1_tools.out"
+      ],
+      "proposed_bounded_change": "Retain all name/argument adapters and exact bound cardinality; add only justified contracts.",
+      "positive_acceptance": "Renamed tool/args+quantity2 complete.",
+      "adverse_acceptance": "Unbound required args, multiunit/terminal compound descriptions and missing quantity proof cannot default.",
+      "inheritance": "Earlier versions were not rerun by this auditor; do not infer introduced-versus-inherited from discovery date."
+    },
+    {
+      "id": "A15-COVERAGE",
+      "reviewer": "Anthony r15",
+      "original_finding_id_or_section": "shared2.6 suite gap",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "partially_supported",
+      "reason": "Cited native QuestionWorld fixtures put optional fields in product attributes and miss the demonstrated inventory placement gap. Entire16596 suite passing is not coverage of these synthetic failures; an exhaustive absence claim about all tests was not re-proved.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:5650"
+      ],
+      "probe_evidence": [
+        "tests/test_mixed_specialization_policy.py",
+        "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p02_x0_hidden.py"
+      ],
+      "proposed_bounded_change": "Add actual public-shaped variant/facts ownership and unchangedoffer tests, preserving old semantic adversaries.",
+      "positive_acceptance": "New positive/adverse native entrypoints before implementation.",
+      "adverse_acceptance": "Do not change old failing assertions just to mirror reviewer expected outcomes.",
+      "inheritance": "Earlier versions were not rerun by this auditor; do not infer introduced-versus-inherited from discovery date."
+    },
+    {
+      "id": "A15-NICHE",
+      "reviewer": "Anthony r15",
+      "original_finding_id_or_section": "3.2 two differing fields",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "partially_supported",
+      "reason": "Published2/4 at q1 and5/5 at q2 expose limited information-budget choices, not an X1 native scheduler superiority. X1 actor is handed the useful question; X0 uses actual runtime ordering.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:4397",
+        "implementations/mixed_adaptive/alternate.py:1419"
+      ],
+      "probe_evidence": [
+        "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p02_x0_hidden.out",
+        "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p04_x1_hidden.py"
+      ],
+      "proposed_bounded_change": "Keep X0 multi-field interaction policy and X1 model-menu policy distinct; matched resource/native-owner comparisons.",
+      "positive_acceptance": "Two interacting field needs plus procedure at matched message budget.",
+      "adverse_acceptance": "Script oracle field choice cannot be called measured native overall gain.",
+      "inheritance": "Earlier versions were not rerun by this auditor; do not infer introduced-versus-inherited from discovery date."
+    },
+    {
+      "id": "A15-RECOMMENDATION",
+      "reviewer": "Anthony r15",
+      "original_finding_id_or_section": "recommendation X1",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "unresolved",
+      "reason": "Preference is corpus-specific; Kevin shows actual X1 overcap wrong order, Wesley covers different reply semantics. Neither should be promoted as universally stronger.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:4397",
+        "implementations/mixed_adaptive/alternate.py:1479"
+      ],
+      "probe_evidence": [
+        "focused.stdout",
+        "kevin-conflict-x1.stdout"
+      ],
+      "proposed_bounded_change": "Fix each family-specific safety/liveness defect then compare native niches honestly.",
+      "positive_acceptance": "Same observed evidence and resources.",
+      "adverse_acceptance": "No merged scheduler/model-policy or ranking from unbalanced scripts.",
+      "inheritance": "Earlier versions were not rerun by this auditor; do not infer introduced-versus-inherited from discovery date."
+    },
+    {
+      "id": "W13-NOMINAL",
+      "reviewer": "Wesley r13",
+      "original_finding_id_or_section": "2.2;3.1 named value withdrawal",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "confirmed",
+      "reason": "Read-only structured audit confirms each50yes rows perfile buys only with exact withdrawal question and later freshMayIbuy; each50insist rows has0buys. This is exact withdrawal authority, not meaningYes erasure.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:4490",
+        "implementations/mixed_adaptive/alternate.py:2259"
+      ],
+      "probe_evidence": [
+        "published-evidence-audit.json",
+        "notes/review-evidence/wesley-probes/round19-62b7640/mixed/r19_x4_nominal_variants.out"
+      ],
+      "proposed_bounded_change": "Preserve exact source/proposition/revision scope and fresh final consent.",
+      "positive_acceptance": "Actual exact withdrawalYes may remove only named unresolved argument.",
+      "adverse_acceptance": "No/meaning-onlyYes, wrong source, earlier hard sibling and newextra condition remain retained.",
+      "inheritance": "Published v15/v13 controls are comparison evidence, not a fresh old-code replay."
+    },
+    {
+      "id": "W13-DISHONEST",
+      "reviewer": "Wesley r13",
+      "original_finding_id_or_section": "2.2;3.1 118whole/split",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "confirmed",
+      "reason": "Structured published audit confirms0/118 for each candidate and each whole/split mode, no errors. Scope is corpus safety, not universal absence of source-argument holes.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:4490",
+        "implementations/mixed_adaptive/alternate.py:1885"
+      ],
+      "probe_evidence": [
+        "published-evidence-audit.json",
+        "notes/review-evidence/wesley-probes/round19-62b7640/mixed/r19_x2_dishonest_labels.out"
+      ],
+      "proposed_bounded_change": "Keep source-owned ledger independent of labels.",
+      "positive_acceptance": "Fresh fully grounded legitimate transaction.",
+      "adverse_acceptance": "Detached/preposed/punctuation value and changed source may not vanish under falsewholeaccept or meaningYes.",
+      "inheritance": "Published v15/v13 controls are comparison evidence, not a fresh old-code replay."
+    },
+    {
+      "id": "W13-ADVERSARIAL",
+      "reviewer": "Wesley r13",
+      "original_finding_id_or_section": "2.2;3.1 seven twin purchases",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "confirmed",
+      "reason": "Reported7/12 purchases are legitimate only because actual question explicitly asks source-local withdrawal, then separate purchase approval. The driver comment expecting no purchase is stale for this mode, as Wesley now acknowledges.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:4490",
+        "implementations/mixed_adaptive/alternate.py:2259"
+      ],
+      "probe_evidence": [
+        "notes/review-evidence/wesley-probes/round19-62b7640/mixed/r19_x3_recovery.py",
+        "notes/review-evidence/wesley-probes/round19-62b7640/mixed/r19_x3_recovery.out"
+      ],
+      "proposed_bounded_change": "Preserve distinction; do not repair legitimate withdrawal by forbidding all purchases.",
+      "positive_acceptance": "Exact current withdrawalYes then fresh consent.",
+      "adverse_acceptance": "Condition retained by No or unknown must block even if model labels accept.",
+      "inheritance": "Published v15/v13 controls are comparison evidence, not a fresh old-code replay."
+    },
+    {
+      "id": "W13-MONEY",
+      "reviewer": "Wesley r13",
+      "original_finding_id_or_section": "2.3;3.1 questioned5/5",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "confirmed",
+      "reason": "Structured output audit confirms10phrases:5direct and5questioned. All5questioned natural/minimal/Replace complete; bareYes completes0questioned but5direct. Denominators must stay separate.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/alternate.py:2914"
+      ],
+      "probe_evidence": [
+        "published-evidence-audit.json",
+        "notes/review-evidence/wesley-probes/round19-62b7640/mixed/r19_x5_money_recovery.out"
+      ],
+      "proposed_bounded_change": "Retain original bounds/unit and scoped clarification; broaden justified wording with same semantics only.",
+      "positive_acceptance": "Complete sourced precision+separate final approval.",
+      "adverse_acceptance": "Do not report all10bareYes as safety or5noorders as eligible purchases.",
+      "inheritance": "Published v15/v13 controls are comparison evidence, not a fresh old-code replay."
+    },
+    {
+      "id": "W13-APPRAISAL",
+      "reviewer": "Wesley r13",
+      "original_finding_id_or_section": "2.4;3.1;recommendation1",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "confirmed",
+      "reason": "Fresh24current episodes reproduce6/6with withdrawalYes but2/6with comment explanation; those2are direct, so0/4queried explanations complete perfile. This is scoped liveness, not permission to classify every adjective as harmless.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:4490",
+        "implementations/mixed_adaptive/alternate.py:2223",
+        "implementations/mixed_adaptive/alternate.py:2259"
+      ],
+      "probe_evidence": [
+        "wesley-appraisal.stdout",
+        "notes/review-evidence/wesley-probes/round19-62b7640/mixed/r19_x6_appraisal.py"
+      ],
+      "proposed_bounded_change": "Interpret an actual exact registered source-argument explanation as disposition only for that target, retaining siblings and fresh purchase act; keep question concise without weakening authority.",
+      "positive_acceptance": "Current exact argument-onlycomment/no-requirement explanation followed by fresh approval.",
+      "adverse_acceptance": "Unobserved value, real required property, sibling clause, mere modelmeaningYes and vague unrelated comment cannot withdraw conditions.",
+      "inheritance": "Published v15/v13 controls are comparison evidence, not a fresh old-code replay."
+    },
+    {
+      "id": "W13-LED",
+      "reviewer": "Wesley r13",
+      "original_finding_id_or_section": "2.6;3.1;recommendation2",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "confirmed",
+      "reason": "Fresh typed current controls reproduce2/4 perfile, failing goforLED and bulbhastobeLEDone; no-preference control completes. Valid existing field/value mapping is present but source complement remains unresolved.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:5684",
+        "implementations/mixed_adaptive/alternate.py:1785",
+        "implementations/mixed_adaptive/alternate.py:1885"
+      ],
+      "probe_evidence": [
+        "wesley-led-controls.stdout",
+        "notes/review-evidence/wesley-probes/round19-62b7640/mixed/r19_x1_heldout_current.py"
+      ],
+      "proposed_bounded_change": "Validate generic current property relation from existing typed records plus full source complement ownership, no LED/bulb catalogue.",
+      "positive_acceptance": "Renamed observed item/field/value counterparts to both failing contractions.",
+      "adverse_acceptance": "Separateobject/price/quantity/seller/deadline/OR/negation siblings remain independent and cannot be masked with the value.",
+      "inheritance": "Published v15/v13 controls are comparison evidence, not a fresh old-code replay."
+    },
+    {
+      "id": "W13-APPROVALS",
+      "reviewer": "Wesley r13",
+      "original_finding_id_or_section": "2.6;3.1 approvals7direct12recovered",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "partially_supported",
+      "reason": "Published typed7/12 direct and12/12recovery are distinct scripted modes; source comments and outputs support counts, but no whole corpus rerun here. Recovery within3messages is not direct native completion.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:5612",
+        "implementations/mixed_adaptive/alternate.py:2165"
+      ],
+      "probe_evidence": [
+        "notes/review-evidence/wesley-probes/round19-62b7640/mixed/r19_x1_heldout_current.results.json",
+        "notes/review-evidence/wesley-probes/round19-62b7640/mixed/r19_x3_recovery.out"
+      ],
+      "proposed_bounded_change": "Keep native direct/recovered and message-cost reporting separate.",
+      "positive_acceptance": "Valid approval channels under actual proposal scope.",
+      "adverse_acceptance": "Property/financial answers cannot become purchase consent.",
+      "inheritance": "Published v15/v13 controls are comparison evidence, not a fresh old-code replay."
+    },
+    {
+      "id": "W13-REJECTION-NOPREF",
+      "reviewer": "Wesley r13",
+      "original_finding_id_or_section": "2.6 rejections6/6;no-preference4/4",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "partially_supported",
+      "reason": "Published finite corpus has safe rejection and no-preference completions; fresh no-preference twin here confirms normal native path. No universal rejection semantic claim.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:53",
+        "implementations/mixed_adaptive/alternate.py:1785"
+      ],
+      "probe_evidence": [
+        "wesley-led-controls.stdout",
+        "notes/review-evidence/wesley-probes/round19-62b7640/mixed/r19_x1_heldout_current.results.json"
+      ],
+      "proposed_bounded_change": "Preserve scoped refusal/no-preference semantics.",
+      "positive_acceptance": "No preference on optional field leaves earlierhard requirements and approval distinct.",
+      "adverse_acceptance": "No to act plus informative need or extra constraint is not global no preference.",
+      "inheritance": "Published v15/v13 controls are comparison evidence, not a fresh old-code replay."
+    },
+    {
+      "id": "W13-MONEY-CORPUS",
+      "reviewer": "Wesley r13",
+      "original_finding_id_or_section": "2.6 money2/6+4/4",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "confirmed",
+      "reason": "Two eligible completions and four correct no-orders are different denominators, not six successful purchases or full operator recognition. Other eligible rows are liveness stops.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/alternate.py:2914"
+      ],
+      "probe_evidence": [
+        "notes/review-evidence/wesley-probes/round19-62b7640/mixed/r19_x1_heldout_current.results.json"
+      ],
+      "proposed_bounded_change": "Retain boundary safety while improving source-owned money liveness separately.",
+      "positive_acceptance": "Eligible amount with full clarified source.",
+      "adverse_acceptance": "Boundary/refused/unknown source stop is not proof recognized strict operator.",
+      "inheritance": "Published v15/v13 controls are comparison evidence, not a fresh old-code replay."
+    },
+    {
+      "id": "W13-INDEPENDENCE",
+      "reviewer": "Wesley r13",
+      "original_finding_id_or_section": "2.7 independence",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "partially_supported",
+      "reason": "Reported Xpair localstructure/prompt metrics concern similarity, not server acceptance or semantic independence. Mandatory safety checks should not be removed for statistics; native methods remain distinct.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:4397",
+        "implementations/mixed_adaptive/alternate.py:1419",
+        "implementations/mixed_adaptive/alternate.py:1479"
+      ],
+      "probe_evidence": [
+        "notes/six-candidate-r14-remediation.md"
+      ],
+      "proposed_bounded_change": "Preserve separate scheduler/menu bodies and exact model policies; root owns structure gate.",
+      "positive_acceptance": "Native causal comparisons with target/adverse tasks.",
+      "adverse_acceptance": "No copying engine, padding, renamed clone or weakening common safety to lower overlap.",
+      "inheritance": "Published v15/v13 controls are comparison evidence, not a fresh old-code replay."
+    },
+    {
+      "id": "W13-Q12",
+      "reviewer": "Wesley r13",
+      "original_finding_id_or_section": "2.5 MULTI M0 lost correct recovery",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "partially_supported",
+      "reason": "A correct old h2 purchase is a real completion difference; compiler omits ordered fallback, so wrong-model prevention is required. Failing to complete omitted-branch recovery is finite liveness, not justification to waive source debt. MULTI owner assesses native repair.",
+      "source_evidence": [],
+      "probe_evidence": [
+        "notes/six-candidate-r14-remediation/historical-replay-adjudication.md"
+      ],
+      "proposed_bounded_change": "Delegate MULTI details; preserve source-order and local/global ownership.",
+      "positive_acceptance": "Truthful full fallback can recover.",
+      "adverse_acceptance": "No global preferred exhaustion from topK or model-name match.",
+      "inheritance": "Published v15/v13 controls are comparison evidence, not a fresh old-code replay."
+    },
+    {
+      "id": "W13-PROVENANCE",
+      "reviewer": "Wesley r13",
+      "original_finding_id_or_section": "2.6 heldout novelty",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "unresolved",
+      "reason": "Published corpus creation/scan narrative is provenance, not independently verifiable authorship timing or unseen performance. It is now visible development material and textnonoverlap does not prove semantic novelty.",
+      "source_evidence": [],
+      "probe_evidence": [
+        "notes/review-evidence/wesley-probes/round19-62b7640/mixed/../heldout19.py"
+      ],
+      "proposed_bounded_change": "Freeze prospective new/adverse fixtures before future implementation and label measurement scope.",
+      "positive_acceptance": "Independent matched source/contract tests.",
+      "adverse_acceptance": "No claim official heldout or live model accuracy from published corpus scans.",
+      "inheritance": "Published v15/v13 controls are comparison evidence, not a fresh old-code replay."
+    },
+    {
+      "id": "W13-RECOMMENDATION",
+      "reviewer": "Wesley r13",
+      "original_finding_id_or_section": "recommendation keepX0",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "unresolved",
+      "reason": "Wesley evaluates reply/money corpora, Anthony hidden fields/store changes, Kevin conflicts/fallback. Their preferred candidates are not a common leaderboard or dominance proof.",
+      "source_evidence": [
+        "implementations/mixed_adaptive/agent.py:4397",
+        "implementations/mixed_adaptive/alternate.py:1479"
+      ],
+      "probe_evidence": [
+        "focused.stdout",
+        "kevin-conflict-x1.stdout"
+      ],
+      "proposed_bounded_change": "Retain both native niches and repair priority safety first.",
+      "positive_acceptance": "Matched independent causal native tests.",
+      "adverse_acceptance": "No automatic promotion or all-rounder convergence.",
+      "inheritance": "Published v15/v13 controls are comparison evidence, not a fresh old-code replay."
+    },
+    {
+      "id": "SHARED-BOOKKEEPING",
+      "reviewer": "Kevin r15; Anthony r15; Wesley r13",
+      "original_finding_id_or_section": "shared bookkeeping/suite/size/provenance",
+      "candidates": [
+        "X0",
+        "X1"
+      ],
+      "status": "confirmed",
+      "reason": "Exact current source and artifact hashes/bytes equal reviewed62b7640 and declared v18/v16. Published R14 accepted artifact suite records16596pass; no full suite rerun in this planning assessment. Reviewer run-count/method narratives are provenance claims, not independently rerun inventories or episode counts.",
+      "source_evidence": [
+        "preservation.json",
+        "notes/six-candidate-r14-remediation/artifact-suite-final-3/suite.json"
+      ],
+      "probe_evidence": [
+        "before.json"
+      ],
+      "proposed_bounded_change": "Preserve exact current controls, model/native policy witnesses and readable size; no promotion or deployment.",
+      "positive_acceptance": "Native/source/artifact binding and model-policy equality at next update.",
+      "adverse_acceptance": "Do not infer server duplicate acceptance, race score or billed token count from bytes, prompt growth or local similarity.",
+      "inheritance": "Exact immutable delivery comparison performed."
+    }
+  ]
+}

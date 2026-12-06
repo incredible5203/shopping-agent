@@ -1,0 +1,17 @@
+ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps:tests python - <<'PY'
+import copy,hashlib,importlib.util,json,sys
+from pathlib import Path
+root=Path.cwd();base=root/'notes/six-candidate-r15-assessment/multi';sys.path.insert(0,str(base));import focused_native as F
+K=F.K
+shape={'type':'object','properties':{'summary':{'type':'string'},'claims':{'type':'array','items':{'type':'object','properties':{'field':{'type':'string','enum':['brand','price','in_stock']},'value':{'type':'string'},'evidence':{'type':'string'}},'required':['field','value']}}}}
+before=F.bound();rows=[]
+for name,target in F.TARGETS:
+ for source in ['Also explain why it fits.','Can you also justify it?','Tell me the reason.','For some reason my last widget broke.']:
+  tools=K.h.plain_tools();buy=tools[3]['function'];buy['parameters']['properties']['justification']=copy.deepcopy(shape);buy['description']+=' When the shopper asked for a reason, include structured justification claims grounded in viewed facts.'
+  query='Buy one widget within 100 credits. '+source;c=K.h.contract(items=[K.h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'})
+  w=K.h.World([K.h.product('a','Widget A',30,brand='Acme')],query,tools=tools);r=K.run(target,w,c)
+  row=F.record(name,source,w,r,contract=c);rows.append(row);print(json.dumps({'candidate':name,'source':source,'purchase':w.purchases,'messages':w.messages}))
+after=F.bound()
+with (base/'explanation.json').open('x') as out:json.dump({'before':before,'after':after,'stable':before==after,'runs':rows},out,indent=2,default=str)
+print(json.dumps({'executed':len(rows),'stable':before==after}))
+PY
