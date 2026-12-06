@@ -1,0 +1,104 @@
+{
+  "starting_commit": "48a70f10f152f7cd0da564a1cb2a50a3d385e87e",
+  "head": "074d0330d5f162650c46f57132bd14de8f644ca6",
+  "stage": "source",
+  "original_files_checked": 19373,
+  "authorized_original_changes": [
+    "AGENTS.md",
+    "implementations/mixed_adaptive/agent.py",
+    "implementations/mixed_adaptive/alternate.py",
+    "implementations/multi_optimizer/agent.py",
+    "implementations/multi_optimizer/alternate.py",
+    "implementations/single_precision/agent.py",
+    "implementations/single_precision/alternate.py",
+    "miners/01_single_precision/README.md",
+    "miners/01_single_precision/agent.py",
+    "miners/01_single_precision/agent_v1.py",
+    "miners/01_single_precision/registry.json",
+    "miners/02_multi_optimizer/README.md",
+    "miners/02_multi_optimizer/agent.py",
+    "miners/02_multi_optimizer/agent_v1.py",
+    "miners/02_multi_optimizer/registry.json",
+    "miners/03_mixed_adaptive/README.md",
+    "miners/03_mixed_adaptive/agent.py",
+    "miners/03_mixed_adaptive/agent_v1.py",
+    "miners/03_mixed_adaptive/registry.json",
+    "miners/registry.json",
+    "miners/six-candidates.json",
+    "prepare_miners.py",
+    "prepare_six_miners.py",
+    "tests/test_mixed_alternate_contracts.py",
+    "tests/test_multi_specialization_policy.py",
+    "tests/test_six_candidate_r14_multi_source_debt.py"
+  ],
+  "adjudicated_frozen_fixture_corrections": [
+    "tests/r15_mixed_worlds.py",
+    "tests/test_six_candidate_r15_multi_acceptance.py"
+  ],
+  "post_freeze_test_revisions": [
+    "tests/test_six_candidate_r15_multi_boundaries.py"
+  ],
+  "model_policy_asts_unchanged": true,
+  "native_policy_asts_unchanged_except_recorded": true,
+  "recorded_native_method_deltas": [
+    {
+      "source": "implementations/single_precision/alternate.py",
+      "method": "PrecisionProofs.optional_question",
+      "before": "5d5a05e1fc49113faab4e664c9131af14ccceb2c0d57f60d2769d9ccca964fff",
+      "current": "e46b74e934da3fb2adff03088e312c4e6813c6d96c113d68001cd5e2c0074202",
+      "reason": "Plan-named narrow exception for the demonstrated question-input defect Anthony S-A1: the method read only SKU-level row['fields'], so product-owned facts were never discoverable. Four input expressions now read the owner-aware observed_fields(row) view and already-constrained @product paths are excluded by plain name. Scoring tuple, sort order, question text, schema fitting, ask payload and plan()'s proof/question bottleneck ordering are unchanged; the other seven protected SINGLE methods are AST-identical."
+    }
+  ],
+  "all_six_source_artifact_bytes_equal": false,
+  "public_reference_clean_and_pinned": true,
+  "targets": [
+    {
+      "source": "implementations/single_precision/agent.py",
+      "artifact": "miners/01_single_precision/agent.py",
+      "identity": "single_precision.verification_fsm.v19",
+      "bytes": 403697,
+      "sha256": "13ac3680eda8c1baca14a4652720c029565ac162b0b46fabae9e3156f027f6b7",
+      "model_policy_ast_sha256": "a0dd28322d93f4b8f9907b9ea79ad9aebf1ec36ebe4c14ac7e5ae36694fa1854"
+    },
+    {
+      "source": "implementations/single_precision/alternate.py",
+      "artifact": "miners/01_single_precision/agent_v1.py",
+      "identity": "single_precision.obligation_graph.v17",
+      "bytes": 329240,
+      "sha256": "1bd6938830b7a89149b432b7994430a3aabc1538fbeeeb0eb4ac8014b1a0059d",
+      "model_policy_ast_sha256": "e3c0cdebd9ee05f6951f675c0f8fa097869381f00d1ee858fa4227a28ed2b108"
+    },
+    {
+      "source": "implementations/multi_optimizer/agent.py",
+      "artifact": "miners/02_multi_optimizer/agent.py",
+      "identity": "multi_optimizer.constraint_table.v19",
+      "bytes": 422361,
+      "sha256": "1f573ff65da4fbbc7b492f10c034cef3ba8324694af132c5f897689e392fadcc",
+      "model_policy_ast_sha256": "1ada900f19ac916df1f5fa5f41cd6fa9c4d63d4c9b677bf429ecb6eb06dd8887"
+    },
+    {
+      "source": "implementations/multi_optimizer/alternate.py",
+      "artifact": "miners/02_multi_optimizer/agent_v1.py",
+      "identity": "multi_optimizer.basket_frontier.v17",
+      "bytes": 342341,
+      "sha256": "912acf5f5470f976e25e2091fad8d709724243e9b57001ac383e4ccef89cf707",
+      "model_policy_ast_sha256": "357dea6904d86007c0113307e6a2813a7eff27e0caae4993d384ec166502ed8a"
+    },
+    {
+      "source": "implementations/mixed_adaptive/agent.py",
+      "artifact": "miners/03_mixed_adaptive/agent.py",
+      "identity": "mixed_adaptive.orchestrator.v19",
+      "bytes": 563440,
+      "sha256": "fcc3b46a32c39e586dc7520e441da2a0a057b7b45dcbe5e37a50c7a83ff2c08d",
+      "model_policy_ast_sha256": "fa8347835f564f6b16f2a3a5ddc2655ebe9c640a617d6310af4f1dd9011161f8"
+    },
+    {
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "artifact": "miners/03_mixed_adaptive/agent_v1.py",
+      "identity": "mixed_adaptive.transaction_workflow.v17",
+      "bytes": 293297,
+      "sha256": "18b354e91a89ee55294a6b176226a9b5d8c9846894b44c34b800453945d15eda",
+      "model_policy_ast_sha256": "ef25d998260a1fac2329de825b2d7b45137722fd5d84d2ea3d5b8ae13421a9cf"
+    }
+  ]
+}

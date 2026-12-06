@@ -223,3 +223,45 @@ artifact suite, recorded in the [R15 remediation record](../../six-candidate-r15
   one-reread recovery; hedge detachment never releasing dependent/active duties;
   comment disposition requiring complete explicit classification; property frame
   never owning an extra sibling.
+
+## Round 2: paired-gate regressions (X5)
+
+The paired historical gate (immutable `62b7640` vs `1dbe47e`) found two MIXED
+regressions introduced by R15 X5; both were reproduced and repaired.
+
+1. **X1 reserve.** X1 counted role-classified property questions against
+   `reserve()['messages']`, whose speculative membership re-ask for every
+   non-generic item acted as a blanket spare reserve. Anthony's `p04` A rows (q=1,
+   no approval) withheld the hidden-need question and bought hidden-ineligible
+   `wa-a`; B q=2 refused it, approved `wa-a`, then dead-ended without an order
+   because `finishing_alternative` lacked the post-approval exact read the purchase
+   gate requires (the protected `progress` scores an exact `inspect_stock` read 0).
+   Optional discovery, whether flagged or role-classified, now reserves only
+   `mandatory_messages()` (alternate.py:1255, gate 1496–1501): unsatisfied required
+   message duties plus one membership message only for an item with no listing
+   already proven eligible. `finishing_alternative` (alternate.py:~2775–2788) also
+   offers the bound exact read when the purchase gate requires it, validated on a
+   clone; `progress` is unchanged. Control outcomes return (A and B q=2 buy `wb-a`,
+   including `optional:true`, which deadlocked in control too); the sole approval
+   message at q=1 stays protected (accepted X1-A1 trade) and the q=1
+   required-clarification stop is retained.
+2. **X0 uniform-field crowding.** The widened `question_inventory` added uniform
+   variant-only fields; in `p02` episode 41 the all-"black" `options` field
+   consumed the second message and the model's grounded free-form title question
+   was never sent (`wa-a` bought). A variant-only field now joins the inventory only
+   where it differs across the item's observed SKUs or the request names it
+   (agent.py:5895–5904); parent facts are unchanged and `schedule_observed_question`
+   is untouched. Episode 41 and the other affected rows match control again, while
+   the options/attributes/renamed-key/same-parent discovery gains remain.
+
+Evidence: `../paired/dev-mixed-r2-repro` (before), `../paired/dev-mixed-r2` and
+`../paired/dev-mixed-r2b` (after, final bytes), [source-gate-r3](source-gate-r3/)
+(50 files: 5307 passed, 0 failed; 4 pre-rebuild `test_wesley_delivery` errors), and
+`tests/test_six_candidate_r15_mixed_historical_regressions.py` (17 cases; the 9
+reproductions fail on the release-candidate artifacts and pass after repair, the 8
+contrary controls pass on both). Final bytes: X0 563440,
+`fcc3b46a32c39e586dc7520e441da2a0a057b7b45dcbe5e37a50c7a83ff2c08d`; X1 293297,
+`18b354e91a89ee55294a6b176226a9b5d8c9846894b44c34b800453945d15eda`. Finite limit: a
+uniform variant-level field that hides a need but is not named in the request is no
+longer a runtime question candidate (as in control); the title-only `p04` A rows
+remain unfinished in both control and current.

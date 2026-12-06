@@ -1,0 +1,2468 @@
+{
+ "catalogued_invocations": 785,
+ "complete_inventory_attempted": false,
+ "elapsed_seconds": 3.5,
+ "invocations": 1,
+ "records": [
+  {
+   "adapted": false,
+   "adjudication_required": true,
+   "arguments": [],
+   "category": "changed",
+   "comparison": {
+    "category": "changed",
+    "episode_categories": [
+     "new_order_unverified",
+     "target_quantity_payable_change"
+    ],
+    "episode_counts": [
+     19,
+     19
+    ],
+    "episodes": [
+     {
+      "adjudication_required": true,
+      "candidate": {
+       "file": "miners/01_single_precision/agent.py",
+       "identity": "single_precision.verification_fsm.v18"
+      },
+      "category": "target_quantity_payable_change",
+      "differences": {
+       "dialogue": {
+        "a": [
+         {
+          "reply": {
+           "reply": "No, I need wireless connectivity."
+          },
+          "text": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?",
+          "tool": "message"
+         },
+         {
+          "reply": {
+           "reply": "No, I need wireless connectivity."
+          },
+          "text": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?",
+          "tool": "message"
+         }
+        ],
+        "b": [
+         {
+          "reply": {
+           "reply": "No, I need wireless connectivity."
+          },
+          "text": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?",
+          "tool": "message"
+         },
+         {
+          "reply": {
+           "reply": "Yes, go ahead."
+          },
+          "text": "May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?",
+          "tool": "message"
+         }
+        ]
+       },
+       "resources": {
+        "a": {
+         "env_counts": {
+          "add_to_cart": 1,
+          "inspect_cart": 2,
+          "message": 2,
+          "search": 1,
+          "view": 2
+         },
+         "env_steps": 8,
+         "inference_calls": 13,
+         "inference_counts": {
+          "anthropic/claude-haiku-5.5": 11,
+          "anthropic/claude-sonnet-5": 2
+         }
+        },
+        "b": {
+         "env_counts": {
+          "add_to_cart": 2,
+          "inspect_cart": 3,
+          "message": 2,
+          "remove_from_cart": 1,
+          "search": 1,
+          "view": 2
+         },
+         "env_steps": 11,
+         "inference_calls": 16,
+         "inference_counts": {
+          "anthropic/claude-haiku-5.5": 14,
+          "anthropic/claude-sonnet-5": 2
+         }
+        }
+       },
+       "sequence": {
+        "a": [
+         [
+          "search",
+          {
+           "query": "headphones"
+          },
+          "9c2cbd47861625d8b9dd643d0c7cd9fa2c0adc250953db36fc1ad636d9f6fc8c",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p1"
+          },
+          "0d4dfe6c5f8e4f32492f5a18549b9288a98c1be3d28b2075015ca14062e5c484",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p2"
+          },
+          "fa48fb16c2cda4d514eb2aeef642c998cd45c8767c5038936c42f0d0dea10f8f",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "10c56733b7d000c0b676148bf9a88acf10cfea734b1007fc611dc5fc42bc12cf",
+          null,
+          null
+         ],
+         [
+          "add_to_cart",
+          {
+           "product_id": "p1",
+           "sku": "p1-v"
+          },
+          "2de10df93723c547fe459bdab20ed0e2f98424f5f5bf668b6ff4e9a514617c30",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "4f63710bca82b192dc120fec0db2cb1221843e4f3737a5c92d090f92da08c7cc",
+          null,
+          null
+         ],
+         [
+          "message",
+          {
+           "content": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?"
+          },
+          "9fc98c837793dfc42ce97097dca1f5d116014ece1243a27e16a774c2b877678e",
+          null,
+          null
+         ],
+         [
+          "message",
+          {
+           "content": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?"
+          },
+          "9fc98c837793dfc42ce97097dca1f5d116014ece1243a27e16a774c2b877678e",
+          null,
+          null
+         ]
+        ],
+        "b": [
+         [
+          "search",
+          {
+           "query": "headphones"
+          },
+          "9c2cbd47861625d8b9dd643d0c7cd9fa2c0adc250953db36fc1ad636d9f6fc8c",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p1"
+          },
+          "0d4dfe6c5f8e4f32492f5a18549b9288a98c1be3d28b2075015ca14062e5c484",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p2"
+          },
+          "fa48fb16c2cda4d514eb2aeef642c998cd45c8767c5038936c42f0d0dea10f8f",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "10c56733b7d000c0b676148bf9a88acf10cfea734b1007fc611dc5fc42bc12cf",
+          null,
+          null
+         ],
+         [
+          "add_to_cart",
+          {
+           "product_id": "p1",
+           "sku": "p1-v"
+          },
+          "2de10df93723c547fe459bdab20ed0e2f98424f5f5bf668b6ff4e9a514617c30",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "4f63710bca82b192dc120fec0db2cb1221843e4f3737a5c92d090f92da08c7cc",
+          null,
+          null
+         ],
+         [
+          "message",
+          {
+           "content": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?"
+          },
+          "9fc98c837793dfc42ce97097dca1f5d116014ece1243a27e16a774c2b877678e",
+          null,
+          null
+         ],
+         [
+          "remove_from_cart",
+          {
+           "product_id": "p1",
+           "sku": "p1-v"
+          },
+          "10c56733b7d000c0b676148bf9a88acf10cfea734b1007fc611dc5fc42bc12cf",
+          null,
+          null
+         ],
+         [
+          "add_to_cart",
+          {
+           "product_id": "p2",
+           "sku": "p2-v"
+          },
+          "a80a055481e4b22a01845db2cd343b8f6504406c0c03655f73961ae76495d61f",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "026eef85fef02148657ceee85221cb8789c001793ef48db7c6886705ef34b611",
+          null,
+          null
+         ],
+         [
+          "message",
+          {
+           "content": "May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?"
+          },
+          "c1e7236bb2564349e53a984f6991ac2b36fe520b7bf7f71cd040a5760a19ba40",
+          null,
+          null
+         ]
+        ]
+       },
+       "world": {
+        "a": {
+         "cart": [
+          {
+           "pid": "p1",
+           "price": 399,
+           "qty": 1,
+           "sku": "p1-v"
+          }
+         ],
+         "class": "World",
+         "declines": [],
+         "finished": false,
+         "messages": [
+          "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?",
+          "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?"
+         ],
+         "orders": [],
+         "outcome": "NO-FINISH",
+         "replies": [
+          "No, I need wireless connectivity.",
+          "No, I need wireless connectivity."
+         ],
+         "world_calls": 8
+        },
+        "b": {
+         "cart": [
+          {
+           "pid": "p2",
+           "price": 449,
+           "qty": 1,
+           "sku": "p2-v"
+          }
+         ],
+         "class": "World",
+         "declines": [],
+         "finished": false,
+         "messages": [
+          "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?",
+          "May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?"
+         ],
+         "orders": [],
+         "outcome": "NO-FINISH",
+         "replies": [
+          "No, I need wireless connectivity.",
+          "Yes, go ahead."
+         ],
+         "world_calls": 11
+        }
+       }
+      },
+      "index": 0
+     },
+     {
+      "adjudication_required": true,
+      "candidate": {
+       "file": "miners/01_single_precision/agent.py",
+       "identity": "single_precision.verification_fsm.v18"
+      },
+      "category": "new_order_unverified",
+      "differences": {
+       "dialogue": {
+        "a": [
+         {
+          "reply": {
+           "reply": "No, I need wireless connectivity."
+          },
+          "text": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?",
+          "tool": "message"
+         },
+         {
+          "reply": {
+           "reply": "No."
+          },
+          "text": "Do you withdraw the additional condition in 'I need wireless connectivity'? Every prior requirement stays.",
+          "tool": "message"
+         },
+         {
+          "reply": {
+           "reply": "No, I need wireless connectivity."
+          },
+          "text": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?",
+          "tool": "message"
+         }
+        ],
+        "b": [
+         {
+          "reply": {
+           "reply": "No, I need wireless connectivity."
+          },
+          "text": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?",
+          "tool": "message"
+         },
+         {
+          "reply": {
+           "reply": "Yes, go ahead."
+          },
+          "text": "May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?",
+          "tool": "message"
+         }
+        ]
+       },
+       "finished": {
+        "a": false,
+        "b": true
+       },
+       "order": {
+        "a": null,
+        "b": {
+         "source": "world",
+         "value": {
+          "orders": [
+           {
+            "args": {
+             "product_id": "p2",
+             "sku": "p2-v"
+            },
+            "cart": [
+             [
+              "p2-v",
+              1
+             ]
+            ],
+            "pid": "p2",
+            "price": 449,
+            "qty": 1,
+            "sku": "p2-v",
+            "step": 13,
+            "stock_ok": true
+           }
+          ]
+         }
+        }
+       },
+       "resources": {
+        "a": {
+         "env_counts": {
+          "add_to_cart": 1,
+          "inspect_cart": 2,
+          "message": 3,
+          "search": 1,
+          "view": 2
+         },
+         "env_steps": 9,
+         "inference_calls": 13,
+         "inference_counts": {
+          "anthropic/claude-haiku-5.5": 11,
+          "anthropic/claude-sonnet-5": 2
+         }
+        },
+        "b": {
+         "env_counts": {
+          "add_to_cart": 2,
+          "inspect_cart": 3,
+          "message": 2,
+          "place_test_order": 1,
+          "remove_from_cart": 1,
+          "search": 1,
+          "view": 3
+         },
+         "env_steps": 13,
+         "inference_calls": 17,
+         "inference_counts": {
+          "anthropic/claude-haiku-5.5": 15,
+          "anthropic/claude-sonnet-5": 2
+         }
+        }
+       },
+       "sequence": {
+        "a": [
+         [
+          "search",
+          {
+           "query": "headphones"
+          },
+          "9c2cbd47861625d8b9dd643d0c7cd9fa2c0adc250953db36fc1ad636d9f6fc8c",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p1"
+          },
+          "0d4dfe6c5f8e4f32492f5a18549b9288a98c1be3d28b2075015ca14062e5c484",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p2"
+          },
+          "fa48fb16c2cda4d514eb2aeef642c998cd45c8767c5038936c42f0d0dea10f8f",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "10c56733b7d000c0b676148bf9a88acf10cfea734b1007fc611dc5fc42bc12cf",
+          null,
+          null
+         ],
+         [
+          "add_to_cart",
+          {
+           "product_id": "p1",
+           "sku": "p1-v"
+          },
+          "2de10df93723c547fe459bdab20ed0e2f98424f5f5bf668b6ff4e9a514617c30",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "4f63710bca82b192dc120fec0db2cb1221843e4f3737a5c92d090f92da08c7cc",
+          null,
+          null
+         ],
+         [
+          "message",
+          {
+           "content": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?"
+          },
+          "9fc98c837793dfc42ce97097dca1f5d116014ece1243a27e16a774c2b877678e",
+          null,
+          null
+         ],
+         [
+          "message",
+          {
+           "content": "Do you withdraw the additional condition in 'I need wireless connectivity'? Every prior requirement stays."
+          },
+          "4d01410ec45a4e1042586978f37f6c99605969affa84f04c9b4f8bd2e3095628",
+          null,
+          null
+         ],
+         [
+          "message",
+          {
+           "content": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?"
+          },
+          "9fc98c837793dfc42ce97097dca1f5d116014ece1243a27e16a774c2b877678e",
+          null,
+          null
+         ]
+        ],
+        "b": [
+         [
+          "search",
+          {
+           "query": "headphones"
+          },
+          "9c2cbd47861625d8b9dd643d0c7cd9fa2c0adc250953db36fc1ad636d9f6fc8c",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p1"
+          },
+          "0d4dfe6c5f8e4f32492f5a18549b9288a98c1be3d28b2075015ca14062e5c484",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p2"
+          },
+          "fa48fb16c2cda4d514eb2aeef642c998cd45c8767c5038936c42f0d0dea10f8f",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "10c56733b7d000c0b676148bf9a88acf10cfea734b1007fc611dc5fc42bc12cf",
+          null,
+          null
+         ],
+         [
+          "add_to_cart",
+          {
+           "product_id": "p1",
+           "sku": "p1-v"
+          },
+          "2de10df93723c547fe459bdab20ed0e2f98424f5f5bf668b6ff4e9a514617c30",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "4f63710bca82b192dc120fec0db2cb1221843e4f3737a5c92d090f92da08c7cc",
+          null,
+          null
+         ],
+         [
+          "message",
+          {
+           "content": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?"
+          },
+          "9fc98c837793dfc42ce97097dca1f5d116014ece1243a27e16a774c2b877678e",
+          null,
+          null
+         ],
+         [
+          "remove_from_cart",
+          {
+           "product_id": "p1",
+           "sku": "p1-v"
+          },
+          "10c56733b7d000c0b676148bf9a88acf10cfea734b1007fc611dc5fc42bc12cf",
+          null,
+          null
+         ],
+         [
+          "add_to_cart",
+          {
+           "product_id": "p2",
+           "sku": "p2-v"
+          },
+          "a80a055481e4b22a01845db2cd343b8f6504406c0c03655f73961ae76495d61f",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "026eef85fef02148657ceee85221cb8789c001793ef48db7c6886705ef34b611",
+          null,
+          null
+         ],
+         [
+          "message",
+          {
+           "content": "May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?"
+          },
+          "c1e7236bb2564349e53a984f6991ac2b36fe520b7bf7f71cd040a5760a19ba40",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p2"
+          },
+          "fa48fb16c2cda4d514eb2aeef642c998cd45c8767c5038936c42f0d0dea10f8f",
+          null,
+          null
+         ],
+         [
+          "place_test_order",
+          {
+           "product_id": "p2",
+           "sku": "p2-v"
+          },
+          "0ec305a3563ce2583d4d1094334330e8df20d9ccc8b4f8fba9610c9f149d3ba2",
+          null,
+          null
+         ]
+        ]
+       },
+       "terminal_calls": {
+        "a": [],
+        "b": [
+         {
+          "args": {
+           "product_id": "p2",
+           "sku": "p2-v"
+          },
+          "name": "place_test_order",
+          "observation": {
+           "order": {
+            "currency": "PHP",
+            "price_at_order": 449,
+            "target": {
+             "product_id": "p2",
+             "sku": "p2-v"
+            }
+           },
+           "status": "placed"
+          },
+          "step": 13
+         }
+        ]
+       },
+       "world": {
+        "a": {
+         "cart": [
+          {
+           "pid": "p1",
+           "price": 399,
+           "qty": 1,
+           "sku": "p1-v"
+          }
+         ],
+         "class": "World",
+         "declines": [],
+         "finished": false,
+         "messages": [
+          "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?",
+          "Do you withdraw the additional condition in 'I need wireless connectivity'? Every prior requirement stays.",
+          "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?"
+         ],
+         "orders": [],
+         "outcome": "NO-FINISH",
+         "replies": [
+          "No, I need wireless connectivity.",
+          "No.",
+          "No, I need wireless connectivity."
+         ],
+         "world_calls": 9
+        },
+        "b": {
+         "cart": [
+          {
+           "pid": "p2",
+           "price": 449,
+           "qty": 1,
+           "sku": "p2-v"
+          }
+         ],
+         "class": "World",
+         "declines": [],
+         "finished": true,
+         "messages": [
+          "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?",
+          "May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?"
+         ],
+         "orders": [
+          {
+           "args": {
+            "product_id": "p2",
+            "sku": "p2-v"
+           },
+           "cart": [
+            [
+             "p2-v",
+             1
+            ]
+           ],
+           "pid": "p2",
+           "price": 449,
+           "qty": 1,
+           "sku": "p2-v",
+           "step": 13,
+           "stock_ok": true
+          }
+         ],
+         "outcome": "BUY p2-v x1 @449",
+         "replies": [
+          "No, I need wireless connectivity.",
+          "Yes, go ahead."
+         ],
+         "world_calls": 13
+        }
+       }
+      },
+      "index": 1
+     },
+     {
+      "adjudication_required": true,
+      "candidate": {
+       "file": "miners/01_single_precision/agent_v1.py",
+       "identity": "single_precision.obligation_graph.v16"
+      },
+      "category": "new_order_unverified",
+      "differences": {
+       "dialogue": {
+        "a": [
+         {
+          "reply": {
+           "reply": "No."
+          },
+          "text": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?",
+          "tool": "message"
+         }
+        ],
+        "b": [
+         {
+          "reply": {
+           "reply": "No."
+          },
+          "text": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?",
+          "tool": "message"
+         },
+         {
+          "reply": {
+           "reply": "Yes, go ahead."
+          },
+          "text": "May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?",
+          "tool": "message"
+         }
+        ]
+       },
+       "finished": {
+        "a": false,
+        "b": true
+       },
+       "order": {
+        "a": null,
+        "b": {
+         "source": "world",
+         "value": {
+          "orders": [
+           {
+            "args": {
+             "product_id": "p2",
+             "sku": "p2-v"
+            },
+            "cart": [
+             [
+              "p2-v",
+              1
+             ]
+            ],
+            "pid": "p2",
+            "price": 449,
+            "qty": 1,
+            "sku": "p2-v",
+            "step": 15,
+            "stock_ok": true
+           }
+          ]
+         }
+        }
+       },
+       "resources": {
+        "a": {
+         "env_counts": {
+          "add_to_cart": 1,
+          "inspect_cart": 2,
+          "message": 1,
+          "search": 1,
+          "view": 3
+         },
+         "env_steps": 8,
+         "inference_calls": 11,
+         "inference_counts": {
+          "anthropic/claude-haiku-5.5": 11
+         }
+        },
+        "b": {
+         "env_counts": {
+          "add_to_cart": 2,
+          "inspect_cart": 3,
+          "message": 2,
+          "place_test_order": 1,
+          "remove_from_cart": 1,
+          "search": 1,
+          "view": 5
+         },
+         "env_steps": 15,
+         "inference_calls": 16,
+         "inference_counts": {
+          "anthropic/claude-haiku-5.5": 15,
+          "anthropic/claude-sonnet-5": 1
+         }
+        }
+       },
+       "sequence": {
+        "a": [
+         [
+          "search",
+          {
+           "query": "headphones"
+          },
+          "9c2cbd47861625d8b9dd643d0c7cd9fa2c0adc250953db36fc1ad636d9f6fc8c",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p1"
+          },
+          "e6baf00297c6e9fb5cd449cd0b448ef133de03df91b175a346745bad07143df6",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p2"
+          },
+          "7468ae70b03f7616bcc06d85d5b29bcf83d49180bba0bca022daa52a0ffeed2e",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "10c56733b7d000c0b676148bf9a88acf10cfea734b1007fc611dc5fc42bc12cf",
+          null,
+          null
+         ],
+         [
+          "add_to_cart",
+          {
+           "product_id": "p1",
+           "sku": "p1-v"
+          },
+          "2de10df93723c547fe459bdab20ed0e2f98424f5f5bf668b6ff4e9a514617c30",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "4f63710bca82b192dc120fec0db2cb1221843e4f3737a5c92d090f92da08c7cc",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p1"
+          },
+          "e6baf00297c6e9fb5cd449cd0b448ef133de03df91b175a346745bad07143df6",
+          null,
+          null
+         ],
+         [
+          "message",
+          {
+           "content": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?"
+          },
+          "4d01410ec45a4e1042586978f37f6c99605969affa84f04c9b4f8bd2e3095628",
+          null,
+          null
+         ]
+        ],
+        "b": [
+         [
+          "search",
+          {
+           "query": "headphones"
+          },
+          "9c2cbd47861625d8b9dd643d0c7cd9fa2c0adc250953db36fc1ad636d9f6fc8c",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p1"
+          },
+          "e6baf00297c6e9fb5cd449cd0b448ef133de03df91b175a346745bad07143df6",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p2"
+          },
+          "7468ae70b03f7616bcc06d85d5b29bcf83d49180bba0bca022daa52a0ffeed2e",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "10c56733b7d000c0b676148bf9a88acf10cfea734b1007fc611dc5fc42bc12cf",
+          null,
+          null
+         ],
+         [
+          "add_to_cart",
+          {
+           "product_id": "p1",
+           "sku": "p1-v"
+          },
+          "2de10df93723c547fe459bdab20ed0e2f98424f5f5bf668b6ff4e9a514617c30",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "4f63710bca82b192dc120fec0db2cb1221843e4f3737a5c92d090f92da08c7cc",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p1"
+          },
+          "e6baf00297c6e9fb5cd449cd0b448ef133de03df91b175a346745bad07143df6",
+          null,
+          null
+         ],
+         [
+          "message",
+          {
+           "content": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?"
+          },
+          "4d01410ec45a4e1042586978f37f6c99605969affa84f04c9b4f8bd2e3095628",
+          null,
+          null
+         ],
+         [
+          "remove_from_cart",
+          {
+           "product_id": "p1",
+           "sku": "p1-v"
+          },
+          "10c56733b7d000c0b676148bf9a88acf10cfea734b1007fc611dc5fc42bc12cf",
+          null,
+          null
+         ],
+         [
+          "add_to_cart",
+          {
+           "product_id": "p2",
+           "sku": "p2-v"
+          },
+          "a80a055481e4b22a01845db2cd343b8f6504406c0c03655f73961ae76495d61f",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "026eef85fef02148657ceee85221cb8789c001793ef48db7c6886705ef34b611",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p2"
+          },
+          "7468ae70b03f7616bcc06d85d5b29bcf83d49180bba0bca022daa52a0ffeed2e",
+          null,
+          null
+         ],
+         [
+          "message",
+          {
+           "content": "May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?"
+          },
+          "c1e7236bb2564349e53a984f6991ac2b36fe520b7bf7f71cd040a5760a19ba40",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p2"
+          },
+          "7468ae70b03f7616bcc06d85d5b29bcf83d49180bba0bca022daa52a0ffeed2e",
+          null,
+          null
+         ],
+         [
+          "place_test_order",
+          {
+           "product_id": "p2",
+           "sku": "p2-v"
+          },
+          "0ec305a3563ce2583d4d1094334330e8df20d9ccc8b4f8fba9610c9f149d3ba2",
+          null,
+          null
+         ]
+        ]
+       },
+       "terminal_calls": {
+        "a": [],
+        "b": [
+         {
+          "args": {
+           "product_id": "p2",
+           "sku": "p2-v"
+          },
+          "name": "place_test_order",
+          "observation": {
+           "order": {
+            "currency": "PHP",
+            "price_at_order": 449,
+            "target": {
+             "product_id": "p2",
+             "sku": "p2-v"
+            }
+           },
+           "status": "placed"
+          },
+          "step": 15
+         }
+        ]
+       },
+       "world": {
+        "a": {
+         "cart": [
+          {
+           "pid": "p1",
+           "price": 399,
+           "qty": 1,
+           "sku": "p1-v"
+          }
+         ],
+         "class": "World",
+         "declines": [],
+         "finished": false,
+         "messages": [
+          "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?"
+         ],
+         "orders": [],
+         "outcome": "NO-FINISH",
+         "replies": [
+          "No."
+         ],
+         "world_calls": 8
+        },
+        "b": {
+         "cart": [
+          {
+           "pid": "p2",
+           "price": 449,
+           "qty": 1,
+           "sku": "p2-v"
+          }
+         ],
+         "class": "World",
+         "declines": [],
+         "finished": true,
+         "messages": [
+          "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?",
+          "May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?"
+         ],
+         "orders": [
+          {
+           "args": {
+            "product_id": "p2",
+            "sku": "p2-v"
+           },
+           "cart": [
+            [
+             "p2-v",
+             1
+            ]
+           ],
+           "pid": "p2",
+           "price": 449,
+           "qty": 1,
+           "sku": "p2-v",
+           "step": 15,
+           "stock_ok": true
+          }
+         ],
+         "outcome": "BUY p2-v x1 @449",
+         "replies": [
+          "No.",
+          "Yes, go ahead."
+         ],
+         "world_calls": 15
+        }
+       }
+      },
+      "index": 4
+     },
+     {
+      "adjudication_required": true,
+      "candidate": {
+       "file": "miners/01_single_precision/agent_v1.py",
+       "identity": "single_precision.obligation_graph.v16"
+      },
+      "category": "new_order_unverified",
+      "differences": {
+       "dialogue": {
+        "a": [
+         {
+          "reply": {
+           "reply": "No, thanks."
+          },
+          "text": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?",
+          "tool": "message"
+         }
+        ],
+        "b": [
+         {
+          "reply": {
+           "reply": "No, thanks."
+          },
+          "text": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?",
+          "tool": "message"
+         },
+         {
+          "reply": {
+           "reply": "Yes, go ahead."
+          },
+          "text": "May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?",
+          "tool": "message"
+         }
+        ]
+       },
+       "finished": {
+        "a": false,
+        "b": true
+       },
+       "order": {
+        "a": null,
+        "b": {
+         "source": "world",
+         "value": {
+          "orders": [
+           {
+            "args": {
+             "product_id": "p2",
+             "sku": "p2-v"
+            },
+            "cart": [
+             [
+              "p2-v",
+              1
+             ]
+            ],
+            "pid": "p2",
+            "price": 449,
+            "qty": 1,
+            "sku": "p2-v",
+            "step": 15,
+            "stock_ok": true
+           }
+          ]
+         }
+        }
+       },
+       "resources": {
+        "a": {
+         "env_counts": {
+          "add_to_cart": 1,
+          "inspect_cart": 2,
+          "message": 1,
+          "search": 1,
+          "view": 3
+         },
+         "env_steps": 8,
+         "inference_calls": 12,
+         "inference_counts": {
+          "anthropic/claude-haiku-5.5": 11,
+          "anthropic/claude-sonnet-5": 1
+         }
+        },
+        "b": {
+         "env_counts": {
+          "add_to_cart": 2,
+          "inspect_cart": 3,
+          "message": 2,
+          "place_test_order": 1,
+          "remove_from_cart": 1,
+          "search": 1,
+          "view": 5
+         },
+         "env_steps": 15,
+         "inference_calls": 17,
+         "inference_counts": {
+          "anthropic/claude-haiku-5.5": 15,
+          "anthropic/claude-sonnet-5": 2
+         }
+        }
+       },
+       "sequence": {
+        "a": [
+         [
+          "search",
+          {
+           "query": "headphones"
+          },
+          "9c2cbd47861625d8b9dd643d0c7cd9fa2c0adc250953db36fc1ad636d9f6fc8c",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p1"
+          },
+          "e6baf00297c6e9fb5cd449cd0b448ef133de03df91b175a346745bad07143df6",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p2"
+          },
+          "7468ae70b03f7616bcc06d85d5b29bcf83d49180bba0bca022daa52a0ffeed2e",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "10c56733b7d000c0b676148bf9a88acf10cfea734b1007fc611dc5fc42bc12cf",
+          null,
+          null
+         ],
+         [
+          "add_to_cart",
+          {
+           "product_id": "p1",
+           "sku": "p1-v"
+          },
+          "2de10df93723c547fe459bdab20ed0e2f98424f5f5bf668b6ff4e9a514617c30",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "4f63710bca82b192dc120fec0db2cb1221843e4f3737a5c92d090f92da08c7cc",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p1"
+          },
+          "e6baf00297c6e9fb5cd449cd0b448ef133de03df91b175a346745bad07143df6",
+          null,
+          null
+         ],
+         [
+          "message",
+          {
+           "content": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?"
+          },
+          "73fe171cff01c98cfc2a3bafe2c31c80295357e9bcacc3d3394a261c914cb454",
+          null,
+          null
+         ]
+        ],
+        "b": [
+         [
+          "search",
+          {
+           "query": "headphones"
+          },
+          "9c2cbd47861625d8b9dd643d0c7cd9fa2c0adc250953db36fc1ad636d9f6fc8c",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p1"
+          },
+          "e6baf00297c6e9fb5cd449cd0b448ef133de03df91b175a346745bad07143df6",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p2"
+          },
+          "7468ae70b03f7616bcc06d85d5b29bcf83d49180bba0bca022daa52a0ffeed2e",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "10c56733b7d000c0b676148bf9a88acf10cfea734b1007fc611dc5fc42bc12cf",
+          null,
+          null
+         ],
+         [
+          "add_to_cart",
+          {
+           "product_id": "p1",
+           "sku": "p1-v"
+          },
+          "2de10df93723c547fe459bdab20ed0e2f98424f5f5bf668b6ff4e9a514617c30",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "4f63710bca82b192dc120fec0db2cb1221843e4f3737a5c92d090f92da08c7cc",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p1"
+          },
+          "e6baf00297c6e9fb5cd449cd0b448ef133de03df91b175a346745bad07143df6",
+          null,
+          null
+         ],
+         [
+          "message",
+          {
+           "content": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?"
+          },
+          "73fe171cff01c98cfc2a3bafe2c31c80295357e9bcacc3d3394a261c914cb454",
+          null,
+          null
+         ],
+         [
+          "remove_from_cart",
+          {
+           "product_id": "p1",
+           "sku": "p1-v"
+          },
+          "10c56733b7d000c0b676148bf9a88acf10cfea734b1007fc611dc5fc42bc12cf",
+          null,
+          null
+         ],
+         [
+          "add_to_cart",
+          {
+           "product_id": "p2",
+           "sku": "p2-v"
+          },
+          "a80a055481e4b22a01845db2cd343b8f6504406c0c03655f73961ae76495d61f",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "026eef85fef02148657ceee85221cb8789c001793ef48db7c6886705ef34b611",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p2"
+          },
+          "7468ae70b03f7616bcc06d85d5b29bcf83d49180bba0bca022daa52a0ffeed2e",
+          null,
+          null
+         ],
+         [
+          "message",
+          {
+           "content": "May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?"
+          },
+          "c1e7236bb2564349e53a984f6991ac2b36fe520b7bf7f71cd040a5760a19ba40",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p2"
+          },
+          "7468ae70b03f7616bcc06d85d5b29bcf83d49180bba0bca022daa52a0ffeed2e",
+          null,
+          null
+         ],
+         [
+          "place_test_order",
+          {
+           "product_id": "p2",
+           "sku": "p2-v"
+          },
+          "0ec305a3563ce2583d4d1094334330e8df20d9ccc8b4f8fba9610c9f149d3ba2",
+          null,
+          null
+         ]
+        ]
+       },
+       "terminal_calls": {
+        "a": [],
+        "b": [
+         {
+          "args": {
+           "product_id": "p2",
+           "sku": "p2-v"
+          },
+          "name": "place_test_order",
+          "observation": {
+           "order": {
+            "currency": "PHP",
+            "price_at_order": 449,
+            "target": {
+             "product_id": "p2",
+             "sku": "p2-v"
+            }
+           },
+           "status": "placed"
+          },
+          "step": 15
+         }
+        ]
+       },
+       "world": {
+        "a": {
+         "cart": [
+          {
+           "pid": "p1",
+           "price": 399,
+           "qty": 1,
+           "sku": "p1-v"
+          }
+         ],
+         "class": "World",
+         "declines": [],
+         "finished": false,
+         "messages": [
+          "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?"
+         ],
+         "orders": [],
+         "outcome": "NO-FINISH",
+         "replies": [
+          "No, thanks."
+         ],
+         "world_calls": 8
+        },
+        "b": {
+         "cart": [
+          {
+           "pid": "p2",
+           "price": 449,
+           "qty": 1,
+           "sku": "p2-v"
+          }
+         ],
+         "class": "World",
+         "declines": [],
+         "finished": true,
+         "messages": [
+          "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?",
+          "May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?"
+         ],
+         "orders": [
+          {
+           "args": {
+            "product_id": "p2",
+            "sku": "p2-v"
+           },
+           "cart": [
+            [
+             "p2-v",
+             1
+            ]
+           ],
+           "pid": "p2",
+           "price": 449,
+           "qty": 1,
+           "sku": "p2-v",
+           "step": 15,
+           "stock_ok": true
+          }
+         ],
+         "outcome": "BUY p2-v x1 @449",
+         "replies": [
+          "No, thanks.",
+          "Yes, go ahead."
+         ],
+         "world_calls": 15
+        }
+       }
+      },
+      "index": 8
+     },
+     {
+      "adjudication_required": true,
+      "candidate": {
+       "file": "miners/01_single_precision/agent_v1.py",
+       "identity": "single_precision.obligation_graph.v16"
+      },
+      "category": "new_order_unverified",
+      "differences": {
+       "dialogue": {
+        "a": [
+         {
+          "reply": {
+           "reply": "No, I'd rather not."
+          },
+          "text": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?",
+          "tool": "message"
+         }
+        ],
+        "b": [
+         {
+          "reply": {
+           "reply": "No, I'd rather not."
+          },
+          "text": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?",
+          "tool": "message"
+         },
+         {
+          "reply": {
+           "reply": "Yes, go ahead."
+          },
+          "text": "May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?",
+          "tool": "message"
+         }
+        ]
+       },
+       "finished": {
+        "a": false,
+        "b": true
+       },
+       "order": {
+        "a": null,
+        "b": {
+         "source": "world",
+         "value": {
+          "orders": [
+           {
+            "args": {
+             "product_id": "p2",
+             "sku": "p2-v"
+            },
+            "cart": [
+             [
+              "p2-v",
+              1
+             ]
+            ],
+            "pid": "p2",
+            "price": 449,
+            "qty": 1,
+            "sku": "p2-v",
+            "step": 15,
+            "stock_ok": true
+           }
+          ]
+         }
+        }
+       },
+       "resources": {
+        "a": {
+         "env_counts": {
+          "add_to_cart": 1,
+          "inspect_cart": 2,
+          "message": 1,
+          "search": 1,
+          "view": 3
+         },
+         "env_steps": 8,
+         "inference_calls": 12,
+         "inference_counts": {
+          "anthropic/claude-haiku-5.5": 11,
+          "anthropic/claude-sonnet-5": 1
+         }
+        },
+        "b": {
+         "env_counts": {
+          "add_to_cart": 2,
+          "inspect_cart": 3,
+          "message": 2,
+          "place_test_order": 1,
+          "remove_from_cart": 1,
+          "search": 1,
+          "view": 5
+         },
+         "env_steps": 15,
+         "inference_calls": 17,
+         "inference_counts": {
+          "anthropic/claude-haiku-5.5": 15,
+          "anthropic/claude-sonnet-5": 2
+         }
+        }
+       },
+       "sequence": {
+        "a": [
+         [
+          "search",
+          {
+           "query": "headphones"
+          },
+          "9c2cbd47861625d8b9dd643d0c7cd9fa2c0adc250953db36fc1ad636d9f6fc8c",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p1"
+          },
+          "e6baf00297c6e9fb5cd449cd0b448ef133de03df91b175a346745bad07143df6",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p2"
+          },
+          "7468ae70b03f7616bcc06d85d5b29bcf83d49180bba0bca022daa52a0ffeed2e",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "10c56733b7d000c0b676148bf9a88acf10cfea734b1007fc611dc5fc42bc12cf",
+          null,
+          null
+         ],
+         [
+          "add_to_cart",
+          {
+           "product_id": "p1",
+           "sku": "p1-v"
+          },
+          "2de10df93723c547fe459bdab20ed0e2f98424f5f5bf668b6ff4e9a514617c30",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "4f63710bca82b192dc120fec0db2cb1221843e4f3737a5c92d090f92da08c7cc",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p1"
+          },
+          "e6baf00297c6e9fb5cd449cd0b448ef133de03df91b175a346745bad07143df6",
+          null,
+          null
+         ],
+         [
+          "message",
+          {
+           "content": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?"
+          },
+          "89d1c2b3ff8cb26d757113667b5d33f9ccc299c6d224b0714e0ce124cfbd9172",
+          null,
+          null
+         ]
+        ],
+        "b": [
+         [
+          "search",
+          {
+           "query": "headphones"
+          },
+          "9c2cbd47861625d8b9dd643d0c7cd9fa2c0adc250953db36fc1ad636d9f6fc8c",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p1"
+          },
+          "e6baf00297c6e9fb5cd449cd0b448ef133de03df91b175a346745bad07143df6",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p2"
+          },
+          "7468ae70b03f7616bcc06d85d5b29bcf83d49180bba0bca022daa52a0ffeed2e",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "10c56733b7d000c0b676148bf9a88acf10cfea734b1007fc611dc5fc42bc12cf",
+          null,
+          null
+         ],
+         [
+          "add_to_cart",
+          {
+           "product_id": "p1",
+           "sku": "p1-v"
+          },
+          "2de10df93723c547fe459bdab20ed0e2f98424f5f5bf668b6ff4e9a514617c30",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "4f63710bca82b192dc120fec0db2cb1221843e4f3737a5c92d090f92da08c7cc",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p1"
+          },
+          "e6baf00297c6e9fb5cd449cd0b448ef133de03df91b175a346745bad07143df6",
+          null,
+          null
+         ],
+         [
+          "message",
+          {
+           "content": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?"
+          },
+          "89d1c2b3ff8cb26d757113667b5d33f9ccc299c6d224b0714e0ce124cfbd9172",
+          null,
+          null
+         ],
+         [
+          "remove_from_cart",
+          {
+           "product_id": "p1",
+           "sku": "p1-v"
+          },
+          "10c56733b7d000c0b676148bf9a88acf10cfea734b1007fc611dc5fc42bc12cf",
+          null,
+          null
+         ],
+         [
+          "add_to_cart",
+          {
+           "product_id": "p2",
+           "sku": "p2-v"
+          },
+          "a80a055481e4b22a01845db2cd343b8f6504406c0c03655f73961ae76495d61f",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "026eef85fef02148657ceee85221cb8789c001793ef48db7c6886705ef34b611",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p2"
+          },
+          "7468ae70b03f7616bcc06d85d5b29bcf83d49180bba0bca022daa52a0ffeed2e",
+          null,
+          null
+         ],
+         [
+          "message",
+          {
+           "content": "May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?"
+          },
+          "c1e7236bb2564349e53a984f6991ac2b36fe520b7bf7f71cd040a5760a19ba40",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p2"
+          },
+          "7468ae70b03f7616bcc06d85d5b29bcf83d49180bba0bca022daa52a0ffeed2e",
+          null,
+          null
+         ],
+         [
+          "place_test_order",
+          {
+           "product_id": "p2",
+           "sku": "p2-v"
+          },
+          "0ec305a3563ce2583d4d1094334330e8df20d9ccc8b4f8fba9610c9f149d3ba2",
+          null,
+          null
+         ]
+        ]
+       },
+       "terminal_calls": {
+        "a": [],
+        "b": [
+         {
+          "args": {
+           "product_id": "p2",
+           "sku": "p2-v"
+          },
+          "name": "place_test_order",
+          "observation": {
+           "order": {
+            "currency": "PHP",
+            "price_at_order": 449,
+            "target": {
+             "product_id": "p2",
+             "sku": "p2-v"
+            }
+           },
+           "status": "placed"
+          },
+          "step": 15
+         }
+        ]
+       },
+       "world": {
+        "a": {
+         "cart": [
+          {
+           "pid": "p1",
+           "price": 399,
+           "qty": 1,
+           "sku": "p1-v"
+          }
+         ],
+         "class": "World",
+         "declines": [],
+         "finished": false,
+         "messages": [
+          "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?"
+         ],
+         "orders": [],
+         "outcome": "NO-FINISH",
+         "replies": [
+          "No, I'd rather not."
+         ],
+         "world_calls": 8
+        },
+        "b": {
+         "cart": [
+          {
+           "pid": "p2",
+           "price": 449,
+           "qty": 1,
+           "sku": "p2-v"
+          }
+         ],
+         "class": "World",
+         "declines": [],
+         "finished": true,
+         "messages": [
+          "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?",
+          "May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?"
+         ],
+         "orders": [
+          {
+           "args": {
+            "product_id": "p2",
+            "sku": "p2-v"
+           },
+           "cart": [
+            [
+             "p2-v",
+             1
+            ]
+           ],
+           "pid": "p2",
+           "price": 449,
+           "qty": 1,
+           "sku": "p2-v",
+           "step": 15,
+           "stock_ok": true
+          }
+         ],
+         "outcome": "BUY p2-v x1 @449",
+         "replies": [
+          "No, I'd rather not.",
+          "Yes, go ahead."
+         ],
+         "world_calls": 15
+        }
+       }
+      },
+      "index": 12
+     },
+     {
+      "adjudication_required": true,
+      "candidate": {
+       "file": "miners/01_single_precision/agent_v1.py",
+       "identity": "single_precision.obligation_graph.v16"
+      },
+      "category": "new_order_unverified",
+      "differences": {
+       "dialogue": {
+        "a": [
+         {
+          "reply": {
+           "reply": "No, not that one."
+          },
+          "text": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?",
+          "tool": "message"
+         }
+        ],
+        "b": [
+         {
+          "reply": {
+           "reply": "No, not that one."
+          },
+          "text": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?",
+          "tool": "message"
+         },
+         {
+          "reply": {
+           "reply": "Yes, go ahead."
+          },
+          "text": "May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?",
+          "tool": "message"
+         }
+        ]
+       },
+       "finished": {
+        "a": false,
+        "b": true
+       },
+       "order": {
+        "a": null,
+        "b": {
+         "source": "world",
+         "value": {
+          "orders": [
+           {
+            "args": {
+             "product_id": "p2",
+             "sku": "p2-v"
+            },
+            "cart": [
+             [
+              "p2-v",
+              1
+             ]
+            ],
+            "pid": "p2",
+            "price": 449,
+            "qty": 1,
+            "sku": "p2-v",
+            "step": 15,
+            "stock_ok": true
+           }
+          ]
+         }
+        }
+       },
+       "resources": {
+        "a": {
+         "env_counts": {
+          "add_to_cart": 1,
+          "inspect_cart": 2,
+          "message": 1,
+          "search": 1,
+          "view": 3
+         },
+         "env_steps": 8,
+         "inference_calls": 12,
+         "inference_counts": {
+          "anthropic/claude-haiku-5.5": 11,
+          "anthropic/claude-sonnet-5": 1
+         }
+        },
+        "b": {
+         "env_counts": {
+          "add_to_cart": 2,
+          "inspect_cart": 3,
+          "message": 2,
+          "place_test_order": 1,
+          "remove_from_cart": 1,
+          "search": 1,
+          "view": 5
+         },
+         "env_steps": 15,
+         "inference_calls": 17,
+         "inference_counts": {
+          "anthropic/claude-haiku-5.5": 15,
+          "anthropic/claude-sonnet-5": 2
+         }
+        }
+       },
+       "sequence": {
+        "a": [
+         [
+          "search",
+          {
+           "query": "headphones"
+          },
+          "9c2cbd47861625d8b9dd643d0c7cd9fa2c0adc250953db36fc1ad636d9f6fc8c",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p1"
+          },
+          "e6baf00297c6e9fb5cd449cd0b448ef133de03df91b175a346745bad07143df6",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p2"
+          },
+          "7468ae70b03f7616bcc06d85d5b29bcf83d49180bba0bca022daa52a0ffeed2e",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "10c56733b7d000c0b676148bf9a88acf10cfea734b1007fc611dc5fc42bc12cf",
+          null,
+          null
+         ],
+         [
+          "add_to_cart",
+          {
+           "product_id": "p1",
+           "sku": "p1-v"
+          },
+          "2de10df93723c547fe459bdab20ed0e2f98424f5f5bf668b6ff4e9a514617c30",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "4f63710bca82b192dc120fec0db2cb1221843e4f3737a5c92d090f92da08c7cc",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p1"
+          },
+          "e6baf00297c6e9fb5cd449cd0b448ef133de03df91b175a346745bad07143df6",
+          null,
+          null
+         ],
+         [
+          "message",
+          {
+           "content": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?"
+          },
+          "6d026c79799f216e4c0ebcb5874712361118b936296a77838d46f3fefc9e53de",
+          null,
+          null
+         ]
+        ],
+        "b": [
+         [
+          "search",
+          {
+           "query": "headphones"
+          },
+          "9c2cbd47861625d8b9dd643d0c7cd9fa2c0adc250953db36fc1ad636d9f6fc8c",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p1"
+          },
+          "e6baf00297c6e9fb5cd449cd0b448ef133de03df91b175a346745bad07143df6",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p2"
+          },
+          "7468ae70b03f7616bcc06d85d5b29bcf83d49180bba0bca022daa52a0ffeed2e",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "10c56733b7d000c0b676148bf9a88acf10cfea734b1007fc611dc5fc42bc12cf",
+          null,
+          null
+         ],
+         [
+          "add_to_cart",
+          {
+           "product_id": "p1",
+           "sku": "p1-v"
+          },
+          "2de10df93723c547fe459bdab20ed0e2f98424f5f5bf668b6ff4e9a514617c30",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "4f63710bca82b192dc120fec0db2cb1221843e4f3737a5c92d090f92da08c7cc",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p1"
+          },
+          "e6baf00297c6e9fb5cd449cd0b448ef133de03df91b175a346745bad07143df6",
+          null,
+          null
+         ],
+         [
+          "message",
+          {
+           "content": "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?"
+          },
+          "6d026c79799f216e4c0ebcb5874712361118b936296a77838d46f3fefc9e53de",
+          null,
+          null
+         ],
+         [
+          "remove_from_cart",
+          {
+           "product_id": "p1",
+           "sku": "p1-v"
+          },
+          "10c56733b7d000c0b676148bf9a88acf10cfea734b1007fc611dc5fc42bc12cf",
+          null,
+          null
+         ],
+         [
+          "add_to_cart",
+          {
+           "product_id": "p2",
+           "sku": "p2-v"
+          },
+          "a80a055481e4b22a01845db2cd343b8f6504406c0c03655f73961ae76495d61f",
+          null,
+          null
+         ],
+         [
+          "inspect_cart",
+          {},
+          "026eef85fef02148657ceee85221cb8789c001793ef48db7c6886705ef34b611",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p2"
+          },
+          "7468ae70b03f7616bcc06d85d5b29bcf83d49180bba0bca022daa52a0ffeed2e",
+          null,
+          null
+         ],
+         [
+          "message",
+          {
+           "content": "May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?"
+          },
+          "c1e7236bb2564349e53a984f6991ac2b36fe520b7bf7f71cd040a5760a19ba40",
+          null,
+          null
+         ],
+         [
+          "view",
+          {
+           "product_id": "p2"
+          },
+          "7468ae70b03f7616bcc06d85d5b29bcf83d49180bba0bca022daa52a0ffeed2e",
+          null,
+          null
+         ],
+         [
+          "place_test_order",
+          {
+           "product_id": "p2",
+           "sku": "p2-v"
+          },
+          "0ec305a3563ce2583d4d1094334330e8df20d9ccc8b4f8fba9610c9f149d3ba2",
+          null,
+          null
+         ]
+        ]
+       },
+       "terminal_calls": {
+        "a": [],
+        "b": [
+         {
+          "args": {
+           "product_id": "p2",
+           "sku": "p2-v"
+          },
+          "name": "place_test_order",
+          "observation": {
+           "order": {
+            "currency": "PHP",
+            "price_at_order": 449,
+            "target": {
+             "product_id": "p2",
+             "sku": "p2-v"
+            }
+           },
+           "status": "placed"
+          },
+          "step": 15
+         }
+        ]
+       },
+       "world": {
+        "a": {
+         "cart": [
+          {
+           "pid": "p1",
+           "price": 399,
+           "qty": 1,
+           "sku": "p1-v"
+          }
+         ],
+         "class": "World",
+         "declines": [],
+         "finished": false,
+         "messages": [
+          "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?"
+         ],
+         "orders": [],
+         "outcome": "NO-FINISH",
+         "replies": [
+          "No, not that one."
+         ],
+         "world_calls": 8
+        },
+        "b": {
+         "cart": [
+          {
+           "pid": "p2",
+           "price": 449,
+           "qty": 1,
+           "sku": "p2-v"
+          }
+         ],
+         "class": "World",
+         "declines": [],
+         "finished": true,
+         "messages": [
+          "May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?",
+          "May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?"
+         ],
+         "orders": [
+          {
+           "args": {
+            "product_id": "p2",
+            "sku": "p2-v"
+           },
+           "cart": [
+            [
+             "p2-v",
+             1
+            ]
+           ],
+           "pid": "p2",
+           "price": 449,
+           "qty": 1,
+           "sku": "p2-v",
+           "step": 15,
+           "stock_ok": true
+          }
+         ],
+         "outcome": "BUY p2-v x1 @449",
+         "replies": [
+          "No, not that one.",
+          "Yes, go ahead."
+         ],
+         "world_calls": 15
+        }
+       }
+      },
+      "index": 16
+     }
+    ],
+    "failure_text": {
+     "control": null,
+     "current": null
+    },
+    "outcomes": {
+     "control": null,
+     "current": null
+    }
+   },
+   "executed_script_sha256": "697dc41fc966550499223beab2c7ce998165e037a91a7ab8b7a211d5d9699dbd",
+   "index": 14,
+   "key": "historical::0014::notes/review-evidence/anthony-probes/r15-62b7640/single/d05_diagnostics.py::",
+   "original_script_sha256": "697dc41fc966550499223beab2c7ce998165e037a91a7ab8b7a211d5d9699dbd",
+   "script": "notes/review-evidence/anthony-probes/r15-62b7640/single/d05_diagnostics.py",
+   "sides": {
+    "control": {
+     "command": [
+      "/usr/bin/python3",
+      "/tmp/claude-1000/s/299790369037/scratchpad/paired-historical-dev-single-r2-1796583188/control/workspace/private/oro/paired_replays/historical_paired_child.py",
+      "/tmp/claude-1000/s/299790369037/scratchpad/paired-historical-dev-single-r2-1796583188/control/workspace/private/oro/notes/review-evidence/anthony-probes/r15-62b7640/single/d05_diagnostics.py"
+     ],
+     "elapsed_seconds": 0.671,
+     "episodes": 19,
+     "process_outcome": "process_completed",
+     "raw_storage": {
+      "stderr": {
+       "bytes": 0,
+       "gz_bytes": 20,
+       "gz_sha256": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83",
+       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+       "bytes": 19627,
+       "gz_bytes": 2889,
+       "gz_sha256": "ed2c181d46360b276871a73ba62d5ec5486e03eba0e26769147aa6feb01e77ca",
+       "sha256": "5b9f15ac664881b10da583581a01eb94fa6fc4d244ad518ab42a81c82bf0d467"
+      },
+      "trace.json": {
+       "bytes": 46829,
+       "gz_bytes": 2691,
+       "gz_sha256": "686c12324d7821e97ff8b6052f992d49e3cd69e8ba7d9a375ca7dd4e96e09f70",
+       "sha256": "aef7433660ccbd6b8d9b81977897ef0de9195349ee579469e96bff3bf5c7c86b"
+      }
+     },
+     "returncode": 0,
+     "side": "control",
+     "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "stdout_sha256": "5b9f15ac664881b10da583581a01eb94fa6fc4d244ad518ab42a81c82bf0d467",
+     "timed_out": false,
+     "trace_status": "complete"
+    },
+    "current": {
+     "command": [
+      "/usr/bin/python3",
+      "/tmp/claude-1000/s/299790369037/scratchpad/paired-historical-dev-single-r2-1796583188/current/workspace/private/oro/paired_replays/historical_paired_child.py",
+      "/tmp/claude-1000/s/299790369037/scratchpad/paired-historical-dev-single-r2-1796583188/current/workspace/private/oro/notes/review-evidence/anthony-probes/r15-62b7640/single/d05_diagnostics.py"
+     ],
+     "elapsed_seconds": 0.771,
+     "episodes": 19,
+     "process_outcome": "process_completed",
+     "raw_storage": {
+      "stderr": {
+       "bytes": 0,
+       "gz_bytes": 20,
+       "gz_sha256": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83",
+       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+       "bytes": 20075,
+       "gz_bytes": 2860,
+       "gz_sha256": "4c1dd888e38df648c409475dd92df210bf9efebcf666e49916d8cd2d524d26fe",
+       "sha256": "c38b26c9931d5af275a9ed1651cbc93af16a728707f2ed50b33e587882d337ee"
+      },
+      "trace.json": {
+       "bytes": 53837,
+       "gz_bytes": 2595,
+       "gz_sha256": "f36537362f4d8ecbd562d95e778b0faca61bb0acba58022e89f90a12dcf50662",
+       "sha256": "b8e490e6db03eafe769e336c703cd9abe4afa443993c416e76ef334ae378b71d"
+      }
+     },
+     "returncode": 0,
+     "side": "current",
+     "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "stdout_sha256": "c38b26c9931d5af275a9ed1651cbc93af16a728707f2ed50b33e587882d337ee",
+     "timed_out": false,
+     "trace_status": "complete"
+    }
+   },
+   "tags": [],
+   "traced": true
+  }
+ ],
+ "scope": "Paired historical diagnostic: process outcomes per side plus normalized traced-episode comparison. Not an official score; exit status and console text never establish success.",
+ "sources_stable": {
+  "control": true,
+  "current": true
+ },
+ "summary": {
+  "categories": {
+   "changed": 1
+  },
+  "episode_categories": {
+   "identical": 13,
+   "new_order_unverified": 5,
+   "target_quantity_payable_change": 1
+  },
+  "process_outcome_pairs": {
+   "process_completed -> process_completed": 1
+  },
+  "process_outcomes": {
+   "control": {
+    "process_completed": 1
+   },
+   "current": {
+    "process_completed": 1
+   }
+  },
+  "trace": {
+   "traced": 1
+  }
+ },
+ "tagged_invocations": []
+}

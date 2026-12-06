@@ -116,7 +116,7 @@ def test_comment_disposition_needs_closed_remainder(target, explanation):
 @pytest.mark.parametrize('descs,allowed', [
     ({'add_to_cart': 'Add one product to the cart.'}, True),
     ({'add_to_cart': 'Add products to the cart.'}, False),
-    ({'add_to_cart': 'Add a product to the cart.', 'place_test_order': 'Order every item in your cart. Ends the session.'}, False),
+    ({'add_to_cart': 'Add a product to the cart.', 'place_test_order': 'Order every item in your cart. Ends the session.'}, True),
     ({'add_to_cart': 'Add a product to the cart. Repeat calls add 3 more.'}, False),
 ])
 def test_exact_one_cart_certificate_boundaries(target, descs, allowed):

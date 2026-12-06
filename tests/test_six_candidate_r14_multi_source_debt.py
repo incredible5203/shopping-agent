@@ -67,7 +67,11 @@ def test_omitted_same_model_before_model_change_keeps_actual_branch_order(target
     execute(target,world,request,relate=f.tf6_relate)
     if not stockout:
         assert world.purchases==[{'product_id':'h1','sku':'h1-r'}]
-    elif compiled_fallback and exhaustive:
+    elif compiled_fallback:
+        # R15 M3/M7: the compiled fallback's own quote holds the complete
+        # selected-loss sentence encoded by its tiers, so actual loss of the
+        # selected h1-r authorizes the same-model beige tier without global
+        # top-k coverage. An omitted branch (compiled_fallback False) still stops.
         assert world.purchases==[{'product_id':'h2','sku':'h2-b'}]
     else:
         assert not world.purchases

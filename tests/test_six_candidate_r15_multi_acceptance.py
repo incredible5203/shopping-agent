@@ -688,7 +688,13 @@ def test_unrepresented_or_contradicted_loss_trigger_keeps_lower_work_blocked(tar
         world = loss_case(target, query=f.TF6Q.rstrip('.') + '. Otherwise, do not buy anything.')
     else:
         world = loss_case(target, query=f.TF6Q.rstrip('.') + '; also include a cable.')
-    assert not world.purchases, world.calls
+    if mode == 'untriggered':
+        # R15 round 2 (M3/M7): the untyped fallback's own quote holds the
+        # complete selected-loss sentence encoded by its tiers; after actual
+        # loss of h1-r it authorizes the same-model beige tier.
+        assert world.purchases == [{'product_id': 'h2', 'sku': 'h2-b'}], world.calls
+    else:
+        assert not world.purchases, world.calls
 
 
 # --------------------------------------------------------------------------

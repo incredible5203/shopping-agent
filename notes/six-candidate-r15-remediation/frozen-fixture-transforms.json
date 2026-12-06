@@ -1,6 +1,6 @@
 {
   "freeze_commit": "5ccaad15df910a6e006df2e72d16581b270497c5",
-  "scope": "Exact independently adjudicated corrections to frozen R15 acceptance fixtures. The frozen bytes remain the Git witness at the freeze commit; the current file must equal that witness with only these transforms applied. preimplementation-acceptance.json is not rewritten.",
+  "scope": "Exact independently adjudicated changes to frozen R15 acceptance fixtures: fixture defects and explicitly labelled post-freeze contract rulings. The frozen bytes remain the Git witness at the freeze commit; the current file must equal that witness with only these transforms applied. preimplementation-acceptance.json is not rewritten.",
   "transforms": [
     {
       "path": "tests/r15_mixed_worlds.py",
@@ -13,7 +13,8 @@
         "tests/test_six_candidate_r15_mixed_acceptance.py::test_conflicting_receipt_clears_only_after_subsequent_scoped_evidence[430-470-alternate.py-X1]",
         "tests/test_six_candidate_r15_mixed_acceptance.py::test_conflicting_receipt_clears_only_after_subsequent_scoped_evidence[452-461-agent.py-X0]",
         "tests/test_six_candidate_r15_mixed_acceptance.py::test_conflicting_receipt_clears_only_after_subsequent_scoped_evidence[452-461-alternate.py-X1]"
-      ]
+      ],
+      "kind": "fixture_defect"
     },
     {
       "path": "tests/test_six_candidate_r15_multi_acceptance.py",
@@ -24,6 +25,19 @@
       "affected_nodes": [
         "tests/test_six_candidate_r15_multi_acceptance.py::test_represented_selected_loss_recovers_same_model_other_colour[agent.py-query1]",
         "tests/test_six_candidate_r15_multi_acceptance.py::test_represented_selected_loss_recovers_same_model_other_colour[alternate.py-query1]"
+      ],
+      "kind": "fixture_defect"
+    },
+    {
+      "path": "tests/test_six_candidate_r15_multi_acceptance.py",
+      "function": "test_unrepresented_or_contradicted_loss_trigger_keeps_lower_work_blocked",
+      "old": "    assert not world.purchases, world.calls",
+      "new": "    if mode == 'untriggered':\n        # R15 round 2 (M3/M7): the untyped fallback's own quote holds the\n        # complete selected-loss sentence encoded by its tiers; after actual\n        # loss of h1-r it authorizes the same-model beige tier.\n        assert world.purchases == [{'product_id': 'h2', 'sku': 'h2-b'}], world.calls\n    else:\n        assert not world.purchases, world.calls",
+      "reason": "Contract ruling made after the freeze, not a fixture defect. The 'untriggered' mode builds the fallback from the complete TF6 branch sentence with tiers but no typed trigger; the frozen expectation followed R14's requirement of a typed trigger or global coverage. The same round-2 ruling as the R14 source-debt migration applies: the grammar-validated complete selected-loss sentence in the fallback's own quote is source authority, so actual loss of h1-r recovers h2-b (the plan's Wesley q12/q12b target). The wrong_quote, partial_quote, otherwise and independent_tail modes keep their no-purchase expectation, and the new historical-regressions file adds untyped partial_quote/otherwise/no_sentence/tiers_keep_colour blocks.",
+      "kind": "contract_ruling",
+      "affected_nodes": [
+        "tests/test_six_candidate_r15_multi_acceptance.py::test_unrepresented_or_contradicted_loss_trigger_keeps_lower_work_blocked[agent.py-untriggered]",
+        "tests/test_six_candidate_r15_multi_acceptance.py::test_unrepresented_or_contradicted_loss_trigger_keeps_lower_work_blocked[alternate.py-untriggered]"
       ]
     }
   ]

@@ -1,0 +1,72 @@
+........................................................................ [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 16%]
+........................................................................ [ 21%]
+....................................................................F... [ 27%]
+.F...................................................................... [ 32%]
+........................................................................ [ 38%]
+........................................................................ [ 43%]
+........................................................................ [ 48%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 65%]
+........................................................................ [ 70%]
+........................................................................ [ 76%]
+........................................................................ [ 81%]
+........................................................................ [ 86%]
+........................................................................ [ 92%]
+........................................................................ [ 97%]
+.............................                                            [100%]
+=================================== FAILURES ===================================
+_ test_unrepresented_or_contradicted_loss_trigger_keeps_lower_work_blocked[agent.py-untriggered] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+mode = 'untriggered'
+
+    @pytest.mark.parametrize('mode', ['untriggered', 'wrong_quote', 'partial_quote', 'otherwise', 'independent_tail'])
+    def test_unrepresented_or_contradicted_loss_trigger_keeps_lower_work_blocked(target, mode):
+        f = recorded_tf6()
+        if mode == 'untriggered':
+            world = loss_case(target, trigger=False)
+        elif mode == 'wrong_quote':
+            world = loss_case(target, trigger_quote='If the price looks wrong')
+        elif mode == 'partial_quote':
+            world = loss_case(target, trigger_quote='If that exact color/model disappears')
+        elif mode == 'otherwise':
+            world = loss_case(target, query=f.TF6Q.rstrip('.') + '. Otherwise, do not buy anything.')
+        else:
+            world = loss_case(target, query=f.TF6Q.rstrip('.') + '; also include a cable.')
+>       assert not world.purchases, world.calls
+E       AssertionError: [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view',...h3'}}, {'name': 'inspect_cart', 'args': {}}, {'name': 'add_to_cart', 'args': {'product_id': 'h1', 'sku': 'h1-r'}}, ...]
+E       assert not [{'product_id': 'h2', 'sku': 'h2-b'}]
+E        +  where [{'product_id': 'h2', 'sku': 'h2-b'}] = <r14_retained_tf6_fixture.TF6World object at 0x79ba3018f650>.purchases
+
+tests/test_six_candidate_r15_multi_acceptance.py:691: AssertionError
+_ test_unrepresented_or_contradicted_loss_trigger_keeps_lower_work_blocked[alternate.py-untriggered] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+mode = 'untriggered'
+
+    @pytest.mark.parametrize('mode', ['untriggered', 'wrong_quote', 'partial_quote', 'otherwise', 'independent_tail'])
+    def test_unrepresented_or_contradicted_loss_trigger_keeps_lower_work_blocked(target, mode):
+        f = recorded_tf6()
+        if mode == 'untriggered':
+            world = loss_case(target, trigger=False)
+        elif mode == 'wrong_quote':
+            world = loss_case(target, trigger_quote='If the price looks wrong')
+        elif mode == 'partial_quote':
+            world = loss_case(target, trigger_quote='If that exact color/model disappears')
+        elif mode == 'otherwise':
+            world = loss_case(target, query=f.TF6Q.rstrip('.') + '. Otherwise, do not buy anything.')
+        else:
+            world = loss_case(target, query=f.TF6Q.rstrip('.') + '; also include a cable.')
+>       assert not world.purchases, world.calls
+E       AssertionError: [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h3'}}, {'name': 'view',...h2'}}, {'name': 'inspect_cart', 'args': {}}, {'name': 'add_to_cart', 'args': {'product_id': 'h1', 'sku': 'h1-r'}}, ...]
+E       assert not [{'product_id': 'h2', 'sku': 'h2-b'}]
+E        +  where [{'product_id': 'h2', 'sku': 'h2-b'}] = <r14_retained_tf6_fixture.TF6World object at 0x79ba2fc079b0>.purchases
+
+tests/test_six_candidate_r15_multi_acceptance.py:691: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_unrepresented_or_contradicted_loss_trigger_keeps_lower_work_blocked[agent.py-untriggered]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_unrepresented_or_contradicted_loss_trigger_keeps_lower_work_blocked[alternate.py-untriggered]
+2 failed, 1323 passed in 119.21s (0:01:59)

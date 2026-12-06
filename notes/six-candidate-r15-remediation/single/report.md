@@ -91,17 +91,23 @@ still buy one unit. Existing quantity-bearing cart-row checks are kept.
   the property and item instead of `new:1:connectivity` (`spoken_target`, used in
   `recover`); S0's `describe_change` shows the plain property name.
 
-**S5, refused cart proposal.**
-- S1 `perform_duty` handles a refusal of the approval question: the refused exact
-  candidate enters `declined_scopes`, which `candidates` consults independently of
-  cart contents, so removing its line cannot revive it. If a fresh approval still
-  fits the message budget, the staged selection is released; the unchanged native
-  `cart_work` removes the refused line and stages a valid alternative needing its
-  own fresh approval. If no approval message remains, the refused stage stays
-  pinned and nothing else is staged.
-- S0 keeps its existing 13-step recovery. `finish` now stops before touching the
-  cart when required approval messages cannot fit
-  (`approval_message_reserve_unavailable`), removing the reviewed post-refusal churn.
+**S5, refused cart proposal.** S1 `perform_duty` passes a refusal handler to
+the approval question. The refused exact offer goes into a `declined_scopes` set
+that ignores cart contents and is checked in `candidates`, so removing its cart
+line cannot bring it back. If a fresh approval still fits the message budget,
+the staged selection is released; the unchanged native `cart_work` removes the
+refused line and stages a valid alternative, which gets its own fresh approval.
+If no approval message remains, the refused stage stays pinned and nothing else
+is staged. S0 records each refusal under `offer_key` as well as its approval
+snapshot. That key leaves out cart counters, so staging an alternative cannot
+make the refused offer look new (a changed request or listing still can);
+`proposals` skips such offers. The paired historical gate found this was
+missing (round 2 below). S0 keeps its existing 13-step recovery. `finish` stops
+before touching the cart when the required approval messages cannot fit. When an
+approved alternative is still blocked by an unresolved retained condition (for
+example a plain-field need for a parent-only property, unresolved under A6), the
+approval is not used and the episode stops with
+`approved_offer_not_certified_under_retained_conditions` and no order.
 
 **S6, wording and diagnostics.**
 - **Money:** S0 `scalar_money_source` and S1 `nominal_money_node` recognise
@@ -123,6 +129,28 @@ still buy one unit. Existing quantity-bearing cart-row checks are kept.
   an actual source path or existing grounded fixed argument (S0 compile; S1
   `configure`, reset per attempt in `execute`). No value is invented; an unbound
   required purchase argument still prevents ordering.
+
+## Round 2: paired historical gate
+
+The paired historical gate (immutable `62b7640` vs committed `1dbe47e`) flagged
+Anthony's published `d05_diagnostics.py` A6 row as unresolved: S0 re-proposed the
+refused `p1` twice and left the shopper's approval of `p2` unused
+(`cart_repair_no_progress`, 23 steps against control's 8). Root cause: S0 keyed
+refusals by `snapshot(lines)`, which includes `cart_revision` and the current
+total, so staging the alternative made the refused offer look new; the
+unresolved plain-field `connectivity` update then blocked every purchase. The
+cart-independent `offer_key` (agent.py:2273), the `refused_offers` set (487), its
+recording on refusal (2353), its use in `proposals` (2131) and the explicit
+`finish` stop (5186) repair it: 11 steps, `p1` proposed once, no order. S1 already
+handled the case (15 steps, one readable confirmation, no order) and is
+unchanged. `tests/test_six_candidate_r15_single_historical_regressions.py`
+(8 cases) rebuilds the row without method patches, with representable-need and
+both-refused controls. Round-2 family gate:
+[source-gate-final-r2.stdout](source-gate-final-r2.stdout) /
+[.json](source-gate-final-r2.json), 51 files, **7165 passed**, 0 failed/error/skip,
+stable inputs. Final S0 bytes: 402632→403697, SHA-256
+`13ac3680eda8c1baca14a4652720c029565ac162b0b46fabae9e3156f027f6b7`; S1 unchanged.
+Paired verification: `../paired/dev-single-r2/`.
 
 ## Native-method delta
 

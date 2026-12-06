@@ -5,7 +5,9 @@ v19/v17; the frozen R15 acceptance fixtures are authenticated; a protected
 native optional-method AST may differ only when `native-method-deltas.json`
 records that exact method with a reason, and its current hash is reported.
 An independently adjudicated frozen-fixture correction is verified as the
-frozen Git witness plus only its transform in `frozen-fixture-transforms.json`.
+frozen Git witness plus only its transform in `frozen-fixture-transforms.json`;
+R15-authored non-frozen tests changed later are verified against
+`post-freeze-test-revisions.json`.
 The public reference checkout has a different owner, so its read-only Git
 calls scope `safe.directory` to that invocation.
 """
@@ -97,6 +99,16 @@ def main():
         else:
             assert path.stat().st_size == row["bytes"] and sha(path.read_bytes()) == row["sha256"], "Frozen acceptance changed: " + row["path"]
     assert corrected <= {row["path"] for row in prospective["fixtures"]}
+    # R15-authored non-frozen test files changed after their first commit must
+    # equal their recorded witness plus only the recorded revisions.
+    revisions = json.loads((HERE / "post-freeze-test-revisions.json").read_text())["revisions"]
+    for name in {row["path"] for row in revisions}:
+        rows = [row for row in revisions if row["path"] == name]
+        assert len({row["witness_commit"] for row in rows}) == 1, name
+        expected = git("show", rows[0]["witness_commit"] + ":" + name).decode()
+        for row in rows:
+            expected = transform(expected, row)
+        assert (ROOT / name).read_text() == expected, "Unrecorded post-freeze test change: " + name
     allowed = ALLOWED | {row["path"] for row in migrations["transforms"]}
     changed = []
     for row in before["original_files"]:
@@ -159,7 +171,8 @@ def main():
     result = {"starting_commit": before["starting_commit"], "head": git("rev-parse", "HEAD").decode().strip(),
               "stage": args.stage, "original_files_checked": len(before["original_files"]),
               "authorized_original_changes": sorted(changed),
-              "adjudicated_frozen_fixture_corrections": sorted(corrected), "model_policy_asts_unchanged": True,
+              "adjudicated_frozen_fixture_corrections": sorted(corrected),
+              "post_freeze_test_revisions": sorted({row["path"] for row in revisions}), "model_policy_asts_unchanged": True,
               "native_policy_asts_unchanged_except_recorded": True, "recorded_native_method_deltas": native_changed,
               "all_six_source_artifact_bytes_equal": args.stage == "final",
               "public_reference_clean_and_pinned": True, "targets": targets}

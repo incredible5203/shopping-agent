@@ -200,3 +200,87 @@ artifact suite in the [R15 remediation record](../../six-candidate-r15-remediati
 - Title-only hidden needs (M-A2) and named-item local decline (M-A4) are
   conditional extensions and were not implemented.
 - Live model accuracy, score and server acceptance are not measured.
+
+## Round 2: historical-release repairs
+
+The paired historical gate (immutable `62b7640` vs `1dbe47e`) exposed five MULTI
+items. Each was reproduced, repaired in both engines in its own design, and
+reconstructed with contrary controls in
+`tests/test_six_candidate_r15_multi_historical_regressions.py` (102 cases; on
+the round-1 sources 64 fail across all five items while every contrary control
+passes).
+
+1. **Whole-cart checkout (R15-introduced regression).** The exact-one cart
+   certificate treated "every" in the checkout sentence as insertion
+   multiplicity. A quantifier over the cart's lines ("every/all/each variant … in
+   the cart") is now whole-cart checkout scope; unit/batch wording, partial or
+   excepted scope, multi-unit adds and adds without an exact-one certificate stay
+   blocked (M0 `agent.py:2246`; M1 `singular_cart_object`, `alternate.py:223`).
+   Anthony `p04` returns to control's orders (C2 `sa+sc`, C5 `sc+sb`); `p03`
+   T5b buys the correct `sa`.
+2. **Non-preferred model (pre-existing wrong order, newly reached).** Before any
+   loss, the retained source-order guard let a different model through while
+   observed BL22B listings were unopened; both engines bought the cheaper V2S.
+   An offer failing the preferred atoms now waits while an observed preferred
+   rival is eligible or unknown; a rival is refuted only by a hard failure,
+   including its own line failing the budget, so R14's strict-budget route stays
+   open (M0 `assess`, `agent.py:3007–3035`; M1 `_unary`, `alternate.py:2320–2350`).
+   Kevin `guard_check` changes 3 episodes per engine from V2S to the red BL22B.
+3. **Loss wording (F1).** The loss-only conditional grammar now accepts actual
+   selected-offer-loss antecedents (`is gone`, `runs out`, `goes out of stock`,
+   `vanishes`, `no longer offered`, `discontinued`, `can't be found`, `In case …`)
+   and pick/select/switch-to, `and`-joined and `a different X, same Y`
+   consequences. `Otherwise …`, `and tell me …` and non-loss antecedents (price
+   change, `gets cheaper`, `find it elsewhere`) still block (M0 `LOSS_*`/
+   `loss_commands`, `agent.py:1631–1677`; M1 `LOSS_TAILS`/`loss_antecedent`/
+   `tier_commands`, `alternate.py:1462–1516`). Kevin `p10` normal mode goes from
+   6/11 to 11/11; `trigger_variants` antecedents from 5–6/14 to 14/14 and
+   consequences from 1/7 to 5/7 (the remaining two are the blocked tails).
+4. **No-fallback hard preferred atoms (Kevin's older M1 loss).** With no fallback
+   at all, a hard equality on the preferred literal now represents that atom, so
+   normal work proceeds and an actual loss still stops (M0 `agent.py:1738`; M1
+   `alternate.py:1594`). `exp5` 0/9→6/9 and `exp5b` 0/9→9/9 `p3-red`; the three
+   remaining `exp5` stops are 8-colour rows whose red listing lies outside top-10
+   search results, which also stop with a fallback in control. M0's no-fallback
+   rows now act (10 calls) but end on a membership question because that harness
+   provides no per-variant witnesses.
+5. **Wesley q12b (M7).** An untyped fallback whose own quote contains a sentence
+   passing the identical complete-loss-branch validation, with tiers encoding it,
+   is accepted as that trigger (M0 `agent.py:2166`; M1 `alternate.py:1897`).
+   `q12b` stockout rows now buy `h2-b` in both engines (4/8 → 8/8).
+
+**Adjudicated test changes (root).** Three existing assertions encoded the
+opposite of these rulings; root recorded each as an exact transform with its Git
+witness, verified by the checkpoint:
+- `test_six_candidate_r14_multi_source_debt::test_omitted_same_model_before_model_change_keeps_actual_branch_order`
+  `[exhaustive=False, stockout=True, compiled_fallback=True]`: no purchase → `h2-b`
+  ([approved-test-transforms.json](../approved-test-transforms.json), kind
+  `contract_ruling`, witness: starting commit);
+- frozen `test_unrepresented_or_contradicted_loss_trigger_keeps_lower_work_blocked[*-untriggered]`:
+  no purchase → `h2-b`, other modes unchanged
+  ([frozen-fixture-transforms.json](../frozen-fixture-transforms.json), kind
+  `contract_ruling`, witness: freeze commit);
+- round-1 boundary `test_exact_one_cart_certificate_boundaries[descs2]`
+  (`Order every item in your cart.` with a singular add): blocked → one-unit order
+  ([post-freeze-test-revisions.json](../post-freeze-test-revisions.json),
+  witness `14962e8`).
+The selected-loss rulings rest on the plan's M3/M7 text and the feedback's
+Wesley q12 decision: the grammar-validated complete selected-loss sentence in the
+fallback's own quote is source authority, distinct from global preferred-tier
+absence; untyped fallbacks without that sentence or tier encoding stay blocked.
+
+**Round-2 family gate** ([round2-gate/](round2-gate/)): 55 files, 7935 collected =
+executed, 7929 passed, 6 failed (exactly the three conflicts above, before root's
+transforms), exact identities, stable inputs. After the transforms, the R14
+source-debt file, frozen acceptance, boundaries and historical regressions pass
+596/596. Final bytes: M0 422361,
+`1f573ff65da4fbbc7b492f10c034cef3ba8324694af132c5f897689e392fadcc`; M1 342341,
+`912acf5f5470f976e25e2091fad8d709724243e9b57001ac383e4ccef89cf707`. No
+native-method or model-policy AST changes. Local M0/M1 structural Jaccard fell to
+0.1278 with 27 identical normalized function pairs
+([static-check-round2.json](static-check-round2.json)). Paired verification:
+`../paired/dev-multi-r2/` (11 drivers, 10 changed, 1 identical).
+
+Finite limits: the loss grammar is finite; branch fields must literally match the
+sentence's coordinates (e.g. `color`, not `options`); the 8-colour `exp5` rows
+stay blocked by top-k coverage in both control and current.

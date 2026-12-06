@@ -230,6 +230,15 @@ def singular_cart_object(add_text,buy_text):
     objects={'variant','product','item','sku'}
     plural={'two','three','four','five','several','multiple','many','unit','units','copies','pieces','each','per','every','all','both','batch','quantity','quantities'}
     add=re.findall(r"[a-z0-9]+",add_text.casefold());buy=re.findall(r"[a-z0-9]+",re.split(r'[.;]',buy_text)[0].casefold())
+    # Whole-cart checkout scope ("every variant currently in the cart") is
+    # the order's cart scope, not an insertion multiplicity: consume it.
+    for i in range(len(buy)):
+        if buy[i] in ('every','all','each'):
+            j=i+1+(buy[i+1:i+3]==['of','the'])*2
+            if j<len(buy) and buy[j].rstrip('s') in objects|{'line'} and 'cart' in buy[j:] and any(x in ('in','from') for x in buy[j:buy.index('cart',j)]):
+                buy[i]='';buy[j]=buy[j].rstrip('s')
+    buy=[x for x in buy if x]
+    if {'except','excluding','some','first','only','partial'}&set(buy) or ('other' in buy and 'than' in buy):return False
     if plural&set(add) or any(x.isdigit() for x in add) or plural&set(buy) or any(x.isdigit() for x in buy):return False
     verbs=[i for i,x in enumerate(add) if x in ('add','put','place','insert')]
     if not verbs:return False
@@ -1450,6 +1459,38 @@ def offer_loss_source(trigger,source):
     return bool(re.fullmatch(condition+r'\s*,?\s*'+consequence+r'[.!]?',phrase,re.I))
 
 
+LOSS_TAILS={tuple(x.split()) for x in (
+    'disappears','disappear','vanishes','vanish','is gone','has gone','goes away','sells out','sell out','is sold out',
+    'runs out','run out','runs out of stock','goes out of stock','go out of stock','is out of stock','becomes out of stock',
+    'is unavailable','becomes unavailable','become unavailable','goes unavailable','is no longer available',
+    'becomes no longer available','is no longer in stock','is no longer offered','is no longer sold','is no longer listed',
+    'is discontinued',"can't be found",'cannot be found',"can't be bought",'cannot be bought','stops being available',
+    'stop being available','stops being sold')}
+
+
+def loss_antecedent(condition):
+    """Token test: a conditional head, an exact/selected offer subject, then one loss tail."""
+    tokens=condition.casefold().replace('’',"'").split()
+    if tokens[:1] in (['if'],['should']):tokens=tokens[1:]
+    elif tokens[:2]==['in','case']:tokens=tokens[2:]
+    else:return False
+    if not (tokens[:2] in (['that','exact'],['this','exact']) or tokens[:1] in (['selected'],['chosen'],['committed']) or tokens[:2] in (['the','selected'],['my','selected'],['the','chosen'],['my','chosen'],['the','committed'])):return False
+    return any(len(tokens)>len(tail)+1 and tuple(tokens[-len(tail):])==tail for tail in LOSS_TAILS)
+
+
+def tier_commands(body):
+    """`;`-separated commands, also split where `and` introduces an alternative verb."""
+    out=[]
+    for command in body.split(';'):
+        words_=command.strip().split(' ')
+        start=0
+        for i,word in enumerate(words_):
+            if word.casefold()=='and' and i+1<len(words_) and words_[i+1].casefold().strip(',') in ('try','use','choose','take','buy','pick','select','switch','go','then'):
+                out.append(' '.join(words_[start:i]).strip(' ,'));start=i+1
+        out.append(' '.join(words_[start:]).strip(' ,'))
+    return [c for c in out if c]
+
+
 def conditional_tier_permission(trigger,fallback,source):
     """Prove preferred-work independence from a retained loss-only permission."""
     quote=trigger.get('quote','');scope=fallback.get('quote','')
@@ -1460,16 +1501,14 @@ def conditional_tier_permission(trigger,fallback,source):
     if quote.rstrip(' .!')!=instruction and quote.rstrip(' .!')!=instruction.split(',',1)[0]:return False
     if ',' not in instruction:return False
     condition,body=instruction.split(',',1)
-    antecedent=re.fullmatch(r'(?:if|should)\s+((?:that|this) exact [\w /-]+|(?:(?:the|my) )?(?:selected|chosen|committed) [\w /-]+)\s+(?:disappears|disappear|sells out|sell out|(?:is|becomes) (?:unavailable|out of stock|no longer available))',condition,re.I)
-    if not antecedent:return False
+    if not loss_antecedent(condition):return False
     # The complete conditional above is a loss-only lower-tier permission.
     # Its preceding source need not use one particular preference verb; all
     # independent mandatory rules still validate in the normal controller.
     alternative_found=False
-    for command in body.split(';'):
-        command=command.strip()
+    for command in tier_commands(body):
         if re.fullmatch(r'keep (?:the |my )?(?:budget|stock)(?: and (?:the )?(?:budget|stock))?(?: requirements?)? (?:firm|unchanged)',command,re.I):continue
-        alternative=re.fullmatch(r'(?:then )?(?:try|use|choose|take|buy) (?:the |an? )?(?:another|different|next|alternative|second|following) ([\w /-]+?)(?: before (?:changing|switching) [\w /-]+)?',command,re.I)
+        alternative=re.fullmatch(r'(?:then )?(?:try|use|choose|take|buy|pick|select|switch to|go with|go for) (?:the |an? )?(?:another|different|next|alternative|second|following|other) ([\w /-]+?)(?:,\s*(?:the\s+)?same\s+[\w /-]+?,?)?(?: before (?:changing|switching) [\w /-]+)?',command,re.I)
         if not alternative or re.search(r'\b(?:and|or|but|not|never|unless|if|must|only|ask|include|deliver|after|before|pay|spend|price|cost|budget)\b',alternative[1],re.I):return False
         alternative_found=True
     return alternative_found
@@ -1484,18 +1523,23 @@ def natural_branch_shift(trigger,fallback,source,rules):
     """
     if not isinstance(trigger,dict) or (trigger.get('kind'),trigger.get('from_tier'),trigger.get('to_tier'))!=('selected_offer_loss',0,1):return None
     sentence=str(trigger.get('quote',''))
-    if not sentence.rstrip().endswith(('.','!')) or not in_source(sentence,source) or source.count(sentence)!=1:return None
+    if not in_source(sentence,source) or source.count(sentence)!=1:return None
     tail=source[source.index(sentence)+len(sentence):]
+    if not sentence.rstrip().endswith(('.','!')):
+        # A quote without its own stop must end exactly at the sentence end.
+        if not re.match(r'\s*[.!?]',tail):return None
+        tail=re.sub(r'^\s*[.!?]','',tail)
     if re.match(r'\s*(?:otherwise|else|if not)\b',tail,re.I):return None
     if not conditional_tier_permission({**trigger,'quote':sentence.rstrip(' .!')},fallback,source):return None
     shifts=[]
-    for command in sentence.rstrip(' .!').split(',',1)[1].split(';'):
-        tokens=command.casefold().split()
+    for command in tier_commands(sentence.rstrip(' .!').split(',',1)[1]):
+        tokens=command.casefold().replace(',',' , ').split()
         if 'same' not in tokens or 'before' not in tokens:continue
         at=next((i for i,x in enumerate(tokens) if x in ('another','different','other')),None)
         if at is None or at+1>=len(tokens):return None
         moved=tokens[at+1];same=tokens.index('same');before=tokens.index('before')
-        if tokens[at+2:same]!=['of','the'] or same+2!=before or before+3!=len(tokens) or tokens[before+1] not in ('changing','switching'):return None
+        between=[x for x in tokens[at+2:same] if x!=',']
+        if between not in (['of','the'],['the'],[]) or [x for x in tokens[same+2:before] if x!=',']!=[] or before+3!=len(tokens) or tokens[before+1] not in ('changing','switching'):return None
         kept=tokens[same+1]
         if tokens[before+2].rstrip('s')!=kept.rstrip('s'):return None
         shifts.append((moved,kept))
@@ -1545,7 +1589,9 @@ def source_order_cells(source,plan,validated_fallbacks=None):
         owned=set(fallback['tiers'][0]['conditions']) if scope in commands and re.search(r'\bbefore\s+(?:changing|switching)\b',scope,re.I) else set()
         for rule in plan.get('predicates',[]):
             value=rule.get('value')
-            if str(rule.get('item'))!=item or rule.get('hard',True) is not False and str(rule.get('key')) not in owned or rule.get('op')!='eq' or not isinstance(value,str) or not value:continue
+            # With no fallback at all, a hard equality on the preferred literal
+            # already represents it; with a fallback only its owned tier-0 atoms.
+            if str(rule.get('item'))!=item or rule.get('hard',True) is not False and str(rule.get('key')) not in owned and fallback is not None or rule.get('op')!='eq' or not isinstance(value,str) or not value:continue
             pattern=r'(?<!\w)'+re.escape(value)+r'(?!\w)'
             if re.search(pattern,rest,re.I):
                 conditions[str(rule['key'])]=deepcopy(rule);rest=re.sub(pattern,' ',rest,flags=re.I)
@@ -1848,6 +1894,15 @@ class FrontierLedger:
                     used.add(key)
             trigger=fallback.get('trigger');unknown=None
             moved=natural_branch_shift(trigger,fallback,self.request,self.rules)
+            if trigger is None and not moved:
+                # The fallback's own quote may carry the complete loss sentence;
+                # it is then validated exactly like a typed trigger.
+                for piece in re.findall(r'[^.!?]+[.!?]?',str(fallback.get('quote',''))):
+                    head=piece.strip().casefold()
+                    if not (head.startswith(('if ','should ','in case '))):continue
+                    typed={'kind':'selected_offer_loss','quote':piece.strip(),'from_tier':0,'to_tier':1}
+                    moved=natural_branch_shift(typed,fallback,self.request,self.rules)
+                    if moved:trigger=typed;break
             if moved:trigger={**deepcopy(trigger),'moved':moved}
             elif not offer_loss_source(trigger,self.request):
                 if not isinstance(trigger,dict) or trigger.get('kind')!='selected_offer_loss' or trigger.get('from_tier')!=0 or trigger.get('to_tier')!=1 or not in_source(trigger.get('quote'),self.request):raise ValueError('selected-offer fallback is not explicitly sourced')
@@ -2274,6 +2329,21 @@ class FrontierLedger:
         if votes[-1]!=1:reasons.append('membership')
         guard=self.source_branch_guards.get(item)
         if guard and self.source_order_loss(item) and any(self.rules.get(name)!=rule or self.predicate(name,offer,True)!=1 for name,rule in guard['conditions'].items()):votes.append(0);reasons.append('omitted ordered alternative remains unresolved')
+        # Before any loss an offer outside the preferred atoms waits while an
+        # observed preferred rival is eligible or unknown ("before changing").
+        if guard and not getattr(self,'_rival_probe',False) and not self.source_order_loss(item):
+            names=[name for name,rule in guard['conditions'].items() if self.rules.get(name)==rule]
+            if names and any(self.predicate(name,offer,True)==-1 for name in names):
+                self._rival_probe=True
+                try:
+                    for other_key,other in self.offers.items():
+                        if other_key==key or other['parent'] or self.members.get((item,other_key,other['stamp'])) is False:continue
+                        if any(self.predicate(name,other,True)==-1 for name in names) or self._unary(item,other_key)[0]==-1:continue
+                        # Listed unit price x quantity is a floor on its payable: over budget refutes it.
+                        floor=other['price']*self.items[item]['quantity'] if other['price'] is not None else None
+                        if floor is not None and self.budget and words(other['currency'] or '')==words(self.budget['unit']) and (floor>dec(self.budget['value']) or self.budget.get('strict') and floor==dec(self.budget['value'])):continue
+                        votes.append(0);reasons.append('observed preferred source alternative still possible');break
+                finally:self._rival_probe=False
         for name,rule in self.rules.items():
             if str(rule['item'])==item and name not in self.owned[item] and rule.get('hard',True) and not rule.get('retired'):
                 verdict=self.predicate(name,offer);votes.append(verdict)

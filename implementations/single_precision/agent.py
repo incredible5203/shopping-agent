@@ -482,6 +482,9 @@ class VerificationFSM:
         self.failed_reads = set()
         self.disabled_tools = set()
         self.refused = set()
+        # Refused exact offers keyed without cart mutation counters: staging
+        # an alternative must not make the refused offer look new again.
+        self.refused_offers = set()
         self.duty_attempts = Counter()
         self.reinterpret = set()
         self.semantic_witness_cache = set()
@@ -2125,7 +2128,7 @@ class VerificationFSM:
                 lines = [(item, listing, item["quantity"]) for item, listing in zip(active, combination)]
                 if self.payable_dead_ends and self.payable_scope_key(lines) in self.payable_dead_ends:
                     continue
-                if self.snapshot(lines) in self.refused or self.selection_failure_context(exact_scope((p.identifier, p.sku, q) for _,p,q in lines)) in self.refused_selections:
+                if self.snapshot(lines) in self.refused or self.offer_key(lines) in self.refused_offers or self.selection_failure_context(exact_scope((p.identifier, p.sku, q) for _,p,q in lines)) in self.refused_selections:
                     continue
                 if any(value != "pass" for value in self.relation_checks(lines).values()):
                     continue
@@ -2267,6 +2270,15 @@ class VerificationFSM:
                     return False
         return True
 
+    def offer_key(self, lines):
+        """The exact proposal the shopper judged: request, offers, quantities.
+
+        Unlike the approval snapshot it ignores cart revision, so a refusal
+        survives cart work for an alternative. A changed request or listing
+        revision is a new proposal and may be judged afresh.
+        """
+        return fingerprint((self.request_revision, [(item["id"], listing.key, quantity, listing.revision) for item, listing, quantity in lines]))
+
     def snapshot(self, lines):
         return fingerprint((self.request_revision, [(item["id"], listing.key, quantity, listing.revision) for item, listing, quantity in lines], self.total(lines), self.cart_revision))
 
@@ -2338,6 +2350,7 @@ class VerificationFSM:
                 if not confirmed or before != (self.snapshot(lines) if lines else None):
                     if confirmed is False and duty.get("approval") and lines:
                         self.refused.add(before)
+                        self.refused_offers.add(self.offer_key(lines))
                     return False
                 for item, listing in joint:
                     self.members[self.member_key(item, listing)] = True
@@ -5167,7 +5180,11 @@ class VerificationFSM:
                 self.finish_observation_attempts.add(attempt)
                 if not self.refresh_selected(lines): return False
                 lines = [(item, self.listings.get(row.key, row), quantity) for item, row, quantity in lines]
-            if self.pending_blocks(lines): return False
+            if self.pending_blocks(lines):
+                # Consent cannot certify an offer under an unresolved retained
+                # condition; the approval stays unused and no order is placed.
+                self.emit("blocked", reason="approved_offer_not_certified_under_retained_conditions")
+                return False
         # The final read follows every approval/message, and real changes
         # invalidate the exact offer/cost snapshot rather than approving again
         # against a stale object. The next iteration selects/requotes/reapproves.

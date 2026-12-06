@@ -1,0 +1,175 @@
+"""Seal or verify final R15 delivery records after every mandatory gate passes.
+
+Adapted from R14. Additional R15 roles: the paired native behavioral gate over
+the source selection plus assessment replays (`paired`), and the paired
+historical driver corpus (`historical`), both comparing immutable 62b7640
+controls with the final committed sources. Every adjudication-required record
+must carry an independent verdict; no genuine lost completion, wrong order or
+unresolved verdict may remain.
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+OUTPUT = HERE / "records-manifest.json"
+CONTROL = "62b7640d37e4e0712596035dacef3b8df05b1d28"
+SOURCES = [f"implementations/{family}/{name}" for family in ("single_precision", "multi_optimizer", "mixed_adaptive")
+           for name in ("agent.py", "alternate.py")]
+BLOCKING = {"genuine_lost_completion", "wrong_order", "unresolved"}
+
+
+def git(*args):
+    return subprocess.check_output(["git", "-C", str(ROOT), *args])
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def raw(path):
+    """Return uncompressed bytes of a raw paired record (stored plain or as deterministic gzip)."""
+    if path.exists():
+        return path.read_bytes()
+    return gzip.decompress(path.with_name(path.name + ".gz").read_bytes())
+
+
+def check_trees(manifest):
+    """Control must be 62b7640 and current must be a commit whose six sources equal the final bytes."""
+    final = {name: sha((ROOT / name).read_bytes()) for name in SOURCES}
+    assert manifest["control_commit"] == CONTROL, "Control tree is not 62b7640"
+    origin = manifest["current_sources_from"]
+    assert origin.startswith("git objects at "), "Current tree was not bound to committed sources"
+    commit = origin.rsplit(" ", 1)[1]
+    assert {name: sha(git("show", commit + ":" + name)) for name in SOURCES} == final, "Current tree is not the final sources"
+    if "trees" in manifest:
+        assert {k: v["sha256"] for k, v in manifest["trees"]["current"]["sources"].items()} == final
+
+
+def check_adjudication(name, flagged):
+    record = json.loads((HERE / "adjudication" / name).read_text())
+    # Paired test/replay verdicts are per (node, episode index); historical
+    # verdicts are per invocation key with episode index -1.
+    verdicts = {(row["node"], row.get("episode_index", -1)): row["verdict"] for row in record["records"]}
+    assert set(verdicts) == flagged, ("Adjudication coverage mismatch", name, len(verdicts), len(flagged))
+    assert not BLOCKING & set(verdicts.values()), ("Blocking verdict remains", name)
+    return len(verdicts)
+
+
+def validate():
+    initial = json.loads((HERE / "before.json").read_text())
+    authority = json.loads((HERE / "delivery-gates.json").read_text())
+    comparison_path = (HERE / authority.pop("matrix_comparison")).resolve()
+    assert comparison_path.is_relative_to(HERE)
+    required = {"source", "artifact-suite", "delivery", "structure", "history", "build", "matrix",
+                "paired", "historical", "archive"}
+    assert set(authority) == required
+    checks = {}
+    for role, name in authority.items():
+        record = json.loads((HERE / name).read_text())
+        assert record["returncode"] == 0 and record["before"] == record["after"], role
+        for relative, digest in record["before"].items():
+            path = ROOT / relative
+            # Source acceptance precedes artifact generation; generated
+            # candidates may differ from that gate, nothing else may.
+            if role == "source" and path.parent.parent == ROOT / "miners":
+                continue
+            assert sha(path.read_bytes()) == digest, (role, relative)
+        log = HERE / (Path(name).stem + ".log")
+        assert sha(log.read_bytes()) == record["stdout_sha256"], role
+        checks[role] = record
+    assert checks["source"]["environment"]["ORO_PARITY_ARTIFACTS"] == "0"
+    assert checks["artifact-suite"]["environment"]["ORO_PARITY_ARTIFACTS"] == "1"
+    prospective = json.loads((HERE / "preimplementation-acceptance.json").read_text())
+    for role, minimum in (("source", 9016), ("artifact-suite", 16596 + prospective["total_collected_cases"])):
+        folder = (ROOT / checks[role]["command"][-1]).resolve()
+        assert folder.is_relative_to(HERE)
+        suite = json.loads((folder / "suite.json").read_text())
+        assert suite["file_disjoint"] and suite["exact_node_union"] and suite["exact_executed_node_identities"], role
+        assert suite["counts"]["executed"] >= minimum, role
+        assert all(suite["counts"][key] == 0 for key in ("failures", "errors", "skipped")), role
+    comparison = json.loads(comparison_path.read_text())
+    assert len(comparison["cells"]) == 36
+    control = json.loads((HERE / "control-matrix.json").read_text())
+    old = ROOT / control["path"]
+    assert sha(old.read_bytes()) == control["sha256"]
+    matrix_path = (ROOT / checks["matrix"]["command"][-1]).resolve()
+    assert matrix_path.is_relative_to(HERE)
+    current = json.loads(matrix_path.read_text())
+    assert len(current["results"]) == 576
+    assert current["source_sha256"] == control["adapter_sha256"]
+    assert [(ROOT / row["path"]).resolve() for row in comparison["inputs"]] == [old.resolve(), matrix_path]
+    assert [row["sha256"] for row in comparison["inputs"]] == [sha(path.read_bytes()) for path in (old, matrix_path)]
+    # Paired source-selection and replay behavioral gate.
+    paired = (ROOT / checks["paired"]["command"][2]).resolve()
+    assert paired.is_relative_to(HERE / "paired")
+    check_trees(json.loads((paired / "manifest.json").read_text()))
+    result = json.loads((paired / "comparison.json").read_text())
+    summary = result["summary"]
+    assert not summary["record_errors"]
+    assert summary["test_outcomes"]["current"]["failed"] == summary["test_outcomes"]["current"]["error"] == 0
+    assert summary["test_outcomes"]["current"]["passed"] >= 9016
+    flagged = {(node, row["index"]) for node, value in result["changed"].items()
+               for row in value.get("episodes", []) if row["adjudication_required"]}
+    paired_verdicts = check_adjudication(paired.name + ".json", flagged)
+    # Paired historical driver corpus.
+    historical = (ROOT / checks["historical"]["command"][2]).resolve()
+    assert historical.is_relative_to(HERE / "paired")
+    check_trees(json.loads((historical / "manifest.json").read_text()))
+    replay = json.loads((historical / "comparison.json").read_text())
+    assert replay["complete_inventory_attempted"]
+    assert all(replay["sources_stable"].values())
+    flagged = {(row["key"], -1) for row in replay["records"] if row["adjudication_required"]}
+    historical_verdicts = check_adjudication(historical.name + ".json", flagged)
+    archive = json.loads((HERE / "archive-verification.json").read_text())
+    assert archive["source_executed"] is False
+    subprocess.check_call(["python3", str(HERE / "checkpoint.py"), "final"], cwd=ROOT, stdout=subprocess.DEVNULL)
+    return {"paired_adjudicated_episodes": paired_verdicts, "historical_adjudicated_records": historical_verdicts}
+
+
+def files():
+    old = {row["path"]: row["git_blob"] for row in json.loads((HERE / "before.json").read_text())["original_files"]}
+    names = set(git("ls-files", "-z").decode().split("\0"))
+    names.update(git("ls-files", "--others", "--exclude-standard", "-z").decode().split("\0"))
+    result = []
+    for name in sorted(names - {"", str(OUTPUT.relative_to(ROOT))}):
+        data = (ROOT / name).read_bytes()
+        blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+        if name not in old or blob != old[name]:
+            result.append({"path": name, "bytes": len(data), "sha256": sha(data)})
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--verify-only", action="store_true")
+    parser.add_argument("--committed", action="store_true")
+    args = parser.parse_args()
+    counts = validate()
+    rows = files()
+    if args.verify_only:
+        record = json.loads(OUTPUT.read_text())
+        assert record["files"] == rows, "New or changed records after final seal"
+    else:
+        record = {"starting_commit": json.loads((HERE / "before.json").read_text())["starting_commit"],
+                  "build_input_commit": json.loads((ROOT / "miners/six-candidates.json").read_text())["source_commit"],
+                  "scope": "All new tracked/unignored task files and authorized changed originals. Git binds this manifest itself.",
+                  "files": rows}
+        with OUTPUT.open("x") as handle:
+            json.dump(record, handle, indent=2)
+            handle.write("\n")
+    if args.committed:
+        for row in rows + [{"path": str(OUTPUT.relative_to(ROOT))}]:
+            assert git("show", "HEAD:" + row["path"]) == (ROOT / row["path"]).read_bytes(), row["path"]
+        assert not git("status", "--porcelain").strip(), "Working tree is not clean"
+    print(json.dumps({"records_checked": len(rows), "committed": args.committed, "six_candidates": True, **counts}))
+
+
+if __name__ == "__main__":
+    main()

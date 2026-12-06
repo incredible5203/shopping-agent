@@ -1,0 +1,12 @@
+{
+  "scope": "Exact changes to R15-authored, non-frozen test files after their first commit, each against its Git witness commit. Verified by checkpoint.py; R15 frozen fixtures and original files are covered by their own records.",
+  "revisions": [
+    {
+      "path": "tests/test_six_candidate_r15_multi_boundaries.py",
+      "witness_commit": "14962e8c",
+      "old": "    ({'add_to_cart': 'Add a product to the cart.', 'place_test_order': 'Order every item in your cart. Ends the session.'}, False),",
+      "new": "    ({'add_to_cart': 'Add a product to the cart.', 'place_test_order': 'Order every item in your cart. Ends the session.'}, True),",
+      "reason": "Round-2 item-1 ruling, restoring the 62b7640 whole-cart completions the paired historical gate found lost (Anthony p03 T5b, p04 C2/C5). A quantifier over the cart's lines in the checkout ('every item in your cart') is whole-cart checkout scope, a different proposition from the add tool's insertion multiplicity; with a validated exact-one add the order is one unit, and the test still asserts quantity 1 for every line. Plural/batch/repeat adds, partial or excepted scope and unknown quantity stay blocked."
+    }
+  ]
+}

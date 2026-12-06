@@ -1,0 +1,96 @@
+........................................................................ [ 12%]
+........................................................................ [ 24%]
+........................................................................ [ 36%]
+........................................................................ [ 49%]
+........................................................................ [ 61%]
+........................................................................ [ 73%]
+........................................................................ [ 86%]
+........................................................................ [ 98%]
+.EEE...E.                                                                [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-True-True] _
+
+request = <SubRequest 'candidate' for <Function test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-True-True]>>
+
+    @pytest.fixture(params=["active_v2", "preserved_round3"])
+    def candidate(request):
+        family = "mixed_adaptive"
+        if request.param == "preserved_round3":
+            control = build.preserved_control(family)
+            path = PRIVATE / next(row["path"] for row in control["files"] if row["original_path"].endswith("/agent.py"))
+        else:
+            path = PRIVATE / "miners" / build.FAMILIES[family]["directory"] / "agent.py"
+>           assert path.read_bytes() == build.bundle(family), "Rebuild candidates before testing delivery"
+E           AssertionError: Rebuild candidates before testing delivery
+E           assert b'"""Private ...ILD_FAMILY)\n' == b'"""Private ...ILD_FAMILY)\n'
+E             
+E             At index 453962 diff: b'r' != b'('
+E             Use -v to get more diff
+
+tests/test_wesley_delivery.py:26: AssertionError
+_ ERROR at setup of test_generated_candidate_preserves_membership_stock_and_budget[active_v2-110-True-False] _
+
+request = <SubRequest 'candidate' for <Function test_generated_candidate_preserves_membership_stock_and_budget[active_v2-110-True-False]>>
+
+    @pytest.fixture(params=["active_v2", "preserved_round3"])
+    def candidate(request):
+        family = "mixed_adaptive"
+        if request.param == "preserved_round3":
+            control = build.preserved_control(family)
+            path = PRIVATE / next(row["path"] for row in control["files"] if row["original_path"].endswith("/agent.py"))
+        else:
+            path = PRIVATE / "miners" / build.FAMILIES[family]["directory"] / "agent.py"
+>           assert path.read_bytes() == build.bundle(family), "Rebuild candidates before testing delivery"
+E           AssertionError: Rebuild candidates before testing delivery
+E           assert b'"""Private ...ILD_FAMILY)\n' == b'"""Private ...ILD_FAMILY)\n'
+E             
+E             At index 453962 diff: b'r' != b'('
+E             Use -v to get more diff
+
+tests/test_wesley_delivery.py:26: AssertionError
+_ ERROR at setup of test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-None-False] _
+
+request = <SubRequest 'candidate' for <Function test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-None-False]>>
+
+    @pytest.fixture(params=["active_v2", "preserved_round3"])
+    def candidate(request):
+        family = "mixed_adaptive"
+        if request.param == "preserved_round3":
+            control = build.preserved_control(family)
+            path = PRIVATE / next(row["path"] for row in control["files"] if row["original_path"].endswith("/agent.py"))
+        else:
+            path = PRIVATE / "miners" / build.FAMILIES[family]["directory"] / "agent.py"
+>           assert path.read_bytes() == build.bundle(family), "Rebuild candidates before testing delivery"
+E           AssertionError: Rebuild candidates before testing delivery
+E           assert b'"""Private ...ILD_FAMILY)\n' == b'"""Private ...ILD_FAMILY)\n'
+E             
+E             At index 453962 diff: b'r' != b'('
+E             Use -v to get more diff
+
+tests/test_wesley_delivery.py:26: AssertionError
+_ ERROR at setup of test_generated_candidate_rejects_unresolved_actual_store_change[active_v2] _
+
+request = <SubRequest 'candidate' for <Function test_generated_candidate_rejects_unresolved_actual_store_change[active_v2]>>
+
+    @pytest.fixture(params=["active_v2", "preserved_round3"])
+    def candidate(request):
+        family = "mixed_adaptive"
+        if request.param == "preserved_round3":
+            control = build.preserved_control(family)
+            path = PRIVATE / next(row["path"] for row in control["files"] if row["original_path"].endswith("/agent.py"))
+        else:
+            path = PRIVATE / "miners" / build.FAMILIES[family]["directory"] / "agent.py"
+>           assert path.read_bytes() == build.bundle(family), "Rebuild candidates before testing delivery"
+E           AssertionError: Rebuild candidates before testing delivery
+E           assert b'"""Private ...ILD_FAMILY)\n' == b'"""Private ...ILD_FAMILY)\n'
+E             
+E             At index 453962 diff: b'r' != b'('
+E             Use -v to get more diff
+
+tests/test_wesley_delivery.py:26: AssertionError
+=========================== short test summary info ============================
+ERROR tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-True-True]
+ERROR tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-110-True-False]
+ERROR tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-None-False]
+ERROR tests/test_wesley_delivery.py::test_generated_candidate_rejects_unresolved_actual_store_change[active_v2]
+581 passed, 4 errors in 103.30s (0:01:43)
