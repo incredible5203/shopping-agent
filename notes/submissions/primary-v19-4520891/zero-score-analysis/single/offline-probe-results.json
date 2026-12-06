@@ -1,0 +1,42 @@
+{
+  "artifact_commit": "452089163f19fa14ab5908fdff54bccdbc550e28",
+  "artifact_path": "miners/01_single_precision/agent.py",
+  "artifact_sha256": "05d0da80be7d67033d30c30a3202892c755c4b1fdcd7cf53f0aa818a7bcea3b5",
+  "network_calls": 0,
+  "paid_inference_calls": 0,
+  "actual_observation_episode": "08713c8c-3761-4894-8fd8-f390eb8925d0",
+  "source_policy_schema": "unavailable; synthetic wrapper is not a live contract witness",
+  "compile_case": {
+    "provider_answers": "synthetic complete:false",
+    "model_calls": 2,
+    "environment_steps": 0,
+    "returned_dialogue": [],
+    "last_event": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 0,
+      "stage": "compile",
+      "outcome": "unresolved",
+      "reason": "request_compilation_failed",
+      "calls": 2
+    }
+  },
+  "observation_cases": [
+    {
+      "case": "synthetic_missing_model_record_bindings",
+      "discovered_count": 0,
+      "discovered_ids": []
+    },
+    {
+      "case": "synthetic_grounded_actual_record_bindings",
+      "discovered_count": 4,
+      "discovered_ids": [
+        "p-115ec17d0fa9",
+        "p-70fe9e550b26",
+        "p-749e25fece7c",
+        "p-f19f3add8927"
+      ]
+    }
+  ],
+  "causal_limit": "Shows reachable failure boundaries, not which missing private model outputs caused the live stops."
+}

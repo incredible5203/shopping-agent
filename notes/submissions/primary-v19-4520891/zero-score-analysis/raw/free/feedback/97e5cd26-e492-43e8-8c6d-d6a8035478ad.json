@@ -1,0 +1,145 @@
+{
+  "observed_at": "2026-12-06T19:14:21.191615+00:00",
+  "method": "GET",
+  "path": "/v1/public/episode-results/97e5cd26-e492-43e8-8c6d-d6a8035478ad/feedback",
+  "http_status": 200,
+  "response": {
+    "schema_version": "oro.episode_feedback.v1",
+    "episode_result_id": "97e5cd26-e492-43e8-8c6d-d6a8035478ad",
+    "task_id": "t-38edeb49f9",
+    "query": null,
+    "family": "world",
+    "phase": "QUALIFYING",
+    "outcome": "completed",
+    "passed": false,
+    "paid_reward": 0.0,
+    "step_count": 2,
+    "tool_call_count": 2,
+    "search_call_count": 0,
+    "termination_code": "no_final_order",
+    "interaction": [
+      {
+        "step_index": 1,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "1",
+            "tool_name": "find_goods",
+            "args": {
+              "free_search_for": "dining room sets"
+            },
+            "observation": {
+              "count_count": 377,
+              "further": "vuvepa4",
+              "listings_set": [
+                {
+                  "about_text": "",
+                  "aisle_name": "Dining Room Sets",
+                  "brand": "Qidor",
+                  "id": "p-66c7273dde6a",
+                  "name": "Qidor  Nordic minimalist business negotiation table shop reception office leisure table and chair reception table and chair combination family dining table and chair combination business negotiation table + four stools",
+                  "price": 2,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "",
+                  "aisle_name": "Dining Room Sets",
+                  "brand": "Qidor",
+                  "id": "p-6ab4be5c1b0b",
+                  "name": "Qidor  Nordic minimalist business negotiation table shop reception office leisure table and chair reception table and chair combination family dining table and chair combination business negotiation table + four stools",
+                  "price": 2,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "",
+                  "aisle_name": "Dining Room Sets",
+                  "brand": "Qidor",
+                  "id": "p-7228321fd1f1",
+                  "name": "Qidor  Nordic minimalist business negotiation table shop reception office leisure table and chair reception table and chair combination family dining table and chair combination business negotiation table + four stools",
+                  "price": 2,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "",
+                  "aisle_name": "Dining Room Sets",
+                  "brand": "Qidor",
+                  "id": "p-9669d2ceec5b",
+                  "name": "Qidor  Nordic minimalist business negotiation table shop reception office leisure table and chair reception table and chair combination family dining table and chair combination business negotiation table + four stools",
+                  "price": 2,
+                  "stock_ok": true
+                }
+              ]
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 2,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "2",
+            "tool_name": "find_goods",
+            "args": {
+              "free_search_for": "dining room set"
+            },
+            "observation": {
+              "count_count": 377,
+              "further": "vuvepa4",
+              "listings_set": [
+                {
+                  "about_text": "",
+                  "aisle_name": "Dining Room Sets",
+                  "brand": "Qidor",
+                  "id": "p-66c7273dde6a",
+                  "name": "Qidor  Nordic minimalist business negotiation table shop reception office leisure table and chair reception table and chair combination family dining table and chair combination business negotiation table + four stools",
+                  "price": 2,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "",
+                  "aisle_name": "Dining Room Sets",
+                  "brand": "Qidor",
+                  "id": "p-6ab4be5c1b0b",
+                  "name": "Qidor  Nordic minimalist business negotiation table shop reception office leisure table and chair reception table and chair combination family dining table and chair combination business negotiation table + four stools",
+                  "price": 2,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "",
+                  "aisle_name": "Dining Room Sets",
+                  "brand": "Qidor",
+                  "id": "p-7228321fd1f1",
+                  "name": "Qidor  Nordic minimalist business negotiation table shop reception office leisure table and chair reception table and chair combination family dining table and chair combination business negotiation table + four stools",
+                  "price": 2,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "",
+                  "aisle_name": "Dining Room Sets",
+                  "brand": "Qidor",
+                  "id": "p-9669d2ceec5b",
+                  "name": "Qidor  Nordic minimalist business negotiation table shop reception office leisure table and chair reception table and chair combination family dining table and chair combination business negotiation table + four stools",
+                  "price": 2,
+                  "stock_ok": true
+                }
+              ]
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      }
+    ],
+    "observable_issues": [],
+    "diagnostics_state": "available",
+    "failure_category": "did_not_finish",
+    "end_reason": "agent_stopped"
+  }
+}

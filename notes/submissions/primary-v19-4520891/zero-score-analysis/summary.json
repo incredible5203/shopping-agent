@@ -1,0 +1,191 @@
+{
+  "submitted_build_commit": "452089163f19fa14ab5908fdff54bccdbc550e28",
+  "agents": {
+    "free": {
+      "artifact": "miners/01_single_precision/agent.py",
+      "artifact_bytes": 402632,
+      "artifact_sha256": "05d0da80be7d67033d30c30a3202892c755c4b1fdcd7cf53f0aa818a7bcea3b5",
+      "distinct_tasks": 30,
+      "validator_runs": 2,
+      "episode_observations": 60,
+      "failure_categories": {
+        "did_not_finish": 60
+      },
+      "end_reasons": {
+        "agent_stopped": 60
+      },
+      "zero_step_episodes": 58,
+      "actual_tool_calls": {
+        "find_goods": 3
+      },
+      "inference_total": 127,
+      "inference_failure_count": 0,
+      "inference_cost_usd": 1.7758690999999995
+    },
+    "win": {
+      "artifact": "miners/02_multi_optimizer/agent.py",
+      "artifact_bytes": 418296,
+      "artifact_sha256": "b84e1d7dc3e2613e4ce1ea392cf147c0aa4d0478d93f539e2178e80989419abc",
+      "distinct_tasks": 30,
+      "validator_runs": 2,
+      "episode_observations": 60,
+      "failure_categories": {
+        "did_not_finish": 60
+      },
+      "end_reasons": {
+        "agent_stopped": 60
+      },
+      "zero_step_episodes": 58,
+      "actual_tool_calls": {
+        "find_goods": 6
+      },
+      "inference_total": 120,
+      "inference_failure_count": 0,
+      "inference_cost_usd": 0.10026080999999999
+    },
+    "mind": {
+      "artifact": "miners/03_mixed_adaptive/agent.py",
+      "artifact_bytes": 562631,
+      "artifact_sha256": "d8087fdaff96f9fc23d2fde31adf13d05ca0db416edbb9fad4020d7383f3ccf7",
+      "distinct_tasks": 30,
+      "validator_runs": 2,
+      "episode_observations": 60,
+      "failure_categories": {
+        "did_not_finish": 60
+      },
+      "end_reasons": {
+        "budget_exhausted": 60
+      },
+      "zero_step_episodes": 34,
+      "actual_tool_calls": {
+        "find_goods": 88,
+        "detail_product": 94,
+        "contact_customer": 15,
+        "trolley_contents": 3
+      },
+      "inference_total": 363,
+      "inference_failure_count": 20,
+      "inference_cost_usd": 4.198788025
+    }
+  },
+  "runs": [
+    {
+      "agent": "free",
+      "eval_run_id": "06b15a8f-1063-7304-8000-687d3d2f7aee",
+      "phase": "QUALIFYING",
+      "status": "SUCCESS",
+      "is_included": true,
+      "score": 0.0,
+      "inference_total": 64,
+      "inference_failure_count": 0,
+      "exit_code": 0,
+      "duration_seconds": 28.7,
+      "inference_cost_usd": 0.8867554000000001,
+      "miner_inference_key_exhausted": false,
+      "episodes": 30,
+      "zero_step_episodes": 29,
+      "environment_calls": 2,
+      "passed": 0
+    },
+    {
+      "agent": "free",
+      "eval_run_id": "06b15a8e-5193-7019-8000-14e452af01dc",
+      "phase": "QUALIFYING",
+      "status": "SUCCESS",
+      "is_included": true,
+      "score": 0.0,
+      "inference_total": 63,
+      "inference_failure_count": 0,
+      "exit_code": 0,
+      "duration_seconds": 28.5,
+      "inference_cost_usd": 0.8891136999999996,
+      "miner_inference_key_exhausted": false,
+      "episodes": 30,
+      "zero_step_episodes": 29,
+      "environment_calls": 1,
+      "passed": 0
+    },
+    {
+      "agent": "win",
+      "eval_run_id": "06b15a90-ca2e-7609-8000-edf34a5b9e20",
+      "phase": "QUALIFYING",
+      "status": "SUCCESS",
+      "is_included": true,
+      "score": 0.0,
+      "inference_total": 60,
+      "inference_failure_count": 0,
+      "exit_code": 0,
+      "duration_seconds": 16.0,
+      "inference_cost_usd": 0.04674139,
+      "miner_inference_key_exhausted": false,
+      "episodes": 30,
+      "zero_step_episodes": 30,
+      "environment_calls": 0,
+      "passed": 0
+    },
+    {
+      "agent": "win",
+      "eval_run_id": "06b15a8f-853a-7731-8000-97bee55e4204",
+      "phase": "QUALIFYING",
+      "status": "SUCCESS",
+      "is_included": true,
+      "score": 0.0,
+      "inference_total": 60,
+      "inference_failure_count": 0,
+      "exit_code": 0,
+      "duration_seconds": 17.0,
+      "inference_cost_usd": 0.05351941999999999,
+      "miner_inference_key_exhausted": false,
+      "episodes": 30,
+      "zero_step_episodes": 28,
+      "environment_calls": 6,
+      "passed": 0
+    },
+    {
+      "agent": "mind",
+      "eval_run_id": "06b15a91-c307-74b6-8000-6434c459daf7",
+      "phase": "QUALIFYING",
+      "status": "SUCCESS",
+      "is_included": true,
+      "score": 0.0,
+      "inference_total": 191,
+      "inference_failure_count": 16,
+      "exit_code": -1,
+      "duration_seconds": 66.3,
+      "inference_cost_usd": 2.0850983000000003,
+      "miner_inference_key_exhausted": true,
+      "episodes": 30,
+      "zero_step_episodes": 16,
+      "environment_calls": 117,
+      "passed": 0
+    },
+    {
+      "agent": "mind",
+      "eval_run_id": "06b15a91-693e-7e6a-8000-ebd123007ed5",
+      "phase": "QUALIFYING",
+      "status": "SUCCESS",
+      "is_included": true,
+      "score": 0.0,
+      "inference_total": 172,
+      "inference_failure_count": 4,
+      "exit_code": -1,
+      "duration_seconds": 65.7,
+      "inference_cost_usd": 2.1136897249999995,
+      "miner_inference_key_exhausted": true,
+      "episodes": 30,
+      "zero_step_episodes": 18,
+      "environment_calls": 83,
+      "passed": 0
+    }
+  ],
+  "totals": {
+    "episode_observations": 180,
+    "distinct_task_ids": 30,
+    "passed": 0,
+    "zero_step_episodes": 150,
+    "environment_calls": 209,
+    "inference_total": 610,
+    "inference_failure_count": 20,
+    "inference_cost_usd": 6.074917934999999
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "observed_at": "2026-12-06T19:14:22.806557+00:00",
+  "method": "GET",
+  "path": "/v1/public/episode-results/2e248797-b7fd-41e1-8fee-d0558433ffe8/feedback",
+  "http_status": 200,
+  "response": {
+    "schema_version": "oro.episode_feedback.v1",
+    "episode_result_id": "2e248797-b7fd-41e1-8fee-d0558433ffe8",
+    "task_id": "t-19e695ad40",
+    "query": null,
+    "family": "world",
+    "phase": "QUALIFYING",
+    "outcome": "completed",
+    "passed": false,
+    "paid_reward": 0.0,
+    "step_count": 3,
+    "tool_call_count": 3,
+    "search_call_count": 0,
+    "termination_code": "no_final_order",
+    "interaction": [
+      {
+        "step_index": 1,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "1",
+            "tool_name": "trolley_contents",
+            "args": {},
+            "observation": {
+              "grand_total_cost": 0,
+              "lines_lines": []
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 2,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "2",
+            "tool_name": "find_goods",
+            "args": {
+              "free_search_for": "multipack sharing bags plastic bottle office kitchen"
+            },
+            "observation": {
+              "count_count": 0,
+              "further": null,
+              "listings_set": []
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 3,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "3",
+            "tool_name": "find_goods",
+            "args": {
+              "free_search_for": "multipack sharing bag plastic bottle"
+            },
+            "observation": {
+              "count_count": 8,
+              "further": "vuvepa4",
+              "listings_set": [
+                {
+                  "about_text": "",
+                  "aisle_name": "Multipacks & Sharing Bags",
+                  "brand": null,
+                  "id": "p-5d7517db27da",
+                  "name": "LITTLE SHEPHERD QUALITY CHOCO FLAKES",
+                  "price": 143,
+                  "stock_ok": false
+                },
+                {
+                  "about_text": "â¨ KONU Mini Krunch Premium Chocolate [200mL] â¨\n\n\n    \n\nPerfect for on-the go breakfast ð¾ or snack. \n\nReady to eat! You can also add milk for a leveled-up cereal experience!\n\nNot too sweet!\n\n\n    \n\nWith Free Spoon!\n\n\n    \n\nFlavors:\n\nâï¸ Choco Crunch: Chocolate Cereal with Chocolate Glaze\n\nâï¸ Rainbow Crunch: Rainbow Cereal with Milky White Chocolate Glaze\n\n\n    \n\nðð¢ð¯ðµ ðªðµ? \n    ðð¦ðµ ðªðµ ð¯ð°ð¸ ð¦\n\n\n    \n\nââââââââââââââââââââââââ-\n\n\n    \n\nðALL ITEMS ARE ON HAND EXCEPT THOSE TAGGED PRE-ORDER\n\nð",
+                  "aisle_name": "Multipacks & Sharing Bags",
+                  "brand": null,
+                  "id": "p-901670ed2707",
+                  "name": "KONU Mini Krunch Premium Chocolate",
+                  "price": 159,
+                  "stock_ok": false
+                },
+                {
+                  "about_text": "â¨ KONU Mini Krunch Premium Chocolate [200mL] â¨\n\n\n    \n\nPerfect for on-the go breakfast ð¾ or snack. \n\nReady to eat! You can also add milk for a leveled-up cereal experience!\n\nNot too sweet!\n\n\n    \n\nWith Free Spoon!\n\n\n    \n\nFlavors:\n\nâï¸ Choco Crunch: Chocolate Cereal with Chocolate Glaze\n\nâï¸ Rainbow Crunch: Rainbow Cereal with Milky White Chocolate Glaze\n\n\n    \n\nðð¢ð¯ðµ ðªðµ? \n    ðð¦ðµ ðªðµ ð¯ð°ð¸ ð¦\n\n\n    \n\nââââââââââââââââââââââââ-\n\n\n    \n\nðALL ITEMS ARE ON HAND EXCEPT THOSE TAGGED PRE-ORDER\n\nð",
+                  "aisle_name": "Multipacks & Sharing Bags",
+                  "brand": null,
+                  "id": "p-cc09b6a4e65f",
+                  "name": "KONU Mini Krunch Premium Chocolate",
+                  "price": 159,
+                  "stock_ok": false
+                },
+                {
+                  "about_text": "",
+                  "aisle_name": "Multipacks & Sharing Bags",
+                  "brand": null,
+                  "id": "p-dabe53907888",
+                  "name": "Snack zone chocolate Colored ball bottle 120pcs",
+                  "price": 188,
+                  "stock_ok": false
+                }
+              ]
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      }
+    ],
+    "observable_issues": [],
+    "diagnostics_state": "available",
+    "failure_category": "did_not_finish",
+    "end_reason": "budget_exhausted"
+  }
+}

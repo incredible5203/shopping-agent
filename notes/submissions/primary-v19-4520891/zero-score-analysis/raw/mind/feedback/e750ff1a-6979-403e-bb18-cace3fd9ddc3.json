@@ -1,0 +1,206 @@
+{
+  "observed_at": "2026-12-06T19:14:23.155212+00:00",
+  "method": "GET",
+  "path": "/v1/public/episode-results/e750ff1a-6979-403e-bb18-cace3fd9ddc3/feedback",
+  "http_status": 200,
+  "response": {
+    "schema_version": "oro.episode_feedback.v1",
+    "episode_result_id": "e750ff1a-6979-403e-bb18-cace3fd9ddc3",
+    "task_id": "t-6fd2a792df",
+    "query": null,
+    "family": "world",
+    "phase": "QUALIFYING",
+    "outcome": "completed",
+    "passed": false,
+    "paid_reward": 0.0,
+    "step_count": 4,
+    "tool_call_count": 4,
+    "search_call_count": 0,
+    "termination_code": "no_final_order",
+    "interaction": [
+      {
+        "step_index": 1,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "1",
+            "tool_name": "find_goods",
+            "args": {
+              "free_search_for": "sugar free cola"
+            },
+            "observation": {
+              "count_count": 44,
+              "further": "vuvepa4",
+              "listings_set": [
+                {
+                  "about_text": "",
+                  "aisle_name": "Cola",
+                  "brand": "Vexbelvo",
+                  "id": "p-a87949d87c76",
+                  "name": "Vexbelvo Zero Sugar Soft Drink - All the Classic Taste You Love Zero Sugar and Zero Compromise",
+                  "price": 18,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "",
+                  "aisle_name": "Cola",
+                  "brand": "Vexbelvo",
+                  "id": "p-1f717736631e",
+                  "name": "Vexbelvo Zero Sugar Soft Drink - All the Classic Taste You Love Zero Sugar and Zero Compromise",
+                  "price": 18,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "",
+                  "aisle_name": "Cola",
+                  "brand": "Vexbelvo",
+                  "id": "p-137822d008c1",
+                  "name": "Vexbelvo Zero Sugar Soft Drink - All the Classic Taste You Love Zero Sugar and Zero Compromise",
+                  "price": 18,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "",
+                  "aisle_name": "Cola",
+                  "brand": "Vexbelvo",
+                  "id": "p-49ac068a9d5b",
+                  "name": "Vexbelvo Zero Sugar Soft Drink - All the Classic Taste You Love Zero Sugar and Zero Compromise",
+                  "price": 18,
+                  "stock_ok": true
+                }
+              ]
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 2,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "2",
+            "tool_name": "detail_product",
+            "args": {
+              "chosen_item_id": "p-a87949d87c76"
+            },
+            "observation": {
+              "about_text": "",
+              "aisle_name": "Cola",
+              "brand": "Vexbelvo",
+              "facts": {
+                "dietary needs": "trans fat free, sugar free, caffeine free",
+                "dietary_needs": "trans fat free, sugar free, caffeine free",
+                "flavor": "cola zero",
+                "options": "12 x 320ml",
+                "organic": "no",
+                "pack size": "12",
+                "packaging type": "cans",
+                "packaging_type": "cans",
+                "series": "zero sugar",
+                "storage type": "cupboard",
+                "storage_type": "cupboard",
+                "storage_type_gr": "cupboard"
+              },
+              "id": "p-a87949d87c76",
+              "name": "Vexbelvo Zero Sugar Soft Drink - All the Classic Taste You Love Zero Sugar and Zero Compromise",
+              "price": 18,
+              "stock_ok": true
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 3,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "3",
+            "tool_name": "find_goods",
+            "args": {
+              "free_search_for": "sugar free cola",
+              "token_token": "vuvepa4"
+            },
+            "observation": {
+              "count_count": 44,
+              "further": "vuvepa8",
+              "listings_set": [
+                {
+                  "about_text": "Rite 'n Lite is a no sugar-no carbs-no calories, carbonated drink. It is free from aspartame too. It uses sucralose.;This is keto-friendly and could quench your craving for sugary drinks!;Check this out: each 250ml can of Rite ‘n Lite contains no sugar, no carbs and no calories, making each gulp a guilt-free indulgence especially as you crave ice cold drinks this scorching summer season. What’s more, Rite ‘n Lite contains no aspartame and is 0% on the glycemic index—which means even diabetics can join in on the fun.;Rite ‘n Lite even fits right into a Keto dieter’s menu! A trusty drink if you’",
+                  "aisle_name": "Cola",
+                  "brand": null,
+                  "id": "p-06d9cce41aa6",
+                  "name": "Rite n Lite Keto-friendly Drink",
+                  "price": 71,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "Rite 'n Lite is a no sugar-no carbs-no calories, carbonated drink. It is free from aspartame too. It uses sucralose.;This is keto-friendly and could quench your craving for sugary drinks!;Check this out: each 250ml can of Rite ‘n Lite contains no sugar, no carbs and no calories, making each gulp a guilt-free indulgence especially as you crave ice cold drinks this scorching summer season. What’s more, Rite ‘n Lite contains no aspartame and is 0% on the glycemic index—which means even diabetics can join in on the fun.;Rite ‘n Lite even fits right into a Keto dieter’s menu! A trusty drink if you’",
+                  "aisle_name": "Cola",
+                  "brand": null,
+                  "id": "p-ff5456159000",
+                  "name": "Rite n Lite Keto-friendly Drink",
+                  "price": 71,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "Rite 'n Lite is a no sugar-no carbs-no calories, carbonated drink. It is free from aspartame too. It uses sucralose.;This is keto-friendly and could quench your craving for sugary drinks!;Check this out: each 250ml can of Rite ‘n Lite contains no sugar, no carbs and no calories, making each gulp a guilt-free indulgence especially as you crave ice cold drinks this scorching summer season. What’s more, Rite ‘n Lite contains no aspartame and is 0% on the glycemic index—which means even diabetics can join in on the fun.;Rite ‘n Lite even fits right into a Keto dieter’s menu! A trusty drink if you’",
+                  "aisle_name": "Cola",
+                  "brand": null,
+                  "id": "p-a88fcb99f3cb",
+                  "name": "Rite n Lite Keto-friendly Drink",
+                  "price": 71,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "Rite 'n Lite is a no sugar-no carbs-no calories, carbonated drink. It is free from aspartame too. It uses sucralose.;This is keto-friendly and could quench your craving for sugary drinks!;Check this out: each 250ml can of Rite ‘n Lite contains no sugar, no carbs and no calories, making each gulp a guilt-free indulgence especially as you crave ice cold drinks this scorching summer season. What’s more, Rite ‘n Lite contains no aspartame and is 0% on the glycemic index—which means even diabetics can join in on the fun.;Rite ‘n Lite even fits right into a Keto dieter’s menu! A trusty drink if you’",
+                  "aisle_name": "Cola",
+                  "brand": null,
+                  "id": "p-69148223608b",
+                  "name": "Rite n Lite Keto-friendly Drink",
+                  "price": 71,
+                  "stock_ok": true
+                }
+              ]
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 4,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "4",
+            "tool_name": "contact_customer",
+            "args": {
+              "note_text": "On the shelf now: Vexbelvo Zero Sugar Soft Drink, cola zero, sugar free and caffeine free; 12 cans × 320 ml, cupboard storage, 18¢. Also Rite n Lite Keto-friendly Drink is listed in stock at 71¢, but its shown details describe a no-sugar drink without confirming cola, so it doesn’t meet your request as verified. The Vexbelvo is within your 310¢ budget."
+            },
+            "observation": {
+              "value": "I'm afraid that was all Greek to me, ja, so could you give it to me again?"
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": "I'm afraid that was all Greek to me, ja, so could you give it to me again?",
+        "message": "On the shelf now: Vexbelvo Zero Sugar Soft Drink, cola zero, sugar free and caffeine free; 12 cans × 320 ml, cupboard storage, 18¢. Also Rite n Lite Keto-friendly Drink is listed in stock at 71¢, but its shown details describe a no-sugar drink without confirming cola, so it doesn’t meet your request as verified. The Vexbelvo is within your 310¢ budget."
+      }
+    ],
+    "observable_issues": [],
+    "diagnostics_state": "available",
+    "failure_category": "did_not_finish",
+    "end_reason": "budget_exhausted"
+  }
+}

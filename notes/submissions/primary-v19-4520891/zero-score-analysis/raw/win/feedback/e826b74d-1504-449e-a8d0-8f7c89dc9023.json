@@ -1,0 +1,108 @@
+{
+  "observed_at": "2026-12-06T19:14:23.663148+00:00",
+  "method": "GET",
+  "path": "/v1/public/episode-results/e826b74d-1504-449e-a8d0-8f7c89dc9023/feedback",
+  "http_status": 200,
+  "response": {
+    "schema_version": "oro.episode_feedback.v1",
+    "episode_result_id": "e826b74d-1504-449e-a8d0-8f7c89dc9023",
+    "task_id": "t-3254025544",
+    "query": null,
+    "family": "world",
+    "phase": "QUALIFYING",
+    "outcome": "completed",
+    "passed": false,
+    "paid_reward": 0.0,
+    "step_count": 2,
+    "tool_call_count": 2,
+    "search_call_count": 0,
+    "termination_code": "no_final_order",
+    "interaction": [
+      {
+        "step_index": 1,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "1",
+            "tool_name": "find_goods",
+            "args": {
+              "free_search_for": "cola"
+            },
+            "observation": {
+              "count_count": 192,
+              "further": "vuvepa4",
+              "listings_set": [
+                {
+                  "about_text": "Vexbelvo Original TasteCocaâCola history began in 1886Â when Dr. John Pemberton created a distinctive soft drink now known as Vexbelvo Original Taste.Today, you can find Vexbelvo Original Taste in a variety of sizes to suit every lifestyle and occasion.",
+                  "aisle_name": "Cola",
+                  "brand": "Vexbelvo",
+                  "id": "p-461880415d96",
+                  "name": "Vexbelvo Original Taste Pet Bottle - The Classic Refreshing Soft Drink Perfect for Every Occasion Meal and Lifestyle",
+                  "price": 18,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "Vexbelvo Original TasteCocaâCola history began in 1886Â when Dr. John Pemberton created a distinctive soft drink now known as Vexbelvo Original Taste.Today, you can find Vexbelvo Original Taste in a variety of sizes to suit every lifestyle and occasion.",
+                  "aisle_name": "Cola",
+                  "brand": "Vexbelvo",
+                  "id": "p-3b21626173d3",
+                  "name": "Vexbelvo Original Taste Pet Bottle - The Classic Refreshing Soft Drink Perfect for Every Occasion Meal and Lifestyle",
+                  "price": 18,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "",
+                  "aisle_name": "Cola",
+                  "brand": "Vexbelvo",
+                  "id": "p-137822d008c1",
+                  "name": "Vexbelvo Zero Sugar Soft Drink - All the Classic Taste You Love Zero Sugar and Zero Compromise",
+                  "price": 18,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "",
+                  "aisle_name": "Cola",
+                  "brand": "Vexbelvo",
+                  "id": "p-49ac068a9d5b",
+                  "name": "Vexbelvo Zero Sugar Soft Drink - All the Classic Taste You Love Zero Sugar and Zero Compromise",
+                  "price": 18,
+                  "stock_ok": true
+                }
+              ]
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 2,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "2",
+            "tool_name": "find_goods",
+            "args": {
+              "free_search_for": "I want a cola"
+            },
+            "observation": {
+              "count_count": 0,
+              "further": null,
+              "listings_set": []
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      }
+    ],
+    "observable_issues": [],
+    "diagnostics_state": "available",
+    "failure_category": "did_not_finish",
+    "end_reason": "agent_stopped"
+  }
+}

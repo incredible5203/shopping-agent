@@ -1,0 +1,349 @@
+{
+  "observed_at": "2026-12-06T19:14:22.841590+00:00",
+  "method": "GET",
+  "path": "/v1/public/episode-results/44836439-dad6-4950-9415-24211f1b5262/feedback",
+  "http_status": 200,
+  "response": {
+    "schema_version": "oro.episode_feedback.v1",
+    "episode_result_id": "44836439-dad6-4950-9415-24211f1b5262",
+    "task_id": "t-fc0b16b797",
+    "query": null,
+    "family": "world",
+    "phase": "QUALIFYING",
+    "outcome": "completed",
+    "passed": false,
+    "paid_reward": 0.0,
+    "step_count": 7,
+    "tool_call_count": 7,
+    "search_call_count": 0,
+    "termination_code": "no_final_order",
+    "interaction": [
+      {
+        "step_index": 1,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "1",
+            "tool_name": "find_goods",
+            "args": {
+              "free_search_for": "prescription glasses"
+            },
+            "observation": {
+              "count_count": 653,
+              "further": "vuvepa4",
+              "listings_set": [
+                {
+                  "about_text": "",
+                  "aisle_name": "Prescription glasses",
+                  "brand": "Dorri",
+                  "id": "p-f19f3add8927",
+                  "name": "Dorri Blue Light Filter Myopia Glasses Women Men Square Frame UV Blocking Short Sighted Eyewear for Gaming Students -0.1- 0.4 With Graded Prescription",
+                  "price": 52,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "",
+                  "aisle_name": "Prescription glasses",
+                  "brand": "Dorri",
+                  "id": "p-749e25fece7c",
+                  "name": "Dorri Blue Light Filter Myopia Glasses Women Men Square Frame UV Blocking Short Sighted Eyewear for Gaming Students -0.1- 0.4 With Graded Prescription",
+                  "price": 52,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "",
+                  "aisle_name": "Prescription glasses",
+                  "brand": "Dorri",
+                  "id": "p-70fe9e550b26",
+                  "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+                  "price": 52,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "",
+                  "aisle_name": "Prescription glasses",
+                  "brand": "Dorri",
+                  "id": "p-115ec17d0fa9",
+                  "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+                  "price": 52,
+                  "stock_ok": true
+                }
+              ]
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 2,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "2",
+            "tool_name": "detail_product",
+            "args": {
+              "chosen_item_id": "p-f19f3add8927"
+            },
+            "observation": {
+              "about_text": "",
+              "aisle_name": "Prescription glasses",
+              "brand": "Dorri",
+              "facts": {
+                "color family": "multicolor",
+                "color_family": "multicolor",
+                "frame type": "full rim",
+                "frame_shape": "square",
+                "frame_type": "full rim",
+                "is_unisex": "unisex",
+                "lens color": "multicolor",
+                "lens power": "0.1",
+                "lens_color": "multicolor",
+                "metal": "plastic",
+                "metal_frame_material": "plastic",
+                "options": "yellow / -400°",
+                "power_lenses": "0.1-0.4",
+                "recommended gender": "female",
+                "recommended_gender": "female",
+                "shape": "square"
+              },
+              "id": "p-f19f3add8927",
+              "name": "Dorri Blue Light Filter Myopia Glasses Women Men Square Frame UV Blocking Short Sighted Eyewear for Gaming Students -0.1- 0.4 With Graded Prescription",
+              "price": 52,
+              "stock_ok": true
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 3,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "3",
+            "tool_name": "detail_product",
+            "args": {
+              "chosen_item_id": "p-749e25fece7c"
+            },
+            "observation": {
+              "about_text": "",
+              "aisle_name": "Prescription glasses",
+              "brand": "Dorri",
+              "facts": {
+                "color": "multicolor",
+                "color_family": "multicolor",
+                "frame shape": "square",
+                "frame type": "full rim",
+                "frame_shape": "square",
+                "frame_type": "full rim",
+                "gender": "female",
+                "is_unisex": "unisex",
+                "lens color": "multicolor",
+                "lens_color": "multicolor",
+                "material": "plastic",
+                "metal": "plastic",
+                "metal_frame_material": "plastic",
+                "options": "cloth / -350°",
+                "power": "0.1",
+                "power_lenses": "0.1-0.4",
+                "recommended_gender": "female",
+                "shape": "square\", square"
+              },
+              "id": "p-749e25fece7c",
+              "name": "Dorri Blue Light Filter Myopia Glasses Women Men Square Frame UV Blocking Short Sighted Eyewear for Gaming Students -0.1- 0.4 With Graded Prescription",
+              "price": 52,
+              "stock_ok": true
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 4,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "4",
+            "tool_name": "detail_product",
+            "args": {
+              "chosen_item_id": "p-70fe9e550b26"
+            },
+            "observation": {
+              "about_text": "",
+              "aisle_name": "Prescription glasses",
+              "brand": "Dorri",
+              "facts": {
+                "color": "multicolor",
+                "color_family": "multicolor",
+                "condition": "new",
+                "frame type": "full rim",
+                "frame_shape": "cat eye",
+                "frame_type": "full rim",
+                "gender": "unisex",
+                "is_unisex": "unisex",
+                "lens color": "transparent",
+                "lens_color": "transparent",
+                "material": "plastic",
+                "metal": "plastic",
+                "metal_frame_material": "plastic",
+                "model": "men women glasses",
+                "options": "cloth / -450",
+                "power_lenses": "600, 50",
+                "recommended_gender": "male",
+                "shape": "cat eye"
+              },
+              "id": "p-70fe9e550b26",
+              "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+              "price": 52,
+              "stock_ok": true
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 5,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "5",
+            "tool_name": "find_goods",
+            "args": {
+              "free_search_for": "prescription glasses",
+              "token_token": "vuvepa4"
+            },
+            "observation": {
+              "count_count": 653,
+              "further": "vuvepa8",
+              "listings_set": [
+                {
+                  "about_text": "",
+                  "aisle_name": "Prescription glasses",
+                  "brand": "Dorri",
+                  "id": "p-f2694c9894e4",
+                  "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+                  "price": 52,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "",
+                  "aisle_name": "Prescription glasses",
+                  "brand": "Dorri",
+                  "id": "p-2a6c2485bb0c",
+                  "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+                  "price": 52,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "",
+                  "aisle_name": "Prescription glasses",
+                  "brand": "Dorri",
+                  "id": "p-63dfb09c5bcb",
+                  "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+                  "price": 52,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "",
+                  "aisle_name": "Prescription glasses",
+                  "brand": "Dorri",
+                  "id": "p-ab5ba49a4881",
+                  "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+                  "price": 52,
+                  "stock_ok": true
+                }
+              ]
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 6,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "6",
+            "tool_name": "detail_product",
+            "args": {
+              "chosen_item_id": "p-115ec17d0fa9"
+            },
+            "observation": {
+              "about_text": "",
+              "aisle_name": "Prescription glasses",
+              "brand": "Dorri",
+              "facts": {
+                "color": "multicolor",
+                "color_family": "multicolor",
+                "condition": "new",
+                "frame shape": "cat eye",
+                "frame type": "full rim",
+                "frame_shape": "cat eye",
+                "frame_type": "full rim",
+                "is_unisex": "unisex",
+                "lens color": "transparent",
+                "lens power": "-600",
+                "lens_color": "transparent",
+                "material": "plastic",
+                "metal": "plastic",
+                "metal_frame_material": "plastic",
+                "model": "men women glasses",
+                "options": "gray / -250",
+                "power_lenses": "600, 50",
+                "recommended_gender": "male",
+                "shape": "cat eye\", cat eye"
+              },
+              "id": "p-115ec17d0fa9",
+              "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+              "price": 52,
+              "stock_ok": true
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 7,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "7",
+            "tool_name": "contact_customer",
+            "args": {
+              "note_text": "Quick check so I search the right glasses: for the power lenses, do you mean the prescription strength must be within +/- 6.00 diopters? Reply yes to confirm, or tell me the exact power range you need."
+            },
+            "observation": {
+              "value": "I'm open on that, so pick from whatever's on the shelf."
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": "I'm open on that, so pick from whatever's on the shelf.",
+        "message": "Quick check so I search the right glasses: for the power lenses, do you mean the prescription strength must be within +/- 6.00 diopters? Reply yes to confirm, or tell me the exact power range you need."
+      }
+    ],
+    "observable_issues": [],
+    "diagnostics_state": "available",
+    "failure_category": "did_not_finish",
+    "end_reason": "budget_exhausted"
+  }
+}

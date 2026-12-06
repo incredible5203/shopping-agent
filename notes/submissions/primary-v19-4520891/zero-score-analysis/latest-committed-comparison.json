@@ -1,0 +1,170 @@
+{
+  "observed_at": "2026-12-06T19:24:20.373006+00:00",
+  "submitted_control_commit": "452089163f19fa14ab5908fdff54bccdbc550e28",
+  "latest_committed_build": "07fe508201c03d8f00d3162ba2e6c7514b16045d",
+  "qualification": "Comparison of selected relevant ASTs, not proof that all code or all defects are unchanged; current builds were not live-evaluated in these receipts.",
+  "families": {
+    "single_precision": {
+      "artifact": "miners/01_single_precision/agent.py",
+      "submitted_sha256": "05d0da80be7d67033d30c30a3202892c755c4b1fdcd7cf53f0aa818a7bcea3b5",
+      "latest_sha256": "13ac3680eda8c1baca14a4652720c029565ac162b0b46fabae9e3156f027f6b7",
+      "latest_source_path": "implementations/single_precision/agent.py",
+      "latest_artifact_matches_source": true,
+      "selected_ast_comparisons": {
+        "StructuredTransport": {
+          "ast_equal": true,
+          "submitted_line": 29,
+          "latest_line": 29
+        },
+        "InferenceModelPolicy": {
+          "ast_equal": true,
+          "submitted_line": 207,
+          "latest_line": 207
+        },
+        "VerificationFSM.extract": {
+          "ast_equal": true,
+          "submitted_line": 535,
+          "latest_line": 538
+        },
+        "VerificationFSM.compile": {
+          "ast_equal": true,
+          "submitted_line": 615,
+          "latest_line": 618
+        },
+        "VerificationFSM.compile_checked": {
+          "ast_equal": true,
+          "submitted_line": 623,
+          "latest_line": 626
+        },
+        "VerificationFSM.compile_semantics": {
+          "ast_equal": true,
+          "submitted_line": 785,
+          "latest_line": 788
+        },
+        "VerificationFSM.observe": {
+          "ast_equal": true,
+          "submitted_line": 1502,
+          "latest_line": 1505
+        },
+        "VerificationFSM.search": {
+          "ast_equal": true,
+          "submitted_line": 4570,
+          "latest_line": 4583
+        },
+        "VerificationFSM.send": {
+          "ast_equal": true,
+          "submitted_line": 1286,
+          "latest_line": 1289
+        },
+        "VerificationFSM.run": {
+          "ast_equal": true,
+          "submitted_line": 5335,
+          "latest_line": 5352
+        },
+        "run_episode": {
+          "ast_equal": true,
+          "submitted_line": 5436,
+          "latest_line": 5453
+        }
+      }
+    },
+    "multi_optimizer": {
+      "artifact": "miners/02_multi_optimizer/agent.py",
+      "submitted_sha256": "b84e1d7dc3e2613e4ce1ea392cf147c0aa4d0478d93f539e2178e80989419abc",
+      "latest_sha256": "1f573ff65da4fbbc7b492f10c034cef3ba8324694af132c5f897689e392fadcc",
+      "latest_source_path": "implementations/multi_optimizer/agent.py",
+      "latest_artifact_matches_source": true,
+      "selected_ast_comparisons": {
+        "InferenceModelPolicy": {
+          "ast_equal": true,
+          "submitted_line": 1471,
+          "latest_line": 1471
+        },
+        "inference_json_envelope": {
+          "ast_equal": true,
+          "submitted_line": 135,
+          "latest_line": 135
+        },
+        "OptimizerEpisode.infer": {
+          "ast_equal": true,
+          "submitted_line": 4023,
+          "latest_line": 4070
+        },
+        "OptimizerEpisode.run": {
+          "ast_equal": true,
+          "submitted_line": 5201,
+          "latest_line": 5248
+        },
+        "OptimizerEpisode.validate_compilation": {
+          "ast_equal": true,
+          "submitted_line": 5171,
+          "latest_line": 5218
+        },
+        "OptimizerEpisode.available_detail": {
+          "ast_equal": true,
+          "submitted_line": 4627,
+          "latest_line": 4674
+        },
+        "run_episode": {
+          "ast_equal": true,
+          "submitted_line": 5418,
+          "latest_line": 5465
+        },
+        "agent_main": {
+          "ast_equal": true,
+          "submitted_line": 5437,
+          "latest_line": 5484
+        }
+      }
+    },
+    "mixed_adaptive": {
+      "artifact": "miners/03_mixed_adaptive/agent.py",
+      "submitted_sha256": "d8087fdaff96f9fc23d2fde31adf13d05ca0db416edbb9fad4020d7383f3ccf7",
+      "latest_sha256": "fcc3b46a32c39e586dc7520e441da2a0a057b7b45dcbe5e37a50c7a83ff2c08d",
+      "latest_source_path": "implementations/mixed_adaptive/agent.py",
+      "latest_artifact_matches_source": true,
+      "selected_ast_comparisons": {
+        "InferenceModelPolicy": {
+          "ast_equal": true,
+          "submitted_line": 2464,
+          "latest_line": 2464
+        },
+        "LivePlan.account_shopper_statements": {
+          "ast_equal": true,
+          "submitted_line": 4301,
+          "latest_line": 4301
+        },
+        "LivePlan.condition_recovery": {
+          "ast_equal": true,
+          "submitted_line": 3727,
+          "latest_line": 3727
+        },
+        "LivePlan.guard": {
+          "ast_equal": true,
+          "submitted_line": 6542,
+          "latest_line": 6551
+        },
+        "_PLANNER": {
+          "ast_equal": true,
+          "submitted_line": 2387,
+          "latest_line": 2387
+        },
+        "_ACTOR": {
+          "ast_equal": true,
+          "submitted_line": 2446,
+          "latest_line": 2446
+        },
+        "FAMILY_SETTINGS": {
+          "ast_equal": true,
+          "submitted_line": 2384,
+          "latest_line": 2384
+        },
+        "run_episode": {
+          "ast_equal": true,
+          "submitted_line": 6767,
+          "latest_line": 6776
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "observed_at": "2026-12-06T19:14:23.238207+00:00",
+  "method": "GET",
+  "path": "/v1/public/episode-results/fc5060f1-bbbe-4853-97cd-475a6e745aa3/feedback",
+  "http_status": 200,
+  "response": {
+    "schema_version": "oro.episode_feedback.v1",
+    "episode_result_id": "fc5060f1-bbbe-4853-97cd-475a6e745aa3",
+    "task_id": "t-4c419a2ae3",
+    "query": null,
+    "family": "world",
+    "phase": "QUALIFYING",
+    "outcome": "completed",
+    "passed": false,
+    "paid_reward": 0.0,
+    "step_count": 6,
+    "tool_call_count": 6,
+    "search_call_count": 0,
+    "termination_code": "no_final_order",
+    "interaction": [
+      {
+        "step_index": 1,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "1",
+            "tool_name": "find_goods",
+            "args": {
+              "free_search_for": "shirt square neck"
+            },
+            "observation": {
+              "count_count": 25,
+              "further": "vuvepa4",
+              "listings_set": [
+                {
+                  "about_text": "",
+                  "aisle_name": "Shirts",
+                  "brand": null,
+                  "id": "p-0c1c16301837",
+                  "name": "Casual round Neck Short Sleeve T-Shirt Womens Patchwork Color Block Slimming American Style Top Summer New Arrival Ins",
+                  "price": 86,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "",
+                  "aisle_name": "Shirts",
+                  "brand": "Belvex",
+                  "id": "p-90f551cef4a1",
+                  "name": "Belvex Square Neck Rib-Knit Crop Top With Tag and Etikita",
+                  "price": 98,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "Kindly read the reminders below before placing an order. Shop now! and hope to hear feedback from you! ð©·",
+                  "aisle_name": "Shirts",
+                  "brand": null,
+                  "id": "p-ed81710d0d70",
+                  "name": "L-XL Knitted Tops New Arrivals Ukay | Jiyen’s Closet",
+                  "price": 116,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "ððBeautique PH Piper Basic Square Neck Knitted Top | Knitted Fabric | Latest Women Tanks & Camisoles  | Trending now | On Sale | New Style 2025 |ðððUnique and Stylish designðOne size - Best fit for Petite body frame, Small to MediumðFashionableðFabric is stretchable - Knitted FabricðSuitable for any occasionðLatest designðPlease allow minimal differences in product measurementðThe picture will be a bit chromatic due to the angle of the light.ðNOTE: Colors may vary due to lighting conditions and personal screen settings. FABRIC AND PRINTS MAY CHANGE WITHOU",
+                  "aisle_name": "Shirts",
+                  "brand": null,
+                  "id": "p-9d7e80858d7c",
+                  "name": "Beautique PH Piper Basic Square Neck Knitted Top | Knitted Fabric | Latest Women Tshirt  | Trending now | On Sale | New Style 2025 |",
+                  "price": 123,
+                  "stock_ok": true
+                }
+              ]
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 2,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "2",
+            "tool_name": "detail_product",
+            "args": {
+              "chosen_item_id": "p-90f551cef4a1"
+            },
+            "observation": {
+              "about_text": "",
+              "aisle_name": "Shirts",
+              "brand": "Belvex",
+              "facts": {
+                "clothing_material": "cotton",
+                "collar": "square neck",
+                "collar_type": "square neck",
+                "condition": "new",
+                "fa_general_styles": "casual",
+                "fa_pattern": "plain",
+                "material": "cotton",
+                "occasion": "casual",
+                "options": "black",
+                "pattern": "plain",
+                "size class": "regular",
+                "size_class": "regular",
+                "sleeves": "short sleeve",
+                "style": "casual"
+              },
+              "id": "p-90f551cef4a1",
+              "name": "Belvex Square Neck Rib-Knit Crop Top With Tag and Etikita",
+              "price": 98,
+              "stock_ok": true
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 3,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "3",
+            "tool_name": "detail_product",
+            "args": {
+              "chosen_item_id": "p-0c1c16301837"
+            },
+            "observation": {
+              "about_text": "",
+              "aisle_name": "Shirts",
+              "brand": null,
+              "facts": {
+                "clothing_material": "other 100%",
+                "collar": "square neck",
+                "collar_type": "square neck",
+                "material": "other 100%",
+                "options": "black and white small letters heavy weight threaded / l recommendation 50-57.5kg",
+                "pattern": "patchwork color block",
+                "sleeves": "short sleeve",
+                "warranty_type": "no warranty"
+              },
+              "id": "p-0c1c16301837",
+              "name": "Casual round Neck Short Sleeve T-Shirt Womens Patchwork Color Block Slimming American Style Top Summer New Arrival Ins",
+              "price": 86,
+              "stock_ok": true
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 4,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "4",
+            "tool_name": "find_goods",
+            "args": {
+              "free_search_for": "shirt square neck",
+              "token_token": "vuvepa4"
+            },
+            "observation": {
+              "count_count": 25,
+              "further": "vuvepa8",
+              "listings_set": [
+                {
+                  "about_text": "ðVixenBoutiquePH Brooklyn Square Neck Full Length Double Lining in Front Slim Fit Top For Women l On Sale I Cotton Spandex Fabric l Extra Small to Medium Fit | Latest Women Tshirt | Trending now | On Sale | New Style 2024lðUnique and Stylish designðCotton Spandex FabricðDouble Lining in FrontðBody HuggingðLength : 22 inchðWidth : 12inch up to 24 inch (stretchable)ðOne size - Can fit to Extra small to medium frameðFashionableðSuitable for any occasionðLatest designðPlease allow minimal differences in product measurementðThe picture will be a bit chromatic ",
+                  "aisle_name": "Shirts",
+                  "brand": null,
+                  "id": "p-f6de0d322ea8",
+                  "name": "VixenBoutiquePH Brooklyn Square Neck Full Length Double Lining in Front Slim Fit Top For Women l On Sale I Cotton Spandex Fabric l Extra Small to Medium Fit | Latest Women Tshirt | Trending now | On Sale | New Style 2024 |",
+                  "price": 123,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "TSHIRT SQUAREPANTS TERNUHAN for WOmen plain color Fit up to xxl PLUS SIZEDurable with affordable priceMaganda ang tahi at qualityComfortable to wear Malambot,magaan,malamig at presko ang tela nito sa katawan na magbibigay ng kaginhawaan sa pakiramdam.Siguradong magugustuhan nyo.Perfect for daily outfit,pambahay,pang inner,pang tulog,at pangswimming.for summer seasonMay ibat ibang kulay na maganda at masisiyahan kang talagaOLDROSE,NAVYBLUE,ARMYGREEN,MAROON,BLACK,BROWN,RUST,PURPLE,PEACH",
+                  "aisle_name": "Shirts",
+                  "brand": null,
+                  "id": "p-431c96ad3ad9",
+                  "name": "TSHIRT SQUAREPANTS PLAIN FOR WOMEN PLUS SIZE",
+                  "price": 223,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "",
+                  "aisle_name": "Shirts",
+                  "brand": null,
+                  "id": "p-4861c73bc8d0",
+                  "name": "Slim Fit Short Sleeveless T-Shirt Womens Cotton Long Sleeve Printed Commute Simple Style Korean Version Autumn Fashion Top",
+                  "price": 274,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "",
+                  "aisle_name": "Shirts",
+                  "brand": null,
+                  "id": "p-570412a6d19a",
+                  "name": "Spicy Girl Womens T-shirt Base Layer Shirt Slimming Design Korean Style Commute Pure Color Patchwork Long Sleeve Autumn Top",
+                  "price": 280,
+                  "stock_ok": true
+                }
+              ]
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 5,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "5",
+            "tool_name": "detail_product",
+            "args": {
+              "chosen_item_id": "p-0c1c16301837"
+            },
+            "observation": {
+              "about_text": "",
+              "aisle_name": "Shirts",
+              "brand": null,
+              "facts": {
+                "clothing_material": "other 100%",
+                "collar": "square neck",
+                "collar_type": "square neck",
+                "material": "other 100%",
+                "options": "black and white small letters heavy weight threaded / l recommendation 50-57.5kg",
+                "pattern": "patchwork color block",
+                "sleeves": "short sleeve",
+                "warranty_type": "no warranty"
+              },
+              "id": "p-0c1c16301837",
+              "name": "Casual round Neck Short Sleeve T-Shirt Womens Patchwork Color Block Slimming American Style Top Summer New Arrival Ins",
+              "price": 86,
+              "stock_ok": true
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 6,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "6",
+            "tool_name": "contact_customer",
+            "args": {
+              "note_text": "For the requested item, do you have a requirement for collar type? Please give the value or limit, or say you have no preference."
+            },
+            "observation": {
+              "value": "Nothing in particular comes to mind, so surprise me."
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": "Nothing in particular comes to mind, so surprise me.",
+        "message": "For the requested item, do you have a requirement for collar type? Please give the value or limit, or say you have no preference."
+      }
+    ],
+    "observable_issues": [],
+    "diagnostics_state": "available",
+    "failure_category": "did_not_finish",
+    "end_reason": "budget_exhausted"
+  }
+}

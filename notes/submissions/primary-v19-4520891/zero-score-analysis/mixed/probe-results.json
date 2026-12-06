@@ -1,0 +1,51 @@
+{
+  "commit": "452089163f19fa14ab5908fdff54bccdbc550e28",
+  "artifact": "miners/03_mixed_adaptive/agent.py",
+  "sha256": "d8087fdaff96f9fc23d2fde31adf13d05ca0db416edbb9fad4020d7383f3ccf7",
+  "planner_bytes": 35339,
+  "planner_words": 4079,
+  "actor_bytes": 917,
+  "family_settings": {
+    "single_precision": {
+      "samples": 3,
+      "refresh_interval": 5
+    },
+    "multi_optimizer": {
+      "samples": 4,
+      "refresh_interval": 3
+    },
+    "mixed_adaptive": {
+      "samples": 5,
+      "refresh_interval": 2
+    }
+  },
+  "known_cost_is_not_dispatch_cap": {
+    "reported_cost_usd": 2.2,
+    "next_planner_candidates": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna"
+    ],
+    "qualification": "Synthetic known-cost accounting demonstrates absence of a local USD stop; it does not identify the live key's configured cap."
+  },
+  "ownership_actual_reply": {
+    "reply": "Pick whichever you like, I won't be fussed.",
+    "pending_reply_conditions": {
+      "8": {
+        "text": "Pick whichever you like; I won't be fussed",
+        "source_id": "8"
+      }
+    },
+    "recovery_messages": [
+      "Do you withdraw this unresolved condition: Pick whichever you like; I won't be fussed? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+    ],
+    "terminal_allowed": false,
+    "terminal_reason": "an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it"
+  },
+  "ownership_simple_control": {
+    "reply": "No preference.",
+    "pending_reply_conditions": {},
+    "recovery_messages": [],
+    "terminal_allowed": false,
+    "terminal_reason": "{\"failed\":[],\"unknown\":[\"cart is empty\"]}"
+  }
+}

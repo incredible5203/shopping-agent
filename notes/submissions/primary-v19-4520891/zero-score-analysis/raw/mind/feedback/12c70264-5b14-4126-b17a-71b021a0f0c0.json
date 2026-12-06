@@ -1,0 +1,205 @@
+{
+  "observed_at": "2026-12-06T19:14:22.707685+00:00",
+  "method": "GET",
+  "path": "/v1/public/episode-results/12c70264-5b14-4126-b17a-71b021a0f0c0/feedback",
+  "http_status": 200,
+  "response": {
+    "schema_version": "oro.episode_feedback.v1",
+    "episode_result_id": "12c70264-5b14-4126-b17a-71b021a0f0c0",
+    "task_id": "t-a9bf915ffc",
+    "query": null,
+    "family": "world",
+    "phase": "QUALIFYING",
+    "outcome": "completed",
+    "passed": false,
+    "paid_reward": 0.0,
+    "step_count": 4,
+    "tool_call_count": 4,
+    "search_call_count": 0,
+    "termination_code": "no_final_order",
+    "interaction": [
+      {
+        "step_index": 1,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "1",
+            "tool_name": "find_goods",
+            "args": {
+              "free_search_for": "sweatshirt hoodie large"
+            },
+            "observation": {
+              "count_count": 22,
+              "further": "vuvepa4",
+              "listings_set": [
+                {
+                  "about_text": "Features: 50% Cotton / 50% Polyester, 8 oz/sq yd 1x1 rib with spandex Air jet yarn for softer feel and reduced pilling Double-needle stitching at shoulder, armhole, neck, waistband and cuffs Fiber content varies by color, see color list for exceptions Preshrunk fleece knit Tear away label CODE: G12 Saves you $0.25 on any 12 pieces from GILDAN Saves $0.25 on each additional piece CODE: G36 Saves you $0.35 per piece Minimum quantity: 36 pieces Specifications:",
+                  "aisle_name": "Sweatshirts and Hoodies",
+                  "brand": null,
+                  "id": "p-eb4d46dfb609",
+                  "name": "Crewneck Sweatshirt (Heavy Blend)",
+                  "price": 900,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "This heavyweight 13oz pullover with relaxed fit and snug collar is made for extra warmth and comfort. 13 oz, 60% Cotton 40% Polyester CLASSIC STYLE - Heavyweight warm fleece crewneck sweater provides best casual style on cooler days. Perfect for adding warmth and style to your daily wear any season. COMFORT - Famous for its premium thickness and weight. 13oz Pro Club Comfort crewneck Sweatshirt is heavier than the 9oz version providing additional warmth. PERFECT FIT - Relaxed fit for superior comfort. Rib collar, cuffs, and waistband made with lycra for a more fitted look that lasts. DURABLE -",
+                  "aisle_name": "Sweatshirts and Hoodies",
+                  "brand": null,
+                  "id": "p-6a8a72d6e843",
+                  "name": "Pro Club Men's Heavyweight 13oz Crew Neck Fleece Sweatshirt",
+                  "price": 3199,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "Soft cotton-poly fleece with a cozy, comfortable feel. Classic fit with a smooth finish; true to size or size up for an oversized fit Define The Design There is no mistake His love can’t cover. A reminder that no failure, no past, and no brokenness can put us beyond the reach of the love of Jesus. Sizing",
+                  "aisle_name": "Sweatshirts and Hoodies",
+                  "brand": null,
+                  "id": "p-b2966827e541",
+                  "name": "\"No Mistake\" Crewneck",
+                  "price": 3353,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "The Halo Lightweight Airplane Mode Straight Leg is built for the warm-natured traveler — lightweight travel pants in our Halo fleece that move with you from gate to destination. Multiple zip pockets, a straight leg silhouette, and a fit that works in the air and on the ground. Halo lightweight fleece: soft, lightweight pants built for warmer travel days and longer trips 2 side zipper pockets: secure storage for everything you reach for mid-flight 1 back zipper pocket: peace of mind for your passport, phone, and cards on every trip Extra leg zip pocket: the detail frequent travelers appreciate ",
+                  "aisle_name": "Sweatshirts and Hoodies",
+                  "brand": null,
+                  "id": "p-ee2d81c62052",
+                  "name": "Halo Lightweight Airplane Mode Straight Leg Sweatpants",
+                  "price": 4088,
+                  "stock_ok": true
+                }
+              ]
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 2,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "2",
+            "tool_name": "detail_product",
+            "args": {
+              "chosen_item_id": "p-eb4d46dfb609"
+            },
+            "observation": {
+              "about_text": "Features: 50% Cotton / 50% Polyester, 8 oz/sq yd 1x1 rib with spandex Air jet yarn for softer feel and reduced pilling Double-needle stitching at shoulder, armhole, neck, waistband and cuffs Fiber content varies by color, see color list for exceptions Preshrunk fleece knit Tear away label CODE: G12 Saves you $0.25 on any 12 pieces from GILDAN Saves $0.25 on each additional piece CODE: G36 Saves you $0.35 per piece Minimum quantity: 36 pieces Specifications:",
+              "aisle_name": "Sweatshirts and Hoodies",
+              "brand": null,
+              "facts": {
+                "collar/cuffs/waistband": "1x1 rib knit with spandex",
+                "color": "black",
+                "construction": "Double-needle stitching throughout, seamless body",
+                "fabric": "8 oz (pre-shrunk) 50/50 cotton-polyester heavy blend",
+                "fabric weight": "8 oz/sq yd",
+                "fit": "classic",
+                "heather colors": "Approximately 60/40 polyester-cotton",
+                "label": "Tear-away",
+                "material": "50% cotton / 50% polyester",
+                "neckline": "crew",
+                "options": "Black",
+                "size": "Small, Medium, Large, X-Large, 2X-Large, 3X-Large, 4X-Large, 5X-Large",
+                "sizes": "small"
+              },
+              "id": "p-eb4d46dfb609",
+              "name": "Crewneck Sweatshirt (Heavy Blend)",
+              "price": 900,
+              "stock_ok": true
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 3,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "3",
+            "tool_name": "detail_product",
+            "args": {
+              "chosen_item_id": "p-6a8a72d6e843"
+            },
+            "observation": {
+              "about_text": "This heavyweight 13oz pullover with relaxed fit and snug collar is made for extra warmth and comfort. 13 oz, 60% Cotton 40% Polyester CLASSIC STYLE - Heavyweight warm fleece crewneck sweater provides best casual style on cooler days. Perfect for adding warmth and style to your daily wear any season. COMFORT - Famous for its premium thickness and weight. 13oz Pro Club Comfort crewneck Sweatshirt is heavier than the 9oz version providing additional warmth. PERFECT FIT - Relaxed fit for superior comfort. Rib collar, cuffs, and waistband made with lycra for a more fitted look that lasts. DURABLE -",
+              "aisle_name": "Sweatshirts and Hoodies",
+              "brand": null,
+              "facts": {
+                "available sizes": "s, m, l, xl, xxl, xxxl, 4xl, 5xl",
+                "color": "black",
+                "fabric": "60% cotton, 40% polyester",
+                "fabric weight": "13 oz",
+                "fit": "relaxed",
+                "material": "60% cotton, 40% polyester",
+                "neckline": "crew",
+                "options": "Black / Small (S)",
+                "size": "Small (S), Medium (M), Large (L), Extra large (XL), Double extra large (XXL), Triple extra large (XXXL)",
+                "sleeve": "Long",
+                "sleeve length": "long"
+              },
+              "id": "p-6a8a72d6e843",
+              "name": "Pro Club Men's Heavyweight 13oz Crew Neck Fleece Sweatshirt",
+              "price": 3199,
+              "stock_ok": true
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 4,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "4",
+            "tool_name": "detail_product",
+            "args": {
+              "chosen_item_id": "p-b2966827e541"
+            },
+            "observation": {
+              "about_text": "Soft cotton-poly fleece with a cozy, comfortable feel. Classic fit with a smooth finish; true to size or size up for an oversized fit Define The Design There is no mistake His love can’t cover. A reminder that no failure, no past, and no brokenness can put us beyond the reach of the love of Jesus. Sizing",
+              "aisle_name": "Sweatshirts and Hoodies",
+              "brand": null,
+              "facts": {
+                "available sizes": "S, M, L, XL, XXL, 2X",
+                "color": "blue, yellow",
+                "color options": "Blue, Yellow",
+                "fit": "classic",
+                "material": "cotton, polyester, fleece",
+                "neckline": "crew",
+                "options": "Extra large (XL)",
+                "pattern": "text",
+                "size": "Large (L), Extra large (XL), Double extra large (XXL)",
+                "sizes": "s, m, l, xl, xxl, 2x",
+                "sleeve length": "long"
+              },
+              "id": "p-b2966827e541",
+              "name": "\"No Mistake\" Crewneck",
+              "price": 3353,
+              "stock_ok": true
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      }
+    ],
+    "observable_issues": [],
+    "diagnostics_state": "available",
+    "failure_category": "did_not_finish",
+    "end_reason": "budget_exhausted"
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "observed_at": "2026-12-06T19:14:23.082766+00:00",
+  "method": "GET",
+  "path": "/v1/public/episode-results/ba42ceda-59ab-4a9e-86c5-fb66039bc2a8/feedback",
+  "http_status": 200,
+  "response": {
+    "schema_version": "oro.episode_feedback.v1",
+    "episode_result_id": "ba42ceda-59ab-4a9e-86c5-fb66039bc2a8",
+    "task_id": "t-9bcd8e8a37",
+    "query": null,
+    "family": "world",
+    "phase": "QUALIFYING",
+    "outcome": "completed",
+    "passed": false,
+    "paid_reward": 0.0,
+    "step_count": 4,
+    "tool_call_count": 4,
+    "search_call_count": 0,
+    "termination_code": "no_final_order",
+    "interaction": [
+      {
+        "step_index": 1,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "1",
+            "tool_name": "find_goods",
+            "args": {
+              "free_search_for": "polyester shirt"
+            },
+            "observation": {
+              "count_count": 305,
+              "further": "vuvepa4",
+              "listings_set": [
+                {
+                  "about_text": "O482s Unisex tshirt for Womens White Black Red Dark grey Green Blue Yellow Pink Purple Oversized Plus size TopsO482s Unisex tshirt for Womens White Black Red Dark grey Green Blue Yellow Pink Purple Oversized Plus size TopsO482s Unisex tshirt for Womens White Black Red Dark grey Green Blue Yellow Pink Purple Oversized Plus size Tops",
+                  "aisle_name": "Shirts",
+                  "brand": "Satorri",
+                  "id": "p-e28019b54cf9",
+                  "name": "O482s Unisex tshirt for Womens White Black Red Dark grey Green Blue Yellow Pink Purple Oversized Plus size Tops",
+                  "price": 70,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "----------------------- Purchase notice----------------------------- 1. This information about fabrics shall prevail: The fabric is polyester fiber, and the reason for returning goods without bearing the freight cannot be the inconsistency of the fabric. 2: size recommend according to this size chart others are not accurate I want to order one size larger at Loose, and one size smaller for Silm. M size recommend 80-47.50kg suitable L size recommend 95-57.50kg suitable XL size recommend 57.50 kg-62.50 kg suitable 2XL size recommend 62.50 kg-67.50 kg suitable 3XL recommend 67.50 kg-72.50 kg suit",
+                  "aisle_name": "Shirts",
+                  "brand": null,
+                  "id": "p-1afacc7e36df",
+                  "name": "Dark Blue Short Sleeve Polo Shirt Womens Fashion Summer T-Shirt Turn-down Collar Versatile Straight-cut Polyester Blend Top",
+                  "price": 95,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "O225s Unisex tshirt for Womens White Black Red Dark grey Green Blue Yellow Pink Purple Oversized Plus size TopsO225s Unisex tshirt for Womens White Black Red Dark grey Green Blue Yellow Pink Purple Oversized Plus size TopsO225s Unisex tshirt for Womens White Black Red Dark grey Green Blue Yellow Pink Purple Oversized Plus size Tops",
+                  "aisle_name": "Shirts",
+                  "brand": "Satorri",
+                  "id": "p-cc84eb3864ec",
+                  "name": "O225s Unisex tshirt for Womens White Black Red Dark grey Green Blue Yellow Pink Purple Oversized Plus size Tops",
+                  "price": 112,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "Tee T-shirts Clothing Fashion Women Short Sleeve Regular Casual Female Graphic T Shirt Clothes",
+                  "aisle_name": "Shirts",
+                  "brand": null,
+                  "id": "p-1752d4a4d6b4",
+                  "name": "Clothing Fashion Women 90s Sweet Cute Lovely Style Cat Dog Short Sleeve Regular Casual Female Graphic T Shirt Clothes Tee T-shirts",
+                  "price": 113,
+                  "stock_ok": true
+                }
+              ]
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 2,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "2",
+            "tool_name": "detail_product",
+            "args": {
+              "chosen_item_id": "p-1afacc7e36df"
+            },
+            "observation": {
+              "about_text": "----------------------- Purchase notice----------------------------- 1. This information about fabrics shall prevail: The fabric is polyester fiber, and the reason for returning goods without bearing the freight cannot be the inconsistency of the fabric. 2: size recommend according to this size chart others are not accurate I want to order one size larger at Loose, and one size smaller for Silm. M size recommend 80-47.50kg suitable L size recommend 95-57.50kg suitable XL size recommend 57.50 kg-62.50 kg suitable 2XL size recommend 62.50 kg-67.50 kg suitable 3XL recommend 67.50 kg-72.50 kg suit",
+              "aisle_name": "Shirts",
+              "brand": null,
+              "facts": {
+                "clothing_material": "60% polyester fiber 40% other materials",
+                "collar": "polo collar",
+                "collar_type": "polo collar",
+                "fa_general_styles": "commute",
+                "material": "60% polyester fiber 40% other materials",
+                "options": "navy blue hot style/ summer sweet top 】 / l",
+                "sleeve": "short sleeve",
+                "sleeves": "short sleeve",
+                "style": "commute",
+                "warranty_type": "no warranty"
+              },
+              "id": "p-1afacc7e36df",
+              "name": "Dark Blue Short Sleeve Polo Shirt Womens Fashion Summer T-Shirt Turn-down Collar Versatile Straight-cut Polyester Blend Top",
+              "price": 95,
+              "stock_ok": true
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 3,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "3",
+            "tool_name": "detail_product",
+            "args": {
+              "chosen_item_id": "p-1afacc7e36df"
+            },
+            "observation": {
+              "about_text": "----------------------- Purchase notice----------------------------- 1. This information about fabrics shall prevail: The fabric is polyester fiber, and the reason for returning goods without bearing the freight cannot be the inconsistency of the fabric. 2: size recommend according to this size chart others are not accurate I want to order one size larger at Loose, and one size smaller for Silm. M size recommend 80-47.50kg suitable L size recommend 95-57.50kg suitable XL size recommend 57.50 kg-62.50 kg suitable 2XL size recommend 62.50 kg-67.50 kg suitable 3XL recommend 67.50 kg-72.50 kg suit",
+              "aisle_name": "Shirts",
+              "brand": null,
+              "facts": {
+                "clothing_material": "60% polyester fiber 40% other materials",
+                "collar": "polo collar",
+                "collar_type": "polo collar",
+                "fa_general_styles": "commute",
+                "material": "60% polyester fiber 40% other materials",
+                "options": "navy blue hot style/ summer sweet top 】 / l",
+                "sleeve": "short sleeve",
+                "sleeves": "short sleeve",
+                "style": "commute",
+                "warranty_type": "no warranty"
+              },
+              "id": "p-1afacc7e36df",
+              "name": "Dark Blue Short Sleeve Polo Shirt Womens Fashion Summer T-Shirt Turn-down Collar Versatile Straight-cut Polyester Blend Top",
+              "price": 95,
+              "stock_ok": true
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      },
+      {
+        "step_index": 4,
+        "turn": null,
+        "calls": [
+          {
+            "call_id": "4",
+            "tool_name": "find_goods",
+            "args": {
+              "free_search_for": "polyester shirt"
+            },
+            "observation": {
+              "count_count": 305,
+              "further": "vuvepa4",
+              "listings_set": [
+                {
+                  "about_text": "O482s Unisex tshirt for Womens White Black Red Dark grey Green Blue Yellow Pink Purple Oversized Plus size TopsO482s Unisex tshirt for Womens White Black Red Dark grey Green Blue Yellow Pink Purple Oversized Plus size TopsO482s Unisex tshirt for Womens White Black Red Dark grey Green Blue Yellow Pink Purple Oversized Plus size Tops",
+                  "aisle_name": "Shirts",
+                  "brand": "Satorri",
+                  "id": "p-e28019b54cf9",
+                  "name": "O482s Unisex tshirt for Womens White Black Red Dark grey Green Blue Yellow Pink Purple Oversized Plus size Tops",
+                  "price": 70,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "----------------------- Purchase notice----------------------------- 1. This information about fabrics shall prevail: The fabric is polyester fiber, and the reason for returning goods without bearing the freight cannot be the inconsistency of the fabric. 2: size recommend according to this size chart others are not accurate I want to order one size larger at Loose, and one size smaller for Silm. M size recommend 80-47.50kg suitable L size recommend 95-57.50kg suitable XL size recommend 57.50 kg-62.50 kg suitable 2XL size recommend 62.50 kg-67.50 kg suitable 3XL recommend 67.50 kg-72.50 kg suit",
+                  "aisle_name": "Shirts",
+                  "brand": null,
+                  "id": "p-1afacc7e36df",
+                  "name": "Dark Blue Short Sleeve Polo Shirt Womens Fashion Summer T-Shirt Turn-down Collar Versatile Straight-cut Polyester Blend Top",
+                  "price": 95,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "O225s Unisex tshirt for Womens White Black Red Dark grey Green Blue Yellow Pink Purple Oversized Plus size TopsO225s Unisex tshirt for Womens White Black Red Dark grey Green Blue Yellow Pink Purple Oversized Plus size TopsO225s Unisex tshirt for Womens White Black Red Dark grey Green Blue Yellow Pink Purple Oversized Plus size Tops",
+                  "aisle_name": "Shirts",
+                  "brand": "Satorri",
+                  "id": "p-cc84eb3864ec",
+                  "name": "O225s Unisex tshirt for Womens White Black Red Dark grey Green Blue Yellow Pink Purple Oversized Plus size Tops",
+                  "price": 112,
+                  "stock_ok": true
+                },
+                {
+                  "about_text": "Tee T-shirts Clothing Fashion Women Short Sleeve Regular Casual Female Graphic T Shirt Clothes",
+                  "aisle_name": "Shirts",
+                  "brand": null,
+                  "id": "p-1752d4a4d6b4",
+                  "name": "Clothing Fashion Women 90s Sweet Cute Lovely Style Cat Dog Short Sleeve Regular Casual Female Graphic T Shirt Clothes Tee T-shirts",
+                  "price": 113,
+                  "stock_ok": true
+                }
+              ]
+            },
+            "done": null,
+            "error_code": null
+          }
+        ],
+        "shopper_message": null,
+        "message": null
+      }
+    ],
+    "observable_issues": [],
+    "diagnostics_state": "available",
+    "failure_category": "did_not_finish",
+    "end_reason": "budget_exhausted"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "scope": "offline synthetic mechanisms; live model replies unavailable",
+  "artifact_commit": "452089163f19fa14ab5908fdff54bccdbc550e28",
+  "artifact_sha256": "b84e1d7dc3e2613e4ce1ea392cf147c0aa4d0478d93f539e2178e80989419abc",
+  "fixture_sha256": "88fd5dbcaa75662ef1b1079a530e87c0946526a685dad7d429767f482d7d1068",
+  "cases": [
+    {
+      "scenario": "valid_scripted_control",
+      "scripted_model_replies": 2,
+      "environment_calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "dialogue_rows": 3,
+      "terminal_action_count": 1,
+      "repair_diagnostics": [],
+      "final_telemetry": {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v19",
+        "effect": "terminal",
+        "terminal": true,
+        "nested_source": false
+      },
+      "transport_success_events": 2
+    },
+    {
+      "scenario": "incomplete_compilation",
+      "scripted_model_replies": 2,
+      "environment_calls": [],
+      "dialogue_rows": 0,
+      "terminal_action_count": 0,
+      "repair_diagnostics": [
+        {
+          "error_class": "ValueError",
+          "detail": "request compilation is incomplete",
+          "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+        }
+      ],
+      "final_telemetry": {
+        "event": "episode",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v19",
+        "outcome": "unresolved",
+        "error_class": "ValueError",
+        "reason_code": "contract_or_evidence_unresolved"
+      },
+      "transport_success_events": 2
+    },
+    {
+      "scenario": "missing_read_and_message_actions",
+      "scripted_model_replies": 1,
+      "environment_calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "red"
+          }
+        }
+      ],
+      "dialogue_rows": 2,
+      "terminal_action_count": 0,
+      "repair_diagnostics": [],
+      "final_telemetry": {
+        "event": "blocked",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v19",
+        "reason": "no verified feasible basket"
+      },
+      "transport_success_events": 1
+    }
+  ]
+}
