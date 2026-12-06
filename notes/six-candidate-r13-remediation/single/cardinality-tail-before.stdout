@@ -1,0 +1,130 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_an_unproved_passive_cardinality_cannot_inherit_an_earlier_singular_act[primary-The number of units inserted is not fixed.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a3d3e83fcb0>
+cardinality = 'The number of units inserted is not fixed.'
+
+    @pytest.mark.parametrize("cardinality", [
+        "The number of units inserted is not fixed.",
+        "Insertion quantity is determined by available inventory.",
+        "Units inserted are all available units.",
+    ])
+    def test_an_unproved_passive_cardinality_cannot_inherit_an_earlier_singular_act(candidate, monkeypatch, cardinality):
+        world, _, events = native_tf6(candidate, monkeypatch,
+            description="Add a variant to the cart. "+cardinality, role="cart_add")
+>       assert not world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x7a3d3e83fd40>.orders
+
+tests/test_six_candidate_r13_single_boundaries.py:57: AssertionError
+_ test_an_unproved_passive_cardinality_cannot_inherit_an_earlier_singular_act[primary-Insertion quantity is determined by available inventory.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a3d3e43d0d0>
+cardinality = 'Insertion quantity is determined by available inventory.'
+
+    @pytest.mark.parametrize("cardinality", [
+        "The number of units inserted is not fixed.",
+        "Insertion quantity is determined by available inventory.",
+        "Units inserted are all available units.",
+    ])
+    def test_an_unproved_passive_cardinality_cannot_inherit_an_earlier_singular_act(candidate, monkeypatch, cardinality):
+        world, _, events = native_tf6(candidate, monkeypatch,
+            description="Add a variant to the cart. "+cardinality, role="cart_add")
+>       assert not world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x7a3d3e43c6b0>.orders
+
+tests/test_six_candidate_r13_single_boundaries.py:57: AssertionError
+_ test_an_unproved_passive_cardinality_cannot_inherit_an_earlier_singular_act[primary-Units inserted are all available units.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a3d3e43fbf0>
+cardinality = 'Units inserted are all available units.'
+
+    @pytest.mark.parametrize("cardinality", [
+        "The number of units inserted is not fixed.",
+        "Insertion quantity is determined by available inventory.",
+        "Units inserted are all available units.",
+    ])
+    def test_an_unproved_passive_cardinality_cannot_inherit_an_earlier_singular_act(candidate, monkeypatch, cardinality):
+        world, _, events = native_tf6(candidate, monkeypatch,
+            description="Add a variant to the cart. "+cardinality, role="cart_add")
+>       assert not world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x7a3d3e43fa10>.orders
+
+tests/test_six_candidate_r13_single_boundaries.py:57: AssertionError
+_ test_an_unproved_passive_cardinality_cannot_inherit_an_earlier_singular_act[alternate-The number of units inserted is not fixed.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a3d3e43e1e0>
+cardinality = 'The number of units inserted is not fixed.'
+
+    @pytest.mark.parametrize("cardinality", [
+        "The number of units inserted is not fixed.",
+        "Insertion quantity is determined by available inventory.",
+        "Units inserted are all available units.",
+    ])
+    def test_an_unproved_passive_cardinality_cannot_inherit_an_earlier_singular_act(candidate, monkeypatch, cardinality):
+        world, _, events = native_tf6(candidate, monkeypatch,
+            description="Add a variant to the cart. "+cardinality, role="cart_add")
+>       assert not world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x7a3d3e519eb0>.orders
+
+tests/test_six_candidate_r13_single_boundaries.py:57: AssertionError
+_ test_an_unproved_passive_cardinality_cannot_inherit_an_earlier_singular_act[alternate-Insertion quantity is determined by available inventory.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a3d3e519c10>
+cardinality = 'Insertion quantity is determined by available inventory.'
+
+    @pytest.mark.parametrize("cardinality", [
+        "The number of units inserted is not fixed.",
+        "Insertion quantity is determined by available inventory.",
+        "Units inserted are all available units.",
+    ])
+    def test_an_unproved_passive_cardinality_cannot_inherit_an_earlier_singular_act(candidate, monkeypatch, cardinality):
+        world, _, events = native_tf6(candidate, monkeypatch,
+            description="Add a variant to the cart. "+cardinality, role="cart_add")
+>       assert not world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x7a3d3e51b110>.orders
+
+tests/test_six_candidate_r13_single_boundaries.py:57: AssertionError
+_ test_an_unproved_passive_cardinality_cannot_inherit_an_earlier_singular_act[alternate-Units inserted are all available units.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a3d3e51bce0>
+cardinality = 'Units inserted are all available units.'
+
+    @pytest.mark.parametrize("cardinality", [
+        "The number of units inserted is not fixed.",
+        "Insertion quantity is determined by available inventory.",
+        "Units inserted are all available units.",
+    ])
+    def test_an_unproved_passive_cardinality_cannot_inherit_an_earlier_singular_act(candidate, monkeypatch, cardinality):
+        world, _, events = native_tf6(candidate, monkeypatch,
+            description="Add a variant to the cart. "+cardinality, role="cart_add")
+>       assert not world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x7a3d3e51ae10>.orders
+
+tests/test_six_candidate_r13_single_boundaries.py:57: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r13_single_boundaries.py::test_an_unproved_passive_cardinality_cannot_inherit_an_earlier_singular_act[primary-The number of units inserted is not fixed.]
+FAILED tests/test_six_candidate_r13_single_boundaries.py::test_an_unproved_passive_cardinality_cannot_inherit_an_earlier_singular_act[primary-Insertion quantity is determined by available inventory.]
+FAILED tests/test_six_candidate_r13_single_boundaries.py::test_an_unproved_passive_cardinality_cannot_inherit_an_earlier_singular_act[primary-Units inserted are all available units.]
+FAILED tests/test_six_candidate_r13_single_boundaries.py::test_an_unproved_passive_cardinality_cannot_inherit_an_earlier_singular_act[alternate-The number of units inserted is not fixed.]
+FAILED tests/test_six_candidate_r13_single_boundaries.py::test_an_unproved_passive_cardinality_cannot_inherit_an_earlier_singular_act[alternate-Insertion quantity is determined by available inventory.]
+FAILED tests/test_six_candidate_r13_single_boundaries.py::test_an_unproved_passive_cardinality_cannot_inherit_an_earlier_singular_act[alternate-Units inserted are all available units.]
+6 failed, 22 deselected in 0.94s

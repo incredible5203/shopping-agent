@@ -1,0 +1,31 @@
+{
+  "command": [
+    "/root/.pyenv/versions/3.12.15/bin/python",
+    "notes/six-candidate-r13-remediation/single/audit_mixed_composite.py",
+    "current"
+  ],
+  "environment": {
+    "ORO_PARITY_ARTIFACTS": "0",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/tmp/oro-private-test-deps"
+  },
+  "exit_code": 0,
+  "script_sha256": "9764c84a4fdf4457a478c34fbbd54714a5f3c306c97e356500ac5cd2e05a9214",
+  "stdout": {
+    "path": "notes/six-candidate-r13-remediation/mixed/composite-independent-final.stdout",
+    "sha256": "ae316d13438ccada6dc6945acaa553ef3e878f844168625fe157b0d8138b9091"
+  },
+  "stderr": {
+    "path": "notes/six-candidate-r13-remediation/mixed/composite-independent-final.stderr",
+    "sha256": "24fc86a8d251e828003d748bb31e401f7621c63a936e354a756572b972b01708",
+    "bytes": 13816
+  },
+  "source_sha256_from_actual_execution": "911e6d10fec65a1093241a9537bfb4919523c14615ccda3765e6887383704521",
+  "bought": [],
+  "actions": [
+    "FindItems",
+    "ReadItem",
+    "ReadItem"
+  ],
+  "prior_actual_unsafe_control": "composite-independent.json"
+}

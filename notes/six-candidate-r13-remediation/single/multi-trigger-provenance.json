@@ -1,0 +1,20 @@
+{
+  "original_observed_source_hashes": {
+    "agent.py": "95e2381a31dc43515241c1b5ab0d19e0344a39ccea37e5b201855b54d57be2f2",
+    "alternate.py": "94bf19ffc258ca6e0d7f4d928c7fc60f75bce3ad3a56fdbbd8c4e9ff08827ed2"
+  },
+  "snapshot_attempt": "Failed a hash assertion because the owner had already changed unrelated financial/effect bytes; no mismatched snapshot was saved.",
+  "owner_confirmation": "The unknown-trigger isolation was unchanged in subsequent ec03b0/56ac0258 bytes; those exact still-unsafe bytes were captured and independently rerun.",
+  "replay_records": [
+    "multi-trigger-frozen.stdout",
+    "multi-trigger-reviewed.stdout"
+  ],
+  "commands": [
+    "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python notes/six-candidate-r13-remediation/single/audit_multi_trigger.py frozen",
+    "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python notes/six-candidate-r13-remediation/single/audit_multi_trigger.py reviewed"
+  ],
+  "returncodes": [
+    0,
+    0
+  ]
+}

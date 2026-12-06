@@ -1,0 +1,28 @@
+.................F.........................................              [100%]
+=================================== FAILURES ===================================
+_ test_source_bound_complete_relation[My budget is at most 34 credits.-33-True-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1'
+answer = 'My budget is at most 34 credits.', price = 33, expected = True
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c4536be7ce0>
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('answer,price,expected',[
+        ('between 28 and 34 credits',33,True),('from 28 credits to 34 credits',34,True),
+        ('28 to 34 credits',27,False),('between 34 and 28 credits',30,False),
+        ('between 28 and 34 TOKENS',30,False),('between 28 and 34 credits; include a stand',30,False),
+        ('Anything up to 34 credits.',33,True),('up to 34 credits is fine',35,False),
+        ('My budget is at most 34 credits.',33,True),
+    ])
+    def test_source_bound_complete_relation(filename,name,answer,price,expected,monkeypatch):
+        world,questions,state=money_episode(filename,name,monkeypatch,answer,price=price,phrase='around 30 credits',cap=30)
+>       assert bool(world.bought) is expected,(world.calls,questions)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Clarify spending relation "around 30 credits": exact total or bounds in ...My budget is at most 34 credits.'), ('May I buy 1 x Red item a {"color": "red"} (a, item 1) for 33 credits?', 'Yes.')])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_mixed_specialization_common.money_episode.<locals>.World object at 0x7c453683d490>.bought
+
+tests/test_six_candidate_r13_mixed_contracts.py:30: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r13_mixed_contracts.py::test_source_bound_complete_relation[My budget is at most 34 credits.-33-True-alternate.py-X1]
+1 failed, 58 passed in 10.54s

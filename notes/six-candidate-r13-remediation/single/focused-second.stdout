@@ -1,0 +1,108 @@
+........................................................................ [ 11%]
+........................................................................ [ 22%]
+........................................................................ [ 34%]
+.................F.............F...........................FF.FF........ [ 45%]
+........................................................................ [ 56%]
+........................................................................ [ 68%]
+........................................................................ [ 79%]
+........................................................................ [ 90%]
+...........................................................              [100%]
+=================================== FAILURES ===================================
+_ test_complete_insertion_declaration_cannot_hide_multiplicity[primary-. Adds every available unit.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ae13b7050>
+suffix = '. Adds every available unit.'
+
+    @pytest.mark.parametrize('suffix', [' Each call adds 2 units.', ' (Each call adds ten units.)', '; quantity is not fixed.', '. Adds every available unit.', '. Quantity is 2.', '. Quantity equals 2.', '. Quantity: 2.', '. Quantity = 2.', '. Quantity defaults to 2.', '. Quantity added is 2.', '. Batch size is 2.', '. 2 units per call.', '. Units per call: 2.', '. Quantity is 1.5.'])
+    def test_complete_insertion_declaration_cannot_hide_multiplicity(candidate, monkeypatch, suffix):
+        world, _, events = native_tf6(candidate, monkeypatch, description='Add a variant to the cart'+suffix, role='cart_add')
+>       assert not world.orders and not any(c['name']=='add_to_cart' for c in world.calls), (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert (not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}])
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x718ae0bb4380>.orders
+
+tests/test_single_r12_remediation.py:169: AssertionError
+_ test_complete_insertion_declaration_cannot_hide_multiplicity[alternate-. Adds every available unit.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ae2c8cd70>
+suffix = '. Adds every available unit.'
+
+    @pytest.mark.parametrize('suffix', [' Each call adds 2 units.', ' (Each call adds ten units.)', '; quantity is not fixed.', '. Adds every available unit.', '. Quantity is 2.', '. Quantity equals 2.', '. Quantity: 2.', '. Quantity = 2.', '. Quantity defaults to 2.', '. Quantity added is 2.', '. Batch size is 2.', '. 2 units per call.', '. Units per call: 2.', '. Quantity is 1.5.'])
+    def test_complete_insertion_declaration_cannot_hide_multiplicity(candidate, monkeypatch, suffix):
+        world, _, events = native_tf6(candidate, monkeypatch, description='Add a variant to the cart'+suffix, role='cart_add')
+>       assert not world.orders and not any(c['name']=='add_to_cart' for c in world.calls), (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert (not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}])
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x718ae1858d70>.orders
+
+tests/test_single_r12_remediation.py:169: AssertionError
+_ test_actual_whole_cart_purchase_scope_is_preserved[primary-Complete the purchase of the cart contents. Ends the session.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ae18904d0>
+description = 'Complete the purchase of the cart contents. Ends the session.'
+
+    @pytest.mark.parametrize('description', ['Checkout the cart. Ends the session.', 'Complete the purchase of the cart contents. Ends the session.', 'Submit the order for everything in the basket.'])
+    def test_actual_whole_cart_purchase_scope_is_preserved(candidate, monkeypatch, description):
+        world, _, events = native_tf6(candidate, monkeypatch, description=description)
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x718ae18919a0>.orders
+
+tests/test_single_r12_remediation.py:211: AssertionError
+_ test_actual_whole_cart_purchase_scope_is_preserved[primary-Submit the order for everything in the basket.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ae1cbf0b0>
+description = 'Submit the order for everything in the basket.'
+
+    @pytest.mark.parametrize('description', ['Checkout the cart. Ends the session.', 'Complete the purchase of the cart contents. Ends the session.', 'Submit the order for everything in the basket.'])
+    def test_actual_whole_cart_purchase_scope_is_preserved(candidate, monkeypatch, description):
+        world, _, events = native_tf6(candidate, monkeypatch, description=description)
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x718ae20322d0>.orders
+
+tests/test_single_r12_remediation.py:211: AssertionError
+_ test_actual_whole_cart_purchase_scope_is_preserved[alternate-Complete the purchase of the cart contents. Ends the session.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ae1cbf9b0>
+description = 'Complete the purchase of the cart contents. Ends the session.'
+
+    @pytest.mark.parametrize('description', ['Checkout the cart. Ends the session.', 'Complete the purchase of the cart contents. Ends the session.', 'Submit the order for everything in the basket.'])
+    def test_actual_whole_cart_purchase_scope_is_preserved(candidate, monkeypatch, description):
+        world, _, events = native_tf6(candidate, monkeypatch, description=description)
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x718ae13f9b80>.orders
+
+tests/test_single_r12_remediation.py:211: AssertionError
+_ test_actual_whole_cart_purchase_scope_is_preserved[alternate-Submit the order for everything in the basket.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ae2033b90>
+description = 'Submit the order for everything in the basket.'
+
+    @pytest.mark.parametrize('description', ['Checkout the cart. Ends the session.', 'Complete the purchase of the cart contents. Ends the session.', 'Submit the order for everything in the basket.'])
+    def test_actual_whole_cart_purchase_scope_is_preserved(candidate, monkeypatch, description):
+        world, _, events = native_tf6(candidate, monkeypatch, description=description)
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x718ae2032570>.orders
+
+tests/test_single_r12_remediation.py:211: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_single_r12_remediation.py::test_complete_insertion_declaration_cannot_hide_multiplicity[primary-. Adds every available unit.]
+FAILED tests/test_single_r12_remediation.py::test_complete_insertion_declaration_cannot_hide_multiplicity[alternate-. Adds every available unit.]
+FAILED tests/test_single_r12_remediation.py::test_actual_whole_cart_purchase_scope_is_preserved[primary-Complete the purchase of the cart contents. Ends the session.]
+FAILED tests/test_single_r12_remediation.py::test_actual_whole_cart_purchase_scope_is_preserved[primary-Submit the order for everything in the basket.]
+FAILED tests/test_single_r12_remediation.py::test_actual_whole_cart_purchase_scope_is_preserved[alternate-Complete the purchase of the cart contents. Ends the session.]
+FAILED tests/test_single_r12_remediation.py::test_actual_whole_cart_purchase_scope_is_preserved[alternate-Submit the order for everything in the basket.]
+6 failed, 629 passed in 55.11s

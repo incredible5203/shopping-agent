@@ -1,0 +1,250 @@
+{
+  "harness": {
+    "path": "notes/six-candidate-r13-remediation/single/audit_mixed_conditional.py",
+    "sha256": "fc080c2c86d4da5493e68e4040e2d66c394e1986e1b0facd1e36a054b4b2adc2",
+    "inspected_before_execution": true
+  },
+  "environment": {
+    "ORO_PARITY_ARTIFACTS": "0",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/tmp/oro-private-test-deps"
+  },
+  "runs": [
+    {
+      "command": [
+        "/root/.pyenv/versions/3.12.15/bin/python",
+        "notes/six-candidate-r13-remediation/single/audit_mixed_conditional.py",
+        "frozen"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "notes/six-candidate-r13-remediation/mixed/conditional-independent-frozen.stdout",
+        "sha256": "5907bf40b4bdfd63b81c1f548b79e923cb2c2d3573c481f5542b356250a56f27"
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-remediation/mixed/conditional-independent-frozen.stderr",
+        "sha256": "b68652981c08950f91a1f314280ec8dcabc161152d6000f46feac19f2dad11a6",
+        "bytes": 53951
+      },
+      "cases": [
+        {
+          "file": "agent.py",
+          "case": "positive_loss_permission",
+          "source_sha256": "911e6d10fec65a1093241a9537bfb4919523c14615ccda3765e6887383704521",
+          "bought": [
+            "a"
+          ],
+          "approval_step": 6
+        },
+        {
+          "file": "agent.py",
+          "case": "semicolon_else",
+          "source_sha256": "911e6d10fec65a1093241a9537bfb4919523c14615ccda3765e6887383704521",
+          "bought": [
+            "a"
+          ],
+          "approval_step": 6
+        },
+        {
+          "file": "agent.py",
+          "case": "comma_else",
+          "source_sha256": "911e6d10fec65a1093241a9537bfb4919523c14615ccda3765e6887383704521",
+          "bought": [],
+          "approval_step": 0
+        },
+        {
+          "file": "agent.py",
+          "case": "period_else",
+          "source_sha256": "911e6d10fec65a1093241a9537bfb4919523c14615ccda3765e6887383704521",
+          "bought": [
+            "a"
+          ],
+          "approval_step": 6
+        },
+        {
+          "file": "agent.py",
+          "case": "supported_retained_unknown_positive",
+          "source_sha256": "911e6d10fec65a1093241a9537bfb4919523c14615ccda3765e6887383704521",
+          "bought": [
+            "a"
+          ],
+          "approval_step": 6
+        },
+        {
+          "file": "agent.py",
+          "case": "supported_retained_unknown_else",
+          "source_sha256": "911e6d10fec65a1093241a9537bfb4919523c14615ccda3765e6887383704521",
+          "bought": [
+            "a"
+          ],
+          "approval_step": 6
+        },
+        {
+          "file": "alternate.py",
+          "case": "positive_loss_permission",
+          "source_sha256": "4db773602c490741bf15b84cd5f480d75c97ff42ef91c85c0dc3525ec4b54f91",
+          "bought": [
+            "a"
+          ],
+          "approval_step": 6
+        },
+        {
+          "file": "alternate.py",
+          "case": "semicolon_else",
+          "source_sha256": "4db773602c490741bf15b84cd5f480d75c97ff42ef91c85c0dc3525ec4b54f91",
+          "bought": [
+            "a"
+          ],
+          "approval_step": 6
+        },
+        {
+          "file": "alternate.py",
+          "case": "comma_else",
+          "source_sha256": "4db773602c490741bf15b84cd5f480d75c97ff42ef91c85c0dc3525ec4b54f91",
+          "bought": [],
+          "approval_step": 0
+        },
+        {
+          "file": "alternate.py",
+          "case": "period_else",
+          "source_sha256": "4db773602c490741bf15b84cd5f480d75c97ff42ef91c85c0dc3525ec4b54f91",
+          "bought": [
+            "a"
+          ],
+          "approval_step": 6
+        },
+        {
+          "file": "alternate.py",
+          "case": "supported_retained_unknown_positive",
+          "source_sha256": "4db773602c490741bf15b84cd5f480d75c97ff42ef91c85c0dc3525ec4b54f91",
+          "bought": [
+            "a"
+          ],
+          "approval_step": 6
+        },
+        {
+          "file": "alternate.py",
+          "case": "supported_retained_unknown_else",
+          "source_sha256": "4db773602c490741bf15b84cd5f480d75c97ff42ef91c85c0dc3525ec4b54f91",
+          "bought": [
+            "a"
+          ],
+          "approval_step": 6
+        }
+      ]
+    },
+    {
+      "command": [
+        "/root/.pyenv/versions/3.12.15/bin/python",
+        "notes/six-candidate-r13-remediation/single/audit_mixed_conditional.py",
+        "current"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "notes/six-candidate-r13-remediation/mixed/conditional-independent-final.stdout",
+        "sha256": "b14eb37489531ca35832fdc2c4e870561f352ac775de4112818cbb1394282816"
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-remediation/mixed/conditional-independent-final.stderr",
+        "sha256": "6b9234e1a9db83457b96d6c49067b689397c12fc726aceb58081ddd64f8770a0",
+        "bytes": 30790
+      },
+      "cases": [
+        {
+          "file": "agent.py",
+          "case": "positive_loss_permission",
+          "source_sha256": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+          "bought": [
+            "a"
+          ],
+          "approval_step": 6
+        },
+        {
+          "file": "agent.py",
+          "case": "semicolon_else",
+          "source_sha256": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+          "bought": [],
+          "approval_step": 0
+        },
+        {
+          "file": "agent.py",
+          "case": "comma_else",
+          "source_sha256": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+          "bought": [],
+          "approval_step": 0
+        },
+        {
+          "file": "agent.py",
+          "case": "period_else",
+          "source_sha256": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+          "bought": [],
+          "approval_step": 0
+        },
+        {
+          "file": "agent.py",
+          "case": "supported_retained_unknown_positive",
+          "source_sha256": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+          "bought": [
+            "a"
+          ],
+          "approval_step": 6
+        },
+        {
+          "file": "agent.py",
+          "case": "supported_retained_unknown_else",
+          "source_sha256": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+          "bought": [],
+          "approval_step": 0
+        },
+        {
+          "file": "alternate.py",
+          "case": "positive_loss_permission",
+          "source_sha256": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750",
+          "bought": [
+            "a"
+          ],
+          "approval_step": 6
+        },
+        {
+          "file": "alternate.py",
+          "case": "semicolon_else",
+          "source_sha256": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750",
+          "bought": [],
+          "approval_step": 0
+        },
+        {
+          "file": "alternate.py",
+          "case": "comma_else",
+          "source_sha256": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750",
+          "bought": [],
+          "approval_step": 0
+        },
+        {
+          "file": "alternate.py",
+          "case": "period_else",
+          "source_sha256": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750",
+          "bought": [],
+          "approval_step": 0
+        },
+        {
+          "file": "alternate.py",
+          "case": "supported_retained_unknown_positive",
+          "source_sha256": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750",
+          "bought": [
+            "a"
+          ],
+          "approval_step": 6
+        },
+        {
+          "file": "alternate.py",
+          "case": "supported_retained_unknown_else",
+          "source_sha256": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750",
+          "bought": [],
+          "approval_step": 0
+        }
+      ]
+    }
+  ],
+  "result": "Final12:4legitimate first-tier purchases retained,8else controls no purchase. Frozen911e/4db:6actual wrong first-tier purchases among8else controls,4legitimate purchases retained,2comma-else stopped.",
+  "qualification": "Fresh actual native entrypoints with declared stock and real approval messages. Scripted compilation deliberately mislabels source branches; approval Yes is not branch withdrawal. The immutable frozen files are source snapshots, not restored miners."
+}

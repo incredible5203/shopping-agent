@@ -1,0 +1,154 @@
+......F.....F...........F.....F......F..F.....F..F...................... [ 42%]
+........................................................................ [ 85%]
+........................                                                 [100%]
+=================================== FAILURES ===================================
+_ test_faithful_native_floor_preserves_actual_price_boundary[agent.py-70-I will reject any offer priced below 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'I will reject any offer priced below 70 TOK', price = 70
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (70 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7893e7b29580>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[agent.py-80-I will reject any offer priced below 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'I will reject any offer priced below 70 TOK', price = 80
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (80 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7893e7780410>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-70-I will reject any offer priced below 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'I will reject any offer priced below 70 TOK', price = 70
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (70 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7893e778cd40>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-80-I will reject any offer priced below 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'I will reject any offer priced below 70 TOK', price = 80
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (80 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7893e779ff50>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_dual_upper_denial_does_not_invert_the_other_direction[agent.py-40-No offer dearer than 70 TOK is acceptable] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'No offer dearer than 70 TOK is acceptable', price = 40
+
+    @pytest.mark.parametrize('source',['Anything costing more than 70 TOK is forbidden','No offer dearer than 70 TOK is acceptable','The price must not rise above 70 TOK'])
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_dual_upper_denial_does_not_invert_the_other_direction(target,source,price):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source})
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price<=70)
+E       assert False == (40 <= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7893e779e600>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:43: AssertionError
+_ test_dual_upper_denial_does_not_invert_the_other_direction[agent.py-70-No offer dearer than 70 TOK is acceptable] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'No offer dearer than 70 TOK is acceptable', price = 70
+
+    @pytest.mark.parametrize('source',['Anything costing more than 70 TOK is forbidden','No offer dearer than 70 TOK is acceptable','The price must not rise above 70 TOK'])
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_dual_upper_denial_does_not_invert_the_other_direction(target,source,price):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source})
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price<=70)
+E       assert False == (70 <= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7893e77b7770>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:43: AssertionError
+_ test_dual_upper_denial_does_not_invert_the_other_direction[alternate.py-40-No offer dearer than 70 TOK is acceptable] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'No offer dearer than 70 TOK is acceptable', price = 40
+
+    @pytest.mark.parametrize('source',['Anything costing more than 70 TOK is forbidden','No offer dearer than 70 TOK is acceptable','The price must not rise above 70 TOK'])
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_dual_upper_denial_does_not_invert_the_other_direction(target,source,price):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source})
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price<=70)
+E       assert False == (40 <= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7893e77cadb0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:43: AssertionError
+_ test_dual_upper_denial_does_not_invert_the_other_direction[alternate.py-70-No offer dearer than 70 TOK is acceptable] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'No offer dearer than 70 TOK is acceptable', price = 70
+
+    @pytest.mark.parametrize('source',['Anything costing more than 70 TOK is forbidden','No offer dearer than 70 TOK is acceptable','The price must not rise above 70 TOK'])
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_dual_upper_denial_does_not_invert_the_other_direction(target,source,price):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source})
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price<=70)
+E       assert False == (70 <= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7893e77d0980>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:43: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[agent.py-70-I will reject any offer priced below 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[agent.py-80-I will reject any offer priced below 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-70-I will reject any offer priced below 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-80-I will reject any offer priced below 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_dual_upper_denial_does_not_invert_the_other_direction[agent.py-40-No offer dearer than 70 TOK is acceptable]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_dual_upper_denial_does_not_invert_the_other_direction[agent.py-70-No offer dearer than 70 TOK is acceptable]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_dual_upper_denial_does_not_invert_the_other_direction[alternate.py-40-No offer dearer than 70 TOK is acceptable]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_dual_upper_denial_does_not_invert_the_other_direction[alternate.py-70-No offer dearer than 70 TOK is acceptable]
+8 failed, 160 passed, 216 deselected in 11.75s

@@ -323,7 +323,7 @@ def test_grounded_nonfinancial_property_unit_and_message_count_keep_their_roles(
 def test_voucher_order_threshold_remains_a_local_source_role(target):
     phrase='A 20 credit voucher applies to orders of at least 50 credits'
     voucher={'kind':'fixed','discount':20,'threshold':50,'unit':'credits','quote':phrase[2:]}
-    c=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'},extra={'voucher':voucher})
-    world=h.World([h.product('a','Widget A',60)],'Buy one widget with the lowest total within 100 credits. '+phrase+'.')
+    c=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'},extra={'voucher':voucher},exhaustive=True)
+    world=h.World([h.product('a','Widget A',60,category='widget')],'Buy one widget with the lowest total within 100 credits. '+phrase+'.',exhaustive=True)
     execute(target,world,c)
     assert world.purchases==[{'product_id':'a','quantity':1}]

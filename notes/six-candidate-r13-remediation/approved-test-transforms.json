@@ -6,6 +6,20 @@
       "old": "assert alternate.IMPLEMENTATION_ID=='mixed_adaptive.transaction_workflow.v14'",
       "new": "assert alternate.IMPLEMENTATION_ID=='mixed_adaptive.transaction_workflow.v15'",
       "reason": "Advance the current candidate identity without changing behavioral expectations."
+    },
+    {
+      "path": "tests/test_mixed_specialization_policy.py",
+      "function": "test_x1_legacy_and_oversized_menu_keep_original_next_behavior",
+      "old": "    assert candidate.calls==common.calls and candidate.bought==common.bought==['a']",
+      "new": "    expected_calls=copy.deepcopy(common.calls)\n    questions=[row for row in expected_calls if row['name']=='AskShopper']\n    assert len(questions)==1\n    assert questions[0]['args']=={'message':'May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?'}\n    questions[0]['args']={'message':'May I buy 1 x Red item a color red (a, item 1) for 30 credits?'}\n    assert candidate.calls==expected_calls and candidate.bought==common.bought==['a']",
+      "reason": "Two parameterized native-menu controls preserve complete call equality except the exact source-grounded JSON-to-plain-field approval display explicitly required by the R13 plan. Assert the exact immutable common question before transforming it; preserve product, quantity, payable, unit, action sequence, completion and policy owner."
+    },
+    {
+      "path": "tests/test_multi_r8_remediation.py",
+      "function": "test_voucher_order_threshold_remains_a_local_source_role",
+      "old": "    c=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'},extra={'voucher':voucher})\n    world=h.World([h.product('a','Widget A',60)],'Buy one widget with the lowest total within 100 credits. '+phrase+'.')",
+      "new": "    c=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'},extra={'voucher':voucher},exhaustive=True)\n    world=h.World([h.product('a','Widget A',60,category='widget')],'Buy one widget with the lowest total within 100 credits. '+phrase+'.',exhaustive=True)",
+      "reason": "The unchanged shopper request demands the lowest total. The original top-k tool/compiler/world supplied no exhaustive inventory, so its successful purchase could discard that source objective. Preserve the exact voucher, query and purchase assertion, while declaring and actually returning complete inventory in this positive fixture. Match its product category to the actual exact category search; the original default widgets differs from the requested widget catalogue. Supplementary native top-k-negative and exhaustive-positive twins retain the global objective boundary."
     }
   ]
 }

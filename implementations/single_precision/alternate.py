@@ -22,7 +22,7 @@ from decimal import Decimal, InvalidOperation
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.obligation_graph.v14"
+IMPLEMENTATION_ID = "single_precision.obligation_graph.v15"
 ABSENT = object()
 
 
@@ -521,7 +521,9 @@ class PrecisionProofs:
                 raise ValueError("invalid_tool_paths:"+descriptor["name"])
             description = self.schemas[descriptor["name"]].get("description", "")
             basket_quote = re.search(r"\b(?:payable|fees?|charges?|including)\b|\b(?:cart|basket|order)\b.{0,60}\b(?:total|final|quote)\b|\b(?:total|final|quote)\b.{0,60}\b(?:cart|basket|order)\b", description, re.I)
-            if descriptor["role"] == "quote" and paths.get("id") and (not re.search(r"\b(?:total|payable|final|quote)\b", description, re.I) or re.search(r"\b(?:stock|availability)\b", description, re.I) and not basket_quote):
+            component = re.search(r"\b(?:unit|line)\s+(?:price|total)\b|\b(?:one|a|single|each)\s+(?:variant|SKU|product|item)\s+line\b", description, re.I)
+            whole = re.search(r"\b(?:whole|entire|all)\s+(?:basket|cart|order)\b|\b(?:fees?|charges?|payable)\b", description, re.I)
+            if descriptor["role"] == "quote" and paths.get("id") and (component and not whole or not re.search(r"\b(?:total|payable|final|quote)\b", description, re.I) or re.search(r"\b(?:stock|availability)\b", description, re.I) and not basket_quote):
                 descriptor = {**descriptor, "role": "detail"}
             roles.setdefault(descriptor["role"], []).append(copy.deepcopy(descriptor))
         duties = {d.get("id"): d for d in raw.get("procedures", []) if isinstance(d, dict)}
@@ -899,6 +901,16 @@ class PrecisionProofs:
                 self.queries.clear()
                 self.completed_queries.clear()
         self.catalog_proof(descriptor, observation, extracted.get("coverage"))
+        # A graph identity node is independent of payable. Its proposed path
+        # still needs the actual current-cart declaration and actual empty list.
+        identity = extracted.get("cart_identity")
+        if descriptor["role"] == "cart_view" and isinstance(identity, dict) and isinstance(observation, dict) and observation.get("complete") is not False:
+            path, quoted = identity.get("lines_path"), identity.get("quote")
+            description = self.schemas[descriptor["name"]].get("description", "")
+            proof = re.sub(r"\(\s*may be empty\s*\)", "", quoted, flags=re.I) if isinstance(quoted, str) else ""
+            bound = isinstance(path, list) and bool(path) and bool(quoted) and quoted in description and all(isinstance(part, str) and re.search(r"(?<!\w)"+re.escape(part)+r"(?!\w)", quoted, re.I) for part in path)
+            if bound and re.search(r"\b(?:read|view|inspect|show|return|list|get|fetch|retrieve|look at)\b.{0,80}\b(?:cart|basket)\b", proof, re.I) and not re.search(r"\b(?:not|never|history|past|previous|log|may|might)\b", proof, re.I) and self.effect(descriptor["name"], self.journal[self.step].get("args", {})) == "read" and lookup(observation, path) == []:
+                self.cart, self.cart_known, self.cart_dirty, self.cart_seen_step = (), True, False, self.step
         self.payable_proof(descriptor, observation, extracted.get("cost"))
         if descriptor["role"] in {"cart_view", "cart_add", "cart_remove"}:
             proof = extracted.get("cost")
@@ -1366,11 +1378,20 @@ class PrecisionProofs:
         if not isinstance(node, dict) or node.get("kind") != "selected_offer_loss" or type(node.get("next_tier")) is not int or node["next_tier"] != 1 or level != 1: return False
         source = node.get("quote")
         if not isinstance(source, str) or not source or self.query.count(source) != 1 or rule["quote"] not in source: return False
-        words = re.findall(r"[a-z]+", source.lower())
-        if set(words) & {"any", "all", "every", "anywhere", "none"} or "no eligible" in source.lower() or re.search(r"\b(?:do not|don't|never|must not|cannot|can't)\b", source, re.I): return False
-        contingent = re.search(r"\b(?:if|when)\b(.+?)(?:,|;)", source, re.I)
-        if not contingent or not re.search(r"\b(?:selected|chosen|that exact|this exact)\b", contingent[1], re.I) or not re.search(r"\b(?:disappears?|unavailable|out of stock|removed|over budget)\b", contingent[1], re.I): return False
+        contingent = re.match(r"\s*(?:if|when|should)\s+(.+?)(?:,|;)", source, re.I)
+        if not contingent or not re.search(r"\b(?:selected|chosen|that exact|this exact)\b", contingent[1], re.I): return False
+        antecedent_words = re.findall(r"[a-z]+", contingent[1].lower())
+        if set(antecedent_words) & {"any", "all", "every", "anywhere", "none"} or "no eligible" in contingent[1].lower(): return False
+        state = r"\b(?:disappears?|unavailable|out of stock|removed|over budget|sells? out|sold out|no longer available|not available)\b"
+        exposed = re.sub(state, " LOST ", contingent[1], flags=re.I)
+        if "LOST" not in exposed or re.search(r"\b(?:not|no|never|unless|cannot|can't|don't|do not)\b", exposed, re.I): return False
         if not re.match(r"\s*(?:try|choose|select|consider|switch|change|use)\b", rule["quote"], re.I): return False
+        conclusion = source[contingent.end():].strip(" .;")
+        if conclusion.count(rule["quote"]) != 1: return False
+        preserved, trailing = conclusion.split(rule["quote"], 1)
+        if trailing.strip(" .;"): return False
+        preservation = r"(?:(?:keep|retain|preserve)\s+(?:(?:the\s+)?budget\s+and\s+stock\s+requirement|all\s+(?:other\s+)?(?:hard\s+)?requirements)(?:\s+firm)?|(?:do not|don't|never)\s+relax\s+(?:the\s+)?budget\s+or\s+stock\s+requirement)"
+        if preserved.strip(" ,;") and not re.fullmatch(r"\s*"+preservation+r"\s*[,;]?\s*", preserved, re.I): return False
         seed = self.selected_origins.get(item["id"])
         if not seed or seed["request"] != self.request_stamp() or seed["quantity"] != item["quantity"]: return False
         original = self.offers.get(seed["key"])
@@ -1847,10 +1868,25 @@ class PrecisionProofs:
                 width = 2 if words[-2:] in [["lowish", "at"], ["highish", "at"]] else 1
                 approximate &= len(words) <= width or words[-width-1] not in {"not", "no", "never"}
                 if approximate:
-                    pure = r"\s*(?:(?:my|our|the|a|an)\s+)?(?:total(?:\s+budget)?|budget|spending|spend|price|cost)(?:\s+(?:is|must be|may be|should be))?\s+(?:around|about|roughly|approximately|near|(?:low|high)ish(?:\s+at)?)\s+[0-9]+(?:\.[0-9]+)?\s+"+re.escape(currency)+r"\s*[.!]?\s*"
-                    approximate = re.fullmatch(pure, fragment, re.I) is not None
+                    approximate = self.financial_approximation(fragment, decimal(token.group(1)), currency)
                 nodes.append({"source": fragment, "span": [token.start(), token.end()], "number": decimal(token.group(1)), "currency": currency, "isolated": count == 1, "proved": False, "prior_edge": prior, "approximate": approximate})
         return nodes
+
+    def financial_approximation(self, text, amount, currency):
+        """A complete financial source node, with no concealed residual words."""
+        literal = list(re.finditer(r"(?<![\w.+-])([0-9]+(?:\.[0-9]+)?)\s*"+re.escape(currency)+r"(?!\w)", text))
+        if len(literal) != 1 or decimal(literal[0][1]) != amount: return False
+        before, after = text[:literal[0].start()].strip(), text[literal[0].end():].strip(" .!")
+        tokens = re.findall(r"[a-z]+", before.lower())
+        approximation = [["around"], ["about"], ["roughly"], ["approximately"], ["near"], ["lowish"], ["highish"], ["lowish", "at"], ["highish", "at"]]
+        suffix = next((part for part in reversed(approximation) if tokens[-len(part):] == part), None)
+        if suffix is None: return False
+        head = " ".join(tokens[:-len(suffix)])
+        dimension = r"(?:(?:keep|set|use)\s+)?(?:(?:my|our|the|a|an)\s+)?(?:total(?:\s+(?:budget|spending|price|cost))?|budget|spending|price|cost|ceiling|outlay)(?:\s+(?:is|must be|may be|should be|at))?"
+        action = r"(?:(?:i|we)\s+(?:(?:can|may|could|would)\s+)?)?(?:spend|pay|budget|allocate)"
+        if not after and (re.fullmatch(dimension, head) or re.fullmatch(action, head)): return True
+        if not head and re.fullmatch(r"(?:total|overall|to spend)?(?:(?:\s+)?(?:would be|is)\s+(?:ideal|preferred|the target))?", after, re.I): return True
+        return bool(head in {"i have", "we have"} and re.fullmatch(r"to (?:spend|pay)", after, re.I))
 
     def original_money_edge(self, words, number, currency, source):
         # A longest operator suffix owns its original direction. Exterior
@@ -3072,7 +3108,11 @@ class PrecisionProofs:
             for position, _, fragment in self.source_ranges(text):
                 if self.monetary_comparisons(fragment): continue
                 form = fragment.strip().lower()
-                actual_act = form in {"yes", "true"} or self.proposed_action_owner(fragment, question) or self.appraisal_edge(fragment)
+                decision_terms = form.split()
+                if decision_terms[:1] == ["please"]: decision_terms = decision_terms[1:]
+                if decision_terms[-1:] == ["please"]: decision_terms = decision_terms[:-1]
+                native_atom = len(decision_terms) == 1 and decision_terms[0] in {"yes", "true", "yep", "sure", "certainly", "absolutely"}
+                actual_act = native_atom or self.proposed_action_owner(fragment, question) or self.appraisal_edge(fragment)
                 owned = self.semantic_reply_edge(fragment, text, position, question, interpretation) is True and any(isinstance(node, dict) and node.get("kind") == "answer" and node.get("quote", "").strip(" .!?").lower() == form for node in interpretation.get("source_clauses", []))
                 decision |= actual_act or owned
             if not decision: answer = None
@@ -3191,6 +3231,18 @@ class PrecisionProofs:
         # insertion or purchase clause. Parentheses are still source evidence.
         numeric = r"[+-]?\d+(?:\.\d+)?|zero|one|two|three|four|five|six|seven|eight|nine|ten"
         for statement in re.split(r"[;!?()]|\.(?!\d)", text):
+            passive = r"\b(?:units?|items?|products?|variants?)\s+(?:added|inserted|ordered|purchased)\s*(?:(?:are|is)\s*)?[:=]?\s*(?P<post>"+numeric+r")\b|\b(?:added|inserted|ordered|purchased)\s+(?:units?|items?|products?|variants?)\s*[:=]\s*(?P<pre>"+numeric+r")\b"
+            if any(not re.fullmatch(r"one|\+?1(?:\.0+)?", match["post"] or match["pre"], re.I) for match in re.finditer(passive, statement, re.I)): return False
+            passive_effect = re.search(r"\b(?:units?|items?|products?|variants?)\b.{0,30}\b(?:added|inserted|purchased|ordered)\b|\b(?:insertion|purchase|order)\s+quantity\b", statement, re.I)
+            if passive_effect and re.search(r"\b(?:up to|from|between|ranges?|unknown|variable|unspecified)\b", statement, re.I): return False
+            if passive_effect:
+                extent = re.split(r",|\b(?:and|but)\b(?=\s*(?:stock|inventory|price|total|cart|basket|response|result)\b)", statement[passive_effect.end():], maxsplit=1, flags=re.I)[0]
+                quantities = re.findall(r"(?<!\w)("+numeric+r")(?!\w)", extent, re.I)
+                if re.search(r"\b(?:can|may|might|could)\b", extent, re.I) or any(not re.fullmatch(r"one|\+?1(?:\.0+)?", value, re.I) for value in quantities): return False
+                # A quantity-bearing graph premise needs a whole positive
+                # exact-one proposition, not the first act's singular noun.
+                fixed = r"\s*[:=]?\s*(?:(?:are|is|equals?|defaults?\s+to)\s+)?(?:(?:exactly|always|fixed\s+at)\s+)?(?:\+?1(?:\.0+)?|one)(?:\s+units?)?(?:\s+(?:each|per)\s+call)?\s*"
+                if not re.fullmatch(fixed, extent, re.I): return False
             assignments = re.finditer(r"\bquantity\s*(?:(?:added|inserted|purchased|ordered)\s*)?(?:is|equals?|defaults?\s+to|[:=])\s*(?:(?:always|exactly|fixed\s+at)\s+)?(?P<value>"+numeric+r")\b", statement, re.I)
             for assignment in assignments:
                 owner = statement[:assignment.start()]
@@ -3199,8 +3251,8 @@ class PrecisionProofs:
             batch = re.finditer(r"\b(?:batch\s+size\s*(?:(?:is|equals?|[:=])\s*)?|(?:units?|items?|products?|variants?)\s+per\s+call\s*(?:(?:is|equals?|[:=])\s*)?)(?P<size>"+numeric+r")\b|\b(?P<percall>"+numeric+r")\s+(?:units?|items?|products?|variants?)\s+(?:per|each)\s+call\b", statement, re.I)
             if any(not re.fullmatch(r"one|\+?1(?:\.0+)?", match["size"] or match["percall"], re.I) for match in batch): return False
         for clause in re.split(r"[.;!?]", text):
-            if re.search(r"\bquantity\b.{0,50}\b(?:variable|unknown|unspecified|unbounded|not\s+(?:fixed|one|1))\b|\b(?:all|every)\s+(?:available\s+)?(?:units?|items?|products?|variants?)\b", clause, re.I): return False
-            if re.search(r"\b(?:add|adds|put|puts|insert|inserts|buy|buys|purchase|purchases|order|orders)\b.{0,35}\b(?:0|[2-9]|[1-9][0-9]+|two|three|four|five|six|seven|eight|nine|ten)\s+(?:units?|items?|products?|variants?)\b", clause, re.I): return False
+            if re.search(r"\bquantity\b.{0,50}\b(?:variable|unknown|unspecified|unbounded|not\s+(?:fixed|one|1))\b", clause, re.I): return False
+            if re.search(r"\b(?:add|adds|put|puts|insert|inserts|buy|buys|purchase|purchases|order|orders)\b.{0,35}\b(?:0|[2-9]|[1-9][0-9]+|two|three|four|five|six|seven|eight|nine|ten|all|every)\s+(?:available\s+)?(?:units?|items?|products?|variants?)\b", clause, re.I): return False
         if re.search(r"\b(?:multiple|several|variable)\s+(?:units|items|products|variants)\s+(?:per|each)\s+call\b|\b(?:per|each)\s+call\b.{0,30}\b(?:multiple|several|variable)\b", text, re.I): return False
         verbs = r"(?:add|adds|put|puts|insert|inserts)" if insertion else r"(?:buy|buys|purchase|purchases|order|orders|place(?:s)?\s+(?:the\s+)?order(?:\s+for)?)"
         for sentence in re.split(r"[.;()]", text):
@@ -3213,6 +3265,37 @@ class PrecisionProofs:
             if re.match(verbs+r"\s+(?:(?:the\s+)?(?:selected|specified)|a specific|a|an|the)\s+(?:product\s+)?(?:variant|product|item|unit)\b", argument, re.I): return True
         quantity = re.search(r"\bquantity\b.{0,20}\b(?:always|exactly|fixed)\b.{0,8}\b(?:one|1)\b", text, re.I)
         return bool(quantity and not re.search(r"\bquantity\b.{0,35}\b(?:not|variable|up to)\b", text, re.I))
+
+    def whole_cart_effect(self, descriptor):
+        clauses = re.split(r"[.!?;]", self.schemas[descriptor["name"]].get("description", ""))
+        for clause in clauses[1:]:
+            if re.search(r"\b(?:if|unless|provided|only when)\b|\b(?:some|partial)\b.{0,30}\b(?:lines?|items?|basket|cart)\b", clause, re.I): return False
+            if re.search(r"\b(?:do not|don't|never|cannot|can't|must not)\b.{0,35}\b(?:buy|purchase|order|checkout|check out|submit|pay)\b", clause, re.I): return False
+            if re.search(r"\bnever\s+call\s+twice\b", clause, re.I) and any(row.get("tool") == descriptor["name"] and row.get("role") == "buy" for row in self.journal.values()): return False
+        sentence = clauses[0].strip()
+        if re.search(r"\b(?:not|never|some|except|partial)\b", sentence, re.I): return False
+        conditional = re.search(r"\b(?:if|unless|provided|only when)\b", sentence, re.I)
+        if conditional:
+            tail = sentence[conditional.start():]
+            if not self.cart_known or not self.cart or not re.fullmatch(r"unless\s+(?:it|the cart|the basket)\s+is\s+empty", tail, re.I): return False
+            sentence = sentence[:conditional.start()].strip()
+        words = sentence.lower().split()
+        if words[:2] in [["complete", "checkout"], ["proceed", "to"]]:
+            words = words[1:] if words[0] == "complete" else words[2:]
+        form = " ".join(words)
+        if re.fullmatch(r"(?:checkout|check out)(?:\s+(?:with\s+)?(?:the|your|current|the current)\s+(?:cart|basket))?", form): return True
+        if re.fullmatch(r"(?:pay for|buy|purchase) (?:everything|all(?: items)?|what is) in the (?:cart|basket)", form): return True
+        return bool(re.fullmatch(r"submit the (?:cart|basket) as an? order|(?:place|complete|submit|execute) (?:the )?(?:order|purchase)\b.*\b(?:cart|basket)(?: contents)?", form))
+
+    def permitted_order_scope(self, descriptor):
+        for statement in re.split(r"[.!?;]", self.schemas[descriptor["name"]].get("description", ""))[1:]:
+            passive = r"\s*(?:the\s+)?(?:purchas(?:e|ing)|ordering|checkout|payment|(?:placing|submitting)\s+(?:the|this|an?)\s+order)\s+(?:is|are)\s+(?:(?:strictly|currently)\s+)?(?:prohibited|forbidden|disallowed|not\s+(?:allowed|permitted))\b"
+            if re.match(passive, statement, re.I): return False
+            ban = re.search(r"\b(?:do not|don't|never|cannot|can't|must not)\b.{0,35}\b(?:buy|purchase|order|checkout|check out|submit|pay)\b", statement, re.I)
+            subset = re.search(r"\b(?:only\s+some|partial)\b.{0,30}\b(?:lines?|items?|cart|basket)\b", statement, re.I)
+            conditional = re.match(r"\s*(?:only if|unless|provided|only when)\b", statement, re.I)
+            if ban or subset or conditional: return False
+        return True
 
     def inspect_cart(self, descriptor, desired):
         context = "cart-read:"+digest((desired, self.cart, self.revision, [(key, row["facts"]) for key, row in sorted(self.offers.items())]))
@@ -3599,7 +3682,7 @@ class PrecisionProofs:
         if any(not self.procedure_proof(d, lines) for d in self.contract.get("procedures", []) if d["when"] == "before_buy"):
             return False
         descriptor = self.action("buy")
-        if descriptor is None:
+        if descriptor is None or not self.permitted_order_scope(descriptor):
             return False
         scope = self.selected_scope(lines)
         if self.action("cart_add") and (not self.cart_known or self.cart != scope):
@@ -3611,7 +3694,7 @@ class PrecisionProofs:
             values = {"id": identifier, "sku": sku}
             if descriptor.get("paths", {}).get("quantity"):
                 values["quantity"] = quantity
-            elif quantity != 1 or not (self.one_unit(descriptor) or self.cart_known and self.cart == scope and re.search(r"\b(?:checkout|check out|order|purchase)\b.{0,100}\b(?:cart|basket)\b", self.schemas[descriptor["name"]].get("description", ""), re.I) and not re.search(r"\b(?:not|never|except|unless|some)\b", self.schemas[descriptor["name"]].get("description", ""), re.I)):
+            elif quantity != 1 or not (self.one_unit(descriptor) or self.cart_known and self.cart == scope and self.whole_cart_effect(descriptor)):
                 return False
         elif self.cart_known and self.cart == scope and not any(descriptor.get("paths", {}).get(k) for k in ("id", "sku", "quantity")):
             values = {}

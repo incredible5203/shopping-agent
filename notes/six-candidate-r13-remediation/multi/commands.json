@@ -1,0 +1,788 @@
+{
+  "note": "Exact commands in run_check records include all source/test/helper before/after bindings. Failed, deselected, changing-input and interrupted runs remain developmental; they are not pooled with final source/artifact acceptance. No paid/network execution.",
+  "environment": {
+    "PYTHONPATH": "/tmp/oro-private-test-deps",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "ORO_PARITY_ARTIFACTS": "0"
+  },
+  "gate_commands": [
+    {
+      "record": "notes/six-candidate-r13-remediation/multi-acceptance-phase-4.json",
+      "record_sha256": "098fe2e2ef728ef6f9c7dabbc09e1be62c04c1caccfe2a421db9352fc606d89a",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_six_candidate_r13_multi_contracts.py",
+        "tests/test_six_candidate_r13_multi_contingencies.py"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONPATH": "/tmp/oro-private-test-deps",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "returncode": 1,
+      "elapsed_seconds": 15.077127794735134,
+      "inputs_stable": true,
+      "raw_log": "notes/six-candidate-r13-remediation/multi-acceptance-phase-4.log",
+      "raw_summary": [
+        "24 failed, 134 passed in 14.59s"
+      ]
+    },
+    {
+      "record": "notes/six-candidate-r13-remediation/multi-acceptance-phase-5.json",
+      "record_sha256": "39f69f86451a23187bd9b22a9bd6928fd6fd243300f8b5a1aeece964f0daa1af",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_six_candidate_r13_multi_contracts.py",
+        "tests/test_six_candidate_r13_multi_contingencies.py"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONPATH": "/tmp/oro-private-test-deps",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "returncode": 0,
+      "elapsed_seconds": 15.419446758925915,
+      "inputs_stable": false,
+      "raw_log": "notes/six-candidate-r13-remediation/multi-acceptance-phase-5.log",
+      "raw_summary": [
+        "158 passed in 14.92s"
+      ]
+    },
+    {
+      "record": "notes/six-candidate-r13-remediation/multi-boundaries-phase-6.json",
+      "record_sha256": "58b4dae9069dca3185c278b7641733c6dd3c29609345acec7786b39d15f42cc9",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_six_candidate_r13_multi_boundaries.py"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONPATH": "/tmp/oro-private-test-deps",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "returncode": 1,
+      "elapsed_seconds": 2.9032702511176467,
+      "inputs_stable": false,
+      "raw_log": "notes/six-candidate-r13-remediation/multi-boundaries-phase-6.log",
+      "raw_summary": [
+        "4 failed, 26 passed in 2.57s"
+      ]
+    },
+    {
+      "record": "notes/six-candidate-r13-remediation/multi-boundaries-phase-7.json",
+      "record_sha256": "d2e95d705222a74c15de1ecc56ba5773c7ef5bf8dd14a3cb3d4ae9153a06bc53",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_six_candidate_r13_multi_boundaries.py",
+        "tests/test_six_candidate_r13_multi_contracts.py",
+        "tests/test_six_candidate_r13_multi_contingencies.py"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONPATH": "/tmp/oro-private-test-deps",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "returncode": 1,
+      "elapsed_seconds": 18.279215353541076,
+      "inputs_stable": true,
+      "raw_log": "notes/six-candidate-r13-remediation/multi-boundaries-phase-7.log",
+      "raw_summary": [
+        "4 failed, 184 passed in 17.74s"
+      ]
+    },
+    {
+      "record": "notes/six-candidate-r13-remediation/multi-boundaries-phase-8.json",
+      "record_sha256": "260734c3bddb9d528f498596cd86ff70a55cbfc485f766ea7b7f87e959bc1173",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_six_candidate_r13_multi_boundaries.py",
+        "tests/test_six_candidate_r13_multi_contracts.py",
+        "tests/test_six_candidate_r13_multi_contingencies.py"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONPATH": "/tmp/oro-private-test-deps",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "returncode": 0,
+      "elapsed_seconds": 17.8358258260414,
+      "inputs_stable": true,
+      "raw_log": "notes/six-candidate-r13-remediation/multi-boundaries-phase-8.log",
+      "raw_summary": [
+        "188 passed in 17.29s"
+      ]
+    },
+    {
+      "record": "notes/six-candidate-r13-remediation/multi-family-development-1.json",
+      "record_sha256": "2ba594637967819c2c49bbe3cb5b4c15b202ccd08f165d99d42c21fc6abe3183",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_multi_alternate_contracts.py",
+        "tests/test_multi_optimizer_v2.py",
+        "tests/test_multi_r2_remediation.py",
+        "tests/test_multi_r3_remediation.py",
+        "tests/test_multi_r4_remediation.py",
+        "tests/test_multi_r5_remediation.py",
+        "tests/test_multi_r6_remediation.py",
+        "tests/test_multi_r7_remediation.py",
+        "tests/test_multi_r8_remediation.py",
+        "tests/test_multi_round4_remediation.py",
+        "tests/test_multi_six_remediation.py",
+        "tests/test_multi_v2_remediation.py",
+        "tests/test_multi_r10_remediation.py",
+        "tests/test_multi_r11_remediation.py",
+        "tests/test_multi_r11_remediation_interfaces.py",
+        "tests/test_multi_r12_remediation.py",
+        "tests/test_multi_r12_interfaces.py",
+        "tests/test_multi_r12_financial_coverage.py",
+        "tests/test_multi_specialization_common.py",
+        "tests/test_multi_specialization_policy.py",
+        "tests/test_specialist_candidate_parity.py",
+        "tests/test_six_candidate_r13_multi_contracts.py",
+        "tests/test_six_candidate_r13_multi_contingencies.py",
+        "tests/test_six_candidate_r13_multi_boundaries.py"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONPATH": "/tmp/oro-private-test-deps",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "returncode": 4,
+      "elapsed_seconds": 0.34431015979498625,
+      "inputs_stable": true,
+      "raw_log": "notes/six-candidate-r13-remediation/multi-family-development-1.log",
+      "raw_summary": [
+        "no tests ran in 0.04s"
+      ]
+    },
+    {
+      "record": "notes/six-candidate-r13-remediation/multi-family-development-2.json",
+      "record_sha256": "884b9661967a1524cfb293628a6cefa30048a480d8b44e4946eabc8f57c9946e",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_multi_alternate_contracts.py",
+        "tests/test_multi_optimizer_v2.py",
+        "tests/test_multi_r10_remediation.py",
+        "tests/test_multi_r11_remediation.py",
+        "tests/test_multi_r11_remediation_interfaces.py",
+        "tests/test_multi_r12_interfaces.py",
+        "tests/test_multi_r12_remediation.py",
+        "tests/test_multi_r12_source_ownership_regressions.py",
+        "tests/test_multi_r2_remediation.py",
+        "tests/test_multi_r3_remediation.py",
+        "tests/test_multi_r4_remediation.py",
+        "tests/test_multi_r5_remediation.py",
+        "tests/test_multi_r6_remediation.py",
+        "tests/test_multi_r7_remediation.py",
+        "tests/test_multi_r8_remediation.py",
+        "tests/test_multi_round4_remediation.py",
+        "tests/test_multi_semantic_update.py",
+        "tests/test_multi_six_remediation.py",
+        "tests/test_multi_specialization_common.py",
+        "tests/test_multi_specialization_policy.py",
+        "tests/test_multi_v2_remediation.py",
+        "tests/test_specialist_candidate_parity.py",
+        "tests/test_six_candidate_r13_multi_boundaries.py",
+        "tests/test_six_candidate_r13_multi_contingencies.py",
+        "tests/test_six_candidate_r13_multi_contracts.py"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONPATH": "/tmp/oro-private-test-deps",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "returncode": 1,
+      "elapsed_seconds": 483.1008437387645,
+      "inputs_stable": false,
+      "raw_log": "notes/six-candidate-r13-remediation/multi-family-development-2.log",
+      "raw_summary": [
+        "275 failed, 5717 passed in 476.97s (0:07:56)"
+      ]
+    },
+    {
+      "record": "notes/six-candidate-r13-remediation/multi-family-final-16.json",
+      "record_sha256": "3c4c8dbad671891d629f63427294d7f848636c05b3383019d8add0a4831fa6ab",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_multi_alternate_contracts.py",
+        "tests/test_multi_optimizer_v2.py",
+        "tests/test_multi_r10_remediation.py",
+        "tests/test_multi_r11_remediation.py",
+        "tests/test_multi_r11_remediation_interfaces.py",
+        "tests/test_multi_r12_interfaces.py",
+        "tests/test_multi_r12_remediation.py",
+        "tests/test_multi_r12_source_ownership_regressions.py",
+        "tests/test_multi_r2_remediation.py",
+        "tests/test_multi_r3_remediation.py",
+        "tests/test_multi_r4_remediation.py",
+        "tests/test_multi_r5_remediation.py",
+        "tests/test_multi_r6_remediation.py",
+        "tests/test_multi_r7_remediation.py",
+        "tests/test_multi_r8_remediation.py",
+        "tests/test_multi_round4_remediation.py",
+        "tests/test_multi_semantic_update.py",
+        "tests/test_multi_six_remediation.py",
+        "tests/test_multi_specialization_common.py",
+        "tests/test_multi_specialization_policy.py",
+        "tests/test_multi_v2_remediation.py",
+        "tests/test_specialist_candidate_parity.py",
+        "tests/test_six_candidate_r13_multi_boundaries.py",
+        "tests/test_six_candidate_r13_multi_contingencies.py",
+        "tests/test_six_candidate_r13_multi_contracts.py"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONPATH": "/tmp/oro-private-test-deps",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "returncode": 1,
+      "elapsed_seconds": 536.3260741541162,
+      "inputs_stable": true,
+      "raw_log": "notes/six-candidate-r13-remediation/multi-family-final-16.log",
+      "raw_summary": [
+        "6 failed, 6032 passed in 529.56s (0:08:49)"
+      ]
+    },
+    {
+      "record": "notes/six-candidate-r13-remediation/multi-final-focus-11.json",
+      "record_sha256": "7547cff6f66c21c618759a2db3eca1db5e3fdecd389ae3efadf5f28ba013bffc",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_six_candidate_r13_multi_boundaries.py",
+        "tests/test_six_candidate_r13_multi_contingencies.py",
+        "tests/test_six_candidate_r13_multi_contracts.py",
+        "tests/test_multi_v2_remediation.py",
+        "tests/test_multi_r8_remediation.py",
+        "tests/test_r13_independent_safety_audit.py",
+        "-k",
+        "not test_voucher_order_threshold_remains_a_local_source_role"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONPATH": "/tmp/oro-private-test-deps",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "returncode": 0,
+      "elapsed_seconds": 117.73126945644617,
+      "inputs_stable": false,
+      "raw_log": "notes/six-candidate-r13-remediation/multi-final-focus-11.log",
+      "raw_summary": [
+        "1446 passed, 2 deselected in 115.84s (0:01:55)"
+      ]
+    },
+    {
+      "record": "notes/six-candidate-r13-remediation/multi-financial-phase-1.json",
+      "record_sha256": "f40264985f78bd87f5c077e64e44b785f49e9e43170bc8bdf652b5855c299fd5",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_six_candidate_r13_multi_contracts.py",
+        "-k",
+        "denial or floor",
+        "tests/test_multi_r12_remediation.py",
+        "-k",
+        "floor or lower or upper"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONPATH": "/tmp/oro-private-test-deps",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "returncode": 1,
+      "elapsed_seconds": 12.181642563082278,
+      "inputs_stable": true,
+      "raw_log": "notes/six-candidate-r13-remediation/multi-financial-phase-1.log",
+      "raw_summary": [
+        "8 failed, 160 passed, 216 deselected in 11.75s"
+      ]
+    },
+    {
+      "record": "notes/six-candidate-r13-remediation/multi-freeze-quick-12.json",
+      "record_sha256": "6425afee1d8ded11e0b93d2f69da86e28be884e63ca42ed76368042d7d8a1ff8",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_six_candidate_r13_multi_contracts.py",
+        "tests/test_six_candidate_r13_multi_contingencies.py",
+        "tests/test_six_candidate_r13_multi_boundaries.py",
+        "tests/test_multi_r8_remediation.py::test_voucher_order_threshold_remains_a_local_source_role",
+        "tests/test_multi_v2_remediation.py::test_ordered_meaning_answer_is_effective_and_not_repeated",
+        "tests/test_multi_v2_remediation.py::test_simple_price_bound_proves_large_cart_without_arbitrary_relaxation",
+        "tests/test_multi_specialization_policy.py",
+        "tests/test_r13_independent_safety_audit.py"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONPATH": "/tmp/oro-private-test-deps",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "returncode": 0,
+      "elapsed_seconds": 32.22240347508341,
+      "inputs_stable": true,
+      "raw_log": "notes/six-candidate-r13-remediation/multi-freeze-quick-12.log",
+      "raw_summary": [
+        "281 passed in 31.59s"
+      ]
+    },
+    {
+      "record": "notes/six-candidate-r13-remediation/multi-inclusive-diagnostic-17.json",
+      "record_sha256": "31f00ce66c770d50a42a86257663d2dcc8991e39339e3cb460ff96e1b0e0dfea",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_multi_r7_remediation.py",
+        "-k",
+        "complete_money_expressions_in_actual_tf6_contract",
+        "-x",
+        "-vv",
+        "--tb=long"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONPATH": "/tmp/oro-private-test-deps",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "returncode": 1,
+      "elapsed_seconds": 1.0527467960491776,
+      "inputs_stable": true,
+      "raw_log": "notes/six-candidate-r13-remediation/multi-inclusive-diagnostic-17.log",
+      "raw_summary": [
+        "================= 1 failed, 3 passed, 892 deselected in 0.72s =================="
+      ]
+    },
+    {
+      "record": "notes/six-candidate-r13-remediation/multi-preimplementation-acceptance.json",
+      "record_sha256": "d28a523b43c6b40f3bf58a5518234419b76248b4d9092cca222fbd1351589926",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_six_candidate_r13_multi_contracts.py",
+        "tests/test_six_candidate_r13_multi_contingencies.py"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONPATH": "/tmp/oro-private-test-deps",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "returncode": 1,
+      "elapsed_seconds": 13.199183081276715,
+      "inputs_stable": true,
+      "raw_log": "notes/six-candidate-r13-remediation/multi-preimplementation-acceptance.log",
+      "raw_summary": [
+        "122 failed, 36 passed in 12.76s"
+      ]
+    },
+    {
+      "record": "notes/six-candidate-r13-remediation/multi-refreeze-quick-14.json",
+      "record_sha256": "9e46f7243ca8dc8ef02f6c6545ee0b571d675f8806e4b5af78e9bfb57f9b90c1",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_six_candidate_r13_multi_boundaries.py",
+        "tests/test_six_candidate_r13_multi_contingencies.py",
+        "tests/test_six_candidate_r13_multi_contracts.py",
+        "tests/test_multi_alternate_contracts.py",
+        "tests/test_multi_v2_remediation.py",
+        "tests/test_multi_r8_remediation.py::test_voucher_order_threshold_remains_a_local_source_role",
+        "tests/test_multi_specialization_policy.py",
+        "tests/test_r13_independent_safety_audit.py"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONPATH": "/tmp/oro-private-test-deps",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "returncode": 0,
+      "elapsed_seconds": 39.6920318081975,
+      "inputs_stable": true,
+      "raw_log": "notes/six-candidate-r13-remediation/multi-refreeze-quick-14.log",
+      "raw_summary": [
+        "393 passed in 39.05s"
+      ]
+    },
+    {
+      "record": "notes/six-candidate-r13-remediation/multi-refreeze-quick-15.json",
+      "record_sha256": "32a86fac0a7902364560214fb65f7c9e6ffd2b9d1ea8aa33ae207757bbfc8b7f",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_six_candidate_r13_multi_boundaries.py",
+        "tests/test_six_candidate_r13_multi_contingencies.py",
+        "tests/test_six_candidate_r13_multi_contracts.py",
+        "tests/test_multi_alternate_contracts.py",
+        "tests/test_multi_v2_remediation.py",
+        "tests/test_multi_r8_remediation.py::test_voucher_order_threshold_remains_a_local_source_role",
+        "tests/test_multi_specialization_policy.py",
+        "tests/test_r13_independent_safety_audit.py"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONPATH": "/tmp/oro-private-test-deps",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "returncode": 0,
+      "elapsed_seconds": 38.9286545868963,
+      "inputs_stable": true,
+      "raw_log": "notes/six-candidate-r13-remediation/multi-refreeze-quick-15.log",
+      "raw_summary": [
+        "403 passed in 38.32s"
+      ]
+    },
+    {
+      "record": "notes/six-candidate-r13-remediation/multi-refreeze-quick-20.json",
+      "record_sha256": "d0dd6c0b49f4a99442545c2b619cf3159ea82f8c2d68f20b392721b9944570ed",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_six_candidate_r13_multi_boundaries.py",
+        "tests/test_six_candidate_r13_multi_contingencies.py",
+        "tests/test_six_candidate_r13_multi_contracts.py",
+        "tests/test_multi_r7_remediation.py::test_r13_complete_money_expressions_in_actual_tf6_contract",
+        "tests/test_multi_six_remediation.py::test_revised_budget_and_target_reselect_with_strict_bound_and_fresh_consent",
+        "tests/test_multi_six_remediation.py::test_fully_represented_conditional_budget_is_enforced_then_reapproved",
+        "tests/test_r11_incomplete_inventory_contract.py",
+        "tests/test_multi_specialization_policy.py",
+        "tests/test_r13_independent_safety_audit.py"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONPATH": "/tmp/oro-private-test-deps",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "returncode": 0,
+      "elapsed_seconds": 36.8040850488469,
+      "inputs_stable": true,
+      "raw_log": "notes/six-candidate-r13-remediation/multi-refreeze-quick-20.log",
+      "raw_summary": [
+        "373 passed in 36.10s"
+      ]
+    },
+    {
+      "record": "notes/six-candidate-r13-remediation/multi-regression-phase-10.json",
+      "record_sha256": "35b60fb8f42bedddfa77d735d5ffa02190a50bed354f1e90f245bf70f6a139a9",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_multi_r8_remediation.py",
+        "tests/test_multi_semantic_update.py",
+        "tests/test_multi_r4_remediation.py",
+        "tests/test_multi_specialization_policy.py",
+        "tests/test_multi_v2_remediation.py",
+        "tests/test_six_candidate_r13_multi_boundaries.py",
+        "tests/test_six_candidate_r13_multi_contingencies.py",
+        "tests/test_six_candidate_r13_multi_contracts.py",
+        "tests/test_r13_independent_safety_audit.py"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONPATH": "/tmp/oro-private-test-deps",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "returncode": 1,
+      "elapsed_seconds": 158.68505890388042,
+      "inputs_stable": false,
+      "raw_log": "notes/six-candidate-r13-remediation/multi-regression-phase-10.log",
+      "raw_summary": [
+        "4 failed, 1903 passed in 156.36s (0:02:36)"
+      ]
+    },
+    {
+      "record": "notes/six-candidate-r13-remediation/multi-regression-phase-9.json",
+      "record_sha256": "ab5ef0a94c97b84b0a548e8afe4628499c36fde6798067a68b37774c8bafe142",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_multi_alternate_contracts.py",
+        "tests/test_multi_r11_remediation.py",
+        "tests/test_multi_r12_remediation.py",
+        "tests/test_multi_r12_interfaces.py",
+        "tests/test_multi_r8_remediation.py",
+        "tests/test_multi_semantic_update.py",
+        "tests/test_six_candidate_r13_multi_boundaries.py",
+        "tests/test_six_candidate_r13_multi_contracts.py",
+        "tests/test_six_candidate_r13_multi_contingencies.py",
+        "tests/test_r13_independent_safety_audit.py"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONPATH": "/tmp/oro-private-test-deps",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "returncode": 1,
+      "elapsed_seconds": 167.54445995762944,
+      "inputs_stable": false,
+      "raw_log": "notes/six-candidate-r13-remediation/multi-regression-phase-9.log",
+      "raw_summary": [
+        "9 failed, 2175 passed in 164.98s (0:02:44)"
+      ]
+    },
+    {
+      "record": "notes/six-candidate-r13-remediation/multi-revised-diagnostic-18.json",
+      "record_sha256": "177f8e2f8637fadceef2ab6f7ae6694d61bc18ade02777e3ae577660da84d285",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_multi_six_remediation.py",
+        "-k",
+        "revised_budget_and_target_reselect",
+        "-vv",
+        "--tb=long"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONPATH": "/tmp/oro-private-test-deps",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "returncode": 1,
+      "elapsed_seconds": 1.3863643510267138,
+      "inputs_stable": true,
+      "raw_log": "notes/six-candidate-r13-remediation/multi-revised-diagnostic-18.log",
+      "raw_summary": [
+        "================= 2 failed, 6 passed, 158 deselected in 1.06s =================="
+      ]
+    },
+    {
+      "record": "notes/six-candidate-r13-remediation/multi-safety-phase-2.json",
+      "record_sha256": "11c955a7ea40d13a12d5f7dd2b5eda6225b48e9a11252eaf1c1df8abde11674d",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_six_candidate_r13_multi_contracts.py",
+        "-k",
+        "denial or floor or selection",
+        "tests/test_multi_r12_remediation.py",
+        "-k",
+        "floor or lower or upper or preposed"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONPATH": "/tmp/oro-private-test-deps",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "returncode": 0,
+      "elapsed_seconds": 15.575089610181749,
+      "inputs_stable": false,
+      "raw_log": "notes/six-candidate-r13-remediation/multi-safety-phase-2.log",
+      "raw_summary": [
+        "184 passed, 200 deselected in 15.08s"
+      ]
+    },
+    {
+      "record": "notes/six-candidate-r13-remediation/multi-source-safety-phase-3.json",
+      "record_sha256": "58ccef1427079f63c2e789a031833971eb508452148cc34157c0a049efaa9f47",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_six_candidate_r13_multi_contracts.py",
+        "tests/test_multi_r12_remediation.py",
+        "tests/test_multi_r12_interfaces.py",
+        "-k",
+        "denial or floor or upper or lower or selection or preposed or monetary or money or operand"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONPATH": "/tmp/oro-private-test-deps",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "returncode": 1,
+      "elapsed_seconds": 26.953127280808985,
+      "inputs_stable": true,
+      "raw_log": "notes/six-candidate-r13-remediation/multi-source-safety-phase-3.log",
+      "raw_summary": [
+        "16 failed, 306 passed, 224 deselected in 26.30s"
+      ]
+    },
+    {
+      "record": "notes/six-candidate-r13-remediation/multi-family-final-13-started.json",
+      "record_sha256": "de15a19e50d242658b956d88b07040264c5c47ee9eee002004d4588673c6a90d",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_multi_alternate_contracts.py",
+        "tests/test_multi_optimizer_v2.py",
+        "tests/test_multi_r10_remediation.py",
+        "tests/test_multi_r11_remediation.py",
+        "tests/test_multi_r11_remediation_interfaces.py",
+        "tests/test_multi_r12_interfaces.py",
+        "tests/test_multi_r12_remediation.py",
+        "tests/test_multi_r12_source_ownership_regressions.py",
+        "tests/test_multi_r2_remediation.py",
+        "tests/test_multi_r3_remediation.py",
+        "tests/test_multi_r4_remediation.py",
+        "tests/test_multi_r5_remediation.py",
+        "tests/test_multi_r6_remediation.py",
+        "tests/test_multi_r7_remediation.py",
+        "tests/test_multi_r8_remediation.py",
+        "tests/test_multi_round4_remediation.py",
+        "tests/test_multi_semantic_update.py",
+        "tests/test_multi_six_remediation.py",
+        "tests/test_multi_specialization_common.py",
+        "tests/test_multi_specialization_policy.py",
+        "tests/test_multi_v2_remediation.py",
+        "tests/test_specialist_candidate_parity.py",
+        "tests/test_six_candidate_r13_multi_boundaries.py",
+        "tests/test_six_candidate_r13_multi_contingencies.py",
+        "tests/test_six_candidate_r13_multi_contracts.py"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONPATH": "/tmp/oro-private-test-deps",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "status": "Interrupted; no completed pass count. See family-final-13-interruption.json."
+    }
+  ],
+  "comparison_commands": [
+    {
+      "command": [
+        "python3",
+        "notes/six-candidate-r13-remediation/multi/compare_delivery.py",
+        "delivery-comparison"
+      ],
+      "stdout": "notes/six-candidate-r13-remediation/multi/delivery-comparison.stdout",
+      "stderr": "notes/six-candidate-r13-remediation/multi/delivery-comparison.stderr",
+      "output": "notes/six-candidate-r13-remediation/multi/delivery-comparison.json",
+      "output_sha256": "ef5902495f0d86bddc118728db053eb4e82ba82240c8cb8834320e6ab57eb93f",
+      "rows": 292,
+      "status": "Preserved earlier source checkpoint"
+    },
+    {
+      "command": [
+        "python3",
+        "notes/six-candidate-r13-remediation/multi/compare_delivery.py",
+        "delivery-comparison-final"
+      ],
+      "stdout": "notes/six-candidate-r13-remediation/multi/delivery-comparison-final.stdout",
+      "stderr": "notes/six-candidate-r13-remediation/multi/delivery-comparison-final.stderr",
+      "output": "notes/six-candidate-r13-remediation/multi/delivery-comparison-final.json",
+      "output_sha256": "b36f0e91514434df945bc731c95c4c68da2e222075ce1cdd7c9bba4dbd066d9b",
+      "rows": 292,
+      "status": "Preserved earlier source checkpoint"
+    },
+    {
+      "command": [
+        "python3",
+        "notes/six-candidate-r13-remediation/multi/compare_delivery.py",
+        "delivery-comparison-sealed"
+      ],
+      "stdout": "notes/six-candidate-r13-remediation/multi/delivery-comparison-sealed.stdout",
+      "stderr": "notes/six-candidate-r13-remediation/multi/delivery-comparison-sealed.stderr",
+      "output": "notes/six-candidate-r13-remediation/multi/delivery-comparison-sealed.json",
+      "output_sha256": "981be884d3914717d89b2ba420c2f1e4a386d12c80302839d03811f6de07f6c1",
+      "rows": 292,
+      "status": "Preserved earlier source checkpoint"
+    },
+    {
+      "command": [
+        "python3",
+        "notes/six-candidate-r13-remediation/multi/compare_delivery.py",
+        "delivery-comparison-refrozen"
+      ],
+      "stdout": "notes/six-candidate-r13-remediation/multi/delivery-comparison-refrozen.stdout",
+      "stderr": "notes/six-candidate-r13-remediation/multi/delivery-comparison-refrozen.stderr",
+      "output": "notes/six-candidate-r13-remediation/multi/delivery-comparison-refrozen.json",
+      "output_sha256": "fa9a577c1d57ad60addf27dbe508e732996ff32ebbb1c519ad94af66e70ab3ff",
+      "rows": 292,
+      "status": "Final bound replay"
+    }
+  ],
+  "final_invariant_command": [
+    "python3",
+    "notes/six-candidate-r13-remediation/multi/check_invariants.py"
+  ],
+  "final_invariant_stdout": "notes/six-candidate-r13-remediation/multi/invariants-freeze-4.json",
+  "independent_trigger_command": [
+    "python3",
+    "notes/six-candidate-r13-remediation/single/audit_multi_trigger.py",
+    "current"
+  ],
+  "independent_trigger_stdout": "notes/six-candidate-r13-remediation/multi/independent-trigger-refrozen.json",
+  "independent_trigger_stderr": "notes/six-candidate-r13-remediation/multi/independent-trigger-refrozen.stderr",
+  "native_contingencies": {
+    "command": [
+      "python3",
+      "-"
+    ],
+    "method": "The inspected tf6_trigger.py module is imported through importlib without running its main. For each M0/M1 \u00d7 exact Git11fa34d/current native source \u00d7 normal/stockout/event_other/red_oos/stockout_all_model, export source to a temporary directory, set T.tp.AGENTS for that native slot, replace only the known real fallback sentence with T.SYN_SENT plus the retained hard-budget/stock/same-model text, supply T.contract(selected_offer_loss from0 to1, preference quote), and run T.run with a fresh recorded world. Output preserves exact request/contract/calls/orders/violations/error and both source hashes. No old probe output or source is overwritten.",
+    "stdout": "notes/six-candidate-r13-remediation/multi/native-contingencies-refrozen.json",
+    "stderr": "notes/six-candidate-r13-remediation/multi/native-contingencies-refrozen.stderr",
+    "rows": 20
+  },
+  "final_source_role": "Root-owned source-final-3 (27 complete file selections); pending at family evidence freeze. Final record/raw and root delivery note are authoritative. No duplicate worker gate.",
+  "final_artifact_role": "Root-owned entire rebuilt-artifact suite after committed-input builds; required and not yet claimed passing.",
+  "complete_source_checkpoint": {
+    "record": "notes/six-candidate-r13-remediation/multi-family-final-16.json",
+    "passed": 6032,
+    "failed": 6,
+    "seconds": 529.56,
+    "inputs_stable": true,
+    "status": "Preserved failed earlier source checkpoint; all six regressions pass final quick20 groups."
+  },
+  "coordinated_prior_checkpoint": {
+    "record": "notes/six-candidate-r13-remediation/source-final-2.json",
+    "passed": 5924,
+    "failed": 8,
+    "seconds": 589.44,
+    "inputs_stable": true,
+    "status": "Preserved failed earlier source checkpoint; all eight incomplete-inventory regressions pass final quick20."
+  },
+  "root_final_source_started_record": "notes/six-candidate-r13-remediation/source-final-3-started.json",
+  "root_final_source_result_record": "notes/six-candidate-r13-remediation/source-final-3.json"
+}

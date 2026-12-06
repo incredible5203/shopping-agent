@@ -370,7 +370,12 @@ def test_x1_real_entrypoint_native_progress_saves_redundant_read_and_preserves_r
 def test_x1_legacy_and_oversized_menu_keep_original_next_behavior(modules,monkeypatch,menu,malformed):
     common,_=menu_episode(modules['common','alternate.py'],monkeypatch,menu=menu,malformed=malformed)
     candidate,events=menu_episode(modules['target','alternate.py'],monkeypatch,menu=menu,malformed=malformed)
-    assert candidate.calls==common.calls and candidate.bought==common.bought==['a']
+    expected_calls=copy.deepcopy(common.calls)
+    questions=[row for row in expected_calls if row['name']=='AskShopper']
+    assert len(questions)==1
+    assert questions[0]['args']=={'message':'May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?'}
+    questions[0]['args']={'message':'May I buy 1 x Red item a color red (a, item 1) for 30 credits?'}
+    assert candidate.calls==expected_calls and candidate.bought==common.bought==['a']
     assert not any(row.get('decision',{}).get('owner')=='runtime_progress' for row in events)
 
 

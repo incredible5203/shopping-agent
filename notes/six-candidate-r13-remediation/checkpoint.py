@@ -56,6 +56,10 @@ def main():
     before = json.loads((HERE / "before.json").read_text())
     migrations = json.loads((HERE / "approved-test-transforms.json").read_text())
     assert migrations["starting_commit"] == before["starting_commit"]
+    prospective = json.loads((HERE / "preimplementation-acceptance.json").read_text())
+    for row in prospective["fixtures"]:
+        path = ROOT / row["path"]
+        assert path.stat().st_size == row["bytes"] and sha(path.read_bytes()) == row["sha256"], "Frozen acceptance changed: " + row["path"]
     allowed = ALLOWED | {row["path"] for row in migrations["transforms"]}
     changed = []
     for row in before["original_files"]:

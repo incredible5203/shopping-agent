@@ -1,0 +1,69 @@
+{
+  "control": "11fa34d",
+  "sources": {
+    "implementations/multi_optimizer/agent.py": {
+      "sha256": "affd5d5a5e497423f5a0219239e95b6a9ba4e4ea10a8402b3ca0e6f6c744ca1b",
+      "bytes": 377266,
+      "control_sha256": "60e484931dc7daae13eb1dd5e49a12f28064d46a8e0fdb059df2e271a070bf69",
+      "policy_ast": "1ada900f19ac916df1f5fa5f41cd6fa9c4d63d4c9b677bf429ecb6eb06dd8887",
+      "policy_unchanged": true,
+      "native_methods": {
+        "CandidateTable.acquisition_priority": {
+          "sha256": "a299b522e5b58ab00fa8ade3c22beb2a90ae0f38908ea63f00a18767c644861f",
+          "unchanged": true
+        },
+        "CandidateTable.competitive": {
+          "sha256": "18a32cd009e0e00f6cada85dd36fdb33b0833fda6224a3c42789fffae38577b9",
+          "unchanged": true
+        },
+        "CandidateTable.bounded_baskets": {
+          "sha256": "89e097261b5f7740f876fa1728c813583564f1d3a875df364bdc6d715edbd8eb",
+          "unchanged": true
+        },
+        "OptimizerEpisode.ordered_proof_priority": {
+          "sha256": "cc01402eab9b0537b1f398fb6cc19d5b32ad5da8fde2c98e07ae5fc440adef81",
+          "unchanged": true
+        }
+      }
+    },
+    "implementations/multi_optimizer/alternate.py": {
+      "sha256": "c28ff8522f529bff329c153ffbad8cf33b164776cc7508022592c436518fb70f",
+      "bytes": 294699,
+      "control_sha256": "32bfd4687b6d29f057637d59e474afcd68f79bac5bca0709780c1325181845cc",
+      "policy_ast": "357dea6904d86007c0113307e6a2813a7eff27e0caae4993d384ec166502ed8a",
+      "policy_unchanged": true,
+      "native_methods": {
+        "FrontierLedger.support_domains": {
+          "sha256": "cd9c7179ceef71c6c71ba215cf572fe5e8358a01196ca8837f8eb83e5a911368",
+          "unchanged": true
+        },
+        "FrontierLedger.frontier": {
+          "sha256": "73b59d100a2f76c4c1f5bef9c47cab5e63e47f77b2dcad3b118fa884f800d827",
+          "unchanged": true
+        }
+      }
+    }
+  },
+  "fixtures": {
+    "tests/test_six_candidate_r13_multi_boundaries.py": {
+      "sha256": "2d0ca83d241b5a9a6f3979976272b9e9efc3c6354d9181231d966631f849dfd7",
+      "bytes": 9730
+    },
+    "tests/test_six_candidate_r13_multi_contingencies.py": {
+      "sha256": "aeac8b57695df3c94ddf3725bfe76c9983c14c566af6ec4d8e144ede83013b62",
+      "bytes": 2387,
+      "frozen_unchanged": true
+    },
+    "tests/test_six_candidate_r13_multi_contracts.py": {
+      "sha256": "93712336e75f88f27f6850314bd533faaf4c2c29dd1a9f4a260c7b266bb558c3",
+      "bytes": 8341,
+      "frozen_unchanged": true
+    }
+  },
+  "checks": [
+    "Both approved model-policy ASTs unchanged",
+    "Six native optional policy methods unchanged",
+    "Both sources below900000 UTF8 bytes",
+    "Two preimplementation MULTI fixtures exactly cd2bd37 bytes"
+  ]
+}

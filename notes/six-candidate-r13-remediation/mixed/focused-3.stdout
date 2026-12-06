@@ -1,0 +1,49 @@
+........................................................................ [ 10%]
+........................................................................ [ 21%]
+........................................................................ [ 32%]
+........................................................................ [ 43%]
+........................................................................ [ 54%]
+........................................................................ [ 65%]
+........................................................................ [ 75%]
+........................................................................ [ 86%]
+................FF...................................................... [ 97%]
+................                                                         [100%]
+=================================== FAILURES ===================================
+__ test_x1_legacy_and_oversized_menu_keep_original_next_behavior[False-False] __
+
+modules = {('common', 'agent.py'): <module 'mixed_policy_common_agent_py' from '/tmp/pytest-of-root/pytest-2132/mixed_common_con...e 'mixed_policy_target_alternate_py' from '/work/_tensor/oro/private/oro/implementations/mixed_adaptive/alternate.py'>}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d4e324619d0>
+menu = False, malformed = False
+
+    @pytest.mark.parametrize('menu,malformed',[(False,False),(True,True)])
+    def test_x1_legacy_and_oversized_menu_keep_original_next_behavior(modules,monkeypatch,menu,malformed):
+        common,_=menu_episode(modules['common','alternate.py'],monkeypatch,menu=menu,malformed=malformed)
+        candidate,events=menu_episode(modules['target','alternate.py'],monkeypatch,menu=menu,malformed=malformed)
+>       assert candidate.calls==common.calls and candidate.bought==common.bought==['a']
+E       assert ([{'name': 'Fi...dits?'}}, ...] == [{'name': 'Fi...dits?'}}, ...]
+E         
+E         At index 5 diff: {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red item a color red (a, item 1) for 30 credits?'}} != {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?'}}
+E         Use -v to get more diff)
+
+tests/test_mixed_specialization_policy.py:373: AssertionError
+___ test_x1_legacy_and_oversized_menu_keep_original_next_behavior[True-True] ___
+
+modules = {('common', 'agent.py'): <module 'mixed_policy_common_agent_py' from '/tmp/pytest-of-root/pytest-2132/mixed_common_con...e 'mixed_policy_target_alternate_py' from '/work/_tensor/oro/private/oro/implementations/mixed_adaptive/alternate.py'>}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d4e32460380>
+menu = True, malformed = True
+
+    @pytest.mark.parametrize('menu,malformed',[(False,False),(True,True)])
+    def test_x1_legacy_and_oversized_menu_keep_original_next_behavior(modules,monkeypatch,menu,malformed):
+        common,_=menu_episode(modules['common','alternate.py'],monkeypatch,menu=menu,malformed=malformed)
+        candidate,events=menu_episode(modules['target','alternate.py'],monkeypatch,menu=menu,malformed=malformed)
+>       assert candidate.calls==common.calls and candidate.bought==common.bought==['a']
+E       assert ([{'name': 'Fi...dits?'}}, ...] == [{'name': 'Fi...dits?'}}, ...]
+E         
+E         At index 5 diff: {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red item a color red (a, item 1) for 30 credits?'}} != {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?'}}
+E         Use -v to get more diff)
+
+tests/test_mixed_specialization_policy.py:373: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_mixed_specialization_policy.py::test_x1_legacy_and_oversized_menu_keep_original_next_behavior[False-False]
+FAILED tests/test_mixed_specialization_policy.py::test_x1_legacy_and_oversized_menu_keep_original_next_behavior[True-True]
+2 failed, 662 passed in 88.03s (0:01:28)

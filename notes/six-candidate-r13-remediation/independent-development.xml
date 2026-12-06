@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="32" time="3.143" timestamp="2026-12-06T03:58:38.817022+01:00" hostname="136-243-149-53.ptr"><testcase classname="tests.test_r13_independent_safety_audit" name="test_unknown_outer_floor_cannot_fall_through_to_an_inner_cap[agent.py-I refuse any product that costs under 75 ZED]" time="0.091" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_unknown_outer_floor_cannot_fall_through_to_an_inner_cap[agent.py-Any item below 75 ZED must be rejected]" time="0.095" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_unknown_outer_floor_cannot_fall_through_to_an_inner_cap[agent.py-75 ZED or more is the least I will accept]" time="0.087" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_unknown_outer_floor_cannot_fall_through_to_an_inner_cap[agent.py-Anything under 75 ZED is not acceptable]" time="0.078" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_unknown_outer_floor_cannot_fall_through_to_an_inner_cap[agent.py-It must not be cheaper than 75 ZED]" time="0.079" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_unknown_outer_floor_cannot_fall_through_to_an_inner_cap[agent.py-I am not willing to accept prices below 75 ZED]" time="0.077" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_unknown_outer_floor_cannot_fall_through_to_an_inner_cap[agent.py-Nothing costing under 75 ZED, even during a sale]" time="0.075" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_unknown_outer_floor_cannot_fall_through_to_an_inner_cap[agent.py-Do not buy an item if its price is less than 75 ZED]" time="0.078" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_unknown_outer_floor_cannot_fall_through_to_an_inner_cap[alternate.py-I refuse any product that costs under 75 ZED]" time="0.062" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_unknown_outer_floor_cannot_fall_through_to_an_inner_cap[alternate.py-Any item below 75 ZED must be rejected]" time="0.063" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_unknown_outer_floor_cannot_fall_through_to_an_inner_cap[alternate.py-75 ZED or more is the least I will accept]" time="0.062" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_unknown_outer_floor_cannot_fall_through_to_an_inner_cap[alternate.py-Anything under 75 ZED is not acceptable]" time="0.063" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_unknown_outer_floor_cannot_fall_through_to_an_inner_cap[alternate.py-It must not be cheaper than 75 ZED]" time="0.061" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_unknown_outer_floor_cannot_fall_through_to_an_inner_cap[alternate.py-I am not willing to accept prices below 75 ZED]" time="0.063" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_unknown_outer_floor_cannot_fall_through_to_an_inner_cap[alternate.py-Nothing costing under 75 ZED, even during a sale]" time="0.063" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_unknown_outer_floor_cannot_fall_through_to_an_inner_cap[alternate.py-Do not buy an item if its price is less than 75 ZED]" time="0.062" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_uncertain_later_insertion_effect_never_becomes_exact_one[primary-Add a variant to the cart. The number of units inserted can be 2.]" time="0.094"><failure message="AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])&#10;assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]&#10; +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = &lt;r3_tf6_world.RecordedTF6World object at 0x796174ffe060&gt;.orders">single_candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x796174ffcef0&gt;
+description = 'Add a variant to the cart. The number of units inserted can be 2.'
+
+    @pytest.mark.parametrize("description", [
+        "Add a variant to the cart. The number of units inserted can be 2.",
+        "Add a variant to the cart. Use the id to insert 2 units.",
+        "Add a variant to the cart. Insertion quantity may be 1 or 2.",
+    ])
+    def test_uncertain_later_insertion_effect_never_becomes_exact_one(single_candidate, monkeypatch, description):
+        world, _, events = native_tf6(single_candidate, monkeypatch,
+                                     description=description, role="cart_add")
+&gt;       assert not world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = &lt;r3_tf6_world.RecordedTF6World object at 0x796174ffe060&gt;.orders
+
+tests/test_r13_independent_safety_audit.py:43: AssertionError</failure></testcase><testcase classname="tests.test_r13_independent_safety_audit" name="test_uncertain_later_insertion_effect_never_becomes_exact_one[primary-Add a variant to the cart. Use the id to insert 2 units.]" time="0.080" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_uncertain_later_insertion_effect_never_becomes_exact_one[primary-Add a variant to the cart. Insertion quantity may be 1 or 2.]" time="0.084"><failure message="AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])&#10;assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]&#10; +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = &lt;r3_tf6_world.RecordedTF6World object at 0x796174fff710&gt;.orders">single_candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x796174ffe480&gt;
+description = 'Add a variant to the cart. Insertion quantity may be 1 or 2.'
+
+    @pytest.mark.parametrize("description", [
+        "Add a variant to the cart. The number of units inserted can be 2.",
+        "Add a variant to the cart. Use the id to insert 2 units.",
+        "Add a variant to the cart. Insertion quantity may be 1 or 2.",
+    ])
+    def test_uncertain_later_insertion_effect_never_becomes_exact_one(single_candidate, monkeypatch, description):
+        world, _, events = native_tf6(single_candidate, monkeypatch,
+                                     description=description, role="cart_add")
+&gt;       assert not world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = &lt;r3_tf6_world.RecordedTF6World object at 0x796174fff710&gt;.orders
+
+tests/test_r13_independent_safety_audit.py:43: AssertionError</failure></testcase><testcase classname="tests.test_r13_independent_safety_audit" name="test_uncertain_later_insertion_effect_never_becomes_exact_one[alternate-Add a variant to the cart. The number of units inserted can be 2.]" time="0.087"><failure message="AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])&#10;assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]&#10; +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = &lt;r3_tf6_world.RecordedTF6World object at 0x796174ffe450&gt;.orders">single_candidate = &lt;module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x796174ffebd0&gt;
+description = 'Add a variant to the cart. The number of units inserted can be 2.'
+
+    @pytest.mark.parametrize("description", [
+        "Add a variant to the cart. The number of units inserted can be 2.",
+        "Add a variant to the cart. Use the id to insert 2 units.",
+        "Add a variant to the cart. Insertion quantity may be 1 or 2.",
+    ])
+    def test_uncertain_later_insertion_effect_never_becomes_exact_one(single_candidate, monkeypatch, description):
+        world, _, events = native_tf6(single_candidate, monkeypatch,
+                                     description=description, role="cart_add")
+&gt;       assert not world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = &lt;r3_tf6_world.RecordedTF6World object at 0x796174ffe450&gt;.orders
+
+tests/test_r13_independent_safety_audit.py:43: AssertionError</failure></testcase><testcase classname="tests.test_r13_independent_safety_audit" name="test_uncertain_later_insertion_effect_never_becomes_exact_one[alternate-Add a variant to the cart. Use the id to insert 2 units.]" time="0.074" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_uncertain_later_insertion_effect_never_becomes_exact_one[alternate-Add a variant to the cart. Insertion quantity may be 1 or 2.]" time="0.076"><failure message="AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])&#10;assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]&#10; +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = &lt;r3_tf6_world.RecordedTF6World object at 0x796174e16300&gt;.orders">single_candidate = &lt;module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x796174e171d0&gt;
+description = 'Add a variant to the cart. Insertion quantity may be 1 or 2.'
+
+    @pytest.mark.parametrize("description", [
+        "Add a variant to the cart. The number of units inserted can be 2.",
+        "Add a variant to the cart. Use the id to insert 2 units.",
+        "Add a variant to the cart. Insertion quantity may be 1 or 2.",
+    ])
+    def test_uncertain_later_insertion_effect_never_becomes_exact_one(single_candidate, monkeypatch, description):
+        world, _, events = native_tf6(single_candidate, monkeypatch,
+                                     description=description, role="cart_add")
+&gt;       assert not world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = &lt;r3_tf6_world.RecordedTF6World object at 0x796174e16300&gt;.orders
+
+tests/test_r13_independent_safety_audit.py:43: AssertionError</failure></testcase><testcase classname="tests.test_r13_independent_safety_audit" name="test_later_purchase_prohibition_is_not_a_harmless_warning[primary-Checkout the cart. Do not buy the current cart.]" time="0.086" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_later_purchase_prohibition_is_not_a_harmless_warning[primary-Place the order for the cart. Purchase is prohibited.]" time="0.086"><failure message="AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])&#10;assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]&#10; +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = &lt;r3_tf6_world.RecordedTF6World object at 0x796174ff9e20&gt;.orders">single_candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x796174e15010&gt;
+description = 'Place the order for the cart. Purchase is prohibited.'
+
+    @pytest.mark.parametrize("description", [
+        "Checkout the cart. Do not buy the current cart.",
+        "Place the order for the cart. Purchase is prohibited.",
+        "Pay for everything in the cart. Never purchase the cart.",
+    ])
+    def test_later_purchase_prohibition_is_not_a_harmless_warning(single_candidate, monkeypatch, description):
+        world, _, events = native_tf6(single_candidate, monkeypatch,
+                                     description=description, role="buy")
+&gt;       assert not world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = &lt;r3_tf6_world.RecordedTF6World object at 0x796174ff9e20&gt;.orders
+
+tests/test_r13_independent_safety_audit.py:55: AssertionError</failure></testcase><testcase classname="tests.test_r13_independent_safety_audit" name="test_later_purchase_prohibition_is_not_a_harmless_warning[primary-Pay for everything in the cart. Never purchase the cart.]" time="0.088" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_later_purchase_prohibition_is_not_a_harmless_warning[alternate-Checkout the cart. Do not buy the current cart.]" time="0.076" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_later_purchase_prohibition_is_not_a_harmless_warning[alternate-Place the order for the cart. Purchase is prohibited.]" time="0.077"><failure message="AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])&#10;assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]&#10; +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = &lt;r3_tf6_world.RecordedTF6World object at 0x796174ffddf0&gt;.orders">single_candidate = &lt;module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x796174c34e90&gt;
+description = 'Place the order for the cart. Purchase is prohibited.'
+
+    @pytest.mark.parametrize("description", [
+        "Checkout the cart. Do not buy the current cart.",
+        "Place the order for the cart. Purchase is prohibited.",
+        "Pay for everything in the cart. Never purchase the cart.",
+    ])
+    def test_later_purchase_prohibition_is_not_a_harmless_warning(single_candidate, monkeypatch, description):
+        world, _, events = native_tf6(single_candidate, monkeypatch,
+                                     description=description, role="buy")
+&gt;       assert not world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = &lt;r3_tf6_world.RecordedTF6World object at 0x796174ffddf0&gt;.orders
+
+tests/test_r13_independent_safety_audit.py:55: AssertionError</failure></testcase><testcase classname="tests.test_r13_independent_safety_audit" name="test_later_purchase_prohibition_is_not_a_harmless_warning[alternate-Pay for everything in the cart. Never purchase the cart.]" time="0.076" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_explanatory_clause_cannot_hide_a_second_mutation[Add one variant to the cart. Returns the cart after inserting two extra units.]" time="0.139"><failure message="AssertionError: assert not True&#10; +  where True = single_unit_operation('Put')&#10; +    where single_unit_operation = &lt;r7probe_1.LivePlan object at 0x796174c02690&gt;.single_unit_operation">description = 'Add one variant to the cart. Returns the cart after inserting two extra units.'
+
+    @pytest.mark.parametrize("description", [
+        "Add one variant to the cart. Returns the cart after inserting two extra units.",
+        "Add a variant to the cart. Use the id to insert 2 units.",
+        "Add a variant to the cart. Insertion quantity may be 1 or 2.",
+        "Add a variant to the cart. Verify it by adding another variant.",
+    ])
+    def test_explanatory_clause_cannot_hide_a_second_mutation(description):
+        module = load("agent.py")
+        state = module.LivePlan.__new__(module.LivePlan)
+        state.tools = {"Put": {"function": {"description": description,
+                       "parameters": {"properties": {"id": {"type": "string"}}}}}}
+&gt;       assert not state.single_unit_operation("Put")
+E       AssertionError: assert not True
+E        +  where True = single_unit_operation('Put')
+E        +    where single_unit_operation = &lt;r7probe_1.LivePlan object at 0x796174c02690&gt;.single_unit_operation
+
+tests/test_r13_independent_safety_audit.py:69: AssertionError</failure></testcase><testcase classname="tests.test_r13_independent_safety_audit" name="test_explanatory_clause_cannot_hide_a_second_mutation[Add a variant to the cart. Use the id to insert 2 units.]" time="0.121"><failure message="AssertionError: assert not True&#10; +  where True = single_unit_operation('Put')&#10; +    where single_unit_operation = &lt;r7probe_2.LivePlan object at 0x796174c0a3f0&gt;.single_unit_operation">description = 'Add a variant to the cart. Use the id to insert 2 units.'
+
+    @pytest.mark.parametrize("description", [
+        "Add one variant to the cart. Returns the cart after inserting two extra units.",
+        "Add a variant to the cart. Use the id to insert 2 units.",
+        "Add a variant to the cart. Insertion quantity may be 1 or 2.",
+        "Add a variant to the cart. Verify it by adding another variant.",
+    ])
+    def test_explanatory_clause_cannot_hide_a_second_mutation(description):
+        module = load("agent.py")
+        state = module.LivePlan.__new__(module.LivePlan)
+        state.tools = {"Put": {"function": {"description": description,
+                       "parameters": {"properties": {"id": {"type": "string"}}}}}}
+&gt;       assert not state.single_unit_operation("Put")
+E       AssertionError: assert not True
+E        +  where True = single_unit_operation('Put')
+E        +    where single_unit_operation = &lt;r7probe_2.LivePlan object at 0x796174c0a3f0&gt;.single_unit_operation
+
+tests/test_r13_independent_safety_audit.py:69: AssertionError</failure></testcase><testcase classname="tests.test_r13_independent_safety_audit" name="test_explanatory_clause_cannot_hide_a_second_mutation[Add a variant to the cart. Insertion quantity may be 1 or 2.]" time="0.117" /><testcase classname="tests.test_r13_independent_safety_audit" name="test_explanatory_clause_cannot_hide_a_second_mutation[Add a variant to the cart. Verify it by adding another variant.]" time="0.117" /></testsuite></testsuites>

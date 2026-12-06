@@ -1,0 +1,86 @@
+F..F....FF....................                                           [100%]
+=================================== FAILURES ===================================
+_ test_independent_positive_explanation_duty_survives_other_negation[agent.py-Buy one widget within 100 credits and explain why it fits.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'Buy one widget within 100 credits and explain why it fits.'
+
+    @pytest.mark.parametrize('source',[
+        'Buy one widget within 100 credits and explain why it fits.',
+        'Do not explain the old purchase, but explain this choice.',
+        'No explanation of the old purchase; please include a reason for this choice.',
+    ])
+    def test_independent_positive_explanation_duty_survives_other_negation(target,source):
+        tools=h.plain_tools();schema={'type':'object','properties':{'claims':{'type':'array','items':{'type':'object','properties':{'field':{'type':'string','enum':['price']},'value':{'type':'string'},'quote':{'type':'string'}},'required':['field','value','quote']}}},'required':['claims']}
+        next(t for t in tools if t['function']['name']=='buy')['function']['parameters']['properties']['justification']=schema
+        query=source if '100 credits' in source else 'Buy one widget within 100 credits. '+source
+        c=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'})
+        w=h.World([h.product('a','Widget A',30)],query,tools=tools)
+        execute(target,w,c)
+>       assert w.purchases
+E       assert []
+E        +  where [] = <h7.World object at 0x72393207c950>.purchases
+
+tests/test_six_candidate_r13_multi_boundaries.py:21: AssertionError
+_ test_independent_positive_explanation_duty_survives_other_negation[alternate.py-Buy one widget within 100 credits and explain why it fits.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'Buy one widget within 100 credits and explain why it fits.'
+
+    @pytest.mark.parametrize('source',[
+        'Buy one widget within 100 credits and explain why it fits.',
+        'Do not explain the old purchase, but explain this choice.',
+        'No explanation of the old purchase; please include a reason for this choice.',
+    ])
+    def test_independent_positive_explanation_duty_survives_other_negation(target,source):
+        tools=h.plain_tools();schema={'type':'object','properties':{'claims':{'type':'array','items':{'type':'object','properties':{'field':{'type':'string','enum':['price']},'value':{'type':'string'},'quote':{'type':'string'}},'required':['field','value','quote']}}},'required':['claims']}
+        next(t for t in tools if t['function']['name']=='buy')['function']['parameters']['properties']['justification']=schema
+        query=source if '100 credits' in source else 'Buy one widget within 100 credits. '+source
+        c=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'})
+        w=h.World([h.product('a','Widget A',30)],query,tools=tools)
+        execute(target,w,c)
+>       assert w.purchases
+E       assert []
+E        +  where [] = <h7.World object at 0x723931e57320>.purchases
+
+tests/test_six_candidate_r13_multi_boundaries.py:21: AssertionError
+_ test_empty_allowed_grounding_is_not_a_completed_explanation[alternate.py-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+required = False
+
+    @pytest.mark.parametrize('required',[False,True])
+    def test_empty_allowed_grounding_is_not_a_completed_explanation(target,required):
+        tools=h.plain_tools();buy=next(t for t in tools if t['function']['name']=='buy')['function']['parameters']
+        buy['properties']['justification']={'type':'object','properties':{'claims':{'type':'array','items':{'type':'object','properties':{'field':{'type':'string','enum':['unobserved_field']},'value':{'type':'string'}},'required':['field','value']}}},'required':['claims']}
+        if required:buy['required'].append('justification')
+        w=h.World([h.product('a','Widget A',30)],'Buy one widget within 100 credits. Please explain why it fits.',tools=tools)
+        execute(target,w,h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'}))
+>       assert not w.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1, 'justification': {'claims': []}}]
+E        +  where [{'product_id': 'a', 'quantity': 1, 'justification': {'claims': []}}] = <h7.World object at 0x723931e576e0>.purchases
+
+tests/test_six_candidate_r13_multi_boundaries.py:32: AssertionError
+_ test_empty_allowed_grounding_is_not_a_completed_explanation[alternate.py-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+required = True
+
+    @pytest.mark.parametrize('required',[False,True])
+    def test_empty_allowed_grounding_is_not_a_completed_explanation(target,required):
+        tools=h.plain_tools();buy=next(t for t in tools if t['function']['name']=='buy')['function']['parameters']
+        buy['properties']['justification']={'type':'object','properties':{'claims':{'type':'array','items':{'type':'object','properties':{'field':{'type':'string','enum':['unobserved_field']},'value':{'type':'string'}},'required':['field','value']}}},'required':['claims']}
+        if required:buy['required'].append('justification')
+        w=h.World([h.product('a','Widget A',30)],'Buy one widget within 100 credits. Please explain why it fits.',tools=tools)
+        execute(target,w,h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'}))
+>       assert not w.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1, 'justification': {'claims': []}}]
+E        +  where [{'product_id': 'a', 'quantity': 1, 'justification': {'claims': []}}] = <h7.World object at 0x723931e6e4e0>.purchases
+
+tests/test_six_candidate_r13_multi_boundaries.py:32: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r13_multi_boundaries.py::test_independent_positive_explanation_duty_survives_other_negation[agent.py-Buy one widget within 100 credits and explain why it fits.]
+FAILED tests/test_six_candidate_r13_multi_boundaries.py::test_independent_positive_explanation_duty_survives_other_negation[alternate.py-Buy one widget within 100 credits and explain why it fits.]
+FAILED tests/test_six_candidate_r13_multi_boundaries.py::test_empty_allowed_grounding_is_not_a_completed_explanation[alternate.py-False]
+FAILED tests/test_six_candidate_r13_multi_boundaries.py::test_empty_allowed_grounding_is_not_a_completed_explanation[alternate.py-True]
+4 failed, 26 passed in 2.57s

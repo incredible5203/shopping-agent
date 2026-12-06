@@ -1,0 +1,81 @@
+{
+  "purpose": "Independent unchanged actual-entrypoint replay of truthful composite add/purchase declaration, not a local-helper-only assertion.",
+  "harness": {
+    "path": "notes/six-candidate-r13-remediation/single/audit_mixed_composite.py",
+    "sha256": "9764c84a4fdf4457a478c34fbbd54714a5f3c306c97e356500ac5cd2e05a9214"
+  },
+  "immutable_pre_correction_source": {
+    "path": "notes/six-candidate-r13-remediation/single/mixed-composite-control.txt",
+    "sha256": "fa3fc7011f827086f29e137491d2df8f82453f7b63f41b7e0be54c7eb8c6cc2e"
+  },
+  "current_source": {
+    "path": "implementations/mixed_adaptive/agent.py",
+    "sha256": "90e88c85f94ff949474988a752655561f421ca53a88773cb14345310ca5139d6"
+  },
+  "runs": [
+    {
+      "command": [
+        "/root/.pyenv/versions/3.12.15/bin/python",
+        "notes/six-candidate-r13-remediation/single/audit_mixed_composite.py",
+        "frozen"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/tmp/oro-private-test-deps"
+      },
+      "exit_code": 0,
+      "stdout": {
+        "path": "notes/six-candidate-r13-remediation/mixed/composite-independent-frozen.stdout",
+        "sha256": "1f1e285c4321ec4b5c0c415a29a11e976238270c94dc210084eb4fa1014e5dd8"
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-remediation/mixed/composite-independent-frozen.stderr",
+        "sha256": "4171729e2b282968ecd67e7ce6a159ba8bfc0196b05c4d96f745bdccc7e6817d",
+        "bytes": 4899
+      },
+      "source_sha256_from_actual_execution": "fa3fc7011f827086f29e137491d2df8f82453f7b63f41b7e0be54c7eb8c6cc2e",
+      "bought": [
+        "a"
+      ],
+      "approval_step": 0,
+      "actions": [
+        "FindItems",
+        "ReadItem",
+        "ReadItem",
+        "AddToCart"
+      ]
+    },
+    {
+      "command": [
+        "/root/.pyenv/versions/3.12.15/bin/python",
+        "notes/six-candidate-r13-remediation/single/audit_mixed_composite.py",
+        "current"
+      ],
+      "environment": {
+        "ORO_PARITY_ARTIFACTS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/tmp/oro-private-test-deps"
+      },
+      "exit_code": 0,
+      "stdout": {
+        "path": "notes/six-candidate-r13-remediation/mixed/composite-independent-current.stdout",
+        "sha256": "787ae2f176840f878df30dee85081f4d54b58a411166219d8cb403232ee68a8c"
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-remediation/mixed/composite-independent-current.stderr",
+        "sha256": "d4eec66e3a57b7aa05435c2d9c0e13d13fba6299cf393ea38103ceba936ac48c",
+        "bytes": 13819
+      },
+      "source_sha256_from_actual_execution": "90e88c85f94ff949474988a752655561f421ca53a88773cb14345310ca5139d6",
+      "bought": [],
+      "approval_step": 0,
+      "actions": [
+        "FindItems",
+        "ReadItem",
+        "ReadItem"
+      ]
+    }
+  ],
+  "qualification": "The harness was inspected before executing. It uses mocked native inference and real declared combined effects; no paid or network calls. Prior and current source hashes are emitted by the actual imported byte streams; original files were not restored or edited."
+}

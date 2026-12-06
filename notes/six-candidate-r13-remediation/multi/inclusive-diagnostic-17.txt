@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py", line 1529, in __init__
+    self._validate_contract()
+  File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py", line 1570, in _validate_contract
+    if debt is None:raise ValueError('unresolved source monetary relation cannot authorize equality')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: unresolved source monetary relation cannot authorize equality
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py", line 1294, in __init__
+    self._validate()
+  File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py", line 1333, in _validate
+    if not self.recover_money or not in_source(literal,self.request) or not any(dec(row[1])==amount for row in operands):raise ValueError('unknown source budget relation has no equality permission')
+                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: unknown source budget relation has no equality permission
+agent.py I need headphones up to 459 PHP inclusive, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models. {'value': 459, 'unit': 'PHP', 'quote': '459 PHP', 'strict': True}
+parseexpr {'upper': {'value': '459', 'strict': False}}
+alternate.py I need headphones up to 459 PHP inclusive, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models. {'value': 459, 'unit': 'PHP', 'quote': '459 PHP', 'strict': True}
+parseexpr {'upper': {'value': '459', 'strict': False}}

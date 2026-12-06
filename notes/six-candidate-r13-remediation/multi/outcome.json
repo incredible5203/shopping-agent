@@ -1,0 +1,113 @@
+{
+  "status": "All owned source/test/helper Python frozen and all family evidence writes complete; root final source/artifact acceptance remains separate.",
+  "sources": {
+    "implementations/multi_optimizer/agent.py": {
+      "sha256": "8367b69d5cc292bbefe4d9969a1592961f73e2e37faaff27dd6cbe6e53832111",
+      "bytes": 378568,
+      "control_sha256": "60e484931dc7daae13eb1dd5e49a12f28064d46a8e0fdb059df2e271a070bf69",
+      "policy_ast": "1ada900f19ac916df1f5fa5f41cd6fa9c4d63d4c9b677bf429ecb6eb06dd8887",
+      "policy_unchanged": true,
+      "native_methods": {
+        "CandidateTable.acquisition_priority": {
+          "sha256": "a299b522e5b58ab00fa8ade3c22beb2a90ae0f38908ea63f00a18767c644861f",
+          "unchanged": true
+        },
+        "CandidateTable.competitive": {
+          "sha256": "18a32cd009e0e00f6cada85dd36fdb33b0833fda6224a3c42789fffae38577b9",
+          "unchanged": true
+        },
+        "CandidateTable.bounded_baskets": {
+          "sha256": "89e097261b5f7740f876fa1728c813583564f1d3a875df364bdc6d715edbd8eb",
+          "unchanged": true
+        },
+        "OptimizerEpisode.ordered_proof_priority": {
+          "sha256": "cc01402eab9b0537b1f398fb6cc19d5b32ad5da8fde2c98e07ae5fc440adef81",
+          "unchanged": true
+        }
+      }
+    },
+    "implementations/multi_optimizer/alternate.py": {
+      "sha256": "332806a804b8120ac202a9af1f5d3c5a138549fb944ee76f4e0936b0224e7e72",
+      "bytes": 296009,
+      "control_sha256": "32bfd4687b6d29f057637d59e474afcd68f79bac5bca0709780c1325181845cc",
+      "policy_ast": "357dea6904d86007c0113307e6a2813a7eff27e0caae4993d384ec166502ed8a",
+      "policy_unchanged": true,
+      "native_methods": {
+        "FrontierLedger.support_domains": {
+          "sha256": "cd9c7179ceef71c6c71ba215cf572fe5e8358a01196ca8837f8eb83e5a911368",
+          "unchanged": true
+        },
+        "FrontierLedger.frontier": {
+          "sha256": "73b59d100a2f76c4c1f5bef9c47cab5e63e47f77b2dcad3b118fa884f800d827",
+          "unchanged": true
+        }
+      }
+    }
+  },
+  "fixtures": {
+    "tests/test_six_candidate_r13_multi_boundaries.py": {
+      "sha256": "0b82987dc59754cc0ea9fc3d6248fcda0163f1e16d63778714776fbdec3ffd80",
+      "bytes": 12674
+    },
+    "tests/test_six_candidate_r13_multi_contingencies.py": {
+      "sha256": "aeac8b57695df3c94ddf3725bfe76c9983c14c566af6ec4d8e144ede83013b62",
+      "bytes": 2387,
+      "frozen_unchanged": true
+    },
+    "tests/test_six_candidate_r13_multi_contracts.py": {
+      "sha256": "93712336e75f88f27f6850314bd533faaf4c2c29dd1a9f4a260c7b266bb558c3",
+      "bytes": 8341,
+      "frozen_unchanged": true
+    }
+  },
+  "model_and_native_asts_unchanged": true,
+  "final_quick": {
+    "record": "notes/six-candidate-r13-remediation/multi-refreeze-quick-20.json",
+    "passed": 373,
+    "failed": 0,
+    "seconds": 36.1,
+    "inputs_stable": true
+  },
+  "new_test_cases": 262,
+  "preimplementation_test_cases": 158,
+  "supplementary_test_cases": 104,
+  "complete_family_checkpoint": {
+    "record": "notes/six-candidate-r13-remediation/multi-family-final-16.json",
+    "passed": 6032,
+    "failed": 6,
+    "status": "Earlier failed checkpoint; corrected in final quick groups; no full source-family pass claimed."
+  },
+  "final_source_role": "Root source-final-3 pending at this freeze",
+  "final_artifact_role": "Root entire rebuilt-artifact suite mandatory/pending",
+  "replays": {
+    "delivery_rows": 292,
+    "native_contingency_rows": 20,
+    "independent_trigger_rows": 4,
+    "delivery_sha256": "fa9a577c1d57ad60addf27dbe508e732996ff32ebbb1c519ad94af66e70ab3ff"
+  },
+  "matrix_source": {
+    "M0": {
+      "old": 86,
+      "new": 92,
+      "attempts": 96,
+      "gain": 6,
+      "loss": 0
+    },
+    "M1": {
+      "old": 87,
+      "new": 93,
+      "attempts": 96,
+      "gain": 6,
+      "loss": 0
+    },
+    "qualification": "Unchanged development diagnostic; no paid/race score, MIXED action-conditioned."
+  },
+  "limitations": [
+    "Finite source grammar, not universal natural-language correctness",
+    "Two weighs/weight alias dimension forms remain conservative stops",
+    "Three unsupported message descriptions do not satisfy approval",
+    "Unsupported required explanation channels/schemas remain stops",
+    "Mandatory helper overlap is disclosed; optional native controllers and shared20000 M1 work bound preserved",
+    "No model/route/cap/thinking change, live evaluation, submission or promotion"
+  ]
+}

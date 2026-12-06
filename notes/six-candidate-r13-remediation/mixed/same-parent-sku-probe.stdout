@@ -1,0 +1,14 @@
+{"source_sha256": "950669383e79654c96e954787e5fbf3c626bdc51e7737f260cfcef7562d266ec", "fixture": "new SKU introduced AFTER initial complete detail; actual later search row; no original probe changes"}
+same parent new red SKU, refresh=False                       new -> BUY h2-b steps=12 planner=10 episode=[('finished', 12)]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones red (h1,)', 'message(Is BL22B headphones beige (h)', 'message(Is QX9 headphones red (h3, S)', 'add_to_cart(h1-r)', 'search(BL22B headphones)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+      msg> Is BL22B headphones red (h1, SKU h1-r) itself your requested headphones? Yes/no.
+      msg> Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no.
+      msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+ACTUAL_R2 {'sku': 'h1-r2', 'price': 459, 'currency': 'PHP', 'in_stock': True, 'options': 'red'} SEARCH_AFTER_ADD [(0, 'search'), (7, 'add_to_cart'), (8, 'search'), (10, 'add_to_cart')]
+same parent new red SKU, refresh=True                        new -> UNFINISHED steps=13 planner=15 episode=[('unresolved', 13)]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones red (h1,)', 'message(Is BL22B headphones beige (h)', 'message(Is QX9 headphones red (h3, S)', 'add_to_cart(h1-r)', 'search(BL22B headphones)', 'view(h1)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested item, do y)']
+      last guard: ['Action withheld locally without a step: {"failed":["earlier fallback remains available: 1"],"unknown":[]}', 'Action withheld locally without a step: {"failed":["earlier fallback remains available: 1"],"unknown":[]}', 'Action withheld locally without a step: {"failed":["earlier fallback remains available: 1"],"unknown":[]}']
+      msg> Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no.
+      msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+      msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.
+ACTUAL_R2 {'sku': 'h1-r2', 'price': 459, 'currency': 'PHP', 'in_stock': True, 'options': 'red'} SEARCH_AFTER_ADD [(0, 'search'), (7, 'add_to_cart'), (8, 'search'), (11, 'add_to_cart')]

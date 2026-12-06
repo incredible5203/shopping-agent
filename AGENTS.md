@@ -648,3 +648,53 @@ one actual question there, retain the original fixtures, and preserve the new
 eight native actual-delivery traces proving exact withdrawal, fresh consent
 and independently delivered sibling retention. No delivered requirement may
 be erased. The exact transform is recorded in the R12 migration inventory.
+
+## Thirteenth-review implementation
+
+The user authorized `notes/six-candidate-r13-update-plan.md` on assessment
+commit `3f9d8a3c4e6be17ba72be983693a7e9d01fe3b66`. Implementation and fresh
+evidence belong in `notes/six-candidate-r13-remediation.md` and its evidence
+directory. The immutable starting inventory binds all 10944 original tracked
+files. New prospective development acceptance fixtures were committed at
+`cd2bd37` before any of the six implementation sources changed. They are not
+unseen race/model evaluation. Preserve their original committed witnesses.
+
+Keep exactly each family's `agent.py` and `agent_v1.py`, using primary v17 and
+independent alternative v15 identities. Preserve the six native specialist
+controllers, approved policy ASTs, OpenRouter-only non-thinking roles, actual
+dispatch caps, pins, accounting, deadlines, M1's shared 20000-work bound and
+X1's at-most-four independently checked choices. No model or resource-policy
+change, live practice, paid inference, registration, submission, push or
+automatic baseline promotion is authorized.
+
+Financial proof owns the full proposition and enclosing negation, all operands,
+literal units, source/item/property and basket basis. A false budget/nonmoney
+label cannot erase a floor, equality, comparison or independent source argument.
+Meaning-only Yes is distinct from informative property proof, exact withdrawal
+and fresh purchase consent. Natural registered precision may resolve a genuine
+approximation; existing hard bounds and siblings remain. Merge only duplicate
+staging of the same monetary proposition, never all duties from one sentence.
+
+Bind event loss to the actual nested target/SKU/quantity and revision. Unknown
+targets cannot fabricate selected loss. Preserve visible unopened preferred
+rivals as unknown unless actual evidence refutes eligibility. Unsupported
+contingency permission cannot authorize fallback or delete its source duty;
+independently valid normal work may continue only with that scope retained.
+Top-k and deadlines do not prove global absence or optimality.
+
+Verify whole declared effects and actual arguments before mutation. A cart
+without quantity may use a validated exact-one effect certificate plus fresh
+current cart identity; a product row or a dispatched add alone proves no count.
+Batch/unknown effects, missing stock/payable and unknown purchase execution
+remain conservative. Tool errors and transport acknowledgments are not shopper
+requirements or permission. Normalize only omission-equivalent optional nulls;
+retain substantive/conflicting sidebands and real explanation duties.
+
+Bound unchanged no-progress work using native dependency/revision ownership.
+Keep required freshness and actual ending/message reserves. Existing behavioral
+tests remain protected; any independently justified contract migration needs
+its exact original-to-current transform and a reason in the new migration note.
+Source gates precede committed-input builds and the entire current artifact
+suite. Compare the frozen matrix with unchanged adapter/scorer and preserve
+native niche/adverse-resource evidence, historical outputs, baselines, controls
+and winner bytes. Strict readable UTF-8 size below 900000 bytes remains required.

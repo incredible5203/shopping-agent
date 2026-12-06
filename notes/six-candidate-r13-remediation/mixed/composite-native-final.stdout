@@ -1,0 +1,107 @@
+........................................................................ [ 18%]
+..........................F.F........................................... [ 36%]
+........................F............................................... [ 54%]
+..............................F.F....................................... [ 72%]
+........................................................................ [ 91%]
+...................................                                      [100%]
+=================================== FAILURES ===================================
+_ test_scoped_optional_property_answer_closes_only_its_own_question[Any bulb is fine.-agent.py] _
+
+filename = 'agent.py', hidden = 'Any bulb is fine.'
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('hidden',['Any bulb is fine.','Any bulb is fine, as long as it stays within my budget.'])
+    def test_scoped_optional_property_answer_closes_only_its_own_question(filename,hidden):
+        if filename=='agent.py':
+            world=A.SuiteWorld(shopper=A.Shopper(revise_budget=False,hidden=hidden))
+            A.run(world,path=target(filename))
+        else:
+            world=B.SuiteWorld(generic=True,shopper=B.Shopper(hidden=hidden))
+            B.run(world,path=target(filename))
+>       assert world.finished and world.bought
+E       assert (False)
+E        +  where False = <x0world.SuiteWorld object at 0x7d217a2a5be0>.finished
+
+tests/test_mixed_r3_remediation.py:119: AssertionError
+_ test_scoped_optional_property_answer_closes_only_its_own_question[Any bulb is fine, as long as it stays within my budget.-agent.py] _
+
+filename = 'agent.py'
+hidden = 'Any bulb is fine, as long as it stays within my budget.'
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('hidden',['Any bulb is fine.','Any bulb is fine, as long as it stays within my budget.'])
+    def test_scoped_optional_property_answer_closes_only_its_own_question(filename,hidden):
+        if filename=='agent.py':
+            world=A.SuiteWorld(shopper=A.Shopper(revise_budget=False,hidden=hidden))
+            A.run(world,path=target(filename))
+        else:
+            world=B.SuiteWorld(generic=True,shopper=B.Shopper(hidden=hidden))
+            B.run(world,path=target(filename))
+>       assert world.finished and world.bought
+E       assert (False)
+E        +  where False = <x0world.SuiteWorld object at 0x7d2179b9eb10>.finished
+
+tests/test_mixed_r3_remediation.py:119: AssertionError
+_ test_matched_suite_money_and_incompatible_unit_control[Yes, 2400 US cents is fine.-agent.py] _
+
+filename = 'agent.py', reply = 'Yes, 2400 US cents is fine.'
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('reply',['Yes, 2400 US cents is fine.','Yes, 30 credits is fine.'])
+    def test_matched_suite_money_and_incompatible_unit_control(filename,reply):
+        if filename=='agent.py':
+            class World(A.SuiteWorld):
+                def compile(self,snapshot):
+                    proposal=super().compile(snapshot);attach(proposal,snapshot,filename);return proposal
+            world=World(shopper=A.Shopper(revise_budget=False,approve=reply))
+            A.run(world,path=target(filename))
+        else:
+            world=B.SuiteWorld(generic=True,shopper=B.Shopper(approve=reply),hooks=[lambda w,s,p:attach(p,s,filename)])
+            B.run(world,path=target(filename))
+>       assert bool(world.bought)==(reply=='Yes, 2400 US cents is fine.')
+E       AssertionError: assert False == ('Yes, 2400 US cents is fine.' == 'Yes, 2400 US cents is fine.'
+E        +  where False = bool([])
+E        +    where [] = <test_mixed_r3_remediation.test_matched_suite_money_and_incompatible_unit_control.<locals>.World object at 0x7d217b661ee0>.bought
+E         
+E           Yes, 2400 US cents is fine.)
+
+tests/test_mixed_r3_remediation.py:402: AssertionError
+_ test_deictic_property_selection_owns_only_live_observed_field[Go for LED on that one.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'Go for LED on that one.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',['Go for LED on that one.','Go for LED for this one.'])
+    def test_deictic_property_selection_owns_only_live_observed_field(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True)
+>       assert result['error'] is None and result['bought']==['L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...io LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'], ...}
+E       assert (None is None and [] == ['L02']
+E         
+E         Right contains one more item: 'L02'
+E         Use -v to get more diff)
+
+tests/test_mixed_r11_remediation.py:82: AssertionError
+_ test_deictic_property_selection_owns_only_live_observed_field[Go for LED for this one.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'Go for LED for this one.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',['Go for LED on that one.','Go for LED for this one.'])
+    def test_deictic_property_selection_owns_only_live_observed_field(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True)
+>       assert result['error'] is None and result['bought']==['L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...io LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'], ...}
+E       assert (None is None and [] == ['L02']
+E         
+E         Right contains one more item: 'L02'
+E         Use -v to get more diff)
+
+tests/test_mixed_r11_remediation.py:82: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_mixed_r3_remediation.py::test_scoped_optional_property_answer_closes_only_its_own_question[Any bulb is fine.-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_scoped_optional_property_answer_closes_only_its_own_question[Any bulb is fine, as long as it stays within my budget.-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_matched_suite_money_and_incompatible_unit_control[Yes, 2400 US cents is fine.-agent.py]
+FAILED tests/test_mixed_r11_remediation.py::test_deictic_property_selection_owns_only_live_observed_field[Go for LED on that one.-agent.py-X0]
+FAILED tests/test_mixed_r11_remediation.py::test_deictic_property_selection_owns_only_live_observed_field[Go for LED for this one.-agent.py-X0]
+5 failed, 390 passed in 53.66s

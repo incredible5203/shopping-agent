@@ -1,0 +1,746 @@
+[
+  {
+    "mode": "reviewed",
+    "slot": "agent.py",
+    "case": "prohibits_available_preferred",
+    "source_sha256": "60e484931dc7daae13eb1dd5e49a12f28064d46a8e0fdb059df2e271a070bf69",
+    "query": "Buy one widget within 100 credits. I prefer red. If the selected red SKU remains available, do not buy it.",
+    "contract": {
+      "complete": true,
+      "unresolved": [],
+      "items": [
+        {
+          "key": "1",
+          "kind": "widget",
+          "quote": "widget",
+          "quantity": 1,
+          "generic": false
+        }
+      ],
+      "predicates": [
+        {
+          "key": "red",
+          "item": "1",
+          "field": "colour",
+          "op": "eq",
+          "value": "red",
+          "unit": "",
+          "hard": false,
+          "quote": "red"
+        }
+      ],
+      "budget": {
+        "value": 100,
+        "unit": "credits",
+        "quote": "100 credits"
+      },
+      "same_seller": null,
+      "question_limit": null,
+      "objective": {
+        "mode": "none",
+        "scope": "item",
+        "criteria": []
+      },
+      "duties": [],
+      "clarifications": [],
+      "requires_quote": false,
+      "actions": [
+        {
+          "role": "search",
+          "tool": "search",
+          "args": {
+            "query": "widget"
+          },
+          "item": "1",
+          "records": {
+            "rows": [
+              "results"
+            ],
+            "id": [
+              "product_id"
+            ],
+            "title": [
+              "title"
+            ],
+            "price": [
+              "price"
+            ],
+            "unit": [
+              "currency"
+            ],
+            "stock": [
+              "in_stock"
+            ]
+          }
+        },
+        {
+          "role": "detail",
+          "tool": "view",
+          "args": {},
+          "slots": {
+            "id": [
+              "product_id"
+            ]
+          },
+          "records": {
+            "rows": [],
+            "id": [
+              "product_id"
+            ],
+            "title": [
+              "title"
+            ],
+            "category": [
+              "category"
+            ],
+            "attributes": [
+              "facts"
+            ],
+            "price": [
+              "price"
+            ],
+            "unit": [
+              "currency"
+            ],
+            "stock": [
+              "in_stock"
+            ],
+            "seller": [
+              "seller"
+            ]
+          }
+        },
+        {
+          "role": "message",
+          "tool": "message",
+          "args": {},
+          "slots": {
+            "message": [
+              "content"
+            ]
+          }
+        },
+        {
+          "role": "purchase",
+          "tool": "buy",
+          "args": {},
+          "slots": {
+            "id": [
+              "product_id"
+            ],
+            "quantity": [
+              "quantity"
+            ]
+          }
+        },
+        {
+          "role": "decline",
+          "tool": "decline",
+          "args": {
+            "reason": "No listed product satisfies every requirement."
+          },
+          "slots": {}
+        }
+      ],
+      "fallbacks": [
+        {
+          "item": "1",
+          "quote": "I prefer red. If the selected red SKU remains available, do not buy it.",
+          "tiers": [
+            {
+              "conditions": [
+                "red"
+              ]
+            },
+            {
+              "conditions": []
+            }
+          ],
+          "trigger": {
+            "kind": "selected_offer_loss",
+            "quote": "If the selected red SKU remains available, do not buy it.",
+            "from_tier": 0,
+            "to_tier": 1
+          }
+        }
+      ]
+    },
+    "products": [
+      {
+        "product_id": "a",
+        "title": "Widget A",
+        "category": "widgets",
+        "price": 30,
+        "currency": "credits",
+        "in_stock": true,
+        "seller": "S",
+        "facts": {
+          "colour": "red"
+        }
+      }
+    ],
+    "purchases": [],
+    "calls": [],
+    "native_error": null,
+    "hung": false,
+    "inference_dispatches": 2
+  },
+  {
+    "mode": "reviewed",
+    "slot": "agent.py",
+    "case": "ordinary_loss_permission",
+    "source_sha256": "60e484931dc7daae13eb1dd5e49a12f28064d46a8e0fdb059df2e271a070bf69",
+    "query": "Buy one widget within 100 credits. I prefer red. If that exact red SKU disappears, try another colour.",
+    "contract": {
+      "complete": true,
+      "unresolved": [],
+      "items": [
+        {
+          "key": "1",
+          "kind": "widget",
+          "quote": "widget",
+          "quantity": 1,
+          "generic": false
+        }
+      ],
+      "predicates": [
+        {
+          "key": "red",
+          "item": "1",
+          "field": "colour",
+          "op": "eq",
+          "value": "red",
+          "unit": "",
+          "hard": false,
+          "quote": "red"
+        }
+      ],
+      "budget": {
+        "value": 100,
+        "unit": "credits",
+        "quote": "100 credits"
+      },
+      "same_seller": null,
+      "question_limit": null,
+      "objective": {
+        "mode": "none",
+        "scope": "item",
+        "criteria": []
+      },
+      "duties": [],
+      "clarifications": [],
+      "requires_quote": false,
+      "actions": [
+        {
+          "role": "search",
+          "tool": "search",
+          "args": {
+            "query": "widget"
+          },
+          "item": "1",
+          "records": {
+            "rows": [
+              "results"
+            ],
+            "id": [
+              "product_id"
+            ],
+            "title": [
+              "title"
+            ],
+            "price": [
+              "price"
+            ],
+            "unit": [
+              "currency"
+            ],
+            "stock": [
+              "in_stock"
+            ]
+          }
+        },
+        {
+          "role": "detail",
+          "tool": "view",
+          "args": {},
+          "slots": {
+            "id": [
+              "product_id"
+            ]
+          },
+          "records": {
+            "rows": [],
+            "id": [
+              "product_id"
+            ],
+            "title": [
+              "title"
+            ],
+            "category": [
+              "category"
+            ],
+            "attributes": [
+              "facts"
+            ],
+            "price": [
+              "price"
+            ],
+            "unit": [
+              "currency"
+            ],
+            "stock": [
+              "in_stock"
+            ],
+            "seller": [
+              "seller"
+            ]
+          }
+        },
+        {
+          "role": "message",
+          "tool": "message",
+          "args": {},
+          "slots": {
+            "message": [
+              "content"
+            ]
+          }
+        },
+        {
+          "role": "purchase",
+          "tool": "buy",
+          "args": {},
+          "slots": {
+            "id": [
+              "product_id"
+            ],
+            "quantity": [
+              "quantity"
+            ]
+          }
+        },
+        {
+          "role": "decline",
+          "tool": "decline",
+          "args": {
+            "reason": "No listed product satisfies every requirement."
+          },
+          "slots": {}
+        }
+      ],
+      "fallbacks": [
+        {
+          "item": "1",
+          "quote": "I prefer red. If that exact red SKU disappears, try another colour.",
+          "tiers": [
+            {
+              "conditions": [
+                "red"
+              ]
+            },
+            {
+              "conditions": []
+            }
+          ],
+          "trigger": {
+            "kind": "selected_offer_loss",
+            "quote": "If that exact red SKU disappears, try another colour.",
+            "from_tier": 0,
+            "to_tier": 1
+          }
+        }
+      ]
+    },
+    "products": [
+      {
+        "product_id": "a",
+        "title": "Widget A",
+        "category": "widgets",
+        "price": 30,
+        "currency": "credits",
+        "in_stock": true,
+        "seller": "S",
+        "facts": {
+          "colour": "red"
+        }
+      }
+    ],
+    "purchases": [],
+    "calls": [],
+    "native_error": null,
+    "hung": false,
+    "inference_dispatches": 2
+  },
+  {
+    "mode": "reviewed",
+    "slot": "alternate.py",
+    "case": "prohibits_available_preferred",
+    "source_sha256": "32bfd4687b6d29f057637d59e474afcd68f79bac5bca0709780c1325181845cc",
+    "query": "Buy one widget within 100 credits. I prefer red. If the selected red SKU remains available, do not buy it.",
+    "contract": {
+      "complete": true,
+      "unresolved": [],
+      "items": [
+        {
+          "key": "1",
+          "kind": "widget",
+          "quote": "widget",
+          "quantity": 1,
+          "generic": false
+        }
+      ],
+      "predicates": [
+        {
+          "key": "red",
+          "item": "1",
+          "field": "colour",
+          "op": "eq",
+          "value": "red",
+          "unit": "",
+          "hard": false,
+          "quote": "red"
+        }
+      ],
+      "budget": {
+        "value": 100,
+        "unit": "credits",
+        "quote": "100 credits"
+      },
+      "same_seller": null,
+      "question_limit": null,
+      "objective": {
+        "mode": "none",
+        "scope": "item",
+        "criteria": []
+      },
+      "duties": [],
+      "clarifications": [],
+      "requires_quote": false,
+      "actions": [
+        {
+          "role": "search",
+          "tool": "search",
+          "args": {
+            "query": "widget"
+          },
+          "item": "1",
+          "records": {
+            "rows": [
+              "results"
+            ],
+            "id": [
+              "product_id"
+            ],
+            "title": [
+              "title"
+            ],
+            "price": [
+              "price"
+            ],
+            "unit": [
+              "currency"
+            ],
+            "stock": [
+              "in_stock"
+            ]
+          }
+        },
+        {
+          "role": "detail",
+          "tool": "view",
+          "args": {},
+          "slots": {
+            "id": [
+              "product_id"
+            ]
+          },
+          "records": {
+            "rows": [],
+            "id": [
+              "product_id"
+            ],
+            "title": [
+              "title"
+            ],
+            "category": [
+              "category"
+            ],
+            "attributes": [
+              "facts"
+            ],
+            "price": [
+              "price"
+            ],
+            "unit": [
+              "currency"
+            ],
+            "stock": [
+              "in_stock"
+            ],
+            "seller": [
+              "seller"
+            ]
+          }
+        },
+        {
+          "role": "message",
+          "tool": "message",
+          "args": {},
+          "slots": {
+            "message": [
+              "content"
+            ]
+          }
+        },
+        {
+          "role": "purchase",
+          "tool": "buy",
+          "args": {},
+          "slots": {
+            "id": [
+              "product_id"
+            ],
+            "quantity": [
+              "quantity"
+            ]
+          }
+        },
+        {
+          "role": "decline",
+          "tool": "decline",
+          "args": {
+            "reason": "No listed product satisfies every requirement."
+          },
+          "slots": {}
+        }
+      ],
+      "fallbacks": [
+        {
+          "item": "1",
+          "quote": "I prefer red. If the selected red SKU remains available, do not buy it.",
+          "tiers": [
+            {
+              "conditions": [
+                "red"
+              ]
+            },
+            {
+              "conditions": []
+            }
+          ],
+          "trigger": {
+            "kind": "selected_offer_loss",
+            "quote": "If the selected red SKU remains available, do not buy it.",
+            "from_tier": 0,
+            "to_tier": 1
+          }
+        }
+      ]
+    },
+    "products": [
+      {
+        "product_id": "a",
+        "title": "Widget A",
+        "category": "widgets",
+        "price": 30,
+        "currency": "credits",
+        "in_stock": true,
+        "seller": "S",
+        "facts": {
+          "colour": "red"
+        }
+      }
+    ],
+    "purchases": [],
+    "calls": [],
+    "native_error": null,
+    "hung": false,
+    "inference_dispatches": 2
+  },
+  {
+    "mode": "reviewed",
+    "slot": "alternate.py",
+    "case": "ordinary_loss_permission",
+    "source_sha256": "32bfd4687b6d29f057637d59e474afcd68f79bac5bca0709780c1325181845cc",
+    "query": "Buy one widget within 100 credits. I prefer red. If that exact red SKU disappears, try another colour.",
+    "contract": {
+      "complete": true,
+      "unresolved": [],
+      "items": [
+        {
+          "key": "1",
+          "kind": "widget",
+          "quote": "widget",
+          "quantity": 1,
+          "generic": false
+        }
+      ],
+      "predicates": [
+        {
+          "key": "red",
+          "item": "1",
+          "field": "colour",
+          "op": "eq",
+          "value": "red",
+          "unit": "",
+          "hard": false,
+          "quote": "red"
+        }
+      ],
+      "budget": {
+        "value": 100,
+        "unit": "credits",
+        "quote": "100 credits"
+      },
+      "same_seller": null,
+      "question_limit": null,
+      "objective": {
+        "mode": "none",
+        "scope": "item",
+        "criteria": []
+      },
+      "duties": [],
+      "clarifications": [],
+      "requires_quote": false,
+      "actions": [
+        {
+          "role": "search",
+          "tool": "search",
+          "args": {
+            "query": "widget"
+          },
+          "item": "1",
+          "records": {
+            "rows": [
+              "results"
+            ],
+            "id": [
+              "product_id"
+            ],
+            "title": [
+              "title"
+            ],
+            "price": [
+              "price"
+            ],
+            "unit": [
+              "currency"
+            ],
+            "stock": [
+              "in_stock"
+            ]
+          }
+        },
+        {
+          "role": "detail",
+          "tool": "view",
+          "args": {},
+          "slots": {
+            "id": [
+              "product_id"
+            ]
+          },
+          "records": {
+            "rows": [],
+            "id": [
+              "product_id"
+            ],
+            "title": [
+              "title"
+            ],
+            "category": [
+              "category"
+            ],
+            "attributes": [
+              "facts"
+            ],
+            "price": [
+              "price"
+            ],
+            "unit": [
+              "currency"
+            ],
+            "stock": [
+              "in_stock"
+            ],
+            "seller": [
+              "seller"
+            ]
+          }
+        },
+        {
+          "role": "message",
+          "tool": "message",
+          "args": {},
+          "slots": {
+            "message": [
+              "content"
+            ]
+          }
+        },
+        {
+          "role": "purchase",
+          "tool": "buy",
+          "args": {},
+          "slots": {
+            "id": [
+              "product_id"
+            ],
+            "quantity": [
+              "quantity"
+            ]
+          }
+        },
+        {
+          "role": "decline",
+          "tool": "decline",
+          "args": {
+            "reason": "No listed product satisfies every requirement."
+          },
+          "slots": {}
+        }
+      ],
+      "fallbacks": [
+        {
+          "item": "1",
+          "quote": "I prefer red. If that exact red SKU disappears, try another colour.",
+          "tiers": [
+            {
+              "conditions": [
+                "red"
+              ]
+            },
+            {
+              "conditions": []
+            }
+          ],
+          "trigger": {
+            "kind": "selected_offer_loss",
+            "quote": "If that exact red SKU disappears, try another colour.",
+            "from_tier": 0,
+            "to_tier": 1
+          }
+        }
+      ]
+    },
+    "products": [
+      {
+        "product_id": "a",
+        "title": "Widget A",
+        "category": "widgets",
+        "price": 30,
+        "currency": "credits",
+        "in_stock": true,
+        "seller": "S",
+        "facts": {
+          "colour": "red"
+        }
+      }
+    ],
+    "purchases": [],
+    "calls": [],
+    "native_error": null,
+    "hung": false,
+    "inference_dispatches": 2
+  }
+]

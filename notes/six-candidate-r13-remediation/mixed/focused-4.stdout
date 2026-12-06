@@ -1,0 +1,24 @@
+........................................................................ [ 25%]
+.....F.................................................................. [ 51%]
+........................................................................ [ 77%]
+..............................................................           [100%]
+=================================== FAILURES ===================================
+_____ test_repeated_event_invalidates_again_without_new_exact_loss_witness _____
+
+    def test_repeated_event_invalidates_again_without_new_exact_loss_witness():
+        module=load('agent.py');state=module.LivePlan('Buy one item.',[],'mixed_adaptive')
+        state.engine.upsert_candidate('p',{},sku='v',in_stock=True)
+        event={'kind':'stockout','target':{'product_id':'p','sku':'v'},'in_stock_after':False}
+        role={'role':'cart_add','id_path':['id'],'sku_path':['sku']}
+        state.record_business_error({'market_event':event},'Add',{'id':'p','sku':'v'},role,2)
+        state.engine.upsert_candidate('p',{},sku='v',replace=False,in_stock=True)
+        state.record_business_error({'market_event':event},'Add',{'id':'p','sku':'v'},role,5)
+        assert state.stockout_evidence[('p','v')]==2
+        assert state.offer_floors['p','v','in_stock']==5
+>       assert state.engine._field(('p','v'),'@stock')[0] is True
+E       assert <object object at 0x78d1b4053fb0> is True
+
+tests/test_six_candidate_r13_mixed_delivery.py:45: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r13_mixed_delivery.py::test_repeated_event_invalidates_again_without_new_exact_loss_witness
+1 failed, 277 passed in 36.19s

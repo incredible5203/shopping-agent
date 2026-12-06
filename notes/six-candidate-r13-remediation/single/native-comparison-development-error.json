@@ -1,0 +1,10 @@
+{
+  "helper_sha256": "0492734c36c43470a1c52bb34bdec708903c8a03372a50344784511dd00f9c57",
+  "excluded_pairs": [
+    "S0:checkout_irreversibility",
+    "S1:checkout_irreversibility",
+    "S0:passive_batch_two",
+    "S1:passive_batch_two"
+  ],
+  "reason": "Development recorder passed transform=None rather than identity transform to native_tf6; compiler extraction raised TypeError. These four pairs are invalid fixture runs, not runtime no-order outcomes. Original raw files retained. Native42 and the other10 finite pairs did not use this bad transform."
+}

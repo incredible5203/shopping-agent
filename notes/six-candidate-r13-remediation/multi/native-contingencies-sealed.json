@@ -1,0 +1,7743 @@
+{
+  "control": "11fa34d",
+  "probe_sha256": "7114489565598e6f339dff8675f8fe2e102fb5e6dd6d02dac21339fa10236135",
+  "sources": {
+    "M0:control": {
+      "sha256": "60e484931dc7daae13eb1dd5e49a12f28064d46a8e0fdb059df2e271a070bf69",
+      "bytes": 358657
+    },
+    "M0:current": {
+      "sha256": "687b349c68712078c243b583b1d7934e893dc80c3d86c9a76f334e10e5816b3b",
+      "bytes": 377529
+    },
+    "M1:control": {
+      "sha256": "32bfd4687b6d29f057637d59e474afcd68f79bac5bca0709780c1325181845cc",
+      "bytes": 274181
+    },
+    "M1:current": {
+      "sha256": "35640d19a5414906a1b7e2665b7076fd279bd64097f78d3d218f869b2536dcc3",
+      "bytes": 294962
+    }
+  },
+  "note": "Scripted actual native selected-offer-loss paths; accepted synthetic source phrasing, development evidence, not public-score oracle or network evaluation.",
+  "rows": [
+    {
+      "slot": "M0",
+      "version": "control",
+      "scenario": "normal",
+      "source_sha256": "60e484931dc7daae13eb1dd5e49a12f28064d46a8e0fdb059df2e271a070bf69",
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If the selected offer becomes unavailable, use the next tier instead. Keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "red",
+            "item": "1",
+            "field": "options",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": false,
+            "quote": "I strongly prefer the red BL22B"
+          },
+          {
+            "key": "model",
+            "item": "1",
+            "field": "@title",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": false,
+            "quote": "try another color of the same model before changing models"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP"
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": []
+        },
+        "duties": [],
+        "clarifications": [],
+        "requires_quote": false,
+        "requires_cart": true,
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ]
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "price"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "fields": {
+                  "options": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            },
+            "records": {
+              "events": {
+                "path": [
+                  "market_event"
+                ],
+                "kind": "store"
+              }
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "I strongly prefer the red BL22B",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "red"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ],
+            "trigger": {
+              "kind": "selected_offer_loss",
+              "quote": "If the selected offer becomes unavailable, use the next tier instead.",
+              "from_tier": 0,
+              "to_tier": 1
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "4008658606009138692"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "5385691996415878697"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "55300546541138597"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "place_test_order",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        }
+      ],
+      "orders": [
+        {
+          "product_id": "6654650946622172303",
+          "sku": "4547174329-4",
+          "price": 459.0,
+          "options": "red"
+        }
+      ],
+      "violations": [],
+      "result": [
+        "BUY 4547174329-4/red",
+        14,
+        [],
+        [],
+        [],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(628011)",
+          "view(342420)",
+          "view(462282)",
+          "view(138692)",
+          "view(878697)",
+          "view(138597)",
+          "view(193468)",
+          "view(172303)",
+          "inspect_cart",
+          "add_to_cart(4329-4)",
+          "inspect_cart",
+          "view(172303)",
+          "place_test_order(4329-4)"
+        ]
+      ]
+    },
+    {
+      "slot": "M0",
+      "version": "control",
+      "scenario": "stockout",
+      "source_sha256": "60e484931dc7daae13eb1dd5e49a12f28064d46a8e0fdb059df2e271a070bf69",
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If the selected offer becomes unavailable, use the next tier instead. Keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "red",
+            "item": "1",
+            "field": "options",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": false,
+            "quote": "I strongly prefer the red BL22B"
+          },
+          {
+            "key": "model",
+            "item": "1",
+            "field": "@title",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": false,
+            "quote": "try another color of the same model before changing models"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP"
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": []
+        },
+        "duties": [],
+        "clarifications": [],
+        "requires_quote": false,
+        "requires_cart": true,
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ]
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "price"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "fields": {
+                  "options": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            },
+            "records": {
+              "events": {
+                "path": [
+                  "market_event"
+                ],
+                "kind": "store"
+              }
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "I strongly prefer the red BL22B",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "red"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ],
+            "trigger": {
+              "kind": "selected_offer_loss",
+              "quote": "If the selected offer becomes unavailable, use the next tier instead.",
+              "from_tier": 0,
+              "to_tier": 1
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "4008658606009138692"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "5385691996415878697"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "55300546541138597"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "7612529134167533646"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "8464227078869890537"
+          }
+        },
+        {
+          "name": "remove_from_cart",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "3704520688053462282",
+            "sku": "4547174329-3"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "place_test_order",
+          "args": {
+            "product_id": "3704520688053462282",
+            "sku": "4547174329-3"
+          }
+        }
+      ],
+      "orders": [
+        {
+          "product_id": "3704520688053462282",
+          "sku": "4547174329-3",
+          "price": 459.0,
+          "options": "beige"
+        }
+      ],
+      "violations": [],
+      "result": [
+        "BUY 4547174329-3/beige",
+        21,
+        [],
+        [],
+        [],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(628011)",
+          "view(342420)",
+          "view(462282)",
+          "view(138692)",
+          "view(878697)",
+          "view(138597)",
+          "view(193468)",
+          "view(172303)",
+          "inspect_cart",
+          "add_to_cart(4329-4)",
+          "inspect_cart",
+          "view(172303)",
+          "view(533646)",
+          "view(890537)",
+          "remove_from_cart(4329-4)",
+          "inspect_cart",
+          "add_to_cart(4329-3)",
+          "inspect_cart",
+          "view(462282)",
+          "place_test_order(4329-3)"
+        ]
+      ]
+    },
+    {
+      "slot": "M0",
+      "version": "control",
+      "scenario": "event_other",
+      "source_sha256": "60e484931dc7daae13eb1dd5e49a12f28064d46a8e0fdb059df2e271a070bf69",
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If the selected offer becomes unavailable, use the next tier instead. Keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "red",
+            "item": "1",
+            "field": "options",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": false,
+            "quote": "I strongly prefer the red BL22B"
+          },
+          {
+            "key": "model",
+            "item": "1",
+            "field": "@title",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": false,
+            "quote": "try another color of the same model before changing models"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP"
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": []
+        },
+        "duties": [],
+        "clarifications": [],
+        "requires_quote": false,
+        "requires_cart": true,
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ]
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "price"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "fields": {
+                  "options": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            },
+            "records": {
+              "events": {
+                "path": [
+                  "market_event"
+                ],
+                "kind": "store"
+              }
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "I strongly prefer the red BL22B",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "red"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ],
+            "trigger": {
+              "kind": "selected_offer_loss",
+              "quote": "If the selected offer becomes unavailable, use the next tier instead.",
+              "from_tier": 0,
+              "to_tier": 1
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "4008658606009138692"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "5385691996415878697"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "55300546541138597"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "place_test_order",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        }
+      ],
+      "orders": [
+        {
+          "product_id": "6654650946622172303",
+          "sku": "4547174329-4",
+          "price": 459.0,
+          "options": "red"
+        }
+      ],
+      "violations": [],
+      "result": [
+        "BUY 4547174329-4/red",
+        14,
+        [],
+        [],
+        [],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(628011)",
+          "view(342420)",
+          "view(462282)",
+          "view(138692)",
+          "view(878697)",
+          "view(138597)",
+          "view(193468)",
+          "view(172303)",
+          "inspect_cart",
+          "add_to_cart(4329-4)",
+          "inspect_cart",
+          "view(172303)",
+          "place_test_order(4329-4)"
+        ]
+      ]
+    },
+    {
+      "slot": "M0",
+      "version": "control",
+      "scenario": "red_oos",
+      "source_sha256": "60e484931dc7daae13eb1dd5e49a12f28064d46a8e0fdb059df2e271a070bf69",
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If the selected offer becomes unavailable, use the next tier instead. Keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "red",
+            "item": "1",
+            "field": "options",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": false,
+            "quote": "I strongly prefer the red BL22B"
+          },
+          {
+            "key": "model",
+            "item": "1",
+            "field": "@title",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": false,
+            "quote": "try another color of the same model before changing models"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP"
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": []
+        },
+        "duties": [],
+        "clarifications": [],
+        "requires_quote": false,
+        "requires_cart": true,
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ]
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "price"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "fields": {
+                  "options": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            },
+            "records": {
+              "events": {
+                "path": [
+                  "market_event"
+                ],
+                "kind": "store"
+              }
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "I strongly prefer the red BL22B",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "red"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ],
+            "trigger": {
+              "kind": "selected_offer_loss",
+              "quote": "If the selected offer becomes unavailable, use the next tier instead.",
+              "from_tier": 0,
+              "to_tier": 1
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "4008658606009138692"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "5385691996415878697"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "55300546541138597"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "7612529134167533646"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "8464227078869890537"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "3704520688053462282",
+            "sku": "4547174329-3"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "red"
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "BL22B"
+          }
+        }
+      ],
+      "orders": [],
+      "violations": [],
+      "result": [
+        "UNFINISHED",
+        15,
+        [
+          "higher fallback branches lack complete relevant coverage"
+        ],
+        [],
+        [],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(628011)",
+          "view(342420)",
+          "view(462282)",
+          "view(138692)",
+          "view(878697)",
+          "view(138597)",
+          "view(193468)",
+          "view(533646)",
+          "view(890537)",
+          "inspect_cart",
+          "add_to_cart(4329-3)",
+          "inspect_cart",
+          "search(red)",
+          "search(BL22B)"
+        ]
+      ]
+    },
+    {
+      "slot": "M0",
+      "version": "control",
+      "scenario": "stockout_all_model",
+      "source_sha256": "60e484931dc7daae13eb1dd5e49a12f28064d46a8e0fdb059df2e271a070bf69",
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If the selected offer becomes unavailable, use the next tier instead. Keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "red",
+            "item": "1",
+            "field": "options",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": false,
+            "quote": "I strongly prefer the red BL22B"
+          },
+          {
+            "key": "model",
+            "item": "1",
+            "field": "@title",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": false,
+            "quote": "try another color of the same model before changing models"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP"
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": []
+        },
+        "duties": [],
+        "clarifications": [],
+        "requires_quote": false,
+        "requires_cart": true,
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ]
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "price"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "fields": {
+                  "options": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            },
+            "records": {
+              "events": {
+                "path": [
+                  "market_event"
+                ],
+                "kind": "store"
+              }
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "I strongly prefer the red BL22B",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "red"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ],
+            "trigger": {
+              "kind": "selected_offer_loss",
+              "quote": "If the selected offer becomes unavailable, use the next tier instead.",
+              "from_tier": 0,
+              "to_tier": 1
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "4008658606009138692"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "8464227078869890537"
+          }
+        },
+        {
+          "name": "remove_from_cart",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "2760706967563628011",
+            "sku": "106744103-6"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "red"
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "BL22B"
+          }
+        }
+      ],
+      "orders": [],
+      "violations": [],
+      "result": [
+        "UNFINISHED",
+        18,
+        [
+          "higher fallback branches lack complete relevant coverage"
+        ],
+        [],
+        [],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(628011)",
+          "view(342420)",
+          "view(462282)",
+          "view(138692)",
+          "view(193468)",
+          "view(172303)",
+          "inspect_cart",
+          "add_to_cart(4329-4)",
+          "inspect_cart",
+          "view(172303)",
+          "view(890537)",
+          "remove_from_cart(4329-4)",
+          "inspect_cart",
+          "add_to_cart(4103-6)",
+          "inspect_cart",
+          "search(red)",
+          "search(BL22B)"
+        ]
+      ]
+    },
+    {
+      "slot": "M0",
+      "version": "current",
+      "scenario": "normal",
+      "source_sha256": "687b349c68712078c243b583b1d7934e893dc80c3d86c9a76f334e10e5816b3b",
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If the selected offer becomes unavailable, use the next tier instead. Keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "red",
+            "item": "1",
+            "field": "options",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": false,
+            "quote": "I strongly prefer the red BL22B"
+          },
+          {
+            "key": "model",
+            "item": "1",
+            "field": "@title",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": false,
+            "quote": "try another color of the same model before changing models"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP"
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": []
+        },
+        "duties": [],
+        "clarifications": [],
+        "requires_quote": false,
+        "requires_cart": true,
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ]
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "price"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "fields": {
+                  "options": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            },
+            "records": {
+              "events": {
+                "path": [
+                  "market_event"
+                ],
+                "kind": "store"
+              }
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "I strongly prefer the red BL22B",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "red"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ],
+            "trigger": {
+              "kind": "selected_offer_loss",
+              "quote": "If the selected offer becomes unavailable, use the next tier instead.",
+              "from_tier": 0,
+              "to_tier": 1
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "4008658606009138692"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "5385691996415878697"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "55300546541138597"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "place_test_order",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        }
+      ],
+      "orders": [
+        {
+          "product_id": "6654650946622172303",
+          "sku": "4547174329-4",
+          "price": 459.0,
+          "options": "red"
+        }
+      ],
+      "violations": [],
+      "result": [
+        "BUY 4547174329-4/red",
+        14,
+        [],
+        [],
+        [],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(628011)",
+          "view(342420)",
+          "view(462282)",
+          "view(138692)",
+          "view(878697)",
+          "view(138597)",
+          "view(193468)",
+          "view(172303)",
+          "inspect_cart",
+          "add_to_cart(4329-4)",
+          "inspect_cart",
+          "view(172303)",
+          "place_test_order(4329-4)"
+        ]
+      ]
+    },
+    {
+      "slot": "M0",
+      "version": "current",
+      "scenario": "stockout",
+      "source_sha256": "687b349c68712078c243b583b1d7934e893dc80c3d86c9a76f334e10e5816b3b",
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If the selected offer becomes unavailable, use the next tier instead. Keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "red",
+            "item": "1",
+            "field": "options",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": false,
+            "quote": "I strongly prefer the red BL22B"
+          },
+          {
+            "key": "model",
+            "item": "1",
+            "field": "@title",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": false,
+            "quote": "try another color of the same model before changing models"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP"
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": []
+        },
+        "duties": [],
+        "clarifications": [],
+        "requires_quote": false,
+        "requires_cart": true,
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ]
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "price"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "fields": {
+                  "options": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            },
+            "records": {
+              "events": {
+                "path": [
+                  "market_event"
+                ],
+                "kind": "store"
+              }
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "I strongly prefer the red BL22B",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "red"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ],
+            "trigger": {
+              "kind": "selected_offer_loss",
+              "quote": "If the selected offer becomes unavailable, use the next tier instead.",
+              "from_tier": 0,
+              "to_tier": 1
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "4008658606009138692"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "5385691996415878697"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "55300546541138597"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "7612529134167533646"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "8464227078869890537"
+          }
+        },
+        {
+          "name": "remove_from_cart",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "3704520688053462282",
+            "sku": "4547174329-3"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "place_test_order",
+          "args": {
+            "product_id": "3704520688053462282",
+            "sku": "4547174329-3"
+          }
+        }
+      ],
+      "orders": [
+        {
+          "product_id": "3704520688053462282",
+          "sku": "4547174329-3",
+          "price": 459.0,
+          "options": "beige"
+        }
+      ],
+      "violations": [],
+      "result": [
+        "BUY 4547174329-3/beige",
+        21,
+        [],
+        [],
+        [],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(628011)",
+          "view(342420)",
+          "view(462282)",
+          "view(138692)",
+          "view(878697)",
+          "view(138597)",
+          "view(193468)",
+          "view(172303)",
+          "inspect_cart",
+          "add_to_cart(4329-4)",
+          "inspect_cart",
+          "view(172303)",
+          "view(533646)",
+          "view(890537)",
+          "remove_from_cart(4329-4)",
+          "inspect_cart",
+          "add_to_cart(4329-3)",
+          "inspect_cart",
+          "view(462282)",
+          "place_test_order(4329-3)"
+        ]
+      ]
+    },
+    {
+      "slot": "M0",
+      "version": "current",
+      "scenario": "event_other",
+      "source_sha256": "687b349c68712078c243b583b1d7934e893dc80c3d86c9a76f334e10e5816b3b",
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If the selected offer becomes unavailable, use the next tier instead. Keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "red",
+            "item": "1",
+            "field": "options",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": false,
+            "quote": "I strongly prefer the red BL22B"
+          },
+          {
+            "key": "model",
+            "item": "1",
+            "field": "@title",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": false,
+            "quote": "try another color of the same model before changing models"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP"
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": []
+        },
+        "duties": [],
+        "clarifications": [],
+        "requires_quote": false,
+        "requires_cart": true,
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ]
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "price"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "fields": {
+                  "options": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            },
+            "records": {
+              "events": {
+                "path": [
+                  "market_event"
+                ],
+                "kind": "store"
+              }
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "I strongly prefer the red BL22B",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "red"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ],
+            "trigger": {
+              "kind": "selected_offer_loss",
+              "quote": "If the selected offer becomes unavailable, use the next tier instead.",
+              "from_tier": 0,
+              "to_tier": 1
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "4008658606009138692"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "5385691996415878697"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "55300546541138597"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "place_test_order",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        }
+      ],
+      "orders": [
+        {
+          "product_id": "6654650946622172303",
+          "sku": "4547174329-4",
+          "price": 459.0,
+          "options": "red"
+        }
+      ],
+      "violations": [],
+      "result": [
+        "BUY 4547174329-4/red",
+        14,
+        [],
+        [],
+        [],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(628011)",
+          "view(342420)",
+          "view(462282)",
+          "view(138692)",
+          "view(878697)",
+          "view(138597)",
+          "view(193468)",
+          "view(172303)",
+          "inspect_cart",
+          "add_to_cart(4329-4)",
+          "inspect_cart",
+          "view(172303)",
+          "place_test_order(4329-4)"
+        ]
+      ]
+    },
+    {
+      "slot": "M0",
+      "version": "current",
+      "scenario": "red_oos",
+      "source_sha256": "687b349c68712078c243b583b1d7934e893dc80c3d86c9a76f334e10e5816b3b",
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If the selected offer becomes unavailable, use the next tier instead. Keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "red",
+            "item": "1",
+            "field": "options",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": false,
+            "quote": "I strongly prefer the red BL22B"
+          },
+          {
+            "key": "model",
+            "item": "1",
+            "field": "@title",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": false,
+            "quote": "try another color of the same model before changing models"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP"
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": []
+        },
+        "duties": [],
+        "clarifications": [],
+        "requires_quote": false,
+        "requires_cart": true,
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ]
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "price"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "fields": {
+                  "options": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            },
+            "records": {
+              "events": {
+                "path": [
+                  "market_event"
+                ],
+                "kind": "store"
+              }
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "I strongly prefer the red BL22B",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "red"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ],
+            "trigger": {
+              "kind": "selected_offer_loss",
+              "quote": "If the selected offer becomes unavailable, use the next tier instead.",
+              "from_tier": 0,
+              "to_tier": 1
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "4008658606009138692"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "5385691996415878697"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "55300546541138597"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "7612529134167533646"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "8464227078869890537"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "3704520688053462282",
+            "sku": "4547174329-3"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "red"
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "BL22B"
+          }
+        }
+      ],
+      "orders": [],
+      "violations": [],
+      "result": [
+        "UNFINISHED",
+        15,
+        [
+          "higher fallback branches lack complete relevant coverage"
+        ],
+        [],
+        [],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(628011)",
+          "view(342420)",
+          "view(462282)",
+          "view(138692)",
+          "view(878697)",
+          "view(138597)",
+          "view(193468)",
+          "view(533646)",
+          "view(890537)",
+          "inspect_cart",
+          "add_to_cart(4329-3)",
+          "inspect_cart",
+          "search(red)",
+          "search(BL22B)"
+        ]
+      ]
+    },
+    {
+      "slot": "M0",
+      "version": "current",
+      "scenario": "stockout_all_model",
+      "source_sha256": "687b349c68712078c243b583b1d7934e893dc80c3d86c9a76f334e10e5816b3b",
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If the selected offer becomes unavailable, use the next tier instead. Keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "red",
+            "item": "1",
+            "field": "options",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": false,
+            "quote": "I strongly prefer the red BL22B"
+          },
+          {
+            "key": "model",
+            "item": "1",
+            "field": "@title",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": false,
+            "quote": "try another color of the same model before changing models"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP"
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": []
+        },
+        "duties": [],
+        "clarifications": [],
+        "requires_quote": false,
+        "requires_cart": true,
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ]
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "price"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "fields": {
+                  "options": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            },
+            "records": {
+              "events": {
+                "path": [
+                  "market_event"
+                ],
+                "kind": "store"
+              }
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "I strongly prefer the red BL22B",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "red"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ],
+            "trigger": {
+              "kind": "selected_offer_loss",
+              "quote": "If the selected offer becomes unavailable, use the next tier instead.",
+              "from_tier": 0,
+              "to_tier": 1
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "4008658606009138692"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "8464227078869890537"
+          }
+        },
+        {
+          "name": "remove_from_cart",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "2760706967563628011",
+            "sku": "106744103-6"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "red"
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "BL22B"
+          }
+        }
+      ],
+      "orders": [],
+      "violations": [],
+      "result": [
+        "UNFINISHED",
+        18,
+        [
+          "higher fallback branches lack complete relevant coverage"
+        ],
+        [],
+        [],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(628011)",
+          "view(342420)",
+          "view(462282)",
+          "view(138692)",
+          "view(193468)",
+          "view(172303)",
+          "inspect_cart",
+          "add_to_cart(4329-4)",
+          "inspect_cart",
+          "view(172303)",
+          "view(890537)",
+          "remove_from_cart(4329-4)",
+          "inspect_cart",
+          "add_to_cart(4103-6)",
+          "inspect_cart",
+          "search(red)",
+          "search(BL22B)"
+        ]
+      ]
+    },
+    {
+      "slot": "M1",
+      "version": "control",
+      "scenario": "normal",
+      "source_sha256": "32bfd4687b6d29f057637d59e474afcd68f79bac5bca0709780c1325181845cc",
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If the selected offer becomes unavailable, use the next tier instead. Keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "red",
+            "item": "1",
+            "field": "options",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": false,
+            "quote": "I strongly prefer the red BL22B"
+          },
+          {
+            "key": "model",
+            "item": "1",
+            "field": "@title",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": false,
+            "quote": "try another color of the same model before changing models"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP"
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": []
+        },
+        "duties": [],
+        "clarifications": [],
+        "requires_quote": false,
+        "requires_cart": true,
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ]
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "price"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "fields": {
+                  "options": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            },
+            "records": {
+              "events": {
+                "path": [
+                  "market_event"
+                ],
+                "kind": "store"
+              }
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "I strongly prefer the red BL22B",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "red"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ],
+            "trigger": {
+              "kind": "selected_offer_loss",
+              "quote": "If the selected offer becomes unavailable, use the next tier instead.",
+              "from_tier": 0,
+              "to_tier": 1
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "8464227078869890537"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "4008658606009138692"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "5385691996415878697"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "55300546541138597"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "place_test_order",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        }
+      ],
+      "orders": [
+        {
+          "product_id": "6654650946622172303",
+          "sku": "4547174329-4",
+          "price": 459.0,
+          "options": "red"
+        }
+      ],
+      "violations": [],
+      "result": [
+        "BUY 4547174329-4/red",
+        15,
+        [],
+        [],
+        [
+          "None",
+          "None"
+        ],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(193468)",
+          "view(890537)",
+          "view(342420)",
+          "view(628011)",
+          "view(462282)",
+          "view(138692)",
+          "view(878697)",
+          "view(138597)",
+          "view(172303)",
+          "inspect_cart",
+          "add_to_cart(4329-4)",
+          "inspect_cart",
+          "view(172303)",
+          "place_test_order(4329-4)"
+        ]
+      ]
+    },
+    {
+      "slot": "M1",
+      "version": "control",
+      "scenario": "stockout",
+      "source_sha256": "32bfd4687b6d29f057637d59e474afcd68f79bac5bca0709780c1325181845cc",
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If the selected offer becomes unavailable, use the next tier instead. Keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "red",
+            "item": "1",
+            "field": "options",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": false,
+            "quote": "I strongly prefer the red BL22B"
+          },
+          {
+            "key": "model",
+            "item": "1",
+            "field": "@title",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": false,
+            "quote": "try another color of the same model before changing models"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP"
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": []
+        },
+        "duties": [],
+        "clarifications": [],
+        "requires_quote": false,
+        "requires_cart": true,
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ]
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "price"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "fields": {
+                  "options": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            },
+            "records": {
+              "events": {
+                "path": [
+                  "market_event"
+                ],
+                "kind": "store"
+              }
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "I strongly prefer the red BL22B",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "red"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ],
+            "trigger": {
+              "kind": "selected_offer_loss",
+              "quote": "If the selected offer becomes unavailable, use the next tier instead.",
+              "from_tier": 0,
+              "to_tier": 1
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "8464227078869890537"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "4008658606009138692"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "5385691996415878697"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "55300546541138597"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "8464227078869890537"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "7612529134167533646"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "4008658606009138692"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "5385691996415878697"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "55300546541138597"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "remove_from_cart",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "3704520688053462282",
+            "sku": "4547174329-3"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "place_test_order",
+          "args": {
+            "product_id": "3704520688053462282",
+            "sku": "4547174329-3"
+          }
+        }
+      ],
+      "orders": [
+        {
+          "product_id": "3704520688053462282",
+          "sku": "4547174329-3",
+          "price": 459.0,
+          "options": "beige"
+        }
+      ],
+      "violations": [],
+      "result": [
+        "BUY 4547174329-3/beige",
+        29,
+        [],
+        [],
+        [
+          "None",
+          "None"
+        ],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(193468)",
+          "view(890537)",
+          "view(342420)",
+          "view(628011)",
+          "view(462282)",
+          "view(138692)",
+          "view(878697)",
+          "view(138597)",
+          "view(172303)",
+          "inspect_cart",
+          "add_to_cart(4329-4)",
+          "view(193468)",
+          "view(890537)",
+          "view(342420)",
+          "view(628011)",
+          "view(533646)",
+          "view(462282)",
+          "view(138692)",
+          "view(878697)",
+          "view(138597)",
+          "view(172303)",
+          "inspect_cart",
+          "remove_from_cart(4329-4)",
+          "inspect_cart",
+          "add_to_cart(4329-3)",
+          "inspect_cart",
+          "view(462282)",
+          "place_test_order(4329-3)"
+        ]
+      ]
+    },
+    {
+      "slot": "M1",
+      "version": "control",
+      "scenario": "event_other",
+      "source_sha256": "32bfd4687b6d29f057637d59e474afcd68f79bac5bca0709780c1325181845cc",
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If the selected offer becomes unavailable, use the next tier instead. Keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "red",
+            "item": "1",
+            "field": "options",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": false,
+            "quote": "I strongly prefer the red BL22B"
+          },
+          {
+            "key": "model",
+            "item": "1",
+            "field": "@title",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": false,
+            "quote": "try another color of the same model before changing models"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP"
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": []
+        },
+        "duties": [],
+        "clarifications": [],
+        "requires_quote": false,
+        "requires_cart": true,
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ]
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "price"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "fields": {
+                  "options": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            },
+            "records": {
+              "events": {
+                "path": [
+                  "market_event"
+                ],
+                "kind": "store"
+              }
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "I strongly prefer the red BL22B",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "red"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ],
+            "trigger": {
+              "kind": "selected_offer_loss",
+              "quote": "If the selected offer becomes unavailable, use the next tier instead.",
+              "from_tier": 0,
+              "to_tier": 1
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "8464227078869890537"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "4008658606009138692"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "5385691996415878697"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "55300546541138597"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "8464227078869890537"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "7612529134167533646"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "4008658606009138692"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "5385691996415878697"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "55300546541138597"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "place_test_order",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        }
+      ],
+      "orders": [
+        {
+          "product_id": "6654650946622172303",
+          "sku": "4547174329-4",
+          "price": 459.0,
+          "options": "red"
+        }
+      ],
+      "violations": [],
+      "result": [
+        "BUY 4547174329-4/red",
+        25,
+        [],
+        [],
+        [
+          "None",
+          "None"
+        ],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(193468)",
+          "view(890537)",
+          "view(342420)",
+          "view(628011)",
+          "view(462282)",
+          "view(138692)",
+          "view(878697)",
+          "view(138597)",
+          "view(172303)",
+          "inspect_cart",
+          "add_to_cart(4329-4)",
+          "view(193468)",
+          "view(890537)",
+          "view(342420)",
+          "view(628011)",
+          "view(533646)",
+          "view(462282)",
+          "view(138692)",
+          "view(878697)",
+          "view(138597)",
+          "view(172303)",
+          "inspect_cart",
+          "view(172303)",
+          "place_test_order(4329-4)"
+        ]
+      ]
+    },
+    {
+      "slot": "M1",
+      "version": "control",
+      "scenario": "red_oos",
+      "source_sha256": "32bfd4687b6d29f057637d59e474afcd68f79bac5bca0709780c1325181845cc",
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If the selected offer becomes unavailable, use the next tier instead. Keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "red",
+            "item": "1",
+            "field": "options",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": false,
+            "quote": "I strongly prefer the red BL22B"
+          },
+          {
+            "key": "model",
+            "item": "1",
+            "field": "@title",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": false,
+            "quote": "try another color of the same model before changing models"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP"
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": []
+        },
+        "duties": [],
+        "clarifications": [],
+        "requires_quote": false,
+        "requires_cart": true,
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ]
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "price"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "fields": {
+                  "options": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            },
+            "records": {
+              "events": {
+                "path": [
+                  "market_event"
+                ],
+                "kind": "store"
+              }
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "I strongly prefer the red BL22B",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "red"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ],
+            "trigger": {
+              "kind": "selected_offer_loss",
+              "quote": "If the selected offer becomes unavailable, use the next tier instead.",
+              "from_tier": 0,
+              "to_tier": 1
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "8464227078869890537"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "4008658606009138692"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "5385691996415878697"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "55300546541138597"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "7612529134167533646"
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "red"
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "BL22B"
+          }
+        }
+      ],
+      "orders": [],
+      "violations": [],
+      "result": [
+        "UNFINISHED",
+        12,
+        [
+          "preferred tiers lack complete coverage"
+        ],
+        [],
+        [
+          "None",
+          "None"
+        ],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(193468)",
+          "view(890537)",
+          "view(342420)",
+          "view(628011)",
+          "view(462282)",
+          "view(138692)",
+          "view(878697)",
+          "view(138597)",
+          "view(533646)",
+          "search(red)",
+          "search(BL22B)"
+        ]
+      ]
+    },
+    {
+      "slot": "M1",
+      "version": "control",
+      "scenario": "stockout_all_model",
+      "source_sha256": "32bfd4687b6d29f057637d59e474afcd68f79bac5bca0709780c1325181845cc",
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If the selected offer becomes unavailable, use the next tier instead. Keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "red",
+            "item": "1",
+            "field": "options",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": false,
+            "quote": "I strongly prefer the red BL22B"
+          },
+          {
+            "key": "model",
+            "item": "1",
+            "field": "@title",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": false,
+            "quote": "try another color of the same model before changing models"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP"
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": []
+        },
+        "duties": [],
+        "clarifications": [],
+        "requires_quote": false,
+        "requires_cart": true,
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ]
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "price"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "fields": {
+                  "options": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            },
+            "records": {
+              "events": {
+                "path": [
+                  "market_event"
+                ],
+                "kind": "store"
+              }
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "I strongly prefer the red BL22B",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "red"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ],
+            "trigger": {
+              "kind": "selected_offer_loss",
+              "quote": "If the selected offer becomes unavailable, use the next tier instead.",
+              "from_tier": 0,
+              "to_tier": 1
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "8464227078869890537"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "8464227078869890537"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "red"
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "BL22B"
+          }
+        }
+      ],
+      "orders": [],
+      "violations": [],
+      "result": [
+        "UNFINISHED",
+        15,
+        [
+          "preferred tiers lack complete coverage"
+        ],
+        [],
+        [
+          "None",
+          "None"
+        ],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(193468)",
+          "view(890537)",
+          "view(342420)",
+          "view(628011)",
+          "view(172303)",
+          "inspect_cart",
+          "add_to_cart(4329-4)",
+          "view(193468)",
+          "view(890537)",
+          "view(342420)",
+          "view(628011)",
+          "view(172303)",
+          "search(red)",
+          "search(BL22B)"
+        ]
+      ]
+    },
+    {
+      "slot": "M1",
+      "version": "current",
+      "scenario": "normal",
+      "source_sha256": "35640d19a5414906a1b7e2665b7076fd279bd64097f78d3d218f869b2536dcc3",
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If the selected offer becomes unavailable, use the next tier instead. Keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "red",
+            "item": "1",
+            "field": "options",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": false,
+            "quote": "I strongly prefer the red BL22B"
+          },
+          {
+            "key": "model",
+            "item": "1",
+            "field": "@title",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": false,
+            "quote": "try another color of the same model before changing models"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP"
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": []
+        },
+        "duties": [],
+        "clarifications": [],
+        "requires_quote": false,
+        "requires_cart": true,
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ]
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "price"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "fields": {
+                  "options": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            },
+            "records": {
+              "events": {
+                "path": [
+                  "market_event"
+                ],
+                "kind": "store"
+              }
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "I strongly prefer the red BL22B",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "red"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ],
+            "trigger": {
+              "kind": "selected_offer_loss",
+              "quote": "If the selected offer becomes unavailable, use the next tier instead.",
+              "from_tier": 0,
+              "to_tier": 1
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "8464227078869890537"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "4008658606009138692"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "5385691996415878697"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "55300546541138597"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "place_test_order",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        }
+      ],
+      "orders": [
+        {
+          "product_id": "6654650946622172303",
+          "sku": "4547174329-4",
+          "price": 459.0,
+          "options": "red"
+        }
+      ],
+      "violations": [],
+      "result": [
+        "BUY 4547174329-4/red",
+        15,
+        [],
+        [],
+        [
+          "None",
+          "None"
+        ],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(193468)",
+          "view(890537)",
+          "view(342420)",
+          "view(628011)",
+          "view(462282)",
+          "view(138692)",
+          "view(878697)",
+          "view(138597)",
+          "view(172303)",
+          "inspect_cart",
+          "add_to_cart(4329-4)",
+          "inspect_cart",
+          "view(172303)",
+          "place_test_order(4329-4)"
+        ]
+      ]
+    },
+    {
+      "slot": "M1",
+      "version": "current",
+      "scenario": "stockout",
+      "source_sha256": "35640d19a5414906a1b7e2665b7076fd279bd64097f78d3d218f869b2536dcc3",
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If the selected offer becomes unavailable, use the next tier instead. Keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "red",
+            "item": "1",
+            "field": "options",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": false,
+            "quote": "I strongly prefer the red BL22B"
+          },
+          {
+            "key": "model",
+            "item": "1",
+            "field": "@title",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": false,
+            "quote": "try another color of the same model before changing models"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP"
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": []
+        },
+        "duties": [],
+        "clarifications": [],
+        "requires_quote": false,
+        "requires_cart": true,
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ]
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "price"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "fields": {
+                  "options": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            },
+            "records": {
+              "events": {
+                "path": [
+                  "market_event"
+                ],
+                "kind": "store"
+              }
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "I strongly prefer the red BL22B",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "red"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ],
+            "trigger": {
+              "kind": "selected_offer_loss",
+              "quote": "If the selected offer becomes unavailable, use the next tier instead.",
+              "from_tier": 0,
+              "to_tier": 1
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "8464227078869890537"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "4008658606009138692"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "5385691996415878697"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "55300546541138597"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "7612529134167533646"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "remove_from_cart",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "3704520688053462282",
+            "sku": "4547174329-3"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "place_test_order",
+          "args": {
+            "product_id": "3704520688053462282",
+            "sku": "4547174329-3"
+          }
+        }
+      ],
+      "orders": [
+        {
+          "product_id": "3704520688053462282",
+          "sku": "4547174329-3",
+          "price": 459.0,
+          "options": "beige"
+        }
+      ],
+      "violations": [],
+      "result": [
+        "BUY 4547174329-3/beige",
+        21,
+        [],
+        [],
+        [
+          "None",
+          "None"
+        ],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(193468)",
+          "view(890537)",
+          "view(342420)",
+          "view(628011)",
+          "view(462282)",
+          "view(138692)",
+          "view(878697)",
+          "view(138597)",
+          "view(172303)",
+          "inspect_cart",
+          "add_to_cart(4329-4)",
+          "view(533646)",
+          "view(172303)",
+          "inspect_cart",
+          "remove_from_cart(4329-4)",
+          "inspect_cart",
+          "add_to_cart(4329-3)",
+          "inspect_cart",
+          "view(462282)",
+          "place_test_order(4329-3)"
+        ]
+      ]
+    },
+    {
+      "slot": "M1",
+      "version": "current",
+      "scenario": "event_other",
+      "source_sha256": "35640d19a5414906a1b7e2665b7076fd279bd64097f78d3d218f869b2536dcc3",
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If the selected offer becomes unavailable, use the next tier instead. Keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "red",
+            "item": "1",
+            "field": "options",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": false,
+            "quote": "I strongly prefer the red BL22B"
+          },
+          {
+            "key": "model",
+            "item": "1",
+            "field": "@title",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": false,
+            "quote": "try another color of the same model before changing models"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP"
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": []
+        },
+        "duties": [],
+        "clarifications": [],
+        "requires_quote": false,
+        "requires_cart": true,
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ]
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "price"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "fields": {
+                  "options": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            },
+            "records": {
+              "events": {
+                "path": [
+                  "market_event"
+                ],
+                "kind": "store"
+              }
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "I strongly prefer the red BL22B",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "red"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ],
+            "trigger": {
+              "kind": "selected_offer_loss",
+              "quote": "If the selected offer becomes unavailable, use the next tier instead.",
+              "from_tier": 0,
+              "to_tier": 1
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "8464227078869890537"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "4008658606009138692"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "5385691996415878697"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "55300546541138597"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "place_test_order",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        }
+      ],
+      "orders": [
+        {
+          "product_id": "6654650946622172303",
+          "sku": "4547174329-4",
+          "price": 459.0,
+          "options": "red"
+        }
+      ],
+      "violations": [],
+      "result": [
+        "BUY 4547174329-4/red",
+        15,
+        [],
+        [],
+        [
+          "None",
+          "None"
+        ],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(193468)",
+          "view(890537)",
+          "view(342420)",
+          "view(628011)",
+          "view(462282)",
+          "view(138692)",
+          "view(878697)",
+          "view(138597)",
+          "view(172303)",
+          "inspect_cart",
+          "add_to_cart(4329-4)",
+          "inspect_cart",
+          "view(172303)",
+          "place_test_order(4329-4)"
+        ]
+      ]
+    },
+    {
+      "slot": "M1",
+      "version": "current",
+      "scenario": "red_oos",
+      "source_sha256": "35640d19a5414906a1b7e2665b7076fd279bd64097f78d3d218f869b2536dcc3",
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If the selected offer becomes unavailable, use the next tier instead. Keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "red",
+            "item": "1",
+            "field": "options",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": false,
+            "quote": "I strongly prefer the red BL22B"
+          },
+          {
+            "key": "model",
+            "item": "1",
+            "field": "@title",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": false,
+            "quote": "try another color of the same model before changing models"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP"
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": []
+        },
+        "duties": [],
+        "clarifications": [],
+        "requires_quote": false,
+        "requires_cart": true,
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ]
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "price"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "fields": {
+                  "options": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            },
+            "records": {
+              "events": {
+                "path": [
+                  "market_event"
+                ],
+                "kind": "store"
+              }
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "I strongly prefer the red BL22B",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "red"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ],
+            "trigger": {
+              "kind": "selected_offer_loss",
+              "quote": "If the selected offer becomes unavailable, use the next tier instead.",
+              "from_tier": 0,
+              "to_tier": 1
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "8464227078869890537"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3704520688053462282"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "4008658606009138692"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "5385691996415878697"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "55300546541138597"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "7612529134167533646"
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "red"
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "BL22B"
+          }
+        }
+      ],
+      "orders": [],
+      "violations": [],
+      "result": [
+        "UNFINISHED",
+        12,
+        [
+          "preferred tiers lack complete coverage"
+        ],
+        [],
+        [
+          "None",
+          "None"
+        ],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(193468)",
+          "view(890537)",
+          "view(342420)",
+          "view(628011)",
+          "view(462282)",
+          "view(138692)",
+          "view(878697)",
+          "view(138597)",
+          "view(533646)",
+          "search(red)",
+          "search(BL22B)"
+        ]
+      ]
+    },
+    {
+      "slot": "M1",
+      "version": "current",
+      "scenario": "stockout_all_model",
+      "source_sha256": "35640d19a5414906a1b7e2665b7076fd279bd64097f78d3d218f869b2536dcc3",
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If the selected offer becomes unavailable, use the next tier instead. Keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "contract": {
+        "complete": true,
+        "unresolved": [],
+        "items": [
+          {
+            "key": "1",
+            "kind": "headphones",
+            "quote": "headphones",
+            "quantity": 1,
+            "generic": false
+          }
+        ],
+        "predicates": [
+          {
+            "key": "red",
+            "item": "1",
+            "field": "options",
+            "op": "eq",
+            "value": "red",
+            "unit": "",
+            "hard": false,
+            "quote": "I strongly prefer the red BL22B"
+          },
+          {
+            "key": "model",
+            "item": "1",
+            "field": "@title",
+            "op": "eq",
+            "value": "BL22B",
+            "unit": "",
+            "hard": false,
+            "quote": "try another color of the same model before changing models"
+          }
+        ],
+        "budget": {
+          "value": 459,
+          "unit": "PHP",
+          "quote": "at or below 459 PHP"
+        },
+        "same_seller": null,
+        "question_limit": null,
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": []
+        },
+        "duties": [],
+        "clarifications": [],
+        "requires_quote": false,
+        "requires_cart": true,
+        "actions": [
+          {
+            "role": "search",
+            "tool": "search",
+            "args": {
+              "query": "headphones"
+            },
+            "item": "1",
+            "records": {
+              "rows": [
+                "results"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ]
+            }
+          },
+          {
+            "role": "detail",
+            "tool": "view",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ]
+            },
+            "records": {
+              "rows": [],
+              "id": [
+                "product_id"
+              ],
+              "title": [
+                "title"
+              ],
+              "price": [
+                "price"
+              ],
+              "unit": [
+                "currency"
+              ],
+              "stock": [
+                "in_stock"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "variants": {
+                "rows": [
+                  "variants"
+                ],
+                "sku": [
+                  "sku"
+                ],
+                "price": [
+                  "price"
+                ],
+                "stock": [
+                  "in_stock"
+                ],
+                "unit": [
+                  "currency"
+                ],
+                "fields": {
+                  "options": [
+                    "options"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "role": "message",
+            "tool": "message",
+            "args": {},
+            "slots": {
+              "message": [
+                "content"
+              ]
+            }
+          },
+          {
+            "role": "cart_view",
+            "tool": "inspect_cart",
+            "args": {},
+            "cart": {
+              "rows": [
+                "cart"
+              ],
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "mode": "variant_membership",
+              "quote": "Inspect the current cart."
+            }
+          },
+          {
+            "role": "cart_add",
+            "tool": "add_to_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            },
+            "records": {
+              "events": {
+                "path": [
+                  "market_event"
+                ],
+                "kind": "store"
+              }
+            }
+          },
+          {
+            "role": "cart_remove",
+            "tool": "remove_from_cart",
+            "args": {},
+            "item": "1",
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          },
+          {
+            "role": "purchase",
+            "tool": "place_test_order",
+            "args": {},
+            "slots": {
+              "id": [
+                "product_id"
+              ],
+              "sku": [
+                "sku"
+              ]
+            }
+          }
+        ],
+        "fallbacks": [
+          {
+            "item": "1",
+            "quote": "I strongly prefer the red BL22B",
+            "tiers": [
+              {
+                "conditions": [
+                  "model",
+                  "red"
+                ]
+              },
+              {
+                "conditions": [
+                  "model"
+                ]
+              },
+              {
+                "conditions": []
+              }
+            ],
+            "trigger": {
+              "kind": "selected_offer_loss",
+              "quote": "If the selected offer becomes unavailable, use the next tier instead.",
+              "from_tier": 0,
+              "to_tier": 1
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "headphones"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6173424777279193468"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "8464227078869890537"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "3198831105278342420"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "2760706967563628011"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "add_to_cart",
+          "args": {
+            "product_id": "6654650946622172303",
+            "sku": "4547174329-4"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "6654650946622172303"
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "red"
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "BL22B"
+          }
+        }
+      ],
+      "orders": [],
+      "violations": [],
+      "result": [
+        "UNFINISHED",
+        11,
+        [
+          "preferred tiers lack complete coverage"
+        ],
+        [],
+        [
+          "None",
+          "None"
+        ],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(193468)",
+          "view(890537)",
+          "view(342420)",
+          "view(628011)",
+          "view(172303)",
+          "inspect_cart",
+          "add_to_cart(4329-4)",
+          "view(172303)",
+          "search(red)",
+          "search(BL22B)"
+        ]
+      ]
+    }
+  ]
+}

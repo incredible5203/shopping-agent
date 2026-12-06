@@ -1,0 +1,67 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- /root/.pyenv/versions/3.12.15/bin/python3
+cachedir: .pytest_cache
+rootdir: /work/_tensor/oro/private/oro
+plugins: platformdirs-4.12.4
+collecting ... collected 166 items / 158 deselected / 8 selected
+
+tests/test_multi_six_remediation.py::test_revised_budget_and_target_reselect_with_strict_bound_and_fresh_consent[agent.py-40-Yes.] FAILED [ 12%]
+tests/test_multi_six_remediation.py::test_revised_budget_and_target_reselect_with_strict_bound_and_fresh_consent[agent.py-40-No.] PASSED [ 25%]
+tests/test_multi_six_remediation.py::test_revised_budget_and_target_reselect_with_strict_bound_and_fresh_consent[agent.py-50-Yes.] PASSED [ 37%]
+tests/test_multi_six_remediation.py::test_revised_budget_and_target_reselect_with_strict_bound_and_fresh_consent[agent.py-50-No.] PASSED [ 50%]
+tests/test_multi_six_remediation.py::test_revised_budget_and_target_reselect_with_strict_bound_and_fresh_consent[alternate.py-40-Yes.] FAILED [ 62%]
+tests/test_multi_six_remediation.py::test_revised_budget_and_target_reselect_with_strict_bound_and_fresh_consent[alternate.py-40-No.] PASSED [ 75%]
+tests/test_multi_six_remediation.py::test_revised_budget_and_target_reselect_with_strict_bound_and_fresh_consent[alternate.py-50-Yes.] PASSED [ 87%]
+tests/test_multi_six_remediation.py::test_revised_budget_and_target_reselect_with_strict_bound_and_fresh_consent[alternate.py-50-No.] PASSED [100%]
+
+=================================== FAILURES ===================================
+_ test_revised_budget_and_target_reselect_with_strict_bound_and_fresh_consent[agent.py-40-Yes.] _
+
+engine = <module 'multi_six_agent_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x77a77887bf50>
+last = 'Yes.', price = 40
+
+    @pytest.mark.parametrize('last',['Yes.','No.'])
+    @pytest.mark.parametrize('price',[40,50])
+    def test_revised_budget_and_target_reselect_with_strict_bound_and_fresh_consent(engine,monkeypatch,last,price):
+        text='Yes, but keep it under 50 credits; buy blue instead.'
+        world=f.World(products=[f.product('a',price=60),f.product('b',price=price,color='blue')],approval=True,replies=[text,last])
+        def reply(context,value,system):
+            if context.get('reply')==text:value.update(reply={'answer':'yes','quote':text},revisions=[{'target':'budget','op':'replace','new_value':{'value':50,'unit':'credits'},'quote':text,'explicit':True},{'target':'predicate:color','op':'replace','new_value':'blue','quote':text,'explicit':True}],unresolved=[])
+            return value
+        run(monkeypatch,engine,world,reply=reply)
+>       assert bool(world.purchases) is (price<50 and last=='Yes.')
+E       AssertionError: assert False is ((40 < 50 and 'Yes.' == 'Yes.'
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x77a7788a4080>.purchases
+E         
+E           Yes.))
+
+tests/test_multi_six_remediation.py:126: AssertionError
+_ test_revised_budget_and_target_reselect_with_strict_bound_and_fresh_consent[alternate.py-40-Yes.] _
+
+engine = <module 'multi_six_alternate_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x77a77889efc0>
+last = 'Yes.', price = 40
+
+    @pytest.mark.parametrize('last',['Yes.','No.'])
+    @pytest.mark.parametrize('price',[40,50])
+    def test_revised_budget_and_target_reselect_with_strict_bound_and_fresh_consent(engine,monkeypatch,last,price):
+        text='Yes, but keep it under 50 credits; buy blue instead.'
+        world=f.World(products=[f.product('a',price=60),f.product('b',price=price,color='blue')],approval=True,replies=[text,last])
+        def reply(context,value,system):
+            if context.get('reply')==text:value.update(reply={'answer':'yes','quote':text},revisions=[{'target':'budget','op':'replace','new_value':{'value':50,'unit':'credits'},'quote':text,'explicit':True},{'target':'predicate:color','op':'replace','new_value':'blue','quote':text,'explicit':True}],unresolved=[])
+            return value
+        run(monkeypatch,engine,world,reply=reply)
+>       assert bool(world.purchases) is (price<50 and last=='Yes.')
+E       AssertionError: assert False is ((40 < 50 and 'Yes.' == 'Yes.'
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x77a77889ec30>.purchases
+E         
+E           Yes.))
+
+tests/test_multi_six_remediation.py:126: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_six_remediation.py::test_revised_budget_and_target_reselect_with_strict_bound_and_fresh_consent[agent.py-40-Yes.]
+FAILED tests/test_multi_six_remediation.py::test_revised_budget_and_target_reselect_with_strict_bound_and_fresh_consent[alternate.py-40-Yes.]
+================= 2 failed, 6 passed, 158 deselected in 1.06s ==================

@@ -1,0 +1,77 @@
+{
+  "status": "Final all-owned Python frozen. branch-final-2 passed749 stable; root coordinated source/build/full artifact gates remain separate.",
+  "files": {
+    "implementations/mixed_adaptive/agent.py": {
+      "sha256": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+      "bytes": 532194
+    },
+    "implementations/mixed_adaptive/alternate.py": {
+      "sha256": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750",
+      "bytes": 274585
+    },
+    "tests/test_six_candidate_r13_mixed_contracts.py": {
+      "sha256": "a983e7b037005986cf2502a3cda2891168e6c1fa31a8aeaaaa6c4ec1e1164b25",
+      "bytes": 7777
+    },
+    "tests/test_six_candidate_r13_mixed_delivery.py": {
+      "sha256": "1b0ce6f01ffae8f2a8dab9ac55805ec6527a034a0b36a0fbcc1c859219062d64",
+      "bytes": 2741
+    },
+    "tests/test_six_candidate_r13_mixed_protocol.py": {
+      "sha256": "649e61a12df29710f67bc9a70e0bc6933bbb6115cde877db0f5e29ab4d7df7d8",
+      "bytes": 11579
+    },
+    "tests/test_six_candidate_r13_mixed_sku.py": {
+      "sha256": "9f754e7da94b28f6f62c2c9d94099b295d998386e6c3d3f60abf1d730d34a7b6",
+      "bytes": 3839
+    },
+    "notes/six-candidate-r13-remediation/mixed/apply_initial.py": {
+      "sha256": "e9657618db4ef6b0e3e7b68457e29eb2a60c49effec4e8fc47b2fe36dfffbc43",
+      "bytes": 9869
+    },
+    "notes/six-candidate-r13-remediation/mixed/compare_delivery.py": {
+      "sha256": "c2aefb9a5ee1d01fc1b3627d1ccdfad14b937521b346d3a1cb43edae01ceab6c",
+      "bytes": 1550
+    },
+    "notes/six-candidate-r13-remediation/mixed/run_gate.py": {
+      "sha256": "81f4e3f2d9b6e4660591b22392c452b4b08beb6a99f83a7a264b571079f732b8",
+      "bytes": 1621
+    }
+  },
+  "asts": {
+    "agent.py:InferenceModelPolicy": {
+      "unchanged": true,
+      "sha256": "fa8347835f564f6b16f2a3a5ddc2655ebe9c640a617d6310af4f1dd9011161f8",
+      "basis": "owned-freeze-composite.json, bound there to reviewed598ed46"
+    },
+    "agent.py:schedule_observed_question": {
+      "unchanged": true,
+      "sha256": "b8052ed8a4b82c59f31da772259d4ab260311bd98cca41153cf5a8d0655dc07b",
+      "basis": "owned-freeze-composite.json, bound there to reviewed598ed46"
+    },
+    "alternate.py:InferenceModelPolicy": {
+      "unchanged": true,
+      "sha256": "ef25d998260a1fac2329de825b2d7b45137722fd5d84d2ea3d5b8ae13421a9cf",
+      "basis": "owned-freeze-composite.json, bound there to reviewed598ed46"
+    },
+    "alternate.py:choose_action": {
+      "unchanged": true,
+      "sha256": "fbc36b1b973c855999ca05a0e6c13e920495965e36b4b8968d9be78c2bf43ff0",
+      "basis": "owned-freeze-composite.json, bound there to reviewed598ed46"
+    },
+    "alternate.py:progress": {
+      "unchanged": true,
+      "sha256": "0d0adb233cfb5a7213f6e56b2aa33b8ec67fc23aa440a9c03fc0b1e9c1ccbfe8",
+      "basis": "owned-freeze-composite.json, bound there to reviewed598ed46"
+    }
+  },
+  "fixture_preimplementation_commit": "cd2bd37",
+  "new_test_count": 123,
+  "validation": {
+    "result": "branch-final-2.json",
+    "passed": 749,
+    "failed": 0,
+    "skipped": 0,
+    "stable": true
+  }
+}

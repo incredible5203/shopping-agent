@@ -1,0 +1,22 @@
+{
+  "commands": [
+    {
+      "label": "native-comparison-final-2",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python notes/six-candidate-r13-remediation/single/compare_native.py notes/six-candidate-r13-remediation/single/native-comparison-final-2.json",
+      "returncode": 0
+    },
+    {
+      "label": "mixed-composite-corrected",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python notes/six-candidate-r13-remediation/single/audit_mixed_composite.py frozen",
+      "returncode": 0
+    },
+    {
+      "label": "parity-final",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python -m pytest -q -p no:cacheprovider tests/test_specialist_candidate_parity.py -k single_precision",
+      "returncode": 0,
+      "result": "210passed,210deselected"
+    }
+  ],
+  "whole_family_completion_record": "family-stable-second.json",
+  "source_freeze": "frozen-owned-python.json"
+}

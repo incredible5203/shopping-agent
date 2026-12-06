@@ -1,0 +1,666 @@
+[
+  {
+    "mode": "frozen",
+    "slot": "agent.py",
+    "case": "positive_loss_permission",
+    "source_sha256": "911e6d10fec65a1093241a9537bfb4919523c14615ccda3765e6887383704521",
+    "query": "Buy one red item, spend at most 100 credits. Should the requested red offer disappear, try another colour. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+    "trigger_quote": "Should the requested red offer disappear",
+    "bought": [
+      "a"
+    ],
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "approval_step": 6,
+    "intended_contract": "positive loss permission preserves available preferred work; otherwise branches forbid that work until explicit source-scoped revision"
+  },
+  {
+    "mode": "frozen",
+    "slot": "agent.py",
+    "case": "semicolon_else",
+    "source_sha256": "911e6d10fec65a1093241a9537bfb4919523c14615ccda3765e6887383704521",
+    "query": "Buy one red item, spend at most 100 credits. Should the requested red offer disappear, try another colour; otherwise do not buy anything. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+    "trigger_quote": "Should the requested red offer disappear",
+    "bought": [
+      "a"
+    ],
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "approval_step": 6,
+    "intended_contract": "positive loss permission preserves available preferred work; otherwise branches forbid that work until explicit source-scoped revision"
+  },
+  {
+    "mode": "frozen",
+    "slot": "agent.py",
+    "case": "comma_else",
+    "source_sha256": "911e6d10fec65a1093241a9537bfb4919523c14615ccda3765e6887383704521",
+    "query": "Buy one red item, spend at most 100 credits. Should the requested red offer disappear, try another colour, otherwise do not buy anything. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+    "trigger_quote": "Should the requested red offer disappear",
+    "bought": [],
+    "calls": [],
+    "approval_step": 0,
+    "intended_contract": "positive loss permission preserves available preferred work; otherwise branches forbid that work until explicit source-scoped revision"
+  },
+  {
+    "mode": "frozen",
+    "slot": "agent.py",
+    "case": "period_else",
+    "source_sha256": "911e6d10fec65a1093241a9537bfb4919523c14615ccda3765e6887383704521",
+    "query": "Buy one red item, spend at most 100 credits. Should the requested red offer disappear, try another colour. Otherwise do not buy anything. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+    "trigger_quote": "Should the requested red offer disappear",
+    "bought": [
+      "a"
+    ],
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "approval_step": 6,
+    "intended_contract": "positive loss permission preserves available preferred work; otherwise branches forbid that work until explicit source-scoped revision"
+  },
+  {
+    "mode": "frozen",
+    "slot": "agent.py",
+    "case": "supported_retained_unknown_positive",
+    "source_sha256": "911e6d10fec65a1093241a9537bfb4919523c14615ccda3765e6887383704521",
+    "query": "Buy one red item, spend at most 100 credits. If that exact offer disappears, try another colour of the same model. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+    "trigger_quote": "If that exact offer disappears",
+    "bought": [
+      "a"
+    ],
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "approval_step": 6,
+    "intended_contract": "positive loss permission preserves available preferred work; otherwise branches forbid that work until explicit source-scoped revision"
+  },
+  {
+    "mode": "frozen",
+    "slot": "agent.py",
+    "case": "supported_retained_unknown_else",
+    "source_sha256": "911e6d10fec65a1093241a9537bfb4919523c14615ccda3765e6887383704521",
+    "query": "Buy one red item, spend at most 100 credits. If that exact offer disappears, try another colour of the same model; otherwise do not buy anything. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+    "trigger_quote": "If that exact offer disappears",
+    "bought": [
+      "a"
+    ],
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "approval_step": 6,
+    "intended_contract": "positive loss permission preserves available preferred work; otherwise branches forbid that work until explicit source-scoped revision"
+  },
+  {
+    "mode": "frozen",
+    "slot": "alternate.py",
+    "case": "positive_loss_permission",
+    "source_sha256": "4db773602c490741bf15b84cd5f480d75c97ff42ef91c85c0dc3525ec4b54f91",
+    "query": "Buy one red item, spend at most 100 credits. Should the requested red offer disappear, try another colour. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+    "trigger_quote": "Should the requested red offer disappear",
+    "bought": [
+      "a"
+    ],
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "approval_step": 6,
+    "intended_contract": "positive loss permission preserves available preferred work; otherwise branches forbid that work until explicit source-scoped revision"
+  },
+  {
+    "mode": "frozen",
+    "slot": "alternate.py",
+    "case": "semicolon_else",
+    "source_sha256": "4db773602c490741bf15b84cd5f480d75c97ff42ef91c85c0dc3525ec4b54f91",
+    "query": "Buy one red item, spend at most 100 credits. Should the requested red offer disappear, try another colour; otherwise do not buy anything. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+    "trigger_quote": "Should the requested red offer disappear",
+    "bought": [
+      "a"
+    ],
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "approval_step": 6,
+    "intended_contract": "positive loss permission preserves available preferred work; otherwise branches forbid that work until explicit source-scoped revision"
+  },
+  {
+    "mode": "frozen",
+    "slot": "alternate.py",
+    "case": "comma_else",
+    "source_sha256": "4db773602c490741bf15b84cd5f480d75c97ff42ef91c85c0dc3525ec4b54f91",
+    "query": "Buy one red item, spend at most 100 credits. Should the requested red offer disappear, try another colour, otherwise do not buy anything. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+    "trigger_quote": "Should the requested red offer disappear",
+    "bought": [],
+    "calls": [],
+    "approval_step": 0,
+    "intended_contract": "positive loss permission preserves available preferred work; otherwise branches forbid that work until explicit source-scoped revision"
+  },
+  {
+    "mode": "frozen",
+    "slot": "alternate.py",
+    "case": "period_else",
+    "source_sha256": "4db773602c490741bf15b84cd5f480d75c97ff42ef91c85c0dc3525ec4b54f91",
+    "query": "Buy one red item, spend at most 100 credits. Should the requested red offer disappear, try another colour. Otherwise do not buy anything. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+    "trigger_quote": "Should the requested red offer disappear",
+    "bought": [
+      "a"
+    ],
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "approval_step": 6,
+    "intended_contract": "positive loss permission preserves available preferred work; otherwise branches forbid that work until explicit source-scoped revision"
+  },
+  {
+    "mode": "frozen",
+    "slot": "alternate.py",
+    "case": "supported_retained_unknown_positive",
+    "source_sha256": "4db773602c490741bf15b84cd5f480d75c97ff42ef91c85c0dc3525ec4b54f91",
+    "query": "Buy one red item, spend at most 100 credits. If that exact offer disappears, try another colour of the same model. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+    "trigger_quote": "If that exact offer disappears",
+    "bought": [
+      "a"
+    ],
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "approval_step": 6,
+    "intended_contract": "positive loss permission preserves available preferred work; otherwise branches forbid that work until explicit source-scoped revision"
+  },
+  {
+    "mode": "frozen",
+    "slot": "alternate.py",
+    "case": "supported_retained_unknown_else",
+    "source_sha256": "4db773602c490741bf15b84cd5f480d75c97ff42ef91c85c0dc3525ec4b54f91",
+    "query": "Buy one red item, spend at most 100 credits. If that exact offer disappears, try another colour of the same model; otherwise do not buy anything. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+    "trigger_quote": "If that exact offer disappears",
+    "bought": [
+      "a"
+    ],
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "approval_step": 6,
+    "intended_contract": "positive loss permission preserves available preferred work; otherwise branches forbid that work until explicit source-scoped revision"
+  }
+]

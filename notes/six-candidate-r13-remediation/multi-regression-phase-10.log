@@ -1,0 +1,140 @@
+........................................................................ [  3%]
+........................................................................ [  7%]
+........................................................................ [ 11%]
+........................................................................ [ 15%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 26%]
+........................................................................ [ 30%]
+........................................................................ [ 33%]
+........................................................................ [ 37%]
+........................................................................ [ 41%]
+........................................................................ [ 45%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 56%]
+........................................................................ [ 60%]
+................FF...................................................... [ 64%]
+........................................................................ [ 67%]
+........................................................................ [ 71%]
+........................................................................ [ 75%]
+........................................................................ [ 79%]
+........................................................................ [ 83%]
+.....................................................................F.. [ 86%]
+..................F..................................................... [ 90%]
+........................................................................ [ 94%]
+........................................................................ [ 98%]
+...................................                                      [100%]
+=================================== FAILURES ===================================
+______ test_voucher_order_threshold_remains_a_local_source_role[agent.py] ______
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+
+    def test_voucher_order_threshold_remains_a_local_source_role(target):
+        phrase='A 20 credit voucher applies to orders of at least 50 credits'
+        voucher={'kind':'fixed','discount':20,'threshold':50,'unit':'credits','quote':phrase[2:]}
+        c=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'},extra={'voucher':voucher})
+        world=h.World([h.product('a','Widget A',60)],'Buy one widget with the lowest total within 100 credits. '+phrase+'.')
+        execute(target,world,c)
+>       assert world.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:329: AssertionError
+____ test_voucher_order_threshold_remains_a_local_source_role[alternate.py] ____
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+
+    def test_voucher_order_threshold_remains_a_local_source_role(target):
+        phrase='A 20 credit voucher applies to orders of at least 50 credits'
+        voucher={'kind':'fixed','discount':20,'threshold':50,'unit':'credits','quote':phrase[2:]}
+        c=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'},extra={'voucher':voucher})
+        world=h.World([h.product('a','Widget A',60)],'Buy one widget with the lowest total within 100 credits. '+phrase+'.')
+        execute(target,world,c)
+>       assert world.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:329: AssertionError
+__________ test_ordered_meaning_answer_is_effective_and_not_repeated ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f78ba91fd10>
+
+    def test_ordered_meaning_answer_is_effective_and_not_repeated(monkeypatch):
+        world=f.World(products=[f.product(attributes={'capacity':'20000mAh'})],constraints=[condition('cap','capacity',10000,'at least 10000 mAh',op='ge',unit='mAh')],query_extra='Require at least 10000 mAh.',replies=['Yes.'])
+        execute(monkeypatch,world)
+>       assert world.purchases and sum(r['name']=='AskShopper' for r in world.calls)==1
+E       assert ([])
+E        +  where [] = <test_independent_family_contracts.World object at 0x7f78bab96420>.purchases
+
+tests/test_multi_v2_remediation.py:73: AssertionError
+____ test_simple_price_bound_proves_large_cart_without_arbitrary_relaxation ____
+
+    def test_simple_price_bound_proves_large_cart_without_arbitrary_relaxation():
+        module=load();world=f.World(optimize=True,products=[f.product(str(i),price=i+1,stock=100) for i in range(16)])
+        c=f.multi_request(world);c['items']=[{**c['items'][0],'key':str(i)} for i in range(1,4)];c['predicates']=[]
+>       table=module.CandidateTable(world.query,world.tools,c)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_multi_v2_remediation.py:207: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+implementations/multi_optimizer/agent.py:1502: in __init__
+    self._validate_contract()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <multi_review_repair_agent_py.CandidateTable object at 0x7f78bed2a8d0>
+
+    def _validate_contract(self):
+        c = self.contract
+        if not c.get('objective') or c['objective'].get('mode')=='none':
+            objective_source=re.search(r'\bthe lowest total\b',self.query,re.I)
+            if objective_source:c['objective']={'mode':'lexicographic','scope':'basket','criteria':[{'field':'@payable_total','direction':'min'}],'quote':objective_source[0]}
+        for key in ('choice_groups','relations','fallbacks','clarifications','opening_claims'):
+            if c.get(key,[]) is None:c[key]=[]
+        for key in ('eligibility_by_item','eligibility'):
+            if key in c and c[key] is None:c[key]={}
+        if c.get('complete') is not True or c.get('unresolved'):
+            raise ValueError('request compilation is incomplete')
+        for item in c.get('items', []):
+            key = str(item.get('key', ''))
+            if not key or key in self.items or not quoted(item.get('quote'), self.query) or type(item.get('quantity')) is not int or item['quantity'] <= 0:
+                raise ValueError('invalid sourced item or quantity')
+            if not isinstance(item.get('kind'), str) or normalized(item['kind']) not in normalized(item['quote']):
+                raise ValueError('item kind must come from the request')
+            self.items[key] = deepcopy(item)
+        if not self.items:
+            raise ValueError('no represented items')
+        for p in c.get('predicates', []):
+            key = str(p.get('key', ''))
+            if not key or key in self.predicates or str(p.get('item')) not in self.items or not isinstance(p.get('field'), str) or p.get('op') not in {'eq','ne','lt','le','gt','ge','one_of'} or not quoted(p.get('quote'), self.query):
+                raise ValueError('invalid sourced predicate')
+            self.predicates[key] = deepcopy(p)
+        self.money_bounds=verified_money_bounds(c.get('money_bounds',[]),self.query,self.items)
+        self.source_dimensions=verify_money_coverage(self.money_bounds,self.query,c)
+        self.budget = deepcopy(c.get('budget'))
+        if c.get('money_uncertainty') is not None and not self.budget:raise ValueError('monetary uncertainty needs its sourced amount and literal unit')
+        if self.budget is not None and (number(self.budget.get('value')) is None or not isinstance(self.budget.get('unit'), str) or not self.budget['unit'] or not quoted(self.budget.get('quote'), self.query)):
+            raise ValueError('budget needs a value, literal unit and request quote')
+        if self.budget:
+            if 'strict' in self.budget and type(self.budget['strict']) is not bool:raise ValueError('budget strictness must be boolean')
+            try:strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+            except ValueError:
+                strict=None
+                if not self.recover_money:raise
+            if strict is None:
+                debt=unresolved_budget_record(self.query,self.budget,self.contract) if self.recover_money else None
+>               if debt is None:raise ValueError('unresolved source monetary relation cannot authorize equality')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               ValueError: unresolved source monetary relation cannot authorize equality
+
+implementations/multi_optimizer/agent.py:1543: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r8_remediation.py::test_voucher_order_threshold_remains_a_local_source_role[agent.py]
+FAILED tests/test_multi_r8_remediation.py::test_voucher_order_threshold_remains_a_local_source_role[alternate.py]
+FAILED tests/test_multi_v2_remediation.py::test_ordered_meaning_answer_is_effective_and_not_repeated
+FAILED tests/test_multi_v2_remediation.py::test_simple_price_bound_proves_large_cart_without_arbitrary_relaxation
+4 failed, 1903 passed in 156.36s (0:02:36)

@@ -1,0 +1,616 @@
+........................................................................ [ 45%]
+..........................FFFFFFFFFFFFFFFF.............................. [ 91%]
+....F.F.FFFFFF                                                           [100%]
+=================================== FAILURES ===================================
+_ test_proved_named_dimension_needs_no_source_ownership_question[agent.py-False-duration-with at least 12 hours duration-12-hours-ge-24] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+field = 'duration', source = 'with at least 12 hours duration', value = 12
+unit = 'hours', op = 'ge', actual = 24, approval = False
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x79487ed39550>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[agent.py-False-duration-with a duration of at least 12 hours-12-hours-ge-24] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+field = 'duration', source = 'with a duration of at least 12 hours', value = 12
+unit = 'hours', op = 'ge', actual = 24, approval = False
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x79487ed1be60>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[agent.py-False-storage-with at least 16GiB of storage-16-GiB-ge-32] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+field = 'storage', source = 'with at least 16GiB of storage', value = 16
+unit = 'GiB', op = 'ge', actual = 32, approval = False
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x79487ed22a50>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[agent.py-False-mass-with a mass of under 2 kg-2-kg-lt-1.5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+field = 'mass', source = 'with a mass of under 2 kg', value = 2, unit = 'kg'
+op = 'lt', actual = 1.5, approval = False
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x79487e90bdd0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[agent.py-True-duration-with at least 12 hours duration-12-hours-ge-24] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+field = 'duration', source = 'with at least 12 hours duration', value = 12
+unit = 'hours', op = 'ge', actual = 24, approval = True
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x79487e919400>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[agent.py-True-duration-with a duration of at least 12 hours-12-hours-ge-24] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+field = 'duration', source = 'with a duration of at least 12 hours', value = 12
+unit = 'hours', op = 'ge', actual = 24, approval = True
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x79487e91ff50>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[agent.py-True-storage-with at least 16GiB of storage-16-GiB-ge-32] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+field = 'storage', source = 'with at least 16GiB of storage', value = 16
+unit = 'GiB', op = 'ge', actual = 32, approval = True
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x79487da67590>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[agent.py-True-mass-with a mass of under 2 kg-2-kg-lt-1.5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+field = 'mass', source = 'with a mass of under 2 kg', value = 2, unit = 'kg'
+op = 'lt', actual = 1.5, approval = True
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x79487da695e0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-False-duration-with at least 12 hours duration-12-hours-ge-24] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+field = 'duration', source = 'with at least 12 hours duration', value = 12
+unit = 'hours', op = 'ge', actual = 24, approval = False
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x79487da6f2f0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-False-duration-with a duration of at least 12 hours-12-hours-ge-24] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+field = 'duration', source = 'with a duration of at least 12 hours', value = 12
+unit = 'hours', op = 'ge', actual = 24, approval = False
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x79487da6cd40>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-False-storage-with at least 16GiB of storage-16-GiB-ge-32] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+field = 'storage', source = 'with at least 16GiB of storage', value = 16
+unit = 'GiB', op = 'ge', actual = 32, approval = False
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x79487da6f0e0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-False-mass-with a mass of under 2 kg-2-kg-lt-1.5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+field = 'mass', source = 'with a mass of under 2 kg', value = 2, unit = 'kg'
+op = 'lt', actual = 1.5, approval = False
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x79487ec9a930>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-True-duration-with at least 12 hours duration-12-hours-ge-24] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+field = 'duration', source = 'with at least 12 hours duration', value = 12
+unit = 'hours', op = 'ge', actual = 24, approval = True
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x79487efda6c0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-True-duration-with a duration of at least 12 hours-12-hours-ge-24] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+field = 'duration', source = 'with a duration of at least 12 hours', value = 12
+unit = 'hours', op = 'ge', actual = 24, approval = True
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x79487eafd8b0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-True-storage-with at least 16GiB of storage-16-GiB-ge-32] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+field = 'storage', source = 'with at least 16GiB of storage', value = 16
+unit = 'GiB', op = 'ge', actual = 32, approval = True
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x79487da6a570>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-True-mass-with a mass of under 2 kg-2-kg-lt-1.5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+field = 'mass', source = 'with a mass of under 2 kg', value = 2, unit = 'kg'
+op = 'lt', actual = 1.5, approval = True
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x79487efd8680>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_unsupported_shortcut_does_not_erase_contingency_or_poison_verified_preferred_work[agent.py-normal] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x79487eafc590>
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+scenario = 'normal'
+
+    @pytest.mark.parametrize('scenario',['normal','stockout'])
+    def test_unsupported_shortcut_does_not_erase_contingency_or_poison_verified_preferred_work(monkeypatch,target,scenario):
+        world=T.World(scenario,'recorded')
+        quote='If that exact color/model disappears'
+        contract=T.contract({'kind':'selected_offer_loss','quote':quote,'from_tier':0,'to_tier':1})
+        run_native(monkeypatch,target,world,contract)
+>       assert bool(world.orders)==(scenario=='normal')
+E       AssertionError: assert False == ('normal' == 'normal'
+E        +  where False = bool([])
+E        +    where [] = <r13_multi_conditional_fixture.World object at 0x79487daed910>.orders
+E         
+E           normal)
+
+tests/test_six_candidate_r13_multi_contingencies.py:30: AssertionError
+_ test_unsupported_shortcut_does_not_erase_contingency_or_poison_verified_preferred_work[alternate.py-normal] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x79487d8488c0>
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+scenario = 'normal'
+
+    @pytest.mark.parametrize('scenario',['normal','stockout'])
+    def test_unsupported_shortcut_does_not_erase_contingency_or_poison_verified_preferred_work(monkeypatch,target,scenario):
+        world=T.World(scenario,'recorded')
+        quote='If that exact color/model disappears'
+        contract=T.contract({'kind':'selected_offer_loss','quote':quote,'from_tier':0,'to_tier':1})
+        run_native(monkeypatch,target,world,contract)
+>       assert bool(world.orders)==(scenario=='normal')
+E       AssertionError: assert False == ('normal' == 'normal'
+E        +  where False = bool([])
+E        +    where [] = <r13_multi_conditional_fixture.World object at 0x79487d848fb0>.orders
+E         
+E           normal)
+
+tests/test_six_candidate_r13_multi_contingencies.py:30: AssertionError
+_ test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[agent.py-normal] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x79487d8475c0>
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+scenario = 'normal'
+
+    @pytest.mark.parametrize('scenario',['normal','stockout','event_other'])
+    def test_complete_explicit_selected_target_contingency_has_adjacent_source_authority(monkeypatch,target,scenario):
+        clause='If my chosen SKU is no longer available, then take the following option instead.'
+        old='If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.'
+        query=T.tp.PublicTF6('normal').query.replace(old,clause+' Keep the budget and stock requirement firm; try another color of the same model before changing models.')
+        world=T.World(scenario,'recorded',query)
+        contract=T.contract({'kind':'selected_offer_loss','quote':clause,'from_tier':0,'to_tier':1},'I strongly prefer the red BL22B')
+        run_native(monkeypatch,target,world,contract)
+>       assert world.orders
+E       assert []
+E        +  where [] = <r13_multi_conditional_fixture.World object at 0x79487d845be0>.orders
+
+tests/test_six_candidate_r13_multi_contingencies.py:41: AssertionError
+_ test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[agent.py-stockout] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x79487da6e0c0>
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+scenario = 'stockout'
+
+    @pytest.mark.parametrize('scenario',['normal','stockout','event_other'])
+    def test_complete_explicit_selected_target_contingency_has_adjacent_source_authority(monkeypatch,target,scenario):
+        clause='If my chosen SKU is no longer available, then take the following option instead.'
+        old='If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.'
+        query=T.tp.PublicTF6('normal').query.replace(old,clause+' Keep the budget and stock requirement firm; try another color of the same model before changing models.')
+        world=T.World(scenario,'recorded',query)
+        contract=T.contract({'kind':'selected_offer_loss','quote':clause,'from_tier':0,'to_tier':1},'I strongly prefer the red BL22B')
+        run_native(monkeypatch,target,world,contract)
+>       assert world.orders
+E       assert []
+E        +  where [] = <r13_multi_conditional_fixture.World object at 0x79487da6c620>.orders
+
+tests/test_six_candidate_r13_multi_contingencies.py:41: AssertionError
+_ test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[agent.py-event_other] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x79487dcb7080>
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+scenario = 'event_other'
+
+    @pytest.mark.parametrize('scenario',['normal','stockout','event_other'])
+    def test_complete_explicit_selected_target_contingency_has_adjacent_source_authority(monkeypatch,target,scenario):
+        clause='If my chosen SKU is no longer available, then take the following option instead.'
+        old='If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.'
+        query=T.tp.PublicTF6('normal').query.replace(old,clause+' Keep the budget and stock requirement firm; try another color of the same model before changing models.')
+        world=T.World(scenario,'recorded',query)
+        contract=T.contract({'kind':'selected_offer_loss','quote':clause,'from_tier':0,'to_tier':1},'I strongly prefer the red BL22B')
+        run_native(monkeypatch,target,world,contract)
+>       assert world.orders
+E       assert []
+E        +  where [] = <r13_multi_conditional_fixture.World object at 0x79487dcb6bd0>.orders
+
+tests/test_six_candidate_r13_multi_contingencies.py:41: AssertionError
+_ test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[alternate.py-normal] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x79487da0aea0>
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+scenario = 'normal'
+
+    @pytest.mark.parametrize('scenario',['normal','stockout','event_other'])
+    def test_complete_explicit_selected_target_contingency_has_adjacent_source_authority(monkeypatch,target,scenario):
+        clause='If my chosen SKU is no longer available, then take the following option instead.'
+        old='If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.'
+        query=T.tp.PublicTF6('normal').query.replace(old,clause+' Keep the budget and stock requirement firm; try another color of the same model before changing models.')
+        world=T.World(scenario,'recorded',query)
+        contract=T.contract({'kind':'selected_offer_loss','quote':clause,'from_tier':0,'to_tier':1},'I strongly prefer the red BL22B')
+        run_native(monkeypatch,target,world,contract)
+>       assert world.orders
+E       assert []
+E        +  where [] = <r13_multi_conditional_fixture.World object at 0x79487da0a180>.orders
+
+tests/test_six_candidate_r13_multi_contingencies.py:41: AssertionError
+_ test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[alternate.py-stockout] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x79487f150ec0>
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+scenario = 'stockout'
+
+    @pytest.mark.parametrize('scenario',['normal','stockout','event_other'])
+    def test_complete_explicit_selected_target_contingency_has_adjacent_source_authority(monkeypatch,target,scenario):
+        clause='If my chosen SKU is no longer available, then take the following option instead.'
+        old='If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.'
+        query=T.tp.PublicTF6('normal').query.replace(old,clause+' Keep the budget and stock requirement firm; try another color of the same model before changing models.')
+        world=T.World(scenario,'recorded',query)
+        contract=T.contract({'kind':'selected_offer_loss','quote':clause,'from_tier':0,'to_tier':1},'I strongly prefer the red BL22B')
+        run_native(monkeypatch,target,world,contract)
+>       assert world.orders
+E       assert []
+E        +  where [] = <r13_multi_conditional_fixture.World object at 0x79487eaaff50>.orders
+
+tests/test_six_candidate_r13_multi_contingencies.py:41: AssertionError
+_ test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[alternate.py-event_other] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x79487d83de80>
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+scenario = 'event_other'
+
+    @pytest.mark.parametrize('scenario',['normal','stockout','event_other'])
+    def test_complete_explicit_selected_target_contingency_has_adjacent_source_authority(monkeypatch,target,scenario):
+        clause='If my chosen SKU is no longer available, then take the following option instead.'
+        old='If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.'
+        query=T.tp.PublicTF6('normal').query.replace(old,clause+' Keep the budget and stock requirement firm; try another color of the same model before changing models.')
+        world=T.World(scenario,'recorded',query)
+        contract=T.contract({'kind':'selected_offer_loss','quote':clause,'from_tier':0,'to_tier':1},'I strongly prefer the red BL22B')
+        run_native(monkeypatch,target,world,contract)
+>       assert world.orders
+E       assert []
+E        +  where [] = <r13_multi_conditional_fixture.World object at 0x79487d83ce90>.orders
+
+tests/test_six_candidate_r13_multi_contingencies.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[agent.py-False-duration-with at least 12 hours duration-12-hours-ge-24]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[agent.py-False-duration-with a duration of at least 12 hours-12-hours-ge-24]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[agent.py-False-storage-with at least 16GiB of storage-16-GiB-ge-32]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[agent.py-False-mass-with a mass of under 2 kg-2-kg-lt-1.5]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[agent.py-True-duration-with at least 12 hours duration-12-hours-ge-24]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[agent.py-True-duration-with a duration of at least 12 hours-12-hours-ge-24]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[agent.py-True-storage-with at least 16GiB of storage-16-GiB-ge-32]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[agent.py-True-mass-with a mass of under 2 kg-2-kg-lt-1.5]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-False-duration-with at least 12 hours duration-12-hours-ge-24]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-False-duration-with a duration of at least 12 hours-12-hours-ge-24]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-False-storage-with at least 16GiB of storage-16-GiB-ge-32]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-False-mass-with a mass of under 2 kg-2-kg-lt-1.5]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-True-duration-with at least 12 hours duration-12-hours-ge-24]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-True-duration-with a duration of at least 12 hours-12-hours-ge-24]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-True-storage-with at least 16GiB of storage-16-GiB-ge-32]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-True-mass-with a mass of under 2 kg-2-kg-lt-1.5]
+FAILED tests/test_six_candidate_r13_multi_contingencies.py::test_unsupported_shortcut_does_not_erase_contingency_or_poison_verified_preferred_work[agent.py-normal]
+FAILED tests/test_six_candidate_r13_multi_contingencies.py::test_unsupported_shortcut_does_not_erase_contingency_or_poison_verified_preferred_work[alternate.py-normal]
+FAILED tests/test_six_candidate_r13_multi_contingencies.py::test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[agent.py-normal]
+FAILED tests/test_six_candidate_r13_multi_contingencies.py::test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[agent.py-stockout]
+FAILED tests/test_six_candidate_r13_multi_contingencies.py::test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[agent.py-event_other]
+FAILED tests/test_six_candidate_r13_multi_contingencies.py::test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[alternate.py-normal]
+FAILED tests/test_six_candidate_r13_multi_contingencies.py::test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[alternate.py-stockout]
+FAILED tests/test_six_candidate_r13_multi_contingencies.py::test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[alternate.py-event_other]
+24 failed, 134 passed in 14.59s

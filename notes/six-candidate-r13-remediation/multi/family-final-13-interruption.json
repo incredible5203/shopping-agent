@@ -1,0 +1,16 @@
+{
+  "status": "interrupted, not a completed gate",
+  "tool_exit_code": 130,
+  "command_record": "notes/six-candidate-r13-remediation/multi-family-final-13-started.json",
+  "raw": "notes/six-candidate-r13-remediation/multi-family-final-13.log",
+  "completed_count": null,
+  "reason": "Two actual shared-SKU positive regressions in new nominal reduction; interrupted before any mutation.",
+  "mapped_failures": [
+    "tests/test_multi_alternate_contracts.py::test_shared_sku_combined_stock_and_exact_physical_quantity[agent.py-2-True]",
+    "tests/test_multi_alternate_contracts.py::test_shared_sku_combined_stock_and_exact_physical_quantity[alternate.py-2-True]"
+  ],
+  "owned_source_hashes_at_interrupt": {
+    "implementations/multi_optimizer/agent.py": "5d8b21a2890a3d5ea7123d5f92db54fbdaaa3beb319667ef72abf7017f8cdf04",
+    "implementations/multi_optimizer/alternate.py": "7688e61605c5e13982ed19d4f43c1ce3dac14c13a4d714ff9e9c9e802881d106"
+  }
+}

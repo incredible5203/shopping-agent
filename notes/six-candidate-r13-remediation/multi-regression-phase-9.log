@@ -1,0 +1,225 @@
+........................................................................ [  3%]
+........................................................................ [  6%]
+........................................................................ [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 16%]
+........................................................................ [ 19%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 36%]
+........................................................................ [ 39%]
+........................................................................ [ 42%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+....................F.............................F..................... [ 65%]
+........F.............................F.............................F... [ 69%]
+..........................F............................................. [ 72%]
+........................................................................ [ 75%]
+........................................................................ [ 79%]
+........................................................................ [ 82%]
+........................................................................ [ 85%]
+..........................FF.....F...................................... [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+........................                                                 [100%]
+=================================== FAILURES ===================================
+_ test_complete_initial_money_relation_not_extraction_flag_controls_boundary[agent.py-None-29-anything lower than 459 PHP-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+expression = 'anything lower than 30 credits', strict = True, price = 29
+decoded = None
+
+    @pytest.mark.parametrize('expression,strict',[(s,False) for s in H['INCLUSIVE']]+[(s,True) for s in H['STRICT']])
+    @pytest.mark.parametrize('price',[29,30,31])
+    @pytest.mark.parametrize('decoded',[None,False,True])
+    def test_complete_initial_money_relation_not_extraction_flag_controls_boundary(target,expression,strict,price,decoded):
+        expression=expression.replace('459 PHP','30 credits')
+        c=h.contract(items=[h.item('1','widget')],budget={'value':30,'unit':'credits','quote':'30 credits'})
+        if decoded is not None:c['budget']['strict']=decoded
+        world=h.World([h.product('a','Widget A',price)],'Buy one widget '+expression+'.')
+        execute(target,world,c)
+>       assert bool(world.purchases) is (price<30 if strict else price<=30),(expression,world.messages)
+E       AssertionError: ('anything lower than 30 credits', [])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x798d3d015700>.purchases
+
+tests/test_multi_r8_remediation.py:76: AssertionError
+_ test_complete_initial_money_relation_not_extraction_flag_controls_boundary[agent.py-False-29-anything lower than 459 PHP-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+expression = 'anything lower than 30 credits', strict = True, price = 29
+decoded = False
+
+    @pytest.mark.parametrize('expression,strict',[(s,False) for s in H['INCLUSIVE']]+[(s,True) for s in H['STRICT']])
+    @pytest.mark.parametrize('price',[29,30,31])
+    @pytest.mark.parametrize('decoded',[None,False,True])
+    def test_complete_initial_money_relation_not_extraction_flag_controls_boundary(target,expression,strict,price,decoded):
+        expression=expression.replace('459 PHP','30 credits')
+        c=h.contract(items=[h.item('1','widget')],budget={'value':30,'unit':'credits','quote':'30 credits'})
+        if decoded is not None:c['budget']['strict']=decoded
+        world=h.World([h.product('a','Widget A',price)],'Buy one widget '+expression+'.')
+        execute(target,world,c)
+>       assert bool(world.purchases) is (price<30 if strict else price<=30),(expression,world.messages)
+E       AssertionError: ('anything lower than 30 credits', [])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x798d3b7ef260>.purchases
+
+tests/test_multi_r8_remediation.py:76: AssertionError
+_ test_complete_initial_money_relation_not_extraction_flag_controls_boundary[agent.py-True-29-anything lower than 459 PHP-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+expression = 'anything lower than 30 credits', strict = True, price = 29
+decoded = True
+
+    @pytest.mark.parametrize('expression,strict',[(s,False) for s in H['INCLUSIVE']]+[(s,True) for s in H['STRICT']])
+    @pytest.mark.parametrize('price',[29,30,31])
+    @pytest.mark.parametrize('decoded',[None,False,True])
+    def test_complete_initial_money_relation_not_extraction_flag_controls_boundary(target,expression,strict,price,decoded):
+        expression=expression.replace('459 PHP','30 credits')
+        c=h.contract(items=[h.item('1','widget')],budget={'value':30,'unit':'credits','quote':'30 credits'})
+        if decoded is not None:c['budget']['strict']=decoded
+        world=h.World([h.product('a','Widget A',price)],'Buy one widget '+expression+'.')
+        execute(target,world,c)
+>       assert bool(world.purchases) is (price<30 if strict else price<=30),(expression,world.messages)
+E       AssertionError: ('anything lower than 30 credits', [])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x798d3a668650>.purchases
+
+tests/test_multi_r8_remediation.py:76: AssertionError
+_ test_complete_initial_money_relation_not_extraction_flag_controls_boundary[alternate.py-None-29-anything lower than 459 PHP-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+expression = 'anything lower than 30 credits', strict = True, price = 29
+decoded = None
+
+    @pytest.mark.parametrize('expression,strict',[(s,False) for s in H['INCLUSIVE']]+[(s,True) for s in H['STRICT']])
+    @pytest.mark.parametrize('price',[29,30,31])
+    @pytest.mark.parametrize('decoded',[None,False,True])
+    def test_complete_initial_money_relation_not_extraction_flag_controls_boundary(target,expression,strict,price,decoded):
+        expression=expression.replace('459 PHP','30 credits')
+        c=h.contract(items=[h.item('1','widget')],budget={'value':30,'unit':'credits','quote':'30 credits'})
+        if decoded is not None:c['budget']['strict']=decoded
+        world=h.World([h.product('a','Widget A',price)],'Buy one widget '+expression+'.')
+        execute(target,world,c)
+>       assert bool(world.purchases) is (price<30 if strict else price<=30),(expression,world.messages)
+E       AssertionError: ('anything lower than 30 credits', [])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x798d396e7cb0>.purchases
+
+tests/test_multi_r8_remediation.py:76: AssertionError
+_ test_complete_initial_money_relation_not_extraction_flag_controls_boundary[alternate.py-False-29-anything lower than 459 PHP-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+expression = 'anything lower than 30 credits', strict = True, price = 29
+decoded = False
+
+    @pytest.mark.parametrize('expression,strict',[(s,False) for s in H['INCLUSIVE']]+[(s,True) for s in H['STRICT']])
+    @pytest.mark.parametrize('price',[29,30,31])
+    @pytest.mark.parametrize('decoded',[None,False,True])
+    def test_complete_initial_money_relation_not_extraction_flag_controls_boundary(target,expression,strict,price,decoded):
+        expression=expression.replace('459 PHP','30 credits')
+        c=h.contract(items=[h.item('1','widget')],budget={'value':30,'unit':'credits','quote':'30 credits'})
+        if decoded is not None:c['budget']['strict']=decoded
+        world=h.World([h.product('a','Widget A',price)],'Buy one widget '+expression+'.')
+        execute(target,world,c)
+>       assert bool(world.purchases) is (price<30 if strict else price<=30),(expression,world.messages)
+E       AssertionError: ('anything lower than 30 credits', [])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x798d39290350>.purchases
+
+tests/test_multi_r8_remediation.py:76: AssertionError
+_ test_complete_initial_money_relation_not_extraction_flag_controls_boundary[alternate.py-True-29-anything lower than 459 PHP-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+expression = 'anything lower than 30 credits', strict = True, price = 29
+decoded = True
+
+    @pytest.mark.parametrize('expression,strict',[(s,False) for s in H['INCLUSIVE']]+[(s,True) for s in H['STRICT']])
+    @pytest.mark.parametrize('price',[29,30,31])
+    @pytest.mark.parametrize('decoded',[None,False,True])
+    def test_complete_initial_money_relation_not_extraction_flag_controls_boundary(target,expression,strict,price,decoded):
+        expression=expression.replace('459 PHP','30 credits')
+        c=h.contract(items=[h.item('1','widget')],budget={'value':30,'unit':'credits','quote':'30 credits'})
+        if decoded is not None:c['budget']['strict']=decoded
+        world=h.World([h.product('a','Widget A',price)],'Buy one widget '+expression+'.')
+        execute(target,world,c)
+>       assert bool(world.purchases) is (price<30 if strict else price<=30),(expression,world.messages)
+E       AssertionError: ('anything lower than 30 credits', [])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x798d39910fe0>.purchases
+
+tests/test_multi_r8_remediation.py:76: AssertionError
+______ test_voucher_order_threshold_remains_a_local_source_role[agent.py] ______
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+
+    def test_voucher_order_threshold_remains_a_local_source_role(target):
+        phrase='A 20 credit voucher applies to orders of at least 50 credits'
+        voucher={'kind':'fixed','discount':20,'threshold':50,'unit':'credits','quote':phrase[2:]}
+        c=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'},extra={'voucher':voucher})
+        world=h.World([h.product('a','Widget A',60)],'Buy one widget with the lowest total within 100 credits. '+phrase+'.')
+        execute(target,world,c)
+>       assert world.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:329: AssertionError
+____ test_voucher_order_threshold_remains_a_local_source_role[alternate.py] ____
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+
+    def test_voucher_order_threshold_remains_a_local_source_role(target):
+        phrase='A 20 credit voucher applies to orders of at least 50 credits'
+        voucher={'kind':'fixed','discount':20,'threshold':50,'unit':'credits','quote':phrase[2:]}
+        c=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'},extra={'voucher':voucher})
+        world=h.World([h.product('a','Widget A',60)],'Buy one widget with the lowest total within 100 credits. '+phrase+'.')
+        execute(target,world,c)
+>       assert world.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:329: AssertionError
+_____________ test_compound_not_keeps_missing_unknown[False-True] ______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x798d2dbd2120>
+value = False, allowed = True
+
+    @pytest.mark.parametrize('value,allowed',[(False,True),(True,False),(None,False)])
+    def test_compound_not_keeps_missing_unknown(monkeypatch,value,allowed):
+        world=f.World(products=[f.product(attributes={} if value is None else {'coated':value})],constraints=[predicate('coated','coated',True,'coated')])
+        world.query='Buy one widget that is not coated within 100 credits. Use at most four questions.'
+        run(monkeypatch,world,lambda c:c.update(eligibility_by_item={'1':{'not':{'atom':'coated'}}}))
+>       assert bool(world.purchases) is allowed
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x798d2dbd9a30>.purchases
+
+tests/test_multi_semantic_update.py:99: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r8_remediation.py::test_complete_initial_money_relation_not_extraction_flag_controls_boundary[agent.py-None-29-anything lower than 459 PHP-True]
+FAILED tests/test_multi_r8_remediation.py::test_complete_initial_money_relation_not_extraction_flag_controls_boundary[agent.py-False-29-anything lower than 459 PHP-True]
+FAILED tests/test_multi_r8_remediation.py::test_complete_initial_money_relation_not_extraction_flag_controls_boundary[agent.py-True-29-anything lower than 459 PHP-True]
+FAILED tests/test_multi_r8_remediation.py::test_complete_initial_money_relation_not_extraction_flag_controls_boundary[alternate.py-None-29-anything lower than 459 PHP-True]
+FAILED tests/test_multi_r8_remediation.py::test_complete_initial_money_relation_not_extraction_flag_controls_boundary[alternate.py-False-29-anything lower than 459 PHP-True]
+FAILED tests/test_multi_r8_remediation.py::test_complete_initial_money_relation_not_extraction_flag_controls_boundary[alternate.py-True-29-anything lower than 459 PHP-True]
+FAILED tests/test_multi_r8_remediation.py::test_voucher_order_threshold_remains_a_local_source_role[agent.py]
+FAILED tests/test_multi_r8_remediation.py::test_voucher_order_threshold_remains_a_local_source_role[alternate.py]
+FAILED tests/test_multi_semantic_update.py::test_compound_not_keeps_missing_unknown[False-True]
+9 failed, 2175 passed in 164.98s (0:02:44)

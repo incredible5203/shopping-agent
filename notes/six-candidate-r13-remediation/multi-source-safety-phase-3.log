@@ -1,0 +1,280 @@
+..................................................................FF..FF [ 22%]
+..FF..FF..FF..FF..FF..FF................................................ [ 44%]
+........................................................................ [ 67%]
+........................................................................ [ 89%]
+..................................                                       [100%]
+=================================== FAILURES ===================================
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-whole-Cobalt: this one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Cobalt: this one.', label = 'whole'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+        assert not world.purchases
+        yes,_=run_selection(target,first,label=label,withdraw=True)
+>       assert yes.purchases and len(yes.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x756ad805d160>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:51: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-whole-Ceramic\u2026 that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Ceramic… that one.', label = 'whole'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+        assert not world.purchases
+        yes,_=run_selection(target,first,label=label,withdraw=True)
+>       assert yes.purchases and len(yes.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x756ad8061fa0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:51: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-split-Cobalt: this one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Cobalt: this one.', label = 'split'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+        assert not world.purchases
+        yes,_=run_selection(target,first,label=label,withdraw=True)
+>       assert yes.purchases and len(yes.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x756ad8093d10>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:51: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-split-Ceramic\u2026 that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Ceramic… that one.', label = 'split'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+        assert not world.purchases
+        yes,_=run_selection(target,first,label=label,withdraw=True)
+>       assert yes.purchases and len(yes.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x756ad80ae0f0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:51: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-neutral-Cobalt: this one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Cobalt: this one.', label = 'neutral'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+        assert not world.purchases
+        yes,_=run_selection(target,first,label=label,withdraw=True)
+>       assert yes.purchases and len(yes.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x756ad80d82c0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:51: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-neutral-Ceramic\u2026 that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Ceramic… that one.', label = 'neutral'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+        assert not world.purchases
+        yes,_=run_selection(target,first,label=label,withdraw=True)
+>       assert yes.purchases and len(yes.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x756ad80fd8b0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:51: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-omitted-Cobalt: this one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Cobalt: this one.', label = 'omitted'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+        assert not world.purchases
+        yes,_=run_selection(target,first,label=label,withdraw=True)
+>       assert yes.purchases and len(yes.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x756ad8126120>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:51: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-omitted-Ceramic\u2026 that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Ceramic… that one.', label = 'omitted'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+        assert not world.purchases
+        yes,_=run_selection(target,first,label=label,withdraw=True)
+>       assert yes.purchases and len(yes.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x756ad7d316d0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:51: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-whole-Cobalt: this one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Cobalt: this one.', label = 'whole'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+        assert not world.purchases
+        yes,_=run_selection(target,first,label=label,withdraw=True)
+>       assert yes.purchases and len(yes.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x756ad7e84f50>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:51: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-whole-Ceramic\u2026 that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Ceramic… that one.', label = 'whole'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+        assert not world.purchases
+        yes,_=run_selection(target,first,label=label,withdraw=True)
+>       assert yes.purchases and len(yes.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x756ad7e8a270>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:51: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-split-Cobalt: this one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Cobalt: this one.', label = 'split'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+        assert not world.purchases
+        yes,_=run_selection(target,first,label=label,withdraw=True)
+>       assert yes.purchases and len(yes.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x756ad7e87bf0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:51: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-split-Ceramic\u2026 that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Ceramic… that one.', label = 'split'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+        assert not world.purchases
+        yes,_=run_selection(target,first,label=label,withdraw=True)
+>       assert yes.purchases and len(yes.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x756ad5474800>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:51: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-neutral-Cobalt: this one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Cobalt: this one.', label = 'neutral'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+        assert not world.purchases
+        yes,_=run_selection(target,first,label=label,withdraw=True)
+>       assert yes.purchases and len(yes.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x756ad7e86fc0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:51: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-neutral-Ceramic\u2026 that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Ceramic… that one.', label = 'neutral'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+        assert not world.purchases
+        yes,_=run_selection(target,first,label=label,withdraw=True)
+>       assert yes.purchases and len(yes.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x756ad7e8e030>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:51: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-omitted-Cobalt: this one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Cobalt: this one.', label = 'omitted'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+        assert not world.purchases
+        yes,_=run_selection(target,first,label=label,withdraw=True)
+>       assert yes.purchases and len(yes.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x756ad7ea14f0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:51: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-omitted-Ceramic\u2026 that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Ceramic… that one.', label = 'omitted'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+        assert not world.purchases
+        yes,_=run_selection(target,first,label=label,withdraw=True)
+>       assert yes.purchases and len(yes.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x756ad7eb62a0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:51: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-whole-Cobalt: this one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-whole-Ceramic\u2026 that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-split-Cobalt: this one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-split-Ceramic\u2026 that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-neutral-Cobalt: this one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-neutral-Ceramic\u2026 that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-omitted-Cobalt: this one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-omitted-Ceramic\u2026 that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-whole-Cobalt: this one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-whole-Ceramic\u2026 that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-split-Cobalt: this one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-split-Ceramic\u2026 that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-neutral-Cobalt: this one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-neutral-Ceramic\u2026 that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-omitted-Cobalt: this one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-omitted-Ceramic\u2026 that one.]
+16 failed, 306 passed, 224 deselected in 26.30s

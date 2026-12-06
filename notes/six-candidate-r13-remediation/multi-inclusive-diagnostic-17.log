@@ -1,0 +1,47 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- /root/.pyenv/versions/3.12.15/bin/python3
+cachedir: .pytest_cache
+rootdir: /work/_tensor/oro/private/oro
+plugins: platformdirs-4.12.4
+collecting ... collected 912 items / 892 deselected / 20 selected
+
+tests/test_multi_r7_remediation.py::test_r13_complete_money_expressions_in_actual_tf6_contract[agent.py-459 PHP at most-False] PASSED [  5%]
+tests/test_multi_r7_remediation.py::test_r13_complete_money_expressions_in_actual_tf6_contract[agent.py-an upper limit of 459 PHP-False] PASSED [ 10%]
+tests/test_multi_r7_remediation.py::test_r13_complete_money_expressions_in_actual_tf6_contract[agent.py-a ceiling of 459 PHP-False] PASSED [ 15%]
+tests/test_multi_r7_remediation.py::test_r13_complete_money_expressions_in_actual_tf6_contract[agent.py-up to 459 PHP inclusive-False] FAILED [ 20%]
+
+=================================== FAILURES ===================================
+_ test_r13_complete_money_expressions_in_actual_tf6_contract[agent.py-up to 459 PHP inclusive-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+expression = 'up to 459 PHP inclusive', strict = False
+
+    @pytest.mark.parametrize('expression,strict',[
+        *[(text,False) for text in CORPORA[-1][1]['INCLUSIVE']],
+        *[(text,True) for text in CORPORA[-1][1]['STRICT']],
+    ])
+    def test_r13_complete_money_expressions_in_actual_tf6_contract(target,expression,strict):
+        from test_multi_r4_remediation import tf6
+        products=[tf6.vprod('h1','BL22B headphones red','h1-r',459,color='red',model='BL22B'),
+            tf6.vprod('h2','BL22B headphones beige','h2-b',459,color='beige',model='BL22B'),
+            tf6.vprod('h3','QX9 headphones red','h3-r',399,color='red',model='QX9')]
+        c=tf6.tf6_contract();c['budget']['strict']=not strict
+        world=tf6.TF6World(copy.deepcopy(products),tf6.TF6Q.replace('at or below 459 PHP',expression),stockout_on_add=None,shopper=lambda q,w:'No preference.',max_steps=30)
+        execute(target,world,c,relate=tf6.tf6_relate)
+>       assert world.purchases==[{'product_id':'h3','sku':'h3-r'} if strict else {'product_id':'h1','sku':'h1-r'}]
+E       AssertionError: assert [] == [{'product_id...sku': 'h1-r'}]
+E         
+E         Right contains one more item: {'product_id': 'h1', 'sku': 'h1-r'}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + []
+E         - [
+E         -     {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_multi_r7_remediation.py:165: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r7_remediation.py::test_r13_complete_money_expressions_in_actual_tf6_contract[agent.py-up to 459 PHP inclusive-False]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+================= 1 failed, 3 passed, 892 deselected in 0.72s ==================

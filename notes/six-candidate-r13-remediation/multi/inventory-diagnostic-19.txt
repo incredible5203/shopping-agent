@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+  File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py", line 1529, in __init__
+    self._validate_contract()
+  File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py", line 1570, in _validate_contract
+    if debt is None:raise ValueError('unresolved source monetary relation cannot authorize equality')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: unresolved source monetary relation cannot authorize equality
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+  File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py", line 1294, in __init__
+    self._validate()
+  File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py", line 1333, in _validate
+    if not self.recover_money or not in_source(literal,self.request) or not any(dec(row[1])==amount for row in operands):raise ValueError('unknown source budget relation has no equality permission')
+                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: unknown source budget relation has no equality permission
+M0 'Buy 1 red item. Spend at most 150 credits. Use at most four questions.'
+M1 'Buy 1 red item. Spend at most 150 credits. Use at most four questions.'
