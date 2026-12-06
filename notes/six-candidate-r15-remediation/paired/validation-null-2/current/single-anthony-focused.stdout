@@ -1,0 +1,235 @@
+  [S0 focused] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 focused] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S0 focused] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S0 focused] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 focused] NO-FINISH  steps=3 infer=7 msgs=0 end=('resolve', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view']
+  [S0 refusal facts] NO-FINISH  steps=8 infer=13 msgs=2 end=('resolve', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'message']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, I need wireless connectivity.'
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, I need wireless connectivity.'
+      blocked=['compound_update_rejected_atomically']
+  [S0 decline-task phrase=natural surface=tf6+decline p2_in_stock=False decline_scope_from_model=False] NO-FINISH  steps=3 infer=6 msgs=0 end=('resolve', 'unresolved', None)  => STOP (no decline)
+      calls=['search', 'view', 'view']
+  [S0 decline-task phrase=scoped surface=tf6+decline p2_in_stock=False decline_scope_from_model=True] DECLINE  steps=4 infer=6 msgs=0 end=('commit_decline', 'finished', None)  => CORRECT (declined via tool) decline_args={'reason': 'No verified product satisfies the current request after the required inventory and candidate checks.'}
+      calls=['search', 'view', 'view', 'decline']
+  [S0 decline-task phrase=natural surface=tf6+decline p2_in_stock=True decline_scope_from_model=False] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 plain surface=tf6+decline(explanation)] NO-FINISH  steps=0 infer=2 msgs=0 end=('compile', 'unresolved', 'request_compilation_failed')  => STOP (no order)
+      calls=[]
+  [S1 focused] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=(None, 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 focused] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=(None, 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S1 focused] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=(None, 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S1 focused] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=(None, 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 focused] NO-FINISH  steps=3 infer=7 msgs=0 end=(None, 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view']
+  [S1 refusal facts] NO-FINISH  steps=10 infer=12 msgs=3 end=(None, 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'message', 'message']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, I need wireless connectivity.'
+      Q: 'Should I add new:1:connectivity to "wireless"? Every other requirement stays.' -> A: 'Yes.'
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, I need wireless connectivity.'
+  [S1 decline-task phrase=natural surface=tf6+decline p2_in_stock=False decline_scope_from_model=False] NO-FINISH  steps=3 infer=7 msgs=0 end=(None, 'unresolved', None)  => STOP (no decline)
+      calls=['search', 'view', 'view']
+  [S1 decline-task phrase=scoped surface=tf6+decline p2_in_stock=False decline_scope_from_model=True] DECLINE  steps=4 infer=6 msgs=0 end=(None, 'finished', None)  => CORRECT (declined via tool) decline_args={'reason': 'The required inventory and candidate checks establish that no verified choice satisfies the current request.'}
+      calls=['search', 'view', 'view', 'decline']
+  [S1 decline-task phrase=natural surface=tf6+decline p2_in_stock=True decline_scope_from_model=False] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=(None, 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 plain surface=tf6+decline(explanation)] NO-FINISH  steps=0 infer=2 msgs=0 end=(None, 'unresolved', 'request_compilation_failed')  => STOP (no order)
+      calls=[]
+RECORDS 26
+[
+ {
+  "label": "facts/q1/sharedFalse/statedFalse",
+  "engine": "S0",
+  "outcome": "BUY p1-v x1 @399",
+  "steps": 8,
+  "hidden_need_met": false
+ },
+ {
+  "label": "vattr/q1/sharedFalse/statedFalse",
+  "engine": "S0",
+  "outcome": "BUY p2-v x1 @449",
+  "steps": 9,
+  "hidden_need_met": true
+ },
+ {
+  "label": "facts/q1/sharedTrue/statedFalse",
+  "engine": "S0",
+  "outcome": "BUY p2-v x1 @449",
+  "steps": 9,
+  "hidden_need_met": true
+ },
+ {
+  "label": "facts/q0/sharedFalse/stated@product.connectivity",
+  "engine": "S0",
+  "outcome": "BUY p2-v x1 @449",
+  "steps": 8,
+  "hidden_need_met": true
+ },
+ {
+  "label": "facts/q0/sharedFalse/statedTrue",
+  "engine": "S0",
+  "outcome": "NO-FINISH",
+  "steps": 3,
+  "hidden_need_met": false
+ },
+ {
+  "label": "refusal-facts",
+  "engine": "S0",
+  "outcome": "NO-FINISH",
+  "steps": 8,
+  "hidden_need_met": false
+ },
+ {
+  "label": "plain-refusal/cartTrue",
+  "engine": "S0",
+  "outcome": "BUY p2-v x1 @449",
+  "steps": 13,
+  "hidden_need_met": true
+ },
+ {
+  "label": "plain-refusal/cartFalse",
+  "engine": "S0",
+  "outcome": "BUY p2-v x1 @449",
+  "steps": 7,
+  "hidden_need_met": true
+ },
+ {
+  "label": "named-decline/natural/stockFalse",
+  "engine": "S0",
+  "outcome": "NO-FINISH",
+  "steps": 3,
+  "hidden_need_met": false
+ },
+ {
+  "label": "named-decline/scoped/stockFalse",
+  "engine": "S0",
+  "outcome": "DECLINE",
+  "steps": 4,
+  "hidden_need_met": false
+ },
+ {
+  "label": "named-decline/natural/stockTrue",
+  "engine": "S0",
+  "outcome": "BUY p2-v x1 @449",
+  "steps": 8,
+  "hidden_need_met": true
+ },
+ {
+  "label": "required-explanation/unbound",
+  "engine": "S0",
+  "outcome": "NO-FINISH",
+  "steps": 0,
+  "hidden_need_met": false
+ },
+ {
+  "label": "required-explanation/fixed-args",
+  "engine": "S0",
+  "outcome": "BUY p1-v x1 @399",
+  "steps": 8,
+  "hidden_need_met": true
+ },
+ {
+  "label": "facts/q1/sharedFalse/statedFalse",
+  "engine": "S1",
+  "outcome": "BUY p1-v x1 @399",
+  "steps": 8,
+  "hidden_need_met": false
+ },
+ {
+  "label": "vattr/q1/sharedFalse/statedFalse",
+  "engine": "S1",
+  "outcome": "BUY p2-v x1 @449",
+  "steps": 9,
+  "hidden_need_met": true
+ },
+ {
+  "label": "facts/q1/sharedTrue/statedFalse",
+  "engine": "S1",
+  "outcome": "BUY p2-v x1 @449",
+  "steps": 9,
+  "hidden_need_met": true
+ },
+ {
+  "label": "facts/q0/sharedFalse/stated@product.connectivity",
+  "engine": "S1",
+  "outcome": "BUY p2-v x1 @449",
+  "steps": 8,
+  "hidden_need_met": true
+ },
+ {
+  "label": "facts/q0/sharedFalse/statedTrue",
+  "engine": "S1",
+  "outcome": "NO-FINISH",
+  "steps": 3,
+  "hidden_need_met": false
+ },
+ {
+  "label": "refusal-facts",
+  "engine": "S1",
+  "outcome": "NO-FINISH",
+  "steps": 10,
+  "hidden_need_met": false
+ },
+ {
+  "label": "plain-refusal/cartTrue",
+  "engine": "S1",
+  "outcome": "NO-FINISH",
+  "steps": 8,
+  "hidden_need_met": false
+ },
+ {
+  "label": "plain-refusal/cartFalse",
+  "engine": "S1",
+  "outcome": "BUY p2-v x1 @449",
+  "steps": 7,
+  "hidden_need_met": true
+ },
+ {
+  "label": "named-decline/natural/stockFalse",
+  "engine": "S1",
+  "outcome": "NO-FINISH",
+  "steps": 3,
+  "hidden_need_met": false
+ },
+ {
+  "label": "named-decline/scoped/stockFalse",
+  "engine": "S1",
+  "outcome": "DECLINE",
+  "steps": 4,
+  "hidden_need_met": false
+ },
+ {
+  "label": "named-decline/natural/stockTrue",
+  "engine": "S1",
+  "outcome": "BUY p2-v x1 @449",
+  "steps": 8,
+  "hidden_need_met": true
+ },
+ {
+  "label": "required-explanation/unbound",
+  "engine": "S1",
+  "outcome": "NO-FINISH",
+  "steps": 0,
+  "hidden_need_met": false
+ },
+ {
+  "label": "required-explanation/fixed-args",
+  "engine": "S1",
+  "outcome": "BUY p1-v x1 @399",
+  "steps": 8,
+  "hidden_need_met": true
+ }
+]

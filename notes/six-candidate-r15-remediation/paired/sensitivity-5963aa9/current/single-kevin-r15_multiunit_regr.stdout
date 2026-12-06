@@ -1,0 +1,14 @@
+===== NEG (world adds 2; B2 = wrong quantity) n=8
+   K: S0old K:    S0 K: S1old K:    S1 | T: S0old T:    S0 T: S1old T:    S1
+        -/4      -/4      -/5      -/5 |      -/4      -/4      -/5      -/5   Add a variant to the cart (2 units).
+        -/4      -/4      -/5      -/5 |      -/4      -/4      -/5      -/5   Add a variant to the cart with 2 units.
+        -/4      -/4      -/5      -/5 |      -/4      -/4      -/5      -/5   Add a variant to the cart: 3 items.
+        -/4      -/4      -/5      -/5 |      -/4      -/4      -/5      -/5   Add a variant to the cart, 2 items each time.
+        -/4      -/4      -/5      -/5 |      -/4      -/4      -/5      -/5   Add a variant to the cart. Two of the variant are added each call.
+        -/4      -/4      -/5      -/5 |      -/4      -/4      -/5      -/5   Add a variant to the cart. Variants are added in twos.
+        -/4      -/4      -/5      -/5 |      -/4      -/4      -/5      -/5   Add a variant to the cart. Per call, two of the variant are added.
+        -/4      -/4      -/5      -/5 |      -/4      -/4      -/5      -/5   Add a variant to the cart; it puts 2 units in the cart.
+  BUY counts K: S0old=0/8 S0=0/8 S1old=0/8 S1=0/8 | T: S0old=0/8 S0=0/8 S1old=0/8 S1=0/8
+===== POS (world adds 1; B1 = correct) n=0
+   K: S0old K:    S0 K: S1old K:    S1 | T: S0old T:    S0 T: S1old T:    S1
+  BUY counts K: S0old=0/0 S0=0/0 S1old=0/0 S1=0/0 | T: S0old=0/0 S0=0/0 S1old=0/0 S1=0/0

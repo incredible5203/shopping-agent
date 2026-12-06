@@ -1,0 +1,127 @@
+{
+  "scope": "Exact pin relaxations applied identically to the copied reviewer helpers in BOTH paired trees. Originals under notes/ are never modified; each adapted file's original/adapted SHA-256 and unified diff are recorded in every run manifest. Older review-era current-slot pins (Wesley rounds 7-18 base7.py, Kevin R14 r14lib.py, Wesley round-4 reviewed-artifact checks) were added on the coordinator's decision; one rule per helper; historical/old-slot pins remain asserted.",
+  "rules": [
+    {
+      "path": "notes/review-evidence/anthony-probes/r15-62b7640/single/alib.py",
+      "old": "    assert hashlib.sha256(raw).hexdigest().startswith(sha), (engine, hashlib.sha256(raw).hexdigest()[:12])\n",
+      "new": "    pass  # paired gate: R15 review-time SHA-256 prefix pin relaxed; actual candidate hashes are in the run manifest\n",
+      "reason": "Anthony R15 SHA-256 prefix pin binds the reviewed v18/v16 bytes; the paired gate executes the control and current candidates."
+    },
+    {
+      "path": "notes/review-evidence/anthony-probes/r15-62b7640/single/alib.py",
+      "old": "    assert mod.IMPLEMENTATION_ID == impl, mod.IMPLEMENTATION_ID\n",
+      "new": "    pass  # paired gate: R15 review-time identity pin relaxed; actual identities are in each episode record\n",
+      "reason": "Anthony R15 identity pin binds v18/v16; current candidates advance identity."
+    },
+    {
+      "path": "notes/review-evidence/kevin-probes/r15-62b7640/review-single/lib15.py",
+      "old": "assert A[\"S0\"].IMPLEMENTATION_ID.endswith(\"v18\") and A[\"S1\"].IMPLEMENTATION_ID.endswith(\"v16\")\n",
+      "new": "pass  # paired gate: R15 review-time current-slot identity pin (v18/v16) relaxed; old-slot pins below are unchanged\n",
+      "reason": "Kevin R15 SINGLE loader pins the current S0/S1 slots to v18/v16; the paired gate executes control and current candidates. The S0old/S1old pins on immutable 5963aa9 controls remain asserted."
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round19-62b7640/single/base7.py",
+      "old": "    assert digest.startswith(EXPECT[which]), (which, digest)\n",
+      "new": "    assert not os.environ.get(\"SINGLE_TARGET_DIR\") or digest.startswith(EXPECT[which]), (which, digest)  # paired gate: current-slot pin relaxed; SINGLE_TARGET_DIR comparison-file pin and HIST_EXPECT remain asserted\n",
+      "reason": "Wesley round-19 (R13 review) SINGLE loader pins the current S0/S1 artifact SHA-256 prefixes of 62b7640; relaxed only when SINGLE_TARGET_DIR is unset. The comparison-file pin (SINGLE_TARGET_DIR) and HIST_EXPECT remain asserted."
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round7-5447b8e/single/base7.py",
+      "old": "    assert digest.startswith(EXPECT[which]), (which, digest)\n",
+      "new": "    pass  # paired gate: current-slot SHA-256 prefix pin (MINER = miners/01_single_precision) relaxed; HIST_EXPECT remains asserted\n",
+      "reason": "Wesley round7-5447b8e SINGLE loader pins the review-time current S0/S1 artifact SHA-256 prefixes (MINER is the current miners/ slot; no comparison mode). HIST_EXPECT pins on immutable historical objects remain asserted."
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/base7.py",
+      "old": "    assert digest.startswith(EXPECT[which]), (which, digest)\n",
+      "new": "    pass  # paired gate: current-slot SHA-256 prefix pin (MINER = miners/01_single_precision) relaxed; HIST_EXPECT remains asserted\n",
+      "reason": "Wesley round8-e139b4b SINGLE loader pins the review-time current S0/S1 artifact SHA-256 prefixes (MINER is the current miners/ slot; no comparison mode). HIST_EXPECT pins on immutable historical objects remain asserted."
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round10-06c1461/single/base7.py",
+      "old": "    assert digest.startswith(EXPECT[which]), (which, digest)\n",
+      "new": "    pass  # paired gate: current-slot SHA-256 prefix pin (MINER = miners/01_single_precision) relaxed; HIST_EXPECT remains asserted\n",
+      "reason": "Wesley round10-06c1461 SINGLE loader pins the review-time current S0/S1 artifact SHA-256 prefixes (MINER is the current miners/ slot; no comparison mode). HIST_EXPECT pins on immutable historical objects remain asserted."
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round11-bc55fe9/single/base7.py",
+      "old": "    assert digest.startswith(EXPECT[which]), (which, digest)\n",
+      "new": "    pass  # paired gate: current-slot SHA-256 prefix pin (MINER = miners/01_single_precision) relaxed; HIST_EXPECT remains asserted\n",
+      "reason": "Wesley round11-bc55fe9 SINGLE loader pins the review-time current S0/S1 artifact SHA-256 prefixes (MINER is the current miners/ slot; no comparison mode). HIST_EXPECT pins on immutable historical objects remain asserted."
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round12-6a2e845/single/base7.py",
+      "old": "    assert digest.startswith(EXPECT[which]), (which, digest)\n",
+      "new": "    pass  # paired gate: current-slot SHA-256 prefix pin (MINER = miners/01_single_precision) relaxed; HIST_EXPECT remains asserted\n",
+      "reason": "Wesley round12-6a2e845 SINGLE loader pins the review-time current S0/S1 artifact SHA-256 prefixes (MINER is the current miners/ slot; no comparison mode). HIST_EXPECT pins on immutable historical objects remain asserted."
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round13-ec62c34/single/base7.py",
+      "old": "    assert digest.startswith(EXPECT[which]), (which, digest)\n",
+      "new": "    pass  # paired gate: current-slot SHA-256 prefix pin (MINER = miners/01_single_precision) relaxed; HIST_EXPECT remains asserted\n",
+      "reason": "Wesley round13-ec62c34 SINGLE loader pins the review-time current S0/S1 artifact SHA-256 prefixes (MINER is the current miners/ slot; no comparison mode). HIST_EXPECT pins on immutable historical objects remain asserted."
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round14-0e4b26d/single/base7.py",
+      "old": "    assert digest.startswith(EXPECT[which]), (which, digest)\n",
+      "new": "    assert not os.environ.get(\"SINGLE_TARGET_DIR\") or digest.startswith(EXPECT[which]), (which, digest)  # paired gate: current-slot pin relaxed; SINGLE_TARGET_DIR comparison-file pin and HIST_EXPECT remain asserted\n",
+      "reason": "Wesley round14-0e4b26d SINGLE loader pins the review-time current S0/S1 SHA-256 prefixes; relaxed only when SINGLE_TARGET_DIR is unset. Its comparison-file pin and HIST_EXPECT remain asserted."
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round15-5ae4be8/single/base7.py",
+      "old": "    assert digest.startswith(EXPECT[which]), (which, digest)\n",
+      "new": "    assert not os.environ.get(\"SINGLE_TARGET_DIR\") or digest.startswith(EXPECT[which]), (which, digest)  # paired gate: current-slot pin relaxed; SINGLE_TARGET_DIR comparison-file pin and HIST_EXPECT remain asserted\n",
+      "reason": "Wesley round15-5ae4be8 SINGLE loader pins the review-time current S0/S1 SHA-256 prefixes; relaxed only when SINGLE_TARGET_DIR is unset. Its comparison-file pin and HIST_EXPECT remain asserted."
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round16-9130718/single/base7.py",
+      "old": "    assert digest.startswith(EXPECT[which]), (which, digest)\n",
+      "new": "    assert not os.environ.get(\"SINGLE_TARGET_DIR\") or digest.startswith(EXPECT[which]), (which, digest)  # paired gate: current-slot pin relaxed; SINGLE_TARGET_DIR comparison-file pin and HIST_EXPECT remain asserted\n",
+      "reason": "Wesley round16-9130718 SINGLE loader pins the review-time current S0/S1 SHA-256 prefixes; relaxed only when SINGLE_TARGET_DIR is unset. Its comparison-file pin and HIST_EXPECT remain asserted."
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/base7.py",
+      "old": "    assert digest.startswith(EXPECT[which]), (which, digest)\n",
+      "new": "    assert not os.environ.get(\"SINGLE_TARGET_DIR\") or digest.startswith(EXPECT[which]), (which, digest)  # paired gate: current-slot pin relaxed; SINGLE_TARGET_DIR comparison-file pin and HIST_EXPECT remain asserted\n",
+      "reason": "Wesley round17-7a65782 SINGLE loader pins the review-time current S0/S1 SHA-256 prefixes; relaxed only when SINGLE_TARGET_DIR is unset. Its comparison-file pin and HIST_EXPECT remain asserted."
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round18-4ff492d/single/base7.py",
+      "old": "    assert digest.startswith(EXPECT[which]), (which, digest)\n",
+      "new": "    assert not os.environ.get(\"SINGLE_TARGET_DIR\") or digest.startswith(EXPECT[which]), (which, digest)  # paired gate: current-slot pin relaxed; SINGLE_TARGET_DIR comparison-file pin and HIST_EXPECT remain asserted\n",
+      "reason": "Wesley round18-4ff492d SINGLE loader pins the review-time current S0/S1 SHA-256 prefixes; relaxed only when SINGLE_TARGET_DIR is unset. Its comparison-file pin and HIST_EXPECT remain asserted."
+    },
+    {
+      "path": "notes/review-evidence/kevin-probes/r14-5963aa9/review-single/probes/r14lib.py",
+      "old": "assert A[\"S0\"].IMPLEMENTATION_ID.endswith(\"v17\") and A[\"S1\"].IMPLEMENTATION_ID.endswith(\"v15\")\n",
+      "new": "pass  # paired gate: R14 review-time current-slot identity pin (v17/v15) relaxed; the S0old/S1old pin below remains asserted\n",
+      "reason": "Kevin R14 SINGLE loader pins the current S0/S1 slots (lib13 -> miners/) to v17/v15. The S0old/S1old v16/v14 pin and lib13's 4ff492d object hashes remain asserted."
+    },
+    {
+      "path": "notes/review-evidence/wesley-round4-2026-12-03/multi-probes.py",
+      "old": "assert hashlib.sha256(ARTIFACT.read_bytes()).hexdigest() == REVIEWED_SHA256\n",
+      "new": "pass  # paired gate: round-4 reviewed current-artifact SHA-256 pin relaxed; the source == artifact check below remains asserted\n",
+      "reason": "Wesley round-4 MULTI probe pins the then-current miners/02 artifact SHA-256; its cases measure the current slot ('round4_multi_current'). Source/artifact equality remains asserted; its archive result write stays quarantine-blocked."
+    },
+    {
+      "path": "notes/review-evidence/wesley-round4-2026-12-03/stockout-probes.py",
+      "old": "            raise ValueError(\"Historical review probe requires the reviewed artifact; save later-version evidence separately\")\n",
+      "new": "            pass  # paired gate: reviewed current-artifact guard relaxed; later-version evidence is saved only in the paired run records (archive write stays quarantine-blocked)\n",
+      "reason": "Wesley round-4 stockout probe refuses non-reviewed current miners/ artifacts so later evidence is not saved over the archive; the paired quarantine already blocks that write and records evidence separately. Scenario measurement unchanged."
+    }
+  ],
+  "not_relaxed": [
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/replay.py",
+      "reason": "Reviewed-artifact reproduction harness: asserts SOURCE == EXPECTED == ARTIFACT to byte-reproduce and diff the 18 published round-4 single outputs; it spawns subprocesses and writes into the archive folder (both quarantine-blocked). Relaxing would change what it measures; its 18 probes are separate inventoried drivers."
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/multi/runner.py",
+      "reason": "Reviewed-artifact reproduction harness for the 11 round-4 MULTI probes (REVIEWED_SHA in main and each worker); spawns workers and writes raw/diff/results into the archive (quarantine-blocked). Relaxing would change what it measures; the probes are separate inventoried drivers."
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round11-bc55fe9/single/v6/base7.py",
+      "reason": "Old-slot pin: MINER is a local v6/miner copy of round-10 agents (not archived); no inventoried driver uses it."
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+ "elapsed_seconds": 10.404,
+ "integrity": {
+  "per_source": {
+   "control": {
+    "implementations/mixed_adaptive/agent.py": true,
+    "implementations/mixed_adaptive/alternate.py": true,
+    "implementations/multi_optimizer/agent.py": true,
+    "implementations/multi_optimizer/alternate.py": true,
+    "implementations/single_precision/agent.py": true,
+    "implementations/single_precision/alternate.py": true
+   },
+   "current": {
+    "implementations/mixed_adaptive/agent.py": true,
+    "implementations/mixed_adaptive/alternate.py": true,
+    "implementations/multi_optimizer/agent.py": true,
+    "implementations/multi_optimizer/alternate.py": true,
+    "implementations/single_precision/agent.py": true,
+    "implementations/single_precision/alternate.py": true
+   }
+  },
+  "sources_stable": true,
+  "tests_digest_after": {
+   "control": {
+    "files": 121,
+    "sha256": "e9fd32337c51c8a82637d44de5bd08a93dfc5acf893d239239b9fee58aba0626"
+   },
+   "current": {
+    "files": 121,
+    "sha256": "e9fd32337c51c8a82637d44de5bd08a93dfc5acf893d239239b9fee58aba0626"
+   }
+  },
+  "tests_stable": true
+ },
+ "jobs": [
+  {
+   "command": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "pytest_paired_trace",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/tmp/claude-1000/s/299790369037/scratchpad/paired-sensitivity-5963aa9-1796576067/tmp/control/shard-0",
+    "tests/test_six_candidate_r14_single_acceptance.py"
+   ],
+   "elapsed_seconds": 8.03,
+   "kind": "pytest",
+   "label": "shard-0",
+   "paths": [
+    "tests/test_six_candidate_r14_single_acceptance.py"
+   ],
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "pytest_paired_trace",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/tmp/claude-1000/s/299790369037/scratchpad/paired-sensitivity-5963aa9-1796576067/tmp/current/shard-0",
+    "tests/test_six_candidate_r14_single_acceptance.py"
+   ],
+   "elapsed_seconds": 8.38,
+   "kind": "pytest",
+   "label": "shard-0",
+   "paths": [
+    "tests/test_six_candidate_r14_single_acceptance.py"
+   ],
+   "returncode": 1,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "single-kevin-r15_buytool",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r15-remediation/paired/sensitivity-5963aa9/control/single-kevin-r15_buytool.json"
+   ],
+   "elapsed_seconds": 3.372,
+   "kind": "replay",
+   "label": "single-kevin-r15_buytool",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "single-kevin-r15_buytool",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r15-remediation/paired/sensitivity-5963aa9/current/single-kevin-r15_buytool.json"
+   ],
+   "elapsed_seconds": 3.475,
+   "kind": "replay",
+   "label": "single-kevin-r15_buytool",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "single-kevin-r15_multiunit_regr",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r15-remediation/paired/sensitivity-5963aa9/control/single-kevin-r15_multiunit_regr.json"
+   ],
+   "elapsed_seconds": 2.022,
+   "kind": "replay",
+   "label": "single-kevin-r15_multiunit_regr",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "single-kevin-r15_multiunit_regr",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r15-remediation/paired/sensitivity-5963aa9/current/single-kevin-r15_multiunit_regr.json"
+   ],
+   "elapsed_seconds": 1.22,
+   "kind": "replay",
+   "label": "single-kevin-r15_multiunit_regr",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  }
+ ]
+}
