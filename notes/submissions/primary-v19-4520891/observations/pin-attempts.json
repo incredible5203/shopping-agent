@@ -1,0 +1,52 @@
+{
+  "recorded_at": "2026-12-06T18:57:36.289123+00:00",
+  "source": "CLI outputs observed directly in the assistant tool session",
+  "authorization": "User requested pinning the already submitted primary versions for competition entry.",
+  "initial_sandbox_attempt": {
+    "hotkey": "hot1",
+    "exit_code": 1,
+    "error": "httpx.ConnectError: [Errno -3] Temporary failure in name resolution",
+    "http_response_received": false
+  },
+  "network_enabled_attempts": [
+    {
+      "wallet": "ridge",
+      "hotkey": "hot1",
+      "agent_name": "free",
+      "agent_version_id": "06b15a8d-a3e6-7b9b-8000-30a38726712f",
+      "command": ".venv-oro-cli/bin/oro pin --wallet-name ridge --wallet-hotkey hot1 --agent-version-id 06b15a8d-a3e6-7b9b-8000-30a38726712f --base-url https://api.oroagents.com",
+      "exit_code": 1,
+      "reported_http_status": 400,
+      "cli_error": "Cannot pin: below_threshold",
+      "pin_success": false,
+      "exact_attempt_timestamp_recorded": false
+    },
+    {
+      "wallet": "ridge",
+      "hotkey": "hot2",
+      "agent_name": "win",
+      "agent_version_id": "06b15a8f-5d86-7c97-8000-1191fc298807",
+      "command": ".venv-oro-cli/bin/oro pin --wallet-name ridge --wallet-hotkey hot2 --agent-version-id 06b15a8f-5d86-7c97-8000-1191fc298807 --base-url https://api.oroagents.com",
+      "exit_code": 1,
+      "reported_http_status": 400,
+      "cli_error": "Cannot pin: below_threshold",
+      "pin_success": false,
+      "exact_attempt_timestamp_recorded": false
+    },
+    {
+      "wallet": "ridge",
+      "hotkey": "hot3",
+      "agent_name": "mind",
+      "agent_version_id": "06b15a90-6e9f-76a1-8000-a4a644aeddb0",
+      "command": ".venv-oro-cli/bin/oro pin --wallet-name ridge --wallet-hotkey hot3 --agent-version-id 06b15a90-6e9f-76a1-8000-a4a644aeddb0 --base-url https://api.oroagents.com",
+      "exit_code": 1,
+      "reported_http_status": 400,
+      "cli_error": "Cannot pin: below_threshold",
+      "pin_success": false,
+      "exact_attempt_timestamp_recorded": false
+    }
+  ],
+  "successful_pins": 0,
+  "unpin_or_submission_attempted": false,
+  "root_cause_of_zero_scores": "unresolved; no episode, inference or runtime traces inspected"
+}

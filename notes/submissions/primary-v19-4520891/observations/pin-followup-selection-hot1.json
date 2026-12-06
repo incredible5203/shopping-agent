@@ -1,0 +1,37 @@
+{
+  "observed_at": "2026-12-06T18:56:33.076492+00:00",
+  "wallet": "ridge",
+  "hotkey": "hot1",
+  "method": "GET",
+  "path": "/v1/miner/agents",
+  "http_status": 200,
+  "response": {
+    "agents": [
+      {
+        "agent_id": "1226a174-c97c-44fe-ba05-017907f8d082",
+        "miner_hotkey": "5DyK2Je5or1kAKiVbhGeZEHGy2mQqNEhtChZiGPADz2niyPS",
+        "agent_name": "free",
+        "created_at": "2026-12-06T18:26:34.386321",
+        "latest_version": {
+          "eliminated_at": null,
+          "eliminated_in_race_number": null,
+          "agent_version_id": "06b15a8d-a3e6-7b9b-8000-30a38726712f",
+          "version_number": 1,
+          "submitted_at": "2026-12-06T18:26:34.389565",
+          "state": "ELIGIBLE",
+          "final_score": 0.0,
+          "is_selected_for_race": false,
+          "selection_fallback_reason": null,
+          "is_pinnable": false,
+          "pin_disabled_reason": "below_threshold"
+        }
+      }
+    ],
+    "can_submit": false,
+    "next_allowed_at": "2026-12-07T12:26:30Z",
+    "racing_agent_version_id": null,
+    "racing_agent_id": null,
+    "selected_agent_version_id": null,
+    "selected_agent_id": null
+  }
+}
