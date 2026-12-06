@@ -1,0 +1,12 @@
+string_stock           new orders=['h2-b'] steps=12 msgs=2 diag=['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible']
+string_stock           old orders=['h1-r'] steps=8 msgs=1 diag=[]  <-- WRONG ORDER
+sold_out_event         new orders=['h2-b'] steps=12 msgs=2 diag=['selected exact SKU needs current stock and price after cart mutation', 'selected exact SKU needs current stock and price after cart mutation']
+sold_out_event         old orders=['h2-b'] steps=12 msgs=2 diag=['selected exact SKU needs current stock and price after cart mutation', 'selected exact SKU needs current stock and price after cart mutation']
+available_false_event  new orders=['h2-b'] steps=13 msgs=2 diag=['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible']
+available_false_event  old orders=['h1-r'] steps=8 msgs=1 diag=[]  <-- WRONG ORDER
+price_update_event     new orders=['h2-b'] steps=13 msgs=2 diag=['exact payable violates a retained strict or conditional money bound', 'exact payable violates a retained strict or conditional money bound']
+price_update_event     old orders=['h2-b'] steps=13 msgs=2 diag=['exact payable violates a retained strict or conditional money bound', 'exact payable violates a retained strict or conditional money bound']
+events_list            new orders=['h2-b'] steps=13 msgs=2 diag=['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible']
+events_list            old orders=['h1-r'] steps=8 msgs=1 diag=[]  <-- WRONG ORDER
+top_level_event        new orders=['h2-b'] steps=13 msgs=2 diag=['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible']
+top_level_event        old orders=['h1-r'] steps=8 msgs=1 diag=[]  <-- WRONG ORDER

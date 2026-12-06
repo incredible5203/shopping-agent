@@ -1,0 +1,40 @@
+##### normal
+  max_steps= 6  old:none/2 [reserve x8]   new:h1-r/6
+  max_steps= 7  old:none/2 [reserve x8]   new:h1-r/7
+  max_steps= 8  old:none/3 [reserve x8]   new:h1-r/7
+  max_steps= 9  old:h1-r/7   new:h1-r/7
+  max_steps=10  old:h1-r/7   new:h1-r/7
+  max_steps=11  old:h1-r/7   new:h1-r/7
+  max_steps=12  old:h1-r/7   new:h1-r/7
+##### stockout-visible
+  max_steps= 6  old:none/2 [reserve x8]   new:none/6
+  max_steps= 7  old:none/2 [reserve x8]   new:none/7
+  max_steps= 8  old:none/3 [reserve x8]   new:none/8
+  max_steps= 9  old:none/9   new:none/9
+  max_steps=10  old:h2-b/10   new:h2-b/10
+  max_steps=11  old:h2-b/10   new:h2-b/10
+  max_steps=12  old:h2-b/10   new:h2-b/10
+##### stockout-late
+  max_steps= 6  old:none/5 [reserve x8]   new:none/5 [reserve x8]
+  max_steps= 7  old:none/5 [reserve x8]   new:none/5 [reserve x8]
+  max_steps= 8  old:none/5 [reserve x8]   new:none/5 [reserve x8]
+  max_steps= 9  old:none/5 [reserve x8]   new:none/5 [reserve x8]
+  max_steps=10  old:none/6 [reserve x8]   new:none/6 [reserve x8]
+  max_steps=11  old:none/7 [reserve x8]   new:h2-b/11
+  max_steps=12  old:none/7 [reserve x8]   new:h2-b/11
+##### price-rise-at-add
+  max_steps= 6  old:none/2 [reserve x8]   new:none/5 [reserve x8]
+  max_steps= 7  old:none/2 [reserve x8]   new:none/6 [reserve x8]
+  max_steps= 8  old:none/3 [reserve x8]   new:none/8
+  max_steps= 9  old:none/9   new:none/9
+  max_steps=10  old:h2-b/10   new:h2-b/10
+  max_steps=11  old:h2-b/10   new:h2-b/10
+  max_steps=12  old:h2-b/10   new:h2-b/10
+##### stockout+trigger
+  max_steps= 6  old:none/2 [reserve x8]   new:none/6
+  max_steps= 7  old:none/2 [reserve x8]   new:none/7
+  max_steps= 8  old:none/3 [reserve x8]   new:none/8
+  max_steps= 9  old:none/9   new:none/9
+  max_steps=10  old:none/9   new:h2-b/10
+  max_steps=11  old:none/9   new:h2-b/10
+  max_steps=12  old:none/9   new:h2-b/10

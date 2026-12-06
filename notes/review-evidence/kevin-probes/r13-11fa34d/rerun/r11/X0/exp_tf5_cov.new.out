@@ -1,0 +1,8 @@
+search query='gaming monitor' TF5 complete_flag_injected=0 -> UNFINISHED  env_steps=15 calls=['search', 'view', 'view', 'view', 'message', 'message', 'message', 'add_to_cart', 'inspect_stock', 'message', 'inspect_stock', 'message', 'inspect_stock', 'message', 'inspect_stock']
+                                  last guard feedback: ['Action withheld locally without a step: an optimum needs scoped observed inventory coverage'] | episode: ['unresolved']
+search query='gaming monitor' TF5 complete_flag_injected=1 -> UNFINISHED  env_steps=15 calls=['search', 'view', 'view', 'view', 'message', 'message', 'message', 'add_to_cart', 'inspect_stock', 'message', 'inspect_stock', 'message', 'inspect_stock', 'message', 'inspect_stock']
+                                  last guard feedback: ['Action withheld locally without a step: an optimum needs scoped observed inventory coverage'] | episode: ['unresolved']
+search query=''               TF5 complete_flag_injected=0 -> UNFINISHED  env_steps=15 calls=['search', 'view', 'view', 'view', 'message', 'message', 'message', 'add_to_cart', 'inspect_stock', 'message', 'inspect_stock', 'message', 'inspect_stock', 'message', 'inspect_stock']
+                                  last guard feedback: ['Action withheld locally without a step: an optimum needs scoped observed inventory coverage'] | episode: ['unresolved']
+search query=''               TF5 complete_flag_injected=1 -> BUY m3-a  env_steps=10 calls=['search', 'view', 'view', 'view', 'message', 'message', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order']
+                                  last guard feedback: [] | episode: ['finished']

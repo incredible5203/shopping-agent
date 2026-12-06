@@ -1,0 +1,12 @@
+== "I need red BL22B headphones, in stock. I can't spend more than 459 PHP."
+   finished=True orders=['s-red'] steps=9 compile_calls=1 blocked=[]
+   messages: []
+== 'I need red BL22B headphones, in stock. Max 459 PHP.'
+   finished=False orders=[] steps=1 compile_calls=2 blocked=['monetary source is still unresolved']
+   messages: ['Please clarify the exact monetary requirement "Max 459 PHP": state its direction and compl']
+== 'I need red BL22B headphones, in stock, with a 459 PHP budget.'
+   finished=True orders=['s-red'] steps=10 compile_calls=2 blocked=[]
+   messages: ['Please clarify the exact monetary requirement "a 459 PHP budget": state its direction and ']
+== 'I need red BL22B headphones at or below 459 PHP, in stock.'
+   finished=True orders=['s-red'] steps=9 compile_calls=1 blocked=[]
+   messages: []

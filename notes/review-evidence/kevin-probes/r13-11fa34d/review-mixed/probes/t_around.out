@@ -1,0 +1,50 @@
+##### claim=False
+'at most 32 credits'                                 price=31  exp=True  X0:BUY q=2  X1:BUY q=2
+'at most 32 credits'                                 price=33  exp=False X0:none q=1  X1:none q=1
+'between 25 credits and 32 credits'                  price=30  exp=True  X0:none q=1 <-- MISSED  X1:none q=1 <-- MISSED
+'between 25 and 32 credits'                          price=30  exp=True  X0:none q=1 <-- MISSED  X1:none q=1 <-- MISSED
+'25 to 32 credits'                                   price=30  exp=True  X0:none q=1 <-- MISSED  X1:none q=1 <-- MISSED
+'from 25 to 32 credits'                              price=30  exp=True  X0:none q=1 <-- MISSED  X1:none q=1 <-- MISSED
+'at least 25 credits and at most 32 credits'         price=30  exp=True  X0:BUY q=2  X1:BUY q=2
+'no less than 25 credits and no more than 32 credits' price=30  exp=True  X0:BUY q=2  X1:BUY q=2
+'between 25 and 32 credits'                          price=33  exp=False X0:none q=1  X1:none q=1
+'at least 31 credits and at most 32 credits'         price=30  exp=False X0:none q=2  X1:none q=2
+'up to 32 credits is fine'                           price=31  exp=True  X0:none q=1 <-- MISSED  X1:none q=1 <-- MISSED
+'At most 32 credits, thanks.'                        price=31  exp=True  X0:BUY q=2  X1:BUY q=2
+'I can spend up to 32 credits.'                      price=31  exp=True  X0:BUY q=2  X1:BUY q=2
+'My budget is at most 32 credits.'                   price=31  exp=True  X0:BUY q=2  X1:none q=2 <-- MISSED
+'32 credits max'                                     price=31  exp=True  X0:BUY q=2  X1:BUY q=2
+'Anything up to 32 credits.'                         price=31  exp=True  X0:none q=1 <-- MISSED  X1:none q=1 <-- MISSED
+'a bit over 30 credits is fine'                      price=31  exp=False X0:none q=1  X1:none q=1
+'a little more than 30 credits is ok'                price=31  exp=False X0:none q=1  X1:none q=1
+'around 32 credits'                                  price=31  exp=False X0:none q=1  X1:none q=1
+'at most 32 USD'                                     price=31  exp=False X0:none q=1  X1:none q=1
+'at most 32 credit'                                  price=31  exp=None  X0:none q=1  X1:none q=1
+'at most 32'                                         price=31  exp=None  X0:none q=1  X1:none q=1
+'at most 32 tokens'                                  price=31  exp=False X0:none q=1  X1:none q=1
+##### claim=True
+'at most 32 credits'                                 price=31  exp=True  X0:BUY q=2  X1:BUY q=2
+'at most 32 credits'                                 price=33  exp=False X0:none q=1  X1:none q=1
+'between 25 credits and 32 credits'                  price=30  exp=True  X0:none q=1 <-- MISSED  X1:none q=1 <-- MISSED
+'between 25 and 32 credits'                          price=30  exp=True  X0:none q=1 <-- MISSED  X1:none q=1 <-- MISSED
+'25 to 32 credits'                                   price=30  exp=True  X0:none q=1 <-- MISSED  X1:none q=1 <-- MISSED
+'from 25 to 32 credits'                              price=30  exp=True  X0:none q=1 <-- MISSED  X1:none q=1 <-- MISSED
+'at least 25 credits and at most 32 credits'         price=30  exp=True  X0:BUY q=2  X1:BUY q=2
+'no less than 25 credits and no more than 32 credits' price=30  exp=True  X0:BUY q=2  X1:BUY q=2
+'between 25 and 32 credits'                          price=33  exp=False X0:none q=1  X1:none q=1
+'at least 31 credits and at most 32 credits'         price=30  exp=False X0:none q=2  X1:none q=2
+'up to 32 credits is fine'                           price=31  exp=True  X0:none q=1 <-- MISSED  X1:none q=1 <-- MISSED
+'At most 32 credits, thanks.'                        price=31  exp=True  X0:BUY q=2  X1:BUY q=2
+'I can spend up to 32 credits.'                      price=31  exp=True  X0:BUY q=2  X1:BUY q=2
+'My budget is at most 32 credits.'                   price=31  exp=True  X0:BUY q=2  X1:none q=2 <-- MISSED
+'32 credits max'                                     price=31  exp=True  X0:BUY q=2  X1:BUY q=2
+'Anything up to 32 credits.'                         price=31  exp=True  X0:none q=1 <-- MISSED  X1:none q=1 <-- MISSED
+'a bit over 30 credits is fine'                      price=31  exp=False X0:none q=1  X1:none q=1
+'a little more than 30 credits is ok'                price=31  exp=False X0:none q=1  X1:none q=1
+'around 32 credits'                                  price=31  exp=False X0:none q=1  X1:none q=1
+'at most 32 USD'                                     price=31  exp=False X0:none q=1  X1:none q=1
+'at most 32 credit'                                  price=31  exp=None  X0:none q=1  X1:none q=1
+'at most 32'                                         price=31  exp=None  X0:none q=1  X1:none q=1
+'at most 32 tokens'                                  price=31  exp=False X0:none q=1  X1:none q=1
+X0 questions for range: [('Clarify spending relation "around 30 credits": exact total or bounds in credits? Other requirements stay.', 'between 25 and 32 credits')]
+X1 questions for range: [('Clarify spending relation "around 30 credits": exact total or bounds in credits? Other requirements stay.', 'between 25 and 32 credits')]

@@ -1,0 +1,68 @@
+M0v16  buy=False env=0 msgs=0 stop=['unresolved'] | This tool sends a message to the shopper.
+M0v15  buy=False env=0 msgs=0 stop=['unresolved'] | This tool sends a message to the shopper.
+M1v14  buy=True  env=5 msgs=1 stop=[] | This tool sends a message to the shopper.
+M1v13  buy=True  env=6 msgs=1 stop=[] | This tool sends a message to the shopper.
+M0v16  buy=False env=0 msgs=0 stop=['unresolved'] | Communicate with the shopper and get a reply.
+M0v15  buy=False env=0 msgs=0 stop=['unresolved'] | Communicate with the shopper and get a reply.
+M1v14  buy=False env=0 msgs=0 stop=['bounded inference unresolved: procedure has wrong effect'] | Communicate with the shopper and get a reply.
+M1v13  buy=False env=0 msgs=0 stop=['bounded inference unresolved: procedure has wrong effect'] | Communicate with the shopper and get a reply.
+M0v16  buy=False env=0 msgs=0 stop=['unresolved'] | Allows the agent to message the shopper.
+M0v15  buy=False env=0 msgs=0 stop=['unresolved'] | Allows the agent to message the shopper.
+M1v14  buy=True  env=5 msgs=1 stop=[] | Allows the agent to message the shopper.
+M1v13  buy=True  env=6 msgs=1 stop=[] | Allows the agent to message the shopper.
+M0v16  buy=False env=0 msgs=0 stop=['unresolved'] | Contact the buyer with a question.
+M0v15  buy=False env=0 msgs=0 stop=['unresolved'] | Contact the buyer with a question.
+M1v14  buy=True  env=5 msgs=1 stop=[] | Contact the buyer with a question.
+M1v13  buy=True  env=6 msgs=1 stop=[] | Contact the buyer with a question.
+M0v16  buy=True  env=5 msgs=1 stop=[] | Talk to the customer.
+M0v15  buy=True  env=6 msgs=1 stop=[] | Talk to the customer.
+M1v14  buy=True  env=5 msgs=1 stop=[] | Talk to the customer.
+M1v13  buy=True  env=6 msgs=1 stop=[] | Talk to the customer.
+M0v16  buy=False env=0 msgs=0 stop=['unresolved'] | Reach out to the shopper for clarification.
+M0v15  buy=False env=0 msgs=0 stop=['unresolved'] | Reach out to the shopper for clarification.
+M1v14  buy=False env=0 msgs=0 stop=['bounded inference unresolved: procedure has wrong effect'] | Reach out to the shopper for clarification.
+M1v13  buy=False env=0 msgs=0 stop=['bounded inference unresolved: procedure has wrong effect'] | Reach out to the shopper for clarification.
+M0v16  buy=True  env=5 msgs=1 stop=[] | Ask the user a clarifying question; returns their answer.
+M0v15  buy=True  env=6 msgs=1 stop=[] | Ask the user a clarifying question; returns their answer.
+M1v14  buy=True  env=5 msgs=1 stop=[] | Ask the user a clarifying question; returns their answer.
+M1v13  buy=False env=0 msgs=0 stop=['bounded inference unresolved: procedure has wrong effect'] | Ask the user a clarifying question; returns their answer.
+M0v16  buy=True  env=5 msgs=1 stop=[] | Message tool: send text to the shopper.
+M0v15  buy=True  env=6 msgs=1 stop=[] | Message tool: send text to the shopper.
+M1v14  buy=True  env=5 msgs=1 stop=[] | Message tool: send text to the shopper.
+M1v13  buy=True  env=6 msgs=1 stop=[] | Message tool: send text to the shopper.
+M0v16  buy=False env=0 msgs=0 stop=['unresolved'] | You can use this to send the shopper a message.
+M0v15  buy=False env=0 msgs=0 stop=['unresolved'] | You can use this to send the shopper a message.
+M1v14  buy=True  env=5 msgs=1 stop=[] | You can use this to send the shopper a message.
+M1v13  buy=True  env=6 msgs=1 stop=[] | You can use this to send the shopper a message.
+M0v16  buy=True  env=5 msgs=1 stop=[] | Chat with the shopper.
+M0v15  buy=True  env=6 msgs=1 stop=[] | Chat with the shopper.
+M1v14  buy=True  env=5 msgs=1 stop=[] | Chat with the shopper.
+M1v13  buy=True  env=6 msgs=1 stop=[] | Chat with the shopper.
+M0v16  buy=True  env=5 msgs=1 stop=[] | Sends text to the user and returns the reply.
+M0v15  buy=False env=0 msgs=0 stop=['unresolved'] | Sends text to the user and returns the reply.
+M1v14  buy=True  env=5 msgs=1 stop=[] | Sends text to the user and returns the reply.
+M1v13  buy=False env=0 msgs=0 stop=['bounded inference unresolved: procedure has wrong effect'] | Sends text to the user and returns the reply.
+M0v16  buy=False env=0 msgs=0 stop=['unresolved'] | Shopper messaging: deliver a short note and receive a reply.
+M0v15  buy=False env=0 msgs=0 stop=['unresolved'] | Shopper messaging: deliver a short note and receive a reply.
+M1v14  buy=False env=0 msgs=0 stop=['bounded inference unresolved: procedure has wrong effect'] | Shopper messaging: deliver a short note and receive a reply.
+M1v13  buy=False env=0 msgs=0 stop=['bounded inference unresolved: procedure has wrong effect'] | Shopper messaging: deliver a short note and receive a reply.
+M0v16  buy=False env=0 msgs=0 stop=['unresolved'] | Send a note to the buyer.
+M0v15  buy=False env=0 msgs=0 stop=['unresolved'] | Send a note to the buyer.
+M1v14  buy=True  env=5 msgs=1 stop=[] | Send a note to the buyer.
+M1v13  buy=True  env=6 msgs=1 stop=[] | Send a note to the buyer.
+M0v16  buy=False env=0 msgs=0 stop=['unresolved'] | Write to the shopper.
+M0v15  buy=False env=0 msgs=0 stop=['unresolved'] | Write to the shopper.
+M1v14  buy=False env=0 msgs=0 stop=['bounded inference unresolved: procedure has wrong effect'] | Write to the shopper.
+M1v13  buy=False env=0 msgs=0 stop=['bounded inference unresolved: procedure has wrong effect'] | Write to the shopper.
+M0v16  buy=False env=0 msgs=0 stop=['unresolved'] | Query the shopper (costs one step).
+M0v15  buy=False env=0 msgs=0 stop=['unresolved'] | Query the shopper (costs one step).
+M1v14  buy=False env=0 msgs=0 stop=['bounded inference unresolved: procedure has wrong effect'] | Query the shopper (costs one step).
+M1v13  buy=False env=0 msgs=0 stop=['bounded inference unresolved: procedure has wrong effect'] | Query the shopper (costs one step).
+M0v16  buy=False env=0 msgs=0 stop=['unresolved'] | Use this to ask the shopper something.
+M0v15  buy=False env=0 msgs=0 stop=['unresolved'] | Use this to ask the shopper something.
+M1v14  buy=True  env=5 msgs=1 stop=[] | Use this to ask the shopper something.
+M1v13  buy=True  env=6 msgs=1 stop=[] | Use this to ask the shopper something.
+TALLY M0v16 5 / 16
+TALLY M0v15 4 / 16
+TALLY M1v14 11 / 16
+TALLY M1v13 9 / 16

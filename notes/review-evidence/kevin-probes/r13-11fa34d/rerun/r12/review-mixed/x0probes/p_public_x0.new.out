@@ -1,0 +1,28 @@
+mode=normal          real_search=1 sent_only=0 -> BUY h1-r; env_steps=9 planner_calls=7 actor_calls=2 max_planner_request_bytes=55591 episode=[('finished', 9)]
+  calls: [('search', ''), ('view', 'h1'), ('view', 'h2'), ('view', 'h3'), ('message', 'Is BL22B headphones red (h1, SKU h1-r) i'), ('message', 'Is BL22B headphones beige (h2, SKU h2-b)'), ('message', 'Is QX9 headphones red (h3, SKU h3-r) its'), ('add_to_cart', 'h1'), ('place_test_order', 'h1')]
+     last guard feedback: []
+    msg> Is BL22B headphones red (h1, SKU h1-r) itself your requested headphones? Yes/no.
+    msg> Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no.
+    msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+mode=stockout        real_search=1 sent_only=0 -> UNFINISHED; env_steps=12 planner_calls=14 actor_calls=10 max_planner_request_bytes=56698 episode=[('unresolved', 12)]
+  calls: [('search', ''), ('view', 'h1'), ('view', 'h2'), ('view', 'h3'), ('message', 'Is BL22B headphones red (h1, SKU h1-r) i'), ('message', 'Is BL22B headphones beige (h2, SKU h2-b)'), ('message', 'Is QX9 headphones red (h3, SKU h3-r) its'), ('add_to_cart', 'h1'), ('remove_from_cart', 'h1'), ('add_to_cart', 'h2'), ('message', 'For the requested item, do you have a re'), ('message', 'For the requested item, do you have a re')]
+     last guard feedback: ['Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}', 'Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}', 'Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}']
+    msg> Is BL22B headphones red (h1, SKU h1-r) itself your requested headphones? Yes/no.
+    msg> Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no.
+    msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+    msg> For the requested item, do you have a requirement for model? Please give the value or limit, or say you have no preference.
+    msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.
+mode=normal          real_search=0 sent_only=1 -> UNFINISHED; env_steps=10 planner_calls=9 actor_calls=14 max_planner_request_bytes=53649 episode=[('unresolved', 10)]
+  calls: [('search', ''), ('view', 'h1'), ('view', 'h2'), ('view', 'h3'), ('message', 'Is BL22B headphones red (h1, SKU h1-r) i'), ('search', ''), ('message', 'Is BL22B headphones beige (h2, SKU h2-b)'), ('search', ''), ('message', 'Is QX9 headphones red (h3, SKU h3-r) its'), ('message', 'For the requested item, do you have a re')]
+     last guard feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+    msg> Is BL22B headphones red (h1, SKU h1-r) itself your requested headphones? Yes/no.
+    msg> Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no.
+    msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+    msg> For the requested item, do you have a requirement for model? Please give the value or limit, or say you have no preference.
+mode=stockout        real_search=1 sent_only=1 -> UNFINISHED; env_steps=10 planner_calls=9 actor_calls=14 max_planner_request_bytes=53494 episode=[('unresolved', 10)]
+  calls: [('search', ''), ('view', 'h1'), ('view', 'h2'), ('view', 'h3'), ('message', 'Is BL22B headphones red (h1, SKU h1-r) i'), ('search', ''), ('message', 'Is BL22B headphones beige (h2, SKU h2-b)'), ('search', ''), ('message', 'Is QX9 headphones red (h3, SKU h3-r) its'), ('message', 'For the requested item, do you have a re')]
+     last guard feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+    msg> Is BL22B headphones red (h1, SKU h1-r) itself your requested headphones? Yes/no.
+    msg> Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no.
+    msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+    msg> For the requested item, do you have a requirement for model? Please give the value or limit, or say you have no preference.

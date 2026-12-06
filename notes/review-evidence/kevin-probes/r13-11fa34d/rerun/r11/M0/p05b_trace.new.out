@@ -1,0 +1,14 @@
+== Yes, green one. -> buys [{'product_id': 'a', 'quantity': 1}]
+   Q: May I buy 1 x Widget A (ID a); final payable 30 credits?
+   A: Yes, green one.
+   Q: Do you withdraw only these unresolved additional selection arguments ["green one"] from your reply "Yes, green one."? Other requirements stay. If required, state its property and value. This is a withdrawal question, not a meaning question or purchase permissi
+   A: Yes.
+   Q: May I buy 1 x Widget A (ID a); final payable 30 credits?
+   A: Yes.
+== Okay, buy the green version. -> buys [{'product_id': 'a', 'quantity': 1}]
+   Q: May I buy 1 x Widget A (ID a); final payable 30 credits?
+   A: Okay, buy the green version.
+   Q: Do you withdraw only these unresolved additional selection arguments ["buy the green version"] from your reply "Okay, buy the green version."? Other requirements stay. If required, state its property and value. This is a withdrawal question, not a meaning ques
+   A: Yes.
+   Q: May I buy 1 x Widget A (ID a); final payable 30 credits?
+   A: Yes.

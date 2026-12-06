@@ -1,0 +1,9 @@
+fenced=[]: outcome=BUY h1-r steps=9 inference_requests=12 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+   tail: [('obligation', 'staged_cart'), ('inference', 'success'), ('obligation', 'staged_refresh'), ('inference', 'success'), ('obligation', 'goal'), ('episode', 'finished')]
+   inference outcomes: {'success': 12}
+fenced=['anthropic/claude-haiku-5.5']: outcome=BUY h1-r steps=9 inference_requests=12 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+   tail: [('obligation', 'staged_cart'), ('inference', 'success'), ('obligation', 'staged_refresh'), ('inference', 'success'), ('obligation', 'goal'), ('episode', 'finished')]
+   inference outcomes: {'success': 12}
+fenced=['anthropic/claude-haiku-5.5', 'anthropic/claude-sonnet-5', 'openai/gpt-6-luna']: outcome=BUY h1-r steps=9 inference_requests=12 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+   tail: [('obligation', 'staged_cart'), ('inference', 'success'), ('obligation', 'staged_refresh'), ('inference', 'success'), ('obligation', 'goal'), ('episode', 'finished')]
+   inference outcomes: {'success': 12}

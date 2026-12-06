@@ -79,3 +79,25 @@ Before the review was written, the restored copies were checked byte for byte ag
 - `review-multi/fork_a/c4_lower_e2e.py`
 - `review-mixed/both/money_around.py`
 - `review-mixed/x1new/f_fresh2.py`
+
+## Round 13: `r13-11fa34d/`
+
+These probes back `miners/*/REVIEW_Kevin_six_candidates_r13.md`. The reviewed
+delivery is `11fa34d`: sources `0d380e1` plus `4ce084f`, final build `11fa34d`.
+
+- **`rerun/`**
+  - Every round-11 and round-12 script was run unchanged on `11fa34d`: 199 scripts, each from its own folder, with `r12-4ff492d/restore_old_agents.sh` applied.
+  - Outputs are in `rerun/r11/<slot>/` and `rerun/r12/<folder>/`, and `rerun_all.py` reproduces the run.
+  - The round-11 scripts still use always-"Yes." shoppers. The reviews rule on actual dialogues.
+- **`review-single/`, `review-multi/`, `review-mixed/`:** the new probes.
+  - Single scripts are in `review-single/probes/`, with outputs one level up.
+  - Mixed scripts and outputs are in `review-mixed/probes/`.
+  - Multi scripts sit next to their `.out`.
+  - Run each script from its own folder. `review-mixed/probes/t_tf6_red2.py` takes `x0` or `x1` as its argument.
+- **`restore_old_agents.sh`** recreates the seven earlier copies some probes compare against: v15/v13 from `4ff492d`, and M0 v14 from `7a65782`.
+
+Before the reviews were written, the restored copies were checked byte for byte. These probes were rerun from the repository copies, and each reproduced its saved output:
+
+- single: `t_money_cause`, `t_tf6_trigger`;
+- multi: `m1_money_fresh`, `d1_dimension_compile`, `tf6_trigger`;
+- mixed: `t_n3_dbg`, `t_tf6_red2 x0`, `t_dupmoney_x0`.

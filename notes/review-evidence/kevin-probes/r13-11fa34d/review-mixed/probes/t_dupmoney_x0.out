@@ -1,0 +1,26 @@
+new answer='At most 459 PHP.'                                new -> UNFINISHED steps=8 planner=11 episode=[('unresolved', 8)]
+      calls: ['message(Clarify spending relation "a)', 'message(Clarify spending relation "W)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones red (h1,)', 'add_to_cart(h1-r)', 'message(For the requested item, do y)']
+      last guard: ['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound', 'Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound', 'Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound']
+      msg> Clarify spending relation "Want BL22B headphones around 459 PHP": exact total or bounds in PHP? Other requirements stay.
+      msg> Is BL22B headphones red (h1, SKU h1-r) itself your requested headphones? Yes/no.
+      msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.
+      money qs: ['Clarify spending relation "around 459 PHP": exact total or bounds in PHP? Other ', 'Clarify spending relation "Want BL22B headphones around 459 PHP": exact total or'] all msgs: 4
+new answer='At most 470 PHP.'                                new -> UNFINISHED steps=8 planner=11 episode=[('unresolved', 8)]
+      calls: ['message(Clarify spending relation "a)', 'message(Clarify spending relation "W)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones red (h1,)', 'add_to_cart(h1-r)', 'message(For the requested item, do y)']
+      last guard: ['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound', 'Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound', 'Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound']
+      msg> Clarify spending relation "Want BL22B headphones around 459 PHP": exact total or bounds in PHP? Other requirements stay.
+      msg> Is BL22B headphones red (h1, SKU h1-r) itself your requested headphones? Yes/no.
+      msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.
+      money qs: ['Clarify spending relation "around 459 PHP": exact total or bounds in PHP? Other ', 'Clarify spending relation "Want BL22B headphones around 459 PHP": exact total or'] all msgs: 4
+old answer='At most 459 PHP.'                                old -> BUY h1-r steps=7 planner=6 episode=[('finished', 7)]
+      calls: ['message(Please clarify only the spen)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(For your requested headphone)', 'add_to_cart(h1-r)', 'place_test_order(h1-r)']
+      msg> Please clarify only the spending relation in "Want BL22B headphones around 459 PHP". State the exact required total or explicit lower/upper bound(s), each with the litera
+      msg> For your requested headphones with qualifiers {}, does the listing BL22B headphones red (h1, SKU h1-r) with observed attributes {"@title":"BL22B headphones red","conditio
+      money qs: ['Please clarify only the spending relation in "Want BL22B headphones around 459 P'] all msgs: 2
+old answer='At most 470 PHP.'                                old -> UNFINISHED steps=7 planner=10 episode=[('unresolved', 7)]
+      calls: ['message(Please clarify only the spen)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(For your requested headphone)', 'add_to_cart(h1-r)', 'message(For the requested item, do y)']
+      last guard: ['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound', 'Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound', 'Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound']
+      msg> Please clarify only the spending relation in "Want BL22B headphones around 459 PHP". State the exact required total or explicit lower/upper bound(s), each with the litera
+      msg> For your requested headphones with qualifiers {}, does the listing BL22B headphones red (h1, SKU h1-r) with observed attributes {"@title":"BL22B headphones red","conditio
+      msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.
+      money qs: ['Please clarify only the spending relation in "Want BL22B headphones around 459 P'] all msgs: 3
