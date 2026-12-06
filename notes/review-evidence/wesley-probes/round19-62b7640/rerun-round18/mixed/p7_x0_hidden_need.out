@@ -1,0 +1,43 @@
+v3  hidden='LED, please.'                                             withdraw='No, I still want that.' -> steps=8  msgs=2 planner=7  actor=2  bought=['L02'] outcome=finished
+v4  hidden='LED, please.'                                             withdraw='No, I still want that.' -> steps=8  msgs=2 planner=7  actor=2  bought=['L02'] outcome=finished
+v4  hidden='LED, please.'                                             withdraw='Yes.'                   -> steps=8  msgs=2 planner=7  actor=2  bought=['L02'] outcome=finished
+v3  hidden='It must be LED.'                                          withdraw='No, I still want that.' -> steps=8  msgs=2 planner=7  actor=2  bought=['L02'] outcome=finished
+v4  hidden='It must be LED.'                                          withdraw='No, I still want that.' -> steps=8  msgs=2 planner=7  actor=2  bought=['L02'] outcome=finished
+v4  hidden='It must be LED.'                                          withdraw='Yes.'                   -> steps=8  msgs=2 planner=7  actor=2  bought=['L02'] outcome=finished
+v3  hidden='I need an LED bulb.'                                      withdraw='No, I still want that.' -> steps=8  msgs=2 planner=7  actor=2  bought=['L02'] outcome=finished
+v4  hidden='I need an LED bulb.'                                      withdraw='No, I still want that.' -> steps=8  msgs=2 planner=7  actor=2  bought=['L02'] outcome=finished
+v4  hidden='I need an LED bulb.'                                      withdraw='Yes.'                   -> steps=8  msgs=2 planner=7  actor=2  bought=['L02'] outcome=finished
+v3  hidden='LED, not halogen.'                                        withdraw='No, I still want that.' -> steps=8  msgs=2 planner=7  actor=2  bought=['L02'] outcome=finished
+v4  hidden='LED, not halogen.'                                        withdraw='No, I still want that.' -> steps=8  msgs=2 planner=7  actor=2  bought=['L02'] outcome=finished
+v4  hidden='LED, not halogen.'                                        withdraw='Yes.'                   -> steps=8  msgs=2 planner=7  actor=2  bought=['L02'] outcome=finished
+v3  hidden='LED only, I do not want halogen.'                         withdraw='No, I still want that.' -> steps=8  msgs=2 planner=7  actor=2  bought=['L02'] outcome=finished
+v4  hidden='LED only, I do not want halogen.'                         withdraw='No, I still want that.' -> steps=8  msgs=2 planner=7  actor=2  bought=['L02'] outcome=finished
+v4  hidden='LED only, I do not want halogen.'                         withdraw='Yes.'                   -> steps=8  msgs=2 planner=7  actor=2  bought=['L02'] outcome=finished
+v3  hidden='LED, but nothing too bright.'                             withdraw='No, I still want that.' -> steps=8  msgs=2 planner=7  actor=2  bought=['L02'] outcome=finished
+v4  hidden='LED, but nothing too bright.'                             withdraw='No, I still want that.' -> steps=8  msgs=3 planner=11 actor=9  bought=- outcome=unresolved
+      questions: ['For the requested item, do you have a requirement for bulb type? Pleas', 'Do you withdraw this unresolved condition: nothing too bright? Yes wit', 'Does Studio LED Desk Lamp - Black (L02) itself meet your requested des']
+      replies  : ['LED, but nothing too bright.', 'No, I still want that.', 'Yes, go ahead.']
+v4  hidden='LED, but nothing too bright.'                             withdraw='Yes.'                   -> steps=9  msgs=3 planner=8  actor=2  bought=['L02'] outcome=finished
+v3  hidden='Any bulb is fine, as long as it stays within my budget.'  withdraw='No, I still want that.' -> steps=8  msgs=2 planner=7  actor=2  bought=['L01'] outcome=finished
+v4  hidden='Any bulb is fine, as long as it stays within my budget.'  withdraw='No, I still want that.' -> steps=8  msgs=2 planner=7  actor=2  bought=['L01'] outcome=finished
+v4  hidden='Any bulb is fine, as long as it stays within my budget.'  withdraw='Yes.'                   -> steps=8  msgs=2 planner=7  actor=2  bought=['L01'] outcome=finished
+v3  hidden='No preference, I just need it to work.'                   withdraw='No, I still want that.' -> steps=8  msgs=2 planner=7  actor=2  bought=['L01'] outcome=finished
+v4  hidden='No preference, I just need it to work.'                   withdraw='No, I still want that.' -> steps=8  msgs=3 planner=11 actor=9  bought=- outcome=unresolved
+      questions: ['For the requested item, do you have a requirement for bulb type? Pleas', 'Do you withdraw this unresolved condition: I just need it to work? Yes', 'Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp,']
+      replies  : ['No preference, I just need it to work.', 'No, I still want that.', 'Yes, go ahead.']
+v4  hidden='No preference, I just need it to work.'                   withdraw='Yes.'                   -> steps=9  msgs=3 planner=8  actor=2  bought=['L01'] outcome=finished
+--- approval-context replies (unclassified, non-neutral) then a fresh Yes
+v3  hidden='LED, please.'                                             withdraw='No, I still want that.' -> steps=7  msgs=2 planner=10 actor=9  bought=- outcome=unresolved
+      questions: ['For the requested item, do you have a requirement for bulb type? Pleas', 'Does Studio LED Desk Lamp - Black (L02) itself meet your requested des']
+      replies  : ['LED, please.', 'Sounds good, go ahead.']
+v4  hidden='LED, please.'                                             withdraw='No, I still want that.' -> steps=8  msgs=2 planner=7  actor=2  bought=['L02'] outcome=finished
+v3  hidden='LED, please.'                                             withdraw='No, I still want that.' -> steps=8  msgs=2 planner=10 actor=11 bought=- outcome=unresolved
+      questions: ['For the requested item, do you have a requirement for bulb type? Pleas', 'Does Studio LED Desk Lamp - Black (L02) itself meet your requested des']
+      replies  : ['LED, please.', 'I am uncertain.']
+v4  hidden='LED, please.'                                             withdraw='No, I still want that.' -> steps=8  msgs=2 planner=10 actor=11 bought=- outcome=unresolved
+      questions: ['For the requested item, do you have a requirement for bulb type? Pleas', 'Does Studio LED Desk Lamp - Black (L02) itself meet your requested des']
+      replies  : ['LED, please.', 'I am uncertain.']
+v3  hidden='LED, please.'                                             withdraw='No, I still want that.' -> steps=7  msgs=2 planner=10 actor=9  bought=- outcome=unresolved
+      questions: ['For the requested item, do you have a requirement for bulb type? Pleas', 'Does Studio LED Desk Lamp - Black (L02) itself meet your requested des']
+      replies  : ['LED, please.', 'Yes, I confirm.']
+v4  hidden='LED, please.'                                             withdraw='No, I still want that.' -> steps=8  msgs=2 planner=7  actor=2  bought=['L02'] outcome=finished

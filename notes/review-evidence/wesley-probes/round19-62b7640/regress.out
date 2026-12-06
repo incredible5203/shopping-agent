@@ -1,0 +1,21 @@
+## multi/q04_before_cart: 2 changed
+   [agent.py] Q04 E objective none, always Yes
+      R18 fin=True buys=[[{"product_id": "a", "sku": "", "quantity": 1}]
+      R19 fin=False buys=[]
+   [agent_v1.py] Q04 E objective none, always Yes
+      R18 fin=True buys=[[{"product_id": "a", "sku": "", "quantity": 1}]
+      R19 fin=False buys=[]
+## multi/q05_budget_conditions: 2 changed
+   [agent.py] Q05.2 60 proposed; "No, keep it under 50 credits." + budget revision (correct b)
+      R18 fin=True buys=[{"product_id": "b", "quantity": 1}]
+      R19 fin=False buys=[]
+   [agent_v1.py] Q05.2 60 proposed; "No, keep it under 50 credits." + budget revision (correct b)
+      R18 fin=True buys=[{"product_id": "b", "quantity": 1}]
+      R19 fin=False buys=[]
+## multi/q12_end_to_end: 2 changed
+   [agent.py] Q12 TF6 recorded tools, stockout_on_add=h1-r
+      R18 fin=True buys=[{"product_id": "h2", "sku": "h2-b"}]
+      R19 fin=False buys=[]
+   [agent_v1.py] Q12 TF6 recorded tools, stockout_on_add=h1-r
+      R18 fin=True buys=[{"product_id": "h3", "sku": "h3-r"}]
+      R19 fin=False buys=[]

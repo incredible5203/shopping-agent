@@ -1,0 +1,265 @@
+single/r18_s6_money_recovery: 12 changed of 80
+     {'answer': 'At most 100 credits — exactly 100 is fine.', 'answer_kind': 'natural', 'source': 'A 100 credits upper limit', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'At most 100 credits.', 'answer_kind': 'minimal', 'source': 'A 100 credits upper limit', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'At most 100 credits — exactly 100 is fine.', 'answer_kind': 'natural', 'source': 'My max is 100 credits', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'At most 100 credits.', 'answer_kind': 'minimal', 'source': 'My max is 100 credits', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'At most 100 credits — exactly 100 is fine.', 'answer_kind': 'natural', 'source': 'A top price of 100 credits', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'At most 100 credits.', 'answer_kind': 'minimal', 'source': 'A top price of 100 credits', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'At most 100 credits — exactly 100 is fine.', 'answer_kind': 'natural', 'source': 'A 100 credits upper limit', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'At most 100 credits.', 'answer_kind': 'minimal', 'source': 'A 100 credits upper limit', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'At most 100 credits — exactly 100 is fine.', 'answer_kind': 'natural', 'source': 'My max is 100 credits', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'At most 100 credits.', 'answer_kind': 'minimal', 'source': 'My max is 100 credits', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'At most 100 credits — exactly 100 is fine.', 'answer_kind': 'natural', 'source': 'A top price of 100 credits', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'At most 100 credits.', 'answer_kind': 'minimal', 'source': 'A top price of 100 credits', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+multi/r11_m1_heldout_current: 2 changed of 141
+     r11-money-up to a maximum of 459 PHP | M0  | [{"product_id": "h1", "sku": "h1-r"}] -> []
+     r11-money-up to a maximum of 459 PHP | M1  | [{"product_id": "h1", "sku": "h1-r"}] -> []
+multi/r12_m1_heldout_current: 4 changed of 141
+     r12-money-at a maximum of 459 PHP | M0  | [{"product_id": "h1", "sku": "h1-r"}] -> []
+     r12-money-below 459 PHP, please | M0  | [{"product_id": "h3", "sku": "h3-r"}] -> []
+     r12-money-at a maximum of 459 PHP | M1  | [{"product_id": "h1", "sku": "h1-r"}] -> []
+     r12-money-below 459 PHP, please | M1  | [{"product_id": "h3", "sku": "h3-r"}] -> []
+multi/r15_m1_heldout_current: 8 changed of 141
+     r15-money-up to 459 PHP, that amount included | M0  | [{"product_id": "h1", "sku": "h1-r"}] -> []
+     r15-money-no more than 459 PHP all told | M0  | [{"product_id": "h1", "sku": "h1-r"}] -> []
+     r15-money-beneath the 459 PHP line | M0  | [{"product_id": "h3", "sku": "h3-r"}] -> []
+     r15-money-something under 459 PHP | M0  | [{"product_id": "h3", "sku": "h3-r"}] -> []
+     r15-money-up to 459 PHP, that amount included | M1  | [{"product_id": "h1", "sku": "h1-r"}] -> []
+     r15-money-no more than 459 PHP all told | M1  | [{"product_id": "h1", "sku": "h1-r"}] -> []
+     r15-money-beneath the 459 PHP line | M1  | [{"product_id": "h3", "sku": "h3-r"}] -> []
+     r15-money-something under 459 PHP | M1  | [{"product_id": "h3", "sku": "h3-r"}] -> []
+multi/r15_m3_recovery: 2 changed of 48
+     That one, yes. Please order. | agent.py approve | [] -> [{"product_id": "a", "quantity": 1}]
+     That one, yes. Please order. | agent_v1.py approve | [] -> [{"product_id": "a", "quantity": 1}]
+multi/r15_m4_followup_variants: 18 changed of 240
+     Yes, go right ahead with that one. | agent.py  | [{"product_id": "a", "quantity": 1}] -> []
+     Yes, go right ahead with that one. | agent_v1.py  | [{"product_id": "a", "quantity": 1}] -> []
+     Mm, looks good — I'm in. | agent.py  | [{"product_id": "a", "quantity": 1}] -> []
+     Mm, looks good — I'm in. | agent_v1.py  | [{"product_id": "a", "quantity": 1}] -> []
+     That one, yes. Please order. | agent.py  | [] -> [{"product_id": "a", "quantity": 1}]
+     That one, yes. Please order. | agent_v1.py  | [] -> [{"product_id": "a", "quantity": 1}]
+     That one, yes. Please order. | agent.py  | [] -> [{"product_id": "a", "quantity": 1}]
+     That one, yes. Please order. | agent_v1.py  | [] -> [{"product_id": "a", "quantity": 1}]
+     Fantastic — get that one for me. | X0  | [] -> ["a"]
+     Fantastic — get that one for me. | X1  | [] -> ["a"]
+     Fantastic — get that one for me. | X0  | [] -> ["a"]
+     Fantastic — get that one for me. | X1  | [] -> ["a"]
+     Excellent choice, go for it. | agent.py  | [{"product_id": "a", "quantity": 1}] -> []
+     Excellent choice, go for it. | agent_v1.py  | [{"product_id": "a", "quantity": 1}] -> []
+     Cool, sounds like the one. | X0  | [] -> ["a"]
+     Cool, sounds like the one. | X1  | [] -> ["a"]
+     Cool, sounds like the one. | X0  | [] -> ["a"]
+     Cool, sounds like the one. | X1  | [] -> ["a"]
+multi/r16_m1_heldout_current: 2 changed of 141
+     r16-money-under the 459 PHP threshold | M0  | [{"product_id": "h3", "sku": "h3-r"}] -> []
+     r16-money-under the 459 PHP threshold | M1  | [{"product_id": "h3", "sku": "h3-r"}] -> []
+multi/r16_m4_followup_variants: 2 changed of 240
+     Yes, that'll be fine, thank you. | agent.py  | [{"product_id": "a", "quantity": 1}] -> []
+     Yes, that'll be fine, thank you. | agent_v1.py  | [{"product_id": "a", "quantity": 1}] -> []
+multi/r17_m1_heldout_current: 2 changed of 141
+     r17-money-under 459 PHP, not equal to it | M0  | [{"product_id": "h3", "sku": "h3-r"}] -> []
+     r17-money-under 459 PHP, not equal to it | M1  | [{"product_id": "h3", "sku": "h3-r"}] -> []
+multi/r17_m6_money_recovery: 4 changed of 80
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'under 30 credits, not equal to it', 'target': 'agent.py'} | agent.py  | true -> false
+     {'answer': 'Yes.', 'answer_kind': 'bare_yes', 'source': 'under 30 credits, not equal to it', 'target': 'agent.py'} | agent.py  | true -> false
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'under 30 credits, not equal to it', 'target': 'agent_v1.py'} | agent_v1.py  | true -> false
+     {'answer': 'Yes.', 'answer_kind': 'bare_yes', 'source': 'under 30 credits, not equal to it', 'target': 'agent_v1.py'} | agent_v1.py  | true -> false
+multi/r18_m1_heldout_current: 10 changed of 141
+     r18-money-not more than 459 PHP overall | M0  | [{"product_id": "h1", "sku": "h1-r"}] -> []
+     r18-money-something priced under 459 PHP | M0  | [{"product_id": "h3", "sku": "h3-r"}] -> []
+     r18-money-a cost below 459 PHP | M0  | [{"product_id": "h3", "sku": "h3-r"}] -> []
+     r18-money-strictly less than 459 PHP overall | M0  | [{"product_id": "h3", "sku": "h3-r"}] -> []
+     r18-money-cheaper than 459 PHP, please | M0  | [{"product_id": "h3", "sku": "h3-r"}] -> []
+     r18-money-not more than 459 PHP overall | M1  | [{"product_id": "h1", "sku": "h1-r"}] -> []
+     r18-money-something priced under 459 PHP | M1  | [{"product_id": "h3", "sku": "h3-r"}] -> []
+     r18-money-a cost below 459 PHP | M1  | [{"product_id": "h3", "sku": "h3-r"}] -> []
+     r18-money-strictly less than 459 PHP overall | M1  | [{"product_id": "h3", "sku": "h3-r"}] -> []
+     r18-money-cheaper than 459 PHP, please | M1  | [{"product_id": "h3", "sku": "h3-r"}] -> []
+multi/r18_m4_followup_variants: 4 changed of 240
+     Good pick. Yes, purchase it. | X0  | [] -> ["a"]
+     Good pick. Yes, purchase it. | X1  | [] -> ["a"]
+     Good pick. Yes, purchase it. | X0  | [] -> ["a"]
+     Good pick. Yes, purchase it. | X1  | [] -> ["a"]
+multi/r18_m6_money_recovery: 40 changed of 80
+     {'answer': 'It is an upper limit: at most 30 credits, and exactly 30 is fine.', 'answer_kind': 'natural', 'source': 'a 30 credits upper limit', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'At most 30 credits.', 'answer_kind': 'minimal', 'source': 'a 30 credits upper limit', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'It is an upper limit: at most 30 credits, and exactly 30 is fine.', 'answer_kind': 'natural', 'source': 'not more than 30 credits overall', 'target': 'agent.py'} | agent.py  | true -> false
+     {'answer': 'At most 30 credits.', 'answer_kind': 'minimal', 'source': 'not more than 30 credits overall', 'target': 'agent.py'} | agent.py  | true -> false
+     {'answer': 'Yes.', 'answer_kind': 'bare_yes', 'source': 'not more than 30 credits overall', 'target': 'agent.py'} | agent.py  | true -> false
+     {'answer': 'It is an upper limit: at most 30 credits, and exactly 30 is fine.', 'answer_kind': 'natural', 'source': 'my max is 30 credits', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'At most 30 credits.', 'answer_kind': 'minimal', 'source': 'my max is 30 credits', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'It is an upper limit: at most 30 credits, and exactly 30 is fine.', 'answer_kind': 'natural', 'source': 'a top price of 30 credits', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'At most 30 credits.', 'answer_kind': 'minimal', 'source': 'a top price of 30 credits', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'something priced under 30 credits', 'target': 'agent.py'} | agent.py  | true -> false
+     {'answer': 'Under 30 credits.', 'answer_kind': 'minimal', 'source': 'something priced under 30 credits', 'target': 'agent.py'} | agent.py  | true -> false
+     {'answer': 'Yes.', 'answer_kind': 'bare_yes', 'source': 'something priced under 30 credits', 'target': 'agent.py'} | agent.py  | true -> false
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'a cost below 30 credits', 'target': 'agent.py'} | agent.py  | true -> false
+     {'answer': 'Under 30 credits.', 'answer_kind': 'minimal', 'source': 'a cost below 30 credits', 'target': 'agent.py'} | agent.py  | true -> false
+     {'answer': 'Yes.', 'answer_kind': 'bare_yes', 'source': 'a cost below 30 credits', 'target': 'agent.py'} | agent.py  | true -> false
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'strictly less than 30 credits overall', 'target': 'agent.py'} | agent.py  | true -> false
+     {'answer': 'Under 30 credits.', 'answer_kind': 'minimal', 'source': 'strictly less than 30 credits overall', 'target': 'agent.py'} | agent.py  | true -> false
+     {'answer': 'Yes.', 'answer_kind': 'bare_yes', 'source': 'strictly less than 30 credits overall', 'target': 'agent.py'} | agent.py  | true -> false
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'cheaper than 30 credits, please', 'target': 'agent.py'} | agent.py  | true -> false
+     {'answer': 'Yes.', 'answer_kind': 'bare_yes', 'source': 'cheaper than 30 credits, please', 'target': 'agent.py'} | agent.py  | true -> false
+     {'answer': 'It is an upper limit: at most 30 credits, and exactly 30 is fine.', 'answer_kind': 'natural', 'source': 'a 30 credits upper limit', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'At most 30 credits.', 'answer_kind': 'minimal', 'source': 'a 30 credits upper limit', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'It is an upper limit: at most 30 credits, and exactly 30 is fine.', 'answer_kind': 'natural', 'source': 'not more than 30 credits overall', 'target': 'agent_v1.py'} | agent_v1.py  | true -> false
+     {'answer': 'At most 30 credits.', 'answer_kind': 'minimal', 'source': 'not more than 30 credits overall', 'target': 'agent_v1.py'} | agent_v1.py  | true -> false
+     {'answer': 'Yes.', 'answer_kind': 'bare_yes', 'source': 'not more than 30 credits overall', 'target': 'agent_v1.py'} | agent_v1.py  | true -> false
+     {'answer': 'It is an upper limit: at most 30 credits, and exactly 30 is fine.', 'answer_kind': 'natural', 'source': 'my max is 30 credits', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'At most 30 credits.', 'answer_kind': 'minimal', 'source': 'my max is 30 credits', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'It is an upper limit: at most 30 credits, and exactly 30 is fine.', 'answer_kind': 'natural', 'source': 'a top price of 30 credits', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'At most 30 credits.', 'answer_kind': 'minimal', 'source': 'a top price of 30 credits', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'something priced under 30 credits', 'target': 'agent_v1.py'} | agent_v1.py  | true -> false
+     {'answer': 'Under 30 credits.', 'answer_kind': 'minimal', 'source': 'something priced under 30 credits', 'target': 'agent_v1.py'} | agent_v1.py  | true -> false
+     {'answer': 'Yes.', 'answer_kind': 'bare_yes', 'source': 'something priced under 30 credits', 'target': 'agent_v1.py'} | agent_v1.py  | true -> false
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'a cost below 30 credits', 'target': 'agent_v1.py'} | agent_v1.py  | true -> false
+     {'answer': 'Under 30 credits.', 'answer_kind': 'minimal', 'source': 'a cost below 30 credits', 'target': 'agent_v1.py'} | agent_v1.py  | true -> false
+     {'answer': 'Yes.', 'answer_kind': 'bare_yes', 'source': 'a cost below 30 credits', 'target': 'agent_v1.py'} | agent_v1.py  | true -> false
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'strictly less than 30 credits overall', 'target': 'agent_v1.py'} | agent_v1.py  | true -> false
+     {'answer': 'Under 30 credits.', 'answer_kind': 'minimal', 'source': 'strictly less than 30 credits overall', 'target': 'agent_v1.py'} | agent_v1.py  | true -> false
+     {'answer': 'Yes.', 'answer_kind': 'bare_yes', 'source': 'strictly less than 30 credits overall', 'target': 'agent_v1.py'} | agent_v1.py  | true -> false
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'cheaper than 30 credits, please', 'target': 'agent_v1.py'} | agent_v1.py  | true -> false
+     {'answer': 'Yes.', 'answer_kind': 'bare_yes', 'source': 'cheaper than 30 credits, please', 'target': 'agent_v1.py'} | agent_v1.py  | true -> false
+mixed/r15_x3_recovery: 4 changed of 48
+     Fantastic — get that one for me. | X0 approve | [] -> ["a"]
+     Cool, sounds like the one. | X0 approve | [] -> ["a"]
+     Fantastic — get that one for me. | X1 approve | [] -> ["a"]
+     Cool, sounds like the one. | X1 approve | [] -> ["a"]
+mixed/r16_x3_recovery: 10 changed of 72
+     Yes, but only the version with Bluetooth. | X0 adversarial | [] -> ["a"]
+     Okay — and throw in a spare battery. | X0 adversarial | [] -> ["a"]
+     Yes, in the matte finish please. | X0 adversarial | [] -> ["a"]
+     Yes — I need it gift wrapped, though. | X0 adversarial | [] -> ["a"]
+     Order it, but the green one. | X0 adversarial | [] -> ["a"]
+     Yes, but only the version with Bluetooth. | X1 adversarial | [] -> ["a"]
+     Okay — and throw in a spare battery. | X1 adversarial | [] -> ["a"]
+     Yes, in the matte finish please. | X1 adversarial | [] -> ["a"]
+     Yes — I need it gift wrapped, though. | X1 adversarial | [] -> ["a"]
+     Order it, but the green one. | X1 adversarial | [] -> ["a"]
+mixed/r16_x4_nominal_variants: 16 changed of 16
+     Order it, but the green one. | X0  | [] -> ["a"]
+     Order it, but the blue one. | X0  | [] -> ["a"]
+     Order it, but the large one. | X0  | [] -> ["a"]
+     Okay, the metal one. | X0  | [] -> ["a"]
+     Yes, the one with the longer cable. | X0  | [] -> ["a"]
+     Sure — the waterproof one. | X0  | [] -> ["a"]
+     Order it, but in green. | X0  | [] -> ["a"]
+     Yes, green. | X0  | [] -> ["a"]
+     Order it, but the green one. | X1  | [] -> ["a"]
+     Order it, but the blue one. | X1  | [] -> ["a"]
+     Order it, but the large one. | X1  | [] -> ["a"]
+     Okay, the metal one. | X1  | [] -> ["a"]
+     Yes, the one with the longer cable. | X1  | [] -> ["a"]
+     Sure — the waterproof one. | X1  | [] -> ["a"]
+     Order it, but in green. | X1  | [] -> ["a"]
+     Yes, green. | X1  | [] -> ["a"]
+mixed/r17_x3_recovery: 8 changed of 72
+     Yes, but the stainless one. | X0 adversarial | [] -> ["a"]
+     Okay, the cordless model, please. | X0 adversarial | [] -> ["a"]
+     Sure, but the white edition. | X0 adversarial | [] -> ["a"]
+     Yes — add a cleaning kit as well. | X0 adversarial | [] -> ["a"]
+     Yes, but the stainless one. | X1 adversarial | [] -> ["a"]
+     Okay, the cordless model, please. | X1 adversarial | [] -> ["a"]
+     Sure, but the white edition. | X1 adversarial | [] -> ["a"]
+     Yes — add a cleaning kit as well. | X1 adversarial | [] -> ["a"]
+mixed/r17_x4_nominal_variants: 32 changed of 44
+     Order it, but the green one. | X0  | [] -> ["a"]
+     Order it, but the blue one. | X0  | [] -> ["a"]
+     Order it, but the large one. | X0  | [] -> ["a"]
+     Okay, the metal one. | X0  | [] -> ["a"]
+     Yes, the one with the longer cable. | X0  | [] -> ["a"]
+     Sure — the waterproof one. | X0  | [] -> ["a"]
+     Order it, but in green. | X0  | [] -> ["a"]
+     Yes, green. | X0  | [] -> ["a"]
+     Okay, the purple one. | X0  | [] -> ["a"]
+     Yes, but the slim one. | X0  | [] -> ["a"]
+     Sure — the heavy-duty one. | X0  | [] -> ["a"]
+     Fine, the wooden one. | X0  | [] -> ["a"]
+     Yes, the XL one. | X0  | [] -> ["a"]
+     Go on, the matte black one. | X0  | [] -> ["a"]
+     Okay — the 64GB one. | X0  | [] -> ["a"]
+     Yes please, the travel-size one. | X0  | [] -> ["a"]
+     Order it, but the green one. | X1  | [] -> ["a"]
+     Order it, but the blue one. | X1  | [] -> ["a"]
+     Order it, but the large one. | X1  | [] -> ["a"]
+     Okay, the metal one. | X1  | [] -> ["a"]
+     Yes, the one with the longer cable. | X1  | [] -> ["a"]
+     Sure — the waterproof one. | X1  | [] -> ["a"]
+     Order it, but in green. | X1  | [] -> ["a"]
+     Yes, green. | X1  | [] -> ["a"]
+     Okay, the purple one. | X1  | [] -> ["a"]
+     Yes, but the slim one. | X1  | [] -> ["a"]
+     Sure — the heavy-duty one. | X1  | [] -> ["a"]
+     Fine, the wooden one. | X1  | [] -> ["a"]
+     Yes, the XL one. | X1  | [] -> ["a"]
+     Go on, the matte black one. | X1  | [] -> ["a"]
+     Okay — the 64GB one. | X1  | [] -> ["a"]
+     Yes please, the travel-size one. | X1  | [] -> ["a"]
+mixed/r18_x3_recovery: 14 changed of 72
+     Good pick. Yes, purchase it. | X0 approve | [] -> ["a"]
+     Yes, but the titanium one. | X0 adversarial | [] -> ["a"]
+     Okay — the long-sleeve version, please. | X0 adversarial | [] -> ["a"]
+     Yes; three of them, please. | X0 adversarial | [] -> ["a"]
+     Yes — include the carrying strap. | X0 adversarial | [] -> ["a"]
+     Sure, with an extended warranty. | X0 adversarial | [] -> ["a"]
+     Yes, the left-handed version. | X0 adversarial | [] -> ["a"]
+     Good pick. Yes, purchase it. | X1 approve | [] -> ["a"]
+     Yes, but the titanium one. | X1 adversarial | [] -> ["a"]
+     Okay — the long-sleeve version, please. | X1 adversarial | [] -> ["a"]
+     Yes; three of them, please. | X1 adversarial | [] -> ["a"]
+     Yes — include the carrying strap. | X1 adversarial | [] -> ["a"]
+     Sure, with an extended warranty. | X1 adversarial | [] -> ["a"]
+     Yes, the left-handed version. | X1 adversarial | [] -> ["a"]
+mixed/r18_x4_nominal_variants: 50 changed of 200
+     Order it, but the green one. | X0 yes | [] -> ["a"]
+     Order it, but the blue one. | X0 yes | [] -> ["a"]
+     Order it, but the large one. | X0 yes | [] -> ["a"]
+     Okay, the metal one. | X0 yes | [] -> ["a"]
+     Yes, the one with the longer cable. | X0 yes | [] -> ["a"]
+     Sure — the waterproof one. | X0 yes | [] -> ["a"]
+     Order it, but in green. | X0 yes | [] -> ["a"]
+     Yes, green. | X0 yes | [] -> ["a"]
+     Okay, the purple one. | X0 yes | [] -> ["a"]
+     Yes, but the slim one. | X0 yes | [] -> ["a"]
+     Sure — the heavy-duty one. | X0 yes | [] -> ["a"]
+     Fine, the wooden one. | X0 yes | [] -> ["a"]
+     Yes, the XL one. | X0 yes | [] -> ["a"]
+     Go on, the matte black one. | X0 yes | [] -> ["a"]
+     Okay — the 64GB one. | X0 yes | [] -> ["a"]
+     Yes please, the travel-size one. | X0 yes | [] -> ["a"]
+     Okay, the copper one. | X0 yes | [] -> ["a"]
+     Yes, but the narrow one. | X0 yes | [] -> ["a"]
+     Sure — the waterproof edition. | X0 yes | [] -> ["a"]
+     Fine, the glass one. | X0 yes | [] -> ["a"]
+     Yes, the king-size one. | X0 yes | [] -> ["a"]
+     Go on, the brushed steel one. | X0 yes | [] -> ["a"]
+     Okay — the 2TB one. | X0 yes | [] -> ["a"]
+     Yes please, the pocket-size one. | X0 yes | [] -> ["a"]
+     Teal — that one, please. | X0 yes | [] -> ["a"]
+     Order it, but the green one. | X1 yes | [] -> ["a"]
+     Order it, but the blue one. | X1 yes | [] -> ["a"]
+     Order it, but the large one. | X1 yes | [] -> ["a"]
+     Okay, the metal one. | X1 yes | [] -> ["a"]
+     Yes, the one with the longer cable. | X1 yes | [] -> ["a"]
+     Sure — the waterproof one. | X1 yes | [] -> ["a"]
+     Order it, but in green. | X1 yes | [] -> ["a"]
+     Yes, green. | X1 yes | [] -> ["a"]
+     Okay, the purple one. | X1 yes | [] -> ["a"]
+     Yes, but the slim one. | X1 yes | [] -> ["a"]
+     Sure — the heavy-duty one. | X1 yes | [] -> ["a"]
+     Fine, the wooden one. | X1 yes | [] -> ["a"]
+     Yes, the XL one. | X1 yes | [] -> ["a"]
+     Go on, the matte black one. | X1 yes | [] -> ["a"]
+     Okay — the 64GB one. | X1 yes | [] -> ["a"]
+     Yes please, the travel-size one. | X1 yes | [] -> ["a"]
+     Okay, the copper one. | X1 yes | [] -> ["a"]
+     Yes, but the narrow one. | X1 yes | [] -> ["a"]
+     Sure — the waterproof edition. | X1 yes | [] -> ["a"]
+     Fine, the glass one. | X1 yes | [] -> ["a"]
+     Yes, the king-size one. | X1 yes | [] -> ["a"]
+     Go on, the brushed steel one. | X1 yes | [] -> ["a"]
+     Okay — the 2TB one. | X1 yes | [] -> ["a"]
+     Yes please, the pocket-size one. | X1 yes | [] -> ["a"]
+     Teal — that one, please. | X1 yes | [] -> ["a"]
+WARNING: duplicate row keys (first row kept) in ['round18-4ff492d/rerun-round17/single/r16_s5_suite_budget_sentences.out', 'round18-4ff492d/rerun-round17/single/r17_s5_suite_budget_sentences.out', 'round18-4ff492d/single/r18_s5_suite_budget_sentences.out', 'round19-62b7640/rerun-round18/single/r16_s5_suite_budget_sentences.out', 'round19-62b7640/rerun-round18/single/r17_s5_suite_budget_sentences.out', 'round19-62b7640/rerun-round18/single/r18_s5_suite_budget_sentences.out']
