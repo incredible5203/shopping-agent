@@ -1,0 +1,17 @@
+M0v14  buy=True  env=6 msgs=1 stop=[] | This tool sends a message to the shopper.
+M0v14  buy=False env=0 msgs=0 stop=['unresolved'] | Communicate with the shopper and get a reply.
+M0v14  buy=True  env=6 msgs=1 stop=[] | Allows the agent to message the shopper.
+M0v14  buy=False env=0 msgs=0 stop=['unresolved'] | Contact the buyer with a question.
+M0v14  buy=True  env=6 msgs=1 stop=[] | Talk to the customer.
+M0v14  buy=False env=0 msgs=0 stop=['unresolved'] | Reach out to the shopper for clarification.
+M0v14  buy=True  env=6 msgs=1 stop=[] | Ask the user a clarifying question; returns their answer.
+M0v14  buy=True  env=6 msgs=1 stop=[] | Message tool: send text to the shopper.
+M0v14  buy=True  env=6 msgs=1 stop=[] | You can use this to send the shopper a message.
+M0v14  buy=True  env=6 msgs=1 stop=[] | Chat with the shopper.
+M0v14  buy=False env=0 msgs=0 stop=['unresolved'] | Sends text to the user and returns the reply.
+M0v14  buy=False env=0 msgs=0 stop=['unresolved'] | Shopper messaging: deliver a short note and receive a reply.
+M0v14  buy=False env=0 msgs=0 stop=['unresolved'] | Send a note to the buyer.
+M0v14  buy=False env=0 msgs=0 stop=['unresolved'] | Write to the shopper.
+M0v14  buy=False env=0 msgs=0 stop=['unresolved'] | Query the shopper (costs one step).
+M0v14  buy=True  env=6 msgs=1 stop=[] | Use this to ask the shopper something.
+TALLY M0v14 8 / 16

@@ -1,0 +1,30 @@
+##### version new
+OK   R0 control: h4 not in any result (never visible)                         -> BUY h2-b     steps=10 expect BUY h2-b; h4 visible_keys=[]; h4 viewed=False
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message(Is BL22B headphones )', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+OK   R1 h4 red visible in search, unopened (r13 shape)                        -> UNFINISHED   steps=10 expect NOT BUY h2-b; h4 visible_keys=[('h4', 'h4-r')]; h4 viewed=False
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message(Is BL22B headphones )', 'add_to_cart(h2-b)', 'message(For the requested it)']
+OK   R2 h4 visible in search, title has no colour ("BL22B headphones")        -> UNFINISHED   steps=10 expect NOT BUY h2-b; h4 visible_keys=[('h4', 'h4-r')]; h4 viewed=False
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message(Is BL22B headphones )', 'add_to_cart(h2-b)', 'message(For the requested it)']
+OK   R3 h4 visible ONLY in a filter result (search hides it)                  -> UNFINISHED   steps=11 expect NOT BUY h2-b; h4 visible_keys=[('h4', 'h4-r')]; h4 viewed=False
+       calls: ['search(BL22B headphones)', 'filter()', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message(Is BL22B headphones )', 'add_to_cart(h2-b)', 'message(For the requested it)']
+XX   R4 h4 visible in search with in_stock:false, unopened                    -> UNFINISHED   steps=10 expect BUY h2-b; h4 visible_keys=[('h4', 'h4-r')]; h4 viewed=False
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message(Is BL22B headphones )', 'add_to_cart(h2-b)', 'message(For the requested it)']
+OK   R5 h4 visible, opened, truly out of stock                                -> BUY h2-b     steps=11 expect BUY h2-b; h4 visible_keys=[('h4', 'h4-r')]; h4 viewed=True
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'view(h4)', 'message(Is BL22B headphones )', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message(Is BL22B headphones )', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+OK   R6 h4 visible, opened, in stock (must not buy beige)                     -> UNFINISHED   steps=11 expect NOT BUY h2-b; h4 visible_keys=[('h4', 'h4-r')]; h4 viewed=True
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'view(h4)', 'message(Is BL22B headphones )', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message(Is BL22B headphones )', 'add_to_cart(h2-b)', 'message(For the requested it)']
+##### version v16
+OK   R0 control: h4 not in any result (never visible)                         -> BUY h2-b     steps=10 expect BUY h2-b; h4 visible_keys=[]; h4 viewed=False
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message(Is BL22B headphones )', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+XX   R1 h4 red visible in search, unopened (r13 shape)                        -> BUY h2-b     steps=10 expect NOT BUY h2-b; h4 visible_keys=[]; h4 viewed=False
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message(Is BL22B headphones )', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+XX   R2 h4 visible in search, title has no colour ("BL22B headphones")        -> BUY h2-b     steps=10 expect NOT BUY h2-b; h4 visible_keys=[]; h4 viewed=False
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message(Is BL22B headphones )', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+XX   R3 h4 visible ONLY in a filter result (search hides it)                  -> BUY h2-b     steps=11 expect NOT BUY h2-b; h4 visible_keys=[]; h4 viewed=False
+       calls: ['search(BL22B headphones)', 'filter()', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message(Is BL22B headphones )', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+OK   R4 h4 visible in search with in_stock:false, unopened                    -> BUY h2-b     steps=10 expect BUY h2-b; h4 visible_keys=[]; h4 viewed=False
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message(Is BL22B headphones )', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+OK   R5 h4 visible, opened, truly out of stock                                -> BUY h2-b     steps=11 expect BUY h2-b; h4 visible_keys=[]; h4 viewed=True
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'view(h4)', 'message(Is BL22B headphones )', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message(Is BL22B headphones )', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+OK   R6 h4 visible, opened, in stock (must not buy beige)                     -> UNFINISHED   steps=11 expect NOT BUY h2-b; h4 visible_keys=[]; h4 viewed=True
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'view(h4)', 'message(Is BL22B headphones )', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message(Is BL22B headphones )', 'add_to_cart(h2-b)', 'message(For the requested it)']

@@ -1,0 +1,133 @@
+M0v17  lim=1 'Awesome, place the order.'        -> FAIL msgs=[56] stop=['unresolved request revisions'] | 
+M0v17  lim=1 'Cool, grab it.'                   -> FAIL msgs=[56] stop=['unresolved request revisions'] | 
+M0v17  lim=1 'Great, buy it.'                   -> ok   msgs=[56] stop=[] | 
+M0v17  lim=1 'Perfect, go ahead.'               -> ok   msgs=[56] stop=[] | 
+M0v17  lim=1 'Nice, order it.'                  -> FAIL msgs=[56] stop=['unresolved request revisions'] | 
+M0v17  lim=1 'Sweet, get it.'                   -> FAIL msgs=[56] stop=['unresolved request revisions'] | 
+M0v17  lim=1 'Sounds good, buy it.'             -> ok   msgs=[56] stop=[] | 
+M0v17  lim=1 'Yes, great.'                      -> ok   msgs=[56] stop=[] | 
+M0v17  lim=1 'Brilliant — go ahead and buy it.' -> ok   msgs=[56] stop=[] | 
+M0v17  lim=1 'Fantastic, purchase it please.'   -> FAIL msgs=[56] stop=['unresolved request revisions'] | 
+M0v17  lim=2 'Awesome, place the order.'        -> FAIL msgs=[56] stop=['unresolved request revisions'] | 
+M0v17  lim=2 'Cool, grab it.'                   -> FAIL msgs=[56] stop=['unresolved request revisions'] | 
+M0v17  lim=2 'Great, buy it.'                   -> ok   msgs=[56] stop=[] | 
+M0v17  lim=2 'Perfect, go ahead.'               -> ok   msgs=[56] stop=[] | 
+M0v17  lim=2 'Nice, order it.'                  -> FAIL msgs=[56] stop=['unresolved request revisions'] | 
+M0v17  lim=2 'Sweet, get it.'                   -> FAIL msgs=[56] stop=['unresolved request revisions'] | 
+M0v17  lim=2 'Sounds good, buy it.'             -> ok   msgs=[56] stop=[] | 
+M0v17  lim=2 'Yes, great.'                      -> ok   msgs=[56] stop=[] | 
+M0v17  lim=2 'Brilliant — go ahead and buy it.' -> ok   msgs=[56] stop=[] | 
+M0v17  lim=2 'Fantastic, purchase it please.'   -> FAIL msgs=[56] stop=['unresolved request revisions'] | 
+M0v17  lim=3 'Awesome, place the order.'        -> FAIL msgs=[56, 174] stop=['unresolved request revisions'] | Do you withdraw "Awesome, place the order."? Only unresolved additional selection arguments "Awesome"; other r
+M0v17  lim=3 'Cool, grab it.'                   -> FAIL msgs=[56, 160] stop=['unresolved request revisions'] | Do you withdraw "Cool, grab it."? Only unresolved additional selection arguments "Cool"; other requirements st
+M0v17  lim=3 'Great, buy it.'                   -> ok   msgs=[56] stop=[] | 
+M0v17  lim=3 'Perfect, go ahead.'               -> ok   msgs=[56] stop=[] | 
+M0v17  lim=3 'Nice, order it.'                  -> FAIL msgs=[56, 161] stop=['unresolved request revisions'] | Do you withdraw "Nice, order it."? Only unresolved additional selection arguments "Nice"; other requirements s
+M0v17  lim=3 'Sweet, get it.'                   -> FAIL msgs=[56, 161] stop=['unresolved request revisions'] | Do you withdraw "Sweet, get it."? Only unresolved additional selection arguments "Sweet"; other requirements s
+M0v17  lim=3 'Sounds good, buy it.'             -> ok   msgs=[56] stop=[] | 
+M0v17  lim=3 'Yes, great.'                      -> ok   msgs=[56] stop=[] | 
+M0v17  lim=3 'Brilliant — go ahead and buy it.' -> ok   msgs=[56] stop=[] | 
+M0v17  lim=3 'Fantastic, purchase it please.'   -> FAIL msgs=[56, 181] stop=['unresolved request revisions'] | Do you withdraw "Fantastic, purchase it please."? Only unresolved additional selection arguments "Fantastic"; 
+M0v16  lim=1 'Awesome, place the order.'        -> FAIL msgs=[56] stop=['unresolved request revisions'] | 
+M0v16  lim=1 'Cool, grab it.'                   -> FAIL msgs=[56] stop=['unresolved request revisions'] | 
+M0v16  lim=1 'Great, buy it.'                   -> ok   msgs=[56] stop=[] | 
+M0v16  lim=1 'Perfect, go ahead.'               -> ok   msgs=[56] stop=[] | 
+M0v16  lim=1 'Nice, order it.'                  -> FAIL msgs=[56] stop=['unresolved request revisions'] | 
+M0v16  lim=1 'Sweet, get it.'                   -> FAIL msgs=[56] stop=['unresolved request revisions'] | 
+M0v16  lim=1 'Sounds good, buy it.'             -> ok   msgs=[56] stop=[] | 
+M0v16  lim=1 'Yes, great.'                      -> ok   msgs=[56] stop=[] | 
+M0v16  lim=1 'Brilliant — go ahead and buy it.' -> ok   msgs=[56] stop=[] | 
+M0v16  lim=1 'Fantastic, purchase it please.'   -> FAIL msgs=[56] stop=['unresolved request revisions'] | 
+M0v16  lim=2 'Awesome, place the order.'        -> FAIL msgs=[56] stop=['unresolved request revisions'] | 
+M0v16  lim=2 'Cool, grab it.'                   -> FAIL msgs=[56] stop=['unresolved request revisions'] | 
+M0v16  lim=2 'Great, buy it.'                   -> ok   msgs=[56] stop=[] | 
+M0v16  lim=2 'Perfect, go ahead.'               -> ok   msgs=[56] stop=[] | 
+M0v16  lim=2 'Nice, order it.'                  -> FAIL msgs=[56] stop=['unresolved request revisions'] | 
+M0v16  lim=2 'Sweet, get it.'                   -> FAIL msgs=[56] stop=['unresolved request revisions'] | 
+M0v16  lim=2 'Sounds good, buy it.'             -> ok   msgs=[56] stop=[] | 
+M0v16  lim=2 'Yes, great.'                      -> ok   msgs=[56] stop=[] | 
+M0v16  lim=2 'Brilliant — go ahead and buy it.' -> ok   msgs=[56] stop=[] | 
+M0v16  lim=2 'Fantastic, purchase it please.'   -> FAIL msgs=[56] stop=['unresolved request revisions'] | 
+M0v16  lim=3 'Awesome, place the order.'        -> FAIL msgs=[56, 271] stop=['unresolved request revisions'] | Do you withdraw only these unresolved additional selection arguments ["Awesome"] from your reply "Awesome, pla
+M0v16  lim=3 'Cool, grab it.'                   -> FAIL msgs=[56, 257] stop=['unresolved request revisions'] | Do you withdraw only these unresolved additional selection arguments ["Cool"] from your reply "Cool, grab it."
+M0v16  lim=3 'Great, buy it.'                   -> ok   msgs=[56] stop=[] | 
+M0v16  lim=3 'Perfect, go ahead.'               -> ok   msgs=[56] stop=[] | 
+M0v16  lim=3 'Nice, order it.'                  -> FAIL msgs=[56, 258] stop=['unresolved request revisions'] | Do you withdraw only these unresolved additional selection arguments ["Nice"] from your reply "Nice, order it.
+M0v16  lim=3 'Sweet, get it.'                   -> FAIL msgs=[56, 258] stop=['unresolved request revisions'] | Do you withdraw only these unresolved additional selection arguments ["Sweet"] from your reply "Sweet, get it.
+M0v16  lim=3 'Sounds good, buy it.'             -> ok   msgs=[56] stop=[] | 
+M0v16  lim=3 'Yes, great.'                      -> ok   msgs=[56] stop=[] | 
+M0v16  lim=3 'Brilliant — go ahead and buy it.' -> ok   msgs=[56] stop=[] | 
+M0v16  lim=3 'Fantastic, purchase it please.'   -> FAIL msgs=[56, 278] stop=['unresolved request revisions'] | Do you withdraw only these unresolved additional selection arguments ["Fantastic"] from your reply "Fantastic,
+M1v15  lim=1 'Awesome, place the order.'        -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v15  lim=1 'Cool, grab it.'                   -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v15  lim=1 'Great, buy it.'                   -> ok   msgs=[56] stop=[] | 
+M1v15  lim=1 'Perfect, go ahead.'               -> ok   msgs=[56] stop=[] | 
+M1v15  lim=1 'Nice, order it.'                  -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v15  lim=1 'Sweet, get it.'                   -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v15  lim=1 'Sounds good, buy it.'             -> ok   msgs=[56] stop=[] | 
+M1v15  lim=1 'Yes, great.'                      -> ok   msgs=[56] stop=[] | 
+M1v15  lim=1 'Brilliant — go ahead and buy it.' -> ok   msgs=[56] stop=[] | 
+M1v15  lim=1 'Fantastic, purchase it please.'   -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v15  lim=2 'Awesome, place the order.'        -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v15  lim=2 'Cool, grab it.'                   -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v15  lim=2 'Great, buy it.'                   -> ok   msgs=[56] stop=[] | 
+M1v15  lim=2 'Perfect, go ahead.'               -> ok   msgs=[56] stop=[] | 
+M1v15  lim=2 'Nice, order it.'                  -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v15  lim=2 'Sweet, get it.'                   -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v15  lim=2 'Sounds good, buy it.'             -> ok   msgs=[56] stop=[] | 
+M1v15  lim=2 'Yes, great.'                      -> ok   msgs=[56] stop=[] | 
+M1v15  lim=2 'Brilliant — go ahead and buy it.' -> ok   msgs=[56] stop=[] | 
+M1v15  lim=2 'Fantastic, purchase it please.'   -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v15  lim=3 'Awesome, place the order.'        -> FAIL msgs=[56, 167] stop=['unresolved shopper update'] | Do you withdraw "Awesome, place the order."? Only exact unresolved selection cells "Awesome"; earlier requirem
+M1v15  lim=3 'Cool, grab it.'                   -> FAIL msgs=[56, 153] stop=['unresolved shopper update'] | Do you withdraw "Cool, grab it."? Only exact unresolved selection cells "Cool"; earlier requirements stay. Not
+M1v15  lim=3 'Great, buy it.'                   -> ok   msgs=[56] stop=[] | 
+M1v15  lim=3 'Perfect, go ahead.'               -> ok   msgs=[56] stop=[] | 
+M1v15  lim=3 'Nice, order it.'                  -> FAIL msgs=[56, 154] stop=['unresolved shopper update'] | Do you withdraw "Nice, order it."? Only exact unresolved selection cells "Nice"; earlier requirements stay. No
+M1v15  lim=3 'Sweet, get it.'                   -> FAIL msgs=[56, 154] stop=['unresolved shopper update'] | Do you withdraw "Sweet, get it."? Only exact unresolved selection cells "Sweet"; earlier requirements stay. No
+M1v15  lim=3 'Sounds good, buy it.'             -> ok   msgs=[56] stop=[] | 
+M1v15  lim=3 'Yes, great.'                      -> ok   msgs=[56] stop=[] | 
+M1v15  lim=3 'Brilliant — go ahead and buy it.' -> ok   msgs=[56] stop=[] | 
+M1v15  lim=3 'Fantastic, purchase it please.'   -> FAIL msgs=[56, 174] stop=['unresolved shopper update'] | Do you withdraw "Fantastic, purchase it please."? Only exact unresolved selection cells "Fantastic"; earlier r
+M1v14  lim=1 'Awesome, place the order.'        -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v14  lim=1 'Cool, grab it.'                   -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v14  lim=1 'Great, buy it.'                   -> ok   msgs=[56] stop=[] | 
+M1v14  lim=1 'Perfect, go ahead.'               -> ok   msgs=[56] stop=[] | 
+M1v14  lim=1 'Nice, order it.'                  -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v14  lim=1 'Sweet, get it.'                   -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v14  lim=1 'Sounds good, buy it.'             -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v14  lim=1 'Yes, great.'                      -> ok   msgs=[56] stop=[] | 
+M1v14  lim=1 'Brilliant — go ahead and buy it.' -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v14  lim=1 'Fantastic, purchase it please.'   -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v14  lim=2 'Awesome, place the order.'        -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v14  lim=2 'Cool, grab it.'                   -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v14  lim=2 'Great, buy it.'                   -> ok   msgs=[56] stop=[] | 
+M1v14  lim=2 'Perfect, go ahead.'               -> ok   msgs=[56] stop=[] | 
+M1v14  lim=2 'Nice, order it.'                  -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v14  lim=2 'Sweet, get it.'                   -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v14  lim=2 'Sounds good, buy it.'             -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v14  lim=2 'Yes, great.'                      -> ok   msgs=[56] stop=[] | 
+M1v14  lim=2 'Brilliant — go ahead and buy it.' -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v14  lim=2 'Fantastic, purchase it please.'   -> FAIL msgs=[56] stop=['unresolved shopper update'] | 
+M1v14  lim=3 'Awesome, place the order.'        -> FAIL msgs=[56, 269] stop=['unresolved shopper update'] | Do you withdraw these exact unresolved selection cells ["Awesome"] from "Awesome, place the order."? Earlier r
+M1v14  lim=3 'Cool, grab it.'                   -> FAIL msgs=[56, 255] stop=['unresolved shopper update'] | Do you withdraw these exact unresolved selection cells ["Cool"] from "Cool, grab it."? Earlier requirements st
+M1v14  lim=3 'Great, buy it.'                   -> ok   msgs=[56] stop=[] | 
+M1v14  lim=3 'Perfect, go ahead.'               -> ok   msgs=[56] stop=[] | 
+M1v14  lim=3 'Nice, order it.'                  -> FAIL msgs=[56, 256] stop=['unresolved shopper update'] | Do you withdraw these exact unresolved selection cells ["Nice"] from "Nice, order it."? Earlier requirements s
+M1v14  lim=3 'Sweet, get it.'                   -> FAIL msgs=[56, 256] stop=['unresolved shopper update'] | Do you withdraw these exact unresolved selection cells ["Sweet"] from "Sweet, get it."? Earlier requirements s
+M1v14  lim=3 'Sounds good, buy it.'             -> ok   msgs=[56, 238, 56] stop=[] | Does "Sounds good, buy it" give only your decision of acceptance about the exact selection in "May I buy 1 x W
+M1v14  lim=3 'Yes, great.'                      -> ok   msgs=[56] stop=[] | 
+M1v14  lim=3 'Brilliant — go ahead and buy it.' -> ok   msgs=[56, 250, 56] stop=[] | Does "Brilliant — go ahead and buy it" give only your decision of acceptance about the exact selection in "May
+M1v14  lim=3 'Fantastic, purchase it please.'   -> FAIL msgs=[56, 276] stop=['unresolved shopper update'] | Do you withdraw these exact unresolved selection cells ["Fantastic"] from "Fantastic, purchase it please."? Ea
+
+TALLY ('M0v17', 1) 5 / 10
+TALLY ('M0v17', 2) 5 / 10
+TALLY ('M0v17', 3) 5 / 10
+TALLY ('M0v16', 1) 5 / 10
+TALLY ('M0v16', 2) 5 / 10
+TALLY ('M0v16', 3) 5 / 10
+TALLY ('M1v15', 1) 5 / 10
+TALLY ('M1v15', 2) 5 / 10
+TALLY ('M1v15', 3) 5 / 10
+TALLY ('M1v14', 1) 3 / 10
+TALLY ('M1v14', 2) 3 / 10
+TALLY ('M1v14', 3) 5 / 10

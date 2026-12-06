@@ -101,3 +101,24 @@ Before the reviews were written, the restored copies were checked byte for byte.
 - single: `t_money_cause`, `t_tf6_trigger`;
 - multi: `m1_money_fresh`, `d1_dimension_compile`, `tf6_trigger`;
 - mixed: `t_n3_dbg`, `t_tf6_red2 x0`, `t_dupmoney_x0`.
+
+## Round 14: `r14-5963aa9/`
+
+These probes back `miners/*/REVIEW_Kevin_six_candidates_r14.md`. The reviewed
+delivery is `5963aa9`: sources `c50641a`, primary build `9a35eed`.
+
+- **`rerun/`**
+  - Every round-11, 12 and 13 script was run unchanged on `5963aa9`: 261 runs, each from its own folder, with both earlier `restore_old_agents.sh` scripts applied.
+  - Outputs are in `rerun/r11|r12|r13/…`, and `rerun_all.py` reproduces the run.
+  - Labels inside round-13 outputs such as "v16" name the `miners/` file path, which now holds the new code.
+- **`review-single/`** (scripts in `probes/`), **`review-multi/`** and **`review-mixed/`** (scripts next to their outputs): the new probes. Run each from its own folder. Some take arguments; the saved outputs used these:
+  - `review-multi/p2_basket_total.py`, `p6b_noapproval.py`, `p7_preposed_fresh.py`: `--old`, to include the earlier copies.
+  - `review-mixed/t0_price.py`: `new v16`.
+  - `review-mixed/t_trig.py`: run once per pair and concatenate (`x0:new`, `x0:v16`, `x1:new`, `x1:v14`). In one process the X0 and X1 helpers import different modules both named `common`.
+- **`restore_old_agents.sh`** recreates the eight earlier copies used for comparison: the `11fa34d` files for every slot, plus the single `4ff492d` files.
+
+Before the reviews were written, the restored copies were checked byte for byte. These eight probes were rerun from the repository copies with the arguments above, and each reproduced its saved output:
+
+- single: `r14_wording`, `r14_multiunit`;
+- multi: `p2_basket_total`, `p6b_noapproval`, `p7_preposed_fresh`;
+- mixed: `t_trig`, `t0_price`, `t0_n1_oneline`.

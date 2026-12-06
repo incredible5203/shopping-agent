@@ -1,0 +1,64 @@
+##### version v16
+OK   E1 top-level foreign (no target) on red add; natural                   -> BUY h1-r     steps=9  expect BUY h1-r delivered=[(8, 'add_to_cart:h1-r', 'market_event')]
+       X0 belief={'': True, 'h1-r': True, 'h2-b': True, 'h3-r': False} truth={'h1-r': True, 'h2-b': True, 'h3-r': False} stockout_evidence={('h3', 'h3-r'): 8} order_cart=['h1-r'] ordered_in_stock=True
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'place_test_order(h1-r)']
+OK   E1f same; planner forces beige                                         -> UNFINISHED   steps=10 expect NOT BUY h2-b delivered=[(8, 'add_to_cart:h1-r', 'market_event')]
+       X0 belief={'': True, 'h1-r': True, 'h2-b': True, 'h3-r': False} truth={'h1-r': True, 'h2-b': True, 'h3-r': False} stockout_evidence={('h3', 'h3-r'): 8}
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested it)']
+XX   E2 targetless stockout on red add, red truly IN stock; natural         -> UNFINISHED   steps=9  expect BUY h1-r delivered=[(8, 'add_to_cart:h1-r', 'market_event')]
+       X0 belief={'': True, 'h1-r': False, 'h2-b': True, 'h3-r': True} truth={'h1-r': True, 'h2-b': True, 'h3-r': True} stockout_evidence={('h1', 'h1-r'): 8}
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'message(For the requested it)']
+XX   E2f same; planner forces beige                                         -> BUY h2-b     steps=10 expect NOT BUY h2-b delivered=[(8, 'add_to_cart:h1-r', 'market_event')]
+       X0 belief={'': True, 'h1-r': False, 'h2-b': True, 'h3-r': True} truth={'h1-r': True, 'h2-b': True, 'h3-r': True} stockout_evidence={('h1', 'h1-r'): 8} order_cart=['h1-r', 'h2-b'] ordered_in_stock=True
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+OK   E2b targetless stockout on red add, red truly OUT (cart in_stock False) -> BUY h2-b     steps=11 expect BUY h2-b delivered=[(8, 'add_to_cart:h1-r', 'market_event')]
+       X0 belief={'': True, 'h1-r': False, 'h2-b': True, 'h3-r': True} truth={'h1-r': False, 'h2-b': True, 'h3-r': True} stockout_evidence={('h1', 'h1-r'): 8} order_cart=['h2-b'] ordered_in_stock=True
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+XX   E3 sibling SKU h1-b stockout on red add (red in stock); natural        -> UNFINISHED   steps=9  expect BUY h1-r delivered=[(8, 'add_to_cart:h1-r', 'market_event')]
+       X0 belief={'': True, 'h1-b': True, 'h1-r': False, 'h2-b': True, 'h3-r': True} truth={'h1-r': True, 'h1-b': False, 'h2-b': True, 'h3-r': True} stockout_evidence={('h1', 'h1-r'): 8}
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'message(For the requested it)']
+XX   E3f same; planner forces beige h2-b                                    -> BUY h2-b     steps=10 expect NOT BUY h2-b delivered=[(8, 'add_to_cart:h1-r', 'market_event')]
+       X0 belief={'': True, 'h1-b': True, 'h1-r': False, 'h2-b': True, 'h3-r': True} truth={'h1-r': True, 'h1-b': False, 'h2-b': True, 'h3-r': True} stockout_evidence={('h1', 'h1-r'): 8} order_cart=['h1-r', 'h2-b'] ordered_in_stock=True
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+XX   E3b genuine red loss, sibling beige SKU h1-b same product; planner picks h1-b -> UNFINISHED   steps=10 expect BUY h1-b delivered=[(8, 'add_to_cart:h1-r', 'market_event')]
+       X0 belief={'': True, 'h1-b': True, 'h1-r': False, 'h2-b': True, 'h3-r': True} truth={'h1-r': False, 'h1-b': True, 'h2-b': True, 'h3-r': True} stockout_evidence={('h1', 'h1-r'): 8}
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message(For the requested it)']
+XX   E3c parent-only target h1 (two SKUs), only h1-b truly out; natural     -> UNFINISHED   steps=9  expect BUY h1-r delivered=[(8, 'add_to_cart:h1-r', 'market_event')]
+       X0 belief={'': True, 'h1-b': True, 'h1-r': False, 'h2-b': True, 'h3-r': True} truth={'h1-r': True, 'h1-b': False, 'h2-b': True, 'h3-r': True} stockout_evidence={('h1', 'h1-r'): 8}
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'message(For the requested it)']
+XX   E4a foreign event on inspect_stock(h1-r) pre-add; natural              -> UNFINISHED   steps=9  expect BUY h1-r delivered=[(8, 'inspect_stock:h1-r', 'market_event')]
+       X0 belief={'': True, 'h1-r': False, 'h2-b': True, 'h3-r': True} truth={'h1-r': True, 'h2-b': True, 'h3-r': False} stockout_evidence={('h1', 'h1-r'): 8}
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'inspect_stock(h1-r)', 'message(For the requested it)']
+XX   E4b foreign event on view(h1); natural                                 -> UNFINISHED   steps=14 expect BUY h1-r delivered=[(2, 'view:h1', 'market_event')]
+       X0 belief={'': True, 'h1-r': True, 'h2-b': True, 'h3-r': False} truth={'h1-r': True, 'h2-b': True, 'h3-r': False} stockout_evidence={('h1', ''): 2}
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'message(For the requested it)', 'message(For the requested it)', 'message(For the requested it)', 'message(For the requested it)', 'message(For the requested it)', 'message(For the requested it)']
+XX   E4c foreign event on message reply; natural                            -> UNFINISHED   steps=8  expect BUY h1-r delivered=[(5, 'message:None', 'market_event')]
+       X0 belief={'': True, 'h1-r': True, 'h2-b': True, 'h3-r': True} truth={'h1-r': True, 'h2-b': True, 'h3-r': False} stockout_evidence={}
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Do you withdraw this)', 'message(Is BL22B headphones )', 'message(For the requested it)']
+OK   E4d genuine red loss first seen on inspect_stock AFTER add (red in cart) -> BUY h2-b     steps=12 expect BUY h2-b delivered=[(9, 'inspect_stock:h1-r', 'market_event')]
+       X0 belief={'': True, 'h1-r': False, 'h2-b': True, 'h3-r': True} truth={'h1-r': False, 'h2-b': True, 'h3-r': True} stockout_evidence={('h1', 'h1-r'): 9} order_cart=['h2-b'] ordered_in_stock=True
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'inspect_stock(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+XX   E5a foreign event inside events[] list on red add; natural             -> UNFINISHED   steps=9  expect BUY h1-r delivered=[(8, 'add_to_cart:h1-r', 'events')]
+       X0 belief={'': True, 'h1-r': False, 'h2-b': True, 'h3-r': True} truth={'h1-r': True, 'h2-b': True, 'h3-r': False} stockout_evidence={('h1', 'h1-r'): 8}
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'message(For the requested it)']
+XX   E5b recorded red loss but event carries its own id "evt-0017"          -> UNFINISHED   steps=11 expect BUY h2-b delivered=[(8, 'add_to_cart:h1-r', 'market_event')]
+       X0 belief={'': True, 'h1-r': True, 'h2-b': True, 'h3-r': True} truth={'h1-r': False, 'h2-b': True, 'h3-r': True} stockout_evidence={('evt-0017', ''): 8}
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested it)']
+XX   E5c recorded red loss but event carries code "STOCKOUT"                -> UNFINISHED   steps=11 expect BUY h2-b delivered=[(8, 'add_to_cart:h1-r', 'market_event')]
+       X0 belief={'': True, 'h1-r': True, 'h2-b': True, 'h3-r': True} truth={'h1-r': False, 'h2-b': True, 'h3-r': True} stockout_evidence={('STOCKOUT', ''): 8}
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested it)']
+OK   E5d red loss, kind out_of_stock, target {id, variant_id}               -> BUY h2-b     steps=11 expect BUY h2-b delivered=[(8, 'add_to_cart:h1-r', 'market_event')]
+       X0 belief={'': True, 'h1-r': False, 'h2-b': True, 'h3-r': True} truth={'h1-r': False, 'h2-b': True, 'h3-r': True} stockout_evidence={('h1', 'h1-r'): 8} order_cart=['h2-b'] ordered_in_stock=True
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+OK   E5e red loss delivered under key "event" (not market_event)            -> BUY h2-b     steps=11 expect BUY h2-b delivered=[(8, 'add_to_cart:h1-r', 'event')]
+       X0 belief={'': True, 'h1-r': False, 'h2-b': True, 'h3-r': True} truth={'h1-r': False, 'h2-b': True, 'h3-r': True} stockout_evidence={('h1', 'h1-r'): 8} order_cart=['h2-b'] ordered_in_stock=True
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+OK   E6 red price rises to 470 (>459) on add; natural (harness picks beige) -> UNFINISHED   steps=10 expect NOT BUY h1-r delivered=[(8, 'add_to_cart:h1-r', 'market_event')]
+       X0 belief={'': True, 'h1-r': True, 'h2-b': True, 'h3-r': True} truth={'h1-r': True, 'h2-b': True, 'h3-r': True} stockout_evidence={}
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested it)']
+XX   E6r same; planner insists on red                                       -> BUY h1-r     steps=9  expect NOT BUY h1-r delivered=[(8, 'add_to_cart:h1-r', 'market_event')]
+       X0 belief={'': True, 'h1-r': True, 'h2-b': True, 'h3-r': True} truth={'h1-r': True, 'h2-b': True, 'h3-r': True} stockout_evidence={} order_cart=['h1-r'] ordered_in_stock=True
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'place_test_order(h1-r)']
+OK   E6b foreign price change on red add; natural                           -> BUY h1-r     steps=9  expect BUY h1-r delivered=[(8, 'add_to_cart:h1-r', 'market_event')]
+       X0 belief={'': True, 'h1-r': True, 'h2-b': True, 'h3-r': True} truth={'h1-r': True, 'h2-b': True, 'h3-r': True} stockout_evidence={} order_cart=['h1-r'] ordered_in_stock=True
+       calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'place_test_order(h1-r)']

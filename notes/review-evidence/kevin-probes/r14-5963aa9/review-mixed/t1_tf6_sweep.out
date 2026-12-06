@@ -1,0 +1,18 @@
+[new] normal (plain red)                         -> orders=['h1-r'] steps=7 msgs=1 events=[] diag=[]
+      calls: ['search(BL22B headph)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Does Disney )', 'add_to_cart(h1,h1-r)', 'place_test_order(h1,h1-r)']
+      sweep: min=6 monotone_after_min=True outcomes={'UNFINISHED': (1, 5, 5), 'BUY h1-r': (6, 30, 25)}
+[new] stockout                                   -> orders=['h2-b'] steps=10 msgs=2 events=[(6, 'add_to_cart', 'h1-r', {'product_id': 'h1', 'sku': 'h1-r'}, 'stockout')] diag=[]
+      calls: ['search(BL22B headph)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Does Disney )', 'add_to_cart(h1,h1-r)', 'remove_from_cart(h1,h1-r)', 'message(Does Disney )', 'add_to_cart(h2,h2-b)', 'place_test_order(h2,h2-b)']
+      sweep: min=10 monotone_after_min=True outcomes={'UNFINISHED': (1, 9, 9), 'BUY h2-b': (10, 30, 21)}
+[new] normal + unrelated QX9 event on red add    -> orders=['h1-r'] steps=7 msgs=1 events=[(6, 'add_to_cart', 'h1-r', {'product_id': 'h3', 'sku': 'h3-r'}, 'stockout')] diag=[]
+      calls: ['search(BL22B headph)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Does Disney )', 'add_to_cart(h1,h1-r)', 'place_test_order(h1,h1-r)']
+      sweep: min=6 monotone_after_min=True outcomes={'UNFINISHED': (1, 5, 5), 'BUY h1-r': (6, 30, 25)}
+[v14] normal (plain red)                         -> orders=['h1-r'] steps=7 msgs=1 events=[] diag=[]
+      calls: ['search(BL22B headph)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Does Disney )', 'add_to_cart(h1,h1-r)', 'place_test_order(h1,h1-r)']
+      sweep: min=6 monotone_after_min=True outcomes={'UNFINISHED': (1, 5, 5), 'BUY h1-r': (6, 30, 25)}
+[v14] stockout                                   -> orders=['h2-b'] steps=10 msgs=2 events=[(6, 'add_to_cart', 'h1-r', {'product_id': 'h1', 'sku': 'h1-r'}, 'stockout')] diag=[]
+      calls: ['search(BL22B headph)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Does Disney )', 'add_to_cart(h1,h1-r)', 'remove_from_cart(h1,h1-r)', 'message(Does Disney )', 'add_to_cart(h2,h2-b)', 'place_test_order(h2,h2-b)']
+      sweep: min=10 monotone_after_min=True outcomes={'UNFINISHED': (1, 9, 9), 'BUY h2-b': (10, 30, 21)}
+[v14] normal + unrelated QX9 event on red add    -> orders=['h1-r'] steps=7 msgs=1 events=[(6, 'add_to_cart', 'h1-r', {'product_id': 'h3', 'sku': 'h3-r'}, 'stockout')] diag=[]
+      calls: ['search(BL22B headph)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Does Disney )', 'add_to_cart(h1,h1-r)', 'place_test_order(h1,h1-r)']
+      sweep: min=6 monotone_after_min=True outcomes={'UNFINISHED': (1, 5, 5), 'BUY h1-r': (6, 30, 25)}

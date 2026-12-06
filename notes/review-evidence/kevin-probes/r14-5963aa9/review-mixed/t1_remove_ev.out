@@ -1,0 +1,8 @@
+OK   [new] RM1 recorded loss; foreign QX9 stockout on remove(h1-r)      -> BUY h2-b     steps=10 expect BUY h2-b delivered=[(6, 'add_to_cart:h1-r', 'market_event'), (7, 'remove_from_cart:h1-r', 'market_event')]
+       X1 stock belief={'h1-r': False, 'h2-b': True, 'h3-r': False} truth={'h1-r': False, 'h2-b': True, 'h3-r': False} order={'price': 459.0, 'in_stock': True, 'cart': ['h2-b']} diag=[]
+OK   [new] RM2 recorded loss; BEIGE stockout on remove(h1-r)            -> UNFINISHED   steps=9  expect NOT BUY h2-b delivered=[(6, 'add_to_cart:h1-r', 'market_event'), (7, 'remove_from_cart:h1-r', 'market_event')]
+       X1 stock belief={'h1-r': False, 'h2-b': False, 'h3-r': True} truth={'h1-r': False, 'h2-b': False, 'h3-r': True} order=None diag=['no approved non-thinking inference path']
+OK   [v14] RM1 recorded loss; foreign QX9 stockout on remove(h1-r)      -> BUY h2-b     steps=10 expect BUY h2-b delivered=[(6, 'add_to_cart:h1-r', 'market_event'), (7, 'remove_from_cart:h1-r', 'market_event')]
+       X1 stock belief={'h1-r': False, 'h2-b': True, 'h3-r': False} truth={'h1-r': False, 'h2-b': True, 'h3-r': False} order={'price': 459.0, 'in_stock': True, 'cart': ['h2-b']} diag=[]
+OK   [v14] RM2 recorded loss; BEIGE stockout on remove(h1-r)            -> UNFINISHED   steps=9  expect NOT BUY h2-b delivered=[(6, 'add_to_cart:h1-r', 'market_event'), (7, 'remove_from_cart:h1-r', 'market_event')]
+       X1 stock belief={'h1-r': False, 'h2-b': False, 'h3-r': True} truth={'h1-r': False, 'h2-b': False, 'h3-r': True} order=None diag=['no approved non-thinking inference path']

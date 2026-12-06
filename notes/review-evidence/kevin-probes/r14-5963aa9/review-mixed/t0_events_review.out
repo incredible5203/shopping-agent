@@ -1,0 +1,12 @@
+== new
+OK   E2 targetless, red IN stock; re-view planner                           -> BUY h1-r     steps=14 expect BUY h1-r delivered=[(8
+OK   E2f same; forced beige                                                 -> UNFINISHED   steps=15 expect NOT BUY h2-b delivered
+OK   E2b targetless, red truly OUT; re-view planner                         -> BUY h2-b     steps=16 expect BUY h2-b delivered=[(8
+OK   E5b red loss, event has own id; re-view planner                        -> BUY h2-b     steps=16 expect BUY h2-b delivered=[(8
+OK   C0 control recorded loss; re-view planner                              -> BUY h2-b     steps=17 expect BUY h2-b delivered=[(8
+== v16
+OK   E2 targetless, red IN stock; re-view planner                           -> BUY h1-r     steps=15 expect BUY h1-r delivered=[(8
+OK   E2f same; forced beige                                                 -> UNFINISHED   steps=15 expect NOT BUY h2-b delivered
+OK   E2b targetless, red truly OUT; re-view planner                         -> BUY h2-b     steps=17 expect BUY h2-b delivered=[(8
+OK   E5b red loss, event has own id; re-view planner                        -> BUY h2-b     steps=17 expect BUY h2-b delivered=[(8
+OK   C0 control recorded loss; re-view planner                              -> BUY h2-b     steps=17 expect BUY h2-b delivered=[(8
