@@ -123,7 +123,16 @@ def test_tight_unhinted_hidden_need_is_a_disclosed_outside_target_loss(policies)
 def test_no_ordered_objective_keeps_the_existing_discovery_policy(policies):
     common,trial=policies['agent.py'];a=run_ordered(common,28,ordered=False);b=run_ordered(trial,28,ordered=False)
     emit('unordered-policy-control',common=a,trial=b)
-    assert a['calls']==b['calls']
+    # R15 M0-A1: a dispatched property-local no-preference answer is discovery
+    # progress, not assent. C-common fell through to QuoteCart mid-discovery;
+    # its pre-discovery reads, question order and purchase stay preserved.
+    names=lambda r:[c['name'] for c in r['calls']]
+    asked=lambda r:[c['args'] for c in r['calls'] if c['name']=='AskShopper']
+    first=names(a).index('AskShopper')
+    assert a['calls'][:first]==b['calls'][:first]
+    assert len(asked(b))>=len(asked(a)) and asked(b)[:len(asked(a))]==asked(a)
+    assert bought(a)==bought(b)=='a'
+    assert 'AskShopper' not in names(b)[names(b).index('QuoteCart'):]
 
 
 DESCRIPTION='Returns current full complete product records for the entire catalog.'

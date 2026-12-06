@@ -4,6 +4,8 @@ Adapted from the R14 checkpoint. Differences: primary/alternate identities are
 v19/v17; the frozen R15 acceptance fixtures are authenticated; a protected
 native optional-method AST may differ only when `native-method-deltas.json`
 records that exact method with a reason, and its current hash is reported.
+An independently adjudicated frozen-fixture correction is verified as the
+frozen Git witness plus only its transform in `frozen-fixture-transforms.json`.
 The public reference checkout has a different owner, so its read-only Git
 calls scope `safe.directory` to that invocation.
 """
@@ -78,9 +80,23 @@ def main():
     deltas = json.loads((HERE / "native-method-deltas.json").read_text())
     assert migrations["starting_commit"] == before["starting_commit"] == deltas["starting_commit"]
     prospective = json.loads((HERE / "preimplementation-acceptance.json").read_text())
+    # An adjudicated frozen-fixture correction is verified as the exact frozen
+    # Git witness plus only its recorded transform; everything else is byte-exact.
+    corrections = json.loads((HERE / "frozen-fixture-transforms.json").read_text())
+    corrected = {row["path"] for row in corrections["transforms"]}
     for row in prospective["fixtures"]:
         path = ROOT / row["path"]
-        assert path.stat().st_size == row["bytes"] and sha(path.read_bytes()) == row["sha256"], "Frozen acceptance changed: " + row["path"]
+        frozen = git("show", corrections["freeze_commit"] + ":" + row["path"])
+        assert len(frozen) == row["bytes"] and sha(frozen) == row["sha256"], "Frozen witness mismatch: " + row["path"]
+        if row["path"] in corrected:
+            expected = frozen.decode()
+            for change in corrections["transforms"]:
+                if change["path"] == row["path"]:
+                    expected = transform(expected, change)
+            assert path.read_text() == expected, "Unauthorized frozen fixture change: " + row["path"]
+        else:
+            assert path.stat().st_size == row["bytes"] and sha(path.read_bytes()) == row["sha256"], "Frozen acceptance changed: " + row["path"]
+    assert corrected <= {row["path"] for row in prospective["fixtures"]}
     allowed = ALLOWED | {row["path"] for row in migrations["transforms"]}
     changed = []
     for row in before["original_files"]:
@@ -142,7 +158,8 @@ def main():
     assert git("branch", "--show-current").decode().strip() == "master"
     result = {"starting_commit": before["starting_commit"], "head": git("rev-parse", "HEAD").decode().strip(),
               "stage": args.stage, "original_files_checked": len(before["original_files"]),
-              "authorized_original_changes": sorted(changed), "model_policy_asts_unchanged": True,
+              "authorized_original_changes": sorted(changed),
+              "adjudicated_frozen_fixture_corrections": sorted(corrected), "model_policy_asts_unchanged": True,
               "native_policy_asts_unchanged_except_recorded": True, "recorded_native_method_deltas": native_changed,
               "all_six_source_artifact_bytes_equal": args.stage == "final",
               "public_reference_clean_and_pinned": True, "targets": targets}

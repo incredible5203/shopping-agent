@@ -1,0 +1,22 @@
+--- tests/r15_mixed_worlds.py	2026-12-06 17:41:12.991091821 +0100
++++ /tmp/claude-1000/s/299790369037/scratchpad/fixcheck/r15_mixed_worlds_fixcheck.py	2026-12-06 18:13:15.613900512 +0100
+@@ -69,7 +69,7 @@
+             self.charges.append({'sku': variant['sku'], 'price': variant['price'], 'currency': 'PHP'})
+         result = super().handle(name, args)
+         if fire:
+-            self.conflict_step = len(self.calls) + 1
++            self.conflict_step = len(self.calls)
+             rows = self.variant('h1', 'h1-r')[1]['price']
+             result['added']['price'] = float(rows)
+             for line in result['cart']:
+--- tests/test_six_candidate_r15_mixed_acceptance.py	2026-12-06 17:42:14.082579969 +0100
++++ /tmp/claude-1000/s/299790369037/scratchpad/fixcheck/test_six_candidate_r15_mixed_acceptance.py	2026-12-06 18:13:58.091254433 +0100
+@@ -17,7 +17,7 @@
+ from test_mixed_alternate_contracts import TransactionProxy
+ from test_mixed_r11_remediation import load
+ from test_six_candidate_r14_mixed_acceptance import ConditionalWorld, execute
+-import r15_mixed_worlds as W
++import r15_mixed_worlds_fixcheck as W
+ 
+ PAIRS = [('agent.py', 'X0'), ('alternate.py', 'X1')]
+ CAP = 459

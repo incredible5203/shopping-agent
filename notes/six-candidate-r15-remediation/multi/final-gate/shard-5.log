@@ -1,0 +1,64 @@
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 16%]
+........................................................................ [ 22%]
+...........................................................F.F.......... [ 27%]
+........................................................................ [ 33%]
+........................................................................ [ 38%]
+........................................................................ [ 44%]
+........................................................................ [ 49%]
+........................................................................ [ 55%]
+........................................................................ [ 60%]
+........................................................................ [ 66%]
+........................................................................ [ 71%]
+........................................................................ [ 77%]
+........................................................................ [ 82%]
+........................................................................ [ 88%]
+........................................................................ [ 93%]
+........................................................................ [ 99%]
+..........                                                               [100%]
+=================================== FAILURES ===================================
+_ test_represented_selected_loss_recovers_same_model_other_colour[agent.py-query1] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+query = 'I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. Should that exact color/model sell out, keep the budget and stock requirement firm; try a different color of the same model before switching models.'
+
+    @pytest.mark.parametrize('query', ALT_TF6)
+    def test_represented_selected_loss_recovers_same_model_other_colour(target, query):
+        world = loss_case(target, query=query)
+>       assert world.purchases == [{'product_id': 'h2', 'sku': 'h2-b'}], world.calls
+E       AssertionError: []
+E       assert [] == [{'product_id...sku': 'h2-b'}]
+E         
+E         Right contains one more item: {'product_id': 'h2', 'sku': 'h2-b'}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r15_multi_acceptance.py:654: AssertionError
+_ test_represented_selected_loss_recovers_same_model_other_colour[alternate.py-query1] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+query = 'I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. Should that exact color/model sell out, keep the budget and stock requirement firm; try a different color of the same model before switching models.'
+
+    @pytest.mark.parametrize('query', ALT_TF6)
+    def test_represented_selected_loss_recovers_same_model_other_colour(target, query):
+        world = loss_case(target, query=query)
+>       assert world.purchases == [{'product_id': 'h2', 'sku': 'h2-b'}], world.calls
+E       AssertionError: []
+E       assert [] == [{'product_id...sku': 'h2-b'}]
+E         
+E         Right contains one more item: {'product_id': 'h2', 'sku': 'h2-b'}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r15_multi_acceptance.py:654: AssertionError
+=============================== warnings summary ===============================
+tests/test_review_candidate_build.py::test_delivered_review_filename_runs_actual_entrypoint_offline[single_precision]
+tests/test_review_candidate_build.py::test_delivered_review_filename_runs_actual_entrypoint_offline[multi_optimizer]
+tests/test_review_candidate_build.py::test_delivered_review_filename_runs_actual_entrypoint_offline[mixed_adaptive]
+  tests/test_review_candidate_build.py:112: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("family", list(build.FAMILIES))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_represented_selected_loss_recovers_same_model_other_colour[agent.py-query1]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_represented_selected_loss_recovers_same_model_other_colour[alternate.py-query1]
+2 failed, 1304 passed, 3 warnings in 220.54s (0:03:40)

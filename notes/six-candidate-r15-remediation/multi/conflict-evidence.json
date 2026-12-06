@@ -1,0 +1,74 @@
+{
+  "inputs": {
+    "implementations/multi_optimizer/agent.py": "e85f473b066021232a7606bf72fd645fee80bd70055c28558258b9c8271a0c39",
+    "implementations/multi_optimizer/alternate.py": "6b79396724b8951baa75e7896e7d120ec15735ce23b0dec88a7528c6d74923f2",
+    "tests/test_multi_specialization_policy.py": "fe13a52542a1d06c6de7712f2371538c288c10d5f26203d9db3aff82dc4d0709",
+    "tests/test_six_candidate_r15_multi_acceptance.py": "e8adc3dcc7480e59731392c6177bf7153a958722ff7d44deb367f0912aa16a8c"
+  },
+  "policy_conflict": {
+    "node": "tests/test_multi_specialization_policy.py::test_no_ordered_objective_keeps_the_existing_discovery_policy",
+    "original_expectation": "a['calls']==b['calls'] (current unordered-objective M0 calls identical to C-common d90ceede)",
+    "contract": "Plan M5/M0-A1: a dispatched property-local no-preference answer is discovery progress, not assent; M0 must not fall through to cart/quote work in the same iteration while affordable differing fields remain.",
+    "runs": {
+      "c_common_d90ceede": {
+        "purchase": "a",
+        "questions": 3,
+        "steps": 11,
+        "calls": [
+          "FindItems",
+          "ReadItem",
+          "ReadItem",
+          "ReadItem",
+          "ReadItem",
+          "AskShopper",
+          "QuoteCart",
+          "AskShopper",
+          "ReadItem",
+          "AskShopper",
+          "Finish"
+        ],
+        "asked": [
+          "For your requested widget, any preference for finish? Observed values: \"matte\", \"gloss\".",
+          "For your requested widget, any preference for format? Observed values: \"wide\", \"narrow\".",
+          "For your requested widget, any preference for pattern? Observed values: \"plain\", \"dotted\"."
+        ]
+      },
+      "current_source": {
+        "purchase": "a",
+        "questions": 4,
+        "steps": 12,
+        "calls": [
+          "FindItems",
+          "ReadItem",
+          "ReadItem",
+          "ReadItem",
+          "ReadItem",
+          "AskShopper",
+          "AskShopper",
+          "AskShopper",
+          "AskShopper",
+          "QuoteCart",
+          "ReadItem",
+          "Finish"
+        ],
+        "asked": [
+          "For your requested widget, any preference for finish? Observed values: \"matte\", \"gloss\".",
+          "For your requested widget, any preference for format? Observed values: \"wide\", \"narrow\".",
+          "For your requested widget, any preference for pattern? Observed values: \"plain\", \"dotted\".",
+          "For your requested widget, any preference for texture? Observed values: \"smooth\", \"rough\"."
+        ]
+      }
+    }
+  },
+  "query1_fixture_defect": {
+    "node": "tests/test_six_candidate_r15_multi_acceptance.py::test_represented_selected_loss_recovers_same_model_other_colour[*-query1]",
+    "predicate_quote": "try another color of the same model before changing models",
+    "quote_in_query": false,
+    "construction": {
+      "current:agent.py": "ValueError('invalid sourced predicate')",
+      "current:alternate.py": "ValueError('unbound predicate')",
+      "62b7640:agent.py": "ValueError('invalid sourced predicate')",
+      "62b7640:alternate.py": "ValueError('unbound predicate')"
+    }
+  }
+}

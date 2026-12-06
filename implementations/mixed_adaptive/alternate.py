@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v16'
+IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v17'
 
 import copy
 import itertools
@@ -416,6 +416,46 @@ def reply_envelope(data, response_schema=None):
     return reply_envelope(value) if isinstance(value,dict) else value
 
 
+PROPERTY_CHOICE_FRAME=frozenset({'go','for','one','ones','needs','needed','choose','pick','take','opt'})
+
+
+def detach_hedged_preferences(text):
+    """Strip leading self-contained `if possible` preference sentences only.
+
+    The hedge must be the whole antecedent and a preference the consequent,
+    with no anaphora to the fallback, negation, purchase/message act, sequence
+    or else branch. Any other later conditional remains a continuation.
+    """
+    while True:
+        head=re.match(r"\s*((?:if|when) (?:(?:it(?:'s| is) )?possible|you can),?\s+[^.!?]*[.!]?)",text,re.I)
+        if not head:return text
+        consequent=re.sub(r"^(?:if|when) (?:(?:it(?:'s| is) )?possible|you can),?\s+",'',head[1],flags=re.I).strip()
+        liked=re.fullmatch(r"(?:i(?:'d| would) (?:like|prefer|appreciate)\s+[^.!?]+|[^.!?]+ would be (?:nice|great|good|preferred))[.!]?",consequent,re.I)
+        if not liked or re.search(r"\b(?:otherwise|else|not|no|never|unless|instead|before|after|then|buy|order|purchase|checkout|message|ask|tell|notify|contact|approve|approval|cancel|decline|fails?|failed|disappears?|unavailable|gone|another|different|that|this|these|those|same)\b|n't|\d",consequent,re.I):return text
+        text=text[head.end():].lstrip()
+
+
+def comment_disposition(value):
+    """Whole-reply classification of the named fragment as only a comment.
+
+    Allowed clauses: the explicit comment classification, an explicit
+    no-added-request statement, or an affirmative purchase act. Anything else
+    keeps the registered condition unresolved.
+    """
+    if not isinstance(value,str) or '?' in value:return False
+    target=r"(?: (?:on|about) (?:your|the|that|this) (?:choice|pick|selection|suggestion|proposal|find|item))?"
+    found=False
+    for chunk in re.split(r'[.!;,\u2014\u2013]',value):
+        clause=' '.join(chunk.replace('\u2019',"'").split()).lower()
+        if not clause:continue
+        if re.fullmatch(r"(?:that|it|this|those|these|the (?:first |earlier )?(?:part|bit|words?)) (?:was|were|is) (?:just |only |merely |simply )?(?:a |an )?(?:comment|remark|observation|aside|compliment)s?"+target,clause) or re.fullmatch(r"(?:i|we) (?:was|were) (?:just |only |merely |simply )(?:commenting|remarking)"+target,clause):
+            found=True;continue
+        if re.fullmatch(r"nothing (?:more|else)|no (?:other |added |additional )?(?:conditions?|requirements?|requests?)|not (?:a|any) (?:condition|requirement)",clause):continue
+        if transaction_act(clause) is True:continue
+        return False
+    return found
+
+
 def same_goal_value(left,right):
     """Lossless numeric echo, never a new goal or boolean/number coercion."""
     if type(left) is bool or type(right) is bool:return type(left) is type(right) and left==right
@@ -743,9 +783,25 @@ class TransactionWorkflow:
         row = self.listings.get(tuple(key),{})
         return encoded({name:row.get(name) for name in ('attributes','title','price','stock','currency','seller','opened','category')})
 
+    def offer_coordinate_names(self):
+        """Attribute names that the declared read bindings own as offer facts."""
+        names=set()
+        for interface in self.interfaces:
+            read=interface.get('read',{}) if isinstance(interface,dict) else {}
+            for field in ('price','stock','currency','sku'):
+                for name in (field,'variant_'+field):
+                    path=read.get(name)
+                    if isinstance(path,list) and len(path)==1 and isinstance(path[0],str):names.add(path[0])
+        return names
+
     def membership_stamp(self, key):
-        record=self.listings.get(tuple(key),{})
-        return encoded({'identity':tuple(key),'title':record.get('title'),'attributes':record.get('attributes'),'category':record.get('category')})
+        # Identity membership covers the observed product identity, not its
+        # separately bound current price/stock coordinates; those keep their own
+        # freshness, eligibility and consent invalidation.
+        record=self.listings.get(tuple(key),{});attributes=record.get('attributes')
+        if isinstance(attributes,dict):
+            owned=self.offer_coordinate_names();attributes={name:value for name,value in attributes.items() if name not in owned}
+        return encoded({'identity':tuple(key),'title':record.get('title'),'attributes':attributes,'category':record.get('category')})
 
     def membership_current(self, item, key):
         answer=self.membership.get((str(item),tuple(key)))
@@ -986,6 +1042,9 @@ class TransactionWorkflow:
                 current = [tier_outcome(tier,(line['id'],line.get('sku',''))) for tier in fallback['tiers']]
                 selected = next((index for index,result in enumerate(current) if result is True),None)
                 if selected is None: verdicts.append(None if None in current else False);continue
+                changed = self.changed_coordinate(fallback,line,selected)
+                if changed is not True:
+                    verdicts.append(changed);continue
                 if selected:
                     if not self.inventory_complete(str(line['item'])) and not self.selected_loss_permits(fallback,line,selected):
                         verdicts.append(None);continue
@@ -1007,7 +1066,7 @@ class TransactionWorkflow:
         remainder=document[offset+len(antecedent):]
         boundary=re.search(r'[.!?]',remainder)
         body=remainder[:boundary.start()] if boundary else remainder
-        rest=remainder[boundary.end():].lstrip() if boundary else ''
+        rest=detach_hedged_preferences(remainder[boundary.end():].lstrip() if boundary else '')
         if re.match(r'(?:if|when|should|unless)\b',rest,re.I) or re.search(r'(?:^|[.!?;,]|\band)\s*(?:otherwise|else)\b',rest,re.I):raise ContractError('conditional continuation cannot be detached')
         segments=re.split(r';|\s+and\s+(?=(?:keep|try|choose|use|pick|buy|select)\b)',body,flags=re.I)
         journal=[]
@@ -1041,16 +1100,62 @@ class TransactionWorkflow:
         document=self.documents.get(str(source),{}).get('value')
         if not isinstance(document,str) or document.count(quote)!=1:raise ContractError('fallback needs one actual conditional source')
         effects=self.transition_effects(document,quote,fallback,goals)
-        if unresolved:return {'source':source,'quote':quote,'from_tier':start,'to_tier':stop,'unresolved':True}
+        if unresolved:return {'source':source,'quote':quote,'from_tier':start,'to_tier':stop,'unresolved':True,'effects':effects}
         first=fallback['tiers'][0]['conditions'];next_ids=fallback['tiers'][1]['conditions']
         for effect in effects:
             if effect['effect']!='next' or not effect.get('retain'):continue
             field=effect['retain'].casefold()
             if field in {'item','offer','variant'}:continue
             ids=[identifier for identifier in first if (goals or self.goals or {}).get('tests',{}).get(identifier,{}).get('field','').casefold()==field]
-            if not ids:return {'source':source,'quote':quote,'from_tier':start,'to_tier':stop,'unresolved':True}
+            if not ids:return {'source':source,'quote':quote,'from_tier':start,'to_tier':stop,'unresolved':True,'effects':effects}
             if any(identifier not in next_ids for identifier in ids):raise ContractError('fallback next tier omits source-retained field '+field)
         return {'source':source,'quote':quote,'from_tier':start,'to_tier':stop,'effects':effects}
+
+    def lost_selection(self, fallback, line):
+        """The actually lost first-tier selection of this item, from current evidence."""
+        item=str(line['item']);own=(line['id'],line.get('sku',''))
+        for (owner,key),proof in self.selected_offers.items():
+            if owner!=item or key==own or proof['fallback']!=encoded(fallback) or proof['tier']!=0:continue
+            row=self.listings.get(key,{});stock=row.get('stock')
+            if row.get('stock_step',row.get('step',-1))>proof['step'] and (stock is False or type(stock) is int and stock<proof['quantity']):return key
+        return None
+
+    def changed_coordinate(self, fallback, line, tier):
+        """A parsed `another/a different <field>` edge must actually change it.
+
+        The word maps to one first-tier test field by its own name, or to the
+        single field the permitted tier drops beyond source-retained fields.
+        The candidate must differ from the lost selected reference (or the
+        first-tier equality value). Unknown mapping/value is never permission.
+        """
+        try:contract=self.selected_loss_contract(fallback)
+        except ContractError:return None
+        if not contract:return True
+        if tier==0 and self.lost_selection(fallback,line) is not None:tier=contract['to_tier']
+        if tier!=contract['to_tier']:return True
+        edge=next((row for row in contract.get('effects',[]) if row.get('effect')=='next'),None)
+        word=edge.get('coordinate') if edge else None
+        def stem(text):return ' '.join(str(text).casefold().replace('_',' ').split()).rstrip('s')
+        if not isinstance(word,str) or stem(word) in {'item','offer','variant','one'}:return True
+        tests=self.goals.get('tests',{});first=[str(identifier) for identifier in fallback['tiers'][0]['conditions']]
+        fields={identifier:tests.get(identifier,{}).get('field') for identifier in first}
+        named=sorted({field for field in fields.values() if isinstance(field,str) and stem(field)==stem(word)})
+        if not named:
+            kept={str(identifier) for identifier in fallback['tiers'][tier]['conditions']}
+            retained=stem(edge.get('retain') or '')
+            named=sorted({field for identifier,field in fields.items() if identifier not in kept and isinstance(field,str) and stem(field)!=retained})
+        if len(named)!=1 or named[0].startswith('@'):return None
+        field=named[0];own=(line['id'],line.get('sku',''))
+        lost=self.lost_selection(fallback,line)
+        if lost is None:
+            lost=next((key for (owner,key),proof in self.selected_offers.items() if owner==str(line['item']) and key!=own and proof['fallback']==encoded(fallback) and proof['tier']==contract['from_tier']),None)
+        reference=self.field(lost,field)[0] if lost is not None else None
+        if reference is None:
+            values=[tests[identifier].get('value') for identifier in first if fields.get(identifier)==field and tests[identifier].get('op','eq')=='eq']
+            reference=values[0] if len(values)==1 else None
+        actual=self.field(own,field)[0]
+        same=self.relation(actual,reference,'eq') if reference is not None and actual is not None else None
+        return None if same is None else not same
 
     def selected_loss_permits(self, fallback, line, selected):
         contract=self.selected_loss_contract(fallback)
@@ -1367,7 +1472,12 @@ class TransactionWorkflow:
         if effect == 'ask':
             if self.goals.get('questions_limit') is not None and self.questions >= self.goals['questions_limit']:
                 raise ContractError('actual message budget exhausted')
-            if action.get('optional') and (self.limit-self.step <= self.reserve()['steps'] or self.goals.get('questions_limit') is not None and self.goals['questions_limit']-self.questions <= self.reserve()['messages']):
+            # Ordinary property discovery is optional by its actual role. A model
+            # flag cannot make it spend mandatory approval/ending reserves; an
+            # actual duty-bound question keeps its required status.
+            role=action.get('question',{}) if isinstance(action.get('question'),dict) else {}
+            discovery=role.get('kind')=='property' and not (duty and duty.get('required',True))
+            if (action.get('optional') or discovery) and (self.limit-self.step <= self.reserve()['steps'] or self.goals.get('questions_limit') is not None and self.goals['questions_limit']-self.questions <= self.reserve()['messages']):
                 raise ContractError('optional question consumes finish/process reserve')
             question = action.get('question',{})
             if question.get('kind') in {'approval','membership_approval','duty'}:
@@ -1739,6 +1849,10 @@ class TransactionWorkflow:
                         if not anchor or not anchor<=words:continue
                         if self.negative_literal(fragment,expected)!=(test.get('op') in {'ne','not_contains'}):continue
                         allowed=scaffolding|anchor|{'item'}|set(re.findall(r'[a-z0-9]+',item))|set(re.findall(r'[a-z0-9]+',str(test.get('field','')).lower()))|set(re.findall(r'[a-z0-9]+',str(test.get('unit','')).lower()))
+                        if question.get('kind')=='property' and test.get('field')==question.get('field') and item==str(question.get('item')):
+                            # Choice/necessity frame of a complete answer to this
+                            # exact property question; extra objects stay unowned.
+                            allowed|=PROPERTY_CHOICE_FRAME
                         if test.get('_operation') in {'withdraw','strength'}:allowed|={'drop','remove','withdraw','condition','requirement','optional','hard','soft','make','treat','as'}
                         if words<=allowed:accounted=True;break
                     if accounted:break
@@ -2512,6 +2626,9 @@ class TransactionWorkflow:
             affected=list(self.actual_cart or [])+self.action_lines(action,interface)
             for line in affected:self.cart_offer_floors[(line['id'],line.get('sku',''))]=self.step
         if not isinstance(data,dict):return
+        # Every actual same-receipt row/cart/event price for one exact target.
+        # A contradiction is unknown price; no witness may overwrite another.
+        receipt_prices={}
         if effect in {'cart_insert','cart_remove','cart_read'}:
             rows=locate(data,read.get('cart_lines'))
             observed=[(row,False) for row in rows] if isinstance(rows,list) else []
@@ -2540,13 +2657,12 @@ class TransactionWorkflow:
                 if stock is not None:listing['stock']=stock;listing['stock_step']=self.step
                 if price is not None and price>=0 and isinstance(currency,str) and currency:
                     prices.setdefault(key,set()).add((price,currency))
+                    receipt_prices.setdefault(key,set()).add((price,currency))
                     listing['price']=price;listing['currency']=currency
                 if stock is not None and price is not None and price>=0 and currency:
                     listing['step']=self.step
             for key,values in prices.items():
-                if len(values)>1:
-                    self.listings[key]['price']=None;self.listings[key]['step']=min(self.listings[key].get('step',-1),self.step-1)
-                    self.approved=None;self.offer_quotes.clear()
+                if len(values)>1:self.price_conflict(key)
         event=data.get('market_event',data.get('event'))
         if isinstance(event,dict) and any(field in event for field in ('new_price','in_stock_after')) and self.fresh_event_receipt(event):
             identifier,sku,fresh=self.event_owner(event)
@@ -2559,12 +2675,35 @@ class TransactionWorkflow:
                 if not exact or not fresh:continue
                 stock=stock_amount(event.get('in_stock_after'));price=scoped_number(event.get('new_price'),str(event.get('currency','')))
                 if stock is not None:listing['stock']=stock;listing['stock_step']=self.step
+                witnessed=receipt_prices.get(key,set())
+                if 'new_price' in event and event.get('new_price') is not None and (price is None or price<0 or not isinstance(event.get('currency'),str) or not event.get('currency') or witnessed and witnessed!={(price,event['currency'])}):
+                    # Same-receipt rows and the event disagree (amount or
+                    # literal unit), or the event price is unusable. Neither
+                    # the cheaper nor the newer value certifies current cost.
+                    self.price_conflict(key);continue
+                if len(witnessed)>1 or key in getattr(self,'price_conflicts',{}) and self.price_conflicts[key]==self.step:continue
                 if price is not None and price>=0 and event.get('currency'):
                     listing['price']=price;listing['currency']=event['currency']
                 # A partial event changes known facts but does not refresh the
                 # unreported coordinates. Re-read before any next commitment.
                 if stock is not None and price is not None and event.get('currency'):listing['step']=self.step
             self.approved=None;self.offer_quotes.clear()
+
+    def price_conflict(self, key):
+        """Contradictory current price: unknown until a later actual scoped read.
+
+        The stale listing step leaves an exact current-offer debt that the
+        existing mandatory recovery pays with the bound inspect/offer read.
+        Dependent eligibility, quotes and consent are invalidated.
+        """
+        listing=self.listings.get(key)
+        if listing is None:return
+        listing['price']=None;listing['step']=min(listing.get('step',-1),self.step-1)
+        self.cart_offer_floors[key]=max(self.cart_offer_floors.get(key,0),self.step)
+        conflicts=getattr(self,'price_conflicts',None)
+        if conflicts is None:self.price_conflicts={};conflicts=self.price_conflicts
+        conflicts[key]=self.step
+        self.approved=None;self.offer_quotes.clear()
 
     def finishing_alternative(self, proposed):
         """Replace a declined redundant read with an actually proved next debt.
@@ -3162,6 +3301,12 @@ class TransactionWorkflow:
                 self.offer_quotes[self.line_scope(self.actual_cart)]={'total':total,'revision':self.revision,'cart_epoch':self.cart_epoch,'facts':encoded([(key,self.listing_stamp(key)) for key in sorted({(line['id'],line.get('sku','')) for line in self.actual_cart})]),'valid':valid}
         if effect=='ask':
             question=action.get('question',{});answer=sentence_vote(data);lines=action.get('lines',[])
+            if question.get('kind') in {'approval','membership_approval'} and not isinstance(data,str) and isinstance(data,(bool,int,float)):
+                # A non-text scalar is shopper consent only through an actual
+                # declared scalar reply contract of that exact JSON type.
+                schema=self.tools.get(action['tool'],{}).get('response_schema')
+                declared={'boolean'} if isinstance(data,bool) else {'integer','number'} if isinstance(data,int) else {'number'}
+                if not (isinstance(schema,dict) and schema.get('type') in declared):answer=None
             if question.get('kind')=='financial_relation':self.accept_financial_answer(source,action,data)
             if answer is None and question.get('kind')=='revision' and isinstance(data,str):
                 change=question['changes'][0];target=change['target'];new=change.get('value')
@@ -3207,6 +3352,10 @@ class TransactionWorkflow:
                 explanation=self.detail_correction(data,{'direction':'accept'})
                 if explanation is not None and explanation['affirm_transition']:
                     answer=True;self.documents[source]['argument_disposition_ownership']=explanation['journal']
+                elif comment_disposition(data):
+                    # Only the registered fragment's role is resolved; fresh
+                    # purchase consent is still a separate exact approval.
+                    answer=True;self.documents[source]['argument_disposition_ownership']=[{'meaning':'comment_only','units':copy.deepcopy(question.get('argument_units'))}]
             registration=self.role_dispatches.get(encoded((action['tool'],action['args'])))
             exact_argument=not question.get('argument_units') or registration and registration['action']==action and self.step>registration['step'] and question.get('argument_stamp')==self.semantic_stamp(str(question['source'])) and question['argument_units']==self.selection_arguments.get(str(question['source']),{}).get('units')
             if question.get('kind')=='condition_withdrawal' and answer is True and exact_argument:

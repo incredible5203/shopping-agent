@@ -1,6 +1,6 @@
 {
   "starting_commit": "48a70f10f152f7cd0da564a1cb2a50a3d385e87e",
-  "scope": "Routine current MIXED alternate identity advance only unless a later independently adjudicated contract conflict adds an exact recorded transform with its original Git witness. All original fixtures, behavioral assertions and frozen acceptance files remain protected.",
+  "scope": "Routine current MIXED alternate identity advance plus independently adjudicated exact behavioral migrations recorded below with their original Git witness at the starting commit. All other original fixtures, behavioral assertions and frozen acceptance files remain protected.",
   "transforms": [
     {
       "path": "tests/test_mixed_alternate_contracts.py",
@@ -8,6 +8,13 @@
       "old": "assert alternate.IMPLEMENTATION_ID=='mixed_adaptive.transaction_workflow.v16'",
       "new": "assert alternate.IMPLEMENTATION_ID=='mixed_adaptive.transaction_workflow.v17'",
       "reason": "Advance the current workflow identity with the authorized R15 implementation; retain architecture exclusions, strict size and all behavioral tests."
+    },
+    {
+      "path": "tests/test_multi_specialization_policy.py",
+      "function": "test_no_ordered_objective_keeps_the_existing_discovery_policy",
+      "old": "    assert a['calls']==b['calls']",
+      "new": "    # R15 M0-A1: a dispatched property-local no-preference answer is discovery\n    # progress, not assent. C-common fell through to QuoteCart mid-discovery;\n    # its pre-discovery reads, question order and purchase stay preserved.\n    names=lambda r:[c['name'] for c in r['calls']]\n    asked=lambda r:[c['args'] for c in r['calls'] if c['name']=='AskShopper']\n    first=names(a).index('AskShopper')\n    assert a['calls'][:first]==b['calls'][:first]\n    assert len(asked(b))>=len(asked(a)) and asked(b)[:len(asked(a))]==asked(a)\n    assert bought(a)==bought(b)=='a'\n    assert 'AskShopper' not in names(b)[names(b).index('QuoteCart'):]",
+      "reason": "Plan M5 / Anthony M0-A1 (confirmed) requires that a dispatched no-preference answer not fall through to cart/quote work while affordable differing fields remain. The C-common d90ceede control asked finish, received no-preference, issued QuoteCart mid-discovery and never asked texture (3 questions, 11 steps); repaired M0 asks all four affordable differing fields before QuoteCart (4 questions, 12 steps) and buys the same 'a'. Exact call identity with that control therefore encodes the defect. The migration retains identical pre-discovery reads, the control's question order as a prefix, the same purchase, and adds that no question follows the quote. Evidence: multi/conflict-evidence-final.json. Original Git witness: starting commit."
     }
   ]
 }

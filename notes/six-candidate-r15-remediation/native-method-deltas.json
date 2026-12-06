@@ -1,5 +1,17 @@
 {
   "starting_commit": "48a70f10f152f7cd0da564a1cb2a50a3d385e87e",
   "scope": "Protected R14 native optional-method AST witnesses. A method listed here may change only for the recorded demonstrated question-input or mandatory-safety defect; its retained cohort behavior must be proved separately. Unlisted protected methods must remain AST-identical.",
-  "deltas": []
+  "deltas": [
+    {
+      "source": "implementations/single_precision/alternate.py",
+      "method": "PrecisionProofs.optional_question",
+      "before_ast_sha256": "5d5a05e1fc49113faab4e664c9131af14ccceb2c0d57f60d2769d9ccca964fff",
+      "after_ast_sha256": "e46b74e934da3fb2adff03088e312c4e6813c6d96c113d68001cd5e2c0074202",
+      "reason": "Plan-named narrow exception for the demonstrated question-input defect Anthony S-A1: the method read only SKU-level row['fields'], so product-owned facts were never discoverable. Four input expressions now read the owner-aware observed_fields(row) view and already-constrained @product paths are excluded by plain name. Scoring tuple, sort order, question text, schema fitting, ask payload and plan()'s proof/question bottleneck ordering are unchanged; the other seven protected SINGLE methods are AST-identical.",
+      "evidence": [
+        "notes/six-candidate-r15-remediation/single/native-method-delta-evidence.json",
+        "notes/six-candidate-r15-remediation/single/optional-question-delta.diff"
+      ]
+    }
+  ]
 }

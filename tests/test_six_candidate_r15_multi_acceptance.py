@@ -628,6 +628,9 @@ def loss_case(target, *, query=None, trigger_quote=None, stockout='h1-r', approv
     world = f.TF6World(products, query + (' Ask for my approval before ordering.' if approval else ''),
                        stockout_on_add=stockout, shopper=lambda text, w: 'Yes.', max_steps=30)
     request = f.tf6_contract()
+    if request['predicates'][1]['quote'] not in query:
+        # Source the model predicate from the alternative query's own command.
+        request['predicates'][1]['quote'] = re.search(r'try a \w+ color of the same model before \w+ models', query)[0]
     branch = query.split('. ', 1)[1]
     sentence = re.search(r'(?:If|Should)\b[^.]*\.', query)[0]
     fallback = {'item': '1', 'quote': branch,

@@ -1,0 +1,11 @@
+{
+ "method": "PrecisionProofs.optional_question",
+ "source": "implementations/single_precision/alternate.py",
+ "before_git_object": "5ccaad1:implementations/single_precision/alternate.py",
+ "before_ast_sha256": "5d5a05e1fc49113faab4e664c9131af14ccceb2c0d57f60d2769d9ccca964fff",
+ "after_ast_sha256": "e46b74e934da3fb2adff03088e312c4e6813c6d96c113d68001cd5e2c0074202",
+ "diff_file": "optional-question-delta.diff",
+ "diff_sha256": "3e8c85286df0517afc5bef4578a16975b731cc855cfd2c20065e39308677574a",
+ "reason": "Demonstrated question-input defect (Anthony S-A1): the protected method read only SKU-level row['fields'], so product-owned facts were never discoverable. The change swaps that input for the owner-aware observed_fields(row) view (SKU fields plus unshadowed scalar parent facts; a SKU/parent contradiction is one distinct observation) and excludes already-constrained @product paths by natural name.",
+ "unchanged": "Proposal scoring tuple (hint, request mention, objective impact, title support, separation, count, field), sort order, question text form, schema fitting, ask payload and the S1 proof/question bottleneck ordering in plan() are unchanged; plan, decisive_question, proof_outcomes and cart_work ASTs are unchanged."
+}

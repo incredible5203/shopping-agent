@@ -1,0 +1,30 @@
+{
+  "freeze_commit": "5ccaad15df910a6e006df2e72d16581b270497c5",
+  "scope": "Exact independently adjudicated corrections to frozen R15 acceptance fixtures. The frozen bytes remain the Git witness at the freeze commit; the current file must equal that witness with only these transforms applied. preimplementation-acceptance.json is not rewritten.",
+  "transforms": [
+    {
+      "path": "tests/r15_mixed_worlds.py",
+      "function": "handle",
+      "old": "            self.conflict_step = len(self.calls) + 1",
+      "new": "            self.conflict_step = len(self.calls)",
+      "reason": "Step-accounting defect in the test-local world. RecordedTF6World.respond appends the call before handle(), so len(self.calls) is already the conflicting add's step; +1 made reads_after_conflict() (documented as 'later actual calls') skip the read immediately after the add. The four test_conflicting_receipt_clears_only_after_subsequent_scoped_evidence cases then rejected the contractually sufficient one scoped view(h1) reread at step 7 before the 430/452 order at step 8. conflict_step is otherwise used only as a truthy flag; the corrected count includes one more read and is at least as strict against the <=4 bound. No assertion, expected price or other fixture changes. Agent scratch evidence: mixed/fixture-offbyone-check.*.",
+      "affected_nodes": [
+        "tests/test_six_candidate_r15_mixed_acceptance.py::test_conflicting_receipt_clears_only_after_subsequent_scoped_evidence[430-470-agent.py-X0]",
+        "tests/test_six_candidate_r15_mixed_acceptance.py::test_conflicting_receipt_clears_only_after_subsequent_scoped_evidence[430-470-alternate.py-X1]",
+        "tests/test_six_candidate_r15_mixed_acceptance.py::test_conflicting_receipt_clears_only_after_subsequent_scoped_evidence[452-461-agent.py-X0]",
+        "tests/test_six_candidate_r15_mixed_acceptance.py::test_conflicting_receipt_clears_only_after_subsequent_scoped_evidence[452-461-alternate.py-X1]"
+      ]
+    },
+    {
+      "path": "tests/test_six_candidate_r15_multi_acceptance.py",
+      "function": "loss_case",
+      "old": "    request = f.tf6_contract()\n",
+      "new": "    request = f.tf6_contract()\n    if request['predicates'][1]['quote'] not in query:\n        # Source the model predicate from the alternative query's own command.\n        request['predicates'][1]['quote'] = re.search(r'try a \\w+ color of the same model before \\w+ models', query)[0]\n",
+      "reason": "Fixture sourcing defect. loss_case reused tf6_contract(), whose model predicate quotes 'try another color of the same model before changing models'; that text does not occur in ALT_TF6[1] ('try a different color of the same model before switching models'). Both 62b7640 and repaired engines therefore correctly rejected the contract as an unsourced predicate ('invalid sourced predicate' / 'unbound predicate') before any episode, so the query1 cases could only pass by accepting unsourced predicates. The correction sources the same predicate from the alternative query's own command, exactly as tests/test_six_candidate_r15_multi_boundaries.py does; every case whose query already contains the sourced quote (the default and all modified-default adverse variants) is unchanged. Evidence: multi/conflict-evidence-final.json.",
+      "affected_nodes": [
+        "tests/test_six_candidate_r15_multi_acceptance.py::test_represented_selected_loss_recovers_same_model_other_colour[agent.py-query1]",
+        "tests/test_six_candidate_r15_multi_acceptance.py::test_represented_selected_loss_recovers_same_model_other_colour[alternate.py-query1]"
+      ]
+    }
+  ]
+}

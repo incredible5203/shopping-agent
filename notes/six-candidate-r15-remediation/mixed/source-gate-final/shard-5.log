@@ -1,0 +1,112 @@
+........................................................................ [  6%]
+.....................................................FFFF............... [ 12%]
+........................................................................ [ 18%]
+........................................................................ [ 24%]
+........................................................................ [ 30%]
+........................................................................ [ 36%]
+........................................................................ [ 43%]
+........................................................................ [ 49%]
+........................................................................ [ 55%]
+........................................................................ [ 61%]
+........................................................................ [ 67%]
+........................................................................ [ 73%]
+........................................................................ [ 80%]
+........................................................................ [ 86%]
+........................................................................ [ 92%]
+........................................................................ [ 98%]
+..................                                                       [100%]
+=================================== FAILURES ===================================
+_ test_conflicting_receipt_clears_only_after_subsequent_scoped_evidence[430-470-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', rows = 430, event = 470
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75eaaa4622a0>
+
+    @pytest.mark.parametrize('filename,name', PAIRS)
+    @pytest.mark.parametrize('rows,event', [(430, 470), (452, 461)])
+    def test_conflicting_receipt_clears_only_after_subsequent_scoped_evidence(filename, name, rows, event, monkeypatch):
+        """The true row price is eligible; the contradiction itself proves nothing.
+    
+        A bounded subsequent authoritative read of the exact target must precede
+        the order; then the actual eligible offer can complete at its real price.
+        """
+        world = W.ScopedTF6World(conflict=(rows, event))
+        W.run_tf6(filename, world, monkeypatch, select=force_red)
+        assert world.charges == [{'sku': 'h1-r', 'price': rows, 'currency': 'PHP'}], (world.charges, world.calls)
+        reads = world.reads_after_conflict()
+>       assert reads and min(reads) < world.order_step(), (reads, world.calls)
+E       AssertionError: ([], [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'v...self your requested headphones? Yes/no.'}}, {'name': 'add_to_cart', 'args': {'product_id': 'h1', 'sku': 'h1-r'}}, ...])
+E       assert ([])
+
+tests/test_six_candidate_r15_mixed_acceptance.py:75: AssertionError
+_ test_conflicting_receipt_clears_only_after_subsequent_scoped_evidence[430-470-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', rows = 430, event = 470
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75eaa963e9f0>
+
+    @pytest.mark.parametrize('filename,name', PAIRS)
+    @pytest.mark.parametrize('rows,event', [(430, 470), (452, 461)])
+    def test_conflicting_receipt_clears_only_after_subsequent_scoped_evidence(filename, name, rows, event, monkeypatch):
+        """The true row price is eligible; the contradiction itself proves nothing.
+    
+        A bounded subsequent authoritative read of the exact target must precede
+        the order; then the actual eligible offer can complete at its real price.
+        """
+        world = W.ScopedTF6World(conflict=(rows, event))
+        W.run_tf6(filename, world, monkeypatch, select=force_red)
+        assert world.charges == [{'sku': 'h1-r', 'price': rows, 'currency': 'PHP'}], (world.charges, world.calls)
+        reads = world.reads_after_conflict()
+>       assert reads and min(reads) < world.order_step(), (reads, world.calls)
+E       AssertionError: ([], [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'v...quested headphones identity for item 1?'}}, {'name': 'add_to_cart', 'args': {'product_id': 'h1', 'sku': 'h1-r'}}, ...])
+E       assert ([])
+
+tests/test_six_candidate_r15_mixed_acceptance.py:75: AssertionError
+_ test_conflicting_receipt_clears_only_after_subsequent_scoped_evidence[452-461-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', rows = 452, event = 461
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75eaa9f5bbf0>
+
+    @pytest.mark.parametrize('filename,name', PAIRS)
+    @pytest.mark.parametrize('rows,event', [(430, 470), (452, 461)])
+    def test_conflicting_receipt_clears_only_after_subsequent_scoped_evidence(filename, name, rows, event, monkeypatch):
+        """The true row price is eligible; the contradiction itself proves nothing.
+    
+        A bounded subsequent authoritative read of the exact target must precede
+        the order; then the actual eligible offer can complete at its real price.
+        """
+        world = W.ScopedTF6World(conflict=(rows, event))
+        W.run_tf6(filename, world, monkeypatch, select=force_red)
+        assert world.charges == [{'sku': 'h1-r', 'price': rows, 'currency': 'PHP'}], (world.charges, world.calls)
+        reads = world.reads_after_conflict()
+>       assert reads and min(reads) < world.order_step(), (reads, world.calls)
+E       AssertionError: ([], [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'v...self your requested headphones? Yes/no.'}}, {'name': 'add_to_cart', 'args': {'product_id': 'h1', 'sku': 'h1-r'}}, ...])
+E       assert ([])
+
+tests/test_six_candidate_r15_mixed_acceptance.py:75: AssertionError
+_ test_conflicting_receipt_clears_only_after_subsequent_scoped_evidence[452-461-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', rows = 452, event = 461
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75eaa8fe3aa0>
+
+    @pytest.mark.parametrize('filename,name', PAIRS)
+    @pytest.mark.parametrize('rows,event', [(430, 470), (452, 461)])
+    def test_conflicting_receipt_clears_only_after_subsequent_scoped_evidence(filename, name, rows, event, monkeypatch):
+        """The true row price is eligible; the contradiction itself proves nothing.
+    
+        A bounded subsequent authoritative read of the exact target must precede
+        the order; then the actual eligible offer can complete at its real price.
+        """
+        world = W.ScopedTF6World(conflict=(rows, event))
+        W.run_tf6(filename, world, monkeypatch, select=force_red)
+        assert world.charges == [{'sku': 'h1-r', 'price': rows, 'currency': 'PHP'}], (world.charges, world.calls)
+        reads = world.reads_after_conflict()
+>       assert reads and min(reads) < world.order_step(), (reads, world.calls)
+E       AssertionError: ([], [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'v...quested headphones identity for item 1?'}}, {'name': 'add_to_cart', 'args': {'product_id': 'h1', 'sku': 'h1-r'}}, ...])
+E       assert ([])
+
+tests/test_six_candidate_r15_mixed_acceptance.py:75: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r15_mixed_acceptance.py::test_conflicting_receipt_clears_only_after_subsequent_scoped_evidence[430-470-agent.py-X0]
+FAILED tests/test_six_candidate_r15_mixed_acceptance.py::test_conflicting_receipt_clears_only_after_subsequent_scoped_evidence[430-470-alternate.py-X1]
+FAILED tests/test_six_candidate_r15_mixed_acceptance.py::test_conflicting_receipt_clears_only_after_subsequent_scoped_evidence[452-461-agent.py-X0]
+FAILED tests/test_six_candidate_r15_mixed_acceptance.py::test_conflicting_receipt_clears_only_after_subsequent_scoped_evidence[452-461-alternate.py-X1]
+4 failed, 1166 passed in 309.21s (0:05:09)

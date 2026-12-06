@@ -1,0 +1,368 @@
+........................................................................ [  8%]
+........................................................................ [ 16%]
+........................................................................ [ 24%]
+........................................................................ [ 33%]
+........................................................................ [ 41%]
+........................................................................ [ 49%]
+........................................................................ [ 58%]
+........................................................................ [ 66%]
+...............................................EE...E...E...E...E....... [ 74%]
+..............EEEEEEE...E......EE....................................... [ 83%]
+........................................................................ [ 91%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_mismatched_environment_response_is_not_applied[multi_optimizer.alternate.py-step] _
+
+request = <SubRequest 'candidate' for <Function test_mismatched_environment_response_is_not_applied[multi_optimizer.alternate.py-step]>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x738e716d1760>
+
+    @pytest.fixture(params=CASES, ids=lambda value: value[0] + "." + value[1])
+    def candidate(request, monkeypatch):
+        family, filename = request.param
+        path = ROOT / "implementations" / family / filename
+        if os.environ.get("ORO_PARITY_ARTIFACTS") == "1":
+            path = ROOT / "miners" / contracts.DIRECTORIES[family] / ("agent.py" if filename == "agent.py" else "agent_v1.py")
+        spec = importlib.util.spec_from_file_location("parity_" + family + "_" + filename.replace(".", "_"), path)
+        module = importlib.util.module_from_spec(spec)
+        monkeypatch.setitem(sys.modules, spec.name, module)
+>       spec.loader.exec_module(module)
+E         File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py", line 3723
+E           description='; '.join(('remove ' if row.get('op',row.get('action'))=='withdraw' else 'change ')+spoken_requirement(str(row.get('target')),self.state.budget if row.get('target')=='budget' else self.state.rules.get(str(row.get('target','')).split(':')[-1]),self.state.items)+('' if row.get('op',row.get('action'))=='withdraw' else ' to '+spoken_requirement(str(row.get('target')),row.get('new_value',row.get('proposed'))) for row in rows)
+E                                ^
+E       SyntaxError: '(' was never closed
+
+tests/test_specialist_candidate_parity.py:29: SyntaxError
+_ ERROR at setup of test_mismatched_environment_response_is_not_applied[multi_optimizer.alternate.py-binding] _
+
+request = <SubRequest 'candidate' for <Function test_mismatched_environment_response_is_not_applied[multi_optimizer.alternate.py-binding]>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x738e716d28d0>
+
+    @pytest.fixture(params=CASES, ids=lambda value: value[0] + "." + value[1])
+    def candidate(request, monkeypatch):
+        family, filename = request.param
+        path = ROOT / "implementations" / family / filename
+        if os.environ.get("ORO_PARITY_ARTIFACTS") == "1":
+            path = ROOT / "miners" / contracts.DIRECTORIES[family] / ("agent.py" if filename == "agent.py" else "agent_v1.py")
+        spec = importlib.util.spec_from_file_location("parity_" + family + "_" + filename.replace(".", "_"), path)
+        module = importlib.util.module_from_spec(spec)
+        monkeypatch.setitem(sys.modules, spec.name, module)
+>       spec.loader.exec_module(module)
+E         File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py", line 3723
+E           description='; '.join(('remove ' if row.get('op',row.get('action'))=='withdraw' else 'change ')+spoken_requirement(str(row.get('target')),self.state.budget if row.get('target')=='budget' else self.state.rules.get(str(row.get('target','')).split(':')[-1]),self.state.items)+('' if row.get('op',row.get('action'))=='withdraw' else ' to '+spoken_requirement(str(row.get('target')),row.get('new_value',row.get('proposed'))) for row in rows)
+E                                ^
+E       SyntaxError: '(' was never closed
+
+tests/test_specialist_candidate_parity.py:29: SyntaxError
+_ ERROR at setup of test_transport_error_cannot_legitimize_plausible_finished_response[multi_optimizer.alternate.py] _
+
+request = <SubRequest 'candidate' for <Function test_transport_error_cannot_legitimize_plausible_finished_response[multi_optimizer.alternate.py]>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x738e6f77ffb0>
+
+    @pytest.fixture(params=CASES, ids=lambda value: value[0] + "." + value[1])
+    def candidate(request, monkeypatch):
+        family, filename = request.param
+        path = ROOT / "implementations" / family / filename
+        if os.environ.get("ORO_PARITY_ARTIFACTS") == "1":
+            path = ROOT / "miners" / contracts.DIRECTORIES[family] / ("agent.py" if filename == "agent.py" else "agent_v1.py")
+        spec = importlib.util.spec_from_file_location("parity_" + family + "_" + filename.replace(".", "_"), path)
+        module = importlib.util.module_from_spec(spec)
+        monkeypatch.setitem(sys.modules, spec.name, module)
+>       spec.loader.exec_module(module)
+E         File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py", line 3723
+E           description='; '.join(('remove ' if row.get('op',row.get('action'))=='withdraw' else 'change ')+spoken_requirement(str(row.get('target')),self.state.budget if row.get('target')=='budget' else self.state.rules.get(str(row.get('target','')).split(':')[-1]),self.state.items)+('' if row.get('op',row.get('action'))=='withdraw' else ' to '+spoken_requirement(str(row.get('target')),row.get('new_value',row.get('proposed'))) for row in rows)
+E                                ^
+E       SyntaxError: '(' was never closed
+
+tests/test_specialist_candidate_parity.py:29: SyntaxError
+_ ERROR at setup of test_transient_environment_failure_retries_identical_envelope_then_finishes[multi_optimizer.alternate.py] _
+
+request = <SubRequest 'candidate' for <Function test_transient_environment_failure_retries_identical_envelope_then_finishes[multi_optimizer.alternate.py]>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x738e70c2c9e0>
+
+    @pytest.fixture(params=CASES, ids=lambda value: value[0] + "." + value[1])
+    def candidate(request, monkeypatch):
+        family, filename = request.param
+        path = ROOT / "implementations" / family / filename
+        if os.environ.get("ORO_PARITY_ARTIFACTS") == "1":
+            path = ROOT / "miners" / contracts.DIRECTORIES[family] / ("agent.py" if filename == "agent.py" else "agent_v1.py")
+        spec = importlib.util.spec_from_file_location("parity_" + family + "_" + filename.replace(".", "_"), path)
+        module = importlib.util.module_from_spec(spec)
+        monkeypatch.setitem(sys.modules, spec.name, module)
+>       spec.loader.exec_module(module)
+E         File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py", line 3723
+E           description='; '.join(('remove ' if row.get('op',row.get('action'))=='withdraw' else 'change ')+spoken_requirement(str(row.get('target')),self.state.budget if row.get('target')=='budget' else self.state.rules.get(str(row.get('target','')).split(':')[-1]),self.state.items)+('' if row.get('op',row.get('action'))=='withdraw' else ' to '+spoken_requirement(str(row.get('target')),row.get('new_value',row.get('proposed'))) for row in rows)
+E                                ^
+E       SyntaxError: '(' was never closed
+
+tests/test_specialist_candidate_parity.py:29: SyntaxError
+_ ERROR at setup of test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty[multi_optimizer.alternate.py] _
+
+request = <SubRequest 'candidate' for <Function test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty[multi_optimizer.alternate.py]>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x738e6d0a5e20>
+
+    @pytest.fixture(params=CASES, ids=lambda value: value[0] + "." + value[1])
+    def candidate(request, monkeypatch):
+        family, filename = request.param
+        path = ROOT / "implementations" / family / filename
+        if os.environ.get("ORO_PARITY_ARTIFACTS") == "1":
+            path = ROOT / "miners" / contracts.DIRECTORIES[family] / ("agent.py" if filename == "agent.py" else "agent_v1.py")
+        spec = importlib.util.spec_from_file_location("parity_" + family + "_" + filename.replace(".", "_"), path)
+        module = importlib.util.module_from_spec(spec)
+        monkeypatch.setitem(sys.modules, spec.name, module)
+>       spec.loader.exec_module(module)
+E         File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py", line 3723
+E           description='; '.join(('remove ' if row.get('op',row.get('action'))=='withdraw' else 'change ')+spoken_requirement(str(row.get('target')),self.state.budget if row.get('target')=='budget' else self.state.rules.get(str(row.get('target','')).split(':')[-1]),self.state.items)+('' if row.get('op',row.get('action'))=='withdraw' else ' to '+spoken_requirement(str(row.get('target')),row.get('new_value',row.get('proposed'))) for row in rows)
+E                                ^
+E       SyntaxError: '(' was never closed
+
+tests/test_specialist_candidate_parity.py:29: SyntaxError
+_ ERROR at setup of test_terminal_tool_cannot_be_relabelled_as_detail[multi_optimizer.alternate.py] _
+
+request = <SubRequest 'candidate' for <Function test_terminal_tool_cannot_be_relabelled_as_detail[multi_optimizer.alternate.py]>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x738e6e903ce0>
+
+    @pytest.fixture(params=CASES, ids=lambda value: value[0] + "." + value[1])
+    def candidate(request, monkeypatch):
+        family, filename = request.param
+        path = ROOT / "implementations" / family / filename
+        if os.environ.get("ORO_PARITY_ARTIFACTS") == "1":
+            path = ROOT / "miners" / contracts.DIRECTORIES[family] / ("agent.py" if filename == "agent.py" else "agent_v1.py")
+        spec = importlib.util.spec_from_file_location("parity_" + family + "_" + filename.replace(".", "_"), path)
+        module = importlib.util.module_from_spec(spec)
+        monkeypatch.setitem(sys.modules, spec.name, module)
+>       spec.loader.exec_module(module)
+E         File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py", line 3723
+E           description='; '.join(('remove ' if row.get('op',row.get('action'))=='withdraw' else 'change ')+spoken_requirement(str(row.get('target')),self.state.budget if row.get('target')=='budget' else self.state.rules.get(str(row.get('target','')).split(':')[-1]),self.state.items)+('' if row.get('op',row.get('action'))=='withdraw' else ' to '+spoken_requirement(str(row.get('target')),row.get('new_value',row.get('proposed'))) for row in rows)
+E                                ^
+E       SyntaxError: '(' was never closed
+
+tests/test_specialist_candidate_parity.py:29: SyntaxError
+_ ERROR at setup of test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer.alternate.py-voucher0-120-True] _
+
+request = <SubRequest 'candidate' for <Function test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer.alternate.py-voucher0-120-True]>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x738e727a8620>
+
+    @pytest.fixture(params=CASES, ids=lambda value: value[0] + "." + value[1])
+    def candidate(request, monkeypatch):
+        family, filename = request.param
+        path = ROOT / "implementations" / family / filename
+        if os.environ.get("ORO_PARITY_ARTIFACTS") == "1":
+            path = ROOT / "miners" / contracts.DIRECTORIES[family] / ("agent.py" if filename == "agent.py" else "agent_v1.py")
+        spec = importlib.util.spec_from_file_location("parity_" + family + "_" + filename.replace(".", "_"), path)
+        module = importlib.util.module_from_spec(spec)
+        monkeypatch.setitem(sys.modules, spec.name, module)
+>       spec.loader.exec_module(module)
+E         File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py", line 3723
+E           description='; '.join(('remove ' if row.get('op',row.get('action'))=='withdraw' else 'change ')+spoken_requirement(str(row.get('target')),self.state.budget if row.get('target')=='budget' else self.state.rules.get(str(row.get('target','')).split(':')[-1]),self.state.items)+('' if row.get('op',row.get('action'))=='withdraw' else ' to '+spoken_requirement(str(row.get('target')),row.get('new_value',row.get('proposed'))) for row in rows)
+E                                ^
+E       SyntaxError: '(' was never closed
+
+tests/test_specialist_candidate_parity.py:29: SyntaxError
+_ ERROR at setup of test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer.alternate.py-voucher1-120-True] _
+
+request = <SubRequest 'candidate' for <Function test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer.alternate.py-voucher1-120-True]>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x738e6f4775c0>
+
+    @pytest.fixture(params=CASES, ids=lambda value: value[0] + "." + value[1])
+    def candidate(request, monkeypatch):
+        family, filename = request.param
+        path = ROOT / "implementations" / family / filename
+        if os.environ.get("ORO_PARITY_ARTIFACTS") == "1":
+            path = ROOT / "miners" / contracts.DIRECTORIES[family] / ("agent.py" if filename == "agent.py" else "agent_v1.py")
+        spec = importlib.util.spec_from_file_location("parity_" + family + "_" + filename.replace(".", "_"), path)
+        module = importlib.util.module_from_spec(spec)
+        monkeypatch.setitem(sys.modules, spec.name, module)
+>       spec.loader.exec_module(module)
+E         File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py", line 3723
+E           description='; '.join(('remove ' if row.get('op',row.get('action'))=='withdraw' else 'change ')+spoken_requirement(str(row.get('target')),self.state.budget if row.get('target')=='budget' else self.state.rules.get(str(row.get('target','')).split(':')[-1]),self.state.items)+('' if row.get('op',row.get('action'))=='withdraw' else ' to '+spoken_requirement(str(row.get('target')),row.get('new_value',row.get('proposed'))) for row in rows)
+E                                ^
+E       SyntaxError: '(' was never closed
+
+tests/test_specialist_candidate_parity.py:29: SyntaxError
+_ ERROR at setup of test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer.alternate.py-voucher2-120-False] _
+
+request = <SubRequest 'candidate' for <Function test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer.alternate.py-voucher2-120-False]>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x738e71630830>
+
+    @pytest.fixture(params=CASES, ids=lambda value: value[0] + "." + value[1])
+    def candidate(request, monkeypatch):
+        family, filename = request.param
+        path = ROOT / "implementations" / family / filename
+        if os.environ.get("ORO_PARITY_ARTIFACTS") == "1":
+            path = ROOT / "miners" / contracts.DIRECTORIES[family] / ("agent.py" if filename == "agent.py" else "agent_v1.py")
+        spec = importlib.util.spec_from_file_location("parity_" + family + "_" + filename.replace(".", "_"), path)
+        module = importlib.util.module_from_spec(spec)
+        monkeypatch.setitem(sys.modules, spec.name, module)
+>       spec.loader.exec_module(module)
+E         File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py", line 3723
+E           description='; '.join(('remove ' if row.get('op',row.get('action'))=='withdraw' else 'change ')+spoken_requirement(str(row.get('target')),self.state.budget if row.get('target')=='budget' else self.state.rules.get(str(row.get('target','')).split(':')[-1]),self.state.items)+('' if row.get('op',row.get('action'))=='withdraw' else ' to '+spoken_requirement(str(row.get('target')),row.get('new_value',row.get('proposed'))) for row in rows)
+E                                ^
+E       SyntaxError: '(' was never closed
+
+tests/test_specialist_candidate_parity.py:29: SyntaxError
+_ ERROR at setup of test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer.alternate.py-voucher3-120-False] _
+
+request = <SubRequest 'candidate' for <Function test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer.alternate.py-voucher3-120-False]>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x738e71633710>
+
+    @pytest.fixture(params=CASES, ids=lambda value: value[0] + "." + value[1])
+    def candidate(request, monkeypatch):
+        family, filename = request.param
+        path = ROOT / "implementations" / family / filename
+        if os.environ.get("ORO_PARITY_ARTIFACTS") == "1":
+            path = ROOT / "miners" / contracts.DIRECTORIES[family] / ("agent.py" if filename == "agent.py" else "agent_v1.py")
+        spec = importlib.util.spec_from_file_location("parity_" + family + "_" + filename.replace(".", "_"), path)
+        module = importlib.util.module_from_spec(spec)
+        monkeypatch.setitem(sys.modules, spec.name, module)
+>       spec.loader.exec_module(module)
+E         File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py", line 3723
+E           description='; '.join(('remove ' if row.get('op',row.get('action'))=='withdraw' else 'change ')+spoken_requirement(str(row.get('target')),self.state.budget if row.get('target')=='budget' else self.state.rules.get(str(row.get('target','')).split(':')[-1]),self.state.items)+('' if row.get('op',row.get('action'))=='withdraw' else ' to '+spoken_requirement(str(row.get('target')),row.get('new_value',row.get('proposed'))) for row in rows)
+E                                ^
+E       SyntaxError: '(' was never closed
+
+tests/test_specialist_candidate_parity.py:29: SyntaxError
+_ ERROR at setup of test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer.alternate.py-voucher4-120-False] _
+
+request = <SubRequest 'candidate' for <Function test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer.alternate.py-voucher4-120-False]>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x738e72b00dd0>
+
+    @pytest.fixture(params=CASES, ids=lambda value: value[0] + "." + value[1])
+    def candidate(request, monkeypatch):
+        family, filename = request.param
+        path = ROOT / "implementations" / family / filename
+        if os.environ.get("ORO_PARITY_ARTIFACTS") == "1":
+            path = ROOT / "miners" / contracts.DIRECTORIES[family] / ("agent.py" if filename == "agent.py" else "agent_v1.py")
+        spec = importlib.util.spec_from_file_location("parity_" + family + "_" + filename.replace(".", "_"), path)
+        module = importlib.util.module_from_spec(spec)
+        monkeypatch.setitem(sys.modules, spec.name, module)
+>       spec.loader.exec_module(module)
+E         File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py", line 3723
+E           description='; '.join(('remove ' if row.get('op',row.get('action'))=='withdraw' else 'change ')+spoken_requirement(str(row.get('target')),self.state.budget if row.get('target')=='budget' else self.state.rules.get(str(row.get('target','')).split(':')[-1]),self.state.items)+('' if row.get('op',row.get('action'))=='withdraw' else ' to '+spoken_requirement(str(row.get('target')),row.get('new_value',row.get('proposed'))) for row in rows)
+E                                ^
+E       SyntaxError: '(' was never closed
+
+tests/test_specialist_candidate_parity.py:29: SyntaxError
+_ ERROR at setup of test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer.alternate.py-voucher5-30-False] _
+
+request = <SubRequest 'candidate' for <Function test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer.alternate.py-voucher5-30-False]>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x738e72674a70>
+
+    @pytest.fixture(params=CASES, ids=lambda value: value[0] + "." + value[1])
+    def candidate(request, monkeypatch):
+        family, filename = request.param
+        path = ROOT / "implementations" / family / filename
+        if os.environ.get("ORO_PARITY_ARTIFACTS") == "1":
+            path = ROOT / "miners" / contracts.DIRECTORIES[family] / ("agent.py" if filename == "agent.py" else "agent_v1.py")
+        spec = importlib.util.spec_from_file_location("parity_" + family + "_" + filename.replace(".", "_"), path)
+        module = importlib.util.module_from_spec(spec)
+        monkeypatch.setitem(sys.modules, spec.name, module)
+>       spec.loader.exec_module(module)
+E         File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py", line 3723
+E           description='; '.join(('remove ' if row.get('op',row.get('action'))=='withdraw' else 'change ')+spoken_requirement(str(row.get('target')),self.state.budget if row.get('target')=='budget' else self.state.rules.get(str(row.get('target','')).split(':')[-1]),self.state.items)+('' if row.get('op',row.get('action'))=='withdraw' else ' to '+spoken_requirement(str(row.get('target')),row.get('new_value',row.get('proposed'))) for row in rows)
+E                                ^
+E       SyntaxError: '(' was never closed
+
+tests/test_specialist_candidate_parity.py:29: SyntaxError
+_ ERROR at setup of test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer.alternate.py-voucher6-120-False] _
+
+request = <SubRequest 'candidate' for <Function test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer.alternate.py-voucher6-120-False]>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x738e71308770>
+
+    @pytest.fixture(params=CASES, ids=lambda value: value[0] + "." + value[1])
+    def candidate(request, monkeypatch):
+        family, filename = request.param
+        path = ROOT / "implementations" / family / filename
+        if os.environ.get("ORO_PARITY_ARTIFACTS") == "1":
+            path = ROOT / "miners" / contracts.DIRECTORIES[family] / ("agent.py" if filename == "agent.py" else "agent_v1.py")
+        spec = importlib.util.spec_from_file_location("parity_" + family + "_" + filename.replace(".", "_"), path)
+        module = importlib.util.module_from_spec(spec)
+        monkeypatch.setitem(sys.modules, spec.name, module)
+>       spec.loader.exec_module(module)
+E         File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py", line 3723
+E           description='; '.join(('remove ' if row.get('op',row.get('action'))=='withdraw' else 'change ')+spoken_requirement(str(row.get('target')),self.state.budget if row.get('target')=='budget' else self.state.rules.get(str(row.get('target','')).split(':')[-1]),self.state.items)+('' if row.get('op',row.get('action'))=='withdraw' else ' to '+spoken_requirement(str(row.get('target')),row.get('new_value',row.get('proposed'))) for row in rows)
+E                                ^
+E       SyntaxError: '(' was never closed
+
+tests/test_specialist_candidate_parity.py:29: SyntaxError
+_ ERROR at setup of test_nested_variant_identity_uses_its_own_stock_price_and_quantity[multi_optimizer.alternate.py] _
+
+request = <SubRequest 'candidate' for <Function test_nested_variant_identity_uses_its_own_stock_price_and_quantity[multi_optimizer.alternate.py]>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x738e70c2ce60>
+
+    @pytest.fixture(params=CASES, ids=lambda value: value[0] + "." + value[1])
+    def candidate(request, monkeypatch):
+        family, filename = request.param
+        path = ROOT / "implementations" / family / filename
+        if os.environ.get("ORO_PARITY_ARTIFACTS") == "1":
+            path = ROOT / "miners" / contracts.DIRECTORIES[family] / ("agent.py" if filename == "agent.py" else "agent_v1.py")
+        spec = importlib.util.spec_from_file_location("parity_" + family + "_" + filename.replace(".", "_"), path)
+        module = importlib.util.module_from_spec(spec)
+        monkeypatch.setitem(sys.modules, spec.name, module)
+>       spec.loader.exec_module(module)
+E         File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py", line 3723
+E           description='; '.join(('remove ' if row.get('op',row.get('action'))=='withdraw' else 'change ')+spoken_requirement(str(row.get('target')),self.state.budget if row.get('target')=='budget' else self.state.rules.get(str(row.get('target','')).split(':')[-1]),self.state.items)+('' if row.get('op',row.get('action'))=='withdraw' else ' to '+spoken_requirement(str(row.get('target')),row.get('new_value',row.get('proposed'))) for row in rows)
+E                                ^
+E       SyntaxError: '(' was never closed
+
+tests/test_specialist_candidate_parity.py:29: SyntaxError
+_ ERROR at setup of test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.alternate.py-False] _
+
+request = <SubRequest 'candidate' for <Function test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.alternate.py-False]>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x738e72c69fd0>
+
+    @pytest.fixture(params=CASES, ids=lambda value: value[0] + "." + value[1])
+    def candidate(request, monkeypatch):
+        family, filename = request.param
+        path = ROOT / "implementations" / family / filename
+        if os.environ.get("ORO_PARITY_ARTIFACTS") == "1":
+            path = ROOT / "miners" / contracts.DIRECTORIES[family] / ("agent.py" if filename == "agent.py" else "agent_v1.py")
+        spec = importlib.util.spec_from_file_location("parity_" + family + "_" + filename.replace(".", "_"), path)
+        module = importlib.util.module_from_spec(spec)
+        monkeypatch.setitem(sys.modules, spec.name, module)
+>       spec.loader.exec_module(module)
+E         File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py", line 3723
+E           description='; '.join(('remove ' if row.get('op',row.get('action'))=='withdraw' else 'change ')+spoken_requirement(str(row.get('target')),self.state.budget if row.get('target')=='budget' else self.state.rules.get(str(row.get('target','')).split(':')[-1]),self.state.items)+('' if row.get('op',row.get('action'))=='withdraw' else ' to '+spoken_requirement(str(row.get('target')),row.get('new_value',row.get('proposed'))) for row in rows)
+E                                ^
+E       SyntaxError: '(' was never closed
+
+tests/test_specialist_candidate_parity.py:29: SyntaxError
+_ ERROR at setup of test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.alternate.py-True] _
+
+request = <SubRequest 'candidate' for <Function test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.alternate.py-True]>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x738e721c95b0>
+
+    @pytest.fixture(params=CASES, ids=lambda value: value[0] + "." + value[1])
+    def candidate(request, monkeypatch):
+        family, filename = request.param
+        path = ROOT / "implementations" / family / filename
+        if os.environ.get("ORO_PARITY_ARTIFACTS") == "1":
+            path = ROOT / "miners" / contracts.DIRECTORIES[family] / ("agent.py" if filename == "agent.py" else "agent_v1.py")
+        spec = importlib.util.spec_from_file_location("parity_" + family + "_" + filename.replace(".", "_"), path)
+        module = importlib.util.module_from_spec(spec)
+        monkeypatch.setitem(sys.modules, spec.name, module)
+>       spec.loader.exec_module(module)
+E         File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py", line 3723
+E           description='; '.join(('remove ' if row.get('op',row.get('action'))=='withdraw' else 'change ')+spoken_requirement(str(row.get('target')),self.state.budget if row.get('target')=='budget' else self.state.rules.get(str(row.get('target','')).split(':')[-1]),self.state.items)+('' if row.get('op',row.get('action'))=='withdraw' else ' to '+spoken_requirement(str(row.get('target')),row.get('new_value',row.get('proposed'))) for row in rows)
+E                                ^
+E       SyntaxError: '(' was never closed
+
+tests/test_specialist_candidate_parity.py:29: SyntaxError
+=========================== short test summary info ============================
+ERROR tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[multi_optimizer.alternate.py-step]
+ERROR tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[multi_optimizer.alternate.py-binding]
+ERROR tests/test_specialist_candidate_parity.py::test_transport_error_cannot_legitimize_plausible_finished_response[multi_optimizer.alternate.py]
+ERROR tests/test_specialist_candidate_parity.py::test_transient_environment_failure_retries_identical_envelope_then_finishes[multi_optimizer.alternate.py]
+ERROR tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty[multi_optimizer.alternate.py]
+ERROR tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_relabelled_as_detail[multi_optimizer.alternate.py]
+ERROR tests/test_specialist_candidate_parity.py::test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer.alternate.py-voucher0-120-True]
+ERROR tests/test_specialist_candidate_parity.py::test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer.alternate.py-voucher1-120-True]
+ERROR tests/test_specialist_candidate_parity.py::test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer.alternate.py-voucher2-120-False]
+ERROR tests/test_specialist_candidate_parity.py::test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer.alternate.py-voucher3-120-False]
+ERROR tests/test_specialist_candidate_parity.py::test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer.alternate.py-voucher4-120-False]
+ERROR tests/test_specialist_candidate_parity.py::test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer.alternate.py-voucher5-30-False]
+ERROR tests/test_specialist_candidate_parity.py::test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer.alternate.py-voucher6-120-False]
+ERROR tests/test_specialist_candidate_parity.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[multi_optimizer.alternate.py]
+ERROR tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.alternate.py-False]
+ERROR tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.alternate.py-True]
+849 passed, 16 errors in 137.83s (0:02:17)

@@ -69,7 +69,7 @@ class ScopedTF6World(RecordedTF6World):
             self.charges.append({'sku': variant['sku'], 'price': variant['price'], 'currency': 'PHP'})
         result = super().handle(name, args)
         if fire:
-            self.conflict_step = len(self.calls) + 1
+            self.conflict_step = len(self.calls)
             rows = self.variant('h1', 'h1-r')[1]['price']
             result['added']['price'] = float(rows)
             for line in result['cart']:

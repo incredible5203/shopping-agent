@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.verification_fsm.v18"
+IMPLEMENTATION_ID = "single_precision.verification_fsm.v19"
 MISSING = object()
 
 
@@ -513,6 +513,9 @@ class VerificationFSM:
         self.cart_view_attempts = Counter()
         self.cart_repair_attempts = Counter()
         self.quote_attempts = Counter()
+        # Unchanged cost dependencies, keyed independently of cart mutation
+        # sequence numbers so remove/add churn cannot reopen them.
+        self.payable_dead_ends = set()
         self.search_read_retries = Counter()
         self.money_debts = []
         self.money_questions = {}
@@ -654,11 +657,26 @@ class VerificationFSM:
                 paths = {}
                 tool = {**tool, "paths": paths}
             if fixed is None or not isinstance(paths, dict) or any(not isinstance(path, list) or not path or any(type(part) not in {str, int} for part in path) for path in paths.values()) or tool["role"] != "procedure" and any(field not in fixed and not any(path[0] == field for path in paths.values()) and not (field == "reason" and tool["role"] in {"buy", "decline"} and self.schemas[tool["name"]].get("parameters", {}).get("properties", {}).get(field, {}).get("type") == "string") for field in required):
-                self.compile_error = {"reason": "invalid_tool_paths", "tool": tool["name"]}
+                # Name every unbound required argument and its declared type so
+                # the bounded repair can use an existing generic path or fixed
+                # argument; the runtime never invents a value itself.
+                properties = self.schemas[tool["name"]].get("parameters", {}).get("properties", {})
+                unbound = [field for field in required if fixed is not None and isinstance(paths, dict) and field not in fixed and not any(isinstance(path, list) and path and path[0] == field for path in paths.values())]
+                self.compile_error = {"reason": "invalid_tool_paths", "tool": tool["name"], "role": tool.get("role"),
+                                      "missing_required_arguments": [{"name": field, "schema": copy.deepcopy(properties.get(field, {}))} for field in unbound],
+                                      "instruction": "Bind each missing required argument through an actual source path or an existing grounded fixed argument; never invent a shopper value."}
                 return False
             description = self.schemas[tool["name"]].get("description", "")
-            line_only = re.search(r"\b(?:one|a|single|each)\s+(?:variant|SKU|product|item)(?:\s+line)?\b|\b(?:unit|line)\s+(?:price|total)\b", description, re.I) and not re.search(r"\b(?:whole|entire|all)\s+(?:cart|basket|order)\b|\b(?:fees?|charges?|payable)\b", description, re.I)
-            if tool["role"] == "quote" and paths.get("id") and (line_only or not re.search(r"\b(?:payable|fees?|charges?|including|quote)\b|\b(?:cart|basket|order)\b.{0,60}\b(?:total|final)\b|\b(?:total|final)\b.{0,60}\b(?:cart|basket|order)\b", description, re.I) or re.search(r"\b(?:stock|availability)\b", description, re.I) and not re.search(r"\b(?:payable|fees?|charges?|cart|basket)\b", description, re.I)):
+            # The declared proposition, not the grammatical number of its
+            # object, separates a unit component from a line/basket payable.
+            # A singular final total that includes shipping/fees remains a
+            # required cost source; an explicit unit/list/base price or an
+            # amount excluding charges stays a component measurement.
+            component = re.search(r"\b(?:unit|list|base|sticker|per[- ]unit)\s+price\b|\bprice\s+per\s+unit\b|\bline\s+(?:price|total)\b|\bexcluding\s+(?:all\s+)?(?:shipping|delivery|fees?|charges?|tax(?:es)?|handling)\b", description, re.I)
+            final_payable = re.search(r"\b(?:whole|entire|all)\s+(?:cart|basket|order)\b|\b(?:fees?|charges?|payable)\b|\b(?:final|checkout|grand)\s+(?:total|amount)\b|\btotal\s+due\b|\b(?:including|incl\.?|plus|with)\s+(?:all\s+)?(?:mandatory\s+)?(?:shipping|delivery|tax(?:es)?|handling)\b|\b(?:shipping|delivery|tax(?:es)?)\s+(?:included|inclusive)\b", description, re.I)
+            singular = re.search(r"\b(?:one|a|single|each)\s+(?:variant|SKU|product|item)(?:\s+line)?\b", description, re.I)
+            line_only = (singular or component) and (not final_payable or re.search(r"\bexcluding\b", description, re.I) and component)
+            if tool["role"] == "quote" and paths.get("id") and (line_only or not final_payable and not re.search(r"\b(?:payable|fees?|charges?|including|quote)\b|\b(?:cart|basket|order)\b.{0,60}\b(?:total|final)\b|\b(?:total|final)\b.{0,60}\b(?:cart|basket|order)\b", description, re.I) or re.search(r"\b(?:stock|availability)\b", description, re.I) and not re.search(r"\b(?:payable|fees?|charges?|cart|basket)\b", description, re.I)):
                 tool = {**tool, "role": "detail"}
             self.tools.setdefault(tool["role"], []).append(copy.deepcopy(tool))
             if tool["role"] == "search":
@@ -1401,6 +1419,9 @@ class VerificationFSM:
             listing = Listing(identifier, sku, str(at(raw, bindings.get("title_path", ["title"]), "")), str(at(raw, bindings.get("category_path", ["category"]), "")), merged, price, currency if isinstance(currency, str) else "", stock, at(variant, bindings.get("seller_path", ["seller"]), at(raw, bindings.get("seller_path", ["seller"]))), copy.deepcopy(raw), self.step, charges=variant.get("mandatory_charges", raw.get("mandatory_charges", [])))
             listing.property_record = copy.deepcopy(variant)
             listing.product_attributes = copy.deepcopy(attributes) if is_variant else {}
+            # Only a distinct parent attribute container owns product facts; a
+            # whole-record binding exposes identity/structure, not properties.
+            listing.parent_scope = bool(is_variant and bindings.get("attributes_path", ["attributes"]))
             listing.identity_fields = {p[0] for k,p in bindings.items() if k in {"id_path", "sku_path"} and isinstance(p, list) and len(p) == 1}
             if bindings.get("attributes_path") == []:
                 listing.metadata_fields = {path[0] for key, path in bindings.items() if key.endswith("_path") and key != "attributes_path" and isinstance(path, list) and len(path) == 1}
@@ -2102,6 +2123,8 @@ class VerificationFSM:
                 return []
             for combination in itertools.product(*pools):
                 lines = [(item, listing, item["quantity"]) for item, listing in zip(active, combination)]
+                if self.payable_dead_ends and self.payable_scope_key(lines) in self.payable_dead_ends:
+                    continue
                 if self.snapshot(lines) in self.refused or self.selection_failure_context(exact_scope((p.identifier, p.sku, q) for _,p,q in lines)) in self.refused_selections:
                     continue
                 if any(value != "pass" for value in self.relation_checks(lines).values()):
@@ -2705,7 +2728,12 @@ class VerificationFSM:
         # must have a role; an opaque modifier cannot become a relation slot.
         noun = r"(?:(?:total|spending|spend|upper|top|hard|maximum)\s+)*(?:budget|ceiling|limit|maximum|max|cap|bound|price|outlay|spend)"
         nominal = determiner+noun+r"(?:\s+(?:is|of|at|equals))?\s*[:=]?\s*OPERAND|"+determiner+r"OPERAND\s+(?:(?:is|as|being)\s+)?"+determiner+noun
-        return re.fullmatch(r"\s*(?:"+nominal+r")[.!]?\s*", text, re.I) is not None
+        # A superlative endpoint ("the most I'll spend") or a prefixed
+        # endpoint ("at the most") is a complete upper-bound role whose
+        # strictness still comes only from the shopper's registered answer.
+        spender = r"(?:I|we)(?:'ll|'d|\s+will|\s+would|\s+can|\s+am\s+willing\s+to|\s+are\s+willing\s+to|\s+want\s+to)?\s+(?:spend|pay)"
+        endpoint = r"OPERAND\s+(?:is|as|being)\s+(?:the\s+)?(?:very\s+)?most\s+(?:that\s+)?"+spender+r"|at\s+(?:the\s+)?(?:very\s+)?most\s*,?\s*OPERAND"
+        return re.fullmatch(r"\s*(?:"+nominal+"|"+endpoint+r")[.!]?\s*", text, re.I) is not None
 
     def money_answer_text(self, text):
         """Account for the whole answer before using its monetary relation."""
@@ -3070,6 +3098,66 @@ class VerificationFSM:
         # A discourse atom is scoped only beside another actual proposal act;
         # an isolated unknown adjective/noun cannot become approval this way.
         if len(tokens) == 1 and tokens[0] in {"right", "indeed", "yes", "yep", "sure", "okay", "ok", "certainly", "absolutely"} and any(self.bound_purchase_act(part, question) for _, _, part in self.reply_segments(source) if part.casefold() != words):
+            return True
+        return None
+
+    def source_refusal(self, text, question, reading):
+        """A refusal answer for this exact question, with no assent head."""
+        heads = [self.raw_decision_polarity(clause) for _, _, clause in self.reply_segments(text)]
+        labelled = [row.get("answer") for row in reading.get("answers", []) if isinstance(row, dict) and row.get("id") == question.get("id") and type(row.get("answer")) is bool and row.get("quote") and row["quote"] in text]
+        if True in heads or True in labelled:
+            return False
+        return False in heads or False in labelled
+
+    def owner_observations(self, listing, name):
+        """Observed values for a property, each from its actual owner path.
+
+        A SKU attribute is a SKU observation. A parent fact counts only when
+        the SKU does not contradict it; a contradiction is not evidence for
+        either value of the parent claim.
+        """
+        values = []
+        if name in listing.attributes:
+            values.append(listing.attributes[name])
+        if self.parent_fact(listing, name):
+            parent, _ = self.field(listing, "@product."+name)
+            if parent is not MISSING and name not in listing.attributes:
+                values.append(parent)
+            elif parent is MISSING and name in listing.attributes and encoded(listing.product_attributes[name]) != encoded(listing.attributes[name]):
+                values.append(listing.product_attributes[name])
+        return values
+
+    def answer_owner(self, name):
+        """The path an answer to a property question binds to.
+
+        Only SKU-observed properties use the plain SKU name. Any parent-owned
+        observation binds to the explicit parent path, whose evaluation keeps
+        SKU overrides as conflicts (unknown), never as inherited values.
+        """
+        observing = [listing for listing in self.listings.values() if name in listing.attributes or self.parent_fact(listing, name)]
+        if observing and all(name in listing.attributes for listing in observing):
+            return name
+        if any(self.parent_fact(listing, name) for listing in observing):
+            return "@product."+name
+        return name
+
+    @staticmethod
+    def parent_fact(listing, name):
+        value = getattr(listing, "product_attributes", {}).get(name, MISSING) if getattr(listing, "parent_scope", False) else MISSING
+        return value is not MISSING and (value is None or isinstance(value, (str, int, float, bool)))
+
+    def observed_owner_field(self, listing, name):
+        if isinstance(name, str) and name.startswith("@product."):
+            return self.parent_fact(listing, name[len("@product."):])
+        return name in listing.attributes
+
+    @staticmethod
+    def raw_decision_polarity(clause):
+        """Polarity of a bare native response head, independent of labels."""
+        atom = re.sub(r"^[\s,.;:!?\u2014\u2013-]+|[\s,.;:!?\u2014\u2013-]+$", "", clause).casefold()
+        if re.fullmatch(r"(?:no|nah|nope)(?:\s+(?:thanks|thank you|please|sorry|way))*", atom):
+            return False
+        if re.fullmatch(r"(?:yes|yep|yeah|sure|okay|ok|absolutely|certainly)(?:\s+(?:please|thanks|thank you|sure|thing))*", atom):
             return True
         return None
 
@@ -3580,7 +3668,27 @@ class VerificationFSM:
         context = r"(?:it|that|this)\s+(?:was|is)\s+(?:(?:just|only|merely)\s+)?(?:context|background|an? explanation|an? aside)"
         if len(acts) == 1 and all(not clause or clause in acts or re.fullmatch(context, clause, re.I) for clause in clauses):
             return True
+        # An explicit comment explanation disposes of the exact named
+        # fragment only when that fragment is itself a verbless appraisal of
+        # the proposal; a value, property or duty inside it never disappears.
+        # The accompanying deictic purchase directive is not consent: the
+        # fresh approval is still asked afterwards.
+        if self.verbless_appraisal(original["quote"]):
+            subject = r"(?:it|that|this)(?:'s|\s+(?:was|is))"
+            remark = subject+r"\s+(?:(?:just|only|merely|simply)\s+)?(?:an?\s+)?(?:comment|remark|compliment|observation|reaction)(?:\s+(?:on|about)\s+(?:your|the|my|this|that)\s+(?:choice|pick|selection|item|product|find))?"
+            praising = r"(?:I|we)\s+(?:was|were|am|are)\s+(?:just|only|merely|simply)\s+(?:complimenting|praising|commenting\s+on|remarking\s+on)\s+(?:the|your|this|that)\s+(?:choice|pick|selection|item|product|find)"
+            directive = r"(?:(?:please|so|just)\s+)?(?:(?:go\s+ahead\s+and|do)\s+)?(?:buy|purchase|order|get)\s+(?:it|that|this)(?:\s+one)?(?:\s+please)?|(?:(?:please|so|just)\s+)?go\s+ahead"
+            explained = [clause for clause in clauses if re.fullmatch(remark, clause, re.I) or re.fullmatch(praising, clause, re.I)]
+            if explained and all(not clause or clause in explained or re.fullmatch(directive, clause, re.I) for clause in clauses):
+                return True
         return None
+
+    @staticmethod
+    def verbless_appraisal(fragment):
+        """Every part is an evaluative choice phrase with no value/property."""
+        parts = [part.strip() for part in re.split(r"[;,\u2014\u2013]|\s+-\s+", str(fragment)) if part.strip()]
+        head = r"(?:(?:such\s+)?an?\s+)?(?:(?:very|really|truly|so)\s+)?(?:nice|great|good|lovely|smart|cool|excellent|brilliant|fine|perfect|wonderful|fantastic|neat)"
+        return bool(parts) and all(re.fullmatch(head+r"\s+(?:find|pick|choice|selection|one)", part, re.I) for part in parts)
 
     def reply(self, response, question):
         def pend(key, reason, **values):
@@ -3648,6 +3756,12 @@ class VerificationFSM:
                 pend("revision:"+str(changes[0].get("target", "unknown")), "scoped change unconfirmed", change=copy.deepcopy(changes[0]), quote=text, deferred_conditions=deferred)
             else:
                 pend("revision:transaction:"+str(self.step), "compound changes unconfirmed", transaction=copy.deepcopy(changes), quote=text, deferred_conditions=deferred)
+            if "approval" in question.get("propositions", []) and self.source_refusal(text, question, result):
+                # The unresolved update stays pending; the independently
+                # expressed refusal of this exact proposal is still committed.
+                self.question_history[question["id"]] = {"answer": False, "source": self.step, "update": "unresolved"}
+                self.pending.pop(question["id"], None)
+                return False
             return None
         answers = [row for row in result.get("answers", []) if isinstance(row, dict) and row.get("id") == question["id"] and type(row.get("answer")) is bool and row.get("quote") and row["quote"] in text]
         wrapper = decoded(response)
@@ -3668,6 +3782,15 @@ class VerificationFSM:
         source_verdict = self.atomic_source_verdict(text, question)
         if source_verdict is not None:
             answers = [{"id": question["id"], "answer": source_verdict, "quote": text}]
+        if "approval" in question.get("propositions", []) and any(row["answer"] is True for row in answers):
+            # The raw decision head keeps its own polarity. A model's whole or
+            # split Yes label, or a compatible money sibling, cannot turn a
+            # source refusal into consent; a contradictory pair stays open.
+            heads = [self.raw_decision_polarity(clause) for _, _, clause in self.reply_segments(text)]
+            if False in heads:
+                affirmed = True in heads or any(self.bound_purchase_act(clause, question) for _, _, clause in self.reply_segments(text))
+                answers = [] if affirmed else [{"id": question["id"], "answer": False, "quote": text}]
+                self.emit("blocked", reason="raw_refusal_retained")
         if "approval" in question.get("propositions", []) and any(row["answer"] is True for row in answers) and self.money_answer_text(text) is not None:
             # A complete spending edge owns only that edge, even when it is
             # already retained. A fresh approval still needs its own source
@@ -3812,6 +3935,9 @@ class VerificationFSM:
         if original is None and isinstance(self.retired.get(target, {}).get("value"), dict) and "field" in self.retired[target]["value"]:
             original = self.retired[target]["value"]
         name = (original["field"].replace("_", " ")+" ("+str(original.get("quote", original.get("value", "")))+")") if original else "budget" if target == "budget" else "quantity for "+self.items.get(target.split(":", 1)[1], {}).get("quote", "the requested item") if isinstance(target, str) and target.startswith("quantity:") else change.get("field", "the stated procedure" if isinstance(target, str) and target.startswith("procedure:") else "the stated objective")
+        if isinstance(name, str) and name.startswith("@product."):
+            # Shopper-facing wording names the property, not the owner path.
+            name = name[len("@product."):].replace("_", " ")
         if change.get("action") == "withdraw":
             return "withdraw '"+name+"'"
         if change.get("action") == "set_strength":
@@ -4060,7 +4186,7 @@ class VerificationFSM:
             parts = target.split(":", 2)
             item = self.items.get(parts[1]) if len(parts) == 3 else None
             field_name = parts[2] if len(parts) == 3 else None
-            if not item or field_name != change.get("field") or change.get("action") != "replace" or change.get("op", "eq") not in {"eq", "ne", "lt", "le", "gt", "ge", "one_of"} or "value" not in change or type(change.get("hard", True)) is not bool or type(change.get("exact", False)) is not bool or not isinstance(change.get("unit", ""), str) or "reference" in change and not isinstance(change["reference"], dict) or not any(field_name in listing.attributes for listing in self.listings.values()):
+            if not item or field_name != change.get("field") or change.get("action") != "replace" or change.get("op", "eq") not in {"eq", "ne", "lt", "le", "gt", "ge", "one_of"} or "value" not in change or type(change.get("hard", True)) is not bool or type(change.get("exact", False)) is not bool or not isinstance(change.get("unit", ""), str) or "reference" in change and not isinstance(change["reference"], dict) or not any(self.observed_owner_field(listing, field_name) for listing in self.listings.values()):
                 return False
             identifier = "clarified:"+item["id"]+":"+field_name
             if any(c["field"] == field_name for c in item.get("constraints", [])):
@@ -4358,9 +4484,13 @@ class VerificationFSM:
             for item in self.items.values():
                 relevant = [listing for listing in self.listings.values() if listing.opened and self.membership(item, listing) == "pass" and self.check(item, listing)["status"] != "fail"]
                 existing = {condition["field"] for condition in item.get("constraints", [])} | {criterion.get("field") for criterion in self.contract.get("objective", {}).get("criteria", [])}
-                fields = {name for listing in relevant for name in listing.attributes}-existing
-                for field_name in sorted(fields):
-                    values = {encoded(listing.attributes[field_name]) for listing in relevant if field_name in listing.attributes}
+                existing |= {name[len("@product."):] for name in existing if isinstance(name, str) and name.startswith("@product.")}
+                # One question per observed property. SKU attributes and
+                # parent-owned facts both count as observed evidence; the
+                # owner is retained for the answer, never inherited silently.
+                names = {name for listing in relevant for name in listing.attributes} | {name for listing in relevant for name in getattr(listing, "product_attributes", {}) if isinstance(name, str) and self.parent_fact(listing, name)}
+                for field_name in sorted(names-existing):
+                    values = {encoded(value) for listing in relevant for value in self.owner_observations(listing, field_name)}
                     if len(values) > 1:
                         supplied.append({"item": item["id"], "field": field_name, "observed_distinction": True})
         for proposed in supplied:
@@ -4371,20 +4501,20 @@ class VerificationFSM:
             hint = proposed.get("hint_quote")
             if not item or not isinstance(field_name, str) or hint and hint not in self.query or not hint and proposed.get("observed_distinction") is not True:
                 continue
-            observed = [listing.attributes[field_name] for listing in self.listings.values() if listing.opened and self.membership(item, listing) != "fail" and self.check(item, listing)["status"] != "fail" and field_name in listing.attributes]
+            observed = [value for listing in self.listings.values() if listing.opened and self.membership(item, listing) != "fail" and self.check(item, listing)["status"] != "fail" for value in self.owner_observations(listing, field_name)]
             identifier = "clarify:"+item["id"]+":"+field_name
             if not observed or identifier in self.question_history or identifier in self.pending:
                 continue
             counts = Counter(encoded(value) for value in observed)
             split = len(observed)*len(observed)-sum(count*count for count in counts.values())
-            relevant_rows = [p for p in self.listings.values() if p.opened and self.membership(item, p) != "fail" and self.check(item, p)["status"] != "fail" and field_name in p.attributes]
+            relevant_rows = [p for p in self.listings.values() if p.opened and self.membership(item, p) != "fail" and self.check(item, p)["status"] != "fail" and self.owner_observations(p, field_name)]
             names = [t for t in re.split(r"[_ -]+", field_name.casefold()) if len(t) >= 3]
             title_support = sum(any(t in p.title.casefold() for t in names) for p in relevant_rows)
             leaders = {}
             for row in relevant_rows:
                 vector = self.objective_key([(item, row, item["quantity"])])
                 if vector and isinstance(vector[0], (Decimal, int, float)):
-                    group = encoded(row.attributes[field_name])
+                    group = encoded(self.owner_observations(row, field_name)[0])
                     leaders[group] = min(leaders.get(group, vector[0]), vector[0])
             impact = max(leaders.values())-min(leaders.values()) if len(leaders) > 1 else Decimal(0)
             natural_name = re.sub(r"[_-]+", " ", field_name).casefold()
@@ -4407,13 +4537,21 @@ class VerificationFSM:
             interpreted = self.extract("single.reply", {"question": {"id": identifier, "propositions": ["observed_property"], "item": item["id"], "field": field_name, "target": "new:"+item["id"]+":"+field_name, "message": message}, "reply": text, "items": list(self.items.values()), "rules": self.rules, "source": self.step}, specialist=True)
             if interpreted:
                 changes = list(interpreted.get("changes", []))+[change for transaction in interpreted.get("transactions", []) if isinstance(transaction, dict) for change in transaction.get("changes", [])]
+                owner = self.answer_owner(field_name)
+                interpreted_changes = changes
+                if owner != field_name:
+                    # The asked property is observed only as (or also as) a
+                    # parent-owned fact; its answer binds to that owner path.
+                    changes = [{**change, "field": owner, "target": "new:"+item["id"]+":"+owner} if isinstance(change, dict) and change.get("target") in {"new:"+item["id"]+":"+field_name, "new:"+item["id"]+":"+owner} and change.get("field") in {field_name, owner} else change for change in changes]
                 accepted = self.apply_transaction(changes, text)
                 scope = {"id":identifier,"propositions":["observed_property"],"item":item["id"],"field":field_name,"message":message}
-                residual = self.residual_conditions(text, changes if accepted else [], interpretation=interpreted, question=scope)
+                # Clause accounting uses the interpreted tuple as spoken; the
+                # committed condition alone carries the observed owner path.
+                residual = self.residual_conditions(text, interpreted_changes if accepted else [], interpretation=interpreted, question=scope)
                 if residual:
-                    meaning = self.meaning_registration(text,residual,scope,interpreted,changes if accepted else [])
+                    meaning = self.meaning_registration(text,residual,scope,interpreted,interpreted_changes if accepted else [])
                     self.pending["condition:"+str(self.step)] = {"source":self.step,"reason":"source meaning unresolved" if meaning else "additional observed-property reply condition unresolved","quote":"; ".join(residual),"question":copy.deepcopy(scope) if meaning else {},"meaning":meaning}
-                if accepted and any(change.get("target") == "new:"+item["id"]+":"+field_name for change in changes):
+                if accepted and any(change.get("target") in {"new:"+item["id"]+":"+field_name, "new:"+item["id"]+":"+owner} for change in changes):
                     status = "answered"
                 if interpreted.get("no_preference") is True:
                     status = "no_preference"
@@ -4512,6 +4650,21 @@ class VerificationFSM:
         self.inspected.add(identifier)
         return True
 
+    def payable_scope_key(self, lines):
+        scope = exact_scope((listing.identifier, listing.sku, quantity) for _, listing, quantity in lines)
+        return fingerprint((scope, self.request_revision, [(listing.key, listing.revision) for _, listing, _ in lines]))
+
+    def note_payable_dead_end(self, lines):
+        """Retire a scope whose actual payable is unusable or over the bound.
+
+        This is not a price lock: a changed listing revision, request revision
+        or a different scope produces a new key and may be quoted again.
+        """
+        key = self.payable_scope_key(lines)
+        if key not in self.payable_dead_ends:
+            self.payable_dead_ends.add(key)
+            self.emit("blocked", reason="payable_scope_unchanged_dead_end")
+
     def quote_context(self, lines):
         scope = exact_scope((listing.identifier, listing.sku, quantity) for _, listing, quantity in lines)
         existing = self.quotes.get(scope, {})
@@ -4578,7 +4731,7 @@ class VerificationFSM:
             lines = [(item, listing, item["quantity"]) for item, listing in zip(self.items.values(), combination)]
             if self.total(lines) is not None:
                 continue
-            if self.quote_attempts[self.quote_context(lines)] >= 2:
+            if self.quote_attempts[self.quote_context(lines)] >= 2 or self.payable_scope_key(lines) in self.payable_dead_ends:
                 continue
             before = self.step
             quote_tool = self.tool("quote")
@@ -4587,6 +4740,8 @@ class VerificationFSM:
                     continue
                 if self.sync_cart(lines) and self.total(lines) is None:
                     self.recover_cart_view()
+                    if self.total(lines) is None:
+                        self.note_payable_dead_end(lines)
                 if self.step != before:
                     return True
                 continue
@@ -4597,7 +4752,8 @@ class VerificationFSM:
                     if self.step != before:
                         return True
                     continue
-            self.quote(lines)
+            if not self.quote(lines) and self.step != before:
+                self.note_payable_dead_end(lines)
             if self.step != before:
                 return True
         return False
@@ -4688,6 +4844,10 @@ class VerificationFSM:
         count_noun = r"(?:units?|items?|variants?|products?|copies|pieces)"
         known = False
         for clause in re.split(r"[;!?()]|\.(?!\d)", description):
+            if self.attached_nonunit_count(clause, act, numeral):
+                # Another declared count belongs to this operation's object.
+                # A singular leading phrase cannot certify one charged unit.
+                return None
             repeated_effect = re.fullmatch(r"\s*(?:adding|inserting|putting)\s+the\s+same\s+(?:variant|SKU|product|item)\s+again\s+(?:increases|increments|changes)\s+(?:its|the)\s+quantity\s*", clause, re.I)
             if insertion and repeated_effect:
                 # This complete predicate describes the aggregation of a
@@ -4727,6 +4887,33 @@ class VerificationFSM:
             if re.search(r"\b(?:multiple|several|variable)\s+"+count_noun+r"\s+(?:per|each)\s+(?:call|invocation)\b", clause, re.I): return None
         return 1 if known else False
 
+    @staticmethod
+    def attached_nonunit_count(clause, act, numeral):
+        """Find a non-unit multiplicity attached to the operation's object.
+
+        Counts can be postposed, parenthesised, passive or nominal ("2 units",
+        "two of the variant", "in twos", "a 2-unit bundle", "inserts it
+        twice"). A number owned by a distinct predicate (inventory, a limit or
+        capacity, a historical/future repetition, a response listing or a
+        per-customer/session rule) is not this invocation's cardinality.
+        """
+        owner = r"\b(?:stock|inventory|available|availability|remaining|left|warehouse|capacity|limit|maximum|max|minimum|at\s+most|at\s+least|up\s+to|no\s+more\s+than|more\s+than|fewer\s+than|less\s+than|previous(?:ly)?|earlier|past|history|later|future|next|another|again|subsequent|repeat(?:ed)?|same|response|result|page|lists?|shows?|displays?|per\s+(?:customer|session|order|account|day))\b"
+        if re.search(owner, clause, re.I):
+            return False
+        nominal = r"(?<![\w.])("+numeral+r")(?:\s*-\s*|\s+)(?:units?|items?|copies|copy|pieces?|pcs|pack|count)\b"
+        partitive = r"(?<![\w.])("+numeral+r")\s+of\s+(?:it|them|this|that|each|the\s+(?:same\s+)?(?:variant|product|item|SKU|selected))\b"
+        container = r"\b(?:pack|bundle|set|pair|case|batch)\s+of\s+("+numeral+r")(?!\w)"
+        for pattern in (nominal, partitive, container):
+            for found in re.finditer(pattern, clause, re.I):
+                if not re.fullmatch(r"(?:one|\+?1(?:\.0+)?)", found.group(1), re.I):
+                    return True
+        if re.search(r"\bin\s+(?:twos|threes|fours|pairs|multiples|bulk)\b", clause, re.I):
+            return True
+        repeated = re.search(r"\b"+act+r"\s+(?:it|them|this|the\s+(?:variant|product|item|SKU))\s+(?:twice|"+numeral+r"\s+times)\b", clause, re.I)
+        if repeated and not re.search(r"\b(?:not|never|don't|do not|cannot|can't)\b", clause[:repeated.start()], re.I):
+            return True
+        return False
+
     def one_unit_contract(self, tool, cart=False):
         description = str(self.schemas[tool["name"]].get("description", ""))
         cardinality = self.operation_count(description, cart)
@@ -4753,6 +4940,14 @@ class VerificationFSM:
         for clause in re.split(r"[.!?;]", declaration)[1:]:
             words = clause.strip()
             if not words: continue
+            stance = self.order_prohibition(words)
+            if stance == "repeat":
+                # A duplicate/later-order warning permits the first proved
+                # purchase; an earlier possibly executed attempt is never erased.
+                if prior: return False
+                continue
+            if stance == "ban":
+                return False
             # A limit on repeated execution permits the first, still-proved
             # purchase; an earlier possibly executed attempt is never erased.
             repeat_subject = r"(?:(?:the|this)\s+(?:tool|action|order|purchase)\s+)?"
@@ -4785,6 +4980,41 @@ class VerificationFSM:
             if re.search(r"\b(?:only after|only when|only if|unless|provided|before)\b", words, re.I) and re.search(r"\b(?:purchase|checkout|payment|placing|submitting)\b", words, re.I): return False
         return True
 
+    @staticmethod
+    def order_prohibition(words):
+        """Classify a buy-tool sentence as a present ban or a repeat warning.
+
+        Separated negation (comma parentheticals), passive/nominal order
+        subjects and actual tool-use bans own the current operation. A
+        qualifier about a duplicate, later or previous order makes the same
+        grammar a repetition warning. Scoped objects and explicit
+        preconditions are left to the dedicated precondition checks.
+        """
+        text = re.sub(r"\s*,[^,]{1,48},\s*", " ", words)
+        conjuncts = [part for part in re.split(r"\s*,?\s+(?:and|but|or)\s+(?=(?:do|don't|never|must|may|you|no|not|purchas\w*|order\w*|buy\w*|placing|checkout|payment|this|the\s+tool)\b)|\s*,\s*(?=(?:do|don't|never|must|may|you|no|not)\b)", text, flags=re.I) if part.strip()]
+        if len(conjuncts) > 1:
+            # Coordinated predicates keep separate owners: a repeat limit in
+            # one conjunct cannot excuse an independent present ban.
+            stances = [VerificationFSM.order_prohibition(part) for part in conjuncts]
+            return "ban" if "ban" in stances else "repeat" if "repeat" in stances else None
+        if re.search(r"\b(?:out[- ]of[- ]stock|unavailable|unverified|not\s+verified|you\s+have\s+not\s+verified)\b", text, re.I):
+            return None
+        if re.search(r"\b(?:before|until|unless|without|prior\s+to|only\s+(?:after|when|if)|provided)\b", text, re.I):
+            return None
+        negation = r"(?:do\s+not|don't|never|must\s+not|mustn't|may\s+not|cannot|can't|should\s+not|shouldn't|shall\s+not|(?:are|is)?\s*not\s+(?:allowed|permitted)\s+to|(?:forbidden|prohibited)\s+to|avoid|refrain\s+from)"
+        act = r"(?:place|placing|submit\w*|make|making|create|creating|complete|completing|buy\w*|purchas\w*|order\w*|check\s*out|checkout|pay\w*|use|using|call\w*|invoke|invoking|run|running|execut\w*)"
+        nominal = r"(?:orders?|order\s+placement|ordering|placing\s+(?:(?:an?|any|the)\s+)?orders?|purchases?|purchasing|buying|checkout|payments?)"
+        banned = (
+            re.search(r"\b"+negation+r"\s+(?:ever\s+|(?:attempt|try)\s+to\s+)?"+act+r"\b", text, re.I)
+            or re.search(r"\bunder\s+no\s+circumstances\b", text, re.I)
+            or re.search(r"\b(?:this|the)\s+tool\s+(?:must|may|should|shall|can|is|are)\s*(?:not|never)\s+(?:to\s+)?be\s+(?:called|used|invoked|run|executed)\b", text, re.I)
+            or re.search(r"\bno\s+(?:orders?|purchases?)\s+(?:(?:may|can|shall|will|is|are)\s+)?(?:to\s+)?be\s+(?:placed|made|submitted|executed|completed)\b", text, re.I)
+            or re.search(r"\b"+nominal+r"\s+(?:is|are|has\s+been|have\s+been)\s+(?:(?:currently|temporarily|strictly|now)\s+)?(?:disabled|blocked|prohibited|forbidden|disallowed|suspended|deactivated|closed|unavailable|not\s+(?:allowed|permitted|available)|(?:switched|turned)\s+off)\b", text, re.I))
+        if not banned:
+            return None
+        repeat = r"\b(?:twice|again|second|another|duplicates?|duplicated|same|more\s+than\s+(?:once|one)|multiple\s+times|re-?(?:submit|order|purchas|plac)\w*|previous(?:ly)?|already|after\s+(?:an?|the)\s+(?:successful\s+)?(?:order|purchase)|once\s+(?:placed|submitted))\b"
+        return "repeat" if re.search(repeat, text, re.I) else "ban"
+
     def cart_checkout_contract(self, tool):
         """Prove a complete current-cart terminal object, not warning polarity."""
         declaration = str(self.schemas[tool["name"]].get("description", ""))
@@ -4799,7 +5029,10 @@ class VerificationFSM:
         checkout = r"(?:(?:complete|finalize|proceed to)\s+)?(?:checkout|check out)(?:\s+(?:with\s+|for\s+)?"+basket+r")?(?:\s+and\s+(?:place|submit)\s+(?:the\s+)?order)?(?:\s+and\s+end\s+the\s+session)?"
         contents = r"(?:(?:all|every)(?:thing|\s+(?:items?|units?|contents))?|(?:the\s+)?(?:items|contents)|what is)(?:\s+(?:currently\s+)?(?:held\s+)?)?(?:in|of)\s+"+basket
         direct = r"(?:pay\s+for|buy|purchase|order)\s+(?:"+contents+r"|"+basket+r")"
-        order = r"(?:(?:place|complete|finalize|submit|execute)\s+(?:(?:the|an?|your)\s+)?(?:order|purchase)\s+(?:for|of)\s+.+\b(?:cart|basket)(?:\s+contents)?|submit\s+"+basket+r"\s+as\s+an?\s+order)"
+        # The order's object may be introduced by for/of or by the
+        # instrumental using/with; the whole current cart must remain its
+        # complete final object (no partial, exception or extra effect).
+        order = r"(?:(?:place|complete|finalize|finish|submit|execute)\s+(?:(?:the|an?|your)\s+)?(?:order|purchase)\s+(?:for|of|using|with)\s+.+\b(?:cart|basket)(?:'s)?(?:\s+contents)?|submit\s+"+basket+r"\s+as\s+an?\s+order)"
         return bool(re.fullmatch(r"(?:"+checkout+"|"+direct+"|"+order+r")", principal, re.I))
 
     def recover_cart_view(self):
@@ -4896,15 +5129,30 @@ class VerificationFSM:
             return False
         self.active_scope = exact_scope((listing.identifier, listing.sku, quantity) for _, listing, quantity in lines)
         self.active_items = tuple(item["id"] for item, _, _ in lines)
+        replies = sum(bool(d.get("approval") or d.get("expects_reply")) for d in self.contract.get("procedures", []) if d["when"] == "before_buy" and not self.duty_complete(d, lines))
+        if replies and self.questions+replies > self.question_limit():
+            # A fresh approval for this proposal is impossible within the
+            # actual message budget; stop before optional cart churn.
+            self.emit("blocked", reason="approval_message_reserve_unavailable")
+            return False
         self.stage = "quote"
         if not self.sync_cart(lines):
             return False
+        before = self.step
         if not self.quote(lines):
+            if self.step != before:
+                self.note_payable_dead_end(lines)
             return False
         # Cart insertion or quotes may have changed price/stock/charges.
         proposals = self.proposals(allow_member_unknown=True)
         scope = [(item["id"], listing.key, quantity) for item, listing, quantity in lines]
         refreshed = next((candidate for _, candidate in proposals if [(i["id"], p.key, q) for i, p, q in candidate] == scope), None)
+        if refreshed is None and self.tool("quote") and self.step != before:
+            # The fresh declared payable of this unchanged scope rejected it.
+            current = [(item, self.listings.get(listing.key, listing), quantity) for item, listing, quantity in lines]
+            quoted = self.total(current)
+            if quoted is not None and self.budget_exceeded(quoted[0]):
+                self.note_payable_dead_end(current)
         if refreshed is None or not self.optimum_ready(refreshed):
             return False
         lines = refreshed

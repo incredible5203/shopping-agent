@@ -1,0 +1,29 @@
+--- 5ccaad1:PrecisionProofs.optional_question
++++ current:PrecisionProofs.optional_question
+@@ -6,12 +6,13 @@
+         for item in self.items.values():
+             rows = [r for r in self.offers.values() if r["live"] and self.membership(item, r) is True and self.eligibility(item, r) is not False]
+             excluded = {p["field"] for p in item.get("constraints", [])} | {c.get("field") for c in self.contract.get("objective", {}).get("criteria", [])}
+-            fields = sorted({field for row in rows for field in row["fields"] if field not in excluded})
++            excluded |= {name[len("@product."):] for name in excluded if isinstance(name, str) and name.startswith("@product.")}
++            fields = sorted({field for row in rows for field in self.observed_fields(row) if field not in excluded})
+             for position, field in enumerate(fields):
+                 key = "property:"+item["id"]+":"+field
+                 if key in self.question_history or key in self.pending:
+                     continue
+-                values = Counter(wire(row["fields"][field]) for row in rows if field in row["fields"])
++                values = Counter(wire(self.observed_fields(row)[field]) for row in rows if field in self.observed_fields(row))
+                 hinted = any(str(p.get("item")) == item["id"] and p.get("field") == field and p.get("hint_quote") and p["hint_quote"] in self.query for p in supplied if isinstance(p, dict))
+                 if len(values) <= 1 and not hinted:
+                     continue
+@@ -21,8 +22,8 @@
+                 leaders = {}
+                 for row in rows:
+                     vector = self.objective([(item, row)])
+-                    if vector and isinstance(vector[0], (Decimal, int, float)) and field in row["fields"]:
+-                        key_value = wire(row["fields"][field])
++                    if vector and isinstance(vector[0], (Decimal, int, float)) and field in self.observed_fields(row):
++                        key_value = wire(self.observed_fields(row)[field])
+                         leaders[key_value] = min(leaders.get(key_value, vector[0]), vector[0])
+                 impact = max(leaders.values())-min(leaders.values()) if len(leaders) > 1 else Decimal(0)
+                 mentioned = int(field.replace("_", " ").replace("-", " ").casefold() in self.query.replace("_", " ").replace("-", " ").casefold())
