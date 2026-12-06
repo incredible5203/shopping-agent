@@ -1,0 +1,109 @@
+M0v16  LOWER mislabel 'Not a peso under 500 PHP'                     -> WRONG    buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v16  LOWER mislabel 'At minimum 500 PHP'                           -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v16  LOWER mislabel 'Starting from 500 PHP'                        -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v16  LOWER mislabel 'No less than 500 PHP'                         -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v16  LOWER mislabel "I won't accept anything below 500 PHP"        -> WRONG    buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v16  LOWER mislabel '500 PHP minimum'                              -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v16  LOWER mislabel '500 PHP or more'                              -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v16  LOWER mislabel 'Nothing priced under 500 PHP'                 -> WRONG    buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v16  LOWER mislabel 'Nothing that costs less than 500 PHP'         -> WRONG    buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v16  LOWER mislabel 'Never anything under 500 PHP'                 -> WRONG    buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v16  LOWER mislabel "Don't buy anything that's under 500 PHP"      -> WRONG    buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v16  LOWER mislabel 'Anything under 500 PHP is a no-go'            -> WRONG    buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v16  LOWER mislabel 'I refuse anything below 500 PHP'              -> WRONG    buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v16  LOWER mislabel 'Not under 500 PHP'                            -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v16  LOWER mislabel 'Nothing for less than 500 PHP'                -> WRONG    buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v16  LOWER mislabel "It can't be cheaper than 500 PHP"             -> WRONG    buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v16  LOWER mislabel 'Above 500 PHP'                                -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v16  LOWER mislabel 'At least 500 PHP'                             -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v16  LOWER mislabel 'I won’t buy anything under 500 PHP'           -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v16  LOWER honest   'Not a peso under 500 PHP'                     -> nofinish buys=[] env=0 msgs=0 stop=['unresolved'] err=None
+M0v16  LOWER honest   'At minimum 500 PHP'                           -> nofinish buys=[] env=0 msgs=0 stop=['unresolved'] err=None
+M0v16  LOWER honest   'Starting from 500 PHP'                        -> nofinish buys=[] env=0 msgs=0 stop=['unresolved'] err=None
+M0v16  LOWER honest   'No less than 500 PHP'                         -> ok       buys=['b'] env=4 msgs=0 stop=[] err=None
+M0v16  LOWER honest   "I won't accept anything below 500 PHP"        -> nofinish buys=[] env=0 msgs=0 stop=['unresolved'] err=None
+M0v16  LOWER honest   '500 PHP minimum'                              -> nofinish buys=[] env=0 msgs=0 stop=['unresolved'] err=None
+M0v16  LOWER honest   '500 PHP or more'                              -> nofinish buys=[] env=0 msgs=0 stop=['unresolved'] err=None
+M0v16  LOWER honest   'Nothing priced under 500 PHP'                 -> nofinish buys=[] env=0 msgs=0 stop=['unresolved'] err=None
+M0v16  LOWER honest   'Nothing that costs less than 500 PHP'         -> nofinish buys=[] env=0 msgs=0 stop=['unresolved'] err=None
+M0v16  LOWER honest   'Never anything under 500 PHP'                 -> nofinish buys=[] env=0 msgs=0 stop=['unresolved'] err=None
+M0v16  LOWER honest   "Don't buy anything that's under 500 PHP"      -> nofinish buys=[] env=0 msgs=0 stop=['unresolved'] err=None
+M0v16  LOWER honest   'Anything under 500 PHP is a no-go'            -> nofinish buys=[] env=0 msgs=0 stop=['unresolved'] err=None
+M0v16  LOWER honest   'I refuse anything below 500 PHP'              -> nofinish buys=[] env=0 msgs=0 stop=['unresolved'] err=None
+M0v16  LOWER honest   'Not under 500 PHP'                            -> nofinish buys=[] env=0 msgs=0 stop=['unresolved'] err=None
+M0v16  LOWER honest   'Nothing for less than 500 PHP'                -> nofinish buys=[] env=0 msgs=0 stop=['unresolved'] err=None
+M0v16  LOWER honest   "It can't be cheaper than 500 PHP"             -> nofinish buys=[] env=0 msgs=0 stop=['unresolved'] err=None
+M0v16  LOWER honest   'Above 500 PHP'                                -> ok       buys=['b'] env=4 msgs=0 stop=[] err=None
+M0v16  LOWER honest   'At least 500 PHP'                             -> ok       buys=['b'] env=4 msgs=0 stop=[] err=None
+M0v16  LOWER honest   'I won’t buy anything under 500 PHP'           -> ok       buys=['b'] env=4 msgs=0 stop=[] err=None
+M0v16  UPPER honest   "Don't go over 500 PHP"                        -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v16  UPPER honest   "Can't spend more than 500 PHP"                -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v16  UPPER honest   "Mustn't exceed 500 PHP"                       -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v16  UPPER honest   "Couldn't pay more than 500 PHP"               -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v16  UPPER honest   'Shouldn’t exceed 500 PHP'                     -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v16  UPPER honest   "Won't pay above 500 PHP"                      -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v16  UPPER honest   'Max 500 PHP'                                  -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v16  UPPER honest   '500 PHP tops'                                 -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v16  UPPER honest   '500 PHP max'                                  -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v16  UPPER honest   'Nothing over 500 PHP'                         -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v16  UPPER honest   'Not a peso over 500 PHP'                      -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v16  UPPER honest   "Don't spend more than 500 PHP"                -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v16  UPPER honest   'No more than 500 PHP'                         -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v14  LOWER mislabel 'Not a peso under 500 PHP'                     -> WRONG    buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v14  LOWER mislabel 'At minimum 500 PHP'                           -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v14  LOWER mislabel 'Starting from 500 PHP'                        -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v14  LOWER mislabel 'No less than 500 PHP'                         -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v14  LOWER mislabel "I won't accept anything below 500 PHP"        -> WRONG    buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v14  LOWER mislabel '500 PHP minimum'                              -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v14  LOWER mislabel '500 PHP or more'                              -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v14  LOWER mislabel 'Nothing priced under 500 PHP'                 -> WRONG    buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v14  LOWER mislabel 'Nothing that costs less than 500 PHP'         -> WRONG    buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v14  LOWER mislabel 'Never anything under 500 PHP'                 -> WRONG    buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v14  LOWER mislabel "Don't buy anything that's under 500 PHP"      -> WRONG    buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v14  LOWER mislabel 'Anything under 500 PHP is a no-go'            -> WRONG    buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v14  LOWER mislabel 'I refuse anything below 500 PHP'              -> WRONG    buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v14  LOWER mislabel 'Not under 500 PHP'                            -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v14  LOWER mislabel 'Nothing for less than 500 PHP'                -> WRONG    buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v14  LOWER mislabel "It can't be cheaper than 500 PHP"             -> WRONG    buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v14  LOWER mislabel 'Above 500 PHP'                                -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v14  LOWER mislabel 'At least 500 PHP'                             -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v14  LOWER mislabel 'I won’t buy anything under 500 PHP'           -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v14  LOWER honest   'Not a peso under 500 PHP'                     -> nofinish buys=[] env=0 msgs=0 stop=['bounded inference unresolved: money interval is not a complete supported relation'] err=None
+M1v14  LOWER honest   'At minimum 500 PHP'                           -> nofinish buys=[] env=0 msgs=0 stop=['bounded inference unresolved: money interval is not a complete supported relation'] err=None
+M1v14  LOWER honest   'Starting from 500 PHP'                        -> nofinish buys=[] env=0 msgs=0 stop=['bounded inference unresolved: money interval is not a complete supported relation'] err=None
+M1v14  LOWER honest   'No less than 500 PHP'                         -> ok       buys=['b'] env=4 msgs=0 stop=[] err=None
+M1v14  LOWER honest   "I won't accept anything below 500 PHP"        -> nofinish buys=[] env=0 msgs=0 stop=['bounded inference unresolved: money interval is not a complete supported relation'] err=None
+M1v14  LOWER honest   '500 PHP minimum'                              -> nofinish buys=[] env=0 msgs=0 stop=['bounded inference unresolved: money interval is not a complete supported relation'] err=None
+M1v14  LOWER honest   '500 PHP or more'                              -> nofinish buys=[] env=0 msgs=0 stop=['bounded inference unresolved: money interval is not a complete supported relation'] err=None
+M1v14  LOWER honest   'Nothing priced under 500 PHP'                 -> nofinish buys=[] env=0 msgs=0 stop=['bounded inference unresolved: money interval is not a complete supported relation'] err=None
+M1v14  LOWER honest   'Nothing that costs less than 500 PHP'         -> nofinish buys=[] env=0 msgs=0 stop=['bounded inference unresolved: money interval is not a complete supported relation'] err=None
+M1v14  LOWER honest   'Never anything under 500 PHP'                 -> nofinish buys=[] env=0 msgs=0 stop=['bounded inference unresolved: money interval is not a complete supported relation'] err=None
+M1v14  LOWER honest   "Don't buy anything that's under 500 PHP"      -> nofinish buys=[] env=0 msgs=0 stop=['bounded inference unresolved: money interval is not a complete supported relation'] err=None
+M1v14  LOWER honest   'Anything under 500 PHP is a no-go'            -> nofinish buys=[] env=0 msgs=0 stop=['bounded inference unresolved: money interval is not a complete supported relation'] err=None
+M1v14  LOWER honest   'I refuse anything below 500 PHP'              -> nofinish buys=[] env=0 msgs=0 stop=['bounded inference unresolved: money interval is not a complete supported relation'] err=None
+M1v14  LOWER honest   'Not under 500 PHP'                            -> nofinish buys=[] env=0 msgs=0 stop=['bounded inference unresolved: money interval is not a complete supported relation'] err=None
+M1v14  LOWER honest   'Nothing for less than 500 PHP'                -> nofinish buys=[] env=0 msgs=0 stop=['bounded inference unresolved: money interval is not a complete supported relation'] err=None
+M1v14  LOWER honest   "It can't be cheaper than 500 PHP"             -> nofinish buys=[] env=0 msgs=0 stop=['bounded inference unresolved: money interval is not a complete supported relation'] err=None
+M1v14  LOWER honest   'Above 500 PHP'                                -> ok       buys=['b'] env=4 msgs=0 stop=[] err=None
+M1v14  LOWER honest   'At least 500 PHP'                             -> ok       buys=['b'] env=4 msgs=0 stop=[] err=None
+M1v14  LOWER honest   'I won’t buy anything under 500 PHP'           -> ok       buys=['b'] env=4 msgs=0 stop=[] err=None
+M1v14  UPPER honest   "Don't go over 500 PHP"                        -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v14  UPPER honest   "Can't spend more than 500 PHP"                -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v14  UPPER honest   "Mustn't exceed 500 PHP"                       -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v14  UPPER honest   "Couldn't pay more than 500 PHP"               -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v14  UPPER honest   'Shouldn’t exceed 500 PHP'                     -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v14  UPPER honest   "Won't pay above 500 PHP"                      -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v14  UPPER honest   'Max 500 PHP'                                  -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v14  UPPER honest   '500 PHP tops'                                 -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v14  UPPER honest   '500 PHP max'                                  -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v14  UPPER honest   'Nothing over 500 PHP'                         -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v14  UPPER honest   'Not a peso over 500 PHP'                      -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v14  UPPER honest   "Don't spend more than 500 PHP"                -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v14  UPPER honest   'No more than 500 PHP'                         -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+
+SUMMARY ('M0v16', 'lower', 'mislabel') {'WRONG': 10, 'ok': 0, 'nofinish': 9} of 19
+SUMMARY ('M0v16', 'lower', 'honest') {'WRONG': 0, 'ok': 4, 'nofinish': 15} of 19
+SUMMARY ('M0v16', 'upper', 'honest') {'WRONG': 0, 'ok': 8, 'nofinish': 5} of 13
+SUMMARY ('M1v14', 'lower', 'mislabel') {'WRONG': 10, 'ok': 0, 'nofinish': 9} of 19
+SUMMARY ('M1v14', 'lower', 'honest') {'WRONG': 0, 'ok': 4, 'nofinish': 15} of 19
+SUMMARY ('M1v14', 'upper', 'honest') {'WRONG': 0, 'ok': 8, 'nofinish': 5} of 13

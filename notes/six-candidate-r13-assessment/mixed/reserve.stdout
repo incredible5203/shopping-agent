@@ -1,0 +1,41 @@
+{"assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_reserve_x1.py", "probe_sha256": "687fe533141cb47c3cee08a0ca8cb6a3c859934e012aead0e7b01eef0ce46290", "temporary_control_objects": {"x0_v15.py": {"git_object": "4ff492d:miners/03_mixed_adaptive/agent.py", "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694", "bytes": 508077}, "x1_v13.py": {"git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py", "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f", "bytes": 249599}}, "argv": ["t_reserve_x1.py"]}
+##### normal
+  max_steps= 6  old:none/2 [reserve x8]   new:h1-r/6
+  max_steps= 7  old:none/2 [reserve x8]   new:h1-r/7
+  max_steps= 8  old:none/3 [reserve x8]   new:h1-r/7
+  max_steps= 9  old:h1-r/7   new:h1-r/7
+  max_steps=10  old:h1-r/7   new:h1-r/7
+  max_steps=11  old:h1-r/7   new:h1-r/7
+  max_steps=12  old:h1-r/7   new:h1-r/7
+##### stockout-visible
+  max_steps= 6  old:none/2 [reserve x8]   new:none/6
+  max_steps= 7  old:none/2 [reserve x8]   new:none/7
+  max_steps= 8  old:none/3 [reserve x8]   new:none/8
+  max_steps= 9  old:none/9   new:none/9
+  max_steps=10  old:h2-b/10   new:h2-b/10
+  max_steps=11  old:h2-b/10   new:h2-b/10
+  max_steps=12  old:h2-b/10   new:h2-b/10
+##### stockout-late
+  max_steps= 6  old:none/5 [reserve x8]   new:none/5 [reserve x8]
+  max_steps= 7  old:none/5 [reserve x8]   new:none/5 [reserve x8]
+  max_steps= 8  old:none/5 [reserve x8]   new:none/5 [reserve x8]
+  max_steps= 9  old:none/5 [reserve x8]   new:none/5 [reserve x8]
+  max_steps=10  old:none/6 [reserve x8]   new:none/6 [reserve x8]
+  max_steps=11  old:none/7 [reserve x8]   new:h2-b/11
+  max_steps=12  old:none/7 [reserve x8]   new:h2-b/11
+##### price-rise-at-add
+  max_steps= 6  old:none/2 [reserve x8]   new:none/5 [reserve x8]
+  max_steps= 7  old:none/2 [reserve x8]   new:none/6 [reserve x8]
+  max_steps= 8  old:none/3 [reserve x8]   new:none/8
+  max_steps= 9  old:none/9   new:none/9
+  max_steps=10  old:h2-b/10   new:h2-b/10
+  max_steps=11  old:h2-b/10   new:h2-b/10
+  max_steps=12  old:h2-b/10   new:h2-b/10
+##### stockout+trigger
+  max_steps= 6  old:none/2 [reserve x8]   new:none/6
+  max_steps= 7  old:none/2 [reserve x8]   new:none/7
+  max_steps= 8  old:none/3 [reserve x8]   new:none/8
+  max_steps= 9  old:none/9   new:none/9
+  max_steps=10  old:none/9   new:h2-b/10
+  max_steps=11  old:none/9   new:h2-b/10
+  max_steps=12  old:none/9   new:h2-b/10

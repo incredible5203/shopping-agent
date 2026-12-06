@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r13-assessment/mixed/run_probe.py", line 43, in <module>
+    runpy.run_path(str(probe),run_name='__main__')
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_tf6_trigger_x0.py", line 39, in <module>
+    run(w, label='N3 unrelated QX9 stockout event at red add; planner then picks beige', select=red_then_beige)
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/hx0.py", line 120, in run
+    agent.run_episode(world.episode(), telemetry=tele)
+  File "/work/_tensor/oro/private/oro/miners/03_mixed_adaptive/agent.py", line 6725, in run_episode
+    result = deliver(name, args, step + 1)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/miners/03_mixed_adaptive/agent.py", line 6482, in deliver
+    response = verbose('/environment/call', json_data=deepcopy(envelope))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/hx0.py", line 107, in post_verbose
+    return SimpleNamespace(data=world.respond(json_data), error=None)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/tests/r3_tf6_world.py", line 128, in respond
+    observation = self.handle(envelope["action"]["name"], envelope["action"]["args"])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/hx0.py", line 28, in handle
+    out = base_handle(name, args)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_tf6_trigger_x0.py", line 24, in handle
+    out = super().handle(name, args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/tests/r3_tf6_world.py", line 118, in handle
+    assert len(self.cart) == 1, "stale or unrelated cart lines must be removed"
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: stale or unrelated cart lines must be removed

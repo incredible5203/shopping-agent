@@ -1,0 +1,20 @@
+{
+  "probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-single/probes/t_failed_observe_trace.py",
+  "probe_sha256": "ee83af02dec923fc3e8474c0eee95a14e816a603297c94e5854e4a0f97987d2f",
+  "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/single/run_probe.py t_failed_observe_trace",
+  "duration_seconds": 0.16162963677197695,
+  "before": {
+    "implementations/single_precision/agent.py": "ea53280f127b1c9a7a4575beb0045701732acfde927aa9bc22fa75447ec9ecc3",
+    "implementations/single_precision/alternate.py": "6557737b531c250a7be68e81a642e80f6621e8f141bde463148b9210a5ab2bb0",
+    "miners/01_single_precision/agent.py": "ea53280f127b1c9a7a4575beb0045701732acfde927aa9bc22fa75447ec9ecc3",
+    "miners/01_single_precision/agent_v1.py": "6557737b531c250a7be68e81a642e80f6621e8f141bde463148b9210a5ab2bb0"
+  },
+  "after": {
+    "implementations/single_precision/agent.py": "ea53280f127b1c9a7a4575beb0045701732acfde927aa9bc22fa75447ec9ecc3",
+    "implementations/single_precision/alternate.py": "6557737b531c250a7be68e81a642e80f6621e8f141bde463148b9210a5ab2bb0",
+    "miners/01_single_precision/agent.py": "ea53280f127b1c9a7a4575beb0045701732acfde927aa9bc22fa75447ec9ecc3",
+    "miners/01_single_precision/agent_v1.py": "6557737b531c250a7be68e81a642e80f6621e8f141bde463148b9210a5ab2bb0"
+  },
+  "stable": true,
+  "modification": "Only lib13.load_prev was replaced with immutable Git-object loading in memory; no original probe bytes or scripted responses changed."
+}

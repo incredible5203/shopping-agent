@@ -1,0 +1,29 @@
+{"assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_fresh_x1b.py", "probe_sha256": "9ce755b83853d541ae2e0155b9bacf445230dddccc15c4e754883dc7f7bdd5a8", "temporary_control_objects": {"x0_v15.py": {"git_object": "4ff492d:miners/03_mixed_adaptive/agent.py", "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694", "bytes": 508077}, "x1_v13.py": {"git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py", "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f", "bytes": 249599}}, "argv": ["t_fresh_x1b.py"]}
+string_stock           new orders=['h2-b'] steps=12 msgs=2 diag=['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible']
+string_stock           old orders=['h2-b'] steps=12 msgs=2 diag=['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible']
+sold_out_event         new orders=['h2-b'] steps=12 msgs=2 diag=['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible']
+sold_out_event         old orders=['h2-b'] steps=12 msgs=2 diag=['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible']
+available_false_event  new orders=['h2-b'] steps=12 msgs=2 diag=['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible']
+available_false_event  old orders=['h2-b'] steps=12 msgs=2 diag=['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible']
+price_update_event     new orders=['h2-b'] steps=12 msgs=2 diag=['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible']
+price_update_event     old orders=['h2-b'] steps=12 msgs=2 diag=['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible']
+events_list            new orders=['h2-b'] steps=12 msgs=2 diag=['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible']
+events_list            old orders=['h2-b'] steps=12 msgs=2 diag=['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible']
+top_level_event        new orders=['h2-b'] steps=12 msgs=2 diag=['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible']
+top_level_event        old orders=['h2-b'] steps=12 msgs=2 diag=['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible']
+other_sku_rows         new orders=[] steps=6 msgs=1 diag=['insertion cannot guess a condition or membership', 'no approved non-thinking inference path']
+      calls=['search(BL22B headphon)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Does Disney BL)', 'add_to_cart(h1,h1-r)']
+other_sku_rows         old orders=[] steps=6 msgs=1 diag=['insertion cannot guess a condition or membership', 'no approved non-thinking inference path']
+      calls=['search(BL22B headphon)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Does Disney BL)', 'add_to_cart(h1,h1-r)']
+string_stock           new orders=['h2-b'] steps=12 msgs=2 diag=['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible']
+string_stock           old orders=['h1-r'] steps=8 msgs=1 diag=[]  <-- WRONG ORDER
+sold_out_event         new orders=['h2-b'] steps=12 msgs=2 diag=['selected exact SKU needs current stock and price after cart mutation', 'selected exact SKU needs current stock and price after cart mutation']
+sold_out_event         old orders=['h2-b'] steps=12 msgs=2 diag=['selected exact SKU needs current stock and price after cart mutation', 'selected exact SKU needs current stock and price after cart mutation']
+available_false_event  new orders=['h2-b'] steps=13 msgs=2 diag=['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible']
+available_false_event  old orders=['h1-r'] steps=8 msgs=1 diag=[]  <-- WRONG ORDER
+price_update_event     new orders=['h2-b'] steps=13 msgs=2 diag=['exact payable violates a retained strict or conditional money bound', 'exact payable violates a retained strict or conditional money bound']
+price_update_event     old orders=['h2-b'] steps=13 msgs=2 diag=['exact payable violates a retained strict or conditional money bound', 'exact payable violates a retained strict or conditional money bound']
+events_list            new orders=['h2-b'] steps=13 msgs=2 diag=['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible']
+events_list            old orders=['h1-r'] steps=8 msgs=1 diag=[]  <-- WRONG ORDER
+top_level_event        new orders=['h2-b'] steps=13 msgs=2 diag=['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible']
+top_level_event        old orders=['h1-r'] steps=8 msgs=1 diag=[]  <-- WRONG ORDER

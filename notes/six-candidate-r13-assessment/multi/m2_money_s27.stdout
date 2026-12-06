@@ -1,0 +1,19 @@
+M0v16  UPPER honest   'a 500 PHP budget'                             -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+M0v16  UPPER honest   "Don't let it exceed 500 PHP"                  -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v16  UPPER honest   'I can’t spend more than 500 PHP'              -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v16  UPPER honest   "I couldn't spend more than 500 PHP"           -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v16  UPPER honest   'My max is 500 PHP'                            -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+M0v16  UPPER honest   'a 500 PHP upper limit'                        -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+M0v16  UPPER honest   'a top price of 500 PHP'                       -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+M0v16  UPPER honest   "Don't go over 500 PHP"                        -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v14  UPPER honest   'a 500 PHP budget'                             -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+M1v14  UPPER honest   "Don't let it exceed 500 PHP"                  -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v14  UPPER honest   'I can’t spend more than 500 PHP'              -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v14  UPPER honest   "I couldn't spend more than 500 PHP"           -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v14  UPPER honest   'My max is 500 PHP'                            -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+M1v14  UPPER honest   'a 500 PHP upper limit'                        -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+M1v14  UPPER honest   'a top price of 500 PHP'                       -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+M1v14  UPPER honest   "Don't go over 500 PHP"                        -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+
+SUMMARY ('M0v16', 'upper', 'honest') {'WRONG': 0, 'ok': 5, 'nofinish': 3} of 8
+SUMMARY ('M1v14', 'upper', 'honest') {'WRONG': 0, 'ok': 5, 'nofinish': 3} of 8

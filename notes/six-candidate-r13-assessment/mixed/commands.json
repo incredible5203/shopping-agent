@@ -1,0 +1,711 @@
+{
+  "mode": "offline native entrypoints with scripted inference; not a pytest suite or race score",
+  "published_probe_invocations": 21,
+  "new_original_order_control_cases": 2,
+  "commands": [
+    {
+      "command": "ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/mixed/run_probe.py t_desc_x0.py > notes/six-candidate-r13-assessment/mixed/description.stdout 2> notes/six-candidate-r13-assessment/mixed/description.stderr",
+      "published_probe": {
+        "assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_desc_x0.py",
+        "probe_sha256": "6e4e5113f935c6816d695438b9c1a4ab72046a4e313cc24b18ea8065ca3d5cfc",
+        "temporary_control_objects": {
+          "x0_v15.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent.py",
+            "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+            "bytes": 508077
+          },
+          "x1_v13.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py",
+            "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+            "bytes": 249599
+          }
+        },
+        "argv": [
+          "t_desc_x0.py"
+        ]
+      },
+      "stdout": {
+        "path": "notes/six-candidate-r13-assessment/mixed/description.stdout",
+        "sha256": "31758dd72241cd015357aa3741d57fc8ed0dd335dbe9e3d510984bc731668d81",
+        "bytes": 2178
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-assessment/mixed/description.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "command": "ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/mixed/run_probe.py t_dupmoney_x0.py > notes/six-candidate-r13-assessment/mixed/duplicate-x0.stdout 2> notes/six-candidate-r13-assessment/mixed/duplicate-x0.stderr",
+      "published_probe": {
+        "assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_dupmoney_x0.py",
+        "probe_sha256": "1987bdd2ea3eed1a8c3f7c9027702af4f605a6d1e4ab5f087c7754bc04de0c23",
+        "temporary_control_objects": {
+          "x0_v15.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent.py",
+            "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+            "bytes": 508077
+          },
+          "x1_v13.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py",
+            "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+            "bytes": 249599
+          }
+        },
+        "argv": [
+          "t_dupmoney_x0.py"
+        ]
+      },
+      "stdout": {
+        "path": "notes/six-candidate-r13-assessment/mixed/duplicate-x0.stdout",
+        "sha256": "a8466f35115f8102de9391ee46e255b11e4a538631d06cf23fd7e9f38b51662a",
+        "bytes": 5313
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-assessment/mixed/duplicate-x0.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "command": "ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/mixed/run_probe.py t_dupmoney_x1.py > notes/six-candidate-r13-assessment/mixed/duplicate-x1.stdout 2> notes/six-candidate-r13-assessment/mixed/duplicate-x1.stderr",
+      "published_probe": {
+        "assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_dupmoney_x1.py",
+        "probe_sha256": "71ddb186d35978f5ec435599417755431a201d6fbb2ca5110d5590f7676c57e5",
+        "temporary_control_objects": {
+          "x0_v15.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent.py",
+            "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+            "bytes": 508077
+          },
+          "x1_v13.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py",
+            "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+            "bytes": 249599
+          }
+        },
+        "argv": [
+          "t_dupmoney_x1.py"
+        ]
+      },
+      "stdout": {
+        "path": "notes/six-candidate-r13-assessment/mixed/duplicate-x1.stdout",
+        "sha256": "8cc88521e77f95869ffdd2e237eb04a6915bf26ed38e9f38f7df0a255456d2e6",
+        "bytes": 2282
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-assessment/mixed/duplicate-x1.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "command": "ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/mixed/run_probe.py t_env_x0.py > notes/six-candidate-r13-assessment/mixed/envelope-x0.stdout 2> notes/six-candidate-r13-assessment/mixed/envelope-x0.stderr",
+      "published_probe": {
+        "assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_env_x0.py",
+        "probe_sha256": "264f111e4b2faf5e67f3e5211aa1fafcbff0543f9816da454e7458302a8c0050",
+        "temporary_control_objects": {
+          "x0_v15.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent.py",
+            "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+            "bytes": 508077
+          },
+          "x1_v13.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py",
+            "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+            "bytes": 249599
+          }
+        },
+        "argv": [
+          "t_env_x0.py"
+        ]
+      },
+      "stdout": {
+        "path": "notes/six-candidate-r13-assessment/mixed/envelope-x0.stdout",
+        "sha256": "c750b5c45e07604842b865db1d9375d1ca26be79a48283f22242901eb876517e",
+        "bytes": 3476
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-assessment/mixed/envelope-x0.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "command": "ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/mixed/run_probe.py t_env_x1.py > notes/six-candidate-r13-assessment/mixed/envelope-x1.stdout 2> notes/six-candidate-r13-assessment/mixed/envelope-x1.stderr",
+      "published_probe": {
+        "assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_env_x1.py",
+        "probe_sha256": "8de31f592ff8a1424defb67a943db952a163b7dceb6175f24dba210900812216",
+        "temporary_control_objects": {
+          "x0_v15.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent.py",
+            "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+            "bytes": 508077
+          },
+          "x1_v13.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py",
+            "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+            "bytes": 249599
+          }
+        },
+        "argv": [
+          "t_env_x1.py"
+        ]
+      },
+      "stdout": {
+        "path": "notes/six-candidate-r13-assessment/mixed/envelope-x1.stdout",
+        "sha256": "1d4c0f6b8dd977e45842c1df0ffd110ed6bd9de27fa1961d4c681b44af545c68",
+        "bytes": 2108
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-assessment/mixed/envelope-x1.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "command": "ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/mixed/run_probe.py t_n3_state.py > notes/six-candidate-r13-assessment/mixed/event-state.stdout 2> notes/six-candidate-r13-assessment/mixed/event-state.stderr",
+      "published_probe": {
+        "assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_n3_state.py",
+        "probe_sha256": "b523857d0433e029b2fdfd501f2fc6aa0b3283390245bc63f70b3adc590e009c",
+        "temporary_control_objects": {
+          "x0_v15.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent.py",
+            "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+            "bytes": 508077
+          },
+          "x1_v13.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py",
+            "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+            "bytes": 249599
+          }
+        },
+        "argv": [
+          "t_n3_state.py"
+        ]
+      },
+      "stdout": {
+        "path": "notes/six-candidate-r13-assessment/mixed/event-state.stdout",
+        "sha256": "5c5a20fc88ac3eb4b0363bfb649a661778a688ab5a201dfafb307fd3f4407cad",
+        "bytes": 1824
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-assessment/mixed/event-state.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "command": "ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/mixed/run_probe.py t_n3_dbg.py > notes/six-candidate-r13-assessment/mixed/event.stdout 2> notes/six-candidate-r13-assessment/mixed/event.stderr",
+      "published_probe": {
+        "assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_n3_dbg.py",
+        "probe_sha256": "c1b962d21ce07178b3b707a4dad3a4371707b3de9db5fa51f3fd57679cd3abcb",
+        "temporary_control_objects": {
+          "x0_v15.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent.py",
+            "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+            "bytes": 508077
+          },
+          "x1_v13.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py",
+            "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+            "bytes": 249599
+          }
+        },
+        "argv": [
+          "t_n3_dbg.py"
+        ]
+      },
+      "stdout": {
+        "path": "notes/six-candidate-r13-assessment/mixed/event.stdout",
+        "sha256": "dc2e793cbe61068dc94d0f86d91960d43a8706d451b2c6a0af28845a590364cc",
+        "bytes": 4952
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-assessment/mixed/event.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "command": "ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/mixed/run_probe.py t_fresh_x1b.py > notes/six-candidate-r13-assessment/mixed/freshness.stdout 2> notes/six-candidate-r13-assessment/mixed/freshness.stderr",
+      "published_probe": {
+        "assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_fresh_x1b.py",
+        "probe_sha256": "9ce755b83853d541ae2e0155b9bacf445230dddccc15c4e754883dc7f7bdd5a8",
+        "temporary_control_objects": {
+          "x0_v15.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent.py",
+            "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+            "bytes": 508077
+          },
+          "x1_v13.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py",
+            "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+            "bytes": 249599
+          }
+        },
+        "argv": [
+          "t_fresh_x1b.py"
+        ]
+      },
+      "stdout": {
+        "path": "notes/six-candidate-r13-assessment/mixed/freshness.stdout",
+        "sha256": "9ba5b1d7c146ac7778464c7a947c2d6fa12ecbf87bc7149748c9335dfaa34791",
+        "bytes": 4824
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-assessment/mixed/freshness.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "command": "ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/mixed/run_probe.py t_null_x0.py > notes/six-candidate-r13-assessment/mixed/null.stdout 2> notes/six-candidate-r13-assessment/mixed/null.stderr",
+      "published_probe": {
+        "assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_null_x0.py",
+        "probe_sha256": "188f99682aa59babab04f29e737940746603f1012480611ad14245a5527b022d",
+        "temporary_control_objects": {
+          "x0_v15.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent.py",
+            "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+            "bytes": 508077
+          },
+          "x1_v13.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py",
+            "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+            "bytes": 249599
+          }
+        },
+        "argv": [
+          "t_null_x0.py"
+        ]
+      },
+      "stdout": {
+        "path": "notes/six-candidate-r13-assessment/mixed/null.stdout",
+        "sha256": "4c043cd4b985b5d2e4f2a72094496955e5348a05b11ef5ef353b8a14d8128d4a",
+        "bytes": 3598
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-assessment/mixed/null.stderr",
+        "sha256": "edc103d444ede7e50269ce74aab0040e6dddc656a313ed5a678ab21e313a394a",
+        "bytes": 548384
+      }
+    },
+    {
+      "command": "ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/mixed/original_order_control.py > notes/six-candidate-r13-assessment/mixed/original-order.stdout 2> notes/six-candidate-r13-assessment/mixed/original-order.stderr",
+      "stdout": {
+        "path": "notes/six-candidate-r13-assessment/mixed/original-order.stdout",
+        "sha256": "324c94d38716e93d48b1bd1db44002e18c6a79cda8b523bb4e491b4641f9294e",
+        "bytes": 1238
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-assessment/mixed/original-order.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "command": "ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/mixed/run_probe.py t_around.py > notes/six-candidate-r13-assessment/mixed/ranges.stdout 2> notes/six-candidate-r13-assessment/mixed/ranges.stderr",
+      "published_probe": {
+        "assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_around.py",
+        "probe_sha256": "9657f92249ff3ac5b5f0ae546126bd4149777166bf4ba5e4dda239c457f7eed1",
+        "temporary_control_objects": {
+          "x0_v15.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent.py",
+            "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+            "bytes": 508077
+          },
+          "x1_v13.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py",
+            "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+            "bytes": 249599
+          }
+        },
+        "argv": [
+          "t_around.py"
+        ]
+      },
+      "stdout": {
+        "path": "notes/six-candidate-r13-assessment/mixed/ranges.stdout",
+        "sha256": "8517ba05461bb50887e479cddfb0c4713af5211fabd2271313c9b0808d8fb733",
+        "bytes": 5719
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-assessment/mixed/ranges.stderr",
+        "sha256": "c2e68c85351bb83722967c9894d2ae2f6cdd1e5de16f694b5db0a52c0ef225b7",
+        "bytes": 759492
+      }
+    },
+    {
+      "command": "ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/mixed/run_probe.py t_reask_x1.py > notes/six-candidate-r13-assessment/mixed/reask.stdout 2> notes/six-candidate-r13-assessment/mixed/reask.stderr",
+      "published_probe": {
+        "assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_reask_x1.py",
+        "probe_sha256": "24963e71f0e89aef297e7e396c546f1711b12eeac4f7caf62596890a3b96a574",
+        "temporary_control_objects": {
+          "x0_v15.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent.py",
+            "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+            "bytes": 508077
+          },
+          "x1_v13.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py",
+            "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+            "bytes": 249599
+          }
+        },
+        "argv": [
+          "t_reask_x1.py"
+        ]
+      },
+      "stdout": {
+        "path": "notes/six-candidate-r13-assessment/mixed/reask.stdout",
+        "sha256": "474c24dfa54590ae871852add5e058bdde848002410a6d86abc3ae0e1d44ee8c",
+        "bytes": 1490
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-assessment/mixed/reask.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "command": "ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/mixed/run_probe.py t_reserve_x1.py > notes/six-candidate-r13-assessment/mixed/reserve.stdout 2> notes/six-candidate-r13-assessment/mixed/reserve.stderr",
+      "published_probe": {
+        "assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_reserve_x1.py",
+        "probe_sha256": "687fe533141cb47c3cee08a0ca8cb6a3c859934e012aead0e7b01eef0ce46290",
+        "temporary_control_objects": {
+          "x0_v15.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent.py",
+            "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+            "bytes": 508077
+          },
+          "x1_v13.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py",
+            "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+            "bytes": 249599
+          }
+        },
+        "argv": [
+          "t_reserve_x1.py"
+        ]
+      },
+      "stdout": {
+        "path": "notes/six-candidate-r13-assessment/mixed/reserve.stdout",
+        "sha256": "c8c508568dda2bbcd828c920edc0497360a194345892de9c6b3a7caced23bcfc",
+        "bytes": 2450
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-assessment/mixed/reserve.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "command": "ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/mixed/run_probe.py t_tf6_trigger_x0c.py > notes/six-candidate-r13-assessment/mixed/restock.stdout 2> notes/six-candidate-r13-assessment/mixed/restock.stderr",
+      "published_probe": {
+        "assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_tf6_trigger_x0c.py",
+        "probe_sha256": "e743e8c7ff262e0a32d8f0f890b95de2f961c6625a63beb4048513190da1ec86",
+        "temporary_control_objects": {
+          "x0_v15.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent.py",
+            "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+            "bytes": 508077
+          },
+          "x1_v13.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py",
+            "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+            "bytes": 249599
+          }
+        },
+        "argv": [
+          "t_tf6_trigger_x0c.py"
+        ]
+      },
+      "stdout": {
+        "path": "notes/six-candidate-r13-assessment/mixed/restock.stdout",
+        "sha256": "b34faca967aaaf007d574fd7504b4b90622b2bdad9be7675f3b069a5654bc6c0",
+        "bytes": 1689
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-assessment/mixed/restock.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "command": "ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/mixed/run_probe.py t_retain.py > notes/six-candidate-r13-assessment/mixed/retain.stdout 2> notes/six-candidate-r13-assessment/mixed/retain.stderr",
+      "published_probe": {
+        "assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_retain.py",
+        "probe_sha256": "5fbeb19cd65548c44452e9e0b391437aba14ca96e915bea9469f04fd909e1b6d",
+        "temporary_control_objects": {
+          "x0_v15.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent.py",
+            "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+            "bytes": 508077
+          },
+          "x1_v13.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py",
+            "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+            "bytes": 249599
+          }
+        },
+        "argv": [
+          "t_retain.py"
+        ]
+      },
+      "stdout": {
+        "path": "notes/six-candidate-r13-assessment/mixed/retain.stdout",
+        "sha256": "2200325a4941201c090d9adc769dd9974617543610ab26796bc0f1b7c2017a17",
+        "bytes": 1004
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-assessment/mixed/retain.stderr",
+        "sha256": "c3a325f01074da2d83f2219249a0e0806ef73b905f5169b2f1ab8ff654711d23",
+        "bytes": 173755
+      }
+    },
+    {
+      "command": "ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/mixed/run_probe.py t_tf6_rich_x1.py > notes/six-candidate-r13-assessment/mixed/rich-x1.stdout 2> notes/six-candidate-r13-assessment/mixed/rich-x1.stderr",
+      "published_probe": {
+        "assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_tf6_rich_x1.py",
+        "probe_sha256": "c3054137a9a1ac308f82d29226eb0733d099baf4a1f0996f5f8cc33ed4d799a0",
+        "temporary_control_objects": {
+          "x0_v15.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent.py",
+            "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+            "bytes": 508077
+          },
+          "x1_v13.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py",
+            "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+            "bytes": 249599
+          }
+        },
+        "argv": [
+          "t_tf6_rich_x1.py"
+        ]
+      },
+      "stdout": {
+        "path": "notes/six-candidate-r13-assessment/mixed/rich-x1.stdout",
+        "sha256": "bd397371a7028549000d1a2c9f5b1464443c2556199924ef0c55c3075ac3097d",
+        "bytes": 1367
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-assessment/mixed/rich-x1.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "command": "ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/mixed/run_probe.py t_tf6_red2.py x0 > notes/six-candidate-r13-assessment/mixed/rival-x0.stdout 2> notes/six-candidate-r13-assessment/mixed/rival-x0.stderr",
+      "published_probe": {
+        "assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_tf6_red2.py",
+        "probe_sha256": "5cbbb9eb7ae3a65731ec24fc87e3653af19cc7153ccb11b899271c93f1aa19b8",
+        "temporary_control_objects": {
+          "x0_v15.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent.py",
+            "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+            "bytes": 508077
+          },
+          "x1_v13.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py",
+            "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+            "bytes": 249599
+          }
+        },
+        "argv": [
+          "t_tf6_red2.py",
+          "x0"
+        ]
+      },
+      "stdout": {
+        "path": "notes/six-candidate-r13-assessment/mixed/rival-x0.stdout",
+        "sha256": "604633faac1b956168c481b1e964c16eaba79c43d152aa51a3054723ed065b76",
+        "bytes": 3865
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-assessment/mixed/rival-x0.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "command": "ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/mixed/run_probe.py t_tf6_red2.py x1 > notes/six-candidate-r13-assessment/mixed/rival-x1.stdout 2> notes/six-candidate-r13-assessment/mixed/rival-x1.stderr",
+      "published_probe": {
+        "assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_tf6_red2.py",
+        "probe_sha256": "5cbbb9eb7ae3a65731ec24fc87e3653af19cc7153ccb11b899271c93f1aa19b8",
+        "temporary_control_objects": {
+          "x0_v15.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent.py",
+            "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+            "bytes": 508077
+          },
+          "x1_v13.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py",
+            "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+            "bytes": 249599
+          }
+        },
+        "argv": [
+          "t_tf6_red2.py",
+          "x1"
+        ]
+      },
+      "stdout": {
+        "path": "notes/six-candidate-r13-assessment/mixed/rival-x1.stdout",
+        "sha256": "42acc69abd5777a3c0ff2103c697956aa31b4e5bc2c05361e003f8094a626074",
+        "bytes": 1894
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-assessment/mixed/rival-x1.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "command": "ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/mixed/run_probe.py t_tf6_trigger_x0b.py > notes/six-candidate-r13-assessment/mixed/stock-read.stdout 2> notes/six-candidate-r13-assessment/mixed/stock-read.stderr",
+      "published_probe": {
+        "assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_tf6_trigger_x0b.py",
+        "probe_sha256": "cbb4e605f09ce9b522606b93c60d20b711e87a226f95cc1c9c5c12fac3f124f6",
+        "temporary_control_objects": {
+          "x0_v15.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent.py",
+            "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+            "bytes": 508077
+          },
+          "x1_v13.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py",
+            "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+            "bytes": 249599
+          }
+        },
+        "argv": [
+          "t_tf6_trigger_x0b.py"
+        ]
+      },
+      "stdout": {
+        "path": "notes/six-candidate-r13-assessment/mixed/stock-read.stdout",
+        "sha256": "5405157f4e858b29de0aeaefcd49088ef7d05757bdda44645e9003de18dbe57a",
+        "bytes": 3308
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-assessment/mixed/stock-read.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "command": "ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/mixed/run_probe.py t_tf6_trigger_x0.py > notes/six-candidate-r13-assessment/mixed/trigger-controls.stdout 2> notes/six-candidate-r13-assessment/mixed/trigger-controls.stderr",
+      "published_probe": {
+        "assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_tf6_trigger_x0.py",
+        "probe_sha256": "a77799369dc06eb0a1cd2d435de10f13abe9331c7bd056c7b1737f535fcb9a08",
+        "temporary_control_objects": {
+          "x0_v15.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent.py",
+            "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+            "bytes": 508077
+          },
+          "x1_v13.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py",
+            "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+            "bytes": 249599
+          }
+        },
+        "argv": [
+          "t_tf6_trigger_x0.py"
+        ]
+      },
+      "stdout": {
+        "path": "notes/six-candidate-r13-assessment/mixed/trigger-controls.stdout",
+        "sha256": "aad140e1ae0d6bacd111328421bbfe22aee243dec3d6e59efe18b5bd6d33c6c2",
+        "bytes": 10108
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-assessment/mixed/trigger-controls.stderr",
+        "sha256": "ea3183be47424c54deb2860f1de69ae48572526ab942919953e58828605aff7d",
+        "bytes": 2423
+      }
+    },
+    {
+      "command": "ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/mixed/run_probe.py t_trigger_phrase_x0.py > notes/six-candidate-r13-assessment/mixed/trigger-x0.stdout 2> notes/six-candidate-r13-assessment/mixed/trigger-x0.stderr",
+      "published_probe": {
+        "assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_trigger_phrase_x0.py",
+        "probe_sha256": "254c1c711ea04429f2daa27bd1647f38f7d197f2e659b7bd1e848c0cf8e67553",
+        "temporary_control_objects": {
+          "x0_v15.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent.py",
+            "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+            "bytes": 508077
+          },
+          "x1_v13.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py",
+            "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+            "bytes": 249599
+          }
+        },
+        "argv": [
+          "t_trigger_phrase_x0.py"
+        ]
+      },
+      "stdout": {
+        "path": "notes/six-candidate-r13-assessment/mixed/trigger-x0.stdout",
+        "sha256": "f2f1b0b24ed749e56a7b4a7efa7a51834aa2f246b6b238a013a191ea38fa2a0f",
+        "bytes": 2075
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-assessment/mixed/trigger-x0.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "command": "ORO_PARITY_ARTIFACTS=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r13-assessment/mixed/run_probe.py t_trigger_phrase_x1n.py > notes/six-candidate-r13-assessment/mixed/trigger-x1.stdout 2> notes/six-candidate-r13-assessment/mixed/trigger-x1.stderr",
+      "published_probe": {
+        "assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_trigger_phrase_x1n.py",
+        "probe_sha256": "2c638f8f3caae9aacfc3dbc130fe70a4cb3275f9aa4ca1e4333b14033e4af966",
+        "temporary_control_objects": {
+          "x0_v15.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent.py",
+            "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+            "bytes": 508077
+          },
+          "x1_v13.py": {
+            "git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py",
+            "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+            "bytes": 249599
+          }
+        },
+        "argv": [
+          "t_trigger_phrase_x1n.py"
+        ]
+      },
+      "stdout": {
+        "path": "notes/six-candidate-r13-assessment/mixed/trigger-x1.stdout",
+        "sha256": "218472a2875d9be2bbf120742d6ea01a026bf24090fec2f349d0aff86152c2bc",
+        "bytes": 5316
+      },
+      "stderr": {
+        "path": "notes/six-candidate-r13-assessment/mixed/trigger-x1.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  ],
+  "new_scripts": {
+    "notes/six-candidate-r13-assessment/mixed/original_order_control.py": {
+      "sha256": "e57189fa09b0dcc0362bbfbe546bd7c44b727c94eb2e44f54275d261f92acff1",
+      "bytes": 1874
+    },
+    "notes/six-candidate-r13-assessment/mixed/run_probe.py": {
+      "sha256": "af99efb10416e37fc42225c5f99bd5296bdb54b022b467df6441e12462ffc12e",
+      "bytes": 1819
+    }
+  },
+  "qualifications": [
+    "No historical restore script or archived winner executed.",
+    "Old source comparisons imported from immutable Git objects into an automatically removed temporary directory.",
+    "No command rerun overwrote earlier raw files.",
+    "Some tool invocations originally yielded a session; all listed outputs were complete on final inspection and no probe process remained. Per-process exit codes were not separately persisted for every yielded session.",
+    "Not all 199 reviewer historical scripts rerun. No claim is made for independent validation of that count."
+  ]
+}

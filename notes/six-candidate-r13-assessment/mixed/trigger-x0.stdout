@@ -1,0 +1,12 @@
+{"assessment_probe": "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/t_trigger_phrase_x0.py", "probe_sha256": "254c1c711ea04429f2daa27bd1647f38f7d197f2e659b7bd1e848c0cf8e67553", "temporary_control_objects": {"x0_v15.py": {"git_object": "4ff492d:miners/03_mixed_adaptive/agent.py", "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694", "bytes": 508077}, "x1_v13.py": {"git_object": "4ff492d:miners/03_mixed_adaptive/agent_v1.py", "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f", "bytes": 249599}}, "argv": ["t_trigger_phrase_x0.py"]}
+stockout "If that exact color/model disappears" +trigger     new -> BUY h2-b steps=10 planner=8 episode=[('finished', 10)]
+normal   "If that exact color/model disappears" +trigger     new -> BUY h1-r steps=7 planner=5 episode=[('finished', 7)]
+stockout "If that exact model/color disappears" +trigger     new -> UNFINISHED steps=0 planner=2 episode=[('initial_plan_unresolved', 0)]
+normal   "If that exact model/color disappears" +trigger     new -> UNFINISHED steps=0 planner=2 episode=[('initial_plan_unresolved', 0)]
+stockout "If that exact color/model sells out" +trigger      new -> UNFINISHED steps=0 planner=2 episode=[('initial_plan_unresolved', 0)]
+normal   "If that exact color/model sells out" +trigger      new -> UNFINISHED steps=0 planner=2 episode=[('initial_plan_unresolved', 0)]
+stockout "If the red BL22B disappears" +trigger              new -> UNFINISHED steps=0 planner=2 episode=[('initial_plan_unresolved', 0)]
+normal   "If the red BL22B disappears" +trigger              new -> UNFINISHED steps=0 planner=2 episode=[('initial_plan_unresolved', 0)]
+stockout "Should that exact color/model disappear" +trigger  new -> UNFINISHED steps=0 planner=2 episode=[('initial_plan_unresolved', 0)]
+normal   "Should that exact color/model disappear" +trigger  new -> UNFINISHED steps=0 planner=2 episode=[('initial_plan_unresolved', 0)]
+normal   "model/color" NO trigger (control)                  new -> BUY h1-r steps=7 planner=5 episode=[('finished', 7)]
