@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-06T18:36:54.837994+00:00",
+  "recorded_from_head": "1dbe47eea58e427def39fb17087c4572e953ce93",
+  "scope": "Three operator-submitted primary v19 candidates. Alternate v17 agent_v1.py files were not reported submitted.",
+  "operator_deadline_note": "User reports submission occurred with about 30 minutes remaining for competition entry, while Anthony final validation was still in progress. This receipt is not a completed release-validation or race-eligibility certificate.",
+  "credential_policy": "Public wallet/hotkey aliases and user-supplied public addresses only. No management key, API key, wallet secret or authentication session is stored.",
+  "records": [
+    {
+      "slot": "S0",
+      "family": "single_precision",
+      "wallet_name": "ridge",
+      "hotkey_name": "hot1",
+      "hotkey_ss58_user_reported": "5DyK2Je5or1kAKiVbhGeZEHGy2mQqNEhtChZiGPADz2niyPS",
+      "netuid": 15,
+      "uid_user_reported": 99,
+      "agent_name": "free",
+      "agent_version_id": "06b15a8d-a3e6-7b9b-8000-30a38726712f",
+      "artifact_path": "miners/01_single_precision/agent.py",
+      "source_path": "implementations/single_precision/agent.py",
+      "user_receipt": {
+        "status": "ACCEPTED",
+        "message": "Agent submitted successfully",
+        "bytes": 402632,
+        "inference_connected": [
+          "openrouter"
+        ],
+        "default_inference_provider": "openrouter",
+        "next_allowed_at": "2026-12-07T12:26:36+00:00",
+        "submitted_at": null,
+        "evidence_source": "CLI transcript supplied by the user in this conversation"
+      },
+      "locally_verified_candidate": {
+        "observed_at": "2026-12-06T18:36:54.837994+00:00",
+        "implementation_id": "single_precision.verification_fsm.v19",
+        "bytes": 402632,
+        "sha256": "05d0da80be7d67033d30c30a3202892c755c4b1fdcd7cf53f0aa818a7bcea3b5",
+        "artifact_equals_source": true,
+        "artifact_equals_git_build": true,
+        "primary_build_commit": "499c50b4d08fa46cc459d61640a5528ee170cf08",
+        "six_build_commit": "452089163f19fa14ab5908fdff54bccdbc550e28"
+      },
+      "uploaded_code_hash_verified": false,
+      "uploaded_code_hash_verification_note": "Receipt bytes match the local committed candidate length; no server code/hash or submission-time payload witness was retrieved. The UUID-to-local-candidate association is operator reported.",
+      "public_status_url": "https://api.oroagents.com/v1/public/agent-versions/06b15a8d-a3e6-7b9b-8000-30a38726712f/status",
+      "independently_observed_public_status": null,
+      "qualifying_result": null,
+      "race_result": null,
+      "race_selection_verified": false
+    },
+    {
+      "slot": "M0",
+      "family": "multi_optimizer",
+      "wallet_name": "ridge",
+      "hotkey_name": "hot2",
+      "hotkey_ss58_user_reported": "5GCZtgPaFQCm5LEcztA9kpDzprqv5n1Bpe2dPhadkMEHqRB7",
+      "netuid": 15,
+      "uid_user_reported": null,
+      "agent_name": "win",
+      "agent_version_id": "06b15a8f-5d86-7c97-8000-1191fc298807",
+      "artifact_path": "miners/02_multi_optimizer/agent.py",
+      "source_path": "implementations/multi_optimizer/agent.py",
+      "user_receipt": {
+        "status": "ACCEPTED",
+        "message": "Agent submitted successfully",
+        "bytes": 418296,
+        "inference_connected": [
+          "openrouter"
+        ],
+        "default_inference_provider": "openrouter",
+        "next_allowed_at": "2026-12-07T12:27:04+00:00",
+        "submitted_at": null,
+        "evidence_source": "CLI transcript supplied by the user in this conversation"
+      },
+      "locally_verified_candidate": {
+        "observed_at": "2026-12-06T18:36:54.837994+00:00",
+        "implementation_id": "multi_optimizer.constraint_table.v19",
+        "bytes": 418296,
+        "sha256": "b84e1d7dc3e2613e4ce1ea392cf147c0aa4d0478d93f539e2178e80989419abc",
+        "artifact_equals_source": true,
+        "artifact_equals_git_build": true,
+        "primary_build_commit": "499c50b4d08fa46cc459d61640a5528ee170cf08",
+        "six_build_commit": "452089163f19fa14ab5908fdff54bccdbc550e28"
+      },
+      "uploaded_code_hash_verified": false,
+      "uploaded_code_hash_verification_note": "Receipt bytes match the local committed candidate length; no server code/hash or submission-time payload witness was retrieved. The UUID-to-local-candidate association is operator reported.",
+      "public_status_url": "https://api.oroagents.com/v1/public/agent-versions/06b15a8f-5d86-7c97-8000-1191fc298807/status",
+      "independently_observed_public_status": null,
+      "qualifying_result": null,
+      "race_result": null,
+      "race_selection_verified": false
+    },
+    {
+      "slot": "X0",
+      "family": "mixed_adaptive",
+      "wallet_name": "ridge",
+      "hotkey_name": "hot3",
+      "hotkey_ss58_user_reported": "5Gj7z9uots8yM6NrkVwa6gyhCFHvCzKH7x1YDr1DphWpYx8K",
+      "netuid": 15,
+      "uid_user_reported": null,
+      "agent_name": "mind",
+      "agent_version_id": "06b15a90-6e9f-76a1-8000-a4a644aeddb0",
+      "artifact_path": "miners/03_mixed_adaptive/agent.py",
+      "source_path": "implementations/mixed_adaptive/agent.py",
+      "user_receipt": {
+        "status": "ACCEPTED",
+        "message": "Agent submitted successfully",
+        "bytes": 562631,
+        "inference_connected": [
+          "openrouter"
+        ],
+        "default_inference_provider": "openrouter",
+        "next_allowed_at": "2026-12-07T12:27:21+00:00",
+        "submitted_at": null,
+        "evidence_source": "CLI transcript supplied by the user in this conversation"
+      },
+      "locally_verified_candidate": {
+        "observed_at": "2026-12-06T18:36:54.837994+00:00",
+        "implementation_id": "mixed_adaptive.orchestrator.v19",
+        "bytes": 562631,
+        "sha256": "d8087fdaff96f9fc23d2fde31adf13d05ca0db416edbb9fad4020d7383f3ccf7",
+        "artifact_equals_source": true,
+        "artifact_equals_git_build": true,
+        "primary_build_commit": "499c50b4d08fa46cc459d61640a5528ee170cf08",
+        "six_build_commit": "452089163f19fa14ab5908fdff54bccdbc550e28"
+      },
+      "uploaded_code_hash_verified": false,
+      "uploaded_code_hash_verification_note": "Receipt bytes match the local committed candidate length; no server code/hash or submission-time payload witness was retrieved. The UUID-to-local-candidate association is operator reported.",
+      "public_status_url": "https://api.oroagents.com/v1/public/agent-versions/06b15a90-6e9f-76a1-8000-a4a644aeddb0/status",
+      "independently_observed_public_status": null,
+      "qualifying_result": null,
+      "race_result": null,
+      "race_selection_verified": false
+    }
+  ]
+}
