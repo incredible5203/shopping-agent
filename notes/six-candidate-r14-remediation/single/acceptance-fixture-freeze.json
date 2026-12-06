@@ -1,0 +1,89 @@
+{
+  "status": "Prospective fixture ready for coordinator commit; implementation is not started.",
+  "fixture": "tests/test_six_candidate_r14_single_acceptance.py",
+  "fixture_sha256": "9815e8b44b46b7a360523ac6264558cee5fc89fac9e264f9fa1cd1a2afba92ca",
+  "fixture_bytes": 11123,
+  "nodes": 68,
+  "commands": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python -m pytest --collect-only -q -p no:cacheprovider tests/test_six_candidate_r14_single_acceptance.py",
+      "returncode": 0,
+      "stdout": "acceptance-collection-final-before.stdout",
+      "stderr": "acceptance-collection-final-before.stderr"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python -m pytest -q -p no:cacheprovider --tb=long --junitxml=notes/six-candidate-r14-remediation/single/acceptance-final-before.xml tests/test_six_candidate_r14_single_acceptance.py",
+      "returncode": 1,
+      "stdout": "acceptance-final-before.stdout",
+      "stderr": "acceptance-final-before.stderr",
+      "xml": "acceptance-final-before.xml"
+    }
+  ],
+  "source_artifact_before": {
+    "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+    "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+    "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+    "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+  },
+  "source_artifact_after": {
+    "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+    "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+    "miners/01_single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+    "miners/01_single_precision/agent_v1.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71"
+  },
+  "stable": true,
+  "outputs": {
+    "acceptance-before.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "acceptance-before.stdout": {
+      "bytes": 74042,
+      "sha256": "5546151db1cf75e07898c85917d042025c0b220741313f257cb020e44f040127"
+    },
+    "acceptance-before.xml": {
+      "bytes": 94828,
+      "sha256": "07f65a09dd1b91cce4ac1e4d0f8b427fe60c91a5245a2d8da52382a31f70cddc"
+    },
+    "acceptance-collection-before.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "acceptance-collection-before.stdout": {
+      "bytes": 13723,
+      "sha256": "e49047e0611edaccedff9ee318d55862786684b735ade8c06683481f5d1cf4e6"
+    },
+    "acceptance-collection-final-before.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "acceptance-collection-final-before.stdout": {
+      "bytes": 13717,
+      "sha256": "4d6764aa530bb343ea67084f10d36ede2b7f4f7b5e2ed2eadd6bc95b2627911e"
+    },
+    "acceptance-final-before.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "acceptance-final-before.stdout": {
+      "bytes": 74006,
+      "sha256": "f9568f62697de8f03324ab5242e834847690c28202e57445b9e4d211dc9f1198"
+    },
+    "acceptance-final-before.xml": {
+      "bytes": 94798,
+      "sha256": "f29cda3fa8371eb6d1cee76fa4aec0bc3a139ebbdd42adee5a866b6369897825"
+    },
+    "acceptance-initial-source.txt": {
+      "bytes": 11033,
+      "sha256": "e24fc7583177d0cd33940dd0e46f2157fb9ad5c4eeb3e7b65f51a23648760a3b"
+    },
+    "acceptance-initial-stage.json": {
+      "bytes": 960,
+      "sha256": "66d01997739096f5e8d1a0f5209b308dd4e5fc240c34dcdded826acf3719e3ba"
+    },
+    "before.json": {
+      "bytes": 3327,
+      "sha256": "02f35ed7ad8aaa364c0e7007f7b29da211dd613103e8038528113ae5c107233f"
+    }
+  }
+}

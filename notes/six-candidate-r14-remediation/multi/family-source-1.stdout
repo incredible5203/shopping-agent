@@ -1,0 +1,537 @@
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  3%]
+........................................................................ [  4%]
+........................................................................ [  6%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+........................................................................ [ 14%]
+........................................................................ [ 16%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 19%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 23%]
+........................................................................ [ 24%]
+........................................................................ [ 25%]
+.....................................F...F.............................. [ 27%]
+........................................................................ [ 28%]
+........................................................................ [ 29%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 33%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+......................F...F............................................. [ 38%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+.............................................FFFFFF......FF............. [ 41%]
+.FFFFFFFF......FF..............FF....................................... [ 43%]
+........................................................................ [ 44%]
+.............FF..........FF..FF..........FF..........FF..FF............. [ 45%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 50%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+........................................................................ [ 56%]
+....................................................FF...........FF..... [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 60%]
+..........................................F.F.........F.F.........F.F... [ 61%]
+......F.F.........F.F.........F.F....................................... [ 62%]
+........................................................................ [ 64%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 70%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 76%]
+.................................FFFFFF................................. [ 77%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+...................................................FF................... [ 81%]
+........................................................................ [ 82%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+...........F......F.F......F............................................ [ 87%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 91%]
+........................................................................ [ 92%]
+...........................................F.F.......................... [ 93%]
+........................................................................ [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 97%]
+........................................................................ [ 98%]
+........................................................................ [ 99%]
+......                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_semantic_disposition_cannot_hide_material_sibling[agent.py-It is recycled.] _
+tests/test_multi_r3_remediation.py:266: in test_semantic_disposition_cannot_hide_material_sibling
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1ce9afea20>.purchases
+_ test_semantic_disposition_cannot_hide_material_sibling[alternate.py-It is recycled.] _
+tests/test_multi_r3_remediation.py:266: in test_semantic_disposition_cannot_hide_material_sibling
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1ce92f8fb0>.purchases
+_ test_unknown_stance_or_wrong_action_cannot_inherit_purchase_permission[agent.py-I am purple with that.] _
+tests/test_multi_r5_remediation.py:166: in test_unknown_stance_or_wrong_action_cannot_inherit_purchase_permission
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1cd8b08e00>.purchases
+_ test_unknown_stance_or_wrong_action_cannot_inherit_purchase_permission[alternate.py-I am purple with that.] _
+tests/test_multi_r5_remediation.py:166: in test_unknown_stance_or_wrong_action_cannot_inherit_purchase_permission
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1cd7368e90>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-It is weatherproof.-False] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1cd1b0ecf0>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-It is weatherproof.-True] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1cd1b6f680>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-It is awful.-False] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1cd1b80080>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-It is awful.-True] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1cd15c7b90>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-I am appalled by that.-False] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1cd1503680>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-I am appalled by that.-True] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1cd1b4d280>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-It weatherproof.-False] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1cd169f710>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-It weatherproof.-True] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1cd265c740>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-I am purple with that.-False] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1cd13986b0>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-I am purple with that.-True] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1ccff0a3c0>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-It is weatherproof.-False] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1cd0046840>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-It is weatherproof.-True] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1ccfe70980>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-It is awful.-False] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1ccfd05880>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-It is awful.-True] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1ccfddc200>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-I am appalled by that.-False] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1ccfeabd40>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-I am appalled by that.-True] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1cd0046810>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-It weatherproof.-False] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1ccfce4f80>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-It weatherproof.-True] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1ccff0b230>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-I am purple with that.-False] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1ccfe5c8f0>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-I am purple with that.-True] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1d0fe12a80>.purchases
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am okay with that.-no-None-3-False] _
+tests/test_multi_r6_remediation.py:245: in test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns
+    assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E   AssertionError: assert [{'product_id...quantity': 1}] == []
+E     
+E     Left contains one more item: {'product_id': 'b', 'quantity': 1}
+E     Use -v to get more diff
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am okay with that.-no-None-3-True] _
+tests/test_multi_r6_remediation.py:245: in test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns
+    assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E   AssertionError: assert [{'product_id...quantity': 1}] == []
+E     
+E     Left contains one more item: {'product_id': 'b', 'quantity': 1}
+E     Use -v to get more diff
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am purple with that.-yes-None-3-False] _
+tests/test_multi_r6_remediation.py:245: in test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns
+    assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E   AssertionError: assert [{'product_id...quantity': 1}] == []
+E     
+E     Left contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am purple with that.-yes-None-3-True] _
+tests/test_multi_r6_remediation.py:245: in test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns
+    assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E   AssertionError: assert [{'product_id...quantity': 1}] == []
+E     
+E     Left contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am appalled by that.-yes-None-3-False] _
+tests/test_multi_r6_remediation.py:245: in test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns
+    assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E   AssertionError: assert [{'product_id...quantity': 1}] == []
+E     
+E     Left contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am appalled by that.-yes-None-3-True] _
+tests/test_multi_r6_remediation.py:245: in test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns
+    assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E   AssertionError: assert [{'product_id...quantity': 1}] == []
+E     
+E     Left contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am okay with that.-no-None-3-False] _
+tests/test_multi_r6_remediation.py:245: in test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns
+    assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E   AssertionError: assert [{'product_id...quantity': 1}] == []
+E     
+E     Left contains one more item: {'product_id': 'b', 'quantity': 1}
+E     Use -v to get more diff
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am okay with that.-no-None-3-True] _
+tests/test_multi_r6_remediation.py:245: in test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns
+    assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E   AssertionError: assert [{'product_id...quantity': 1}] == []
+E     
+E     Left contains one more item: {'product_id': 'b', 'quantity': 1}
+E     Use -v to get more diff
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am purple with that.-yes-None-3-False] _
+tests/test_multi_r6_remediation.py:245: in test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns
+    assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E   AssertionError: assert [{'product_id...quantity': 1}] == []
+E     
+E     Left contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am purple with that.-yes-None-3-True] _
+tests/test_multi_r6_remediation.py:245: in test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns
+    assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E   AssertionError: assert [{'product_id...quantity': 1}] == []
+E     
+E     Left contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am appalled by that.-yes-None-3-False] _
+tests/test_multi_r6_remediation.py:245: in test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns
+    assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E   AssertionError: assert [{'product_id...quantity': 1}] == []
+E     
+E     Left contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am appalled by that.-yes-None-3-True] _
+tests/test_multi_r6_remediation.py:245: in test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns
+    assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E   AssertionError: assert [{'product_id...quantity': 1}] == []
+E     
+E     Left contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned[agent.py-It is glorpish.] _
+tests/test_multi_r7_remediation.py:82: in test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned
+    assert not world.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1cb91cba70>.purchases
+_ test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned[agent.py-I am glorpish about that.] _
+tests/test_multi_r7_remediation.py:82: in test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned
+    assert not world.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1cb8f33860>.purchases
+_ test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned[alternate.py-It is glorpish.] _
+tests/test_multi_r7_remediation.py:82: in test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned
+    assert not world.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1cbb263bc0>.purchases
+_ test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned[alternate.py-I am glorpish about that.] _
+tests/test_multi_r7_remediation.py:82: in test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned
+    assert not world.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b1cb8bbf290>.purchases
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Yes, I approve of that one.-pieces7] _
+tests/test_multi_r8_remediation.py:45: in test_published_assent_direct_or_registered_meaning_recovery
+    assert not any('withdraw' in q.lower() for q in world.messages)
+E   assert not True
+E    +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7b1cad21a4d0>)
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Sure, that one suits me fine.-pieces9] _
+tests/test_multi_r8_remediation.py:45: in test_published_assent_direct_or_registered_meaning_recovery
+    assert not any('withdraw' in q.lower() for q in world.messages)
+E   assert not True
+E    +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7b1cad331a40>)
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Yes, I approve of that one.-pieces7] _
+tests/test_multi_r8_remediation.py:45: in test_published_assent_direct_or_registered_meaning_recovery
+    assert not any('withdraw' in q.lower() for q in world.messages)
+E   assert not True
+E    +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7b1cacea0520>)
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Sure, that one suits me fine.-pieces9] _
+tests/test_multi_r8_remediation.py:45: in test_published_assent_direct_or_registered_meaning_recovery
+    assert not any('withdraw' in q.lower() for q in world.messages)
+E   assert not True
+E    +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7b1cacea39f0>)
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Yes, I approve of that one.-pieces7] _
+tests/test_multi_r8_remediation.py:45: in test_published_assent_direct_or_registered_meaning_recovery
+    assert not any('withdraw' in q.lower() for q in world.messages)
+E   assert not True
+E    +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7b1cacb37370>)
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Sure, that one suits me fine.-pieces9] _
+tests/test_multi_r8_remediation.py:45: in test_published_assent_direct_or_registered_meaning_recovery
+    assert not any('withdraw' in q.lower() for q in world.messages)
+E   assert not True
+E    +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7b1cac95acf0>)
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Yes, I approve of that one.-pieces7] _
+tests/test_multi_r8_remediation.py:45: in test_published_assent_direct_or_registered_meaning_recovery
+    assert not any('withdraw' in q.lower() for q in world.messages)
+E   assert not True
+E    +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7b1cacd9dff0>)
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Sure, that one suits me fine.-pieces9] _
+tests/test_multi_r8_remediation.py:45: in test_published_assent_direct_or_registered_meaning_recovery
+    assert not any('withdraw' in q.lower() for q in world.messages)
+E   assert not True
+E    +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7b1cacd9e9b0>)
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Yes, I approve of that one.-pieces7] _
+tests/test_multi_r8_remediation.py:45: in test_published_assent_direct_or_registered_meaning_recovery
+    assert not any('withdraw' in q.lower() for q in world.messages)
+E   assert not True
+E    +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7b1cadbc6cf0>)
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Sure, that one suits me fine.-pieces9] _
+tests/test_multi_r8_remediation.py:45: in test_published_assent_direct_or_registered_meaning_recovery
+    assert not any('withdraw' in q.lower() for q in world.messages)
+E   assert not True
+E    +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7b1cabefd080>)
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Yes, I approve of that one.-pieces7] _
+tests/test_multi_r8_remediation.py:45: in test_published_assent_direct_or_registered_meaning_recovery
+    assert not any('withdraw' in q.lower() for q in world.messages)
+E   assert not True
+E    +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7b1cac16e810>)
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Sure, that one suits me fine.-pieces9] _
+tests/test_multi_r8_remediation.py:45: in test_published_assent_direct_or_registered_meaning_recovery
+    assert not any('withdraw' in q.lower() for q in world.messages)
+E   assert not True
+E    +  where True = any(<generator object test_published_assent_direct_or_registered_meaning_recovery.<locals>.<genexpr> at 0x7b1cabb285f0>)
+_ test_explicit_scoped_withdrawal_matches_committed_retention_witness[agent.py-Please drop "Yes, I approve of that one".] _
+tests/test_multi_r8_remediation.py:115: in test_explicit_scoped_withdrawal_matches_committed_retention_witness
+    assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only unresolved additional selection arg...that one" from "Yes, I approve of that one."? Other requirements stay. Not a meaning question or purchase permission.']
+E   assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_explicit_scoped_withdrawal_matches_committed_retention_witness[agent.py-Remove "Yes, I approve of that one".] _
+tests/test_multi_r8_remediation.py:115: in test_explicit_scoped_withdrawal_matches_committed_retention_witness
+    assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only unresolved additional selection arg...that one" from "Yes, I approve of that one."? Other requirements stay. Not a meaning question or purchase permission.']
+E   assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_explicit_scoped_withdrawal_matches_committed_retention_witness[agent.py-I no longer require "Yes, I approve of that one".] _
+tests/test_multi_r8_remediation.py:115: in test_explicit_scoped_withdrawal_matches_committed_retention_witness
+    assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only unresolved additional selection arg...that one" from "Yes, I approve of that one."? Other requirements stay. Not a meaning question or purchase permission.']
+E   assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_explicit_scoped_withdrawal_matches_committed_retention_witness[alternate.py-Please drop "Yes, I approve of that one".] _
+tests/test_multi_r8_remediation.py:115: in test_explicit_scoped_withdrawal_matches_committed_retention_witness
+    assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only exact unresolved selection cells "I...at one" from "Yes, I approve of that one."? Earlier requirements stay. Not a meaning question or purchase permission.']
+E   assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_explicit_scoped_withdrawal_matches_committed_retention_witness[alternate.py-Remove "Yes, I approve of that one".] _
+tests/test_multi_r8_remediation.py:115: in test_explicit_scoped_withdrawal_matches_committed_retention_witness
+    assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only exact unresolved selection cells "I...at one" from "Yes, I approve of that one."? Earlier requirements stay. Not a meaning question or purchase permission.']
+E   assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_explicit_scoped_withdrawal_matches_committed_retention_witness[alternate.py-I no longer require "Yes, I approve of that one".] _
+tests/test_multi_r8_remediation.py:115: in test_explicit_scoped_withdrawal_matches_committed_retention_witness
+    assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only exact unresolved selection cells "I...at one" from "Yes, I approve of that one."? Earlier requirements stay. Not a meaning question or purchase permission.']
+E   assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+______ test_voucher_order_threshold_remains_a_local_source_role[agent.py] ______
+tests/test_multi_r8_remediation.py:329: in test_voucher_order_threshold_remains_a_local_source_role
+    assert world.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+____ test_voucher_order_threshold_remains_a_local_source_role[alternate.py] ____
+tests/test_multi_r8_remediation.py:329: in test_voucher_order_threshold_remains_a_local_source_role
+    assert world.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_fresh_typed_meaning_supports_new_language_without_erasing_source[agent.py-none] _
+tests/test_multi_specialization_common.py:57: in test_fresh_typed_meaning_supports_new_language_without_erasing_source
+    assert bool(world.purchases) is (bad in {'none','positive_natural'}),world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only unresolved additional selection arg..." from "Sure, I concur with that selection."? Other requirements stay. Not a meaning question or purchase permission.']
+E   assert False is ('none' in {'none', 'positive_natural'})
+E    +  where False = bool([])
+E    +    where [] = <h7.World object at 0x7b1c90293c20>.purchases
+_ test_fresh_typed_meaning_supports_new_language_without_erasing_source[agent.py-positive_natural] _
+tests/test_multi_specialization_common.py:57: in test_fresh_typed_meaning_supports_new_language_without_erasing_source
+    assert bool(world.purchases) is (bad in {'none','positive_natural'}),world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only unresolved additional selection arg..." from "Sure, I concur with that selection."? Other requirements stay. Not a meaning question or purchase permission.']
+E   assert False is ('positive_natural' in {'none', 'positive_natural'})
+E    +  where False = bool([])
+E    +    where [] = <h7.World object at 0x7b1c8edbfda0>.purchases
+_ test_fresh_typed_meaning_supports_new_language_without_erasing_source[alternate.py-none] _
+tests/test_multi_specialization_common.py:57: in test_fresh_typed_meaning_supports_new_language_without_erasing_source
+    assert bool(world.purchases) is (bad in {'none','positive_natural'}),world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only exact unresolved selection cells "I...from "Sure, I concur with that selection."? Earlier requirements stay. Not a meaning question or purchase permission.']
+E   assert False is ('none' in {'none', 'positive_natural'})
+E    +  where False = bool([])
+E    +    where [] = <h7.World object at 0x7b1c8de7a600>.purchases
+_ test_fresh_typed_meaning_supports_new_language_without_erasing_source[alternate.py-positive_natural] _
+tests/test_multi_specialization_common.py:57: in test_fresh_typed_meaning_supports_new_language_without_erasing_source
+    assert bool(world.purchases) is (bad in {'none','positive_natural'}),world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Do you withdraw only exact unresolved selection cells "I...from "Sure, I concur with that selection."? Earlier requirements stay. Not a meaning question or purchase permission.']
+E   assert False is ('positive_natural' in {'none', 'positive_natural'})
+E    +  where False = bool([])
+E    +    where [] = <h7.World object at 0x7b1c94c64230>.purchases
+_ test_source_lowest_total_and_voucher_need_actual_complete_search[agent.py-True] _
+tests/test_six_candidate_r13_multi_boundaries.py:127: in test_source_lowest_total_and_voucher_need_actual_complete_search
+    assert bool(w.purchases)==exhaustive
+E   assert False == True
+E    +  where False = bool([])
+E    +    where [] = <h7.World object at 0x7b1c85b9c140>.purchases
+_ test_source_lowest_total_and_voucher_need_actual_complete_search[alternate.py-True] _
+tests/test_six_candidate_r13_multi_boundaries.py:127: in test_source_lowest_total_and_voucher_need_actual_complete_search
+    assert bool(w.purchases)==exhaustive
+E   assert False == True
+E    +  where False = bool([])
+E    +    where [] = <h7.World object at 0x7b1c86c3fbf0>.purchases
+=========================== short test summary info ============================
+FAILED tests/test_multi_r3_remediation.py::test_semantic_disposition_cannot_hide_material_sibling[agent.py-It is recycled.]
+FAILED tests/test_multi_r3_remediation.py::test_semantic_disposition_cannot_hide_material_sibling[alternate.py-It is recycled.]
+FAILED tests/test_multi_r5_remediation.py::test_unknown_stance_or_wrong_action_cannot_inherit_purchase_permission[agent.py-I am purple with that.]
+FAILED tests/test_multi_r5_remediation.py::test_unknown_stance_or_wrong_action_cannot_inherit_purchase_permission[alternate.py-I am purple with that.]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-It is weatherproof.-False]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-It is weatherproof.-True]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-It is awful.-False]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-It is awful.-True]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-I am appalled by that.-False]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-I am appalled by that.-True]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-It weatherproof.-False]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-It weatherproof.-True]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-I am purple with that.-False]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-I am purple with that.-True]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-It is weatherproof.-False]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-It is weatherproof.-True]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-It is awful.-False]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-It is awful.-True]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-I am appalled by that.-False]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-I am appalled by that.-True]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-It weatherproof.-False]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-It weatherproof.-True]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-I am purple with that.-False]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-I am purple with that.-True]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am okay with that.-no-None-3-False]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am okay with that.-no-None-3-True]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am purple with that.-yes-None-3-False]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am purple with that.-yes-None-3-True]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am appalled by that.-yes-None-3-False]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am appalled by that.-yes-None-3-True]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am okay with that.-no-None-3-False]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am okay with that.-no-None-3-True]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am purple with that.-yes-None-3-False]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am purple with that.-yes-None-3-True]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am appalled by that.-yes-None-3-False]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am appalled by that.-yes-None-3-True]
+FAILED tests/test_multi_r7_remediation.py::test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned[agent.py-It is glorpish.]
+FAILED tests/test_multi_r7_remediation.py::test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned[agent.py-I am glorpish about that.]
+FAILED tests/test_multi_r7_remediation.py::test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned[alternate.py-It is glorpish.]
+FAILED tests/test_multi_r7_remediation.py::test_unknown_objects_subordinate_duties_and_opposite_direction_are_not_owned[alternate.py-I am glorpish about that.]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Yes, I approve of that one.-pieces7]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Sure, that one suits me fine.-pieces9]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Yes, I approve of that one.-pieces7]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Sure, that one suits me fine.-pieces9]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Yes, I approve of that one.-pieces7]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Sure, that one suits me fine.-pieces9]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Yes, I approve of that one.-pieces7]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Sure, that one suits me fine.-pieces9]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Yes, I approve of that one.-pieces7]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Sure, that one suits me fine.-pieces9]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Yes, I approve of that one.-pieces7]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Sure, that one suits me fine.-pieces9]
+FAILED tests/test_multi_r8_remediation.py::test_explicit_scoped_withdrawal_matches_committed_retention_witness[agent.py-Please drop "Yes, I approve of that one".]
+FAILED tests/test_multi_r8_remediation.py::test_explicit_scoped_withdrawal_matches_committed_retention_witness[agent.py-Remove "Yes, I approve of that one".]
+FAILED tests/test_multi_r8_remediation.py::test_explicit_scoped_withdrawal_matches_committed_retention_witness[agent.py-I no longer require "Yes, I approve of that one".]
+FAILED tests/test_multi_r8_remediation.py::test_explicit_scoped_withdrawal_matches_committed_retention_witness[alternate.py-Please drop "Yes, I approve of that one".]
+FAILED tests/test_multi_r8_remediation.py::test_explicit_scoped_withdrawal_matches_committed_retention_witness[alternate.py-Remove "Yes, I approve of that one".]
+FAILED tests/test_multi_r8_remediation.py::test_explicit_scoped_withdrawal_matches_committed_retention_witness[alternate.py-I no longer require "Yes, I approve of that one".]
+FAILED tests/test_multi_r8_remediation.py::test_voucher_order_threshold_remains_a_local_source_role[agent.py]
+FAILED tests/test_multi_r8_remediation.py::test_voucher_order_threshold_remains_a_local_source_role[alternate.py]
+FAILED tests/test_multi_specialization_common.py::test_fresh_typed_meaning_supports_new_language_without_erasing_source[agent.py-none]
+FAILED tests/test_multi_specialization_common.py::test_fresh_typed_meaning_supports_new_language_without_erasing_source[agent.py-positive_natural]
+FAILED tests/test_multi_specialization_common.py::test_fresh_typed_meaning_supports_new_language_without_erasing_source[alternate.py-none]
+FAILED tests/test_multi_specialization_common.py::test_fresh_typed_meaning_supports_new_language_without_erasing_source[alternate.py-positive_natural]
+FAILED tests/test_six_candidate_r13_multi_boundaries.py::test_source_lowest_total_and_voucher_need_actual_complete_search[agent.py-True]
+FAILED tests/test_six_candidate_r13_multi_boundaries.py::test_source_lowest_total_and_voucher_need_actual_complete_search[alternate.py-True]
+66 failed, 5772 passed in 493.29s (0:08:13)

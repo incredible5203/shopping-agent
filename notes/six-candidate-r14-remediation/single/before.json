@@ -1,0 +1,74 @@
+{
+  "head": "a6615faeb0064ff777da0ff440d153a0c362e417",
+  "scope": "R14 prospective acceptance before any SINGLE implementation edit; selected source/artifact and fixture dependency bindings; broader immutable original inventory is coordinator-owned.",
+  "files": {
+    "AGENTS.md": {
+      "sha256": "314b10a9a8b5ed3111a48701f8c7c09d17828ff626c83df3799e0401dc483e6a",
+      "bytes": 43595
+    },
+    "notes/six-candidate-r14-update-plan.md": {
+      "sha256": "12a61b57969619153f7a03aa2eebfc56e558a52749cae037d0f218758e00e26a",
+      "bytes": 28953
+    },
+    "notes/six-candidate-r14-assessment/single/report.md": {
+      "sha256": "b15126c130b2149015222e7c4377f5c86c93b1fc2ac8c1b9fba577ba47f85774",
+      "bytes": 26080
+    },
+    "implementations/single_precision/agent.py": {
+      "sha256": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+      "bytes": 373193
+    },
+    "implementations/single_precision/alternate.py": {
+      "sha256": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+      "bytes": 304173
+    },
+    "miners/01_single_precision/agent.py": {
+      "sha256": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+      "bytes": 373193
+    },
+    "miners/01_single_precision/agent_v1.py": {
+      "sha256": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+      "bytes": 304173
+    },
+    "tests/test_single_six_remediation.py": {
+      "sha256": "8d8077ffdcb585d3b02a5d660437138fbdd851e34465caaf179894cfc0947068",
+      "bytes": 40585
+    },
+    "tests/test_single_r10_remediation.py": {
+      "sha256": "66c82389ce043ea64881491fad2d6c1af7180b20d05682929733788ac351a5e5",
+      "bytes": 13506
+    },
+    "tests/test_single_r12_remediation.py": {
+      "sha256": "c7c617a13d14778d9241c002d6cbdabd71b28ac5a189daac4920bccb3d0613ed",
+      "bytes": 28504
+    },
+    "tests/test_independent_family_contracts.py": {
+      "sha256": "88fd5dbcaa75662ef1b1079a530e87c0946526a685dad7d429767f482d7d1068",
+      "bytes": 85885
+    },
+    "tests/r3_tf6_world.py": {
+      "sha256": "11778ddfdeef33d1d08349f6a08aa10eb583792d06a3ba722a173832a62de2f3",
+      "bytes": 7787
+    },
+    "tests/test_single_r3_remediation.py": {
+      "sha256": "bdb57a58795fbccc5b06395475e7fdf8cccef3ec33df4e5db0bdf08bde5b976a",
+      "bytes": 25907
+    }
+  },
+  "protected_asts": {
+    "agent.py": {
+      "InferenceModelPolicy": "a0dd28322d93f4b8f9907b9ea79ad9aebf1ec36ebe4c14ac7e5ae36694fa1854",
+      "interpret_listing": "285046059c40b51290bb3e374dffaeaab4c1bfde5e5f8b87acb3c4d2fcdddce6",
+      "profile_store": "465b1ed7ef365ce651670f30b7790b77d170d51546dc30573d4724c207d3accb",
+      "relation_checks": "72601d599066ea9fc310cecd2547b17833368d4f67ffe735d536ecf44ec3732c"
+    },
+    "alternate.py": {
+      "InferenceModelPolicy": "e3c0cdebd9ee05f6951f675c0f8fa097869381f00d1ee858fa4227a28ed2b108",
+      "plan": "b58b58e66a84f65e9a17f062de4c6c44d627938a0e63b515a87c9c21db7b91bd",
+      "optional_question": "5d5a05e1fc49113faab4e664c9131af14ccceb2c0d57f60d2769d9ccca964fff",
+      "decisive_question": "39fddf4f5846d41e691e61a3fa3deb34e1d56e46dbef1a9348dc3abde87cae64",
+      "proof_outcomes": "7ae9b707162d8dc8d82f35cc6b118b26d09727eb60e38142d8542db31fa7789c",
+      "cart_work": "7b5bc03b9d12ee40545c2366d98d37c5354ec2abb0e6a281b844ff4d318f05cc"
+    }
+  }
+}

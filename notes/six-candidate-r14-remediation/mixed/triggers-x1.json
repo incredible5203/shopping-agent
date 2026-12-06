@@ -1,0 +1,67 @@
+{
+  "command": [
+    "/root/.pyenv/versions/3.12.15/bin/python",
+    "notes/six-candidate-r14-remediation/mixed/historical_replay.py",
+    "triggers-x1",
+    "x1",
+    "t_trig.py",
+    "x1:control",
+    "x1:new"
+  ],
+  "cwd": "/work/_tensor/oro/private/oro",
+  "environment": {
+    "ORO_PARITY_ARTIFACTS": "0",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/tmp/oro-private-test-deps"
+  },
+  "probe": {
+    "path": "notes/review-evidence/kevin-probes/r14-5963aa9/review-mixed/t_trig.py",
+    "sha256": "f1ab5bbbb870a94348b659e85de33af3c743115952632f61f16fe3a0e5a6de3a"
+  },
+  "before": {
+    "implementations/mixed_adaptive/agent.py": "3972611e1a0596b18148010327b13d37282178b3d1850d38ea4addb44de42dc4",
+    "implementations/mixed_adaptive/alternate.py": "580a1653feee2c97ede28bb2e679ad21aa3ba3e6a23adb46c9cbc925a2bf69d3",
+    "miners/03_mixed_adaptive/agent.py": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+    "miners/03_mixed_adaptive/agent_v1.py": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750"
+  },
+  "canonical_exports": {
+    "control": {
+      "commit": "a6615faeb0064ff777da0ff440d153a0c362e417",
+      "path": "implementations/mixed_adaptive/alternate.py",
+      "sha256": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750",
+      "bytes": 274585
+    },
+    "new": {
+      "path": "implementations/mixed_adaptive/alternate.py",
+      "sha256": "580a1653feee2c97ede28bb2e679ad21aa3ba3e6a23adb46c9cbc925a2bf69d3",
+      "bytes": 278233
+    },
+    "note": "Legacy printed v16/v14 aliases, if a script hardcodes them, refer to this actual a661 control (X0v17/X1v15), not those old identities."
+  },
+  "imported_review_inputs": {
+    "notes/review-evidence/kevin-probes/r12-4ff492d/review-mixed/x1probes/common.py": "29172c67fedffd857944bb51593402adc49a41d32985ac5f6d76ef018f25aeb4",
+    "notes/review-evidence/kevin-probes/r12-4ff492d/review-mixed/x1probes/worlds.py": "92a029d63ca7b32bddb6eb73f1cb7e68a8d4a810e9874bcbe36da4333e4a3c84",
+    "notes/review-evidence/kevin-probes/r12-4ff492d/review-mixed/x1probes/model.py": "bb3e4e0f3bb91fc8ead16169a1a9f343aa064e005d51a237aeef5f1db188216e",
+    "notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/hx1.py": "b190f9367b4bbd03a8b65293c6c33a79ffcd71dea1387100bc235d40f9b2b681",
+    "notes/review-evidence/kevin-probes/r14-5963aa9/review-mixed/h1.py": "a53ca793a74bba0463857caead2914d444743c0ba92b85561b8d29174ec6aba2"
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 5.491631186567247,
+  "after": {
+    "implementations/mixed_adaptive/agent.py": "3972611e1a0596b18148010327b13d37282178b3d1850d38ea4addb44de42dc4",
+    "implementations/mixed_adaptive/alternate.py": "580a1653feee2c97ede28bb2e679ad21aa3ba3e6a23adb46c9cbc925a2bf69d3",
+    "miners/03_mixed_adaptive/agent.py": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+    "miners/03_mixed_adaptive/agent_v1.py": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750"
+  },
+  "stable": true,
+  "outputs": {
+    "stdout": {
+      "path": "triggers-x1.stdout",
+      "sha256": "20b05344b5089320f288b4e548c50565dbf7a5ed82b10bf9bf3d33cd30059653"
+    },
+    "stderr": {
+      "path": "triggers-x1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

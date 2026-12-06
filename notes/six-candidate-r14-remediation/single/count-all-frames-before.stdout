@@ -1,0 +1,11 @@
+..F.........                                                             [100%]
+=================================== FAILURES ===================================
+_ test_conflicting_count_nodes_cannot_be_hidden_by_a_later_one[primary-Add a specific variant to the cart. Adds one unit, adds two units.] _
+tests/test_six_candidate_r14_single_boundaries.py:16: in test_conflicting_count_nodes_cannot_be_hidden_by_a_later_one
+    assert not world.orders and not any(call["name"] == "add_to_cart" for call in world.calls), (world.calls, events)
+E   AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E   assert (not [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])
+E    +  where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = <test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x79e3317f1fd0>.orders
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r14_single_boundaries.py::test_conflicting_count_nodes_cannot_be_hidden_by_a_later_one[primary-Add a specific variant to the cart. Adds one unit, adds two units.]
+1 failed, 11 passed in 1.19s

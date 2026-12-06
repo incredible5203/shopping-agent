@@ -1,0 +1,500 @@
+{
+  "calls": [
+    {
+      "name": "FindItems",
+      "args": {
+        "query": ""
+      }
+    },
+    {
+      "name": "ReadItem",
+      "args": {
+        "id": "a"
+      }
+    },
+    {
+      "name": "ReadItem",
+      "args": {
+        "id": "b"
+      }
+    },
+    {
+      "name": "AddToCart",
+      "args": {
+        "id": "a",
+        "quantity": 1
+      }
+    },
+    {
+      "name": "RemoveFromCart",
+      "args": {
+        "id": "a"
+      }
+    }
+  ],
+  "bought": [],
+  "work": [],
+  "floor": [
+    [
+      [
+        "a",
+        "",
+        "in_stock"
+      ],
+      5
+    ],
+    [
+      [
+        "b",
+        "",
+        "in_stock"
+      ],
+      5
+    ]
+  ],
+  "field_steps": [
+    [
+      [
+        "a",
+        "id"
+      ],
+      4
+    ],
+    [
+      [
+        "a",
+        "title"
+      ],
+      2
+    ],
+    [
+      [
+        "b",
+        "id"
+      ],
+      3
+    ],
+    [
+      [
+        "b",
+        "title"
+      ],
+      3
+    ],
+    [
+      [
+        "a",
+        "attributes"
+      ],
+      2
+    ],
+    [
+      [
+        "a",
+        "price"
+      ],
+      2
+    ],
+    [
+      [
+        "a",
+        "in_stock"
+      ],
+      2
+    ],
+    [
+      [
+        "a",
+        "seller"
+      ],
+      2
+    ],
+    [
+      [
+        "a",
+        "currency"
+      ],
+      2
+    ],
+    [
+      [
+        "b",
+        "attributes"
+      ],
+      3
+    ],
+    [
+      [
+        "b",
+        "price"
+      ],
+      3
+    ],
+    [
+      [
+        "b",
+        "in_stock"
+      ],
+      3
+    ],
+    [
+      [
+        "b",
+        "seller"
+      ],
+      3
+    ],
+    [
+      [
+        "b",
+        "currency"
+      ],
+      3
+    ],
+    [
+      [
+        "a",
+        "quantity"
+      ],
+      4
+    ],
+    [
+      [
+        "a",
+        "kind"
+      ],
+      4
+    ],
+    [
+      [
+        "a",
+        "in_stock_after"
+      ],
+      4
+    ]
+  ],
+  "candidates": {
+    "('a', '')": {
+      "stock": null,
+      "stale": []
+    },
+    "('b', '')": {
+      "stock": null,
+      "stale": []
+    }
+  },
+  "reads": {},
+  "targets": "{('a', '')}",
+  "diagnostics": [],
+  "requirements_diagnostics": [],
+  "sources": {
+    "query": {
+      "role": "shopper",
+      "value": "Buy one red item, spend at most 100 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart."
+    },
+    "tools": {
+      "role": "contract",
+      "value": [
+        {
+          "type": "function",
+          "function": {
+            "name": "ReadItem",
+            "description": "Read one product's full attributes.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "FindItems",
+            "description": "Search and enumerate all products in the entire catalogue; total and has_more describe the complete catalogue.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "CompareItems",
+            "description": "Compare full product attributes.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "RefreshItem",
+            "description": "Read the current product details.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "AskShopper",
+            "description": "Send a question to the shopper.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "ReadCart",
+            "description": "Read current cart lines, stock and final payable total including every mandatory charge. The quote remains valid through the reported local environment step deadline.",
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "SetCart",
+            "description": "Set the cart quantity.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "quantity"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "Finish",
+            "description": "End the episode by buying an item or declining.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "sku": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "buy",
+                    "decline"
+                  ]
+                }
+              },
+              "required": [
+                "mode"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "AddToCart",
+            "description": "Add the exact product and quantity to the cart.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "id",
+                "quantity"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "RemoveFromCart",
+            "description": "Remove the exact product from the cart.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "1": {
+      "role": "environment",
+      "value": {
+        "items": [
+          {
+            "id": "a",
+            "title": "Red item a"
+          },
+          {
+            "id": "b",
+            "title": "Red item b"
+          }
+        ],
+        "total": 2,
+        "has_more": false
+      },
+      "tool": "FindItems",
+      "args": {
+        "query": ""
+      },
+      "kind": "search"
+    },
+    "2": {
+      "role": "environment",
+      "value": {
+        "id": "a",
+        "title": "Red item a",
+        "attributes": {
+          "color": "red"
+        },
+        "price": 30,
+        "in_stock": 5,
+        "seller": "example seller",
+        "currency": "credits"
+      },
+      "tool": "ReadItem",
+      "args": {
+        "id": "a"
+      },
+      "kind": "detail"
+    },
+    "3": {
+      "role": "environment",
+      "value": {
+        "id": "b",
+        "title": "Red item b",
+        "attributes": {
+          "color": "red"
+        },
+        "price": 40,
+        "in_stock": 5,
+        "seller": "example seller",
+        "currency": "credits"
+      },
+      "tool": "ReadItem",
+      "args": {
+        "id": "b"
+      },
+      "kind": "detail"
+    },
+    "4": {
+      "role": "environment",
+      "value": {
+        "cart": [
+          {
+            "id": "a",
+            "quantity": 1
+          }
+        ],
+        "market_event": {
+          "kind": "stockout",
+          "id": "a",
+          "in_stock_after": false
+        }
+      },
+      "tool": "AddToCart",
+      "args": {
+        "id": "a",
+        "quantity": 1
+      },
+      "kind": "cart_add"
+    },
+    "5": {
+      "role": "environment",
+      "value": {
+        "cart": []
+      },
+      "tool": "RemoveFromCart",
+      "args": {
+        "id": "a"
+      },
+      "kind": "cart_remove"
+    }
+  }
+}

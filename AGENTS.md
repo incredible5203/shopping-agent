@@ -698,3 +698,71 @@ Source gates precede committed-input builds and the entire current artifact
 suite. Compare the frozen matrix with unchanged adapter/scorer and preserve
 native niche/adverse-resource evidence, historical outputs, baselines, controls
 and winner bytes. Strict readable UTF-8 size below 900000 bytes remains required.
+
+## Fourteenth-review implementation
+
+The user authorized `notes/six-candidate-r14-update-plan.md` on assessment
+commit `a6615faeb0064ff777da0ff440d153a0c362e417`. Implementation and fresh
+evidence belong in `notes/six-candidate-r14-remediation.md` and its directory.
+The new immutable inventory binds all 12198 original tracked files. Three
+prospective native positive/adverse acceptance fixtures, totaling 271 cases,
+were committed at `4dc046055e2bfb3cc3dafcfe2116d1935b0a4b3c` before any of the
+six implementation sources changed. Preserve those exact committed fixtures.
+They and all published review probes are visible development evidence, not
+unseen race/model evaluation.
+
+Use primary v18 and independent alternate v16 identities, retaining exactly
+each family's `agent.py` and `agent_v1.py`. Preserve the six native specialist
+policies, model-policy ASTs, OpenRouter-only non-thinking roles, actual dispatch
+caps, pins, accounting, deadlines, M1's original shared 20000-work bound and
+X1's at-most-four independently checked choices. No model/resource-policy
+change, paid call, live practice, registration, submission, push, external
+message or automatic baseline promotion is authorized.
+
+Close complete-effect/cardinality, actual purchase-prohibition, independent
+source-argument, current-price and objective-ownership failures before widening
+liveness. A singular first clause cannot override an explicit later nonunit
+effect. Warnings about a previous/future order are not first-order prohibitions.
+Result-order nouns are not terminal actions; actual compound mutations retain
+all their effects and preconditions. Unknown execution still forbids blind retry.
+
+Current add/cart/payable observations need exact target/SKU/quantity, literal
+unit, path and revision ownership; historical measurements are not price locks.
+Missing event targets cannot be filled from acted arguments without an actual
+declared binding guarantee. Unknown targets do not certify selected loss.
+Unknown fallback consequences and else/notification duties cannot be deleted
+to restore ordinary or lower-tier purchases. Preserve visible preferred rivals
+and actual local-versus-global source semantics.
+
+Retain source arguments regardless of punctuation or false whole/split labels.
+Meaning-only Yes cannot withdraw a requirement or prove a property. A named
+nonmoney total cannot become a monetary objective, even when a sibling budget
+is monetary or the compiler omitted the actual objective. Natural registered
+answers may restate a precise bound or resolve genuine approximation while
+preserving every independent hard bound, source duty and fresh purchase act.
+
+Validate declared conditional explanation duties separately from JSON-schema
+validity; an optional array does not waive required actual grounded claims.
+Normalize only omission-equivalent optional nulls and contract-valid reply
+types/channels; substantive sidebands and null mandatory proof remain unknown.
+
+Keep all original reviews, probes, raw outputs, notes, frozen bases, controls
+and winners unchanged. The routine current MIXED alternate identity selector
+may advance v15 to v16; behavioral expectation changes require independently
+justified exact transforms and original Git witnesses in the new migration
+inventory. Never weaken a test merely to make a run green. Source gates with
+stable bytes precede committed-input builds and the entire current rebuilt
+artifact suite. Preserve failed intermediate runs. Audit historical replay
+scripts before execution, use isolated canonical Git controls and exclusive
+new outputs, and distinguish semantic results from exit codes. Compare all
+36 unchanged matrix cells against the 537/576 R13 control separately from six
+native niche and adverse-resource suites. Keep readable UTF-8 sources strictly
+below 900000 bytes and record all work and commits in English.
+
+R14 implementation independently adjudicated two X1 native cart-stockout menu
+resource expectations. A generic receipt `id` no longer proves physical stock
+loss; an actual post-add selected read is mandatory. The exact two-case
+migration retains the original fixture, actual purchase, native verified-commit,
+saved duplicate selected read and every other one-call saving assertion.
+The original Git witness and 30-row immutable-control ruling belong in the new
+R14 specification migration; no other old behavioral expectations are waived.

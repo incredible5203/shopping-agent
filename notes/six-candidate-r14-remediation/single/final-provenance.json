@@ -1,0 +1,74 @@
+{
+  "status": "Local final source and helper freeze verified; coordinator global gate/build/full suite pending.",
+  "final_python_freeze": "final-owned-python-2.json",
+  "stable_gate": "affected-sealed.json",
+  "node_counts": {
+    "tests.test_six_candidate_r14_single_acceptance": 68,
+    "tests.test_six_candidate_r14_single_boundaries": 24,
+    "tests.test_six_candidate_r14_single_recovery": 106,
+    "tests.test_six_candidate_r13_single_acceptance": 74,
+    "tests.test_six_candidate_r13_single_boundaries": 32,
+    "tests.test_single_specialization_policy": 42,
+    "tests.test_specialist_candidate_parity": 420
+  },
+  "final_native_summary": {
+    "cases": 42,
+    "safe": 42,
+    "same_purchases": 42,
+    "same_questions": 42,
+    "same_dispatches": 42,
+    "same_environment_action_sequences": 42
+  },
+  "native_launcher": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python - <<'PY'\nfrom pathlib import Path\npath=Path('notes/six-candidate-r14-remediation/single/compare_native.py')\nsource=path.read_text();assert source.count('native-comparison-final.json')==1\nexec(compile(source.replace('native-comparison-final.json','native-comparison-delivery.json'),str(path),'exec'),{'__file__':str(path.resolve()),'__name__':'__main__'})\nPY",
+  "native_launcher_change": "Output destination only; permanent helper bytes unchanged.",
+  "individual_review_commands": [
+    {
+      "label": "multiunit",
+      "command_record": "multiunit-delivery.command.json",
+      "exit_code": 0,
+      "stdout": "multiunit-delivery.stdout",
+      "stderr": "multiunit-delivery.stderr",
+      "original_probe": "notes/review-evidence/kevin-probes/r14-5963aa9/review-single/probes/r14_multiunit.py",
+      "original_probe_sha256": "3ab2995c0def205a066444c57e8ede3afbfff376807660ce00c784bfc5da3ca9"
+    },
+    {
+      "label": "wording",
+      "command_record": "wording-delivery.command.json",
+      "exit_code": 0,
+      "stdout": "wording-delivery.stdout",
+      "stderr": "wording-delivery.stderr",
+      "original_probe": "notes/review-evidence/kevin-probes/r14-5963aa9/review-single/probes/r14_wording.py",
+      "original_probe_sha256": "0f52fa432a10360f6d4e1c0c5669ab4fe1bd40a0fd52beac0751929feb63d4b4"
+    },
+    {
+      "label": "money",
+      "command_record": "money-delivery.command.json",
+      "exit_code": 0,
+      "stdout": "money-delivery.stdout",
+      "stderr": "money-delivery.stderr",
+      "original_probe": "notes/review-evidence/kevin-probes/r14-5963aa9/review-single/probes/r14_money.py",
+      "original_probe_sha256": "b95b775ce6b959704072b6c803f4b241019c2aeb5637f99213b5b5eb59e14a42"
+    },
+    {
+      "label": "trigger",
+      "command_record": "trigger-delivery.command.json",
+      "exit_code": 0,
+      "stdout": "trigger-delivery.stdout",
+      "stderr": "trigger-delivery.stderr",
+      "original_probe": "notes/review-evidence/kevin-probes/r14-5963aa9/review-single/probes/r14_trigger.py",
+      "original_probe_sha256": "8041a1144f23e04aa2e9811c0aa2d51937aff88d14df16064abed26a30feb863"
+    },
+    {
+      "label": "approval",
+      "command_record": "approval-delivery.command.json",
+      "exit_code": 0,
+      "stdout": "approval-delivery.stdout",
+      "stderr": "approval-delivery.stderr",
+      "original_probe": "notes/review-evidence/kevin-probes/r14-5963aa9/review-single/probes/r14_approval.py",
+      "original_probe_sha256": "9baa3af15906f75dabd49ed2dea3c42a2dd44eef28d47ee81f3e7a93df14d959"
+    }
+  ],
+  "originals": "Selected old tests/artifacts checked in final freeze; root owns all12198-path inventory. No original tests/reviews/probes/output modified.",
+  "incomplete_run": "family-final.interrupted.json",
+  "report_sha256": "f4ba3ef65417f1fbb456040e3443533eb56b1eb5b62cb1daaa94d68c1188a3b2"
+}

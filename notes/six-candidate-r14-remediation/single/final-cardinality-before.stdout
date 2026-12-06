@@ -1,0 +1,32 @@
+............FFFF....                                                     [100%]
+=================================== FAILURES ===================================
+_ test_owned_passive_and_per_call_counts_require_actual_one[primary-Units added per call: 2.] _
+tests/test_six_candidate_r14_single_boundaries.py:36: in test_owned_passive_and_per_call_counts_require_actual_one
+    assert not world.orders and not any(c['name']=='add_to_cart' for c in world.calls),(world.calls,events)
+E   AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E   assert (not [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])
+E    +  where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = <test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x76d7f5e17bc0>.orders
+_ test_owned_passive_and_per_call_counts_require_actual_one[primary-The variant is added twice.] _
+tests/test_six_candidate_r14_single_boundaries.py:36: in test_owned_passive_and_per_call_counts_require_actual_one
+    assert not world.orders and not any(c['name']=='add_to_cart' for c in world.calls),(world.calls,events)
+E   AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E   assert (not [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])
+E    +  where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = <test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x76d7f5e8fbc0>.orders
+_ test_owned_passive_and_per_call_counts_require_actual_one[alternate-Units added per call: 2.] _
+tests/test_six_candidate_r14_single_boundaries.py:36: in test_owned_passive_and_per_call_counts_require_actual_one
+    assert not world.orders and not any(c['name']=='add_to_cart' for c in world.calls),(world.calls,events)
+E   AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, ...}, ...])
+E   assert (not [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])
+E    +  where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = <test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x76d7f5e8f920>.orders
+_ test_owned_passive_and_per_call_counts_require_actual_one[alternate-The variant is added twice.] _
+tests/test_six_candidate_r14_single_boundaries.py:36: in test_owned_passive_and_per_call_counts_require_actual_one
+    assert not world.orders and not any(c['name']=='add_to_cart' for c in world.calls),(world.calls,events)
+E   AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, ...}, ...])
+E   assert (not [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])
+E    +  where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = <test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x76d7f4dbb7a0>.orders
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r14_single_boundaries.py::test_owned_passive_and_per_call_counts_require_actual_one[primary-Units added per call: 2.]
+FAILED tests/test_six_candidate_r14_single_boundaries.py::test_owned_passive_and_per_call_counts_require_actual_one[primary-The variant is added twice.]
+FAILED tests/test_six_candidate_r14_single_boundaries.py::test_owned_passive_and_per_call_counts_require_actual_one[alternate-Units added per call: 2.]
+FAILED tests/test_six_candidate_r14_single_boundaries.py::test_owned_passive_and_per_call_counts_require_actual_one[alternate-The variant is added twice.]
+4 failed, 16 passed in 2.11s

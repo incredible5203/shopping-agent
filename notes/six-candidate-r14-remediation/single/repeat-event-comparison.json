@@ -1,0 +1,4480 @@
+[
+  {
+    "label": "old",
+    "filename": "agent.py",
+    "sha256": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "headphones"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "h1"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "h2"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "h3"
+        }
+      },
+      {
+        "name": "inspect_cart",
+        "args": {}
+      },
+      {
+        "name": "add_to_cart",
+        "args": {
+          "product_id": "h1",
+          "sku": "h1-r"
+        }
+      },
+      {
+        "name": "inspect_cart",
+        "args": {}
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "h1"
+        }
+      },
+      {
+        "name": "remove_from_cart",
+        "args": {
+          "product_id": "h1",
+          "sku": "h1-r"
+        }
+      },
+      {
+        "name": "add_to_cart",
+        "args": {
+          "product_id": "h2",
+          "sku": "h2-b"
+        }
+      },
+      {
+        "name": "inspect_cart",
+        "args": {}
+      },
+      {
+        "name": "search",
+        "args": {
+          "query": "headphones"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "h2"
+        }
+      },
+      {
+        "name": "place_test_order",
+        "args": {
+          "product_id": "h2",
+          "sku": "h2-b"
+        }
+      }
+    ],
+    "events": [
+      {
+        "kind": "stockout",
+        "contract_version": "oro_event_v3",
+        "target": {
+          "product_id": "h1",
+          "sku": "h1-r"
+        },
+        "in_stock_before": true,
+        "in_stock_after": false,
+        "old_price": 459,
+        "new_price": null,
+        "currency": "PHP"
+      }
+    ],
+    "orders": [
+      {
+        "product_id": "h2",
+        "sku": "h2-b",
+        "price": 459,
+        "currency": "PHP"
+      }
+    ],
+    "telemetry": [
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 0,
+        "stage": "compile",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 11335,
+        "requested_output_token_reserve": 5000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 0,
+        "stage": "compile",
+        "task": "single.request",
+        "content_hash": "d319b904dbe63d968e09baf26838fa3e9376ba49ffb0252133b716bcb7b6d126"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 0,
+        "stage": "compile",
+        "task": "single.request",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "e04fcbb83d861867e788a29034d4650273527ff751f55041f1a32cb9be1f724e",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 11349,
+        "requested_output_tokens": 5000,
+        "timeout": 40,
+        "elapsed_seconds": 0.0005845343694090843,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "semantic_contract",
+        "family": "single_precision",
+        "step": 0,
+        "stage": "compile",
+        "trees": 0,
+        "choice_groups": 0,
+        "relations": 0,
+        "clause_coverage": "legacy_flat"
+      },
+      {
+        "event": "compiled_request",
+        "family": "single_precision",
+        "step": 0,
+        "stage": "compile",
+        "items": 1,
+        "conditions": 2,
+        "procedures": 0,
+        "content_hash": "d319b904dbe63d968e09baf26838fa3e9376ba49ffb0252133b716bcb7b6d126"
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 1,
+        "stage": "discover",
+        "tool_role": "search",
+        "action_hash": "59b2a5c06ecb4fd6890e3319e46b68dfefdf7a3131af482d6e56f5005ba9aee9",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 1,
+        "stage": "discover",
+        "tool_role": "search",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 1,
+        "stage": "discover",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4808,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 1,
+        "stage": "discover",
+        "task": "single.observe",
+        "content_hash": "97b34f7bda01502ec6e5fa7b1f7fc8be133d094b97017e99380d0fd8f6ec53f2"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 1,
+        "stage": "discover",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4822,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00014513172209262848,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 1,
+        "stage": "discover",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 0
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 2,
+        "stage": "sample",
+        "tool_role": "detail",
+        "action_hash": "c7c31412e92deaae6828a35e6eba1c6a30aaea712548dba2d86a552b92a98973",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 2,
+        "stage": "sample",
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 2,
+        "stage": "sample",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4388,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 2,
+        "stage": "sample",
+        "task": "single.observe",
+        "content_hash": "671cb07c4a148b1f23346ab3e1367ef469e05a7e0df91a87156b14c9befd6338"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 2,
+        "stage": "sample",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4402,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00011853128671646118,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 2,
+        "stage": "sample",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 1
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 2,
+        "stage": "sample",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 2312,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 2,
+        "stage": "sample",
+        "task": "single.relation",
+        "content_hash": "6845f2197ab40dada32f668d49b4813e2950550cc4773610fa3d07e275d63762"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 2,
+        "stage": "sample",
+        "task": "single.relation",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "9a8f054bdf31eee126dd6db22703ea6e45aee0fb3c54f57c70bf5d7cfb1e6729",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 2326,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00012991856783628464,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 3,
+        "stage": "sample",
+        "tool_role": "detail",
+        "action_hash": "81503b749e15945661eab1403cdc0b7aa5e87577b440567d9865e75b9a03495c",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 3,
+        "stage": "sample",
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 3,
+        "stage": "sample",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4392,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 3,
+        "stage": "sample",
+        "task": "single.observe",
+        "content_hash": "671cb07c4a148b1f23346ab3e1367ef469e05a7e0df91a87156b14c9befd6338"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 3,
+        "stage": "sample",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4406,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00011183880269527435,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 3,
+        "stage": "sample",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 2
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 3,
+        "stage": "sample",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 2316,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 3,
+        "stage": "sample",
+        "task": "single.relation",
+        "content_hash": "8620832d5194d5145298d63ef75ee4b1ede0dc6edf84b5b21aa9552aaef8c095"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 3,
+        "stage": "sample",
+        "task": "single.relation",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "9a8f054bdf31eee126dd6db22703ea6e45aee0fb3c54f57c70bf5d7cfb1e6729",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 2330,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.0001239292323589325,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 4,
+        "stage": "sample",
+        "tool_role": "detail",
+        "action_hash": "bf706a73a06a0368feda7612a7f4ff7fa05cbfa1b4be6e7beac36ba1d8ee22e1",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 4,
+        "stage": "sample",
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 4,
+        "stage": "sample",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4383,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 4,
+        "stage": "sample",
+        "task": "single.observe",
+        "content_hash": "671cb07c4a148b1f23346ab3e1367ef469e05a7e0df91a87156b14c9befd6338"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 4,
+        "stage": "sample",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4397,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00011055171489715576,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 4,
+        "stage": "sample",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 4,
+        "stage": "sample",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 2307,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 4,
+        "stage": "sample",
+        "task": "single.relation",
+        "content_hash": "e8c1df5ba5dedd88a78affe26b2af2ce68be2a3eef10268409a633e9d6dc0a3f"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 4,
+        "stage": "sample",
+        "task": "single.relation",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "9a8f054bdf31eee126dd6db22703ea6e45aee0fb3c54f57c70bf5d7cfb1e6729",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 2321,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.0001262156292796135,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 5,
+        "stage": "quote",
+        "tool_role": "cart_view",
+        "action_hash": "dc122e8b5072c95a64b3c91351c5a9bc5daf0ae69067a8d75f54d35c043f4704",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 5,
+        "stage": "quote",
+        "tool_role": "cart_view",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 5,
+        "stage": "quote",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4010,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 5,
+        "stage": "quote",
+        "task": "single.observe",
+        "content_hash": "8697499ecb66455491b036614831a150560709fc061b70fb920068d1e63ca43a"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 5,
+        "stage": "quote",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4024,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00011722929775714874,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 5,
+        "stage": "quote",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 6,
+        "stage": "quote",
+        "tool_role": "cart_add",
+        "action_hash": "28c45f11683c6d65693a5e52b5092b0ba2ae68972acf42d90f9d9ab7573e13f6",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 6,
+        "stage": "quote",
+        "tool_role": "cart_add",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 6,
+        "stage": "quote",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4739,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 6,
+        "stage": "quote",
+        "task": "single.observe",
+        "content_hash": "063ee73227554a6f274d303bf0c25cf065a0e300b8e9ba876ead4bf2659f7b98"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 6,
+        "stage": "quote",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4753,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00012602470815181732,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 6,
+        "stage": "quote",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 7,
+        "stage": "quote",
+        "tool_role": "cart_view",
+        "action_hash": "dc122e8b5072c95a64b3c91351c5a9bc5daf0ae69067a8d75f54d35c043f4704",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 7,
+        "stage": "quote",
+        "tool_role": "cart_view",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 7,
+        "stage": "quote",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4120,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 7,
+        "stage": "quote",
+        "task": "single.observe",
+        "content_hash": "8697499ecb66455491b036614831a150560709fc061b70fb920068d1e63ca43a"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 7,
+        "stage": "quote",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4134,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00011669564992189407,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 7,
+        "stage": "quote",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 8,
+        "stage": "resolve",
+        "tool_role": "detail",
+        "action_hash": "c7c31412e92deaae6828a35e6eba1c6a30aaea712548dba2d86a552b92a98973",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 8,
+        "stage": "resolve",
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 8,
+        "stage": "resolve",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4410,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 8,
+        "stage": "resolve",
+        "task": "single.observe",
+        "content_hash": "671cb07c4a148b1f23346ab3e1367ef469e05a7e0df91a87156b14c9befd6338"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 8,
+        "stage": "resolve",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4424,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00011754315346479416,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 8,
+        "stage": "resolve",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "decisive_relation_saved",
+        "family": "single_precision",
+        "step": 8,
+        "stage": "resolve",
+        "source": 8,
+        "item": "h1",
+        "sku": "h1-r",
+        "proofs": {
+          "1": [
+            "stock"
+          ]
+        }
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 9,
+        "stage": "quote",
+        "tool_role": "cart_remove",
+        "action_hash": "f55366efcb78702b9f59e2a8fcd0f8bfd290bcf4c5efe2cdcdb3672c0aeafdc4",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 9,
+        "stage": "quote",
+        "tool_role": "cart_remove",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 9,
+        "stage": "quote",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4176,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 9,
+        "stage": "quote",
+        "task": "single.observe",
+        "content_hash": "8697499ecb66455491b036614831a150560709fc061b70fb920068d1e63ca43a"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 9,
+        "stage": "quote",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4190,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00010942108929157257,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 9,
+        "stage": "quote",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 10,
+        "stage": "quote",
+        "tool_role": "cart_add",
+        "action_hash": "4251eb71f6c6c381168e0212bdc93e33a295e41522bb3b70dc83c267ae5b0441",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 10,
+        "stage": "quote",
+        "tool_role": "cart_add",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 10,
+        "stage": "quote",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4501,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 10,
+        "stage": "quote",
+        "task": "single.observe",
+        "content_hash": "8697499ecb66455491b036614831a150560709fc061b70fb920068d1e63ca43a"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 10,
+        "stage": "quote",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4515,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.0011402377858757973,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 10,
+        "stage": "quote",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 11,
+        "stage": "quote",
+        "tool_role": "cart_view",
+        "action_hash": "dc122e8b5072c95a64b3c91351c5a9bc5daf0ae69067a8d75f54d35c043f4704",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 11,
+        "stage": "quote",
+        "tool_role": "cart_view",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 11,
+        "stage": "quote",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4120,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 11,
+        "stage": "quote",
+        "task": "single.observe",
+        "content_hash": "8697499ecb66455491b036614831a150560709fc061b70fb920068d1e63ca43a"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 11,
+        "stage": "quote",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4134,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00012056808918714523,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 11,
+        "stage": "quote",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 12,
+        "stage": "resolve",
+        "tool_role": "search",
+        "action_hash": "59b2a5c06ecb4fd6890e3319e46b68dfefdf7a3131af482d6e56f5005ba9aee9",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 12,
+        "stage": "resolve",
+        "tool_role": "search",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 12,
+        "stage": "resolve",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4830,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 12,
+        "stage": "resolve",
+        "task": "single.observe",
+        "content_hash": "97b34f7bda01502ec6e5fa7b1f7fc8be133d094b97017e99380d0fd8f6ec53f2"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 12,
+        "stage": "resolve",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4844,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.000216582790017128,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 12,
+        "stage": "resolve",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 13,
+        "stage": "revalidate",
+        "tool_role": "detail",
+        "action_hash": "81503b749e15945661eab1403cdc0b7aa5e87577b440567d9865e75b9a03495c",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 13,
+        "stage": "revalidate",
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 13,
+        "stage": "revalidate",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4413,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 13,
+        "stage": "revalidate",
+        "task": "single.observe",
+        "content_hash": "671cb07c4a148b1f23346ab3e1367ef469e05a7e0df91a87156b14c9befd6338"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 13,
+        "stage": "revalidate",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4427,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00011196918785572052,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 13,
+        "stage": "revalidate",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "semantic_reused",
+        "family": "single_precision",
+        "step": 13,
+        "stage": "revalidate",
+        "source": 13,
+        "item": "h2",
+        "sku": "h2-b"
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 14,
+        "stage": "commit",
+        "tool_role": "buy",
+        "action_hash": "e9bbb3c99ca1fa175b804ac5283960fd67462647dafd056eeedfb688f3475c94",
+        "finished": true
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 14,
+        "stage": "commit",
+        "tool_role": "buy",
+        "outcome": "unknown",
+        "finished": true
+      },
+      {
+        "event": "episode",
+        "family": "single_precision",
+        "step": 14,
+        "stage": "commit",
+        "outcome": "finished",
+        "calls": 17,
+        "request_revision": 0
+      }
+    ]
+  },
+  {
+    "label": "current",
+    "filename": "agent.py",
+    "sha256": "ae0c87648d2ede0328391b1225d8a3bc404f7cae378fb88394c6f92c25cd3dc6",
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "headphones"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "h1"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "h2"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "h3"
+        }
+      },
+      {
+        "name": "inspect_cart",
+        "args": {}
+      },
+      {
+        "name": "add_to_cart",
+        "args": {
+          "product_id": "h1",
+          "sku": "h1-r"
+        }
+      },
+      {
+        "name": "inspect_cart",
+        "args": {}
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "h1"
+        }
+      },
+      {
+        "name": "remove_from_cart",
+        "args": {
+          "product_id": "h1",
+          "sku": "h1-r"
+        }
+      },
+      {
+        "name": "add_to_cart",
+        "args": {
+          "product_id": "h2",
+          "sku": "h2-b"
+        }
+      },
+      {
+        "name": "inspect_cart",
+        "args": {}
+      },
+      {
+        "name": "search",
+        "args": {
+          "query": "headphones"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "h2"
+        }
+      },
+      {
+        "name": "place_test_order",
+        "args": {
+          "product_id": "h2",
+          "sku": "h2-b"
+        }
+      }
+    ],
+    "events": [
+      {
+        "kind": "stockout",
+        "contract_version": "oro_event_v3",
+        "target": {
+          "product_id": "h1",
+          "sku": "h1-r"
+        },
+        "in_stock_before": true,
+        "in_stock_after": false,
+        "old_price": 459,
+        "new_price": null,
+        "currency": "PHP"
+      }
+    ],
+    "orders": [
+      {
+        "product_id": "h2",
+        "sku": "h2-b",
+        "price": 459,
+        "currency": "PHP"
+      }
+    ],
+    "telemetry": [
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 0,
+        "stage": "compile",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 11335,
+        "requested_output_token_reserve": 5000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 0,
+        "stage": "compile",
+        "task": "single.request",
+        "content_hash": "d319b904dbe63d968e09baf26838fa3e9376ba49ffb0252133b716bcb7b6d126"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 0,
+        "stage": "compile",
+        "task": "single.request",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "e04fcbb83d861867e788a29034d4650273527ff751f55041f1a32cb9be1f724e",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 11349,
+        "requested_output_tokens": 5000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00028540752828121185,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "semantic_contract",
+        "family": "single_precision",
+        "step": 0,
+        "stage": "compile",
+        "trees": 0,
+        "choice_groups": 0,
+        "relations": 0,
+        "clause_coverage": "legacy_flat"
+      },
+      {
+        "event": "compiled_request",
+        "family": "single_precision",
+        "step": 0,
+        "stage": "compile",
+        "items": 1,
+        "conditions": 2,
+        "procedures": 0,
+        "content_hash": "d319b904dbe63d968e09baf26838fa3e9376ba49ffb0252133b716bcb7b6d126"
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 1,
+        "stage": "discover",
+        "tool_role": "search",
+        "action_hash": "59b2a5c06ecb4fd6890e3319e46b68dfefdf7a3131af482d6e56f5005ba9aee9",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 1,
+        "stage": "discover",
+        "tool_role": "search",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 1,
+        "stage": "discover",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4808,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 1,
+        "stage": "discover",
+        "task": "single.observe",
+        "content_hash": "97b34f7bda01502ec6e5fa7b1f7fc8be133d094b97017e99380d0fd8f6ec53f2"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 1,
+        "stage": "discover",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4822,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00013736076653003693,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 1,
+        "stage": "discover",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 0
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 2,
+        "stage": "sample",
+        "tool_role": "detail",
+        "action_hash": "c7c31412e92deaae6828a35e6eba1c6a30aaea712548dba2d86a552b92a98973",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 2,
+        "stage": "sample",
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 2,
+        "stage": "sample",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4388,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 2,
+        "stage": "sample",
+        "task": "single.observe",
+        "content_hash": "671cb07c4a148b1f23346ab3e1367ef469e05a7e0df91a87156b14c9befd6338"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 2,
+        "stage": "sample",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4402,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00035144388675689697,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 2,
+        "stage": "sample",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 1
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 2,
+        "stage": "sample",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 2312,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 2,
+        "stage": "sample",
+        "task": "single.relation",
+        "content_hash": "6845f2197ab40dada32f668d49b4813e2950550cc4773610fa3d07e275d63762"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 2,
+        "stage": "sample",
+        "task": "single.relation",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "9a8f054bdf31eee126dd6db22703ea6e45aee0fb3c54f57c70bf5d7cfb1e6729",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 2326,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00015023723244667053,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 3,
+        "stage": "sample",
+        "tool_role": "detail",
+        "action_hash": "81503b749e15945661eab1403cdc0b7aa5e87577b440567d9865e75b9a03495c",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 3,
+        "stage": "sample",
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 3,
+        "stage": "sample",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4392,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 3,
+        "stage": "sample",
+        "task": "single.observe",
+        "content_hash": "671cb07c4a148b1f23346ab3e1367ef469e05a7e0df91a87156b14c9befd6338"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 3,
+        "stage": "sample",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4406,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00010839849710464478,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 3,
+        "stage": "sample",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 2
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 3,
+        "stage": "sample",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 2316,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 3,
+        "stage": "sample",
+        "task": "single.relation",
+        "content_hash": "8620832d5194d5145298d63ef75ee4b1ede0dc6edf84b5b21aa9552aaef8c095"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 3,
+        "stage": "sample",
+        "task": "single.relation",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "9a8f054bdf31eee126dd6db22703ea6e45aee0fb3c54f57c70bf5d7cfb1e6729",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 2330,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00016735028475522995,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 4,
+        "stage": "sample",
+        "tool_role": "detail",
+        "action_hash": "bf706a73a06a0368feda7612a7f4ff7fa05cbfa1b4be6e7beac36ba1d8ee22e1",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 4,
+        "stage": "sample",
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 4,
+        "stage": "sample",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4383,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 4,
+        "stage": "sample",
+        "task": "single.observe",
+        "content_hash": "671cb07c4a148b1f23346ab3e1367ef469e05a7e0df91a87156b14c9befd6338"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 4,
+        "stage": "sample",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4397,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.0001384727656841278,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 4,
+        "stage": "sample",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 4,
+        "stage": "sample",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 2307,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 4,
+        "stage": "sample",
+        "task": "single.relation",
+        "content_hash": "e8c1df5ba5dedd88a78affe26b2af2ce68be2a3eef10268409a633e9d6dc0a3f"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 4,
+        "stage": "sample",
+        "task": "single.relation",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "9a8f054bdf31eee126dd6db22703ea6e45aee0fb3c54f57c70bf5d7cfb1e6729",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 2321,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00011753756552934647,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 5,
+        "stage": "quote",
+        "tool_role": "cart_view",
+        "action_hash": "dc122e8b5072c95a64b3c91351c5a9bc5daf0ae69067a8d75f54d35c043f4704",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 5,
+        "stage": "quote",
+        "tool_role": "cart_view",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 5,
+        "stage": "quote",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4010,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 5,
+        "stage": "quote",
+        "task": "single.observe",
+        "content_hash": "8697499ecb66455491b036614831a150560709fc061b70fb920068d1e63ca43a"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 5,
+        "stage": "quote",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4024,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.0001098858192563057,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 5,
+        "stage": "quote",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 6,
+        "stage": "quote",
+        "tool_role": "cart_add",
+        "action_hash": "28c45f11683c6d65693a5e52b5092b0ba2ae68972acf42d90f9d9ab7573e13f6",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 6,
+        "stage": "quote",
+        "tool_role": "cart_add",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 6,
+        "stage": "quote",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4739,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 6,
+        "stage": "quote",
+        "task": "single.observe",
+        "content_hash": "063ee73227554a6f274d303bf0c25cf065a0e300b8e9ba876ead4bf2659f7b98"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 6,
+        "stage": "quote",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4753,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00019823294132947922,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 6,
+        "stage": "quote",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 7,
+        "stage": "quote",
+        "tool_role": "cart_view",
+        "action_hash": "dc122e8b5072c95a64b3c91351c5a9bc5daf0ae69067a8d75f54d35c043f4704",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 7,
+        "stage": "quote",
+        "tool_role": "cart_view",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 7,
+        "stage": "quote",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4120,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 7,
+        "stage": "quote",
+        "task": "single.observe",
+        "content_hash": "8697499ecb66455491b036614831a150560709fc061b70fb920068d1e63ca43a"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 7,
+        "stage": "quote",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4134,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.0001966366544365883,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 7,
+        "stage": "quote",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 8,
+        "stage": "resolve",
+        "tool_role": "detail",
+        "action_hash": "c7c31412e92deaae6828a35e6eba1c6a30aaea712548dba2d86a552b92a98973",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 8,
+        "stage": "resolve",
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 8,
+        "stage": "resolve",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4410,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 8,
+        "stage": "resolve",
+        "task": "single.observe",
+        "content_hash": "671cb07c4a148b1f23346ab3e1367ef469e05a7e0df91a87156b14c9befd6338"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 8,
+        "stage": "resolve",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4424,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00011508166790008545,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 8,
+        "stage": "resolve",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "decisive_relation_saved",
+        "family": "single_precision",
+        "step": 8,
+        "stage": "resolve",
+        "source": 8,
+        "item": "h1",
+        "sku": "h1-r",
+        "proofs": {
+          "1": [
+            "stock"
+          ]
+        }
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 9,
+        "stage": "quote",
+        "tool_role": "cart_remove",
+        "action_hash": "f55366efcb78702b9f59e2a8fcd0f8bfd290bcf4c5efe2cdcdb3672c0aeafdc4",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 9,
+        "stage": "quote",
+        "tool_role": "cart_remove",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 9,
+        "stage": "quote",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4176,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 9,
+        "stage": "quote",
+        "task": "single.observe",
+        "content_hash": "8697499ecb66455491b036614831a150560709fc061b70fb920068d1e63ca43a"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 9,
+        "stage": "quote",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4190,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00011101365089416504,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 9,
+        "stage": "quote",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 10,
+        "stage": "quote",
+        "tool_role": "cart_add",
+        "action_hash": "4251eb71f6c6c381168e0212bdc93e33a295e41522bb3b70dc83c267ae5b0441",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 10,
+        "stage": "quote",
+        "tool_role": "cart_add",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 10,
+        "stage": "quote",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4501,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 10,
+        "stage": "quote",
+        "task": "single.observe",
+        "content_hash": "8697499ecb66455491b036614831a150560709fc061b70fb920068d1e63ca43a"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 10,
+        "stage": "quote",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4515,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00012511759996414185,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 10,
+        "stage": "quote",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 11,
+        "stage": "quote",
+        "tool_role": "cart_view",
+        "action_hash": "dc122e8b5072c95a64b3c91351c5a9bc5daf0ae69067a8d75f54d35c043f4704",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 11,
+        "stage": "quote",
+        "tool_role": "cart_view",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 11,
+        "stage": "quote",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4120,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 11,
+        "stage": "quote",
+        "task": "single.observe",
+        "content_hash": "8697499ecb66455491b036614831a150560709fc061b70fb920068d1e63ca43a"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 11,
+        "stage": "quote",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4134,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00010141637176275253,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 11,
+        "stage": "quote",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 12,
+        "stage": "resolve",
+        "tool_role": "search",
+        "action_hash": "59b2a5c06ecb4fd6890e3319e46b68dfefdf7a3131af482d6e56f5005ba9aee9",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 12,
+        "stage": "resolve",
+        "tool_role": "search",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 12,
+        "stage": "resolve",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4830,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 12,
+        "stage": "resolve",
+        "task": "single.observe",
+        "content_hash": "97b34f7bda01502ec6e5fa7b1f7fc8be133d094b97017e99380d0fd8f6ec53f2"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 12,
+        "stage": "resolve",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4844,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00018207449465990067,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 12,
+        "stage": "resolve",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 13,
+        "stage": "revalidate",
+        "tool_role": "detail",
+        "action_hash": "81503b749e15945661eab1403cdc0b7aa5e87577b440567d9865e75b9a03495c",
+        "finished": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 13,
+        "stage": "revalidate",
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "context_budget",
+        "family": "single_precision",
+        "step": 13,
+        "stage": "revalidate",
+        "model": "anthropic/claude-haiku-5.5",
+        "estimated_input_token_upper_bound": 4413,
+        "requested_output_token_reserve": 2000,
+        "margin_tokens": 64000,
+        "model_context_tokens": 1000000,
+        "allowed": true
+      },
+      {
+        "event": "compiled",
+        "family": "single_precision",
+        "step": 13,
+        "stage": "revalidate",
+        "task": "single.observe",
+        "content_hash": "671cb07c4a148b1f23346ab3e1367ef469e05a7e0df91a87156b14c9befd6338"
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "step": 13,
+        "stage": "revalidate",
+        "task": "single.observe",
+        "purpose": "extract",
+        "model": "anthropic/claude-haiku-5.5",
+        "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+        "attempt": 1,
+        "status": null,
+        "outcome": "success",
+        "thinking_requested": false,
+        "bytes": 4427,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "elapsed_seconds": 0.00014324206858873367,
+        "prompt_tokens": 30,
+        "completion_tokens": 10,
+        "cached_tokens": null,
+        "reasoning_tokens": null,
+        "cost_usd": "0",
+        "specialist_attempts": 0,
+        "reported_cost": "0",
+        "successful_missing_cost": 0,
+        "rejected_missing_cost": 0,
+        "indeterminate_dispatches": 0
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "step": 13,
+        "stage": "revalidate",
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "semantic_reused",
+        "family": "single_precision",
+        "step": 13,
+        "stage": "revalidate",
+        "source": 13,
+        "item": "h2",
+        "sku": "h2-b"
+      },
+      {
+        "event": "environment",
+        "family": "single_precision",
+        "step": 14,
+        "stage": "commit",
+        "tool_role": "buy",
+        "action_hash": "e9bbb3c99ca1fa175b804ac5283960fd67462647dafd056eeedfb688f3475c94",
+        "finished": true
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "step": 14,
+        "stage": "commit",
+        "tool_role": "buy",
+        "outcome": "unknown",
+        "finished": true
+      },
+      {
+        "event": "episode",
+        "family": "single_precision",
+        "step": 14,
+        "stage": "commit",
+        "outcome": "finished",
+        "calls": 17,
+        "request_revision": 0
+      }
+    ]
+  },
+  {
+    "label": "old",
+    "filename": "alternate.py",
+    "sha256": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "headphones"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "h1"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "h2"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "h3"
+        }
+      },
+      {
+        "name": "inspect_cart",
+        "args": {}
+      },
+      {
+        "name": "add_to_cart",
+        "args": {
+          "product_id": "h1",
+          "sku": "h1-r"
+        }
+      },
+      {
+        "name": "inspect_cart",
+        "args": {}
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "h1"
+        }
+      },
+      {
+        "name": "search",
+        "args": {
+          "query": "headphones"
+        }
+      },
+      {
+        "name": "remove_from_cart",
+        "args": {
+          "product_id": "h1",
+          "sku": "h1-r"
+        }
+      },
+      {
+        "name": "add_to_cart",
+        "args": {
+          "product_id": "h2",
+          "sku": "h2-b"
+        }
+      },
+      {
+        "name": "inspect_cart",
+        "args": {}
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "h2"
+        }
+      },
+      {
+        "name": "place_test_order",
+        "args": {
+          "product_id": "h2",
+          "sku": "h2-b"
+        }
+      }
+    ],
+    "events": [
+      {
+        "kind": "stockout",
+        "contract_version": "oro_event_v3",
+        "target": {
+          "product_id": "h1",
+          "sku": "h1-r"
+        },
+        "in_stock_before": true,
+        "in_stock_after": false,
+        "old_price": 459,
+        "new_price": null,
+        "currency": "PHP"
+      }
+    ],
+    "orders": [
+      {
+        "product_id": "h2",
+        "sku": "h2-b",
+        "price": 459,
+        "currency": "PHP"
+      }
+    ],
+    "telemetry": [
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 0,
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 0.0002944525331258774,
+        "requested_output_tokens": 4800,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 8108,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "compiled_request",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 0,
+        "items": 1,
+        "conditions": 8,
+        "content_hash": "d319b904dbe63d968e09baf26838fa3e9376ba49ffb0252133b716bcb7b6d126"
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 0,
+        "key": "search:56cc0e68dae7eee6fe914ab19afcf473cf076c3d4111dfd2d7c19dac549e7f09",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 1,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 0.00013765878975391388,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 3070,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 1,
+        "label_state": "unknown",
+        "confidence": 0,
+        "observations": 0
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 1,
+        "tool_role": "search",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 1,
+        "key": "inspect:h1",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 2,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 0.00018161442130804062,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2650,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 2,
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 0.00015512946993112564,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 1614,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 2,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 1
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 2,
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 2,
+        "key": "inspect:h2",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 3,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 0.00010671187192201614,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2654,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 3,
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 0.00012894440442323685,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 1618,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 3,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 2
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 3,
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 3,
+        "key": "inspect:h3",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 4,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 0.00016244780272245407,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2645,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 4,
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 9.436067193746567e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 1609,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 4,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 4,
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 4,
+        "key": "cart_view",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 5,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 7.991492748260498e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2272,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 5,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 5,
+        "tool_role": "cart_view",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 5,
+        "key": "cart_add:h1:h1-r",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 6,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 9.634625166654587e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 3001,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 6,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 2
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 6,
+        "tool_role": "cart_add",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 6,
+        "key": "staged_cart",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 7,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 8.191633969545364e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2382,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 7,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 2
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 7,
+        "tool_role": "cart_view",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 7,
+        "key": "staged_refresh",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 8,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 8.609332144260406e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2672,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 8,
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 9.414087980985641e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 1615,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 8,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 8,
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 8,
+        "key": "search:56cc0e68dae7eee6fe914ab19afcf473cf076c3d4111dfd2d7c19dac549e7f09",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 9,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 0.0001017395406961441,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 3092,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 9,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 9,
+        "tool_role": "search",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 9,
+        "key": "cart_remove:h1:h1-r",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 10,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 8.219759911298752e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2438,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 10,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 10,
+        "tool_role": "cart_remove",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 10,
+        "key": "cart_add:h2:h2-b",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 11,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 8.572172373533249e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2742,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 11,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 11,
+        "tool_role": "cart_add",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 11,
+        "key": "staged_cart",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 12,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 0.00015198346227407455,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2382,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 12,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 2
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 12,
+        "tool_role": "cart_view",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 12,
+        "key": "staged_refresh",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 13,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 8.499156683683395e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2675,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "semantic_reused",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 13,
+        "source": 13,
+        "item": "h2",
+        "sku": "h2-b"
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 13,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 13,
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 13,
+        "key": "goal",
+        "dependencies": 1,
+        "witnessed_nodes": 2
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 14,
+        "tool_role": "buy",
+        "outcome": "finished",
+        "finished": true
+      },
+      {
+        "event": "episode",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v15",
+        "step": 14,
+        "outcome": "finished",
+        "calls": 18,
+        "request_revision": 0
+      }
+    ]
+  },
+  {
+    "label": "current",
+    "filename": "alternate.py",
+    "sha256": "4265d887a0a8b9cd5b36af5dfa2612590a3e470c47b74ea92d448b44a6cdd46a",
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "headphones"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "h1"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "h2"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "h3"
+        }
+      },
+      {
+        "name": "inspect_cart",
+        "args": {}
+      },
+      {
+        "name": "add_to_cart",
+        "args": {
+          "product_id": "h1",
+          "sku": "h1-r"
+        }
+      },
+      {
+        "name": "inspect_cart",
+        "args": {}
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "h1"
+        }
+      },
+      {
+        "name": "search",
+        "args": {
+          "query": "headphones"
+        }
+      },
+      {
+        "name": "remove_from_cart",
+        "args": {
+          "product_id": "h1",
+          "sku": "h1-r"
+        }
+      },
+      {
+        "name": "add_to_cart",
+        "args": {
+          "product_id": "h2",
+          "sku": "h2-b"
+        }
+      },
+      {
+        "name": "inspect_cart",
+        "args": {}
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "h2"
+        }
+      },
+      {
+        "name": "place_test_order",
+        "args": {
+          "product_id": "h2",
+          "sku": "h2-b"
+        }
+      }
+    ],
+    "events": [
+      {
+        "kind": "stockout",
+        "contract_version": "oro_event_v3",
+        "target": {
+          "product_id": "h1",
+          "sku": "h1-r"
+        },
+        "in_stock_before": true,
+        "in_stock_after": false,
+        "old_price": 459,
+        "new_price": null,
+        "currency": "PHP"
+      }
+    ],
+    "orders": [
+      {
+        "product_id": "h2",
+        "sku": "h2-b",
+        "price": 459,
+        "currency": "PHP"
+      }
+    ],
+    "telemetry": [
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 0,
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 0.00017646700143814087,
+        "requested_output_tokens": 4800,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 8108,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "compiled_request",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 0,
+        "items": 1,
+        "conditions": 8,
+        "content_hash": "d319b904dbe63d968e09baf26838fa3e9376ba49ffb0252133b716bcb7b6d126"
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 0,
+        "key": "search:56cc0e68dae7eee6fe914ab19afcf473cf076c3d4111dfd2d7c19dac549e7f09",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 1,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 0.0001068776473402977,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 3070,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 1,
+        "label_state": "unknown",
+        "confidence": 0,
+        "observations": 0
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 1,
+        "tool_role": "search",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 1,
+        "key": "inspect:h1",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 2,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 0.00015027448534965515,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2650,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 2,
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 9.898468852043152e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 1614,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 2,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 1
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 2,
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 2,
+        "key": "inspect:h2",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 3,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 8.598994463682175e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2654,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 3,
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 9.407754987478256e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 1618,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 3,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 2
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 3,
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 3,
+        "key": "inspect:h3",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 4,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 8.636526763439178e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2645,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 4,
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 9.355414658784866e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 1609,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 4,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 4,
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 4,
+        "key": "cart_view",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 5,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 7.802620530128479e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2272,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 5,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 5,
+        "tool_role": "cart_view",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 5,
+        "key": "cart_add:h1:h1-r",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 6,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 9.50787216424942e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 3001,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 6,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 2
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 6,
+        "tool_role": "cart_add",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 6,
+        "key": "staged_cart",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 7,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 8.060503751039505e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2382,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 7,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 2
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 7,
+        "tool_role": "cart_view",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 7,
+        "key": "staged_refresh",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 8,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 8.585676550865173e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2672,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 8,
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 9.247288107872009e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 1615,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 8,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 8,
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 8,
+        "key": "search:56cc0e68dae7eee6fe914ab19afcf473cf076c3d4111dfd2d7c19dac549e7f09",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 9,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 0.00010192766785621643,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 3092,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 9,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 9,
+        "tool_role": "search",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 9,
+        "key": "cart_remove:h1:h1-r",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 10,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 8.173007518053055e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2438,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 10,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 10,
+        "tool_role": "cart_remove",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 10,
+        "key": "cart_add:h2:h2-b",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 11,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 9.25334170460701e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2742,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 11,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 11,
+        "tool_role": "cart_add",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 11,
+        "key": "staged_cart",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 12,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 8.086208254098892e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2382,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 12,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 2
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 12,
+        "tool_role": "cart_view",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 12,
+        "key": "staged_refresh",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 13,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 8.692778646945953e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2675,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "semantic_reused",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 13,
+        "source": 13,
+        "item": "h2",
+        "sku": "h2-b"
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 13,
+        "label_state": "unknown",
+        "confidence": 0.0,
+        "observations": 3
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 13,
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 13,
+        "key": "goal",
+        "dependencies": 1,
+        "witnessed_nodes": 2
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 14,
+        "tool_role": "buy",
+        "outcome": "finished",
+        "finished": true
+      },
+      {
+        "event": "episode",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v16",
+        "step": 14,
+        "outcome": "finished",
+        "calls": 18,
+        "request_revision": 0
+      }
+    ]
+  }
+]

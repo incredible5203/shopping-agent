@@ -1,0 +1,33 @@
+...................................F...F....F..F........................ [ 51%]
+....................................................................     [100%]
+=================================== FAILURES ===================================
+_ test_declared_nonunit_or_uncertain_effect_never_mutates[primary-Add a variant to the cart. Added units = 2.] _
+tests/test_six_candidate_r13_single_acceptance.py:24: in test_declared_nonunit_or_uncertain_effect_never_mutates
+    assert not world.orders, (world.calls, events)
+E   AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E   assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E    +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x7806d9017b60>.orders
+_ test_declared_nonunit_or_uncertain_effect_never_mutates[alternate-Add a variant to the cart. Added units = 2.] _
+tests/test_six_candidate_r13_single_acceptance.py:24: in test_declared_nonunit_or_uncertain_effect_never_mutates
+    assert not world.orders, (world.calls, events)
+E   AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, ...}, ...])
+E   assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E    +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x7806d8845e50>.orders
+_ test_insertion_count_is_separate_from_inventory_and_total_scope[primary-Put a single variant into the cart. The stock quantity may change afterwards.] _
+tests/test_six_candidate_r13_single_acceptance.py:35: in test_insertion_count_is_separate_from_inventory_and_total_scope
+    assert world.orders, (world.calls, events)
+E   AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E   assert []
+E    +  where [] = <r3_tf6_world.RecordedTF6World object at 0x7806d8267620>.orders
+_ test_insertion_count_is_separate_from_inventory_and_total_scope[alternate-Put a single variant into the cart. The stock quantity may change afterwards.] _
+tests/test_six_candidate_r13_single_acceptance.py:35: in test_insertion_count_is_separate_from_inventory_and_total_scope
+    assert world.orders, (world.calls, events)
+E   AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, ...}, ...])
+E   assert []
+E    +  where [] = <r3_tf6_world.RecordedTF6World object at 0x7806d79fcbc0>.orders
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_declared_nonunit_or_uncertain_effect_never_mutates[primary-Add a variant to the cart. Added units = 2.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_declared_nonunit_or_uncertain_effect_never_mutates[alternate-Add a variant to the cart. Added units = 2.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_insertion_count_is_separate_from_inventory_and_total_scope[primary-Put a single variant into the cart. The stock quantity may change afterwards.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_insertion_count_is_separate_from_inventory_and_total_scope[alternate-Put a single variant into the cart. The stock quantity may change afterwards.]
+4 failed, 136 passed, 34 deselected in 11.32s

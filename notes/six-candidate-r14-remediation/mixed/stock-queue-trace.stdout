@@ -1,0 +1,474 @@
+{
+  "calls": [
+    {
+      "name": "FindItems",
+      "args": {
+        "query": ""
+      }
+    },
+    {
+      "name": "ReadItem",
+      "args": {
+        "id": "a"
+      }
+    },
+    {
+      "name": "ReadItem",
+      "args": {
+        "id": "b"
+      }
+    },
+    {
+      "name": "AddToCart",
+      "args": {
+        "id": "a",
+        "quantity": 1
+      }
+    },
+    {
+      "name": "RemoveFromCart",
+      "args": {
+        "id": "a"
+      }
+    }
+  ],
+  "events": [
+    {
+      "at": "queue",
+      "planstep": -1,
+      "floor": "{}",
+      "targets": "set()",
+      "before": [
+        {
+          "tool_name": "FindItems",
+          "args": {
+            "query": ""
+          },
+          "required": true,
+          "benefit": 10
+        }
+      ],
+      "after": [
+        {
+          "tool_name": "FindItems",
+          "args": {
+            "query": ""
+          },
+          "required": true,
+          "benefit": 10
+        }
+      ],
+      "err": null,
+      "field": "{}"
+    },
+    {
+      "at": "guard",
+      "name": "FindItems",
+      "args": {
+        "query": ""
+      },
+      "result": [
+        true,
+        "nonterminal action ready"
+      ]
+    },
+    {
+      "at": "guard",
+      "name": "FindItems",
+      "args": {
+        "query": ""
+      },
+      "result": [
+        true,
+        "nonterminal action ready"
+      ]
+    },
+    {
+      "at": "guard",
+      "name": "ReadItem",
+      "args": {
+        "id": "a"
+      },
+      "result": [
+        true,
+        "nonterminal action ready"
+      ]
+    },
+    {
+      "at": "queue",
+      "planstep": 0,
+      "floor": "{}",
+      "targets": "set()",
+      "before": [
+        {
+          "tool_name": "ReadItem",
+          "args": {
+            "id": "b"
+          },
+          "required": true,
+          "benefit": 10
+        }
+      ],
+      "after": [
+        {
+          "tool_name": "ReadItem",
+          "args": {
+            "id": "b"
+          },
+          "required": true,
+          "benefit": 10
+        }
+      ],
+      "err": null,
+      "field": "{('a', ''): (5, '')}"
+    },
+    {
+      "at": "guard",
+      "name": "ReadItem",
+      "args": {
+        "id": "b"
+      },
+      "result": [
+        true,
+        "nonterminal action ready"
+      ]
+    },
+    {
+      "at": "guard",
+      "name": "ReadItem",
+      "args": {
+        "id": "b"
+      },
+      "result": [
+        true,
+        "nonterminal action ready"
+      ]
+    },
+    {
+      "at": "guard",
+      "name": "AddToCart",
+      "args": {
+        "id": "a",
+        "quantity": 1
+      },
+      "result": [
+        true,
+        "nonterminal action ready"
+      ]
+    },
+    {
+      "at": "queue",
+      "planstep": 2,
+      "floor": "{('a', '', 'in_stock'): 5, ('b', '', 'in_stock'): 5}",
+      "targets": "{('a', '')}",
+      "before": [
+        {
+          "tool_name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          },
+          "required": true,
+          "benefit": 10
+        }
+      ],
+      "after": [
+        {
+          "tool_name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          },
+          "required": true,
+          "benefit": 10
+        }
+      ],
+      "err": null,
+      "field": "{('a', ''): (<object object at 0x7bf4add7bfe0>, ''), ('b', ''): (<object object at 0x7bf4add7bfe0>, '')}"
+    },
+    {
+      "at": "guard",
+      "name": "RemoveFromCart",
+      "args": {
+        "id": "a"
+      },
+      "result": [
+        true,
+        "nonterminal action ready"
+      ]
+    },
+    {
+      "at": "guard",
+      "name": "RemoveFromCart",
+      "args": {
+        "id": "a"
+      },
+      "result": [
+        true,
+        "nonterminal action ready"
+      ]
+    },
+    {
+      "at": "queue",
+      "planstep": 4,
+      "floor": "{('a', '', 'in_stock'): 5, ('b', '', 'in_stock'): 5}",
+      "targets": "{('a', '')}",
+      "before": [
+        {
+          "tool_name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          },
+          "required": true,
+          "benefit": 10
+        }
+      ],
+      "after": [
+        {
+          "tool_name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          },
+          "required": true,
+          "benefit": 10
+        }
+      ],
+      "err": null,
+      "field": "{('a', ''): (<object object at 0x7bf4add7bfe0>, ''), ('b', ''): (<object object at 0x7bf4add7bfe0>, '')}"
+    },
+    {
+      "at": "guard",
+      "name": "AddToCart",
+      "args": {
+        "id": "b",
+        "quantity": 1
+      },
+      "result": [
+        false,
+        "an unverified or currently unaffordable item cannot enter the cart"
+      ]
+    },
+    {
+      "at": "guard",
+      "name": "AddToCart",
+      "args": {
+        "id": "b",
+        "quantity": 1
+      },
+      "result": [
+        false,
+        "an unverified or currently unaffordable item cannot enter the cart"
+      ]
+    },
+    {
+      "at": "guard",
+      "name": "AddToCart",
+      "args": {
+        "id": "b",
+        "quantity": 1
+      },
+      "result": [
+        false,
+        "an unverified or currently unaffordable item cannot enter the cart"
+      ]
+    },
+    {
+      "at": "queue",
+      "planstep": 5,
+      "floor": "{('a', '', 'in_stock'): 5, ('b', '', 'in_stock'): 5}",
+      "targets": "{('a', '')}",
+      "before": [
+        {
+          "tool_name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          },
+          "required": true,
+          "benefit": 10
+        }
+      ],
+      "after": [
+        {
+          "tool_name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          },
+          "required": true,
+          "benefit": 10
+        }
+      ],
+      "err": null,
+      "field": "{('a', ''): (<object object at 0x7bf4add7bfe0>, ''), ('b', ''): (<object object at 0x7bf4add7bfe0>, '')}"
+    },
+    {
+      "at": "guard",
+      "name": "AddToCart",
+      "args": {
+        "id": "b",
+        "quantity": 1
+      },
+      "result": [
+        false,
+        "an unverified or currently unaffordable item cannot enter the cart"
+      ]
+    },
+    {
+      "at": "guard",
+      "name": "AddToCart",
+      "args": {
+        "id": "b",
+        "quantity": 1
+      },
+      "result": [
+        false,
+        "an unverified or currently unaffordable item cannot enter the cart"
+      ]
+    },
+    {
+      "at": "guard",
+      "name": "AddToCart",
+      "args": {
+        "id": "b",
+        "quantity": 1
+      },
+      "result": [
+        false,
+        "an unverified or currently unaffordable item cannot enter the cart"
+      ]
+    },
+    {
+      "at": "queue",
+      "planstep": 5,
+      "floor": "{('a', '', 'in_stock'): 5, ('b', '', 'in_stock'): 5}",
+      "targets": "{('a', '')}",
+      "before": [
+        {
+          "tool_name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          },
+          "required": true,
+          "benefit": 10
+        }
+      ],
+      "after": [
+        {
+          "tool_name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          },
+          "required": true,
+          "benefit": 10
+        }
+      ],
+      "err": null,
+      "field": "{('a', ''): (<object object at 0x7bf4add7bfe0>, ''), ('b', ''): (<object object at 0x7bf4add7bfe0>, '')}"
+    },
+    {
+      "at": "guard",
+      "name": "AddToCart",
+      "args": {
+        "id": "b",
+        "quantity": 1
+      },
+      "result": [
+        false,
+        "an unverified or currently unaffordable item cannot enter the cart"
+      ]
+    },
+    {
+      "at": "guard",
+      "name": "AddToCart",
+      "args": {
+        "id": "b",
+        "quantity": 1
+      },
+      "result": [
+        false,
+        "an unverified or currently unaffordable item cannot enter the cart"
+      ]
+    },
+    {
+      "at": "guard",
+      "name": "AddToCart",
+      "args": {
+        "id": "b",
+        "quantity": 1
+      },
+      "result": [
+        false,
+        "an unverified or currently unaffordable item cannot enter the cart"
+      ]
+    },
+    {
+      "at": "queue",
+      "planstep": 5,
+      "floor": "{('a', '', 'in_stock'): 5, ('b', '', 'in_stock'): 5}",
+      "targets": "{('a', '')}",
+      "before": [
+        {
+          "tool_name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          },
+          "required": true,
+          "benefit": 10
+        }
+      ],
+      "after": [
+        {
+          "tool_name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          },
+          "required": true,
+          "benefit": 10
+        }
+      ],
+      "err": null,
+      "field": "{('a', ''): (<object object at 0x7bf4add7bfe0>, ''), ('b', ''): (<object object at 0x7bf4add7bfe0>, '')}"
+    },
+    {
+      "at": "guard",
+      "name": "AddToCart",
+      "args": {
+        "id": "b",
+        "quantity": 1
+      },
+      "result": [
+        false,
+        "an unverified or currently unaffordable item cannot enter the cart"
+      ]
+    },
+    {
+      "at": "guard",
+      "name": "AddToCart",
+      "args": {
+        "id": "b",
+        "quantity": 1
+      },
+      "result": [
+        false,
+        "an unverified or currently unaffordable item cannot enter the cart"
+      ]
+    },
+    {
+      "at": "guard",
+      "name": "AddToCart",
+      "args": {
+        "id": "b",
+        "quantity": 1
+      },
+      "result": [
+        false,
+        "an unverified or currently unaffordable item cannot enter the cart"
+      ]
+    }
+  ]
+}

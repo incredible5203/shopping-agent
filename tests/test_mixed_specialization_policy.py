@@ -359,7 +359,15 @@ def test_x1_real_entrypoint_native_progress_saves_redundant_read_and_preserves_r
     common,_=menu_episode(modules['common','alternate.py'],monkeypatch,order=order,mode=mode)
     candidate,events=menu_episode(modules['target','alternate.py'],monkeypatch,order=order,mode=mode)
     assert candidate.finished and candidate.bought==common.bought==(['a'] if mode=='baseline' else ['b'])
-    assert len(candidate.calls)+1==len(common.calls)
+    if mode=='cart_stockout':
+        # Unowned receipt metadata requires actual post-add selected proof.
+        added=next(i for i,row in enumerate(candidate.calls) if row['name']=='AddToCart' and row['args']['id']=='a')
+        removed=next(i for i,row in enumerate(candidate.calls) if row['name']=='RemoveFromCart' and row['args']['id']=='a')
+        assert candidate.calls[added+1:removed]==[{'name':'ReadItem','args':{'id':'a'}}]
+        assert len(candidate.calls)==len(common.calls)
+        assert sum(row['name']=='ReadItem' and row['args']=={'id':'b'} for row in candidate.calls)+1==sum(row['name']=='ReadItem' and row['args']=={'id':'b'} for row in common.calls)
+    else:
+        assert len(candidate.calls)+1==len(common.calls)
     selected=[row['decision'] for row in events if row.get('event')=='transaction' and row['decision']['owner']=='runtime_progress']
     assert selected and selected[0]['reason']=='verified_commit'
     assert selected[0]['proposal_owner']=='model'

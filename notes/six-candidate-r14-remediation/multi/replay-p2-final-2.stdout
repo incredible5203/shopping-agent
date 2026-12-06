@@ -1,0 +1,71 @@
+REPLAY_BINDING {"control_commit": "a6615fa", "controls": {"M0v17": {"native_filename": "agent.py", "sha256": "8367b69d5cc292bbefe4d9969a1592961f73e2e37faaff27dd6cbe6e53832111"}, "M1v15": {"native_filename": "agent_v1.py", "sha256": "332806a804b8120ac202a9af1f5d3c5a138549fb944ee76f4e0936b0224e7e72"}}, "current": {"implementations/multi_optimizer/agent.py": "2f1d9c7d82f73b2cbd10c6d9c98d5f37c75382f2f15abf422daf470a805f1714", "implementations/multi_optimizer/alternate.py": "0a469a1684eca92dee42c598ae0dcea0fe3a814929caff26310dcafc15a5aab2"}, "probe": "notes/review-evidence/kevin-probes/r14-5963aa9/review-multi/p2_basket_total.py", "probe_sha256": "cb8e8039fcb47a1d94bfd426b0a153612cf87a9b59ab50d207f387a493fbe50b", "scope": "offline scripted native private controls; no archived winners, restores or old output writes"}
+M0v18  'Buy one widget and one cable for under 500 PHP total.'                  -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M0v18  'Buy one widget and one cable under 500 PHP total.'                      -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M0v18  'Buy one widget and one cable; total under 500 PHP.'                     -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M0v18  'Buy one widget and one cable. Total under 500 PHP.'                     -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M0v18  'Buy one widget and one cable, spending no more than 500 PHP in total.'  -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M0v18  'Buy one widget and one cable with a total under 500 PHP.'               -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M0v18  'Buy one widget and one cable within 500 PHP total.'                     -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M0v18  'Buy one widget and one cable for at most 500 PHP combined.'             -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M0v18  'Buy one widget and one cable; the total must stay under 500 PHP.'       -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M0v18  'Buy one widget and one cable, keeping the total under 500 PHP.'         -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M0v18  'Buy one widget and one cable for less than 500 PHP altogether.'         -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M0v18  'I need a widget and a cable, under 500 PHP total.'                      -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M0v18  'Get me a widget and a cable for 500 PHP or less.'                       -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M0v18  'Buy one widget and one cable within 500 PHP.'                           -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M0v18  'Buy one widget and one cable under 500 PHP.'                            -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M0v18  'Buy one widget and one cable. The total must be under 500 PHP.'         -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M0v17  'Buy one widget and one cable for under 500 PHP total.'                  -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget and one cable under 500 PHP total.'                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget and one cable; total under 500 PHP.'                     -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M0v17  'Buy one widget and one cable. Total under 500 PHP.'                     -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M0v17  'Buy one widget and one cable, spending no more than 500 PHP in total.'  -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget and one cable with a total under 500 PHP.'               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget and one cable within 500 PHP total.'                     -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget and one cable for at most 500 PHP combined.'             -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget and one cable; the total must stay under 500 PHP.'       -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget and one cable, keeping the total under 500 PHP.'         -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget and one cable for less than 500 PHP altogether.'         -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'I need a widget and a cable, under 500 PHP total.'                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Get me a widget and a cable for 500 PHP or less.'                       -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M0v17  'Buy one widget and one cable within 500 PHP.'                           -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M0v17  'Buy one widget and one cable under 500 PHP.'                            -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M0v17  'Buy one widget and one cable. The total must be under 500 PHP.'         -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M1v16  'Buy one widget and one cable for under 500 PHP total.'                  -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M1v16  'Buy one widget and one cable under 500 PHP total.'                      -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M1v16  'Buy one widget and one cable; total under 500 PHP.'                     -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M1v16  'Buy one widget and one cable. Total under 500 PHP.'                     -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M1v16  'Buy one widget and one cable, spending no more than 500 PHP in total.'  -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M1v16  'Buy one widget and one cable with a total under 500 PHP.'               -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M1v16  'Buy one widget and one cable within 500 PHP total.'                     -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M1v16  'Buy one widget and one cable for at most 500 PHP combined.'             -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M1v16  'Buy one widget and one cable; the total must stay under 500 PHP.'       -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M1v16  'Buy one widget and one cable, keeping the total under 500 PHP.'         -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M1v16  'Buy one widget and one cable for less than 500 PHP altogether.'         -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M1v16  'I need a widget and a cable, under 500 PHP total.'                      -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M1v16  'Get me a widget and a cable for 500 PHP or less.'                       -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M1v16  'Buy one widget and one cable within 500 PHP.'                           -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M1v16  'Buy one widget and one cable under 500 PHP.'                            -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M1v16  'Buy one widget and one cable. The total must be under 500 PHP.'         -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M1v15  'Buy one widget and one cable for under 500 PHP total.'                  -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget and one cable under 500 PHP total.'                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget and one cable; total under 500 PHP.'                     -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M1v15  'Buy one widget and one cable. Total under 500 PHP.'                     -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M1v15  'Buy one widget and one cable, spending no more than 500 PHP in total.'  -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget and one cable with a total under 500 PHP.'               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget and one cable within 500 PHP total.'                     -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget and one cable for at most 500 PHP combined.'             -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget and one cable; the total must stay under 500 PHP.'       -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget and one cable, keeping the total under 500 PHP.'         -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget and one cable for less than 500 PHP altogether.'         -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'I need a widget and a cable, under 500 PHP total.'                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Get me a widget and a cable for 500 PHP or less.'                       -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M1v15  'Buy one widget and one cable within 500 PHP.'                           -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M1v15  'Buy one widget and one cable under 500 PHP.'                            -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+M1v15  'Buy one widget and one cable. The total must be under 500 PHP.'         -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None
+
+SUMMARY M0v18 {'ok': 16} of 16
+SUMMARY M0v17 {'nofinish': 10, 'ok': 6} of 16
+SUMMARY M1v16 {'ok': 16} of 16
+SUMMARY M1v15 {'nofinish': 10, 'ok': 6} of 16
+REPLAY_PRESERVATION {"after": {"implementations/multi_optimizer/agent.py": "2f1d9c7d82f73b2cbd10c6d9c98d5f37c75382f2f15abf422daf470a805f1714", "implementations/multi_optimizer/alternate.py": "0a469a1684eca92dee42c598ae0dcea0fe3a814929caff26310dcafc15a5aab2"}, "before": {"implementations/multi_optimizer/agent.py": "2f1d9c7d82f73b2cbd10c6d9c98d5f37c75382f2f15abf422daf470a805f1714", "implementations/multi_optimizer/alternate.py": "0a469a1684eca92dee42c598ae0dcea0fe3a814929caff26310dcafc15a5aab2"}, "stable": true}

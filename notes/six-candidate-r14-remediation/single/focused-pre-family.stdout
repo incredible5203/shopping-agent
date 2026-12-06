@@ -1,0 +1,57 @@
+........................................................................ [  4%]
+........................................................................ [  9%]
+..........................FF......FF.................................... [ 13%]
+........................................................................ [ 18%]
+........................................................................ [ 23%]
+........................................................................ [ 27%]
+........................................................................ [ 32%]
+........................................................................ [ 36%]
+........................................................................ [ 41%]
+........................................................................ [ 46%]
+........................................................................ [ 50%]
+........................................................................ [ 55%]
+........................................................................ [ 60%]
+........................................................................ [ 64%]
+........................................................................ [ 69%]
+........................................................................ [ 73%]
+........................................................................ [ 78%]
+........................................................................ [ 83%]
+........................................................................ [ 87%]
+........................................................................ [ 92%]
+........................................................................ [ 96%]
+...............................................                          [100%]
+=================================== FAILURES ===================================
+_ test_property_phrase_may_bind_item_and_constraint_as_independent_leaves[primary-red-True-100-True-Want a red widget around 100 credits, in stock] _
+tests/test_six_candidate_r14_single_recovery.py:149: in test_property_phrase_may_bind_item_and_constraint_as_independent_leaves
+    assert bool(world.purchases) is allowed,(world.calls,events)
+E   AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. For \'Want a red widget around 100 credits, in stoc...stage': 'compile', ...}, {'event': 'compiled', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7f12c1833f50>.purchases
+_ test_property_phrase_may_bind_item_and_constraint_as_independent_leaves[primary-red-True-100-True-I would like a red widget for roughly 100 credits, in stock] _
+tests/test_six_candidate_r14_single_recovery.py:149: in test_property_phrase_may_bind_item_and_constraint_as_independent_leaves
+    assert bool(world.purchases) is allowed,(world.calls,events)
+E   AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. For \'I would like a red widget for roughly 100 cre...stage': 'compile', ...}, {'event': 'compiled', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7f12c06a7320>.purchases
+_ test_property_phrase_may_bind_item_and_constraint_as_independent_leaves[alternate-red-True-100-True-Want a red widget around 100 credits, in stock] _
+tests/test_six_candidate_r14_single_recovery.py:149: in test_property_phrase_may_bind_item_and_constraint_as_independent_leaves
+    assert bool(world.purchases) is allowed,(world.calls,events)
+E   AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. Give the complete spending comparison for \'Want a ...ocked', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, ...}, ...])
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7f12c06d49b0>.purchases
+_ test_property_phrase_may_bind_item_and_constraint_as_independent_leaves[alternate-red-True-100-True-I would like a red widget for roughly 100 credits, in stock] _
+tests/test_six_candidate_r14_single_recovery.py:149: in test_property_phrase_may_bind_item_and_constraint_as_independent_leaves
+    assert bool(world.purchases) is allowed,(world.calls,events)
+E   AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. Give the complete spending comparison for \'I would...ocked', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, ...}, ...])
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7f12c06d59d0>.purchases
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_property_phrase_may_bind_item_and_constraint_as_independent_leaves[primary-red-True-100-True-Want a red widget around 100 credits, in stock]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_property_phrase_may_bind_item_and_constraint_as_independent_leaves[primary-red-True-100-True-I would like a red widget for roughly 100 credits, in stock]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_property_phrase_may_bind_item_and_constraint_as_independent_leaves[alternate-red-True-100-True-Want a red widget around 100 credits, in stock]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_property_phrase_may_bind_item_and_constraint_as_independent_leaves[alternate-red-True-100-True-I would like a red widget for roughly 100 credits, in stock]
+4 failed, 1555 passed in 131.93s (0:02:11)

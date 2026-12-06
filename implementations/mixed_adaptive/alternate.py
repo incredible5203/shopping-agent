@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v15'
+IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v16'
 
 import copy
 import itertools
@@ -335,6 +335,7 @@ INSTRUCTIONS = (
     'Current envelope: omitted goals are retained; re-emitting numerically identical finite goals is an echo, but actual changed goals need sourced updates. interfaces is a complete replacement array. read.category may bind the actual product category for exact requested-kind membership with all qualifiers preserved; profile labels/title substrings are not identity proof. Cart read paths may bind cart_price, cart_stock and cart_currency only to actually returned CURRENT fields, never price_at_add. Every cart mutation requires current exact SKU/quantity stock and payable proof before purchase even without an approval duty; include the real supported read if unresolved. A current exact-cart payable quote can support conditional permission while pending stock is proved by the mandatory postapproval exact read; known failed stock or affordability still blocks permission. Delivery acknowledgement/error metadata is not shopper consent or a condition. For argument uncertainty, preserve exact units until an informative source decision or registered exact withdrawal, independently of any meaning-only vote. A precise same-operand/unit financial relation answers its registered question; existing hard lower/equality/upper bounds remain. A registered genuinely approximate target may receive a complete different-amount same-unit cap/range; its decoded center is not a hard cap. Obtain separate fresh purchase permission. Use answer pieces for the actual observed property, including value selection tied to that item; own every extra clause separately.\n'
     'Ordered fallback trigger (optional): trigger:{kind:selected_offer_loss,source,quote,from_tier:0,to_tier:1} cites the exact source conditional, such as a selected offer disappearing, plus actual affirmative permission for the next alternative. The runtime binds this to the actually selected exact SKU/quantity and a later current loss, retaining same-field conditions and all hard rules. This grants no global preferred-tier absence, cheapest optimum or skip over an intermediate tier. Missing or unsupported scope needs bounded clarification; never invent inventory completeness.\n'
     'Shopper-facing questions should be short natural text. Keep structured registration and full source/proposition ledgers internal; do not dump action JSON. A refusal with an informative exact observed field/value retains that condition, and a complete scoped no-added-condition explanation is distinct from generic assent. Neither grants new purchase consent.\n'
+    'Keep event receipt identity separate from physical target identity. A missing/conflicting target cannot establish selected loss; an unscoped event after a cart capture requires a subsequent exact read before commitment. Preserve every dependent conditional continuation and retained source condition. Honor genuinely supplied scalar reply schemas without dropping unknown substantive siblings. Actual current add/cart price contradictions remain pending; remove unsuitable lines, acquire current payable and required fresh approval rather than repeating an unchanged add. Business-event fields are not product attributes.\n'
 )
 
 
@@ -388,7 +389,7 @@ def reply_envelope(data, response_schema=None):
     Delivery acknowledgements cannot establish consent. Metadata types and
     attribution are checked before removing them; conflicting text is retained.
     """
-    if response_schema is not None and (not isinstance(response_schema,dict) or response_schema.get('type')!='object' or not accepts(data,response_schema)):return None
+    if response_schema is not None and (not isinstance(response_schema,dict) or not accepts(data,response_schema)):return None
     if not isinstance(data,dict):return data
     if data.get('error') not in (None,False,'',[]) or data.get('sent') is False:return None
     keys={'reply','answer','response','text','content','message','shopper','value','shopper_reply','replies'}
@@ -996,40 +997,60 @@ class TransactionWorkflow:
                             verdicts.append(False if possible is True and True in preferred else None)
         return False if False in verdicts else None if None in verdicts else True
 
+    def transition_effects(self, document, antecedent, fallback, goals):
+        """Keep every conditional workflow edge, including dependent tails."""
+        offset=document.index(antecedent);prefix=document[:offset].rstrip()
+        if prefix and prefix[-1] not in '.!?;':
+            head=re.sub(r',\s*but\s*$','',prefix,flags=re.I);local=re.split(r'[.!?;]',head)[-1]
+            tests=(goals or self.goals or {}).get('tests',{})
+            if head==prefix or not re.search(r'\bprefer\b',local,re.I) or re.search(r"\b(?:not|no|never|unless|must)\b|n't",local,re.I) or any(tests.get(identifier,{}).get('quote') not in local for identifier in fallback['tiers'][0]['conditions']):raise ContractError('conditional prefix is not a represented preference')
+        remainder=document[offset+len(antecedent):]
+        boundary=re.search(r'[.!?]',remainder)
+        body=remainder[:boundary.start()] if boundary else remainder
+        rest=remainder[boundary.end():].lstrip() if boundary else ''
+        if re.match(r'(?:if|when|should|unless)\b',rest,re.I) or re.search(r'(?:^|[.!?;,]|\band)\s*(?:otherwise|else)\b',rest,re.I):raise ContractError('conditional continuation cannot be detached')
+        segments=re.split(r';|\s+and\s+(?=(?:keep|try|choose|use|pick|buy|select)\b)',body,flags=re.I)
+        journal=[]
+        for segment in segments:
+            part=segment.strip(' ,:')
+            retain=re.fullmatch(r'keep\s+(?:(?:my|our|the)\s+)?(?:budget(?:\s+and\s+(?:(?:my|our|the)\s+)?stock\s+requirement)?|stock\s+requirement)(?:\s+(?:firm|unchanged))?',part,re.I)
+            if retain:journal.append({'effect':'preserve','text':part});continue
+            edge=re.fullmatch(r'(?:try|choose|use|pick|buy|select)\s+(?:another|a different)(?:\s+([\w-]+))?(?:\s+of\s+(?:the\s+)?same\s+([\w-]+))?(?:\s+first)?(?:\s+before\s+(?:changing|switching)\s+([\w-]+))?',part,re.I)
+            if not edge:raise ContractError('conditional has an unowned effect: '+part[:100])
+            journal.append({'effect':'next','text':part,'coordinate':edge[1],'retain':edge[2],'subsequent':edge[3]})
+        if sum(row['effect']=='next' for row in journal)!=1:raise ContractError('conditional needs one immediate alternative')
+        return journal
+
     def selected_loss_contract(self, fallback, goals=None):
         trigger=fallback.get('trigger')
         if trigger is None:return None
         if not isinstance(trigger,dict) or trigger.get('kind')!='selected_offer_loss':raise ContractError('unsupported fallback trigger')
         quote=trigger.get('quote');source=trigger.get('source',fallback.get('source','query'))
         if not isinstance(quote,str) or not self.intent(quote,source) or quote not in fallback['quote']:raise ContractError('fallback trigger lacks exact source')
-        pattern=r"(?:if|when) that (?:exact )?(?:offer|item|variant|selected offer|selected item|selected variant|colou?r/model) (?:disappears|becomes unavailable|goes out of stock|is gone|is unavailable)"
+        pattern=r"(?:if|when|in case) (?:that (?:exact )?(?:offer|item|variant|selected offer|selected item|selected variant|colou?r/model)|it) (?:disappears|becomes unavailable|goes out of stock|is gone|is unavailable|is no longer available|runs out)"
         supported=bool(re.fullmatch(pattern,quote.strip(' ,.;:'),re.I))
         unresolved=not supported and bool(re.fullmatch(r'(?:if|when|should)\s+[^.!?;]+?\s+(?:disappears?|sells out|becomes unavailable|goes out of stock)',quote.strip(' ,.;:'),re.I)) and not re.search(r'\b(?:no|not|never|all|every|anywhere|remain)\b',quote,re.I)
         if not supported and not unresolved:raise ContractError('selected-offer label does not prove a global source contingency')
         start=trigger.get('from_tier',0);stop=trigger.get('to_tier',1)
         if type(start) is not int or type(stop) is not int or start!=0 or stop!=1 or stop>=len(fallback['tiers']):raise ContractError('fallback trigger may license only the first immediately permitted tier')
         tail=fallback['quote'].split(quote,1)[1]
-        permission=re.search(r'\b(?:try|choose|use|pick|buy|select) another\b',tail,re.I)
+        permission=re.search(r'\b(?:try|choose|use|pick|buy|select) (?:another|a different)\b',tail,re.I)
         if permission is None or re.search(r"\b(?:no|not|never|don\'t|do not)\b",re.split(r'[.;]',tail[:permission.start()])[-1],re.I):raise ContractError('source does not authorize the proposed alternative')
         # Known and unresolved paths both need first-tier independence; a
         # missing retained-field mapping cannot discard an actual else branch.
         document=self.documents.get(str(source),{}).get('value')
         if not isinstance(document,str) or document.count(quote)!=1:raise ContractError('fallback needs one actual conditional source')
-        position=document.index(quote);before=document[:position].rstrip()
-        clauses=re.split(r'[.!?]',document[position+len(quote):],1)
-        consequence=clauses[0].strip(' ,:');continuation=clauses[1].lstrip() if len(clauses)>1 else ''
-        alternative=r'(?:try|choose|use|pick|buy|select)\s+another(?:\s+[\w-]+)?(?:\s+of\s+(?:the\s+)?same\s+[\w-]+)?(?:\s+before\s+changing\s+[\w-]+)?'
-        retained=r'keep\s+(?:the\s+)?(?:budget(?:\s+and\s+(?:the\s+)?stock\s+requirement)?|stock\s+requirement)\s+(?:firm|unchanged)'
-        effects=[part.strip() for part in consequence.split(';')]
-        if before and before[-1] not in '.!?;' or re.match(r'(?:otherwise|else|if|when|should|unless)\b',continuation,re.I) or sum(bool(re.fullmatch(alternative,part,re.I)) for part in effects)!=1 or any(not re.fullmatch(alternative+'|'+retained,part,re.I) for part in effects):raise ContractError('fallback cannot isolate an unowned conditional consequence')
+        effects=self.transition_effects(document,quote,fallback,goals)
         if unresolved:return {'source':source,'quote':quote,'from_tier':start,'to_tier':stop,'unresolved':True}
         first=fallback['tiers'][0]['conditions'];next_ids=fallback['tiers'][1]['conditions']
-        for retained in re.finditer(r'\bsame ([\w-]+)',tail,re.I):
-            field=retained[1].casefold()
+        for effect in effects:
+            if effect['effect']!='next' or not effect.get('retain'):continue
+            field=effect['retain'].casefold()
+            if field in {'item','offer','variant'}:continue
             ids=[identifier for identifier in first if (goals or self.goals or {}).get('tests',{}).get(identifier,{}).get('field','').casefold()==field]
             if not ids:return {'source':source,'quote':quote,'from_tier':start,'to_tier':stop,'unresolved':True}
             if any(identifier not in next_ids for identifier in ids):raise ContractError('fallback next tier omits source-retained field '+field)
-        return {'source':source,'quote':quote,'from_tier':start,'to_tier':stop}
+        return {'source':source,'quote':quote,'from_tier':start,'to_tier':stop,'effects':effects}
 
     def selected_loss_permits(self, fallback, line, selected):
         contract=self.selected_loss_contract(fallback)
@@ -2247,7 +2268,7 @@ class TransactionWorkflow:
             for field,value in row.get('attributes',{}).items():
                 if not isinstance(value,str) or not value.strip():continue
                 if not all(unit['text'].strip().casefold()==str(value).casefold() for unit in units):continue
-                if re.fullmatch(r'\s*(?:no|nope)\b[, .—–]+(?:(?:i|we) (?:need|require|want)(?: it)?(?: in| with)?\s+|(?:it|this|that) (?:has|needs) to be\s+|keep\s+)?'+re.escape(str(value))+r'(?: please)?[.!]?\s*',text,re.I):matches.append((field,value))
+                if re.fullmatch(r'\s*(?:no|nope)\b[, .—–]+(?:(?:i|we)(?: (?:need|require|want)|(?: would|[\'’]d) like)(?: it)?(?: in| with)?\s+|(?:it|this|that) (?:has|needs) to be\s+|keep\s+)?'+re.escape(str(value))+r'(?: please)?[.!]?\s*',text,re.I):matches.append((field,value))
         choices={(field,encoded(value)):(field,value) for field,value in matches}
         if len(choices)!=1:return False
         field,value=next(iter(choices.values()));item=next(iter(items))
@@ -2424,6 +2445,52 @@ class TransactionWorkflow:
             rows=[row for candidate,row in self.listings.items() if len(key)==2 and candidate[0]==key[0] and (key[1]=='*' or candidate[1]==key[1])]
             if rows and any(row.get('opened') and row.get('step',-1)>debt.get('step',self.step) for row in rows):self.pending.pop(source,None)
 
+    def fresh_event_receipt(self, event):
+        """An exact identified replay is not a new market mutation.
+
+        Changed payloads or new identities still invalidate. An unlabelled
+        repeated payload has no deduplication guarantee and stays conservative.
+        """
+        identity=event.get('event_id',event.get('id'))
+        if not isinstance(identity,(str,int)) or isinstance(identity,bool):return True
+        ledger=getattr(self,'receipt_effect_steps',None)
+        if ledger is None:self.receipt_effect_steps={};ledger=self.receipt_effect_steps
+        token=encoded((identity,event));first=ledger.setdefault(token,self.step)
+        return first==self.step
+
+    def event_owner(self, event):
+        """Resolve physical scope from the event, never from dispatch context.
+
+        A parent target invalidates its variants; it does not invent an exact
+        SKU. Conflicting identities and repeated/older revision receipts may
+        invalidate proof, but cannot supply a selected-loss fact.
+        """
+        target=event.get('target',event)
+        if not isinstance(target,dict):return None,None,False
+        identifiers=[target[key] for key in ('product_id','id') if key in target] if 'target' in event else [event['product_id']] if 'product_id' in event else []
+        if not identifiers or any(not isinstance(value,(str,int)) or isinstance(value,bool) for value in identifiers) or len({str(value) for value in identifiers})!=1:return None,None,False
+        identifier=identifiers[0]
+        sku=target.get('sku')
+        if 'target' in event:
+            # A nested physical target namespaces generic outer id/code as
+            # the event receipt. An explicit outer product_id/sku still has
+            # physical meaning and cannot contradict that target.
+            outer=event.get('product_id')
+            outer_sku=event.get('sku')
+            if outer is not None and (not isinstance(outer,(str,int)) or isinstance(outer,bool) or str(outer)!=str(identifier)) or outer_sku is not None and (not isinstance(outer_sku,(str,int)) or isinstance(outer_sku,bool) or sku is None or str(outer_sku)!=str(sku)):return None,None,False
+        if identifier is None:return None,None,False
+        if not isinstance(identifier,(str,int)) or isinstance(identifier,bool) or sku is not None and (not isinstance(sku,(str,int)) or isinstance(sku,bool)):return None,None,False
+        key=(str(identifier),str(sku) if sku is not None else None)
+        receipts=getattr(self,'event_receipts',None)
+        if receipts is None:self.event_receipts={};receipts=self.event_receipts
+        token=encoded(event);first=receipts.setdefault(('receipt',token),self.step)
+        revision=event.get('revision');fresh=first==self.step
+        if type(revision) is int:
+            earlier=receipts.get(('revision',key))
+            if earlier is not None and (revision<earlier[0] or revision==earlier[0] and earlier[1]!=self.step):fresh=False
+            if earlier is None or revision>earlier[0]:receipts['revision',key]=(revision,self.step)
+        return key[0],key[1],fresh
+
     def cart_result_offers(self, action, interface, data, source):
         """Use actually observed current row fields or retain an offer read debt.
 
@@ -2451,6 +2518,7 @@ class TransactionWorkflow:
             added=locate(data,read.get('added',['added'])) if effect=='cart_insert' else None
             if isinstance(added,dict):observed.append((added,True))
             dispatched={(line['id'],line.get('sku','')) for line in self.action_lines(action,interface)} if effect in {'cart_insert','cart_remove'} else set()
+            prices={}
             for actual,is_added in observed:
                 if not isinstance(actual,dict):continue
                 identifier=locate(actual,read.get('id'));sku=locate(actual,read.get('sku'),'')
@@ -2471,22 +2539,24 @@ class TransactionWorkflow:
                 price=scoped_number(locate(actual,price_path),str(currency or ''))
                 if stock is not None:listing['stock']=stock;listing['stock_step']=self.step
                 if price is not None and price>=0 and isinstance(currency,str) and currency:
+                    prices.setdefault(key,set()).add((price,currency))
                     listing['price']=price;listing['currency']=currency
                 if stock is not None and price is not None and price>=0 and currency:
                     listing['step']=self.step
+            for key,values in prices.items():
+                if len(values)>1:
+                    self.listings[key]['price']=None;self.listings[key]['step']=min(self.listings[key].get('step',-1),self.step-1)
+                    self.approved=None;self.offer_quotes.clear()
         event=data.get('market_event',data.get('event'))
-        if isinstance(event,dict) and any(field in event for field in ('new_price','in_stock_after')):
-            target=event.get('target',{})
-            identifier=target.get('product_id',target.get('id')) if isinstance(target,dict) else None
-            sku=target.get('sku') if isinstance(target,dict) else None
-            if 'target' not in event:
-                identifier=event.get('product_id',event.get('id',locate(action['args'],interface.get('slots',{}).get('id'))))
-                sku=event.get('sku',locate(action['args'],interface.get('slots',{}).get('sku')))
+        if isinstance(event,dict) and any(field in event for field in ('new_price','in_stock_after')) and self.fresh_event_receipt(event):
+            identifier,sku,fresh=self.event_owner(event)
             for key,listing in self.listings.items():
                 if identifier is not None and key[0]!=str(identifier) or sku is not None and key[1]!=str(sku):continue
-                self.cart_offer_floors[key]=self.step
                 exact=identifier is not None and (sku is not None or len([candidate for candidate in self.listings if candidate[0]==str(identifier)])==1)
-                if not exact:continue
+                # An unscoped event may follow the returned cart row. That
+                # same receipt cannot both create and discharge freshness.
+                self.cart_offer_floors[key]=self.step if exact and fresh else self.step+1
+                if not exact or not fresh:continue
                 stock=stock_amount(event.get('in_stock_after'));price=scoped_number(event.get('new_price'),str(event.get('currency','')))
                 if stock is not None:listing['stock']=stock;listing['stock_step']=self.step
                 if price is not None and price>=0 and event.get('currency'):
@@ -2767,7 +2837,7 @@ class TransactionWorkflow:
             interval=[text.index(quote)+offset for offset in possibilities[0]['range']]
             identifier=encoded((source,text,interval,amount,currency))
             equality=re.fullmatch(r'(?:equal to|exactly)\s+'+re.escape(amount)+r'\s+'+re.escape(currency),quote.strip())
-            approximate=re.fullmatch(r'(?i:around)\s+'+re.escape(amount)+r'\s+'+re.escape(currency),quote.strip())
+            approximate=re.fullmatch(r'(?i:around|about|roughly|approximately)\s+'+re.escape(amount)+r'\s+'+re.escape(currency),quote.strip())
             original=[{'amount':amount,'currency':currency,'exclusive':False,'minimum':minimum,'unresolved':False} for minimum in (False,True)] if equality else []
             if identifier in self.financial_unknown:
                 previous=self.financial_unknown[identifier]
@@ -2809,7 +2879,7 @@ class TransactionWorkflow:
         currency=self.goals.get('currency')
         source=str(self.goals.get('budget_source','query'));text=self.documents.get(source,{}).get('value')
         if not isinstance(currency,str) or not currency or not self.own(source) or not isinstance(text,str):return
-        for match in re.finditer(r'(?<!\w)(?i:around)\s+(\d+(?:\.\d+)?)\s+'+re.escape(currency)+r'(?!\w)',text):
+        for match in re.finditer(r'(?<!\w)(?i:around|about|roughly|approximately)\s+(\d+(?:\.\d+)?)\s+'+re.escape(currency)+r'(?!\w)',text):
             self.register_financial_unknown([{'source':source,'quote':match[0],'amount':match[1],'currency':currency}])
 
     def financial_rows(self, source, rules):
@@ -2856,13 +2926,21 @@ class TransactionWorkflow:
             except (ValueError,TypeError):return False
             data=relation;replacement=True
         answer=data.strip().rstrip('.!?').strip()
+        if ',' in answer:
+            body,_,suffix=answer.rpartition(',')
+            if transaction_act(suffix)=='context':answer=body.strip()
         literal=r'(?-i:'+re.escape(debt['currency'])+r')'
         number=r'(\d+(?:\.\d+)?)'
-        interval=re.fullmatch(r'(?:between|from)\s+'+number+r'(?:\s+'+literal+r')?\s+(?:and|to)\s+'+number+r'\s+'+literal,answer,re.I) or re.fullmatch(number+r'\s+to\s+'+number+r'\s+'+literal,answer,re.I)
+        interval=re.fullmatch(r'(?:(?:somewhere|anywhere)\s+)?(?:between|from)\s+'+number+r'(?:\s+'+literal+r')?\s+(?:and|to)\s+'+number+r'\s+'+literal,answer,re.I) or re.fullmatch(number+r'\s*(?:to|[-–—])\s*'+number+r'\s+'+literal,answer,re.I)
         if interval:data='at least '+interval[1]+' '+debt['currency']+' and at most '+interval[2]+' '+debt['currency']
         else:
-            cap=re.fullmatch(r'(?:anything\s+)?(up to\s+\d+(?:\.\d+)?\s+'+literal+r')(?:\s+is fine)?',answer,re.I)
+            cap=re.fullmatch(r'(?:(?:anything|i can go)\s+)?(up to\s+\d+(?:\.\d+)?\s+'+literal+r')(?:\s+is fine)?',answer,re.I)
+            maximum=re.fullmatch(r'max(?:imum)?\s+(\d+(?:\.\d+)?)\s+'+literal,answer,re.I)
+            request=re.fullmatch(r'keep (?:it|the total|my spending)\s+((?:strictly )?(?:under|below)|at most|at least|above|over)\s+(\d+(?:\.\d+)?)\s+'+literal,answer,re.I)
             if cap:data=cap[1]
+            elif maximum:data='at most '+maximum[1]+' '+debt['currency']
+            elif request:data=request[1]+' '+request[2]+' '+debt['currency']
+            else:data=answer
         rules=[]
         for part in re.split(r'[—–]|[;.!?](?!\d)|\s+and\s+',data):
             part=part.strip()
@@ -3173,17 +3251,13 @@ class TransactionWorkflow:
                 self.statement_ids.add(identity);self.documents[source+':shopper']={'role':'shopper','value':copy.deepcopy(shopper),'step':self.step,'parent':source,'path':result['shopper']}
                 self.pending[source+':shopper']={'kind':'delivered_revision','value':shopper}
         event=data.get('market_event',data.get('event')) if isinstance(data,dict) else None
-        if isinstance(event,dict) and event.get('kind',event.get('type')) in {'stockout','out_of_stock'}:
-            target=event.get('target',{})
-            identifier=target.get('product_id',target.get('id')) if isinstance(target,dict) else None
-            sku=target.get('sku') if isinstance(target,dict) else None
-            if 'target' not in event:
-                identifier=event.get('product_id',event.get('id',locate(action['args'],interface.get('slots',{}).get('id'))))
-                sku=event.get('sku',locate(action['args'],interface.get('slots',{}).get('sku')))
+        if isinstance(event,dict) and event.get('kind',event.get('type')) in {'stockout','out_of_stock'} and self.fresh_event_receipt(event):
+            identifier,sku,fresh=self.event_owner(event)
             for key,row in self.listings.items():
                 if identifier is not None and key[0]!=str(identifier) or sku is not None and key[1]!=str(sku):continue
-                self.cart_offer_floors[key]=self.step
-                if identifier is not None and (sku is not None or len([candidate for candidate in self.listings if candidate[0]==str(identifier)])==1):
+                exact=identifier is not None and (sku is not None or len([candidate for candidate in self.listings if candidate[0]==str(identifier)])==1)
+                self.cart_offer_floors[key]=self.step if exact and fresh else self.step+1
+                if fresh and exact:
                     row['stock']=stock_amount(event.get('in_stock_after',False))
             self.approved=None;self.offer_quotes.clear()
         if action.get('duty') and effect in {'discover','inspect','offer','cart_read'} and data is not None and not (isinstance(data,dict) and data.get('error')):

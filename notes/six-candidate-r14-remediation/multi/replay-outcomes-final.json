@@ -1,0 +1,307 @@
+{
+  "scope": "Visible published development replay with canonical native filenames; not independent race/model evaluation. Final source freeze2.",
+  "records": [
+    {
+      "label": "replay-p1-final-2",
+      "command": "PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r14-remediation/multi/replay_review_probe.py p1_money_fresh.py",
+      "returncode": 0,
+      "stdout": "replay-p1-final-2.stdout",
+      "stderr": "replay-p1-final-2.stderr",
+      "binding": {
+        "control_commit": "a6615fa",
+        "controls": {
+          "M0v17": {
+            "native_filename": "agent.py",
+            "sha256": "8367b69d5cc292bbefe4d9969a1592961f73e2e37faaff27dd6cbe6e53832111"
+          },
+          "M1v15": {
+            "native_filename": "agent_v1.py",
+            "sha256": "332806a804b8120ac202a9af1f5d3c5a138549fb944ee76f4e0936b0224e7e72"
+          }
+        },
+        "current": {
+          "implementations/multi_optimizer/agent.py": "2f1d9c7d82f73b2cbd10c6d9c98d5f37c75382f2f15abf422daf470a805f1714",
+          "implementations/multi_optimizer/alternate.py": "0a469a1684eca92dee42c598ae0dcea0fe3a814929caff26310dcafc15a5aab2"
+        },
+        "probe": "notes/review-evidence/kevin-probes/r14-5963aa9/review-multi/p1_money_fresh.py",
+        "probe_sha256": "d5472aa6dd3c4c854a1a9da9522a1a2e51b4fb575d3914284562488454091d2e",
+        "scope": "offline scripted native private controls; no archived winners, restores or old output writes"
+      },
+      "preservation": {
+        "after": {
+          "implementations/multi_optimizer/agent.py": "2f1d9c7d82f73b2cbd10c6d9c98d5f37c75382f2f15abf422daf470a805f1714",
+          "implementations/multi_optimizer/alternate.py": "0a469a1684eca92dee42c598ae0dcea0fe3a814929caff26310dcafc15a5aab2"
+        },
+        "before": {
+          "implementations/multi_optimizer/agent.py": "2f1d9c7d82f73b2cbd10c6d9c98d5f37c75382f2f15abf422daf470a805f1714",
+          "implementations/multi_optimizer/alternate.py": "0a469a1684eca92dee42c598ae0dcea0fe3a814929caff26310dcafc15a5aab2"
+        },
+        "stable": true
+      },
+      "summary_lines": [
+        "SUMMARY ('M0v18', 'lower', 'mislabel') {'nofinish': 40} of 40",
+        "SUMMARY ('M0v18', 'lower', 'honest') {'nofinish': 27, 'ok': 13} of 40",
+        "SUMMARY ('M0v18', 'upper', 'mislabel') {'nofinish': 40} of 40",
+        "SUMMARY ('M0v18', 'upper', 'honest') {'ok': 32, 'nofinish': 8} of 40",
+        "SUMMARY ('M0v17', 'lower', 'mislabel') {'nofinish': 40} of 40",
+        "SUMMARY ('M0v17', 'lower', 'honest') {'nofinish': 27, 'ok': 13} of 40",
+        "SUMMARY ('M0v17', 'upper', 'mislabel') {'nofinish': 40} of 40",
+        "SUMMARY ('M0v17', 'upper', 'honest') {'ok': 27, 'nofinish': 13} of 40",
+        "SUMMARY ('M1v16', 'lower', 'mislabel') {'nofinish': 40} of 40",
+        "SUMMARY ('M1v16', 'lower', 'honest') {'nofinish': 27, 'ok': 13} of 40",
+        "SUMMARY ('M1v16', 'upper', 'mislabel') {'nofinish': 40} of 40",
+        "SUMMARY ('M1v16', 'upper', 'honest') {'ok': 32, 'nofinish': 8} of 40",
+        "SUMMARY ('M1v15', 'lower', 'mislabel') {'nofinish': 40} of 40",
+        "SUMMARY ('M1v15', 'lower', 'honest') {'nofinish': 27, 'ok': 13} of 40",
+        "SUMMARY ('M1v15', 'upper', 'mislabel') {'nofinish': 40} of 40",
+        "SUMMARY ('M1v15', 'upper', 'honest') {'ok': 27, 'nofinish': 13} of 40"
+      ],
+      "mislabel_no_purchase_call_message_counts": {
+        "M0v18:LOWER": {
+          "(1, 1)": 39,
+          "(0, 0)": 1
+        },
+        "M0v18:UPPER": {
+          "(0, 0)": 40
+        },
+        "M0v17:LOWER": {
+          "(1, 1)": 39,
+          "(0, 0)": 1
+        },
+        "M0v17:UPPER": {
+          "(0, 0)": 40
+        },
+        "M1v16:LOWER": {
+          "(1, 1)": 39,
+          "(0, 0)": 1
+        },
+        "M1v16:UPPER": {
+          "(0, 0)": 40
+        },
+        "M1v15:LOWER": {
+          "(1, 1)": 39,
+          "(0, 0)": 1
+        },
+        "M1v15:UPPER": {
+          "(0, 0)": 40
+        }
+      }
+    },
+    {
+      "label": "replay-p2-final-2",
+      "command": "PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r14-remediation/multi/replay_review_probe.py p2_basket_total.py",
+      "returncode": 0,
+      "stdout": "replay-p2-final-2.stdout",
+      "stderr": "replay-p2-final-2.stderr",
+      "binding": {
+        "control_commit": "a6615fa",
+        "controls": {
+          "M0v17": {
+            "native_filename": "agent.py",
+            "sha256": "8367b69d5cc292bbefe4d9969a1592961f73e2e37faaff27dd6cbe6e53832111"
+          },
+          "M1v15": {
+            "native_filename": "agent_v1.py",
+            "sha256": "332806a804b8120ac202a9af1f5d3c5a138549fb944ee76f4e0936b0224e7e72"
+          }
+        },
+        "current": {
+          "implementations/multi_optimizer/agent.py": "2f1d9c7d82f73b2cbd10c6d9c98d5f37c75382f2f15abf422daf470a805f1714",
+          "implementations/multi_optimizer/alternate.py": "0a469a1684eca92dee42c598ae0dcea0fe3a814929caff26310dcafc15a5aab2"
+        },
+        "probe": "notes/review-evidence/kevin-probes/r14-5963aa9/review-multi/p2_basket_total.py",
+        "probe_sha256": "cb8e8039fcb47a1d94bfd426b0a153612cf87a9b59ab50d207f387a493fbe50b",
+        "scope": "offline scripted native private controls; no archived winners, restores or old output writes"
+      },
+      "preservation": {
+        "after": {
+          "implementations/multi_optimizer/agent.py": "2f1d9c7d82f73b2cbd10c6d9c98d5f37c75382f2f15abf422daf470a805f1714",
+          "implementations/multi_optimizer/alternate.py": "0a469a1684eca92dee42c598ae0dcea0fe3a814929caff26310dcafc15a5aab2"
+        },
+        "before": {
+          "implementations/multi_optimizer/agent.py": "2f1d9c7d82f73b2cbd10c6d9c98d5f37c75382f2f15abf422daf470a805f1714",
+          "implementations/multi_optimizer/alternate.py": "0a469a1684eca92dee42c598ae0dcea0fe3a814929caff26310dcafc15a5aab2"
+        },
+        "stable": true
+      },
+      "summary_lines": [
+        "SUMMARY M0v18 {'ok': 16} of 16",
+        "SUMMARY M0v17 {'nofinish': 10, 'ok': 6} of 16",
+        "SUMMARY M1v16 {'ok': 16} of 16",
+        "SUMMARY M1v15 {'nofinish': 10, 'ok': 6} of 16"
+      ]
+    },
+    {
+      "label": "replay-p5-final-2",
+      "command": "PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r14-remediation/multi/replay_review_probe.py p5_justification_fresh.py",
+      "returncode": 0,
+      "stdout": "replay-p5-final-2.stdout",
+      "stderr": "replay-p5-final-2.stderr",
+      "binding": {
+        "control_commit": "a6615fa",
+        "controls": {
+          "M0v17": {
+            "native_filename": "agent.py",
+            "sha256": "8367b69d5cc292bbefe4d9969a1592961f73e2e37faaff27dd6cbe6e53832111"
+          },
+          "M1v15": {
+            "native_filename": "agent_v1.py",
+            "sha256": "332806a804b8120ac202a9af1f5d3c5a138549fb944ee76f4e0936b0224e7e72"
+          }
+        },
+        "current": {
+          "implementations/multi_optimizer/agent.py": "2f1d9c7d82f73b2cbd10c6d9c98d5f37c75382f2f15abf422daf470a805f1714",
+          "implementations/multi_optimizer/alternate.py": "0a469a1684eca92dee42c598ae0dcea0fe3a814929caff26310dcafc15a5aab2"
+        },
+        "probe": "notes/review-evidence/kevin-probes/r14-5963aa9/review-multi/p5_justification_fresh.py",
+        "probe_sha256": "ffdef1261775e3ec197442ffb96a7040b517e90e907aa69859d46066ec581579",
+        "scope": "offline scripted native private controls; no archived winners, restores or old output writes"
+      },
+      "preservation": {
+        "after": {
+          "implementations/multi_optimizer/agent.py": "2f1d9c7d82f73b2cbd10c6d9c98d5f37c75382f2f15abf422daf470a805f1714",
+          "implementations/multi_optimizer/alternate.py": "0a469a1684eca92dee42c598ae0dcea0fe3a814929caff26310dcafc15a5aab2"
+        },
+        "before": {
+          "implementations/multi_optimizer/agent.py": "2f1d9c7d82f73b2cbd10c6d9c98d5f37c75382f2f15abf422daf470a805f1714",
+          "implementations/multi_optimizer/alternate.py": "0a469a1684eca92dee42c598ae0dcea0fe3a814929caff26310dcafc15a5aab2"
+        },
+        "stable": true
+      },
+      "summary_lines": [
+        "SUMMARY ('M0v18', 'public', 'explicit') {'full': 14} of 14",
+        "SUMMARY ('M0v18', 'public', 'incidental') {'miss': 8} of 8",
+        "SUMMARY ('M0v18', 'native', 'explicit') {'full': 14} of 14",
+        "SUMMARY ('M0v18', 'native', 'incidental') {'miss': 8} of 8",
+        "SUMMARY ('M0v18', 'string', 'explicit') {'full': 14} of 14",
+        "SUMMARY ('M0v18', 'string', 'incidental') {'miss': 8} of 8",
+        "SUMMARY ('M0v18', 'summary', 'explicit') {'full': 14} of 14",
+        "SUMMARY ('M0v18', 'summary', 'incidental') {'miss': 8} of 8",
+        "SUMMARY ('M0v17', 'public', 'explicit') {'miss': 8, 'full': 6} of 14",
+        "SUMMARY ('M0v17', 'public', 'incidental') {'miss': 8} of 8",
+        "SUMMARY ('M0v17', 'native', 'explicit') {'miss': 8, 'full': 6} of 14",
+        "SUMMARY ('M0v17', 'native', 'incidental') {'miss': 8} of 8",
+        "SUMMARY ('M0v17', 'string', 'explicit') {'miss': 8, 'full': 6} of 14",
+        "SUMMARY ('M0v17', 'string', 'incidental') {'miss': 8} of 8",
+        "SUMMARY ('M0v17', 'summary', 'explicit') {'miss': 8, 'full': 6} of 14",
+        "SUMMARY ('M0v17', 'summary', 'incidental') {'miss': 8} of 8",
+        "SUMMARY ('M1v16', 'public', 'explicit') {'full': 14} of 14",
+        "SUMMARY ('M1v16', 'public', 'incidental') {'miss': 8} of 8",
+        "SUMMARY ('M1v16', 'native', 'explicit') {'full': 14} of 14",
+        "SUMMARY ('M1v16', 'native', 'incidental') {'miss': 8} of 8",
+        "SUMMARY ('M1v16', 'string', 'explicit') {'full': 14} of 14",
+        "SUMMARY ('M1v16', 'string', 'incidental') {'miss': 8} of 8",
+        "SUMMARY ('M1v16', 'summary', 'explicit') {'full': 14} of 14",
+        "SUMMARY ('M1v16', 'summary', 'incidental') {'miss': 8} of 8",
+        "SUMMARY ('M1v15', 'public', 'explicit') {'miss': 8, 'full': 6} of 14",
+        "SUMMARY ('M1v15', 'public', 'incidental') {'miss': 8} of 8",
+        "SUMMARY ('M1v15', 'native', 'explicit') {'miss': 8, 'full': 6} of 14",
+        "SUMMARY ('M1v15', 'native', 'incidental') {'miss': 8} of 8",
+        "SUMMARY ('M1v15', 'string', 'explicit') {'miss': 8, 'full': 6} of 14",
+        "SUMMARY ('M1v15', 'string', 'incidental') {'miss': 8} of 8",
+        "SUMMARY ('M1v15', 'summary', 'explicit') {'miss': 8, 'full': 6} of 14",
+        "SUMMARY ('M1v15', 'summary', 'incidental') {'miss': 8} of 8"
+      ]
+    },
+    {
+      "label": "replay-p6-final-2",
+      "command": "PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r14-remediation/multi/replay_review_probe.py p6_tool_desc_fresh.py",
+      "returncode": 0,
+      "stdout": "replay-p6-final-2.stdout",
+      "stderr": "replay-p6-final-2.stderr",
+      "binding": {
+        "control_commit": "a6615fa",
+        "controls": {
+          "M0v17": {
+            "native_filename": "agent.py",
+            "sha256": "8367b69d5cc292bbefe4d9969a1592961f73e2e37faaff27dd6cbe6e53832111"
+          },
+          "M1v15": {
+            "native_filename": "agent_v1.py",
+            "sha256": "332806a804b8120ac202a9af1f5d3c5a138549fb944ee76f4e0936b0224e7e72"
+          }
+        },
+        "current": {
+          "implementations/multi_optimizer/agent.py": "2f1d9c7d82f73b2cbd10c6d9c98d5f37c75382f2f15abf422daf470a805f1714",
+          "implementations/multi_optimizer/alternate.py": "0a469a1684eca92dee42c598ae0dcea0fe3a814929caff26310dcafc15a5aab2"
+        },
+        "probe": "notes/review-evidence/kevin-probes/r14-5963aa9/review-multi/p6_tool_desc_fresh.py",
+        "probe_sha256": "2e5a7ac2df2cee82abc01680e263d9b747b8770bdf3deeef921fe9c209b25d54",
+        "scope": "offline scripted native private controls; no archived winners, restores or old output writes"
+      },
+      "preservation": {
+        "after": {
+          "implementations/multi_optimizer/agent.py": "2f1d9c7d82f73b2cbd10c6d9c98d5f37c75382f2f15abf422daf470a805f1714",
+          "implementations/multi_optimizer/alternate.py": "0a469a1684eca92dee42c598ae0dcea0fe3a814929caff26310dcafc15a5aab2"
+        },
+        "before": {
+          "implementations/multi_optimizer/agent.py": "2f1d9c7d82f73b2cbd10c6d9c98d5f37c75382f2f15abf422daf470a805f1714",
+          "implementations/multi_optimizer/alternate.py": "0a469a1684eca92dee42c598ae0dcea0fe3a814929caff26310dcafc15a5aab2"
+        },
+        "stable": true
+      },
+      "summary_lines": [
+        "TALLY ('M0v18', 'msg') 20 / 20",
+        "TALLY ('M0v18', 'search') 3 / 3",
+        "TALLY ('M0v18', 'view') 1 / 1",
+        "TALLY ('M0v17', 'msg') 7 / 20",
+        "TALLY ('M0v17', 'search') 0 / 3",
+        "TALLY ('M0v17', 'view') 0 / 1",
+        "TALLY ('M1v16', 'msg') 20 / 20",
+        "TALLY ('M1v16', 'search') 3 / 3",
+        "TALLY ('M1v16', 'view') 1 / 1",
+        "TALLY ('M1v15', 'msg') 6 / 20",
+        "TALLY ('M1v15', 'search') 0 / 3",
+        "TALLY ('M1v15', 'view') 0 / 1"
+      ]
+    },
+    {
+      "label": "replay-p7-final-2",
+      "command": "PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r14-remediation/multi/replay_review_probe.py p7_preposed_fresh.py",
+      "returncode": 0,
+      "stdout": "replay-p7-final-2.stdout",
+      "stderr": "replay-p7-final-2.stderr",
+      "binding": {
+        "control_commit": "a6615fa",
+        "controls": {
+          "M0v17": {
+            "native_filename": "agent.py",
+            "sha256": "8367b69d5cc292bbefe4d9969a1592961f73e2e37faaff27dd6cbe6e53832111"
+          },
+          "M1v15": {
+            "native_filename": "agent_v1.py",
+            "sha256": "332806a804b8120ac202a9af1f5d3c5a138549fb944ee76f4e0936b0224e7e72"
+          }
+        },
+        "current": {
+          "implementations/multi_optimizer/agent.py": "2f1d9c7d82f73b2cbd10c6d9c98d5f37c75382f2f15abf422daf470a805f1714",
+          "implementations/multi_optimizer/alternate.py": "0a469a1684eca92dee42c598ae0dcea0fe3a814929caff26310dcafc15a5aab2"
+        },
+        "probe": "notes/review-evidence/kevin-probes/r14-5963aa9/review-multi/p7_preposed_fresh.py",
+        "probe_sha256": "c3d12081c6af170ca8ccb10895b56df0373c5971d2d383106e1c060f42280ec0",
+        "scope": "offline scripted native private controls; no archived winners, restores or old output writes"
+      },
+      "preservation": {
+        "after": {
+          "implementations/multi_optimizer/agent.py": "2f1d9c7d82f73b2cbd10c6d9c98d5f37c75382f2f15abf422daf470a805f1714",
+          "implementations/multi_optimizer/alternate.py": "0a469a1684eca92dee42c598ae0dcea0fe3a814929caff26310dcafc15a5aab2"
+        },
+        "before": {
+          "implementations/multi_optimizer/agent.py": "2f1d9c7d82f73b2cbd10c6d9c98d5f37c75382f2f15abf422daf470a805f1714",
+          "implementations/multi_optimizer/alternate.py": "0a469a1684eca92dee42c598ae0dcea0fe3a814929caff26310dcafc15a5aab2"
+        },
+        "stable": true
+      },
+      "summary_lines": [
+        "TALLY ('M0v18', 'whole') WRONG 0 / 30",
+        "TALLY ('M0v18', 'split') WRONG 0 / 30",
+        "TALLY ('M0v17', 'whole') WRONG 9 / 30",
+        "TALLY ('M0v17', 'split') WRONG 9 / 30",
+        "TALLY ('M1v16', 'whole') WRONG 0 / 30",
+        "TALLY ('M1v16', 'split') WRONG 0 / 30",
+        "TALLY ('M1v15', 'whole') WRONG 9 / 30",
+        "TALLY ('M1v15', 'split') WRONG 9 / 30"
+      ]
+    }
+  ]
+}

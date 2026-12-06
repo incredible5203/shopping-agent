@@ -1,0 +1,27 @@
+{
+  "scope": "Own final local source gate; overlapping prior gates retained separately; coordinator source/artifact gate pending.",
+  "command": "PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python -m pytest -q --tb=short tests/test_six_candidate_r14_multi_acceptance.py tests/test_six_candidate_r14_multi_boundaries.py tests/test_multi_specialization_policy.py tests/test_specialist_candidate_parity.py -k 'not single_precision'",
+  "returncode": 0,
+  "stdout": "final-focus-2.stdout",
+  "stderr": "final-focus-2.stderr",
+  "result": "501 passed, 210 deselected in 46.32s",
+  "new_multi_cases": 266,
+  "deselection_scope": "210 SINGLE parity cases only",
+  "before": {
+    "implementations/multi_optimizer/agent.py": "2f1d9c7d82f73b2cbd10c6d9c98d5f37c75382f2f15abf422daf470a805f1714",
+    "implementations/multi_optimizer/alternate.py": "0a469a1684eca92dee42c598ae0dcea0fe3a814929caff26310dcafc15a5aab2"
+  },
+  "after": {
+    "implementations/multi_optimizer/agent.py": "2f1d9c7d82f73b2cbd10c6d9c98d5f37c75382f2f15abf422daf470a805f1714",
+    "implementations/multi_optimizer/alternate.py": "0a469a1684eca92dee42c598ae0dcea0fe3a814929caff26310dcafc15a5aab2"
+  },
+  "bound_owned_python": "frozen-python-2.json",
+  "comparison": "PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r14-remediation/multi/compare_delivery.py",
+  "raw_failures_preserved": [
+    "acceptance-before.stdout",
+    "acceptance-before-2.stdout",
+    "family-source-1.stdout",
+    "affected-source-1.stdout",
+    "refreeze-focus-1.stdout"
+  ]
+}

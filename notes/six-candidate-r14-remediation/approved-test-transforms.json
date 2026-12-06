@@ -1,0 +1,20 @@
+{
+  "starting_commit": "a6615faeb0064ff777da0ff440d153a0c362e417",
+  "scope": "Routine identity advance and independently adjudicated two-case mandatory-event-proof resource migration only; all original fixtures, behavioral assertions and frozen acceptance files remain protected.",
+  "transforms": [
+    {
+      "path": "tests/test_mixed_alternate_contracts.py",
+      "function": "test_alternate_has_distinct_workflow_identity_and_no_engine_imports",
+      "old": "assert alternate.IMPLEMENTATION_ID=='mixed_adaptive.transaction_workflow.v15'",
+      "new": "assert alternate.IMPLEMENTATION_ID=='mixed_adaptive.transaction_workflow.v16'",
+      "reason": "Advance the current workflow identity with the authorized R14 implementation; retain architecture exclusions, strict size and all behavioral tests."
+    },
+    {
+      "path": "tests/test_mixed_specialization_policy.py",
+      "function": "test_x1_real_entrypoint_native_progress_saves_redundant_read_and_preserves_recovery",
+      "old": "    assert len(candidate.calls)+1==len(common.calls)",
+      "new": "    if mode=='cart_stockout':\n        # Unowned receipt metadata requires actual post-add selected proof.\n        added=next(i for i,row in enumerate(candidate.calls) if row['name']=='AddToCart' and row['args']['id']=='a')\n        removed=next(i for i,row in enumerate(candidate.calls) if row['name']=='RemoveFromCart' and row['args']['id']=='a')\n        assert candidate.calls[added+1:removed]==[{'name':'ReadItem','args':{'id':'a'}}]\n        assert len(candidate.calls)==len(common.calls)\n        assert sum(row['name']=='ReadItem' and row['args']=={'id':'b'} for row in candidate.calls)+1==sum(row['name']=='ReadItem' and row['args']=={'id':'b'} for row in common.calls)\n    else:\n        assert len(candidate.calls)+1==len(common.calls)",
+      "reason": "Exactly two cart_stockout/order cases now require a post-add scoped ReadItem(a) before selected loss/removal; generic event.id is not a physical target guarantee. Preserve actual bought item, native verified_commit, model-call count, saved duplicate b-read and all other eight one-call saving cases. Independent30-row immutable-control ruling retained."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "fixture_path": "tests/test_six_candidate_r14_single_acceptance.py",
+  "fixture_sha256": "e24fc7583177d0cd33940dd0e46f2157fb9ad5c4eeb3e7b65f51a23648760a3b",
+  "result": "34 passed / 34 failed; 68 nodes; returncode1",
+  "stdout": "acceptance-before.stdout",
+  "xml": "acceptance-before.xml",
+  "qualification": "Pre-freeze development. One partial-cart negative had an overbroad premise: selecting all actual lines can satisfy the cart when it contains only one selected line. Replaced with an explicit unfulfilled delivery-slot precondition before fixture freeze. All original raw output retained.",
+  "code_hashes": {
+    "implementations/single_precision/agent.py": {
+      "sha256": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+      "bytes": 373193
+    },
+    "implementations/single_precision/alternate.py": {
+      "sha256": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+      "bytes": 304173
+    }
+  }
+}

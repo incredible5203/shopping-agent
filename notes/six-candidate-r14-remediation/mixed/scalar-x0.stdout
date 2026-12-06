@@ -1,0 +1,8 @@
+no schema, {"reply"}                                           v16  -> BUY h1-r steps=7 msgs=1
+no schema, {"reply"}                                           new  -> BUY h1-r steps=7 msgs=1
+no schema, plain string                                        v16  -> BUY h1-r steps=7 msgs=1
+no schema, plain string                                        new  -> BUY h1-r steps=7 msgs=1
+schema {type:string}, plain string                             v16  -> UNFINISHED steps=6 msgs=2
+schema {type:string}, plain string                             new  -> BUY h1-r steps=7 msgs=1
+schema {type:object, properties:{reply:string}}, {"reply"}     v16  -> BUY h1-r steps=7 msgs=1
+schema {type:object, properties:{reply:string}}, {"reply"}     new  -> BUY h1-r steps=7 msgs=1

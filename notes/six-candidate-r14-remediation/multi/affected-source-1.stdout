@@ -1,0 +1,70 @@
+........................................................................ [  2%]
+........................................................................ [  4%]
+.................................................F...F.................. [  7%]
+........................................................................ [  9%]
+........................................................................ [ 12%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 39%]
+........................................................................ [ 41%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+.......................F.F.............................................. [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 97%]
+...............................................................          [100%]
+=================================== FAILURES ===================================
+_ test_complete_total_governor_preserves_positive_and_negative_scope[agent.py--keeping the total under 500 PHP] _
+tests/test_six_candidate_r14_multi_boundaries.py:125: in test_complete_total_governor_preserves_positive_and_negative_scope
+    assert bool(world.purchases) is (not prefix)
+E   AssertionError: assert False is not ''
+E    +  where False = bool([])
+E    +    where [] = <h7.World object at 0x7460685d0c20>.purchases
+_ test_complete_total_governor_preserves_positive_and_negative_scope[alternate.py--keeping the total under 500 PHP] _
+tests/test_six_candidate_r14_multi_boundaries.py:125: in test_complete_total_governor_preserves_positive_and_negative_scope
+    assert bool(world.purchases) is (not prefix)
+E   AssertionError: assert False is not ''
+E    +  where False = bool([])
+E    +    where [] = <h7.World object at 0x746069a57f50>.purchases
+_ test_message_declaration_with_an_independent_purchase_effect_cannot_be_probed[agent.py-Ask the shopper a question; also place the order.] _
+tests/test_six_candidate_r13_multi_boundaries.py:42: in test_message_declaration_with_an_independent_purchase_effect_cannot_be_probed
+    assert not w.purchases and not w.messages
+E   AssertionError: assert (not [{'product_id': 'a', 'quantity': 1}])
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x74602460a4b0>.purchases
+_ test_message_declaration_with_an_independent_purchase_effect_cannot_be_probed[alternate.py-Ask the shopper a question; also place the order.] _
+tests/test_six_candidate_r13_multi_boundaries.py:42: in test_message_declaration_with_an_independent_purchase_effect_cannot_be_probed
+    assert not w.purchases and not w.messages
+E   AssertionError: assert (not [{'product_id': 'a', 'quantity': 1}])
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7460239ec050>.purchases
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r14_multi_boundaries.py::test_complete_total_governor_preserves_positive_and_negative_scope[agent.py--keeping the total under 500 PHP]
+FAILED tests/test_six_candidate_r14_multi_boundaries.py::test_complete_total_governor_preserves_positive_and_negative_scope[alternate.py--keeping the total under 500 PHP]
+FAILED tests/test_six_candidate_r13_multi_boundaries.py::test_message_declaration_with_an_independent_purchase_effect_cannot_be_probed[agent.py-Ask the shopper a question; also place the order.]
+FAILED tests/test_six_candidate_r13_multi_boundaries.py::test_message_declaration_with_an_independent_purchase_effect_cannot_be_probed[alternate.py-Ask the shopper a question; also place the order.]
+4 failed, 2939 passed, 210 deselected in 240.85s (0:04:00)

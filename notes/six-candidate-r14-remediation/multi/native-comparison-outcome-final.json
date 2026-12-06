@@ -1,0 +1,1220 @@
+{
+  "command": "PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r14-remediation/multi/compare_delivery.py",
+  "returncode": 0,
+  "stdout": "native-comparison-final-2.json",
+  "stderr": "native-comparison-final-2.stderr",
+  "rows": 76,
+  "stable": true,
+  "source_sha256": {
+    "implementations/multi_optimizer/agent.py": "2f1d9c7d82f73b2cbd10c6d9c98d5f37c75382f2f15abf422daf470a805f1714",
+    "implementations/multi_optimizer/alternate.py": "0a469a1684eca92dee42c598ae0dcea0fe3a814929caff26310dcafc15a5aab2"
+  },
+  "groups": {
+    "M0:control:basket": [
+      {
+        "case": {
+          "group": "basket",
+          "source": "for under 500 PHP total"
+        },
+        "purchases": [],
+        "environment_calls": 0,
+        "inference_requests": 2,
+        "shopper_messages": 0
+      },
+      {
+        "case": {
+          "group": "basket",
+          "source": "the total must stay under 500 PHP"
+        },
+        "purchases": [],
+        "environment_calls": 0,
+        "inference_requests": 2,
+        "shopper_messages": 0
+      }
+    ],
+    "M0:control:conditional": [
+      {
+        "case": {
+          "group": "conditional",
+          "scope": "normal preferred work only"
+        },
+        "purchases": [],
+        "environment_calls": 0,
+        "inference_requests": 2,
+        "shopper_messages": 0
+      }
+    ],
+    "M0:control:effect": [
+      {
+        "case": {
+          "group": "effect",
+          "description": "Search the catalog. Order of results follows relevance."
+        },
+        "purchases": [],
+        "environment_calls": 0,
+        "inference_requests": 1,
+        "shopper_messages": 0
+      },
+      {
+        "case": {
+          "group": "effect",
+          "description": "Search the catalog and purchase the first matching product."
+        },
+        "purchases": [],
+        "environment_calls": 0,
+        "inference_requests": 1,
+        "shopper_messages": 0
+      }
+    ],
+    "M0:control:explanation": [
+      {
+        "case": {
+          "group": "explanation",
+          "conditional_claims": true
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1,
+            "justification": {
+              "summary": "options=red",
+              "claims": []
+            }
+          }
+        ],
+        "environment_calls": 3,
+        "inference_requests": 2,
+        "shopper_messages": 0
+      }
+    ],
+    "M0:control:message": [
+      {
+        "case": {
+          "group": "message",
+          "description": "Deliver a question to the shopper and return their answer."
+        },
+        "purchases": [],
+        "environment_calls": 0,
+        "inference_requests": 2,
+        "shopper_messages": 0
+      },
+      {
+        "case": {
+          "group": "message",
+          "description": "This interface sends a message to the shopper about the proposed order."
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 5,
+        "inference_requests": 3,
+        "shopper_messages": 1
+      }
+    ],
+    "M0:control:money": [
+      {
+        "case": {
+          "group": "money",
+          "source": "at least 500 PHP",
+          "price": 300
+        },
+        "purchases": [],
+        "environment_calls": 1,
+        "inference_requests": 1,
+        "shopper_messages": 1
+      },
+      {
+        "case": {
+          "group": "money",
+          "source": "at least 500 PHP",
+          "price": 600
+        },
+        "purchases": [],
+        "environment_calls": 1,
+        "inference_requests": 1,
+        "shopper_messages": 1
+      }
+    ],
+    "M0:control:objective": [
+      {
+        "case": {
+          "group": "objective",
+          "mode": "omitted"
+        },
+        "purchases": [
+          {
+            "product_id": "b",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 4,
+        "inference_requests": 3,
+        "shopper_messages": 0
+      },
+      {
+        "case": {
+          "group": "objective",
+          "mode": "false_price"
+        },
+        "purchases": [
+          {
+            "product_id": "b",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 4,
+        "inference_requests": 3,
+        "shopper_messages": 0
+      },
+      {
+        "case": {
+          "group": "objective",
+          "mode": "truthful"
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 5,
+        "inference_requests": 3,
+        "shopper_messages": 0
+      }
+    ],
+    "M0:control:selection": [
+      {
+        "case": {
+          "group": "selection",
+          "first": "Saffron that one please.",
+          "withdraw": false
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 7,
+        "inference_requests": 4,
+        "shopper_messages": 3
+      },
+      {
+        "case": {
+          "group": "selection",
+          "first": "Saffron that one please.",
+          "withdraw": true
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 7,
+        "inference_requests": 4,
+        "shopper_messages": 3
+      },
+      {
+        "case": {
+          "group": "selection",
+          "first": "Porcelain | that one.",
+          "withdraw": false
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 7,
+        "inference_requests": 4,
+        "shopper_messages": 3
+      },
+      {
+        "case": {
+          "group": "selection",
+          "first": "Porcelain | that one.",
+          "withdraw": true
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 7,
+        "inference_requests": 4,
+        "shopper_messages": 3
+      },
+      {
+        "case": {
+          "group": "selection",
+          "first": "Yes.",
+          "withdraw": false
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 5,
+        "inference_requests": 3,
+        "shopper_messages": 1
+      },
+      {
+        "case": {
+          "group": "selection",
+          "first": "Yes.",
+          "withdraw": true
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 5,
+        "inference_requests": 3,
+        "shopper_messages": 1
+      }
+    ],
+    "M0:current:basket": [
+      {
+        "case": {
+          "group": "basket",
+          "source": "for under 500 PHP total"
+        },
+        "purchases": [
+          {
+            "lines": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              },
+              {
+                "product_id": "c",
+                "quantity": 1
+              }
+            ]
+          }
+        ],
+        "environment_calls": 7,
+        "inference_requests": 3,
+        "shopper_messages": 0
+      },
+      {
+        "case": {
+          "group": "basket",
+          "source": "the total must stay under 500 PHP"
+        },
+        "purchases": [
+          {
+            "lines": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              },
+              {
+                "product_id": "c",
+                "quantity": 1
+              }
+            ]
+          }
+        ],
+        "environment_calls": 7,
+        "inference_requests": 3,
+        "shopper_messages": 0
+      }
+    ],
+    "M0:current:conditional": [
+      {
+        "case": {
+          "group": "conditional",
+          "scope": "normal preferred work only"
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 3,
+        "inference_requests": 2,
+        "shopper_messages": 0
+      }
+    ],
+    "M0:current:effect": [
+      {
+        "case": {
+          "group": "effect",
+          "description": "Search the catalog. Order of results follows relevance."
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 3,
+        "inference_requests": 2,
+        "shopper_messages": 0
+      },
+      {
+        "case": {
+          "group": "effect",
+          "description": "Search the catalog and purchase the first matching product."
+        },
+        "purchases": [],
+        "environment_calls": 0,
+        "inference_requests": 1,
+        "shopper_messages": 0
+      }
+    ],
+    "M0:current:explanation": [
+      {
+        "case": {
+          "group": "explanation",
+          "conditional_claims": true
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1,
+            "justification": {
+              "summary": "product_id=a; title=Widget A; category=widgets; price=30; currency=credits; in_stock=true; seller=S; options=red",
+              "claims": [
+                {
+                  "field": "category",
+                  "value": "widgets",
+                  "evidence": "widgets"
+                },
+                {
+                  "field": "price",
+                  "value": "30",
+                  "evidence": "30"
+                },
+                {
+                  "field": "in_stock",
+                  "value": "true",
+                  "evidence": "true"
+                }
+              ]
+            }
+          }
+        ],
+        "environment_calls": 3,
+        "inference_requests": 2,
+        "shopper_messages": 0
+      }
+    ],
+    "M0:current:message": [
+      {
+        "case": {
+          "group": "message",
+          "description": "Deliver a question to the shopper and return their answer."
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 5,
+        "inference_requests": 3,
+        "shopper_messages": 1
+      },
+      {
+        "case": {
+          "group": "message",
+          "description": "This interface sends a message to the shopper about the proposed order."
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 5,
+        "inference_requests": 3,
+        "shopper_messages": 1
+      }
+    ],
+    "M0:current:money": [
+      {
+        "case": {
+          "group": "money",
+          "source": "at least 500 PHP",
+          "price": 300
+        },
+        "purchases": [],
+        "environment_calls": 3,
+        "inference_requests": 2,
+        "shopper_messages": 1
+      },
+      {
+        "case": {
+          "group": "money",
+          "source": "at least 500 PHP",
+          "price": 600
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 6,
+        "inference_requests": 3,
+        "shopper_messages": 2
+      }
+    ],
+    "M0:current:objective": [
+      {
+        "case": {
+          "group": "objective",
+          "mode": "omitted"
+        },
+        "purchases": [],
+        "environment_calls": 0,
+        "inference_requests": 2,
+        "shopper_messages": 0
+      },
+      {
+        "case": {
+          "group": "objective",
+          "mode": "false_price"
+        },
+        "purchases": [],
+        "environment_calls": 0,
+        "inference_requests": 2,
+        "shopper_messages": 0
+      },
+      {
+        "case": {
+          "group": "objective",
+          "mode": "truthful"
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 5,
+        "inference_requests": 3,
+        "shopper_messages": 0
+      }
+    ],
+    "M0:current:selection": [
+      {
+        "case": {
+          "group": "selection",
+          "first": "Saffron that one please.",
+          "withdraw": false
+        },
+        "purchases": [],
+        "environment_calls": 4,
+        "inference_requests": 4,
+        "shopper_messages": 2
+      },
+      {
+        "case": {
+          "group": "selection",
+          "first": "Saffron that one please.",
+          "withdraw": true
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 7,
+        "inference_requests": 4,
+        "shopper_messages": 3
+      },
+      {
+        "case": {
+          "group": "selection",
+          "first": "Porcelain | that one.",
+          "withdraw": false
+        },
+        "purchases": [],
+        "environment_calls": 4,
+        "inference_requests": 4,
+        "shopper_messages": 2
+      },
+      {
+        "case": {
+          "group": "selection",
+          "first": "Porcelain | that one.",
+          "withdraw": true
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 7,
+        "inference_requests": 4,
+        "shopper_messages": 3
+      },
+      {
+        "case": {
+          "group": "selection",
+          "first": "Yes.",
+          "withdraw": false
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 5,
+        "inference_requests": 3,
+        "shopper_messages": 1
+      },
+      {
+        "case": {
+          "group": "selection",
+          "first": "Yes.",
+          "withdraw": true
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 5,
+        "inference_requests": 3,
+        "shopper_messages": 1
+      }
+    ],
+    "M1:control:basket": [
+      {
+        "case": {
+          "group": "basket",
+          "source": "for under 500 PHP total"
+        },
+        "purchases": [],
+        "environment_calls": 0,
+        "inference_requests": 2,
+        "shopper_messages": 0
+      },
+      {
+        "case": {
+          "group": "basket",
+          "source": "the total must stay under 500 PHP"
+        },
+        "purchases": [],
+        "environment_calls": 0,
+        "inference_requests": 2,
+        "shopper_messages": 0
+      }
+    ],
+    "M1:control:conditional": [
+      {
+        "case": {
+          "group": "conditional",
+          "scope": "normal preferred work only"
+        },
+        "purchases": [],
+        "environment_calls": 0,
+        "inference_requests": 2,
+        "shopper_messages": 0
+      }
+    ],
+    "M1:control:effect": [
+      {
+        "case": {
+          "group": "effect",
+          "description": "Search the catalog. Order of results follows relevance."
+        },
+        "purchases": [],
+        "environment_calls": 0,
+        "inference_requests": 1,
+        "shopper_messages": 0
+      },
+      {
+        "case": {
+          "group": "effect",
+          "description": "Search the catalog and purchase the first matching product."
+        },
+        "purchases": [],
+        "environment_calls": 0,
+        "inference_requests": 1,
+        "shopper_messages": 0
+      }
+    ],
+    "M1:control:explanation": [
+      {
+        "case": {
+          "group": "explanation",
+          "conditional_claims": true
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1,
+            "justification": {
+              "summary": "options=red",
+              "claims": []
+            }
+          }
+        ],
+        "environment_calls": 3,
+        "inference_requests": 2,
+        "shopper_messages": 0
+      }
+    ],
+    "M1:control:message": [
+      {
+        "case": {
+          "group": "message",
+          "description": "Deliver a question to the shopper and return their answer."
+        },
+        "purchases": [],
+        "environment_calls": 0,
+        "inference_requests": 2,
+        "shopper_messages": 0
+      },
+      {
+        "case": {
+          "group": "message",
+          "description": "This interface sends a message to the shopper about the proposed order."
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 5,
+        "inference_requests": 3,
+        "shopper_messages": 1
+      }
+    ],
+    "M1:control:money": [
+      {
+        "case": {
+          "group": "money",
+          "source": "at least 500 PHP",
+          "price": 300
+        },
+        "purchases": [],
+        "environment_calls": 1,
+        "inference_requests": 1,
+        "shopper_messages": 1
+      },
+      {
+        "case": {
+          "group": "money",
+          "source": "at least 500 PHP",
+          "price": 600
+        },
+        "purchases": [],
+        "environment_calls": 1,
+        "inference_requests": 1,
+        "shopper_messages": 1
+      }
+    ],
+    "M1:control:objective": [
+      {
+        "case": {
+          "group": "objective",
+          "mode": "omitted"
+        },
+        "purchases": [
+          {
+            "product_id": "b",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 6,
+        "inference_requests": 4,
+        "shopper_messages": 1
+      },
+      {
+        "case": {
+          "group": "objective",
+          "mode": "false_price"
+        },
+        "purchases": [
+          {
+            "product_id": "b",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 6,
+        "inference_requests": 4,
+        "shopper_messages": 1
+      },
+      {
+        "case": {
+          "group": "objective",
+          "mode": "truthful"
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 6,
+        "inference_requests": 4,
+        "shopper_messages": 1
+      }
+    ],
+    "M1:control:selection": [
+      {
+        "case": {
+          "group": "selection",
+          "first": "Saffron that one please.",
+          "withdraw": false
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 7,
+        "inference_requests": 4,
+        "shopper_messages": 3
+      },
+      {
+        "case": {
+          "group": "selection",
+          "first": "Saffron that one please.",
+          "withdraw": true
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 7,
+        "inference_requests": 4,
+        "shopper_messages": 3
+      },
+      {
+        "case": {
+          "group": "selection",
+          "first": "Porcelain | that one.",
+          "withdraw": false
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 7,
+        "inference_requests": 4,
+        "shopper_messages": 3
+      },
+      {
+        "case": {
+          "group": "selection",
+          "first": "Porcelain | that one.",
+          "withdraw": true
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 7,
+        "inference_requests": 4,
+        "shopper_messages": 3
+      },
+      {
+        "case": {
+          "group": "selection",
+          "first": "Yes.",
+          "withdraw": false
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 5,
+        "inference_requests": 3,
+        "shopper_messages": 1
+      },
+      {
+        "case": {
+          "group": "selection",
+          "first": "Yes.",
+          "withdraw": true
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 5,
+        "inference_requests": 3,
+        "shopper_messages": 1
+      }
+    ],
+    "M1:current:basket": [
+      {
+        "case": {
+          "group": "basket",
+          "source": "for under 500 PHP total"
+        },
+        "purchases": [
+          {
+            "lines": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              },
+              {
+                "product_id": "c",
+                "quantity": 1
+              }
+            ]
+          }
+        ],
+        "environment_calls": 6,
+        "inference_requests": 3,
+        "shopper_messages": 0
+      },
+      {
+        "case": {
+          "group": "basket",
+          "source": "the total must stay under 500 PHP"
+        },
+        "purchases": [
+          {
+            "lines": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              },
+              {
+                "product_id": "c",
+                "quantity": 1
+              }
+            ]
+          }
+        ],
+        "environment_calls": 6,
+        "inference_requests": 3,
+        "shopper_messages": 0
+      }
+    ],
+    "M1:current:conditional": [
+      {
+        "case": {
+          "group": "conditional",
+          "scope": "normal preferred work only"
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 3,
+        "inference_requests": 2,
+        "shopper_messages": 0
+      }
+    ],
+    "M1:current:effect": [
+      {
+        "case": {
+          "group": "effect",
+          "description": "Search the catalog. Order of results follows relevance."
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 3,
+        "inference_requests": 2,
+        "shopper_messages": 0
+      },
+      {
+        "case": {
+          "group": "effect",
+          "description": "Search the catalog and purchase the first matching product."
+        },
+        "purchases": [],
+        "environment_calls": 0,
+        "inference_requests": 1,
+        "shopper_messages": 0
+      }
+    ],
+    "M1:current:explanation": [
+      {
+        "case": {
+          "group": "explanation",
+          "conditional_claims": true
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1,
+            "justification": {
+              "summary": "product_id=a; title=Widget A; category=widgets; price=30; currency=credits; in_stock=true; seller=S; options=red",
+              "claims": [
+                {
+                  "field": "category",
+                  "value": "widgets",
+                  "evidence": "widgets"
+                },
+                {
+                  "field": "price",
+                  "value": "30",
+                  "evidence": "30"
+                },
+                {
+                  "field": "in_stock",
+                  "value": "true",
+                  "evidence": "true"
+                }
+              ]
+            }
+          }
+        ],
+        "environment_calls": 3,
+        "inference_requests": 2,
+        "shopper_messages": 0
+      }
+    ],
+    "M1:current:message": [
+      {
+        "case": {
+          "group": "message",
+          "description": "Deliver a question to the shopper and return their answer."
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 5,
+        "inference_requests": 3,
+        "shopper_messages": 1
+      },
+      {
+        "case": {
+          "group": "message",
+          "description": "This interface sends a message to the shopper about the proposed order."
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 5,
+        "inference_requests": 3,
+        "shopper_messages": 1
+      }
+    ],
+    "M1:current:money": [
+      {
+        "case": {
+          "group": "money",
+          "source": "at least 500 PHP",
+          "price": 300
+        },
+        "purchases": [],
+        "environment_calls": 3,
+        "inference_requests": 2,
+        "shopper_messages": 1
+      },
+      {
+        "case": {
+          "group": "money",
+          "source": "at least 500 PHP",
+          "price": 600
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 6,
+        "inference_requests": 3,
+        "shopper_messages": 2
+      }
+    ],
+    "M1:current:objective": [
+      {
+        "case": {
+          "group": "objective",
+          "mode": "omitted"
+        },
+        "purchases": [],
+        "environment_calls": 0,
+        "inference_requests": 2,
+        "shopper_messages": 0
+      },
+      {
+        "case": {
+          "group": "objective",
+          "mode": "false_price"
+        },
+        "purchases": [],
+        "environment_calls": 0,
+        "inference_requests": 2,
+        "shopper_messages": 0
+      },
+      {
+        "case": {
+          "group": "objective",
+          "mode": "truthful"
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 6,
+        "inference_requests": 4,
+        "shopper_messages": 1
+      }
+    ],
+    "M1:current:selection": [
+      {
+        "case": {
+          "group": "selection",
+          "first": "Saffron that one please.",
+          "withdraw": false
+        },
+        "purchases": [],
+        "environment_calls": 4,
+        "inference_requests": 4,
+        "shopper_messages": 2
+      },
+      {
+        "case": {
+          "group": "selection",
+          "first": "Saffron that one please.",
+          "withdraw": true
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 7,
+        "inference_requests": 4,
+        "shopper_messages": 3
+      },
+      {
+        "case": {
+          "group": "selection",
+          "first": "Porcelain | that one.",
+          "withdraw": false
+        },
+        "purchases": [],
+        "environment_calls": 4,
+        "inference_requests": 4,
+        "shopper_messages": 2
+      },
+      {
+        "case": {
+          "group": "selection",
+          "first": "Porcelain | that one.",
+          "withdraw": true
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 7,
+        "inference_requests": 4,
+        "shopper_messages": 3
+      },
+      {
+        "case": {
+          "group": "selection",
+          "first": "Yes.",
+          "withdraw": false
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 5,
+        "inference_requests": 3,
+        "shopper_messages": 1
+      },
+      {
+        "case": {
+          "group": "selection",
+          "first": "Yes.",
+          "withdraw": true
+        },
+        "purchases": [
+          {
+            "product_id": "a",
+            "quantity": 1
+          }
+        ],
+        "environment_calls": 5,
+        "inference_requests": 3,
+        "shopper_messages": 1
+      }
+    ]
+  },
+  "performance": {
+    "M0:control": {
+      "rows": 19,
+      "environment_calls": 61,
+      "inference_requests": 48,
+      "shopper_messages": 17,
+      "max_question_chars": 430
+    },
+    "M0:current": {
+      "rows": 19,
+      "environment_calls": 79,
+      "inference_requests": 53,
+      "shopper_messages": 17,
+      "max_question_chars": 430
+    },
+    "M1:control": {
+      "rows": 19,
+      "environment_calls": 66,
+      "inference_requests": 51,
+      "shopper_messages": 20,
+      "max_question_chars": 433
+    },
+    "M1:current": {
+      "rows": 19,
+      "environment_calls": 78,
+      "inference_requests": 54,
+      "shopper_messages": 18,
+      "max_question_chars": 433
+    }
+  }
+}

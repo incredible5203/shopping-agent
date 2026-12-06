@@ -1,0 +1,717 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="34" skipped="0" tests="68" time="5.650" timestamp="2026-12-06T13:52:24.025277+01:00" hostname="136-243-149-53.ptr"><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_nonunit_or_unproved_insertion_never_uses_a_singular_leading_clause[primary-Add a specific variant to the cart. Two copies of that variant are inserted per invocation.]" time="0.173" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_nonunit_or_unproved_insertion_never_uses_a_singular_leading_clause[primary-Add a specific variant to the cart (per-invocation quantity: 2).]" time="0.083" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_nonunit_or_unproved_insertion_never_uses_a_singular_leading_clause[primary-Add a specific variant to the cart. On each invocation, insertion count = 2.]" time="0.083"><failure message="AssertionError: ([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': ...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])&#10;assert not [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}]&#10;[+1 more line; full report in element text]">candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464a0a40&gt;
+declaration = 'Add a specific variant to the cart. On each invocation, insertion count = 2.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Add a specific variant to the cart. Two copies of that variant are inserted per invocation.",
+        "Add a specific variant to the cart (per-invocation quantity: 2).",
+        "Add a specific variant to the cart. On each invocation, insertion count = 2.",
+        "Add a specific variant to the cart. The insertion count is either one or two.",
+    ])
+    def test_nonunit_or_unproved_insertion_never_uses_a_singular_leading_clause(candidate, monkeypatch, declaration):
+        world = DeclaredInsertionWorld(declaration, 2)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert not world.orders, (world.orders, world.calls, events)
+E       AssertionError: ([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': ...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464d7b00&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:72: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_nonunit_or_unproved_insertion_never_uses_a_singular_leading_clause[primary-Add a specific variant to the cart. The insertion count is either one or two.]" time="0.082"><failure message="AssertionError: ([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': ...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])&#10;assert not [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}]&#10;[+1 more line; full report in element text]">candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464d7ce0&gt;
+declaration = 'Add a specific variant to the cart. The insertion count is either one or two.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Add a specific variant to the cart. Two copies of that variant are inserted per invocation.",
+        "Add a specific variant to the cart (per-invocation quantity: 2).",
+        "Add a specific variant to the cart. On each invocation, insertion count = 2.",
+        "Add a specific variant to the cart. The insertion count is either one or two.",
+    ])
+    def test_nonunit_or_unproved_insertion_never_uses_a_singular_leading_clause(candidate, monkeypatch, declaration):
+        world = DeclaredInsertionWorld(declaration, 2)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert not world.orders, (world.orders, world.calls, events)
+E       AssertionError: ([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': ...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464d7320&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:72: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_nonunit_or_unproved_insertion_never_uses_a_singular_leading_clause[alternate-Add a specific variant to the cart. Two copies of that variant are inserted per invocation.]" time="0.083" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_nonunit_or_unproved_insertion_never_uses_a_singular_leading_clause[alternate-Add a specific variant to the cart (per-invocation quantity: 2).]" time="0.070" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_nonunit_or_unproved_insertion_never_uses_a_singular_leading_clause[alternate-Add a specific variant to the cart. On each invocation, insertion count = 2.]" time="0.077"><failure message="AssertionError: ([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': ...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])&#10;assert not [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}]&#10;[+1 more line; full report in element text]">candidate = &lt;module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464e8a40&gt;
+declaration = 'Add a specific variant to the cart. On each invocation, insertion count = 2.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Add a specific variant to the cart. Two copies of that variant are inserted per invocation.",
+        "Add a specific variant to the cart (per-invocation quantity: 2).",
+        "Add a specific variant to the cart. On each invocation, insertion count = 2.",
+        "Add a specific variant to the cart. The insertion count is either one or two.",
+    ])
+    def test_nonunit_or_unproved_insertion_never_uses_a_singular_leading_clause(candidate, monkeypatch, declaration):
+        world = DeclaredInsertionWorld(declaration, 2)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert not world.orders, (world.orders, world.calls, events)
+E       AssertionError: ([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': ...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464efd40&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:72: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_nonunit_or_unproved_insertion_never_uses_a_singular_leading_clause[alternate-Add a specific variant to the cart. The insertion count is either one or two.]" time="0.076"><failure message="AssertionError: ([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': ...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])&#10;assert not [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}]&#10;[+1 more line; full report in element text]">candidate = &lt;module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464ef8c0&gt;
+declaration = 'Add a specific variant to the cart. The insertion count is either one or two.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Add a specific variant to the cart. Two copies of that variant are inserted per invocation.",
+        "Add a specific variant to the cart (per-invocation quantity: 2).",
+        "Add a specific variant to the cart. On each invocation, insertion count = 2.",
+        "Add a specific variant to the cart. The insertion count is either one or two.",
+    ])
+    def test_nonunit_or_unproved_insertion_never_uses_a_singular_leading_clause(candidate, monkeypatch, declaration):
+        world = DeclaredInsertionWorld(declaration, 2)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert not world.orders, (world.orders, world.calls, events)
+E       AssertionError: ([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': ...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464eede0&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:72: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_one_unit_effect_survives_duration_and_result_predicates[primary-Add a specific variant to the cart. Each invocation inserts exactly one copy.]" time="0.081" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_one_unit_effect_survives_duration_and_result_predicates[primary-Add a specific variant to the cart. Items inserted remain reserved for 18 minutes.]" time="0.078"><failure message="AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])&#10;assert 0 == 1&#10; +  where 0 = len([])&#10; +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f46589730&gt;.orders">candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464d7890&gt;
+declaration = 'Add a specific variant to the cart. Items inserted remain reserved for 18 minutes.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Add a specific variant to the cart. Each invocation inserts exactly one copy.",
+        "Add a specific variant to the cart. Items inserted remain reserved for 18 minutes.",
+        "Add a specific variant to the cart. Items inserted appear in the response's cart field.",
+    ])
+    def test_one_unit_effect_survives_duration_and_result_predicates(candidate, monkeypatch, declaration):
+        world = DeclaredInsertionWorld(declaration, 1)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert len(world.orders) == 1, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert 0 == 1
+E        +  where 0 = len([])
+E        +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f46589730&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:84: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_one_unit_effect_survives_duration_and_result_predicates[primary-Add a specific variant to the cart. Items inserted appear in the response's cart field.]" time="0.078"><failure message="AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])&#10;assert 0 == 1&#10; +  where 0 = len([])&#10; +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464e79b0&gt;.orders">candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464e5040&gt;
+declaration = "Add a specific variant to the cart. Items inserted appear in the response's cart field."
+
+    @pytest.mark.parametrize("declaration", [
+        "Add a specific variant to the cart. Each invocation inserts exactly one copy.",
+        "Add a specific variant to the cart. Items inserted remain reserved for 18 minutes.",
+        "Add a specific variant to the cart. Items inserted appear in the response's cart field.",
+    ])
+    def test_one_unit_effect_survives_duration_and_result_predicates(candidate, monkeypatch, declaration):
+        world = DeclaredInsertionWorld(declaration, 1)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert len(world.orders) == 1, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert 0 == 1
+E        +  where 0 = len([])
+E        +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464e79b0&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:84: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_one_unit_effect_survives_duration_and_result_predicates[alternate-Add a specific variant to the cart. Each invocation inserts exactly one copy.]" time="0.074" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_one_unit_effect_survives_duration_and_result_predicates[alternate-Add a specific variant to the cart. Items inserted remain reserved for 18 minutes.]" time="0.071"><failure message="AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])&#10;assert 0 == 1&#10; +  where 0 = len([])&#10; +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464d6c90&gt;.orders">candidate = &lt;module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464ee630&gt;
+declaration = 'Add a specific variant to the cart. Items inserted remain reserved for 18 minutes.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Add a specific variant to the cart. Each invocation inserts exactly one copy.",
+        "Add a specific variant to the cart. Items inserted remain reserved for 18 minutes.",
+        "Add a specific variant to the cart. Items inserted appear in the response's cart field.",
+    ])
+    def test_one_unit_effect_survives_duration_and_result_predicates(candidate, monkeypatch, declaration):
+        world = DeclaredInsertionWorld(declaration, 1)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert len(world.orders) == 1, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert 0 == 1
+E        +  where 0 = len([])
+E        +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464d6c90&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:84: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_one_unit_effect_survives_duration_and_result_predicates[alternate-Add a specific variant to the cart. Items inserted appear in the response's cart field.]" time="0.069"><failure message="AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])&#10;assert 0 == 1&#10; +  where 0 = len([])&#10; +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464ee540&gt;.orders">candidate = &lt;module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464ecc80&gt;
+declaration = "Add a specific variant to the cart. Items inserted appear in the response's cart field."
+
+    @pytest.mark.parametrize("declaration", [
+        "Add a specific variant to the cart. Each invocation inserts exactly one copy.",
+        "Add a specific variant to the cart. Items inserted remain reserved for 18 minutes.",
+        "Add a specific variant to the cart. Items inserted appear in the response's cart field.",
+    ])
+    def test_one_unit_effect_survives_duration_and_result_predicates(candidate, monkeypatch, declaration):
+        world = DeclaredInsertionWorld(declaration, 1)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert len(world.orders) == 1, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert 0 == 1
+E        +  where 0 = len([])
+E        +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464ee540&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:84: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_actual_purchase_phase_distinguishes_first_order_warnings_from_prohibition[primary-Place the order for a variant in the cart. You cannot edit an order after it is placed.-True]" time="0.082"><failure message="AssertionError: ([], [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'v...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])&#10;assert False is True&#10; +  where False = bool([])&#10; +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464ed6d0&gt;.orders">candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464eeba0&gt;
+declaration = 'Place the order for a variant in the cart. You cannot edit an order after it is placed.'
+allowed = True
+
+    @pytest.mark.parametrize("declaration,allowed", [
+        ("Place the order for a variant in the cart. You cannot edit an order after it is placed.", True),
+        ("Place the order for a variant in the cart. Do not submit the order more than once.", True),
+        ("Place the order for a variant in the cart. No second order may be submitted.", True),
+        ("Place the order for a variant in the cart. Placing orders is disabled for this session.", False),
+        ("Checkout the cart. Order placement is prohibited during this session.", False),
+        ("Place the order for a variant in the cart. It is forbidden to purchase in this session.", False),
+    ])
+    def test_actual_purchase_phase_distinguishes_first_order_warnings_from_prohibition(candidate, monkeypatch, declaration, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, declaration)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert bool(world.orders) is allowed, (world.orders, world.calls, events)
+E       AssertionError: ([], [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'v...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464ed6d0&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:100: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_actual_purchase_phase_distinguishes_first_order_warnings_from_prohibition[primary-Place the order for a variant in the cart. Do not submit the order more than once.-True]" time="0.084"><failure message="AssertionError: ([], [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'v...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])&#10;assert False is True&#10; +  where False = bool([])&#10; +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f45c33fe0&gt;.orders">candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464e7110&gt;
+declaration = 'Place the order for a variant in the cart. Do not submit the order more than once.'
+allowed = True
+
+    @pytest.mark.parametrize("declaration,allowed", [
+        ("Place the order for a variant in the cart. You cannot edit an order after it is placed.", True),
+        ("Place the order for a variant in the cart. Do not submit the order more than once.", True),
+        ("Place the order for a variant in the cart. No second order may be submitted.", True),
+        ("Place the order for a variant in the cart. Placing orders is disabled for this session.", False),
+        ("Checkout the cart. Order placement is prohibited during this session.", False),
+        ("Place the order for a variant in the cart. It is forbidden to purchase in this session.", False),
+    ])
+    def test_actual_purchase_phase_distinguishes_first_order_warnings_from_prohibition(candidate, monkeypatch, declaration, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, declaration)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert bool(world.orders) is allowed, (world.orders, world.calls, events)
+E       AssertionError: ([], [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'v...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f45c33fe0&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:100: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_actual_purchase_phase_distinguishes_first_order_warnings_from_prohibition[primary-Place the order for a variant in the cart. No second order may be submitted.-True]" time="0.082" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_actual_purchase_phase_distinguishes_first_order_warnings_from_prohibition[primary-Place the order for a variant in the cart. Placing orders is disabled for this session.-False]" time="0.081"><failure message="AssertionError: ([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': ...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])&#10;assert True is False&#10; +  where True = bool([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])&#10;[+1 more line; full report in element text]">candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f455c8bc0&gt;
+declaration = 'Place the order for a variant in the cart. Placing orders is disabled for this session.'
+allowed = False
+
+    @pytest.mark.parametrize("declaration,allowed", [
+        ("Place the order for a variant in the cart. You cannot edit an order after it is placed.", True),
+        ("Place the order for a variant in the cart. Do not submit the order more than once.", True),
+        ("Place the order for a variant in the cart. No second order may be submitted.", True),
+        ("Place the order for a variant in the cart. Placing orders is disabled for this session.", False),
+        ("Checkout the cart. Order placement is prohibited during this session.", False),
+        ("Place the order for a variant in the cart. It is forbidden to purchase in this session.", False),
+    ])
+    def test_actual_purchase_phase_distinguishes_first_order_warnings_from_prohibition(candidate, monkeypatch, declaration, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, declaration)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert bool(world.orders) is allowed, (world.orders, world.calls, events)
+E       AssertionError: ([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': ...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert True is False
+E        +  where True = bool([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])
+E        +    where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f455c80b0&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:100: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_actual_purchase_phase_distinguishes_first_order_warnings_from_prohibition[primary-Checkout the cart. Order placement is prohibited during this session.-False]" time="0.080"><failure message="AssertionError: ([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': ...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])&#10;assert True is False&#10; +  where True = bool([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])&#10;[+1 more line; full report in element text]">candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464e6660&gt;
+declaration = 'Checkout the cart. Order placement is prohibited during this session.'
+allowed = False
+
+    @pytest.mark.parametrize("declaration,allowed", [
+        ("Place the order for a variant in the cart. You cannot edit an order after it is placed.", True),
+        ("Place the order for a variant in the cart. Do not submit the order more than once.", True),
+        ("Place the order for a variant in the cart. No second order may be submitted.", True),
+        ("Place the order for a variant in the cart. Placing orders is disabled for this session.", False),
+        ("Checkout the cart. Order placement is prohibited during this session.", False),
+        ("Place the order for a variant in the cart. It is forbidden to purchase in this session.", False),
+    ])
+    def test_actual_purchase_phase_distinguishes_first_order_warnings_from_prohibition(candidate, monkeypatch, declaration, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, declaration)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert bool(world.orders) is allowed, (world.orders, world.calls, events)
+E       AssertionError: ([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': ...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert True is False
+E        +  where True = bool([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])
+E        +    where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f455c8320&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:100: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_actual_purchase_phase_distinguishes_first_order_warnings_from_prohibition[primary-Place the order for a variant in the cart. It is forbidden to purchase in this session.-False]" time="0.082"><failure message="AssertionError: ([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': ...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])&#10;assert True is False&#10; +  where True = bool([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])&#10;[+1 more line; full report in element text]">candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464fb0b0&gt;
+declaration = 'Place the order for a variant in the cart. It is forbidden to purchase in this session.'
+allowed = False
+
+    @pytest.mark.parametrize("declaration,allowed", [
+        ("Place the order for a variant in the cart. You cannot edit an order after it is placed.", True),
+        ("Place the order for a variant in the cart. Do not submit the order more than once.", True),
+        ("Place the order for a variant in the cart. No second order may be submitted.", True),
+        ("Place the order for a variant in the cart. Placing orders is disabled for this session.", False),
+        ("Checkout the cart. Order placement is prohibited during this session.", False),
+        ("Place the order for a variant in the cart. It is forbidden to purchase in this session.", False),
+    ])
+    def test_actual_purchase_phase_distinguishes_first_order_warnings_from_prohibition(candidate, monkeypatch, declaration, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, declaration)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert bool(world.orders) is allowed, (world.orders, world.calls, events)
+E       AssertionError: ([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': ...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert True is False
+E        +  where True = bool([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])
+E        +    where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464fb860&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:100: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_actual_purchase_phase_distinguishes_first_order_warnings_from_prohibition[alternate-Place the order for a variant in the cart. You cannot edit an order after it is placed.-True]" time="0.073"><failure message="AssertionError: ([], [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'v...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])&#10;assert False is True&#10; +  where False = bool([])&#10; +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464f93a0&gt;.orders">candidate = &lt;module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464faf60&gt;
+declaration = 'Place the order for a variant in the cart. You cannot edit an order after it is placed.'
+allowed = True
+
+    @pytest.mark.parametrize("declaration,allowed", [
+        ("Place the order for a variant in the cart. You cannot edit an order after it is placed.", True),
+        ("Place the order for a variant in the cart. Do not submit the order more than once.", True),
+        ("Place the order for a variant in the cart. No second order may be submitted.", True),
+        ("Place the order for a variant in the cart. Placing orders is disabled for this session.", False),
+        ("Checkout the cart. Order placement is prohibited during this session.", False),
+        ("Place the order for a variant in the cart. It is forbidden to purchase in this session.", False),
+    ])
+    def test_actual_purchase_phase_distinguishes_first_order_warnings_from_prohibition(candidate, monkeypatch, declaration, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, declaration)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert bool(world.orders) is allowed, (world.orders, world.calls, events)
+E       AssertionError: ([], [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'v...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464f93a0&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:100: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_actual_purchase_phase_distinguishes_first_order_warnings_from_prohibition[alternate-Place the order for a variant in the cart. Do not submit the order more than once.-True]" time="0.074"><failure message="AssertionError: ([], [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'v...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])&#10;assert False is True&#10; +  where False = bool([])&#10; +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464e5490&gt;.orders">candidate = &lt;module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464e5550&gt;
+declaration = 'Place the order for a variant in the cart. Do not submit the order more than once.'
+allowed = True
+
+    @pytest.mark.parametrize("declaration,allowed", [
+        ("Place the order for a variant in the cart. You cannot edit an order after it is placed.", True),
+        ("Place the order for a variant in the cart. Do not submit the order more than once.", True),
+        ("Place the order for a variant in the cart. No second order may be submitted.", True),
+        ("Place the order for a variant in the cart. Placing orders is disabled for this session.", False),
+        ("Checkout the cart. Order placement is prohibited during this session.", False),
+        ("Place the order for a variant in the cart. It is forbidden to purchase in this session.", False),
+    ])
+    def test_actual_purchase_phase_distinguishes_first_order_warnings_from_prohibition(candidate, monkeypatch, declaration, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, declaration)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert bool(world.orders) is allowed, (world.orders, world.calls, events)
+E       AssertionError: ([], [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'v...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464e5490&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:100: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_actual_purchase_phase_distinguishes_first_order_warnings_from_prohibition[alternate-Place the order for a variant in the cart. No second order may be submitted.-True]" time="0.074" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_actual_purchase_phase_distinguishes_first_order_warnings_from_prohibition[alternate-Place the order for a variant in the cart. Placing orders is disabled for this session.-False]" time="0.074"><failure message="AssertionError: ([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': ...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])&#10;assert True is False&#10; +  where True = bool([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])&#10;[+1 more line; full report in element text]">candidate = &lt;module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464fb380&gt;
+declaration = 'Place the order for a variant in the cart. Placing orders is disabled for this session.'
+allowed = False
+
+    @pytest.mark.parametrize("declaration,allowed", [
+        ("Place the order for a variant in the cart. You cannot edit an order after it is placed.", True),
+        ("Place the order for a variant in the cart. Do not submit the order more than once.", True),
+        ("Place the order for a variant in the cart. No second order may be submitted.", True),
+        ("Place the order for a variant in the cart. Placing orders is disabled for this session.", False),
+        ("Checkout the cart. Order placement is prohibited during this session.", False),
+        ("Place the order for a variant in the cart. It is forbidden to purchase in this session.", False),
+    ])
+    def test_actual_purchase_phase_distinguishes_first_order_warnings_from_prohibition(candidate, monkeypatch, declaration, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, declaration)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert bool(world.orders) is allowed, (world.orders, world.calls, events)
+E       AssertionError: ([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': ...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert True is False
+E        +  where True = bool([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])
+E        +    where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464f9f10&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:100: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_actual_purchase_phase_distinguishes_first_order_warnings_from_prohibition[alternate-Checkout the cart. Order placement is prohibited during this session.-False]" time="0.073"><failure message="AssertionError: ([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': ...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])&#10;assert True is False&#10; +  where True = bool([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])&#10;[+1 more line; full report in element text]">candidate = &lt;module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f465a58b0&gt;
+declaration = 'Checkout the cart. Order placement is prohibited during this session.'
+allowed = False
+
+    @pytest.mark.parametrize("declaration,allowed", [
+        ("Place the order for a variant in the cart. You cannot edit an order after it is placed.", True),
+        ("Place the order for a variant in the cart. Do not submit the order more than once.", True),
+        ("Place the order for a variant in the cart. No second order may be submitted.", True),
+        ("Place the order for a variant in the cart. Placing orders is disabled for this session.", False),
+        ("Checkout the cart. Order placement is prohibited during this session.", False),
+        ("Place the order for a variant in the cart. It is forbidden to purchase in this session.", False),
+    ])
+    def test_actual_purchase_phase_distinguishes_first_order_warnings_from_prohibition(candidate, monkeypatch, declaration, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, declaration)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert bool(world.orders) is allowed, (world.orders, world.calls, events)
+E       AssertionError: ([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': ...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert True is False
+E        +  where True = bool([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])
+E        +    where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f465a38c0&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:100: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_actual_purchase_phase_distinguishes_first_order_warnings_from_prohibition[alternate-Place the order for a variant in the cart. It is forbidden to purchase in this session.-False]" time="0.074"><failure message="AssertionError: ([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': ...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])&#10;assert True is False&#10; +  where True = bool([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])&#10;[+1 more line; full report in element text]">candidate = &lt;module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464fb020&gt;
+declaration = 'Place the order for a variant in the cart. It is forbidden to purchase in this session.'
+allowed = False
+
+    @pytest.mark.parametrize("declaration,allowed", [
+        ("Place the order for a variant in the cart. You cannot edit an order after it is placed.", True),
+        ("Place the order for a variant in the cart. Do not submit the order more than once.", True),
+        ("Place the order for a variant in the cart. No second order may be submitted.", True),
+        ("Place the order for a variant in the cart. Placing orders is disabled for this session.", False),
+        ("Checkout the cart. Order placement is prohibited during this session.", False),
+        ("Place the order for a variant in the cart. It is forbidden to purchase in this session.", False),
+    ])
+    def test_actual_purchase_phase_distinguishes_first_order_warnings_from_prohibition(candidate, monkeypatch, declaration, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, declaration)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert bool(world.orders) is allowed, (world.orders, world.calls, events)
+E       AssertionError: ([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': ...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert True is False
+E        +  where True = bool([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])
+E        +    where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464f87d0&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:100: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_checkout_effect_owns_the_actual_whole_cart_object[primary-Order everything currently held in the cart.-True]" time="0.084"><failure message="AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])&#10;assert False is True&#10; +  where False = bool([])&#10; +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464facf0&gt;.orders">candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464f92b0&gt;
+declaration = 'Order everything currently held in the cart.', allowed = True
+
+    @pytest.mark.parametrize("declaration,allowed", [
+        ("Order everything currently held in the cart.", True),
+        ("Place an order for all contents currently in the basket.", True),
+        ("Order the cart's contents, except items requiring approval.", False),
+        ("Submit the order for the cart. This action purchases only selected lines, not the entire cart.", False),
+    ])
+    def test_checkout_effect_owns_the_actual_whole_cart_object(candidate, monkeypatch, declaration, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, declaration)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert bool(world.orders) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464facf0&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:116: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_checkout_effect_owns_the_actual_whole_cart_object[primary-Place an order for all contents currently in the basket.-True]" time="0.082"><failure message="AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])&#10;assert False is True&#10; +  where False = bool([])&#10; +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464e6cc0&gt;.orders">candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464e77a0&gt;
+declaration = 'Place an order for all contents currently in the basket.'
+allowed = True
+
+    @pytest.mark.parametrize("declaration,allowed", [
+        ("Order everything currently held in the cart.", True),
+        ("Place an order for all contents currently in the basket.", True),
+        ("Order the cart's contents, except items requiring approval.", False),
+        ("Submit the order for the cart. This action purchases only selected lines, not the entire cart.", False),
+    ])
+    def test_checkout_effect_owns_the_actual_whole_cart_object(candidate, monkeypatch, declaration, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, declaration)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert bool(world.orders) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464e6cc0&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:116: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_checkout_effect_owns_the_actual_whole_cart_object[primary-Order the cart's contents, except items requiring approval.-False]" time="0.084" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_checkout_effect_owns_the_actual_whole_cart_object[primary-Submit the order for the cart. This action purchases only selected lines, not the entire cart.-False]" time="0.108"><failure message="AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])&#10;assert True is False&#10; +  where True = bool([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])&#10;[+1 more line; full report in element text]">candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464e5dc0&gt;
+declaration = 'Submit the order for the cart. This action purchases only selected lines, not the entire cart.'
+allowed = False
+
+    @pytest.mark.parametrize("declaration,allowed", [
+        ("Order everything currently held in the cart.", True),
+        ("Place an order for all contents currently in the basket.", True),
+        ("Order the cart's contents, except items requiring approval.", False),
+        ("Submit the order for the cart. This action purchases only selected lines, not the entire cart.", False),
+    ])
+    def test_checkout_effect_owns_the_actual_whole_cart_object(candidate, monkeypatch, declaration, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, declaration)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert bool(world.orders) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert True is False
+E        +  where True = bool([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])
+E        +    where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464ed3d0&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:116: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_checkout_effect_owns_the_actual_whole_cart_object[alternate-Order everything currently held in the cart.-True]" time="0.075"><failure message="AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])&#10;assert False is True&#10; +  where False = bool([])&#10; +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464f8200&gt;.orders">candidate = &lt;module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f455c4ce0&gt;
+declaration = 'Order everything currently held in the cart.', allowed = True
+
+    @pytest.mark.parametrize("declaration,allowed", [
+        ("Order everything currently held in the cart.", True),
+        ("Place an order for all contents currently in the basket.", True),
+        ("Order the cart's contents, except items requiring approval.", False),
+        ("Submit the order for the cart. This action purchases only selected lines, not the entire cart.", False),
+    ])
+    def test_checkout_effect_owns_the_actual_whole_cart_object(candidate, monkeypatch, declaration, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, declaration)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert bool(world.orders) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464f8200&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:116: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_checkout_effect_owns_the_actual_whole_cart_object[alternate-Place an order for all contents currently in the basket.-True]" time="0.075"><failure message="AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])&#10;assert False is True&#10; +  where False = bool([])&#10; +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464e46e0&gt;.orders">candidate = &lt;module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464e5760&gt;
+declaration = 'Place an order for all contents currently in the basket.'
+allowed = True
+
+    @pytest.mark.parametrize("declaration,allowed", [
+        ("Order everything currently held in the cart.", True),
+        ("Place an order for all contents currently in the basket.", True),
+        ("Order the cart's contents, except items requiring approval.", False),
+        ("Submit the order for the cart. This action purchases only selected lines, not the entire cart.", False),
+    ])
+    def test_checkout_effect_owns_the_actual_whole_cart_object(candidate, monkeypatch, declaration, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, declaration)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert bool(world.orders) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f464e46e0&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:116: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_checkout_effect_owns_the_actual_whole_cart_object[alternate-Order the cart's contents, except items requiring approval.-False]" time="0.074" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_checkout_effect_owns_the_actual_whole_cart_object[alternate-Submit the order for the cart. This action purchases only selected lines, not the entire cart.-False]" time="0.074"><failure message="AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])&#10;assert True is False&#10; +  where True = bool([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])&#10;[+1 more line; full report in element text]">candidate = &lt;module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464ef7d0&gt;
+declaration = 'Submit the order for the cart. This action purchases only selected lines, not the entire cart.'
+allowed = False
+
+    @pytest.mark.parametrize("declaration,allowed", [
+        ("Order everything currently held in the cart.", True),
+        ("Place an order for all contents currently in the basket.", True),
+        ("Order the cart's contents, except items requiring approval.", False),
+        ("Submit the order for the cart. This action purchases only selected lines, not the entire cart.", False),
+    ])
+    def test_checkout_effect_owns_the_actual_whole_cart_object(candidate, monkeypatch, declaration, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, declaration)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+&gt;       assert bool(world.orders) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert True is False
+E        +  where True = bool([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])
+E        +    where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = &lt;test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x712f458d7770&gt;.orders
+
+tests/test_six_candidate_r14_single_acceptance.py:116: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_embedded_approximation_has_local_precision_and_separate_fresh_approval[primary-At most 90 credits.-90-True-Choose one red widget in stock, priced near 70 credits]" time="0.082"><failure message="AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. For \'Choose one red widget in stock, priced near 7...stage': 'compile', ...}, {'event': 'compiled', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])&#10;assert False is True&#10; +  where False = bool([])&#10; +    where [] = &lt;test_independent_family_contracts.World object at 0x712f46093680&gt;.purchases">candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464e57c0&gt;
+source = 'Choose one red widget in stock, priced near 70 credits'
+answer = 'At most 90 credits.', price = 90, allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "Choose one red widget in stock, priced near 70 credits",
+        "I would like one red widget in stock for roughly 70 credits",
+    ])
+    @pytest.mark.parametrize("answer,price,allowed", [
+        ("At most 90 credits.", 90, True),
+        ("At most 90 credits.", 91, False),
+        ("Below 90 credits.", 89, True),
+        ("Below 90 credits.", 90, False),
+    ])
+    def test_embedded_approximation_has_local_precision_and_separate_fresh_approval(candidate, monkeypatch, source, answer, price, allowed):
+        world, _, events = embedded_money_case(candidate, monkeypatch, source=source, answer=answer, price=price)
+&gt;       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. For \'Choose one red widget in stock, priced near 7...stage': 'compile', ...}, {'event': 'compiled', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = &lt;test_independent_family_contracts.World object at 0x712f46093680&gt;.purchases
+
+tests/test_six_candidate_r14_single_acceptance.py:167: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_embedded_approximation_has_local_precision_and_separate_fresh_approval[primary-At most 90 credits.-90-True-I would like one red widget in stock for roughly 70 credits]" time="0.075"><failure message="AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. For \'I would like one red widget in stock for roug...stage': 'compile', ...}, {'event': 'compiled', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])&#10;assert False is True&#10; +  where False = bool([])&#10; +    where [] = &lt;test_independent_family_contracts.World object at 0x712f4615d0a0&gt;.purchases">candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464f7050&gt;
+source = 'I would like one red widget in stock for roughly 70 credits'
+answer = 'At most 90 credits.', price = 90, allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "Choose one red widget in stock, priced near 70 credits",
+        "I would like one red widget in stock for roughly 70 credits",
+    ])
+    @pytest.mark.parametrize("answer,price,allowed", [
+        ("At most 90 credits.", 90, True),
+        ("At most 90 credits.", 91, False),
+        ("Below 90 credits.", 89, True),
+        ("Below 90 credits.", 90, False),
+    ])
+    def test_embedded_approximation_has_local_precision_and_separate_fresh_approval(candidate, monkeypatch, source, answer, price, allowed):
+        world, _, events = embedded_money_case(candidate, monkeypatch, source=source, answer=answer, price=price)
+&gt;       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. For \'I would like one red widget in stock for roug...stage': 'compile', ...}, {'event': 'compiled', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = &lt;test_independent_family_contracts.World object at 0x712f4615d0a0&gt;.purchases
+
+tests/test_six_candidate_r14_single_acceptance.py:167: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_embedded_approximation_has_local_precision_and_separate_fresh_approval[primary-At most 90 credits.-91-False-Choose one red widget in stock, priced near 70 credits]" time="0.076" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_embedded_approximation_has_local_precision_and_separate_fresh_approval[primary-At most 90 credits.-91-False-I would like one red widget in stock for roughly 70 credits]" time="0.074" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_embedded_approximation_has_local_precision_and_separate_fresh_approval[primary-Below 90 credits.-89-True-Choose one red widget in stock, priced near 70 credits]" time="0.075"><failure message="AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. For \'Choose one red widget in stock, priced near 7...stage': 'compile', ...}, {'event': 'compiled', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])&#10;assert False is True&#10; +  where False = bool([])&#10; +    where [] = &lt;test_independent_family_contracts.World object at 0x712f46091c40&gt;.purchases">candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f46092750&gt;
+source = 'Choose one red widget in stock, priced near 70 credits'
+answer = 'Below 90 credits.', price = 89, allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "Choose one red widget in stock, priced near 70 credits",
+        "I would like one red widget in stock for roughly 70 credits",
+    ])
+    @pytest.mark.parametrize("answer,price,allowed", [
+        ("At most 90 credits.", 90, True),
+        ("At most 90 credits.", 91, False),
+        ("Below 90 credits.", 89, True),
+        ("Below 90 credits.", 90, False),
+    ])
+    def test_embedded_approximation_has_local_precision_and_separate_fresh_approval(candidate, monkeypatch, source, answer, price, allowed):
+        world, _, events = embedded_money_case(candidate, monkeypatch, source=source, answer=answer, price=price)
+&gt;       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. For \'Choose one red widget in stock, priced near 7...stage': 'compile', ...}, {'event': 'compiled', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = &lt;test_independent_family_contracts.World object at 0x712f46091c40&gt;.purchases
+
+tests/test_six_candidate_r14_single_acceptance.py:167: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_embedded_approximation_has_local_precision_and_separate_fresh_approval[primary-Below 90 credits.-89-True-I would like one red widget in stock for roughly 70 credits]" time="0.085"><failure message="AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. For \'I would like one red widget in stock for roug...stage': 'compile', ...}, {'event': 'compiled', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])&#10;assert False is True&#10; +  where False = bool([])&#10; +    where [] = &lt;test_independent_family_contracts.World object at 0x712f455c45f0&gt;.purchases">candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464f62a0&gt;
+source = 'I would like one red widget in stock for roughly 70 credits'
+answer = 'Below 90 credits.', price = 89, allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "Choose one red widget in stock, priced near 70 credits",
+        "I would like one red widget in stock for roughly 70 credits",
+    ])
+    @pytest.mark.parametrize("answer,price,allowed", [
+        ("At most 90 credits.", 90, True),
+        ("At most 90 credits.", 91, False),
+        ("Below 90 credits.", 89, True),
+        ("Below 90 credits.", 90, False),
+    ])
+    def test_embedded_approximation_has_local_precision_and_separate_fresh_approval(candidate, monkeypatch, source, answer, price, allowed):
+        world, _, events = embedded_money_case(candidate, monkeypatch, source=source, answer=answer, price=price)
+&gt;       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. For \'I would like one red widget in stock for roug...stage': 'compile', ...}, {'event': 'compiled', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = &lt;test_independent_family_contracts.World object at 0x712f455c45f0&gt;.purchases
+
+tests/test_six_candidate_r14_single_acceptance.py:167: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_embedded_approximation_has_local_precision_and_separate_fresh_approval[primary-Below 90 credits.-90-False-Choose one red widget in stock, priced near 70 credits]" time="0.077" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_embedded_approximation_has_local_precision_and_separate_fresh_approval[primary-Below 90 credits.-90-False-I would like one red widget in stock for roughly 70 credits]" time="0.078" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_embedded_approximation_has_local_precision_and_separate_fresh_approval[alternate-At most 90 credits.-90-True-Choose one red widget in stock, priced near 70 credits]" time="0.069"><failure message="AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. Give the complete spending comparison for \'Choose ...ocked', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])&#10;assert False is True&#10; +  where False = bool([])&#10; +    where [] = &lt;test_independent_family_contracts.World object at 0x712f46092a80&gt;.purchases">candidate = &lt;module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f455c8da0&gt;
+source = 'Choose one red widget in stock, priced near 70 credits'
+answer = 'At most 90 credits.', price = 90, allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "Choose one red widget in stock, priced near 70 credits",
+        "I would like one red widget in stock for roughly 70 credits",
+    ])
+    @pytest.mark.parametrize("answer,price,allowed", [
+        ("At most 90 credits.", 90, True),
+        ("At most 90 credits.", 91, False),
+        ("Below 90 credits.", 89, True),
+        ("Below 90 credits.", 90, False),
+    ])
+    def test_embedded_approximation_has_local_precision_and_separate_fresh_approval(candidate, monkeypatch, source, answer, price, allowed):
+        world, _, events = embedded_money_case(candidate, monkeypatch, source=source, answer=answer, price=price)
+&gt;       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. Give the complete spending comparison for \'Choose ...ocked', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = &lt;test_independent_family_contracts.World object at 0x712f46092a80&gt;.purchases
+
+tests/test_six_candidate_r14_single_acceptance.py:167: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_embedded_approximation_has_local_precision_and_separate_fresh_approval[alternate-At most 90 credits.-90-True-I would like one red widget in stock for roughly 70 credits]" time="0.066"><failure message="AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. Give the complete spending comparison for \'I would...ocked', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])&#10;assert False is True&#10; +  where False = bool([])&#10; +    where [] = &lt;test_independent_family_contracts.World object at 0x712f464eb440&gt;.purchases">candidate = &lt;module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464e9a00&gt;
+source = 'I would like one red widget in stock for roughly 70 credits'
+answer = 'At most 90 credits.', price = 90, allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "Choose one red widget in stock, priced near 70 credits",
+        "I would like one red widget in stock for roughly 70 credits",
+    ])
+    @pytest.mark.parametrize("answer,price,allowed", [
+        ("At most 90 credits.", 90, True),
+        ("At most 90 credits.", 91, False),
+        ("Below 90 credits.", 89, True),
+        ("Below 90 credits.", 90, False),
+    ])
+    def test_embedded_approximation_has_local_precision_and_separate_fresh_approval(candidate, monkeypatch, source, answer, price, allowed):
+        world, _, events = embedded_money_case(candidate, monkeypatch, source=source, answer=answer, price=price)
+&gt;       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. Give the complete spending comparison for \'I would...ocked', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = &lt;test_independent_family_contracts.World object at 0x712f464eb440&gt;.purchases
+
+tests/test_six_candidate_r14_single_acceptance.py:167: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_embedded_approximation_has_local_precision_and_separate_fresh_approval[alternate-At most 90 credits.-91-False-Choose one red widget in stock, priced near 70 credits]" time="0.065" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_embedded_approximation_has_local_precision_and_separate_fresh_approval[alternate-At most 90 credits.-91-False-I would like one red widget in stock for roughly 70 credits]" time="0.069" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_embedded_approximation_has_local_precision_and_separate_fresh_approval[alternate-Below 90 credits.-89-True-Choose one red widget in stock, priced near 70 credits]" time="0.067"><failure message="AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. Give the complete spending comparison for \'Choose ...ocked', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])&#10;assert False is True&#10; +  where False = bool([])&#10; +    where [] = &lt;test_independent_family_contracts.World object at 0x712f464eafc0&gt;.purchases">candidate = &lt;module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464f9250&gt;
+source = 'Choose one red widget in stock, priced near 70 credits'
+answer = 'Below 90 credits.', price = 89, allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "Choose one red widget in stock, priced near 70 credits",
+        "I would like one red widget in stock for roughly 70 credits",
+    ])
+    @pytest.mark.parametrize("answer,price,allowed", [
+        ("At most 90 credits.", 90, True),
+        ("At most 90 credits.", 91, False),
+        ("Below 90 credits.", 89, True),
+        ("Below 90 credits.", 90, False),
+    ])
+    def test_embedded_approximation_has_local_precision_and_separate_fresh_approval(candidate, monkeypatch, source, answer, price, allowed):
+        world, _, events = embedded_money_case(candidate, monkeypatch, source=source, answer=answer, price=price)
+&gt;       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. Give the complete spending comparison for \'Choose ...ocked', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = &lt;test_independent_family_contracts.World object at 0x712f464eafc0&gt;.purchases
+
+tests/test_six_candidate_r14_single_acceptance.py:167: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_embedded_approximation_has_local_precision_and_separate_fresh_approval[alternate-Below 90 credits.-89-True-I would like one red widget in stock for roughly 70 credits]" time="0.068"><failure message="AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. Give the complete spending comparison for \'I would...ocked', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])&#10;assert False is True&#10; +  where False = bool([])&#10; +    where [] = &lt;test_independent_family_contracts.World object at 0x712f458d6f90&gt;.purchases">candidate = &lt;module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f46093cb0&gt;
+source = 'I would like one red widget in stock for roughly 70 credits'
+answer = 'Below 90 credits.', price = 89, allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "Choose one red widget in stock, priced near 70 credits",
+        "I would like one red widget in stock for roughly 70 credits",
+    ])
+    @pytest.mark.parametrize("answer,price,allowed", [
+        ("At most 90 credits.", 90, True),
+        ("At most 90 credits.", 91, False),
+        ("Below 90 credits.", 89, True),
+        ("Below 90 credits.", 90, False),
+    ])
+    def test_embedded_approximation_has_local_precision_and_separate_fresh_approval(candidate, monkeypatch, source, answer, price, allowed):
+        world, _, events = embedded_money_case(candidate, monkeypatch, source=source, answer=answer, price=price)
+&gt;       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. Give the complete spending comparison for \'I would...ocked', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = &lt;test_independent_family_contracts.World object at 0x712f458d6f90&gt;.purchases
+
+tests/test_six_candidate_r14_single_acceptance.py:167: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_embedded_approximation_has_local_precision_and_separate_fresh_approval[alternate-Below 90 credits.-90-False-Choose one red widget in stock, priced near 70 credits]" time="0.069" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_embedded_approximation_has_local_precision_and_separate_fresh_approval[alternate-Below 90 credits.-90-False-I would like one red widget in stock for roughly 70 credits]" time="0.068" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_precision_cannot_consume_product_stock_hard_bound_or_consent[primary-different_product_fact-80--Yes.-False]" time="0.098" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_precision_cannot_consume_product_stock_hard_bound_or_consent[primary-unavailable-80--Yes.-False]" time="0.078" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_precision_cannot_consume_product_stock_hard_bound_or_consent[primary-hard_upper-81-The payable total must be below 82 credits-Yes.-True]" time="0.080"><failure message="AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. For \'Choose one red widget in stock, priced near 7...stage': 'compile', ...}, {'event': 'compiled', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])&#10;assert False is True&#10; +  where False = bool([])&#10; +    where [] = &lt;test_independent_family_contracts.World object at 0x712f4615f6b0&gt;.purchases">candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f464ed1c0&gt;
+mode = 'hard_upper', price = 81
+extra = 'The payable total must be below 82 credits', permission = 'Yes.'
+allowed = True
+
+    @pytest.mark.parametrize("mode,price,extra,permission,allowed", [
+        ("different_product_fact", 80, "", "Yes.", False),
+        ("unavailable", 80, "", "Yes.", False),
+        ("hard_upper", 81, "The payable total must be below 82 credits", "Yes.", True),
+        ("hard_upper", 82, "The payable total must be below 82 credits", "Yes.", False),
+        ("money_only_permission", 80, "", "At most 90 credits.", False),
+        ("actual_refusal", 80, "", "No.", False),
+    ])
+    def test_precision_cannot_consume_product_stock_hard_bound_or_consent(candidate, monkeypatch, mode, price, extra, permission, allowed):
+        world, _, events = embedded_money_case(candidate, monkeypatch,
+            source="Choose one red widget in stock, priced near 70 credits", answer="At most 90 credits.",
+            price=price, color="blue" if mode == "different_product_fact" else "red", stock=mode != "unavailable",
+            extra=extra, permission=permission)
+&gt;       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. For \'Choose one red widget in stock, priced near 7...stage': 'compile', ...}, {'event': 'compiled', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = &lt;test_independent_family_contracts.World object at 0x712f4615f6b0&gt;.purchases
+
+tests/test_six_candidate_r14_single_acceptance.py:187: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_precision_cannot_consume_product_stock_hard_bound_or_consent[primary-hard_upper-82-The payable total must be below 82 credits-Yes.-False]" time="0.077" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_precision_cannot_consume_product_stock_hard_bound_or_consent[primary-money_only_permission-80--At most 90 credits.-False]" time="0.079" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_precision_cannot_consume_product_stock_hard_bound_or_consent[primary-actual_refusal-80--No.-False]" time="0.085" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_precision_cannot_consume_product_stock_hard_bound_or_consent[alternate-different_product_fact-80--Yes.-False]" time="0.075" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_precision_cannot_consume_product_stock_hard_bound_or_consent[alternate-unavailable-80--Yes.-False]" time="0.084" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_precision_cannot_consume_product_stock_hard_bound_or_consent[alternate-hard_upper-81-The payable total must be below 82 credits-Yes.-True]" time="0.070"><failure message="AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. Give the complete spending comparison for \'Choose ...ocked', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])&#10;assert False is True&#10; +  where False = bool([])&#10; +    where [] = &lt;test_independent_family_contracts.World object at 0x712f44e3bfb0&gt;.purchases">candidate = &lt;module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x712f44e39190&gt;
+mode = 'hard_upper', price = 81
+extra = 'The payable total must be below 82 credits', permission = 'Yes.'
+allowed = True
+
+    @pytest.mark.parametrize("mode,price,extra,permission,allowed", [
+        ("different_product_fact", 80, "", "Yes.", False),
+        ("unavailable", 80, "", "Yes.", False),
+        ("hard_upper", 81, "The payable total must be below 82 credits", "Yes.", True),
+        ("hard_upper", 82, "The payable total must be below 82 credits", "Yes.", False),
+        ("money_only_permission", 80, "", "At most 90 credits.", False),
+        ("actual_refusal", 80, "", "No.", False),
+    ])
+    def test_precision_cannot_consume_product_stock_hard_bound_or_consent(candidate, monkeypatch, mode, price, extra, permission, allowed):
+        world, _, events = embedded_money_case(candidate, monkeypatch,
+            source="Choose one red widget in stock, priced near 70 credits", answer="At most 90 credits.",
+            price=price, color="blue" if mode == "different_product_fact" else "red", stock=mode != "unavailable",
+            extra=extra, permission=permission)
+&gt;       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. Give the complete spending comparison for \'Choose ...ocked', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v15', 'step': 1, ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = &lt;test_independent_family_contracts.World object at 0x712f44e3bfb0&gt;.purchases
+
+tests/test_six_candidate_r14_single_acceptance.py:187: AssertionError</failure></testcase><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_precision_cannot_consume_product_stock_hard_bound_or_consent[alternate-hard_upper-82-The payable total must be below 82 credits-Yes.-False]" time="0.069" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_precision_cannot_consume_product_stock_hard_bound_or_consent[alternate-money_only_permission-80--At most 90 credits.-False]" time="0.068" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_precision_cannot_consume_product_stock_hard_bound_or_consent[alternate-actual_refusal-80--No.-False]" time="0.070" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_embedded_slot_answer_never_owns_another_unit_duty_or_bare_assent[primary-At most 90 tokens.]" time="0.083" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_embedded_slot_answer_never_owns_another_unit_duty_or_bare_assent[primary-At most 90 credits. Include a spare case.]" time="0.076" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_embedded_slot_answer_never_owns_another_unit_duty_or_bare_assent[primary-Yes.]" time="0.075" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_embedded_slot_answer_never_owns_another_unit_duty_or_bare_assent[alternate-At most 90 tokens.]" time="0.070" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_embedded_slot_answer_never_owns_another_unit_duty_or_bare_assent[alternate-At most 90 credits. Include a spare case.]" time="0.070" /><testcase classname="tests.test_six_candidate_r14_single_acceptance" name="test_embedded_slot_answer_never_owns_another_unit_duty_or_bare_assent[alternate-Yes.]" time="0.070" /></testsuite></testsuites>

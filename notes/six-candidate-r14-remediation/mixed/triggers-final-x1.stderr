@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r14-remediation/mixed/historical_replay.py", line 28, in <module>
+    sys.argv=[str(PROBES/script),*arguments];runpy.run_path(str(PROBES/script),run_name='__main__')
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r14-5963aa9/review-mixed/t_trig.py", line 45, in <module>
+    r = x0(q, quote, mode, ver) if eng == 'x0' else x1(q, quote, mode, ver)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r14-5963aa9/review-mixed/t_trig.py", line 30, in x0
+    w, tele, _ = quiet_run(w, version, quote=quote, ask_all=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r14-5963aa9/review-mixed/h0.py", line 38, in quiet_run
+    w, tele = hx0.run(world, version, verbose=False, **kw)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/hx0.py", line 25, in run
+    agent = load(version)
+            ^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r14-5963aa9/review-mixed/h0.py", line 13, in _load
+    m = _orig_load(v)
+        ^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r13-11fa34d/review-mixed/probes/hx0.py", line 16, in load
+    return common.load('x0_r13_%d' % _n[0])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: load() takes 0 positional arguments but 1 was given

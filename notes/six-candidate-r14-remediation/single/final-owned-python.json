@@ -1,0 +1,63 @@
+{
+  "status": "Owned Python frozen pending coordinated gates; no additional helper creation planned. Stable local whole-family gate already running.",
+  "files": {
+    "implementations/single_precision/agent.py": {
+      "sha256": "632cf2f2e0c108d7be5149d8c64dc4c8d9513942539aec2f86f0514bf11c2809",
+      "bytes": 382440
+    },
+    "implementations/single_precision/alternate.py": {
+      "sha256": "dab549927d8aa48861fcc4c1a3d5ea9e037378534dcf25eb9f549b27c3c6dfb3",
+      "bytes": 310890
+    },
+    "tests/test_six_candidate_r14_single_acceptance.py": {
+      "sha256": "9815e8b44b46b7a360523ac6264558cee5fc89fac9e264f9fa1cd1a2afba92ca",
+      "bytes": 11123
+    },
+    "tests/test_six_candidate_r14_single_boundaries.py": {
+      "sha256": "fd1ada8dd28866c3a05d93755f71c113e763c238f7a21ba16554e50f6d011bf4",
+      "bytes": 1665
+    },
+    "tests/test_six_candidate_r14_single_recovery.py": {
+      "sha256": "b9a9e6e3c284da329179fd54d1366e35d4b8a5a076ee894f2542db5d1eb8c77c",
+      "bytes": 9697
+    },
+    "notes/six-candidate-r14-remediation/single/compare_native.py": {
+      "sha256": "661a3386f2bf88de518fc0b6bbfb7525e174aa6ace90e5b33e97029fda26baf9",
+      "bytes": 2875
+    },
+    "notes/six-candidate-r14-remediation/single/compare_review.py": {
+      "sha256": "260d8feed99b410fb0c1358a2343170f719e4504a14d3e0110592480813a053f",
+      "bytes": 3756
+    },
+    "notes/six-candidate-r14-remediation/single/run_gate.py": {
+      "sha256": "05059dba761d2b536082acaa20b4620703ab686b44b891f4983be7d24aa52054",
+      "bytes": 2435
+    }
+  },
+  "protected_asts": {
+    "agent.py": {
+      "InferenceModelPolicy": "a0dd28322d93f4b8f9907b9ea79ad9aebf1ec36ebe4c14ac7e5ae36694fa1854",
+      "interpret_listing": "285046059c40b51290bb3e374dffaeaab4c1bfde5e5f8b87acb3c4d2fcdddce6",
+      "profile_store": "465b1ed7ef365ce651670f30b7790b77d170d51546dc30573d4724c207d3accb",
+      "relation_checks": "72601d599066ea9fc310cecd2547b17833368d4f67ffe735d536ecf44ec3732c"
+    },
+    "alternate.py": {
+      "InferenceModelPolicy": "e3c0cdebd9ee05f6951f675c0f8fa097869381f00d1ee858fa4227a28ed2b108",
+      "plan": "b58b58e66a84f65e9a17f062de4c6c44d627938a0e63b515a87c9c21db7b91bd",
+      "optional_question": "5d5a05e1fc49113faab4e664c9131af14ccceb2c0d57f60d2769d9ccca964fff",
+      "decisive_question": "39fddf4f5846d41e691e61a3fa3deb34e1d56e46dbef1a9348dc3abde87cae64",
+      "proof_outcomes": "7ae9b707162d8dc8d82f35cc6b118b26d09727eb60e38142d8542db31fa7789c",
+      "cart_work": "7b5bc03b9d12ee40545c2366d98d37c5354ec2abb0e6a281b844ff4d318f05cc"
+    }
+  },
+  "starting_tests_and_artifacts_unchanged": {
+    "miners/01_single_precision/agent.py": true,
+    "miners/01_single_precision/agent_v1.py": true,
+    "tests/test_single_six_remediation.py": true,
+    "tests/test_single_r10_remediation.py": true,
+    "tests/test_single_r12_remediation.py": true,
+    "tests/test_independent_family_contracts.py": true,
+    "tests/r3_tf6_world.py": true,
+    "tests/test_single_r3_remediation.py": true
+  }
+}

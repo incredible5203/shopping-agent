@@ -1,0 +1,20 @@
+..................................................................F.F.   [100%]
+=================================== FAILURES ===================================
+_ test_uncertain_assent_plus_money_requires_real_scoped_meaning_answer[primary-True] _
+tests/test_six_candidate_r14_single_recovery.py:117: in test_uncertain_assent_plus_money_requires_real_scoped_meaning_answer
+    assert bool(world.purchases) is decision, (world.calls, events)
+E   AssertionError: ([{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x75e0956b7740>.purchases
+_ test_uncertain_assent_plus_money_requires_real_scoped_meaning_answer[alternate-True] _
+tests/test_six_candidate_r14_single_recovery.py:117: in test_uncertain_assent_plus_money_requires_real_scoped_meaning_answer
+    assert bool(world.purchases) is decision, (world.calls, events)
+E   AssertionError: ([{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, ...}, ...])
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x75e09614f2f0>.purchases
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_uncertain_assent_plus_money_requires_real_scoped_meaning_answer[primary-True]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_uncertain_assent_plus_money_requires_real_scoped_meaning_answer[alternate-True]
+2 failed, 68 passed in 6.24s

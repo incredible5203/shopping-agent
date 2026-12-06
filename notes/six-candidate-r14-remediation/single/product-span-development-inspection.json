@@ -1,0 +1,661 @@
+{
+  "agent.py": [
+    {
+      "args": [
+        "Want a red widget around 100 credits, in stock",
+        "100 credits"
+      ],
+      "items": {
+        "1": {
+          "id": "1",
+          "kind": "widget",
+          "quote": "widget",
+          "quantity": 1,
+          "generic": false,
+          "constraints": [
+            {
+              "id": "color",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "unit": "",
+              "hard": true,
+              "quote": "red",
+              "item": "1"
+            }
+          ],
+          "formula_atoms": "set()"
+        }
+      },
+      "contract": {},
+      "result": false
+    },
+    {
+      "args": [
+        "Want a red widget around 100 credits, in stock",
+        "100 credits"
+      ],
+      "items": {
+        "1": {
+          "id": "1",
+          "kind": "widget",
+          "quote": "widget",
+          "quantity": 1,
+          "generic": false,
+          "constraints": [
+            {
+              "id": "color",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "unit": "",
+              "hard": true,
+              "quote": "red",
+              "item": "1"
+            }
+          ],
+          "formula_atoms": "set()"
+        }
+      },
+      "contract": {},
+      "result": false
+    },
+    {
+      "args": [
+        "Want a red widget around 100 credits, in stock",
+        "100 credits"
+      ],
+      "items": {
+        "1": {
+          "id": "1",
+          "kind": "widget",
+          "quote": "widget",
+          "quantity": 1,
+          "generic": false,
+          "constraints": [
+            {
+              "id": "color",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "unit": "",
+              "hard": true,
+              "quote": "red",
+              "item": "1"
+            }
+          ],
+          "formula_atoms": "set()"
+        }
+      },
+      "contract": {
+        "complete": false,
+        "items": [
+          {
+            "id": "1",
+            "kind": "widget",
+            "quote": "widget",
+            "quantity": 1,
+            "generic": false,
+            "constraints": [
+              {
+                "id": "color",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "unit": "",
+                "hard": true,
+                "quote": "red"
+              }
+            ]
+          }
+        ],
+        "rules": {
+          "budget": 100,
+          "money_unit": "credits",
+          "same_seller": false,
+          "questions_limit": 4,
+          "requires_quote": false
+        },
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": [],
+          "global": false,
+          "quote": ""
+        },
+        "tools": [
+          {
+            "name": "FindItems",
+            "role": "search",
+            "args": {},
+            "paths": {
+              "query": [
+                "query"
+              ]
+            }
+          },
+          {
+            "name": "ReadItem",
+            "role": "detail",
+            "args": {},
+            "paths": {
+              "id": [
+                "id"
+              ]
+            }
+          },
+          {
+            "name": "AskShopper",
+            "role": "message",
+            "args": {},
+            "paths": {
+              "message": [
+                "message"
+              ]
+            }
+          },
+          {
+            "name": "Finish",
+            "role": "buy",
+            "args": {
+              "mode": "buy"
+            },
+            "selectors": {
+              "mode": "buy"
+            },
+            "paths": {
+              "id": [
+                "id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "quantity": [
+                "quantity"
+              ],
+              "lines": [
+                "lines"
+              ]
+            }
+          },
+          {
+            "name": "Finish",
+            "role": "decline",
+            "args": {
+              "mode": "decline"
+            },
+            "selectors": {
+              "mode": "decline"
+            },
+            "paths": {}
+          }
+        ],
+        "searches": [
+          {
+            "item": "1",
+            "tool": "FindItems",
+            "args": {
+              "query": "widget"
+            }
+          }
+        ],
+        "procedures": [
+          {
+            "id": "approval",
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy this exact cart?"
+            },
+            "when": "before_buy",
+            "quote": "Ask for approval before buying",
+            "expects_reply": true,
+            "approval": true,
+            "dependencies": []
+          }
+        ],
+        "coverage_complete": true,
+        "clauses": [
+          {
+            "quote": "Want a red widget around 100 credits, in stock",
+            "kind": "unresolved",
+            "targets": [
+              "budget"
+            ]
+          },
+          {
+            "quote": "Ask for approval before buying",
+            "kind": "procedure",
+            "targets": [
+              "approval"
+            ]
+          },
+          {
+            "quote": "Use at most four questions",
+            "kind": "procedure",
+            "targets": [
+              "questions_limit"
+            ]
+          },
+          {
+            "quote": "red widget",
+            "kind": "hard",
+            "targets": [
+              "1",
+              "color"
+            ]
+          },
+          {
+            "quote": "in stock",
+            "kind": "hard",
+            "targets": [
+              "stock"
+            ]
+          }
+        ],
+        "partial_reason": "monetary_relation",
+        "money_debts": [
+          {
+            "amount": "100",
+            "quote": "Want a red widget around 100 credits, in stock",
+            "unit": "credits"
+          }
+        ],
+        "fallbacks": []
+      },
+      "result": false
+    },
+    {
+      "failure": "([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. For \\'Want a red widget around 100 credits, in stock\\', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy. To correct the whole source, say Replace \"Want a red widget around 100 credits, in stock\" with the full comparison.'}}], [{'event': 'context_budget', 'family': 'single_precision', 'step': 0, 'stage': 'compile', 'model': 'anthropic/claude-haiku-5.5', 'estimated_input_token_upper_bound': 9249, 'requested_output_token_reserve': 5000, 'margin_tokens': 64000, 'model_context_tokens': 1000000, 'allowed': True}, {'event': 'compiled', 'family': 'single_precision', 'step': 0, 'stage': 'compile', 'task': 'single.request', 'content_hash': 'afe7e7fe2b52905077c3c9b655a487819383026d093761199a521033884faed1'}, {'event': 'inference', 'family': 'single_precision', 'step': 0, 'stage': 'compile', 'task': 'single.request', 'purpose': 'extract', 'model': 'anthropic/claude-haiku-5.5', 'shape': 'e04fcbb83d861867e788a29034d4650273527ff751f55041f1a32cb9be1f724e', 'attempt': 1, 'status': None, 'outcome': 'success', 'thinking_requested': False, 'bytes': 9263, 'requested_output_tokens': 5000, 'timeout': 40, 'elapsed_seconds': 0.0004233475774526596, 'prompt_tokens': 30, 'completion_tokens': 10, 'cached_tokens': None, 'reasoning_tokens': None, 'cost_usd': '0', 'specialist_attempts': 0, 'reported_cost': '0', 'successful_missing_cost': 0, 'rejected_missing_cost': 0, 'indeterminate_dispatches': 0}, {'event': 'semantic_contract', 'family': 'single_precision', 'step': 0, 'stage': 'compile', 'trees': 0, 'choice_groups': 0, 'relations': 0, 'clause_coverage': 'spans'}, {'event': 'context_budget', 'family': 'single_precision', 'step': 0, 'stage': 'compile', 'model': 'anthropic/claude-sonnet-5', 'estimated_input_token_upper_bound': 11858, 'requested_output_token_reserve': 2500, 'margin_tokens': 64000, 'model_context_tokens': 1000000, 'allowed': True}, {'event': 'compiled', 'family': 'single_precision', 'step': 0, 'stage': 'compile', 'task': 'single.request', 'content_hash': 'ad866a2dfeb2f314e7e9636b023ba8d0144341eab5a38aa759a5bb6ee5ab7554'}, {'event': 'inference', 'family': 'single_precision', 'step': 0, 'stage': 'compile', 'task': 'single.request', 'purpose': 'repair', 'model': 'anthropic/claude-sonnet-5', 'shape': 'e04fcbb83d861867e788a29034d4650273527ff751f55041f1a32cb9be1f724e', 'attempt': 1, 'status': None, 'outcome': 'success', 'thinking_requested': False, 'bytes': 11872, 'requested_output_tokens': 2500, 'timeout': 40, 'elapsed_seconds': 0.00026483647525310516, 'prompt_tokens': 30, 'completion_tokens': 10, 'cached_tokens': None, 'reasoning_tokens': None, 'cost_usd': '0', 'specialist_attempts': 1, 'reported_cost': '0', 'successful_missing_cost': 0, 'rejected_missing_cost': 0, 'indeterminate_dispatches': 0}, {'event': 'semantic_contract', 'family': 'single_precision', 'step': 0, 'stage': 'compile', 'trees': 0, 'choice_groups': 0, 'relations': 0, 'clause_coverage': 'spans'}, {'event': 'compiled_request', 'family': 'single_precision', 'step': 0, 'stage': 'compile', 'items': 1, 'conditions': 1, 'procedures': 1, 'content_hash': '2b2cb2ba0f3fe6a642e02bdf7d936f13ba9f3d0b6389dc340dd1796a48cb4175'}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'budget_meaning', 'tool_role': 'message', 'action_hash': 'bd78682d6e3a66dc6066bf76f2dce86aec00c308454ec387b02ab9b782649891', 'finished': False}, {'event': 'action_outcome', 'family': 'single_precision', 'step': 1, 'stage': 'budget_meaning', 'tool_role': 'message', 'outcome': 'unknown', 'finished': False}, {'event': 'blocked', 'family': 'single_precision', 'step': 1, 'stage': 'budget_meaning', 'reason': 'monetary_clarification_unresolved', 'source': 'Want a red widget around 100 credits, in stock', 'reply': 'At most 100 credits.'}, {'event': 'episode', 'family': 'single_precision', 'step': 1, 'stage': 'budget_meaning', 'outcome': 'unresolved', 'calls': 2, 'request_revision': 0}])"
+    }
+  ],
+  "alternate.py": [
+    {
+      "args": [
+        "Want a red widget around 100 credits, in stock",
+        "100 credits"
+      ],
+      "items": {
+        "1": {
+          "id": "1",
+          "kind": "widget",
+          "quote": "widget",
+          "quantity": 1,
+          "generic": false,
+          "constraints": [
+            {
+              "id": "color",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "unit": "",
+              "hard": true,
+              "quote": "red",
+              "item": "1"
+            }
+          ]
+        }
+      },
+      "contract": {
+        "complete": true,
+        "items": [
+          {
+            "id": "1",
+            "kind": "widget",
+            "quote": "widget",
+            "quantity": 1,
+            "generic": false,
+            "constraints": [
+              {
+                "id": "color",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "unit": "",
+                "hard": true,
+                "quote": "red"
+              }
+            ]
+          }
+        ],
+        "rules": {
+          "budget": 100,
+          "money_unit": "credits",
+          "same_seller": false,
+          "questions_limit": 4,
+          "requires_quote": false
+        },
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": [],
+          "global": false,
+          "quote": ""
+        },
+        "tools": [
+          {
+            "name": "FindItems",
+            "role": "search",
+            "args": {},
+            "paths": {
+              "query": [
+                "query"
+              ]
+            }
+          },
+          {
+            "name": "ReadItem",
+            "role": "detail",
+            "args": {},
+            "paths": {
+              "id": [
+                "id"
+              ]
+            }
+          },
+          {
+            "name": "AskShopper",
+            "role": "message",
+            "args": {},
+            "paths": {
+              "message": [
+                "message"
+              ]
+            }
+          },
+          {
+            "name": "Finish",
+            "role": "buy",
+            "args": {
+              "mode": "buy"
+            },
+            "selectors": {
+              "mode": "buy"
+            },
+            "paths": {
+              "id": [
+                "id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "quantity": [
+                "quantity"
+              ],
+              "lines": [
+                "lines"
+              ]
+            }
+          },
+          {
+            "name": "Finish",
+            "role": "decline",
+            "args": {
+              "mode": "decline"
+            },
+            "selectors": {
+              "mode": "decline"
+            },
+            "paths": {}
+          }
+        ],
+        "searches": [
+          {
+            "item": "1",
+            "tool": "FindItems",
+            "args": {
+              "query": "widget"
+            }
+          }
+        ],
+        "procedures": [
+          {
+            "id": "approval",
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy this exact cart?"
+            },
+            "when": "before_buy",
+            "quote": "Ask for approval before buying",
+            "expects_reply": true,
+            "approval": true,
+            "dependencies": []
+          }
+        ],
+        "coverage_complete": true,
+        "clauses": [
+          {
+            "quote": "Want a red widget around 100 credits, in stock",
+            "kind": "hard",
+            "targets": [
+              "1",
+              "color",
+              "stock",
+              "budget"
+            ]
+          },
+          {
+            "quote": "Ask for approval before buying",
+            "kind": "procedure",
+            "targets": [
+              "approval"
+            ]
+          },
+          {
+            "quote": "Use at most four questions",
+            "kind": "procedure",
+            "targets": [
+              "questions_limit"
+            ]
+          }
+        ]
+      },
+      "result": false
+    },
+    {
+      "args": [
+        "Want a red widget around 100 credits, in stock",
+        "100 credits"
+      ],
+      "items": {
+        "1": {
+          "id": "1",
+          "kind": "widget",
+          "quote": "widget",
+          "quantity": 1,
+          "generic": false,
+          "constraints": [
+            {
+              "id": "color",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "unit": "",
+              "hard": true,
+              "quote": "red",
+              "item": "1"
+            }
+          ]
+        }
+      },
+      "contract": {
+        "complete": false,
+        "items": [
+          {
+            "id": "1",
+            "kind": "widget",
+            "quote": "widget",
+            "quantity": 1,
+            "generic": false,
+            "constraints": [
+              {
+                "id": "color",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "unit": "",
+                "hard": true,
+                "quote": "red"
+              }
+            ]
+          }
+        ],
+        "rules": {
+          "budget": null,
+          "money_unit": "credits",
+          "same_seller": false,
+          "questions_limit": 4,
+          "requires_quote": false,
+          "budget_strict": false
+        },
+        "objective": {
+          "mode": "none",
+          "scope": "item",
+          "criteria": [],
+          "global": false,
+          "quote": ""
+        },
+        "tools": [
+          {
+            "name": "FindItems",
+            "role": "search",
+            "args": {},
+            "paths": {
+              "query": [
+                "query"
+              ]
+            }
+          },
+          {
+            "name": "ReadItem",
+            "role": "detail",
+            "args": {},
+            "paths": {
+              "id": [
+                "id"
+              ]
+            }
+          },
+          {
+            "name": "AskShopper",
+            "role": "message",
+            "args": {},
+            "paths": {
+              "message": [
+                "message"
+              ]
+            }
+          },
+          {
+            "name": "Finish",
+            "role": "buy",
+            "args": {
+              "mode": "buy"
+            },
+            "selectors": {
+              "mode": "buy"
+            },
+            "paths": {
+              "id": [
+                "id"
+              ],
+              "sku": [
+                "sku"
+              ],
+              "quantity": [
+                "quantity"
+              ],
+              "lines": [
+                "lines"
+              ]
+            }
+          },
+          {
+            "name": "Finish",
+            "role": "decline",
+            "args": {
+              "mode": "decline"
+            },
+            "selectors": {
+              "mode": "decline"
+            },
+            "paths": {}
+          }
+        ],
+        "searches": [
+          {
+            "item": "1",
+            "tool": "FindItems",
+            "args": {
+              "query": "widget"
+            }
+          }
+        ],
+        "procedures": [
+          {
+            "id": "approval",
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy this exact cart?"
+            },
+            "when": "before_buy",
+            "quote": "Ask for approval before buying",
+            "expects_reply": true,
+            "approval": true,
+            "dependencies": []
+          }
+        ],
+        "coverage_complete": true,
+        "clauses": [
+          {
+            "quote": "Want a red widget around 100 credits, in stock",
+            "kind": "unresolved",
+            "targets": [
+              "budget"
+            ]
+          },
+          {
+            "quote": "Ask for approval before buying",
+            "kind": "procedure",
+            "targets": [
+              "approval"
+            ]
+          },
+          {
+            "quote": "Use at most four questions",
+            "kind": "procedure",
+            "targets": [
+              "questions_limit"
+            ]
+          },
+          {
+            "quote": "red widget",
+            "kind": "hard",
+            "targets": [
+              "1",
+              "color"
+            ]
+          },
+          {
+            "quote": "in stock",
+            "kind": "hard",
+            "targets": [
+              "stock"
+            ]
+          }
+        ],
+        "partial_reason": "monetary_relation",
+        "money_debts": [
+          {
+            "amount": "100",
+            "quote": "Want a red widget around 100 credits, in stock",
+            "unit": "credits"
+          }
+        ]
+      },
+      "result": false
+    },
+    {
+      "failure": "([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. Give the complete spending comparison for \\'Want a red widget around 100 credits, in stock\\' and its literal unit. Other bounds and duties remain. This is not permission to buy. To correct the source, write Replace \"Want a red widget around 100 credits, in stock\" with the full comparison.'}}], [{'event': 'inference', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 0, 'task': 'single.request', 'model': 'anthropic/claude-haiku-5.5', 'outcome': 'success', 'status': None, 'elapsed_seconds': 0.0001562340185046196, 'requested_output_tokens': 4800, 'timeout': 40, 'cost_usd': '0', 'reported_cost': '0', 'thinking_requested': False, 'estimated_input_token_upper_bound': 6022, 'transport_cost_unknown': 0, 'unpriced_receipt': 0, 'prompt_tokens': 30, 'completion_tokens': 10}, {'event': 'inference', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 0, 'task': 'single.request', 'model': 'anthropic/claude-sonnet-5', 'outcome': 'success', 'status': None, 'elapsed_seconds': 0.00020305532962083817, 'requested_output_tokens': 2500, 'timeout': 40, 'cost_usd': '0', 'reported_cost': '0', 'thinking_requested': False, 'estimated_input_token_upper_bound': 8639, 'transport_cost_unknown': 0, 'unpriced_receipt': 0, 'prompt_tokens': 30, 'completion_tokens': 10}, {'event': 'compiled_request', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 0, 'items': 1, 'conditions': 8, 'content_hash': 'ad866a2dfeb2f314e7e9636b023ba8d0144341eab5a38aa759a5bb6ee5ab7554'}, {'event': 'obligation', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 0, 'key': 'money:ade161ee102b77ef79b74fd509e1ecf35ddc59ba256ebd5cf5a5e2f61726d2d2', 'dependencies': 0, 'witnessed_nodes': 0}, {'event': 'action_outcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, 'tool_role': 'message', 'outcome': 'unknown', 'finished': False}, {'event': 'blocked', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, 'reason': 'monetary_clarification_unresolved', 'source': 'Want a red widget around 100 credits, in stock', 'reply': 'At most 100 credits.'}, {'event': 'obligation', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, 'key': 'money:ade161ee102b77ef79b74fd509e1ecf35ddc59ba256ebd5cf5a5e2f61726d2d2', 'dependencies': 0, 'witnessed_nodes': 0}, {'event': 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, 'outcome': 'unresolved', 'calls': 2, 'request_revision': 0}])"
+    }
+  ]
+}

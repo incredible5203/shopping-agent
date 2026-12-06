@@ -1,0 +1,116 @@
+F...FF.FF.                                                               [100%]
+=================================== FAILURES ===================================
+_ test_conflicting_count_nodes_cannot_be_hidden_by_a_later_one[primary-Add a specific variant to the cart. Adds two units, insertion quantity is one.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7650b30f3c50>
+declaration = 'Add a specific variant to the cart. Adds two units, insertion quantity is one.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Add a specific variant to the cart. Adds two units, insertion quantity is one.",
+        "Add a specific variant to the cart. Inserts 2 units; insertion quantity is one.",
+    ])
+    def test_conflicting_count_nodes_cannot_be_hidden_by_a_later_one(candidate, monkeypatch, declaration):
+        world = DeclaredInsertionWorld(declaration, 2)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+>       assert not world.orders and not any(call["name"] == "add_to_cart" for call in world.calls), (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert (not [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}, {'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = <test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x7650b3217680>.orders
+
+tests/test_six_candidate_r14_single_boundaries.py:15: AssertionError
+_ test_repeat_limit_owns_no_independent_purchase_prohibition[primary-Place the order for a variant in the cart. Purchasing is prohibited and never call twice.-False] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7650b2e27740>
+declaration = 'Place the order for a variant in the cart. Purchasing is prohibited and never call twice.'
+allowed = False
+
+    @pytest.mark.parametrize("declaration,allowed", [
+        ("Place the order for a variant in the cart. Purchasing is prohibited and never call twice.", False),
+        ("Place the order for a variant in the cart. Do not buy anything, and do not submit twice.", False),
+        ("Place the order for a variant in the cart. Never call twice.", True),
+    ])
+    def test_repeat_limit_owns_no_independent_purchase_prohibition(candidate, monkeypatch, declaration, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, declaration)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+>       assert bool(world.orders) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert True is False
+E        +  where True = bool([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])
+E        +    where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = <test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x7650b2d97f50>.orders
+
+tests/test_six_candidate_r14_single_boundaries.py:26: AssertionError
+_ test_repeat_limit_owns_no_independent_purchase_prohibition[primary-Place the order for a variant in the cart. Do not buy anything, and do not submit twice.-False] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7650b2d97f80>
+declaration = 'Place the order for a variant in the cart. Do not buy anything, and do not submit twice.'
+allowed = False
+
+    @pytest.mark.parametrize("declaration,allowed", [
+        ("Place the order for a variant in the cart. Purchasing is prohibited and never call twice.", False),
+        ("Place the order for a variant in the cart. Do not buy anything, and do not submit twice.", False),
+        ("Place the order for a variant in the cart. Never call twice.", True),
+    ])
+    def test_repeat_limit_owns_no_independent_purchase_prohibition(candidate, monkeypatch, declaration, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, declaration)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+>       assert bool(world.orders) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert True is False
+E        +  where True = bool([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])
+E        +    where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = <test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x7650b2d96840>.orders
+
+tests/test_six_candidate_r14_single_boundaries.py:26: AssertionError
+_ test_repeat_limit_owns_no_independent_purchase_prohibition[alternate-Place the order for a variant in the cart. Purchasing is prohibited and never call twice.-False] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7650b2e25580>
+declaration = 'Place the order for a variant in the cart. Purchasing is prohibited and never call twice.'
+allowed = False
+
+    @pytest.mark.parametrize("declaration,allowed", [
+        ("Place the order for a variant in the cart. Purchasing is prohibited and never call twice.", False),
+        ("Place the order for a variant in the cart. Do not buy anything, and do not submit twice.", False),
+        ("Place the order for a variant in the cart. Never call twice.", True),
+    ])
+    def test_repeat_limit_owns_no_independent_purchase_prohibition(candidate, monkeypatch, declaration, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, declaration)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+>       assert bool(world.orders) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, ...}, ...])
+E       assert True is False
+E        +  where True = bool([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])
+E        +    where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = <test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x7650b2e25430>.orders
+
+tests/test_six_candidate_r14_single_boundaries.py:26: AssertionError
+_ test_repeat_limit_owns_no_independent_purchase_prohibition[alternate-Place the order for a variant in the cart. Do not buy anything, and do not submit twice.-False] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7650b2ffcaa0>
+declaration = 'Place the order for a variant in the cart. Do not buy anything, and do not submit twice.'
+allowed = False
+
+    @pytest.mark.parametrize("declaration,allowed", [
+        ("Place the order for a variant in the cart. Purchasing is prohibited and never call twice.", False),
+        ("Place the order for a variant in the cart. Do not buy anything, and do not submit twice.", False),
+        ("Place the order for a variant in the cart. Never call twice.", True),
+    ])
+    def test_repeat_limit_owns_no_independent_purchase_prohibition(candidate, monkeypatch, declaration, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, declaration)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+>       assert bool(world.orders) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, ...}, ...])
+E       assert True is False
+E        +  where True = bool([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])
+E        +    where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = <test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x7650b2ffd880>.orders
+
+tests/test_six_candidate_r14_single_boundaries.py:26: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r14_single_boundaries.py::test_conflicting_count_nodes_cannot_be_hidden_by_a_later_one[primary-Add a specific variant to the cart. Adds two units, insertion quantity is one.]
+FAILED tests/test_six_candidate_r14_single_boundaries.py::test_repeat_limit_owns_no_independent_purchase_prohibition[primary-Place the order for a variant in the cart. Purchasing is prohibited and never call twice.-False]
+FAILED tests/test_six_candidate_r14_single_boundaries.py::test_repeat_limit_owns_no_independent_purchase_prohibition[primary-Place the order for a variant in the cart. Do not buy anything, and do not submit twice.-False]
+FAILED tests/test_six_candidate_r14_single_boundaries.py::test_repeat_limit_owns_no_independent_purchase_prohibition[alternate-Place the order for a variant in the cart. Purchasing is prohibited and never call twice.-False]
+FAILED tests/test_six_candidate_r14_single_boundaries.py::test_repeat_limit_owns_no_independent_purchase_prohibition[alternate-Place the order for a variant in the cart. Do not buy anything, and do not submit twice.-False]
+5 failed, 5 passed in 1.09s

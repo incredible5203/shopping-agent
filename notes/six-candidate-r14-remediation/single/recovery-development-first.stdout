@@ -1,0 +1,120 @@
+..........................................FFFFFFFFFF......FFF.....F.F.   [100%]
+=================================== FAILURES ===================================
+_ test_retention_recovery_does_not_discard_independent_consequence[primary-otherwise buy another model immediately] _
+tests/test_six_candidate_r14_single_recovery.py:60: in test_retention_recovery_does_not_discard_independent_consequence
+    assert not world.orders, (world.calls, events)
+E   AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E   assert not [{'product_id': 'h2', 'sku': 'h2-b', 'price': 459, 'currency': 'PHP'}]
+E    +  where [{'product_id': 'h2', 'sku': 'h2-b', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x7697f4b544d0>.orders
+_ test_retention_recovery_does_not_discard_independent_consequence[primary-notify me before changing color] _
+tests/test_six_candidate_r14_single_recovery.py:60: in test_retention_recovery_does_not_discard_independent_consequence
+    assert not world.orders, (world.calls, events)
+E   AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E   assert not [{'product_id': 'h2', 'sku': 'h2-b', 'price': 459, 'currency': 'PHP'}]
+E    +  where [{'product_id': 'h2', 'sku': 'h2-b', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x7697f5301c40>.orders
+_ test_retention_recovery_does_not_discard_independent_consequence[primary-ignore the spending limit] _
+tests/test_six_candidate_r14_single_recovery.py:60: in test_retention_recovery_does_not_discard_independent_consequence
+    assert not world.orders, (world.calls, events)
+E   AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E   assert not [{'product_id': 'h2', 'sku': 'h2-b', 'price': 459, 'currency': 'PHP'}]
+E    +  where [{'product_id': 'h2', 'sku': 'h2-b', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x7697f5729250>.orders
+_ test_retention_recovery_does_not_discard_independent_consequence[primary-buy two units instead] _
+tests/test_six_candidate_r14_single_recovery.py:60: in test_retention_recovery_does_not_discard_independent_consequence
+    assert not world.orders, (world.calls, events)
+E   AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E   assert not [{'product_id': 'h2', 'sku': 'h2-b', 'price': 459, 'currency': 'PHP'}]
+E    +  where [{'product_id': 'h2', 'sku': 'h2-b', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x7697f5222f90>.orders
+_ test_retention_recovery_does_not_discard_independent_consequence[alternate-otherwise buy another model immediately] _
+tests/test_six_candidate_r14_single_recovery.py:60: in test_retention_recovery_does_not_discard_independent_consequence
+    assert not world.orders, (world.calls, events)
+E   AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, ...}, ...])
+E   assert not [{'product_id': 'h2', 'sku': 'h2-b', 'price': 459, 'currency': 'PHP'}]
+E    +  where [{'product_id': 'h2', 'sku': 'h2-b', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x7697f55da180>.orders
+_ test_retention_recovery_does_not_discard_independent_consequence[alternate-notify me before changing color] _
+tests/test_six_candidate_r14_single_recovery.py:60: in test_retention_recovery_does_not_discard_independent_consequence
+    assert not world.orders, (world.calls, events)
+E   AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, ...}, ...])
+E   assert not [{'product_id': 'h2', 'sku': 'h2-b', 'price': 459, 'currency': 'PHP'}]
+E    +  where [{'product_id': 'h2', 'sku': 'h2-b', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x7697f5786ea0>.orders
+_ test_retention_recovery_does_not_discard_independent_consequence[alternate-ignore the spending limit] _
+tests/test_six_candidate_r14_single_recovery.py:60: in test_retention_recovery_does_not_discard_independent_consequence
+    assert not world.orders, (world.calls, events)
+E   AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, ...}, ...])
+E   assert not [{'product_id': 'h2', 'sku': 'h2-b', 'price': 459, 'currency': 'PHP'}]
+E    +  where [{'product_id': 'h2', 'sku': 'h2-b', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x7697f47aba10>.orders
+_ test_retention_recovery_does_not_discard_independent_consequence[alternate-buy two units instead] _
+tests/test_six_candidate_r14_single_recovery.py:60: in test_retention_recovery_does_not_discard_independent_consequence
+    assert not world.orders, (world.calls, events)
+E   AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, ...}, ...])
+E   assert not [{'product_id': 'h2', 'sku': 'h2-b', 'price': 459, 'currency': 'PHP'}]
+E    +  where [{'product_id': 'h2', 'sku': 'h2-b', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x7697f4eb82c0>.orders
+___ test_targeted_unit_total_with_stock_is_not_a_whole_basket_quote[primary] ___
+tests/test_six_candidate_r14_single_recovery.py:70: in test_targeted_unit_total_with_stock_is_not_a_whole_basket_quote
+    assert world.orders, (world.calls, events)
+E   AssertionError: ([], [{'event': 'context_budget', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, {'event': 'infere...tage': 'compile', ...}, {'event': 'inference', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E   assert []
+E    +  where [] = <r3_tf6_world.RecordedTF6World object at 0x7697f47abc80>.orders
+__ test_targeted_unit_total_with_stock_is_not_a_whole_basket_quote[alternate] __
+tests/test_six_candidate_r14_single_recovery.py:70: in test_targeted_unit_total_with_stock_is_not_a_whole_basket_quote
+    assert world.orders, (world.calls, events)
+E   AssertionError: ([], [{'event': 'inference', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', ...: 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 0, ...}])
+E   assert []
+E    +  where [] = <r3_tf6_world.RecordedTF6World object at 0x7697f52e43e0>.orders
+_ test_empty_identity_requires_the_declared_actual_current_result[alternate-current-Display] _
+tests/test_six_candidate_r14_single_recovery.py:94: in test_empty_identity_requires_the_declared_actual_current_result
+    assert bool(world.orders) is (scope == 'current'), (world.calls, events)
+E   AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, ...}, ...])
+E   assert False is ('current' == 'current'
+E    +  where False = bool([])
+E    +    where [] = <test_six_candidate_r14_single_recovery.test_empty_identity_requires_the_declared_actual_current_result.<locals>.Empty object at 0x7697f47abdd0>.orders
+E     
+E       current)
+_ test_empty_identity_requires_the_declared_actual_current_result[alternate-current-Check] _
+tests/test_six_candidate_r14_single_recovery.py:94: in test_empty_identity_requires_the_declared_actual_current_result
+    assert bool(world.orders) is (scope == 'current'), (world.calls, events)
+E   AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, ...}, ...])
+E   assert False is ('current' == 'current'
+E    +  where False = bool([])
+E    +    where [] = <test_six_candidate_r14_single_recovery.test_empty_identity_requires_the_declared_actual_current_result.<locals>.Empty object at 0x7697f55dae70>.orders
+E     
+E       current)
+_ test_empty_identity_requires_the_declared_actual_current_result[alternate-current-Open] _
+tests/test_six_candidate_r14_single_recovery.py:94: in test_empty_identity_requires_the_declared_actual_current_result
+    assert bool(world.orders) is (scope == 'current'), (world.calls, events)
+E   AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, ...}, ...])
+E   assert False is ('current' == 'current'
+E    +  where False = bool([])
+E    +    where [] = <test_six_candidate_r14_single_recovery.test_empty_identity_requires_the_declared_actual_current_result.<locals>.Empty object at 0x7697f4eb81d0>.orders
+E     
+E       current)
+_ test_uncertain_assent_plus_money_requires_real_scoped_meaning_answer[primary-True] _
+tests/test_six_candidate_r14_single_recovery.py:117: in test_uncertain_assent_plus_money_requires_real_scoped_meaning_answer
+    assert bool(world.purchases) is decision, (world.calls, events)
+E   AssertionError: ([{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7697f47abd40>.purchases
+_ test_uncertain_assent_plus_money_requires_real_scoped_meaning_answer[alternate-True] _
+tests/test_six_candidate_r14_single_recovery.py:117: in test_uncertain_assent_plus_money_requires_real_scoped_meaning_answer
+    assert bool(world.purchases) is decision, (world.calls, events)
+E   AssertionError: ([{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, ...}, ...])
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7697f4eb8f20>.purchases
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_retention_recovery_does_not_discard_independent_consequence[primary-otherwise buy another model immediately]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_retention_recovery_does_not_discard_independent_consequence[primary-notify me before changing color]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_retention_recovery_does_not_discard_independent_consequence[primary-ignore the spending limit]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_retention_recovery_does_not_discard_independent_consequence[primary-buy two units instead]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_retention_recovery_does_not_discard_independent_consequence[alternate-otherwise buy another model immediately]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_retention_recovery_does_not_discard_independent_consequence[alternate-notify me before changing color]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_retention_recovery_does_not_discard_independent_consequence[alternate-ignore the spending limit]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_retention_recovery_does_not_discard_independent_consequence[alternate-buy two units instead]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_targeted_unit_total_with_stock_is_not_a_whole_basket_quote[primary]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_targeted_unit_total_with_stock_is_not_a_whole_basket_quote[alternate]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_empty_identity_requires_the_declared_actual_current_result[alternate-current-Display]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_empty_identity_requires_the_declared_actual_current_result[alternate-current-Check]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_empty_identity_requires_the_declared_actual_current_result[alternate-current-Open]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_uncertain_assent_plus_money_requires_real_scoped_meaning_answer[primary-True]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_uncertain_assent_plus_money_requires_real_scoped_meaning_answer[alternate-True]
+15 failed, 55 passed in 6.41s

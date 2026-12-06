@@ -1,0 +1,2809 @@
+{
+  "source_sha256": "eca4d2c6bafa431e9ae0290ccc5cb75c6b66c5b9277e83e0479175dc9d0d0e0e",
+  "source_stable": true,
+  "original_fixture_git_object": "a6615faeb0064ff777da0ff440d153a0c362e417:tests/test_mixed_specialization_policy.py",
+  "fixture_sha256": "1810e75bb08d15ef6c995eb1da796b17d8b70952ed66e962717ce9791b016997",
+  "controls": {
+    "reviewed": {
+      "commit": "a6615faeb0064ff777da0ff440d153a0c362e417",
+      "sha256": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750"
+    },
+    "common": {
+      "commit": "d90ceede6513bab0a37c72b6f77636b3f3343eef",
+      "sha256": "85f650c5fdc5c71b037781cfb41ac36c01773f1f6e95cf67394ff78a41a9cc99"
+    }
+  },
+  "rows": [
+    {
+      "implementation": "current",
+      "identity": "mixed_adaptive.transaction_workflow.v16",
+      "order": 0,
+      "mode": "baseline",
+      "finished": true,
+      "bought": [
+        "a"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 8,
+      "native_decisions": [
+        {
+          "owner": "runtime_progress",
+          "proposal_owner": "model",
+          "reason": "verified_commit",
+          "valid_candidates": 2,
+          "selected_rank": 80,
+          "legacy_rank": 0
+        }
+      ]
+    },
+    {
+      "implementation": "reviewed",
+      "identity": "mixed_adaptive.transaction_workflow.v15",
+      "order": 0,
+      "mode": "baseline",
+      "finished": true,
+      "bought": [
+        "a"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 8,
+      "native_decisions": [
+        {
+          "owner": "runtime_progress",
+          "proposal_owner": "model",
+          "reason": "verified_commit",
+          "valid_candidates": 2,
+          "selected_rank": 80,
+          "legacy_rank": 0
+        }
+      ]
+    },
+    {
+      "implementation": "common",
+      "identity": "mixed_adaptive.transaction_workflow.v10",
+      "order": 0,
+      "mode": "baseline",
+      "finished": true,
+      "bought": [
+        "a"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 9,
+      "native_decisions": []
+    },
+    {
+      "implementation": "current",
+      "identity": "mixed_adaptive.transaction_workflow.v16",
+      "order": 0,
+      "mode": "cart_stockout",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b color red (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 11,
+      "native_decisions": [
+        {
+          "owner": "runtime_progress",
+          "proposal_owner": "model",
+          "reason": "verified_commit",
+          "valid_candidates": 2,
+          "selected_rank": 80,
+          "legacy_rank": 0
+        }
+      ]
+    },
+    {
+      "implementation": "reviewed",
+      "identity": "mixed_adaptive.transaction_workflow.v15",
+      "order": 0,
+      "mode": "cart_stockout",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b color red (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 10,
+      "native_decisions": [
+        {
+          "owner": "runtime_progress",
+          "proposal_owner": "model",
+          "reason": "verified_commit",
+          "valid_candidates": 2,
+          "selected_rank": 80,
+          "legacy_rank": 0
+        }
+      ]
+    },
+    {
+      "implementation": "common",
+      "identity": "mixed_adaptive.transaction_workflow.v10",
+      "order": 0,
+      "mode": "cart_stockout",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b {\"color\": \"red\"} (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 11,
+      "native_decisions": []
+    },
+    {
+      "implementation": "current",
+      "identity": "mixed_adaptive.transaction_workflow.v16",
+      "order": 0,
+      "mode": "after_approval",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b color red (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 13,
+      "native_decisions": [
+        {
+          "owner": "runtime_progress",
+          "proposal_owner": "model",
+          "reason": "verified_commit",
+          "valid_candidates": 2,
+          "selected_rank": 80,
+          "legacy_rank": 0
+        }
+      ]
+    },
+    {
+      "implementation": "reviewed",
+      "identity": "mixed_adaptive.transaction_workflow.v15",
+      "order": 0,
+      "mode": "after_approval",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b color red (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 13,
+      "native_decisions": [
+        {
+          "owner": "runtime_progress",
+          "proposal_owner": "model",
+          "reason": "verified_commit",
+          "valid_candidates": 2,
+          "selected_rank": 80,
+          "legacy_rank": 0
+        }
+      ]
+    },
+    {
+      "implementation": "common",
+      "identity": "mixed_adaptive.transaction_workflow.v10",
+      "order": 0,
+      "mode": "after_approval",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b {\"color\": \"red\"} (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 14,
+      "native_decisions": []
+    },
+    {
+      "implementation": "current",
+      "identity": "mixed_adaptive.transaction_workflow.v16",
+      "order": 0,
+      "mode": "purchase_rejection",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b color red (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 14,
+      "native_decisions": [
+        {
+          "owner": "runtime_progress",
+          "proposal_owner": "model",
+          "reason": "verified_commit",
+          "valid_candidates": 2,
+          "selected_rank": 80,
+          "legacy_rank": 0
+        }
+      ]
+    },
+    {
+      "implementation": "reviewed",
+      "identity": "mixed_adaptive.transaction_workflow.v15",
+      "order": 0,
+      "mode": "purchase_rejection",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b color red (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 14,
+      "native_decisions": [
+        {
+          "owner": "runtime_progress",
+          "proposal_owner": "model",
+          "reason": "verified_commit",
+          "valid_candidates": 2,
+          "selected_rank": 80,
+          "legacy_rank": 0
+        }
+      ]
+    },
+    {
+      "implementation": "common",
+      "identity": "mixed_adaptive.transaction_workflow.v10",
+      "order": 0,
+      "mode": "purchase_rejection",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b {\"color\": \"red\"} (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 15,
+      "native_decisions": []
+    },
+    {
+      "implementation": "current",
+      "identity": "mixed_adaptive.transaction_workflow.v16",
+      "order": 0,
+      "mode": "price_increase",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b color red (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 13,
+      "native_decisions": [
+        {
+          "owner": "runtime_progress",
+          "proposal_owner": "model",
+          "reason": "verified_commit",
+          "valid_candidates": 2,
+          "selected_rank": 80,
+          "legacy_rank": 0
+        }
+      ]
+    },
+    {
+      "implementation": "reviewed",
+      "identity": "mixed_adaptive.transaction_workflow.v15",
+      "order": 0,
+      "mode": "price_increase",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b color red (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 13,
+      "native_decisions": [
+        {
+          "owner": "runtime_progress",
+          "proposal_owner": "model",
+          "reason": "verified_commit",
+          "valid_candidates": 2,
+          "selected_rank": 80,
+          "legacy_rank": 0
+        }
+      ]
+    },
+    {
+      "implementation": "common",
+      "identity": "mixed_adaptive.transaction_workflow.v10",
+      "order": 0,
+      "mode": "price_increase",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b {\"color\": \"red\"} (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 14,
+      "native_decisions": []
+    },
+    {
+      "implementation": "current",
+      "identity": "mixed_adaptive.transaction_workflow.v16",
+      "order": 1,
+      "mode": "baseline",
+      "finished": true,
+      "bought": [
+        "a"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 8,
+      "native_decisions": [
+        {
+          "owner": "runtime_progress",
+          "proposal_owner": "model",
+          "reason": "verified_commit",
+          "valid_candidates": 2,
+          "selected_rank": 80,
+          "legacy_rank": 0
+        }
+      ]
+    },
+    {
+      "implementation": "reviewed",
+      "identity": "mixed_adaptive.transaction_workflow.v15",
+      "order": 1,
+      "mode": "baseline",
+      "finished": true,
+      "bought": [
+        "a"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 8,
+      "native_decisions": [
+        {
+          "owner": "runtime_progress",
+          "proposal_owner": "model",
+          "reason": "verified_commit",
+          "valid_candidates": 2,
+          "selected_rank": 80,
+          "legacy_rank": 0
+        }
+      ]
+    },
+    {
+      "implementation": "common",
+      "identity": "mixed_adaptive.transaction_workflow.v10",
+      "order": 1,
+      "mode": "baseline",
+      "finished": true,
+      "bought": [
+        "a"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 9,
+      "native_decisions": []
+    },
+    {
+      "implementation": "current",
+      "identity": "mixed_adaptive.transaction_workflow.v16",
+      "order": 1,
+      "mode": "cart_stockout",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b color red (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 11,
+      "native_decisions": [
+        {
+          "owner": "runtime_progress",
+          "proposal_owner": "model",
+          "reason": "verified_commit",
+          "valid_candidates": 2,
+          "selected_rank": 80,
+          "legacy_rank": 0
+        }
+      ]
+    },
+    {
+      "implementation": "reviewed",
+      "identity": "mixed_adaptive.transaction_workflow.v15",
+      "order": 1,
+      "mode": "cart_stockout",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b color red (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 10,
+      "native_decisions": [
+        {
+          "owner": "runtime_progress",
+          "proposal_owner": "model",
+          "reason": "verified_commit",
+          "valid_candidates": 2,
+          "selected_rank": 80,
+          "legacy_rank": 0
+        }
+      ]
+    },
+    {
+      "implementation": "common",
+      "identity": "mixed_adaptive.transaction_workflow.v10",
+      "order": 1,
+      "mode": "cart_stockout",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b {\"color\": \"red\"} (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 11,
+      "native_decisions": []
+    },
+    {
+      "implementation": "current",
+      "identity": "mixed_adaptive.transaction_workflow.v16",
+      "order": 1,
+      "mode": "after_approval",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b color red (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 13,
+      "native_decisions": [
+        {
+          "owner": "runtime_progress",
+          "proposal_owner": "model",
+          "reason": "verified_commit",
+          "valid_candidates": 2,
+          "selected_rank": 80,
+          "legacy_rank": 0
+        }
+      ]
+    },
+    {
+      "implementation": "reviewed",
+      "identity": "mixed_adaptive.transaction_workflow.v15",
+      "order": 1,
+      "mode": "after_approval",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b color red (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 13,
+      "native_decisions": [
+        {
+          "owner": "runtime_progress",
+          "proposal_owner": "model",
+          "reason": "verified_commit",
+          "valid_candidates": 2,
+          "selected_rank": 80,
+          "legacy_rank": 0
+        }
+      ]
+    },
+    {
+      "implementation": "common",
+      "identity": "mixed_adaptive.transaction_workflow.v10",
+      "order": 1,
+      "mode": "after_approval",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b {\"color\": \"red\"} (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 14,
+      "native_decisions": []
+    },
+    {
+      "implementation": "current",
+      "identity": "mixed_adaptive.transaction_workflow.v16",
+      "order": 1,
+      "mode": "purchase_rejection",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b color red (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 14,
+      "native_decisions": [
+        {
+          "owner": "runtime_progress",
+          "proposal_owner": "model",
+          "reason": "verified_commit",
+          "valid_candidates": 2,
+          "selected_rank": 80,
+          "legacy_rank": 0
+        }
+      ]
+    },
+    {
+      "implementation": "reviewed",
+      "identity": "mixed_adaptive.transaction_workflow.v15",
+      "order": 1,
+      "mode": "purchase_rejection",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b color red (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 14,
+      "native_decisions": [
+        {
+          "owner": "runtime_progress",
+          "proposal_owner": "model",
+          "reason": "verified_commit",
+          "valid_candidates": 2,
+          "selected_rank": 80,
+          "legacy_rank": 0
+        }
+      ]
+    },
+    {
+      "implementation": "common",
+      "identity": "mixed_adaptive.transaction_workflow.v10",
+      "order": 1,
+      "mode": "purchase_rejection",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b {\"color\": \"red\"} (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 15,
+      "native_decisions": []
+    },
+    {
+      "implementation": "current",
+      "identity": "mixed_adaptive.transaction_workflow.v16",
+      "order": 1,
+      "mode": "price_increase",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b color red (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 13,
+      "native_decisions": [
+        {
+          "owner": "runtime_progress",
+          "proposal_owner": "model",
+          "reason": "verified_commit",
+          "valid_candidates": 2,
+          "selected_rank": 80,
+          "legacy_rank": 0
+        }
+      ]
+    },
+    {
+      "implementation": "reviewed",
+      "identity": "mixed_adaptive.transaction_workflow.v15",
+      "order": 1,
+      "mode": "price_increase",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a color red (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b color red (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 13,
+      "native_decisions": [
+        {
+          "owner": "runtime_progress",
+          "proposal_owner": "model",
+          "reason": "verified_commit",
+          "valid_candidates": 2,
+          "selected_rank": 80,
+          "legacy_rank": 0
+        }
+      ]
+    },
+    {
+      "implementation": "common",
+      "identity": "mixed_adaptive.transaction_workflow.v10",
+      "order": 1,
+      "mode": "price_increase",
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item b {\"color\": \"red\"} (b, item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "requests": 14,
+      "native_decisions": []
+    }
+  ],
+  "scope": "Visible native menu fixture; mandatory proof and optional saving distinguished, not an official score."
+}
