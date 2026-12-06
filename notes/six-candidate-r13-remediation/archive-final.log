@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r13-remediation/verify_archive_readonly.py", line 34, in <module>
+    main()
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r13-remediation/verify_archive_readonly.py", line 26, in main
+    runpy.run_path(str(ROOT / "winners/verify_archive.py"), run_name="__main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/_tensor/oro/private/oro/winners/verify_archive.py", line 91, in <module>
+    main()
+  File "/work/_tensor/oro/private/oro/winners/verify_archive.py", line 73, in main
+    assert (path.parent / target).exists(), (str(path), target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('/work/_tensor/oro/private/oro/notes/six-candidate-specialization-audit.md', 'strategy-families-ko.md:15')

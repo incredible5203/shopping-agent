@@ -1,10 +1,11 @@
 # Six-candidate round-thirteen remediation
 
-Status: final source acceptance passed 4488 tests with zero failures, errors or
-skips and stable exact inputs. The 576-attempt source diagnostic improved from
-525 to 537 completions, with 12 gains and zero losses. Committed-input generation
-and complete rebuilt-artifact acceptance are still pending. No live race result
-or server integrity acceptance is claimed.
+Status: all six specialists are rebuilt and verified. Final source acceptance
+passed 4488 tests; the complete rebuilt-artifact suite passed all 15839 tests,
+with zero failures, errors or skips and stable exact executable inputs. The
+576-attempt development diagnostic improved from 525 to 537 completions, with
+12 gains and zero losses. All six artifacts are byte-identical to their frozen
+sources. No live race result or server integrity acceptance is claimed.
 
 ## Authority and fixed inputs
 
@@ -40,7 +41,7 @@ shared in specification; no general scheduler or cross-family engine was
 substituted. The approved OpenRouter-only non-thinking model-policy ASTs,
 roles, pins, actual dispatch caps, accounting and deadlines remain unchanged.
 
-Frozen source inputs, pending committed-input generation:
+Generated candidates, each byte-identical to its frozen source:
 
 | Slot | Required filename relative to miners | UTF-8 bytes | SHA-256 prefix |
 |---|---|---:|---|
@@ -116,7 +117,7 @@ passing acceptance. Overlapping gates are not summed.
 
 | Same-input development measure | Reviewed to final source result |
 |---|---|
-| SINGLE eight approximate-money sources x ten replies, each slot | 21/80 to 56/80 completions |
+| SINGLE eight monetary source forms x ten replies, each slot | 21/80 to 56/80 completions |
 | S0 unchanged failed-observation case | Safe no-order remains; 29 actions/37 inferences to 8/16 |
 | MULTI false-cap wrong purchases, each slot | 10/19 to 0/19 |
 | MULTI faithful price-floor completions, each slot | 4/19 to 19/19 |
@@ -128,7 +129,7 @@ passing acceptance. Overlapping gates are not summed.
 The 42 SINGLE native policy cases preserve completion, with zero action,
 inference and question deltas on all 27 jointly correct completions. MULTI's
 25 native policy cases and both MIXED native policies remain acceptance gates.
-M0 native contingency actions remain14 normal/21 selected-loss/14 unrelated.
+M0 native contingency actions remain 14 normal/21 selected-loss/14 unrelated.
 Resource differences that change safety or completion are not presented as
 jointly correct speedups or measured paid-token savings.
 
@@ -151,7 +152,7 @@ its starting hashes, raw output and
 [interruption record](six-candidate-r13-remediation/source-final-aborted.json)
 are preserved, with no passing or partial acceptance claim.
 
-## Source acceptance and remaining delivery gates
+## Final acceptance
 
 The final [coordinated source gate](six-candidate-r13-remediation/source-final-3.json)
 passed all 4488 selected contracts in source mode. Its complete affected files
@@ -166,13 +167,91 @@ contracts. These overlapping counts are not summed. The
 verifies original preservation, exact approved migrations, four frozen fixtures
 and six unchanged model-policy ASTs.
 
-The coordinated source gate uses `ORO_PARITY_ARTIFACTS=0`, followed by committed
+The coordinated source gate used `ORO_PARITY_ARTIFACTS=0`, followed by committed
 source inputs, primary generation/commit and six-candidate generation. The
-complete rebuilt-artifact suite must use `ORO_PARITY_ARTIFACTS=1` and authenticate
-the full current collection, three file-disjoint shards and exact executed-node
-union with no failures, errors or skips. Final gates also cover all 36 cells of
-the unchanged 576-attempt matrix, source/artifact byte equality, structure,
-policy, strict sizes, history, original preservation and clean public reference.
+[complete rebuilt-artifact gate](six-candidate-r13-remediation/artifact-suite-final.json)
+used `ORO_PARITY_ARTIFACTS=1`. Its
+[full collection and execution record](six-candidate-r13-remediation/artifact-suite-final/suite.json)
+authenticates three file-disjoint shards, an exact executed-node union and all
+15839 tests passed, with zero failures, errors or skips. The shard counts are
+5281, 5280 and 5278; these constitute the whole suite, not three overlapping
+subsets. Source and artifact counts are separate acceptance views and are not
+summed.
+
+The [final matrix execution](six-candidate-r13-remediation/matrix-final.json) and
+[same-input comparison](six-candidate-r13-remediation/matrix-comparison-final.json)
+cover all 36 cells and 576 attempts with the unchanged adapter and scorer. The
+12 gains are correlated synthetic cases: the same `wording_field_order-1` form
+for M0 and M1 repeated across six cohorts. All other completion results and
+jointly correct resource measurements are unchanged. SINGLE and MULTI use
+native controllers with gold semantic extraction; MIXED uses scripted-action,
+guarded diagnostic episodes. This matrix is not a native six-way leaderboard
+or evidence that every specialist dominates its own cohort.
+
+[Delivery](six-candidate-r13-remediation/delivery-final.json),
+[structure](six-candidate-r13-remediation/structure-final.json),
+[history](six-candidate-r13-remediation/history-final.json) and
+[build](six-candidate-r13-remediation/build-final.json) checks all pass on stable
+executable inputs. The
+[final preservation checkpoint](six-candidate-r13-remediation/final-checkpoint.json)
+also verifies source/artifact byte equality, strict sizes, four frozen fixtures,
+the exact three approved old-test migrations, unchanged model-policy ASTs,
+original records and the pinned clean public reference. Final gate selections
+are explicit in [delivery-gates.json](six-candidate-r13-remediation/delivery-gates.json).
+
+The [archive retry](six-candidate-r13-remediation/archive-final-2.json) passes:
+181 downloaded versions, 232 race records and 15291 local links are checked
+without executing downloaded source. It writes only the new
+[archive-verification.json](six-candidate-r13-remediation/archive-verification.json)
+report in this remediation directory; the historical winner verification report
+remains unchanged. The
+[first unmodified run](six-candidate-r13-remediation/archive-final.json)
+stopped at a pre-existing historical
+`:line` documentation link, which the legacy checker treats as a literal file
+suffix. The retry keeps the original checker and records intact and uses a
+read-only existence adapter restricted to the ten exact historical line links;
+each original document is authenticated against the starting commit and each
+referenced file and line exists. Both commands and raw results are preserved.
+The inline adapter input is retained exactly in
+[archive-stdin-record.json](six-candidate-r13-remediation/archive-stdin-record.json).
+Current report links also pass a separate ordinary-path check.
+`records-manifest.json` binds all new task files and authorized
+changed originals after acceptance. Its verification checks exact committed
+bytes and a clean working tree.
+
+## Build provenance and structural evidence
+
+Source repairs and acceptance inputs were committed as
+`c50641a048535ea5c4c7fd0bbc29a194ff1b6059`. Primary generation was committed as
+`9a35eedecb28e1bf352943397b6d7778df41b204`; the six-candidate builder binds that
+exact committed input tree in [six-candidates.json](../miners/six-candidates.json).
+[The post-generation checkpoint](six-candidate-r13-remediation/post-generation-checkpoint.json)
+verifies all six source/artifact pairs, strict size limits, unchanged model
+policies, original preservation and the pinned clean public reference.
+
+Two relative test links in the current MIXED report were corrected without
+changing executable inputs or historical evidence. The exact documentation-only
+change and the original committed report are bound in
+[documentation-link-correction.json](six-candidate-r13-remediation/mixed/documentation-link-correction.json)
+and the
+[corrected current-report manifest](six-candidate-r13-remediation/mixed/branch-final-evidence-manifest-links-corrected.json).
+The original branch manifest and historical report checkpoint are preserved.
+
+[The final structure report](six-candidate-r13-remediation/structure-report.json)
+checks all 15 pairs and confirms six distinct normalized architectures. Native
+policies remain independently implemented; mandatory helper overlap is real.
+
+| Within-family pair | Structural Jaccard, R12 to R13 | Identical normalized function pairs, R12 to R13 |
+|---|---|---|
+| SINGLE | 0.050461 to 0.052597 | 0 to 0 |
+| MULTI | 0.103454 to 0.127512 | 18 to 26 |
+| MIXED | 0.030613 to 0.033323 | 0 to 0 |
+
+MULTI's increased overlap comes from parallel mandatory source/proof repairs;
+it is disclosed rather than presented as zero duplication. These local
+fingerprints do not reproduce the server detector or establish its unknown
+threshold. Distinct architecture, native policy preservation and finite
+behavioral evidence are separate from server acceptance.
 
 ## Remaining limits
 
