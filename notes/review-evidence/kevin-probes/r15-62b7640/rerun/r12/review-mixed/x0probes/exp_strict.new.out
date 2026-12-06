@@ -1,0 +1,19 @@
+valid baseline                                                 accepted; constraint_diagnostics=[]
+item_intents.kind singular "headphone"                         WHOLE PATCH REJECTED (ValueError: item_intents.kind: must occur as a phrase in the shopper quote)
+item_intents.generic true                                      WHOLE PATCH REJECTED (ValueError: item_intents.generic: a named product kind cannot become generic)
+item_intents.item "headphones" (expected_quantities key "1")   WHOLE PATCH REJECTED (ValueError: item_intents: expected a sourced requested item and kind)
+procedure quote paraphrased                                    WHOLE PATCH REJECTED (ValueError: procedural plan is unresolved: ungrounded procedure)
+fallback cites an ungrounded/omitted requirement id            WHOLE PATCH REJECTED (PlanValidationError: fallbacks: invalid fallback atom; expected scoped requirement IDs)
+criteria direction "desc"                                      WHOLE PATCH REJECTED (PlanValidationError: criteria[0].direction: ranking direction must be min or max; expected a typed criteria rec)
+money_unit null                                                WHOLE PATCH REJECTED (PlanValidationError: money_unit: money unit must be literal text; expected a typed money_unit value)
+budget "459" (string)                                          WHOLE PATCH REJECTED (PlanValidationError: budget: budget must be finite and nonnegative; expected a typed budget value)
+requirements_complete "true" (string)                          WHOLE PATCH REJECTED (PlanValidationError: requirements_complete: plan flag must be boolean: requirements_complete; expected a typed )
+record_bindings null                                           WHOLE PATCH REJECTED (PlanValidationError: record_bindings: plan field cannot be null: record_bindings; expected a typed record_bindi)
+candidate_items null                                           WHOLE PATCH REJECTED (PlanValidationError: candidate_items: plan field cannot be null: candidate_items; expected a typed candidate_it)
+objective kind "constraints"                                   WHOLE PATCH REJECTED (ValueError: objective: expected sourced kind and item/basket scope)
+clauses: one clause misses the word "firm"                     WHOLE PATCH REJECTED (PlanValidationError: clauses: invalid quoted span or target: I need headphones at or below 459 PHP, in stock. I)
+clauses: complete but one non-unique quote "PHP" w/o span      accepted; constraint_diagnostics=[]
+op "<=" instead of "le"                                        WHOLE PATCH REJECTED (PlanValidationError: requirements[0].op: unsupported constraint operator; expected a typed requirements record)
+requirement quote paraphrased ("under 459 PHP")                accepted; constraint_diagnostics=['ungrounded requirement was not installed']
+variant_bindings null                                          accepted; constraint_diagnostics=[]
+bootstrap allowed for this query? False

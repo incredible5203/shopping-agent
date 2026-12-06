@@ -1,0 +1,15 @@
+new pos "No, I'd prefer matte."                    X0:no-buy  X1:no-buy
+new pos 'No — matte, please.'                      X0:no-buy  X1:no-buy
+new pos 'No, I want matte.'                        X0:BUY matte  X1:BUY matte
+new pos 'No, I would rather have matte.'           X0:no-buy  X1:no-buy
+new pos 'No thanks, matte.'                        X0:no-buy  X1:no-buy
+new pos 'No, make it matte.'                       X0:no-buy  X1:no-buy
+new pos "No, I'd still like matte."                X0:no-buy  X1:no-buy
+new pos 'No. Matte.'                               X0:BUY matte  X1:BUY matte
+new pos 'No, matte please.'                        X0:BUY matte  X1:BUY matte
+new pos 'Nope, I need it in matte.'                X0:BUY matte  X1:BUY matte
+new neg "No, I'd prefer matte. Also add a case."   X0:no-buy  X1:no-buy
+new neg 'No, I would like gloss.'                  X0:no-buy  X1:no-buy
+new neg "No, I'd like matte or gloss."             X0:no-buy  X1:no-buy
+new neg 'No, matte and include a cable.'           X0:no-buy  X1:no-buy
+new completions: X0 4/10 X1 4/10; negatives held: X0 4/4 X1 4/4

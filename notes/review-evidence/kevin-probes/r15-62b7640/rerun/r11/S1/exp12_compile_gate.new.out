@@ -1,0 +1,7 @@
+OK      baseline
+REJECT  sentence-initial capital, kind lowercased -> ValueError: invalid_item_or_conditions
+REJECT  generic:true for 'any gaming monitor' -> ValueError: ambiguous_item
+REJECT  model sets complete:false (prompt: 'uncertain means complete:false') -> ValueError: request_incomplete
+REJECT  objective mode none but quote missing -> fine; mode lexicographic w/o quote -> ValueError: invalid_objective
+OK      clauses leave the trailing '?' uncovered
+REJECT  null optional list (conversions: null) -> ValueError: invalid_conversions

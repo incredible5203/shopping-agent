@@ -1,0 +1,16 @@
+M0 [] ['unresolved request revisions']
+  Q: For your requested widget, any preference for colour? Observed values: "red", "green".
+  A: No preference.
+  Q: May I buy 1 x Widget A (ID a); final payable 30 credits?
+  A: Green, get that one.
+  Q: Your requirement "Green, get that one" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.
+  A: Colour must be green.
+  calls ["search{'query': 'widget'}", "view{'product_id': 'a'}", "view{'product_id': 'b'}", "message{'content': 'For your requested widget, ", "view{'product_id': 'a'}", "message{'content': 'May I buy 1 x Widget A (ID ", 'message{\'content\': \'Your requirement "Green, ge', "search{'query': 'widget'}"]
+M1 [] ['unresolved shopper update']
+  Q: For your requested widget, any preference for observed property colour? Observed values: "red", "green".
+  A: No preference.
+  Q: May I buy 1 x Widget A (ID a); final payable 30 credits?
+  A: Green, get that one.
+  Q: I still cannot establish unrepresented shopper clause from "Green, get that one". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.
+  A: Colour must be green.
+  calls ["search{'query': 'widget'}", "view{'product_id': 'a'}", "view{'product_id': 'b'}", "message{'content': 'For your requested widget, ", "view{'product_id': 'a'}", "message{'content': 'May I buy 1 x Widget A (ID ", "message{'content': 'I still cannot establish un", "search{'query': 'widget'}"]

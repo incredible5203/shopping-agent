@@ -1,0 +1,25 @@
+[E1 decode budget=12599] outcome=UNFINISHED (no order/decline) env_steps=0 inference_calls=2
+    calls: []
+    messages: []
+    blocked: []
+    compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 0, 'stage': 'compile', 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'calls': 2}]
+[E2 decode budget=null] outcome=UNFINISHED (no order/decline) env_steps=0 inference_calls=2
+    calls: []
+    messages: []
+    blocked: []
+    compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 0, 'stage': 'compile', 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'calls': 2}]
+[E3 partial protocol, natural reply] outcome=UNFINISHED (no order/decline) env_steps=1 inference_calls=1
+    calls: ['message']
+    messages: ["Budget meaning only. For 'Want a gaming monitor around 12599 PHP, in stock', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy."]
+    blocked: ['monetary_clarification_unresolved']
+    compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 1, 'stage': 'budget_meaning', 'outcome': 'unresolved', 'calls': 1, 'request_revision': 0}]
+[E4 partial + 'Up to 12599 PHP.' + global objective] outcome=UNFINISHED (no order/decline) env_steps=5 inference_calls=9
+    calls: ['message', 'search', 'view', 'view', 'view']
+    messages: ["Budget meaning only. For 'Want a gaming monitor around 12599 PHP, in stock', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy."]
+    blocked: []
+    compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 5, 'stage': 'resolve', 'outcome': 'unresolved', 'calls': 9, 'request_revision': 1}]
+[E5 partial + 'Up to 12599 PHP.' + local objective] outcome=UNFINISHED (no order/decline) env_steps=5 inference_calls=9
+    calls: ['message', 'search', 'view', 'view', 'view']
+    messages: ["Budget meaning only. For 'Want a gaming monitor around 12599 PHP, in stock', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy."]
+    blocked: []
+    compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 5, 'stage': 'resolve', 'outcome': 'unresolved', 'calls': 9, 'request_revision': 1}]

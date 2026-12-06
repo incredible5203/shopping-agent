@@ -1,0 +1,36 @@
+M0 normal   msg=reply_only -> orders=['s-red'] steps=10 blocked=[] err=None
+      calls= ['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      msgs= ['For your requested headphones, any preference for brand? Observed values: "Disney", "Other".']
+M0 normal   msg=sent_only  -> orders=['s-red'] steps=11 blocked=[] err=None
+      calls= ['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'message', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      msgs= ['For your requested headphones, any preference for brand? Observed values: "Disney", "Other".', 'Please clarify only brand for headphones: is one observed value required, or do you have no preference?']
+M0 stockout msg=reply_only -> orders=[] steps=12 blocked=['no verified feasible basket'] err=None
+      calls= ['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'search', 'search', 'search']
+      msgs= ['For your requested headphones, any preference for brand? Observed values: "Disney", "Other".']
+M0 stockout msg=sent_only  -> orders=[] steps=13 blocked=['no verified feasible basket'] err=None
+      calls= ['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'message', 'add_to_cart', 'inspect_cart', 'view', 'search', 'search', 'search']
+      msgs= ['For your requested headphones, any preference for brand? Observed values: "Disney", "Other".', 'Please clarify only brand for headphones: is one observed value required, or do you have no preference?']
+M0 red_oos  msg=reply_only -> orders=[] steps=11 blocked=['higher fallback branches lack complete relevant coverage'] err=None
+      calls= ['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'search', 'search', 'search']
+      msgs= ['For your requested headphones, any preference for brand? Observed values: "Disney", "Other".']
+M0 red_oos  msg=sent_only  -> orders=[] steps=12 blocked=['higher fallback branches lack complete relevant coverage'] err=None
+      calls= ['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'message', 'add_to_cart', 'inspect_cart', 'search', 'search', 'search']
+      msgs= ['For your requested headphones, any preference for brand? Observed values: "Disney", "Other".', 'Please clarify only brand for headphones: is one observed value required, or do you have no preference?']
+M1 normal   msg=reply_only -> orders=['s-red'] steps=10 blocked=[] err=None
+      calls= ['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      msgs= ['For your requested headphones, any preference for observed property brand? Observed values: "Disney", "Other".']
+M1 normal   msg=sent_only  -> orders=['s-red'] steps=10 blocked=[] err=None
+      calls= ['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      msgs= ['For your requested headphones, any preference for observed property brand? Observed values: "Disney", "Other".']
+M1 stockout msg=reply_only -> orders=[] steps=12 blocked=['no verified basket'] err=None
+      calls= ['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'search', 'search', 'search']
+      msgs= ['For your requested headphones, any preference for observed property brand? Observed values: "Disney", "Other".']
+M1 stockout msg=sent_only  -> orders=[] steps=12 blocked=['no verified basket'] err=None
+      calls= ['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'search', 'search', 'search']
+      msgs= ['For your requested headphones, any preference for observed property brand? Observed values: "Disney", "Other".']
+M1 red_oos  msg=reply_only -> orders=[] steps=8 blocked=['preferred tiers lack complete coverage'] err=None
+      calls= ['search', 'view', 'view', 'view', 'message', 'search', 'search', 'search']
+      msgs= ['For your requested headphones, any preference for observed property brand? Observed values: "Disney", "Other".']
+M1 red_oos  msg=sent_only  -> orders=[] steps=8 blocked=['preferred tiers lack complete coverage'] err=None
+      calls= ['search', 'view', 'view', 'view', 'message', 'search', 'search', 'search']
+      msgs= ['For your requested headphones, any preference for observed property brand? Observed values: "Disney", "Other".']

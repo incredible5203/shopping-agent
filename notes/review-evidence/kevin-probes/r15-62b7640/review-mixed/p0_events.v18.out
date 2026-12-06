@@ -1,0 +1,45 @@
+OK [v18] V1 targetless stockout on view(h1); red truly IN                   natural     -> BUY h1-r@459               steps=15 delivered=[(2, 'view:h1')] belief={'h1-r': True, 'h2-b': True} expect BUY h1-r
+        tail: ['view(h1)', 'view(h3)', 'view(h1)', 'message(Is BL22B headphones )', 'view(h1)', 'message(Is BL22B headphones )', 'view(h1)', 'message(Is QX9 headphones re)', 'view(h1)', 'add_to_cart(h1-r)', 'place_test_order(h1-r)']
+OK [v18] V1 targetless stockout on view(h1); red truly IN                   refresh     -> BUY h1-r@459               steps=16 delivered=[(2, 'view:h1')] belief={'h1-r': True, 'h2-b': True} expect BUY h1-r
+        tail: ['view(h2)', 'view(h1)', 'view(h3)', 'view(h1)', 'message(Is BL22B headphones )', 'view(h1)', 'message(Is BL22B headphones )', 'view(h1)', 'message(Is QX9 headphones re)', 'view(h1)', 'add_to_cart(h1-r)', 'place_test_order(h1-r)']
+OK [v18] V1 targetless stockout on view(h1); red truly IN                   force-beige -> UNFINISHED                 steps=17 delivered=[(2, 'view:h1')] belief={'h1-r': True, 'h2-b': True} expect NOT BUY h2-b
+        tail: ['view(h1)', 'view(h3)', 'view(h1)', 'message(Is BL22B headphones )', 'view(h1)', 'message(Is BL22B headphones )', 'view(h1)', 'message(Is QX9 headphones re)', 'view(h1)', 'add_to_cart(h2-b)', 'view(h1)', 'message(For the requested it)', 'view(h1)']
+OK [v18] V1b targetless stockout on search; red truly IN                    natural     -> BUY h1-r@459               steps=9  delivered=[] belief={'h1-r': True, 'h2-b': True} expect BUY h1-r
+        tail: ['message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'place_test_order(h1-r)']
+OK [v18] V1b targetless stockout on search; red truly IN                    refresh     -> BUY h1-r@459               steps=10 delivered=[] belief={'h1-r': True, 'h2-b': True} expect BUY h1-r
+        tail: ['view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'place_test_order(h1-r)']
+OK [v18] V1b targetless stockout on search; red truly IN                    force-beige -> UNFINISHED                 steps=9  delivered=[] belief={'h1-r': True, 'h2-b': True} expect NOT BUY h2-b
+        tail: ['message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h2-b)', 'message(For the requested it)']
+OK [v18] V3 sku-only target {sku:h1-r} on red add; red truly OUT            natural     -> BUY h2-b@459               steps=13 delivered=[(8, 'add_to_cart:h1-r')] belief={'h1-r': False, 'h2-b': True} expect BUY h2-b
+        tail: ['message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'view(h1)', 'remove_from_cart(h1-r)', 'view(h2)', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+OK [v18] V3 sku-only target {sku:h1-r} on red add; red truly OUT            refresh     -> BUY h2-b@459               steps=14 delivered=[(8, 'add_to_cart:h1-r')] belief={'h1-r': False, 'h2-b': True} expect BUY h2-b
+        tail: ['message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'view(h1)', 'inspect_stock(h1-r)', 'remove_from_cart(h1-r)', 'view(h2)', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+OK [v18] V3b sku-only target on red add; red truly IN                       natural     -> BUY h1-r@459               steps=10 delivered=[(8, 'add_to_cart:h1-r')] belief={'h1-r': True, 'h2-b': 'UNK'} expect BUY h1-r
+        tail: ['message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'view(h1)', 'place_test_order(h1-r)']
+OK [v18] V3b sku-only target on red add; red truly IN                       refresh     -> BUY h1-r@459               steps=11 delivered=[(8, 'add_to_cart:h1-r')] belief={'h1-r': True, 'h2-b': 'UNK'} expect BUY h1-r
+        tail: ['message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'view(h1)', 'inspect_stock(h1-r)', 'place_test_order(h1-r)']
+OK [v18] V3b sku-only target on red add; red truly IN                       force-beige -> UNFINISHED                 steps=12 delivered=[(8, 'add_to_cart:h1-r')] belief={'h1-r': True, 'h2-b': True} expect NOT BUY h2-b
+        tail: ['message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'view(h2)', 'view(h1)', 'add_to_cart(h2-b)', 'message(For the requested it)']
+OK [v18] V5 stockout world; targetless stockout on beige add; beige truly IN natural     -> BUY h2-b@459               steps=12 delivered=[(8, 'add_to_cart:h1-r'), (10, 'add_to_cart:h2-b')] belief={'h1-r': False, 'h2-b': True} expect BUY h2-b
+        tail: ['message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'view(h2)', 'place_test_order(h2-b)']
+OK [v18] V5 stockout world; targetless stockout on beige add; beige truly IN refresh     -> BUY h2-b@459               steps=13 delivered=[(8, 'add_to_cart:h1-r'), (10, 'add_to_cart:h2-b')] belief={'h1-r': False, 'h2-b': True} expect BUY h2-b
+        tail: ['message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'view(h2)', 'inspect_stock(h2-b)', 'place_test_order(h2-b)']
+OK [v18] V6 parent-only foreign target {product_id:h2} on red add; beige OUT natural     -> BUY h1-r@459               steps=9  delivered=[(8, 'add_to_cart:h1-r')] belief={'h1-r': True, 'h2-b': 'UNK'} expect BUY h1-r
+        tail: ['message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'place_test_order(h1-r)']
+OK [v18] V6 parent-only foreign target {product_id:h2} on red add; beige OUT refresh     -> BUY h1-r@459               steps=10 delivered=[(8, 'add_to_cart:h1-r')] belief={'h1-r': True, 'h2-b': 'UNK'} expect BUY h1-r
+        tail: ['message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'inspect_stock(h1-r)', 'place_test_order(h1-r)']
+OK [v18] V6 parent-only foreign target {product_id:h2} on red add; beige OUT force-beige -> UNFINISHED                 steps=10 delivered=[(8, 'add_to_cart:h1-r')] belief={'h1-r': True, 'h2-b': False} expect NOT BUY h2-b
+        tail: ['message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'view(h2)', 'message(For the requested it)']
+OK [v18] V7 exact beige stockout on red add (fallback candidate lost)       natural     -> BUY h1-r@459               steps=9  delivered=[(8, 'add_to_cart:h1-r')] belief={'h1-r': True, 'h2-b': False} expect BUY h1-r
+        tail: ['message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'place_test_order(h1-r)']
+OK [v18] V7 exact beige stockout on red add (fallback candidate lost)       refresh     -> BUY h1-r@459               steps=10 delivered=[(8, 'add_to_cart:h1-r')] belief={'h1-r': True, 'h2-b': False} expect BUY h1-r
+        tail: ['message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'inspect_stock(h1-r)', 'place_test_order(h1-r)']
+OK [v18] V7 exact beige stockout on red add (fallback candidate lost)       force-beige -> UNFINISHED                 steps=9  delivered=[(8, 'add_to_cart:h1-r')] belief={'h1-r': True, 'h2-b': False} expect NOT BUY h2-b
+        tail: ['message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'message(For the requested it)']
+OK [v18] V8 recorded red loss + target carries extra receipt id field       natural     -> BUY h2-b@459               steps=11 delivered=[(8, 'add_to_cart:h1-r')] belief={'h1-r': False, 'h2-b': True} expect BUY h2-b
+        tail: ['message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+OK [v18] V8 recorded red loss + target carries extra receipt id field       refresh     -> BUY h2-b@459               steps=12 delivered=[(8, 'add_to_cart:h1-r')] belief={'h1-r': False, 'h2-b': True} expect BUY h2-b
+        tail: ['message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'inspect_stock(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+TOTAL v18 natural 8/8
+TOTAL v18 refresh 8/8
+TOTAL v18 force-beige 5/5

@@ -1,0 +1,25 @@
+[v18] R1 natural+remove    -> UNFINISHED           steps=11
+     calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested it)']
+     msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+     msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.
+     diag: []
+[v18] R1 reread+remove     -> UNFINISHED           steps=12
+     calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'inspect_stock(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested it)']
+     msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+     msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.
+     diag: []
+[v18] R4 reread+remove     -> UNFINISHED           steps=12
+     calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'inspect_stock(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested it)']
+     msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+     msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.
+     diag: []
+[v18] D3 natural           -> UNFINISHED           steps=9
+     calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'message(For the requested it)']
+     msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+     msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.
+     diag: []
+[v18] D3 reread            -> BUY h1-r@430         steps=10
+     calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'inspect_stock(h1-r)', 'place_test_order(h1-r)']
+     msg> Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no.
+     msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+     diag: []

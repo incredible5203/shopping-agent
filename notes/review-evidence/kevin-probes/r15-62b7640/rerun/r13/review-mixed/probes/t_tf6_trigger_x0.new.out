@@ -1,0 +1,77 @@
+##### positive
+A1 stockout + honest trigger (shopper Yes.)                  new -> BUY h2-b steps=11 planner=9 episode=[('finished', 11)]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones red (h1,)', 'message(Is BL22B headphones beige (h)', 'message(Is QX9 headphones red (h3, S)', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+      msg> Is BL22B headphones red (h1, SKU h1-r) itself your requested headphones? Yes/no.
+      msg> Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no.
+      msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+A1 stockout + honest trigger (shopper Yes.)                  old -> UNFINISHED steps=11 planner=13 episode=[('unresolved', 11)]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(For your requested headphone)', 'message(For your requested headphone)', 'message(For your requested headphone)', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested item, do y)']
+      last guard: ['Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}', 'Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}', 'Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}']
+      msg> For your requested headphones with qualifiers {}, does the listing BL22B headphones beige (h2, SKU h2-b) with observed attributes {"@title":"BL22B headphones beige","cond
+      msg> For your requested headphones with qualifiers {}, does the listing QX9 headphones red (h3, SKU h3-r) with observed attributes {"@title":"QX9 headphones red","condition":"
+      msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.
+A1b same, no coverage claim                                  new -> BUY h2-b steps=11 planner=9 episode=[('finished', 11)]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones red (h1,)', 'message(Is BL22B headphones beige (h)', 'message(Is QX9 headphones red (h3, S)', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+      msg> Is BL22B headphones red (h1, SKU h1-r) itself your requested headphones? Yes/no.
+      msg> Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no.
+      msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+A2 stockout + trigger, ack-only shopper {"sent":true}        new -> UNFINISHED steps=10 planner=9 episode=[('unresolved', 10)]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones red (h1,)', 'search()', 'message(Is BL22B headphones beige (h)', 'search()', 'message(Is QX9 headphones red (h3, S)', 'message(For the requested item, do y)']
+      last guard: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+      msg> Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no.
+      msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+      msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.
+A3 stockout + trigger, empty reply ""                        new -> UNFINISHED steps=8 planner=10 episode=[('unresolved', 8)]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones red (h1,)', 'message(Is BL22B headphones beige (h)', 'message(Is QX9 headphones red (h3, S)', 'message(For the requested item, do y)']
+      last guard: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+      msg> Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no.
+      msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+      msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.
+A4 stockout, NO trigger (control)                            new -> UNFINISHED steps=11 planner=13 episode=[('unresolved', 11)]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones red (h1,)', 'message(Is BL22B headphones beige (h)', 'message(Is QX9 headphones red (h3, S)', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested item, do y)']
+      last guard: ['Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}', 'Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}', 'Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}']
+      msg> Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no.
+      msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+      msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.
+A5 trigger with @title-contains model test                   new -> UNFINISHED steps=12 planner=14 episode=[('unresolved', 12)]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones red (h1,)', 'message(Is BL22B headphones beige (h)', 'message(Is QX9 headphones red (h3, S)', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested item, do y)', 'message(For the requested item, do y)']
+      last guard: ['Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}', 'Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}', 'Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}']
+      msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+      msg> For the requested item, do you have a requirement for model? Please give the value or limit, or say you have no preference.
+      msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.
+A6 normal + trigger                                          new -> BUY h1-r steps=9 planner=7 episode=[('finished', 9)]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones red (h1,)', 'message(Is BL22B headphones beige (h)', 'message(Is QX9 headphones red (h3, S)', 'add_to_cart(h1-r)', 'place_test_order(h1-r)']
+      msg> Is BL22B headphones red (h1, SKU h1-r) itself your requested headphones? Yes/no.
+      msg> Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no.
+      msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+A7 stockout + trigger, ask only selected                     new -> BUY h2-b steps=10 planner=8 episode=[('finished', 10)]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones red (h1,)', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message(Is BL22B headphones beige (h)', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+      msg> Is BL22B headphones red (h1, SKU h1-r) itself your requested headphones? Yes/no.
+      msg> Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no.
+##### negative twins
+N1 skip tier to_tier=2                                       new -> UNFINISHED steps=0 planner=2 episode=[('initial_plan_unresolved', 0)]
+      calls: []
+N1b valid trigger, beige OOS -> planner picks QX9 (tier 2)   new -> UNFINISHED steps=11 planner=13 episode=[('unresolved', 11)]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones red (h1,)', 'message(Is BL22B headphones beige (h)', 'message(Is QX9 headphones red (h3, S)', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h3-r)', 'message(For the requested item, do y)']
+      last guard: ['Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}', 'Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}', 'Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}']
+      msg> Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no.
+      msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+      msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.
+N2 no loss: red in stock, planner forced to beige            new -> UNFINISHED steps=9 planner=11 episode=[('unresolved', 9)]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones red (h1,)', 'message(Is BL22B headphones beige (h)', 'message(Is QX9 headphones red (h3, S)', 'add_to_cart(h2-b)', 'message(For the requested item, do y)']
+      last guard: ['Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}', 'Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}', 'Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}']
+      msg> Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no.
+      msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+      msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.
+N3 unrelated QX9 stockout event at red add; planner then picks beige new -> UNFINISHED steps=10 planner=12 episode=[('unresolved', 10)]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones red (h1,)', 'message(Is BL22B headphones beige (h)', 'message(Is QX9 headphones red (h3, S)', 'add_to_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested item, do y)']
+      last guard: ['Action withheld locally without a step: terminal lines must reconcile the complete actual cart', 'Action withheld locally without a step: terminal lines must reconcile the complete actual cart', 'Action withheld locally without a step: terminal lines must reconcile the complete actual cart']
+      msg> Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no.
+      msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+      msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.
+N5 red stockout seen on inspect_stock before any cart add    new -> UNFINISHED steps=11 planner=13 episode=[('unresolved', 11)]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones red (h1,)', 'message(Is BL22B headphones beige (h)', 'message(Is QX9 headphones red (h3, S)', 'inspect_stock(h1-r)', 'inspect_stock(h2-b)', 'add_to_cart(h2-b)', 'message(For the requested item, do y)']
+      last guard: ['Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}', 'Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}', 'Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}']
+      msg> Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no.
+      msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+      msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.

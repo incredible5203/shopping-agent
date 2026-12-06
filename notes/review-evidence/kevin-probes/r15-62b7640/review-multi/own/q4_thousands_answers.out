@@ -1,0 +1,88 @@
+M0v18  'Buy one widget, at most 12,599 PHP.'    ans='At most 12,599 PHP.'              -> ok       env=4 msgs=1 comp=2 stop=[] err=None
+M0v18  'Buy one widget, at most 12,599 PHP.'    ans='Up to 12,599 PHP.'                -> ok       env=4 msgs=1 comp=2 stop=[] err=None
+M0v18  'Buy one widget, at most 12,599 PHP.'    ans='12,599 PHP max.'                  -> ok       env=4 msgs=1 comp=2 stop=[] err=None
+M0v18  'Buy one widget, at most 12,599 PHP.'    ans='No more than 12,599 PHP.'         -> ok       env=4 msgs=1 comp=2 stop=[] err=None
+M0v18  'Buy one widget, at most 12,599 PHP.'    ans='Yes, at most 12,599 PHP.'         -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v18  'Buy one widget, at most 12,599 PHP.'    ans='12,599 PHP is the maximum.'       -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v18  'Buy one widget, at most 12,599 PHP.'    ans='At most 12599 PHP, inclusive.'    -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v18  'Buy one widget under 1,299 PHP.'        ans='Below 1,299 PHP.'                 -> ok       env=4 msgs=1 comp=2 stop=[] err=None
+M0v18  'Buy one widget under 1,299 PHP.'        ans='Less than 1,299 PHP, please.'     -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v18  'Buy one widget under 1,299 PHP.'        ans='Under 1,299.'                     -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v18  'Buy one widget under 1,299 PHP.'        ans='Yes, under 1,299 PHP.'            -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v18  'Buy one widget under 1,299 PHP.'        ans='Anything under 1,299 PHP.'        -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v18  'Buy one widget under 1,299 PHP.'        ans='It must be under 1,299 PHP.'      -> ok       env=4 msgs=1 comp=2 stop=[] err=None
+M0v18  'Buy one widget under 1,299 PHP.'        ans='Under 1299 PHP, strictly.'        -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v18  'Buy one widget within 2,500 PHP.'       ans='Within 2,500 PHP.'                -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v18  'Buy one widget within 2,500 PHP.'       ans='Up to 2,500 PHP.'                 -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v18  'Buy one widget within 2,500 PHP.'       ans='2,500 PHP or less.'               -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v18  'Buy one widget within 2,500 PHP.'       ans='At most 2,500 PHP.'               -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v18  'Buy one widget within 2,500 PHP.'       ans='Not over 2,500 PHP.'              -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v18  'Buy one widget within 2,500 PHP.'       ans='Yes, 2,500 PHP max.'              -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v18  'Buy one widget within 2,500 PHP.'       ans='2500 PHP or under.'               -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget, at most 12,599 PHP.'    ans='At most 12,599 PHP.'              -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget, at most 12,599 PHP.'    ans='Up to 12,599 PHP.'                -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget, at most 12,599 PHP.'    ans='12,599 PHP max.'                  -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget, at most 12,599 PHP.'    ans='No more than 12,599 PHP.'         -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget, at most 12,599 PHP.'    ans='Yes, at most 12,599 PHP.'         -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget, at most 12,599 PHP.'    ans='12,599 PHP is the maximum.'       -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget, at most 12,599 PHP.'    ans='At most 12599 PHP, inclusive.'    -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget under 1,299 PHP.'        ans='Below 1,299 PHP.'                 -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget under 1,299 PHP.'        ans='Less than 1,299 PHP, please.'     -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget under 1,299 PHP.'        ans='Under 1,299.'                     -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget under 1,299 PHP.'        ans='Yes, under 1,299 PHP.'            -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget under 1,299 PHP.'        ans='Anything under 1,299 PHP.'        -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget under 1,299 PHP.'        ans='It must be under 1,299 PHP.'      -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget under 1,299 PHP.'        ans='Under 1299 PHP, strictly.'        -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget within 2,500 PHP.'       ans='Within 2,500 PHP.'                -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget within 2,500 PHP.'       ans='Up to 2,500 PHP.'                 -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget within 2,500 PHP.'       ans='2,500 PHP or less.'               -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget within 2,500 PHP.'       ans='At most 2,500 PHP.'               -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget within 2,500 PHP.'       ans='Not over 2,500 PHP.'              -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget within 2,500 PHP.'       ans='Yes, 2,500 PHP max.'              -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M0v17  'Buy one widget within 2,500 PHP.'       ans='2500 PHP or under.'               -> nofinish env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None
+M1v16  'Buy one widget, at most 12,599 PHP.'    ans='At most 12,599 PHP.'              -> ok       env=4 msgs=1 comp=2 stop=[] err=None
+M1v16  'Buy one widget, at most 12,599 PHP.'    ans='Up to 12,599 PHP.'                -> ok       env=4 msgs=1 comp=2 stop=[] err=None
+M1v16  'Buy one widget, at most 12,599 PHP.'    ans='12,599 PHP max.'                  -> ok       env=4 msgs=1 comp=2 stop=[] err=None
+M1v16  'Buy one widget, at most 12,599 PHP.'    ans='No more than 12,599 PHP.'         -> ok       env=4 msgs=1 comp=2 stop=[] err=None
+M1v16  'Buy one widget, at most 12,599 PHP.'    ans='Yes, at most 12,599 PHP.'         -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v16  'Buy one widget, at most 12,599 PHP.'    ans='12,599 PHP is the maximum.'       -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v16  'Buy one widget, at most 12,599 PHP.'    ans='At most 12599 PHP, inclusive.'    -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v16  'Buy one widget under 1,299 PHP.'        ans='Below 1,299 PHP.'                 -> ok       env=4 msgs=1 comp=2 stop=[] err=None
+M1v16  'Buy one widget under 1,299 PHP.'        ans='Less than 1,299 PHP, please.'     -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v16  'Buy one widget under 1,299 PHP.'        ans='Under 1,299.'                     -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v16  'Buy one widget under 1,299 PHP.'        ans='Yes, under 1,299 PHP.'            -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v16  'Buy one widget under 1,299 PHP.'        ans='Anything under 1,299 PHP.'        -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v16  'Buy one widget under 1,299 PHP.'        ans='It must be under 1,299 PHP.'      -> ok       env=4 msgs=1 comp=2 stop=[] err=None
+M1v16  'Buy one widget under 1,299 PHP.'        ans='Under 1299 PHP, strictly.'        -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v16  'Buy one widget within 2,500 PHP.'       ans='Within 2,500 PHP.'                -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v16  'Buy one widget within 2,500 PHP.'       ans='Up to 2,500 PHP.'                 -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v16  'Buy one widget within 2,500 PHP.'       ans='2,500 PHP or less.'               -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v16  'Buy one widget within 2,500 PHP.'       ans='At most 2,500 PHP.'               -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v16  'Buy one widget within 2,500 PHP.'       ans='Not over 2,500 PHP.'              -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v16  'Buy one widget within 2,500 PHP.'       ans='Yes, 2,500 PHP max.'              -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v16  'Buy one widget within 2,500 PHP.'       ans='2500 PHP or under.'               -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget, at most 12,599 PHP.'    ans='At most 12,599 PHP.'              -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget, at most 12,599 PHP.'    ans='Up to 12,599 PHP.'                -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget, at most 12,599 PHP.'    ans='12,599 PHP max.'                  -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget, at most 12,599 PHP.'    ans='No more than 12,599 PHP.'         -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget, at most 12,599 PHP.'    ans='Yes, at most 12,599 PHP.'         -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget, at most 12,599 PHP.'    ans='12,599 PHP is the maximum.'       -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget, at most 12,599 PHP.'    ans='At most 12599 PHP, inclusive.'    -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget under 1,299 PHP.'        ans='Below 1,299 PHP.'                 -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget under 1,299 PHP.'        ans='Less than 1,299 PHP, please.'     -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget under 1,299 PHP.'        ans='Under 1,299.'                     -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget under 1,299 PHP.'        ans='Yes, under 1,299 PHP.'            -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget under 1,299 PHP.'        ans='Anything under 1,299 PHP.'        -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget under 1,299 PHP.'        ans='It must be under 1,299 PHP.'      -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget under 1,299 PHP.'        ans='Under 1299 PHP, strictly.'        -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget within 2,500 PHP.'       ans='Within 2,500 PHP.'                -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget within 2,500 PHP.'       ans='Up to 2,500 PHP.'                 -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget within 2,500 PHP.'       ans='2,500 PHP or less.'               -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget within 2,500 PHP.'       ans='At most 2,500 PHP.'               -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget within 2,500 PHP.'       ans='Not over 2,500 PHP.'              -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget within 2,500 PHP.'       ans='Yes, 2,500 PHP max.'              -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+M1v15  'Buy one widget within 2,500 PHP.'       ans='2500 PHP or under.'               -> nofinish env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+SUMMARY M0v18 {'nofinish': 15, 'ok': 6} of 21
+SUMMARY M0v17 {'nofinish': 21} of 21
+SUMMARY M1v16 {'nofinish': 15, 'ok': 6} of 21
+SUMMARY M1v15 {'nofinish': 21} of 21

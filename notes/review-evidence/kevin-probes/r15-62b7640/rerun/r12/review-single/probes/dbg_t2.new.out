@@ -1,0 +1,50 @@
+===== S0
+  T1 stockout w/o market_event (top-k)       UNFINISHED (no order/decline)
+      steps=18 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view']
+  T1' stockout w/o market_event (complete)   BUY 4547174329-3 (beige, in_stock=True, cart=['4547174329-3'])
+      steps=20 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'place_test_order']
+  T2 price 459->499 + event (complete)       BUY 4547174329-3 (beige, in_stock=True, cart=['4547174329-3'])
+      steps=21 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'search', 'view', 'place_test_order']
+  T2' price 459->499 no event (complete)     BUY 4547174329-3 (beige, in_stock=True, cart=['4547174329-3'])
+      steps=20 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'place_test_order']
+  T3 price 459->499 + event (top-k)          UNFINISHED (no order/decline)
+      steps=19 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'search']
+===== S1
+  T1 stockout w/o market_event (top-k)       UNFINISHED (no order/decline)
+      steps=15 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'view']
+  T1' stockout w/o market_event (complete)   BUY 4547174329-3 (beige, in_stock=True, cart=['4547174329-3'])
+      steps=20 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  T2 price 459->499 + event (complete)       BUY 4547174329-3 (beige, in_stock=True, cart=['4547174329-3'])
+      steps=21 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'search', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  T2' price 459->499 no event (complete)     BUY 4547174329-3 (beige, in_stock=True, cart=['4547174329-3'])
+      steps=20 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  T3 price 459->499 + event (top-k)          UNFINISHED (no order/decline)
+      steps=16 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'search', 'view', 'view', 'view', 'view', 'view', 'view', 'view']
+S0 BUY 4547174329-3 (beige, in_stock=True, cart=['4547174329-3'])
+    {"event": "profile", "step": 18, "stage": "resolve", "label_state": "unknown", "confidence": 0.0, "observations": 10}
+    {"event": "context_budget", "step": 18, "stage": "resolve", "model": "anthropic/claude-haiku-5.5", "estimated_input_token_upper_bound": 2410, "requested_output_token_reserve": 2000, "margin_tokens": 64000, "model_context_tokens": 1000000, "allowed": true}
+    {"event": "compiled", "step": 18, "stage": "resolve", "task": "single.relation", "content_hash": "b0fb92fedf5e27e7d80b5c1ae412b7209a286ff51fdace92f2c7a86afb97274a"}
+    {"event": "environment", "step": 19, "stage": "revalidate", "tool_role": "detail", "action_hash": "8750cc2ef6755e2eb203d783f030dcdf85968edcd37e032116c00aaa95ccbb8d", "finished": false}
+    {"event": "action_outcome", "step": 19, "stage": "revalidate", "tool_role": "detail", "outcome": "unknown", "finished": false}
+    {"event": "context_budget", "step": 19, "stage": "revalidate", "model": "anthropic/claude-haiku-5.5", "estimated_input_token_upper_bound": 4628, "requested_output_token_reserve": 2000, "margin_tokens": 64000, "model_context_tokens": 1000000, "allowed": true}
+    {"event": "compiled", "step": 19, "stage": "revalidate", "task": "single.observe", "content_hash": "acfe270d6322ac7047117cdaa351a555df0fd70ea3ec75789e0fea300e4a030b"}
+    {"event": "profile", "step": 19, "stage": "revalidate", "label_state": "unknown", "confidence": 0.0, "observations": 10}
+    {"event": "semantic_reused", "step": 19, "stage": "revalidate", "source": 19, "item": "3704520688053462282", "sku": "4547174329-3"}
+    {"event": "environment", "step": 20, "stage": "commit", "tool_role": "buy", "action_hash": "ba5885f546a12f95c06a651bd87aaaebee59ee6768187ede0f19abd766bd7570", "finished": true}
+    {"event": "action_outcome", "step": 20, "stage": "commit", "tool_role": "buy", "outcome": "unknown", "finished": true}
+    {"event": "episode", "step": 20, "stage": "commit", "outcome": "finished", "calls": 31, "request_revision": 0}
+   cart at end: [{'product_id': '3704520688053462282', 'sku': '4547174329-3', 'price': 459.0}]
+S1 BUY 4547174329-3 (beige, in_stock=True, cart=['4547174329-3'])
+    {"event": "profile", "step": 17, "label_state": "unknown", "confidence": 0.0, "observations": 10}
+    {"event": "action_outcome", "step": 17, "tool_role": "cart_add", "outcome": "unknown", "finished": false}
+    {"event": "obligation", "step": 17, "key": "staged_cart", "dependencies": 0, "witnessed_nodes": 0}
+    {"event": "profile", "step": 18, "label_state": "unknown", "confidence": 0.0, "observations": 9}
+    {"event": "action_outcome", "step": 18, "tool_role": "cart_view", "outcome": "unknown", "finished": false}
+    {"event": "obligation", "step": 18, "key": "staged_refresh", "dependencies": 0, "witnessed_nodes": 0}
+    {"event": "semantic_reused", "step": 19, "source": 19, "item": "3704520688053462282", "sku": "4547174329-3"}
+    {"event": "profile", "step": 19, "label_state": "unknown", "confidence": 0.0, "observations": 10}
+    {"event": "action_outcome", "step": 19, "tool_role": "detail", "outcome": "unknown", "finished": false}
+    {"event": "obligation", "step": 19, "key": "goal", "dependencies": 1, "witnessed_nodes": 2}
+    {"event": "action_outcome", "step": 20, "tool_role": "buy", "outcome": "finished", "finished": true}
+    {"event": "episode", "step": 20, "outcome": "finished", "calls": 31, "request_revision": 0}
+   cart at end: [{'product_id': '3704520688053462282', 'sku': '4547174329-3', 'price': 459.0}]

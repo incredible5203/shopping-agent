@@ -122,3 +122,27 @@ Before the reviews were written, the restored copies were checked byte for byte.
 - single: `r14_wording`, `r14_multiunit`;
 - multi: `p2_basket_total`, `p6b_noapproval`, `p7_preposed_fresh`;
 - mixed: `t_trig`, `t0_price`, `t0_n1_oneline`.
+
+**Version pins.** `r14-5963aa9/review-single/probes/r14lib.py` asserts the reviewed identities (v17/v15), so those probes refuse to run on later files. Round 15 ran them from a copy with only that assertion removed: `r15-62b7640/rerun/r14single_patched/`. New probes should not pin versions; record identities in the output instead.
+
+## Round 15: `r15-62b7640/`
+
+These probes back `miners/*/REVIEW_Kevin_six_candidates_r15.md`. The reviewed
+delivery is `62b7640`: sources `95a2ea1`, `0b91711` and `26ce0e2`, final build `dd7e8c9`.
+
+- **`rerun/`**
+  - Every round-11 to round-14 script was run unchanged on `62b7640`: 317 runs, with all three earlier `restore_old_agents.sh` applied. The round-14 single scripts were run from `rerun/r14single_patched/`.
+  - `rerun_all.py` reproduces the run.
+- **`review-single/`** (scripts in `probes/`), **`review-multi/`** (`own/`, `money/`, `tf6/`, `liveness/`) and **`review-mixed/`**: the new probes. Run each from its own folder.
+  - `review-multi/own/q1_preposed_fresh.py` takes `--old`.
+  - `review-mixed/p_trig.py` and `p_conflict.py` take one `engine:version` pair per run. The saved `p_conflict.out` concatenates `x0:v18`, `x0:v17`, `x1:v16` and `x1:v15`.
+- **`restore_old_agents.sh`** recreates the earlier copies: `5963aa9` for every slot, plus multi `11fa34d` under `old16/`.
+- **Not committed:**
+  - 19 stderr files whose every line is agent telemetry (`{"oro_telemetry": …}`), about 16 MB;
+  - a one-line diagnostic patch of M1 used once in `review-multi/liveness/` to isolate the TF6 regression. It disabled the `source_order_loss` guard at `alternate.py:1965`; the adjudication there describes it.
+
+Before the reviews were written, the restored copies were checked byte for byte. These probes were rerun from the repository copies, and each reproduced its saved output:
+
+- single: `r15_multiunit_regr`, `r15_quote_fee`;
+- multi: `tf6/guard_simple`, `own/q1_preposed_fresh --old` (identical apart from a trailing `rc=0` line the original wrapper appended);
+- mixed: `p_trig x0:v18`, `p_conflict` (four pairs).

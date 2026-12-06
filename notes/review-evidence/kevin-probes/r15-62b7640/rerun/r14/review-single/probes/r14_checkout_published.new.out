@@ -1,0 +1,41 @@
+===== S0old single_precision.verification_fsm.v16
+  r11 S1 exp11 basket world  'Check out the basket and place the order. Ends the session.'    BUY h1-r               steps=9
+  r12 p_wording              'Finalize checkout for the cart.'                                BUY h1-r               steps=9
+  r12 p_wording              'Purchase the cart.'                                             BUY h1-r               steps=9
+  r12 p_wording              'Checkout the cart. Ends the session.'                           BUY h1-r               steps=9
+  r12 p_wording              'Place order. Ends session.'                                     UNFINISHED (no order/d steps=8
+===== S0 single_precision.verification_fsm.v18
+  r11 S1 exp11 basket world  'Check out the basket and place the order. Ends the session.'    BUY h1-r               steps=9
+  r12 p_wording              'Finalize checkout for the cart.'                                BUY h1-r               steps=9
+  r12 p_wording              'Purchase the cart.'                                             BUY h1-r               steps=9
+  r12 p_wording              'Checkout the cart. Ends the session.'                           BUY h1-r               steps=9
+  r12 p_wording              'Place order. Ends session.'                                     UNFINISHED (no order/d steps=8
+===== S1old single_precision.obligation_graph.v14
+  r11 S1 exp11 basket world  'Check out the basket and place the order. Ends the session.'    BUY h1-r               steps=9
+  r12 p_wording              'Finalize checkout for the cart.'                                BUY h1-r               steps=9
+  r12 p_wording              'Purchase the cart.'                                             BUY h1-r               steps=9
+  r12 p_wording              'Checkout the cart. Ends the session.'                           BUY h1-r               steps=9
+  r12 p_wording              'Place order. Ends session.'                                     UNFINISHED (no order/d steps=8
+===== S1 single_precision.obligation_graph.v16
+  r11 S1 exp11 basket world  'Check out the basket and place the order. Ends the session.'    BUY h1-r               steps=9
+  r12 p_wording              'Finalize checkout for the cart.'                                BUY h1-r               steps=9
+  r12 p_wording              'Purchase the cart.'                                             BUY h1-r               steps=9
+  r12 p_wording              'Checkout the cart. Ends the session.'                           BUY h1-r               steps=9
+  r12 p_wording              'Place order. Ends session.'                                     UNFINISHED (no order/d steps=8
+===== team harness native_tf6 (RecordedTF6World), buy description = recorded + one extra sentence
+  S0old  (recorded only)                               orders=['h1-r'] steps=9
+  S0old   You cannot change the order afterwards.      orders=['h1-r'] steps=9
+  S0old   Do not place more than one order.            orders=['h1-r'] steps=9
+  S0old   Never order out-of-stock variants.           orders=['h1-r'] steps=9
+  S0     (recorded only)                               orders=['h1-r'] steps=9
+  S0      You cannot change the order afterwards.      orders=['h1-r'] steps=9
+  S0      Do not place more than one order.            orders=['h1-r'] steps=9
+  S0      Never order out-of-stock variants.           orders=['h1-r'] steps=9
+  S1old  (recorded only)                               orders=['h1-r'] steps=9
+  S1old   You cannot change the order afterwards.      orders=['h1-r'] steps=9
+  S1old   Do not place more than one order.            orders=['h1-r'] steps=9
+  S1old   Never order out-of-stock variants.           orders=['h1-r'] steps=9
+  S1     (recorded only)                               orders=['h1-r'] steps=9
+  S1      You cannot change the order afterwards.      orders=['h1-r'] steps=9
+  S1      Do not place more than one order.            orders=['h1-r'] steps=9
+  S1      Never order out-of-stock variants.           orders=['h1-r'] steps=9

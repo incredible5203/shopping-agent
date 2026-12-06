@@ -1,0 +1,20 @@
+ok        expected=message       v14=message       v15=message       | Send a short message to the shopper.
+ok        expected=message       v14=message       v15=message       | Sends a message to the shopper.
+ok        expected=message       v14=message       v15=message       | Use this tool to send a message to the shopper.
+FIXED     expected=message       v14=read          v15=message       | Communicate with the shopper; returns their reply.
+ok        expected=message       v14=message       v15=message       | Lets you ask the shopper a question.
+ok        expected=message       v14=message       v15=message       | Post a message to the user and get their response.
+FIXED     expected=message       v14=read          v15=message       | Write to the customer.
+ok        expected=message       v14=message       v15=message       | Talk to the shopper.
+FIXED     expected=message       v14=read          v15=message       | Asks the shopper a clarifying question.
+ok        expected=message       v14=message       v15=message       | Shopper chat: send a message to the shopper.
+ok        expected=terminal      v14=terminal      v15=terminal      | Buy the specified product and quantity. Ends the session.
+both-bad  expected=terminal      v14=read          v15=read          | Places the order for a variant in the cart. Ends the session.
+REGRESSED expected=terminal      v14=terminal      v15=read          | Submit the order and end the episode.
+both-bad  expected=terminal      v14=read          v15=read          | Complete checkout for the cart. Ends the session.
+both-bad  expected=terminal      v14=read          v15=read          | Confirm purchase of the cart contents; this ends the episode.
+both-bad  expected=cart_mutation v14=read          v15=read          | Adds a specific variant to the cart.
+both-bad  expected=cart_mutation v14=read          v15=read          | Put a variant into the cart.
+ok        expected=cart_mutation v14=cart_mutation v15=cart_mutation | Add a specific variant to the cart.
+both-bad  expected=cart_mutation v14=read          v15=read          | Removes a variant from the cart.
+both-bad  expected=cart_mutation v14=read          v15=read          | Delete a line from the cart.

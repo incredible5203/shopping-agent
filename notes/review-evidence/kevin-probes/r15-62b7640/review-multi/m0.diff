@@ -1,0 +1,463 @@
+diff --git a/implementations/multi_optimizer/agent.py b/implementations/multi_optimizer/agent.py
+index 66f049e..0ed07c3 100644
+--- a/implementations/multi_optimizer/agent.py
++++ b/implementations/multi_optimizer/agent.py
+@@ -22,7 +22,7 @@ from typing import Any
+ from src.agent.proxy_client import ProxyClient
+ 
+ BUILD_FAMILY = 'multi_optimizer'
+-IMPLEMENTATION_ID = 'multi_optimizer.constraint_table.v17'
++IMPLEMENTATION_ID = 'multi_optimizer.constraint_table.v18'
+ ABSENT = object()
+ 
+ 
+@@ -92,18 +92,23 @@ def shopper_payload(value):
+ 
+ 
+ def explanation_requested(source):
+-    """Find independent explanation acts, including a positive conjunct."""
+-    for clause in re.split(r'[.!?;\n]|\b(?:and|but|then)\b',source.replace('’',"'"),flags=re.I):
++    """Find source-owned request acts, excluding incidental reason mentions."""
++    source=source.replace('’',"'")
++    source=re.sub(r"\bI(?:'d| would) like\b",'I want',source,flags=re.I)
++    for clause in re.split(r'[.!?;\n]|\b(?:and|but|then)\b',source,flags=re.I):
+         text=' '.join(clause.casefold().split())
+         if re.match(r"(?:no need|do not|don't|never)\s+(?:to\s+)?(?:explain|justify|give|provide|include)|no (?:reason|explanation|justification)\b",text):continue
+-        if re.match(r'(?:please |could you |can you |would you )?(?:explain|justify)\b',text):return True
+-        if re.match(r'(?:please )?(?:tell|give|provide|include)\s+(?:me\s+)?(?:(?:a|the|your|some)\s+)?(?:brief\s+)?(?:reason|rationale|explanation|justification)\b',text):return True
+-        if re.match(r'i (?:want|need|would like)\s+(?:(?:a|the|your)\s+)?(?:reason|rationale|explanation|justification)\b',text):return True
++        head=r'(?:(?:please|could you|can you|would you)\s+)?(?:[^\W\d_]+ly\s+)?'
++        if re.match(head+r'(?:explain|justify)\b',text):return True
++        if re.match(head+r'(?:tell|give|provide|include|add)\s+(?:me\s+)?(?:(?:a|the|your|some)\s+)?(?:[^\W\d_]+\s+){0,3}(?:reason|rationale|explanation|justification|reasoning)\b',text):return True
++        if re.match(head+r'(?:tell me|say|let me know)\s+why\b',text):return True
++        if re.match(r'i (?:want|need)\s+(?:(?:a|an|the|your)\s+)?(?:reason|rationale|explanation|justification|reasoning)\b',text):return True
+     return False
+ 
+ 
+-def grounded_reason(shape,facts):
++def grounded_reason(shape,facts,require_claims=False):
+     """Fit actual grounded facts to an actual supported reason schema."""
++    if require_claims and (shape.get('type') not in (None,'object') or not isinstance(shape.get('properties',{}).get('claims'),dict)):return None
+     summary='; '.join(field+'='+value for field,value,evidence in facts)
+     if shape.get('type')=='string':return summary if summary and schema_valid(summary,shape) else None
+     if shape.get('type') not in (None,'object'):return None
+@@ -121,6 +126,7 @@ def grounded_reason(shape,facts):
+             row={key:field if key=='field' else value if key=='value' else evidence for key in members if key in {'field','value','evidence','quote'}}
+             if schema_valid(row,item):rows.append(row)
+         result['claims']=rows
++        if require_claims and not rows:return None
+     return result if result and (result.get('summary') or result.get('claims')) and schema_valid(result,shape) else None
+ 
+ 
+@@ -391,6 +397,7 @@ def source_property_interval(rule,source,with_source=False):
+     owned_fragment=fragment
+     fragment=re.sub(pattern,' ',fragment,flags=re.I)
+     fragment=re.sub(r'^\s*(?:(?:with|having|has|whose|that has)\s+)?(?:(?:a|an|the)\s+)?(?:of\s+)?','',fragment,flags=re.I)
++    fragment=re.sub(r'^\s*(?:is|must be|should be)\s+','',fragment,flags=re.I)
+     fragment=re.sub(r'\s+of\s*$','',fragment,flags=re.I)
+     interval=verified_money_relation(fragment.strip(),unit)
+     return (interval,owned_fragment) if interval and with_source else interval
+@@ -525,7 +532,7 @@ def source_cap_context(before,after,plan):
+     lead=residual(re.split(r'[.!?;\n]',before)[-1]);tail=residual(re.split(r'[.!?;\n]',after,maxsplit=1)[0])
+     explanation_tail=re.sub(r'^(?:and|also)\s+','',tail)
+     owns_explanation=explanation_requested(explanation_tail) and not re.search(r'\b(?:and|but|then)\b',explanation_tail,re.I)
+-    attachments=r'(?:with|of|a|an|the|and|also|both|for (?:it|this|that)(?: one)?|(?:and )?in stock|limit|mark|cap|ceiling)'
++    attachments=r'(?:with|of|a|an|the|and|also|both|for (?:it|this|that)(?: one)?|(?:and )?in stock|(?:in )?(?:total|combined)|altogether|limit|mark|cap|ceiling)'
+     if tail and not owns_explanation and not re.fullmatch(attachments+r'(?: '+attachments+r')*',tail):return False
+     if not lead:return True
+     for item in contract.get('items',[]):
+@@ -536,7 +543,11 @@ def source_cap_context(before,after,plan):
+     lead=re.sub(r'\bfor (?:the )?(?:first|second|third|fourth|fifth|sixth|seventh|eighth) item\b',' ',lead)
+     lead=re.sub(r'\b(?:that is|which is|whose|with|having|either|or|and|also|both|each|of|exactly)\b',' ',lead)
+     lead=re.sub(r'\b(?:costing|priced|spending|a price)\s*$','',lead)
++    lead=re.sub(r'\b(?:keeping|holding|maintaining)\s+(?:(?:the|its|my) )?(?:price|cost|total)\s*$','',lead)
++    lead=re.sub(r'\s+(?:(?:a|the) )?(?:(?:combined|overall) )?total(?: (?:cost|price))?\s*$','',lead)
++    lead=re.sub(r'\s+for\s*$','',lead)
+     lead=' '.join(lead.split())
++    if not lead:return True
+     amount=r'(?:one|two|three|four|five|six|seven|eight|an?|the|some|both|each|anything)'
+     purchase=r'(?:(?:please )?(?:buy|get|find|purchase|order|take)(?: me)?|i (?:need|want|would like))'
+     if re.fullmatch(purchase+r'(?: '+amount+r')*',lead):return True
+@@ -546,7 +557,7 @@ def source_cap_context(before,after,plan):
+     # remove an independent condition from the actual source ledger.
+     if re.fullmatch(r'(?:yes(?: but)? )?(?:keep|hold|maintain) '+money_object,lead):return True
+     if re.fullmatch(r'(?:yes )?(?:as long as|on condition that|only when|provided(?: that)?) '+money_object+r' (?:costs?|is|(?:must|should) be)',lead):return True
+-    return bool(re.fullmatch(r'(?:anything|spending|(?:please )?(?:spend|pay)|i (?:(?:can|may|will|would|could) )?(?:spend|pay)|(?:(?:the|its|my|our) )?(?:budget|cap|ceiling|limit)(?: is| of)?|(?:it|this|that|(?:the|its|my) (?:price|cost|total))(?: (?:must|should))? (?:be|costs?))',lead))
++    return bool(re.fullmatch(r'(?:anything|spending|(?:please )?(?:spend|pay)|i (?:(?:can|may|will|would|could) )?(?:spend|pay)|(?:(?:the|its|my|our) )?(?:budget|cap|ceiling|limit)(?: is| of)?|(?:it|this|that|(?:the|its|my) (?:price|cost|total))(?: (?:must|should))? (?:be|costs?|stay|remain))',lead))
+ 
+ 
+ def bound_strictness(text,value,unit,context=None,_atomic=False):
+@@ -815,7 +826,8 @@ def unowned_selection_arguments(clause,ledger):
+         command=re.search(r'\b'+purchase+r'\s+(.+)$',surface)
+         open_object=command and not re.fullmatch(r'(?:it|this|that)(?: one| selection| order| proposal)?',command[1])
+         nominal=re.search(r'\b(?!(?:this|that|the|it)\b)[^\W_][^\s]*\s+ones?\b',surface)
+-        if closed or open_object or nominal:
++        referent=re.search(r'\b(?:this|that)\s+(?:one|selection|proposal|order)\b',surface) and not re.match(r'^(?:I|we|you|this|that|it)\b',surface,re.I)
++        if closed or open_object or nominal or referent:
+             start=clause.find(fragment,offset)
+             result.append({'quote':fragment,'span':[start,start+len(fragment)]})
+     return result
+@@ -1448,7 +1460,7 @@ def selected_loss_declaration(trigger,source):
+         after=boundary[1]
+     if re.match(r'\s*(?:otherwise|else|if not)\b',after,re.I):return False
+ 
+-    condition=r'if\s+(?:(?:the|my)\s+)?(?:selected|chosen|committed)\s+(?:offer|variant|SKU|item)\s+(?:(?:is|becomes)\s+(?:unavailable|out of stock|no longer available)|is no longer in stock)'
++    condition=r'if\s+(?:(?:the|my)\s+)?(?:selected|chosen|committed)\s+(?:offer|variant|SKU|item)\s+(?:(?:is|becomes)\s+(?:unavailable|out of stock|no longer available)|is no longer in stock|sells out|disappears)'
+     consequence=r'(?:then\s+)?(?:buy|use|choose|take)\s+(?:(?:the|a)\s+)?(?:next|second|alternative|following)\s+(?:tier|option|variant|offer)\s+instead'
+     return bool(re.fullmatch(condition+r'\s*,?\s*'+consequence+r'[.!]?',phrase,re.I))
+ 
+@@ -1458,14 +1470,16 @@ def isolated_loss_shortcut(trigger,fallback,source):
+     quote=trigger.get('quote','');scope=fallback.get('quote','')
+     if not quoted(quote,scope) or not quoted(scope,source) or source.count(quote)!=1:return False
+     start=source.index(quote);sentence=source[start:].split('.',1);instruction=sentence[0].strip()
++    if re.split(r'[.!?\n]',source[:start])[-1].strip():return False
+     if len(sentence)>1 and re.match(r'\s*(?:otherwise|else|if not)\b',sentence[1],re.I):return False
+     if quote.rstrip(' .!')!=instruction and quote.rstrip(' .!')!=instruction.split(',',1)[0]:return False
+     if ',' not in instruction:return False
+     condition,body=instruction.split(',',1)
+-    antecedent=re.fullmatch(r'if\s+((?:that|this) exact [\w /-]+|(?:(?:the|my) )?(?:selected|chosen|committed) [\w /-]+)\s+(?:disappears|(?:is|becomes) (?:unavailable|out of stock|no longer available))',condition,re.I)
++    antecedent=re.fullmatch(r'(?:if|should)\s+((?:that|this) exact [\w /-]+|(?:(?:the|my) )?(?:selected|chosen|committed) [\w /-]+)\s+(?:disappears|disappear|sells out|sell out|(?:is|becomes) (?:unavailable|out of stock|no longer available))',condition,re.I)
+     if not antecedent:return False
+-    prefix=source[:start].rstrip()
+-    if not re.search(r'\bprefer\b[^.!?;]*[.!]?\s*$',prefix,re.I):return False
++    # The complete conditional above is a loss-only lower-tier permission.
++    # Its preceding source need not use one particular preference verb; all
++    # independent mandatory rules still validate in the normal controller.
+     alternative_found=False
+     for command in body.split(';'):
+         command=command.strip()
+@@ -1476,6 +1490,36 @@ def isolated_loss_shortcut(trigger,fallback,source):
+     return alternative_found
+ 
+ 
++def retained_source_order(source,plan,validated_fallbacks=None):
++    """Retain an omitted ordered loss branch without inventing its tiers."""
++    guards={}
++    for match in re.finditer(r'(?:^|[.!?\n])\s*((?:if|should)\b[^.!?\n]*)',source,re.I):
++        clause=match[1].strip()
++        if not re.search(r'\bbefore\s+(?:changing|switching)\b',clause,re.I):continue
++        if not isolated_loss_shortcut({'quote':clause},{'quote':source},source):raise ValueError('ordered conditional source is not independent of preferred work')
++        if any(quoted(clause,row.get('quote','')) for row in plan.get('fallbacks',[]) or []):continue
++        prior=source[:match.start(1)].rstrip().rstrip('.!?\n ')
++        preference=re.fullmatch(r'I\s+(?:strongly\s+)?prefer\s+(?:the\s+)?(.+)',re.split(r'[.!?\n]',prior)[-1].strip(),re.I)
++        if not preference or len(plan.get('items',[]))!=1 or plan.get('choice_groups') or plan.get('eligibility_by_item') or plan.get('eligibility'):raise ValueError('omitted ordered branch has no independently bound preferred scope')
++        item=str(plan['items'][0]['key']);rest=preference[1];conditions={}
++        fallback=(validated_fallbacks or {}).get(item)
++        commands=[part.strip().rstrip(' .!') for part in clause.split(',',1)[1].split(';')]
++        scope=fallback.get('quote','').strip().rstrip(' .!') if fallback else ''
++        # A hard atom can belong to a validated preference tier. The exact
++        # complete alternative command owns that role, never a generic label.
++        owned=set(fallback['tiers'][0]['conditions']) if scope in commands and re.search(r'\bbefore\s+(?:changing|switching)\b',scope,re.I) else set()
++        for rule in plan.get('predicates',[]):
++            value=rule.get('value')
++            if str(rule.get('item'))!=item or rule.get('hard',True) is not False and str(rule.get('key')) not in owned or rule.get('op')!='eq' or not isinstance(value,str) or not value:continue
++            pattern=r'(?<!\w)'+re.escape(value)+r'(?!\w)'
++            if re.search(pattern,rest,re.I):
++                conditions[str(rule['key'])]=deepcopy(rule);rest=re.sub(pattern,' ',rest,flags=re.I)
++        rest=re.sub(r'\b(?:the|and)\b',' ',rest,flags=re.I)
++        if not conditions or rest.strip(' ,/&-'):raise ValueError('preferred source values remain unrepresented')
++        guards[item]={'quote':clause,'conditions':conditions}
++    return guards
++
++
+ def declared_nonexecution(contract,description,observation):
+     """Use only a declared, affirmative typed non-execution result contract."""
+     row=contract.get('nonexecution')
+@@ -1488,6 +1532,115 @@ def declared_nonexecution(contract,description,observation):
+     actual=at(observation,path)
+     return isinstance(actual,str) and actual in codes
+ 
++def declared_terminal_effect(description):
++    """Resolve terminal verbs separately from nominal order metadata."""
++    for match in re.finditer(r'(?:^|[.;]\s*|\b(?:and|then)\s+)(?:(?:also|then)\s+|[^\W\d_]+ly[, ]+)*(buy|order|purchase|checkout|decline|place (?:an?|the) order)\b',description,re.I):
++        verb=match[1].casefold();tail=re.split(r'[.;,]',description[match.end():],maxsplit=1)[0].strip()
++        if verb in {'order','purchase'}:
++            # A noun-of construction or subject with a finite predicate has
++            # no imperative purchase object. Actual compound verbs remain.
++            if re.match(r'^of\b',tail,re.I):continue
++            # Ordering a result collection by one literal coordinate sorts
++            # data. This owns only the complete local object; the scan still
++            # checks any separately declared purchase operation.
++            if verb=='order' and re.fullmatch(r'(?:the\s+)?(?:search\s+)?results\s+by\s+[^\W\d_][\w-]*',tail,re.I):continue
++            nominal=re.fullmatch(r'((?:[^\W\d_]+\s+){0,3})(?:is|are|can|may|should|must|will)\b.*',tail,re.I)
++            if nominal and not re.search(r'\b(?:that|which|who|and|or|if|unless)\b',nominal[1],re.I):continue
++            if re.fullmatch(r'matters|follows?\s+.+',tail,re.I):continue
++        return True
++    return False
++
++
++def declared_shopper_message(description):
++    """Compose declared sender/act/recipient through agency and purpose frames."""
++    verb=r'(?:sends?|asks?|delivers?|transmits?|forwards?|submits?|notifies|notify|texts?|repl(?:y|ies)|messages?|talks?|chats?|contacts?|posts?|writes?|communicates?|reaches? out)'
++    recipient=r'\b(?:shopper|customer|buyer|user)\b'
++    for clause in re.split(r'[.;]',description):
++        text=clause.strip()
++        # A heading does not hide a second actual operation: terminal effects
++        # were already scanned across the entire original declaration.
++        if ':' in text:text=text.split(':',1)[1].strip()
++        for _ in range(4):
++            previous=text
++            text=re.sub(r'^\s*(?:(?:an?|this|the) (?:tool|interface|function|action)(?: that)? |(?:you|the agent) (?:can|may) |(?:lets|allows|enables) (?:you|the agent) (?:to )?|use (?:this(?: tool| interface)?|it) to )','',text,flags=re.I)
++            if previous==text:break
++        if re.match(verb+r'\b',text,re.I) and re.search(recipient,text,re.I):return True
++        if re.match(r'(?:(?:the|a|an) )?(?:message|question|reply|note)\b.*\b(?:is|will be|can be) (?:sent|delivered|transmitted|forwarded)\b',text,re.I) and re.search(recipient,text,re.I):return True
++        if re.match(r'(?:interface )?for (?:sending|asking|contacting|messaging|communicating)\b|to (?:ask|contact|message)\b',text,re.I) and re.search(recipient,text,re.I):return True
++    return False
++
++
++def source_objective_contract(source,plan):
++    """Keep the source aggregate's head and direction separate from money.
++
++    A missing extraction is not an implicit first-fit objective. Named totals
++    need a matching native coordinate; only an actually monetary total can
++    acquire the payable coordinate. Unknown residual meaning stays unresolved.
++    """
++    objective=deepcopy(plan.get('objective') or {'mode':'none','scope':'item','criteria':[]})
++    objective.pop('_source_debt',None)
++    for row in objective.get('criteria',[]):
++        if isinstance(row,dict):row.pop('_source_total',None)
++    def subsequent(rest,criteria,index):
++        if not rest:return index==len(criteria)-1
++        parts=[p.strip(' ,') for p in re.split(r'\b(?:and\s+then|then|and)\s+',rest,flags=re.I) if p.strip(' ,')]
++        if not parts:return False
++        for phrase in parts:
++            index+=1
++            if index>=len(criteria):return False
++            instruction=re.fullmatch(r'(minimi[sz]e|maximi[sz]e|(?:the )?lowest|(?:the )?highest)\s+(?:the\s+)?(.+)',phrase,re.I)
++            if not instruction:return False
++            direction='min' if re.search(r'min|low',instruction[1],re.I) else 'max'
++            coordinate=criteria[index];field=str(coordinate.get('field','')).replace('_',' ')
++            head=instruction[2].strip()
++            owned=(field and not field.startswith('@') and head.casefold()==field.casefold()) or (coordinate.get('field')=='@payable_total' and bool(re.fullmatch(r'(?:final )?(?:price|cost|payable total)',head,re.I)))
++            if not owned or coordinate.get('direction','min')!=direction:return False
++        return index==len(criteria)-1
++    for match in re.finditer(r'\b(?:the\s+)?(lowest|highest)\s+total\b([^.!?;]*)',source,re.I):
++        tail=match[2].strip();direction='min' if match[1].casefold()=='lowest' else 'max'
++        prefix=re.split(r'[.!?;\n]',source[:match.start()])[-1]
++        if not source_cap_context(prefix,'',plan) and not re.fullmatch(r'\s*(?:please )?(?:choose|select|pick|prefer)(?: (?:the|a|an))?\s*',prefix,re.I):raise ValueError('aggregate objective governor is unresolved')
++        budget=plan.get('budget') or {};monetary=not tail
++        monetary=monetary or bool(re.fullmatch(r'(?:price|cost|payable(?: amount)?)',tail,re.I))
++        if not monetary and budget.get('unit'):
++            try:monetary=bound_strictness(tail,budget.get('value'),budget['unit'],plan) is not None
++            except ValueError:monetary=False
++        criteria=objective.get('criteria',[])
++        if objective.get('mode')=='none':
++            if not monetary or not (budget or plan.get('money_bounds')):raise ValueError('explicit aggregate objective remains unrepresented')
++            objective={'mode':'lexicographic','scope':'basket','criteria':[{'field':'@payable_total','direction':direction}],'quote':match[0][:len(match[0])-len(match[2])].rstrip()+(' '+tail if re.fullmatch(r'(?:price|cost|payable(?: amount)?)',tail,re.I) else '')}
++            continue
++        quote=objective.get('quote','')
++        if not quoted(quote,source):raise ValueError('aggregate objective lacks source ownership')
++        multiple=len(plan.get('items',[]))>1 or any(row.get('quantity',1)!=1 for row in plan.get('items',[]))
++        if multiple and objective.get('scope')!='basket':raise ValueError('total objective requires whole-basket aggregation scope')
++        if monetary:
++            if not criteria or criteria[0].get('field')!='@payable_total' or criteria[0].get('direction','min')!=direction:raise ValueError('monetary total has no payable objective coordinate')
++        else:
++            matched=False
++            for index,row in enumerate(criteria):
++                field=str(row.get('field','')).replace('_',' ')
++                if index or not field or field.startswith('@') or row.get('direction','min')!=direction:continue
++                head=re.match(re.escape(field)+r'(?!\w)',tail,re.I)
++                if head:
++                    owned=match[0][:len(match[0])-len(match[2])]+match[2][:match[2].find(tail)+head.end()]
++                    if quoted(owned.strip(),quote):
++                        rest=tail[head.end():].strip()
++                        matched=subsequent(rest,criteria,index)
++                        if not matched and len(criteria)==1 and budget.get('unit'):
++                            try:matched=bound_strictness(rest,budget.get('value'),budget['unit'],plan) is not None
++                            except ValueError:pass
++                if matched:row['_source_total']=True
++            if not matched:raise ValueError('named aggregate cannot inherit an omitted or mismatched coordinate')
++    for match in re.finditer(r'\bcheapest\b',source,re.I):
++        criteria=objective.get('criteria',[]);quote=objective.get('quote','')
++        owned=quoted(quote,source) and bool(re.search(r'\bcheapest\b',quote,re.I))
++        represented=objective.get('mode')!='none' and criteria and criteria[0].get('field') in {'@price','@payable_total'} and criteria[0].get('direction','min')=='min' and not criteria[0].get('order')
++        represented=represented and (objective.get('mode')=='lexicographic' or len(criteria)==1)
++        if not owned or not represented:objective['_source_debt']={'target':'objective','quote':match[0],'source':'request','attempted':True,'reason':'explicit monetary superlative has no faithful compiled coordinate'}
++    return objective
++
++
+ class CandidateTable:
+     """Independent domains and proof obligations, without a universal plan."""
+     def __init__(self, query, tools, contract, recover_money=False):
+@@ -1541,9 +1694,7 @@ class CandidateTable:
+ 
+     def _validate_contract(self):
+         c = self.contract
+-        if not c.get('objective') or c['objective'].get('mode')=='none':
+-            objective_source=re.search(r'(?:^|[.!?;]\s*)(?:please )?(?:buy|get|find|purchase|order|take)\s+([^.!?;]+?)\s+with (the lowest total)\b',self.query,re.I)
+-            if objective_source and not re.search(r'\b(?:not|no|never|unless|if|without)\b',objective_source[1],re.I):c['objective']={'mode':'lexicographic','scope':'basket','criteria':[{'field':'@payable_total','direction':'min'}],'quote':objective_source[2]}
++        c['objective']=source_objective_contract(self.query,c)
+         for key in ('choice_groups','relations','fallbacks','clarifications','opening_claims'):
+             if c.get(key,[]) is None:c[key]=[]
+         for key in ('eligibility_by_item','eligibility'):
+@@ -1583,6 +1734,8 @@ class CandidateTable:
+                 self.budget['unresolved']=True
+             else:self.budget['strict']=strict
+         self.objective = deepcopy(c.get('objective') or {'mode':'none','scope':'item','criteria':[]})
++        if self.objective.get('_source_debt'):self.pending.append(deepcopy(self.objective['_source_debt']))
++        self.source_total_objective=canonical((self.objective,sorted((key,row['quantity']) for key,row in self.items.items())))
+         if self.objective.get('mode') not in {'none','lexicographic','pareto','frontier'} or self.objective.get('scope') not in {'item','basket'}:
+             raise ValueError('unknown objective semantics')
+         if self.objective['mode'] != 'none' and (not quoted(self.objective.get('quote'), self.query) or not self.objective.get('criteria')):
+@@ -1730,6 +1883,7 @@ class CandidateTable:
+                 if not isolated_loss_shortcut(trigger,row,self.query):raise ValueError('unsupported conditional instruction is not independent of preferred work')
+                 unresolved=deepcopy(trigger)
+             self.fallbacks[item]={**deepcopy(row),'atoms':atoms,'trigger':None if unresolved else trigger,'unresolved_trigger':unresolved}
++        self.source_order_guards=retained_source_order(self.query,c,self.fallbacks)
+         self.relations=deepcopy(c.get('relations',[]))
+         for row in self.relations:
+             if not quoted(row.get('quote'),self.query) or row.get('op') not in {'eq','ne','lt','le','gt','ge'} or type(row.get('hard',True)) is not bool:
+@@ -1895,6 +2049,23 @@ class CandidateTable:
+         availability=self.stock_value(offer)
+         return availability is False or number(availability) is not None and number(availability)<event['quantity']
+ 
++    def retained_order_loss(self,item):
++        """An omitted conditional stays latent until its owned selection loses stock."""
++        guard=self.source_order_guards.get(item)
++        if not guard:return False
++        if guard.get('loss'):return True
++        selected=getattr(self,'selected_offer_events',{}).get(item)
++        if not selected or selected['request_revision']!=self.request_revision:return False
++        offer=self.offers.get(tuple(selected['key']))
++        if not offer or not offer.opened:return True
++        available=self.stock_value(offer)
++        if available is not True and available is not False and number(available) is None:return True
++        if self.source_steps.get(offer.source,0)<=selected['step']:return False
++        if available is False or number(available) is not None and number(available)<selected['quantity']:
++            guard['loss']={**deepcopy(selected),'observed_source':offer.source,'store_revision':self.store_revision}
++            return True
++        return False
++
+     def fallback_rank(self,lines):
+         result={}
+         for line in lines:
+@@ -1937,11 +2108,11 @@ class CandidateTable:
+             return 'terminal'
+         if re.search(r'^\s*(?:buy\b|purchase\b|checkout\b|decline\b|finali[sz]e\b|place (?:an?|the) order\b)',principal,re.I):
+             return 'terminal'
+-        if re.search(r'(?:\b(?:and|then)\s+|[.;]\s*(?:also\s+)?)(?:buy|order|purchase|checkout|place (?:an?|the) order)\b',description,re.I):return 'terminal'
++        if declared_terminal_effect(description):return 'terminal'
+         if any(m in {'cart_add','cart_remove'} for m in modes) or re.search(r'^\s*(?:add|remove|set|update)\b[^.]*\bcart\b',principal,re.I):
+             return 'cart_mutation'
+         if re.search(r'^\s*(?:read|list|view|inspect|retrieve|lookup)\b',principal,re.I):return 'read'
+-        if re.search(r'^\s*(?:sends?|asks?|tells?|contacts?|repl(?:y|ies)|messages?|chats?|talks?|posts?|writes?|communicates?|reaches? out)\b[^.]*\b(?:shopper|customer|buyer|user)\b',principal,re.I):
++        if declared_shopper_message(description):
+             return 'message'
+         return 'read'
+ 
+@@ -2016,7 +2187,8 @@ class CandidateTable:
+                 literal=canonical(value) if type(value) is bool else str(value)
+                 if quoted(literal,offer.raw):facts.append((field,literal,literal))
+         primary=[row for row in facts if any(row[0] in self.offers[(str(line['id']),str(line.get('sku','')))].values and not row[0].startswith('@') for line in lines)]
+-        value=grounded_reason(shape,list(dict.fromkeys(primary))) or grounded_reason(shape,list(dict.fromkeys(facts)))
++        claims_required=requested and bool(re.search(r'\b(?:include|provide|supply)\b[^.!?]*\bclaims\b',self.tools[action['tool']].get('description',''),re.I))
++        value=grounded_reason(shape,list(dict.fromkeys(primary)),claims_required) or grounded_reason(shape,list(dict.fromkeys(facts)),claims_required)
+         if value is None:return None
+         result=deepcopy(concrete) if concrete else {'tool':action['tool'],'args':deepcopy(action.get('args',{}))}
+         result['args']['justification']=value
+@@ -2526,6 +2698,8 @@ class CandidateTable:
+         quantity=self.items[item]['quantity'] if quantity is None else quantity
+         failed=[]
+         unknown=[]
++        guard=self.source_order_guards.get(item)
++        if guard and self.retained_order_loss(item) and any(self.predicates.get(name)!=rule or self.predicate_result({**rule,'hard':True},offer)!='pass' for name,rule in guard['conditions'].items()):unknown.append('omitted ordered alternative remains unresolved')
+         if not offer.opened or offer.parent:
+             unknown.append('full purchasable SKU')
+         stock=self.stock_value(offer)
+@@ -2701,11 +2875,17 @@ class CandidateTable:
+         result=[]
+         for criterion in self.objective.get('criteria',[]):
+             field=criterion['field']
++            if criterion.get('_source_total') is True and self.source_total_objective!=canonical((self.objective,sorted((key,row['quantity']) for key,row in self.items.items()))):return None
+             if field=='@payable_total':
+                 amount,unit=self.payable(lines)
+                 if amount is None:
+                     return None
+                 result.append((amount,unit))
++            elif criterion.get('_source_total') is True and self.objective.get('scope')=='basket':
++                if criterion.get('order'):return None
++                coordinates=[(self.value(self.offers[(line['id'],line.get('sku',''))],field),line['quantity']) for line in lines]
++                if not coordinates or any(number(value) is None or not isinstance(unit,str) for (value,unit),quantity in coordinates) or len({unit for (value,unit),quantity in coordinates})!=1:return None
++                result.append((sum((number(value)*quantity for (value,unit),quantity in coordinates),Decimal(0)),coordinates[0][0][1]))
+             elif len(lines)==1:
+                 offer=self.offers[(lines[0]['id'],lines[0].get('sku',''))]
+                 value,unit=self.value(offer,field)
+@@ -3023,7 +3203,7 @@ class CandidateTable:
+             if role in {'approval','combined'} and type(ledger.get('answer')) is bool and any(isinstance(row,dict) and row.get('kind')=='neutral' and quoted(row.get('quote'),text) and clause in row['quote'] for row in accounting or []):
+                 local=proposal_unit_role(clause,ledger['answer'])
+                 if local and local.get('role') in {'proposal_evaluation','proposal_stance','social_acknowledgement','selection_reference','proposal_appraisal'}:return True
+-            if clause in ledger.get('scoped_stances',[]) or clause in ledger.get('withdrawn_clauses',[]):return True
++            if clause in ledger.get('scoped_stances',[]) or clause in ledger.get('withdrawn_clauses',[]) or clause in ledger.get('bound_arguments',[]):return True
+             for preference in ledger.get('no_preference',[]):
+                 if self.source_item_scope(source,preference['item'],clause) and re.fullmatch(r"(?:I have |there is )?no preference(?: (?:for|about|on) (?:the )?"+re.escape(preference['field'].replace('_',' '))+r")?",clause,re.I):return True
+                 if self.source_item_scope(source,preference['item'],clause):
+@@ -3422,16 +3602,21 @@ class OptimizerEpisode:
+         source_cells=debt['quote'].strip().split(',')
+         approximate_source=source_cells[-1].strip() if all(proposal_unit_role(cell,True) is not None for cell in source_cells[:-1]) else debt['quote'].strip()
+         approximate=bool(re.fullmatch(r'(?:(?:my|the) (?:budget|target) (?:is )?)?(?:around|approximately|about|roughly)\s+[0-9]+(?:\.[0-9]+)?\s+'+re.escape(debt['budget']['unit'])+r'[.!]?',approximate_source,re.I))
+-        if (not debt['single_operand'] or not approximate and not upper and (prohibited or not (registered_money_slot(debt['quote'],debt['budget']['value'],debt['budget']['unit']) or nominal_money_source(debt['quote'],debt['budget']['value'],debt['budget']['unit'])))) and not corrected:return False
+-        unit=debt['budget']['unit'];operands=list(re.finditer(r'(?<![\w.])(\d+(?:\.\d+)?)\s+'+re.escape(unit)+r'(?!\w)',monetary_source_form(statement,unit)))
++        unit=debt['budget']['unit']
++        original_interval=verified_money_relation(debt['quote'],unit)
++        answer_interval=verified_money_relation(statement,unit)
++        faithful=original_interval is not None and answer_interval==original_interval
++        if original_interval and not corrected and not approximate and not faithful:return False
++        if (not debt['single_operand'] or not approximate and not upper and (prohibited or not (registered_money_slot(debt['quote'],debt['budget']['value'],unit) or nominal_money_source(debt['quote'],debt['budget']['value'],unit)))) and not (corrected or faithful):return False
++        operands=list(re.finditer(r'(?<![\w.])(\d+(?:\.\d+)?)\s+'+re.escape(unit)+r'(?!\w)',monetary_source_form(statement,unit)))
+         interval=verified_money_relation(statement,unit)
+-        if interval and (corrected or approximate):
++        if interval and (corrected or approximate or faithful):
+             self.table.money_bounds.append({'scope':'basket','unit':unit,'quote':statement,'source':source,**interval})
+             self.table.budget=None
+             strict=None
+         elif len(operands)!=1:return False
+         value=number(operands[0][1])
+-        if not (interval and (corrected or approximate)):
++        if not (interval and (corrected or approximate or faithful)):
+             if not corrected and value!=number(debt['budget']['value']):return False
+             if interval and set(interval)=={'upper'} and number(interval['upper']['value'])==value:
+                 strict=interval['upper']['strict']
+@@ -4165,7 +4350,7 @@ class OptimizerEpisode:
+         reserve,messages=self.reserve(optional_change=True)
+         if self.maximum-self.step<=reserve+1 or self.table.question_limit and self.table.questions>=self.table.question_limit['value']-messages:return False
+         action=self.table.action('message')
+-        prompt='Do you withdraw '+canonical(original)+'? Only unresolved additional selection arguments '+', '.join(canonical(r['quote']) for r in arguments)+'; other requirements stay. Not a meaning question or purchase permission.'
++        prompt='Do you withdraw only unresolved additional selection arguments '+', '.join(canonical(r['quote']) for r in arguments)+' from '+canonical(original)+'? Other requirements stay. Not a meaning question or purchase permission.'
+         concrete=self.table.instantiate(action,text=prompt)
+         if not concrete:return False
+         epoch=self.table.request_revision
+@@ -4178,7 +4363,9 @@ class OptimizerEpisode:
+         # This answer is to the actual exact-object withdrawal question above;
+         # it cannot migrate from a meaning-only or ordinary approval question.
+         exact_object=re.fullmatch(r'\s*(?:Please\s+)?(?:drop|withdraw|remove)\s+([\"\'])'+re.escape(original)+r'\1[.!]?\s*',actual_reply or '',re.I|re.S)
+-        if literal is None and (scope_correction_text(actual_reply) or exact_object):literal=True
++        natural=re.fullmatch(r'\s*(?:yes[, ]+)?(?:please )?(?:ignore|drop|remove|withdraw) (?:that|the quoted|this) (word|phrase|argument|requirement)(?:\s+and\s+(.+?))?[.!]?\s*',actual_reply or '',re.I)
++        scoped=natural and len(arguments)==1 and (natural[1].casefold()!='word' or re.fullmatch(r'[^\W\d_]+',arguments[0]['quote'])) and (not natural[2] or proposal_unit_role(natural[2].strip(' .!'),True) is not None)
++        if literal is None and (scope_correction_text(actual_reply) or exact_object or scoped):literal=True
+         if literal is not True:
+             source=str(self.step);actual=reply_text(result['observation'])
+             context=self.table.source_accounting.setdefault(source,{'covered':[],'clauses':[]})
+@@ -4191,6 +4378,12 @@ class OptimizerEpisode:
+             try:self.table.revise_transaction(interpretation.get('revisions',[]),source)
+             except (ValueError,TypeError,KeyError):return False
+             self.table.retain_source_conditions(source,interpretation.get('clauses'),'need_detail')
++            # A fresh committed mandatory value can bind a bare retained source
++            # argument. It does not withdraw it or cover an accompanying tail.
++            for argument in arguments:
++                for name,rule in self.table.predicates.items():
++                    if rule.get('source')==source and rule.get('op')=='eq' and rule.get('hard',True) and str(rule.get('item')) in (ledger.get('items') or []) and self.table.forced_atom(name) is True and isinstance(rule.get('value'),str) and normalized(argument['quote'])==normalized(rule['value']):
++                        ledger.setdefault('bound_arguments',[]).append(argument['quote'])
+             self.table.retain_source_conditions(origin)
+             if self.table.request_revision==epoch or any(row.get('source') in {origin,source} for row in self.table.pending):return False
+             self.proposal_replies={k:v for k,v in self.proposal_replies.items() if json.loads(k)[0] not in {'approval','combined'}}
+@@ -4762,7 +4955,9 @@ class OptimizerEpisode:
+                 if not hasattr(self.table,'selected_offer_events'):self.table.selected_offer_events={}
+                 for line in lines:
+                     item=str(line['item'])
+-                    if self.table.fallback_rank([line]).get(item)==0:
++                    guard=self.table.source_order_guards.get(item)
++                    preferred=guard and all(self.table.predicates.get(name)==rule and self.table.predicate_result({**rule,'hard':True},self.table.offers[(line['id'],line.get('sku',''))])=='pass' for name,rule in guard['conditions'].items())
++                    if self.table.fallback_rank([line]).get(item)==0 or preferred:
+                         prior=self.table.selected_offer_events.get(item)
+                         if not prior or tuple(prior['key'])!=(line['id'],line.get('sku','')) or prior['request_revision']!=self.table.request_revision:
+                             self.table.selected_offer_events[item]={'key':[line['id'],line.get('sku','')],'quantity':line['quantity'],'request_revision':self.table.request_revision,'step':self.step}

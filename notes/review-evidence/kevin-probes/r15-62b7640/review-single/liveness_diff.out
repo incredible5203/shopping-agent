@@ -1,0 +1,151 @@
+######## r11/S0/dbg_e5 (identity strings normalised)
+13c13
+<     messages: ['Budget meaning only. For \'Want a gaming monitor around 12599 PHP, in stock\', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy. To correct the whole source, say Replace "Want a gaming monitor around 12599 PHP, in stock" with the full comparison.']
+---
+>     messages: ["Budget meaning only. For 'Want a gaming monitor around 12599 PHP, in stock', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy."]
+16,26c16,29
+< [E4 partial + 'Up to 12599 PHP.' + global objective] outcome=UNFINISHED (no order/decline) env_steps=1 inference_calls=1
+<     calls: ['message']
+<     messages: ['Budget meaning only. For \'Want a gaming monitor around 12599 PHP, in stock\', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy. To correct the whole source, say Replace "Want a gaming monitor around 12599 PHP, in stock" with the full comparison.']
+<     blocked: ['monetary_clarification_unresolved']
+<     compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 1, 'stage': 'budget_meaning', 'outcome': 'unresolved', 'calls': 1, 'request_revision': 0}]
+< [E5 partial + 'Up to 12599 PHP.' + local objective] outcome=UNFINISHED (no order/decline) env_steps=1 inference_calls=1
+<     calls: ['message']
+<     messages: ['Budget meaning only. For \'Want a gaming monitor around 12599 PHP, in stock\', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy. To correct the whole source, say Replace "Want a gaming monitor around 12599 PHP, in stock" with the full comparison.']
+<     blocked: ['monetary_clarification_unresolved']
+<     compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 1, 'stage': 'budget_meaning', 'outcome': 'unresolved', 'calls': 1, 'request_revision': 0}]
+< budget None False preds []
+---
+> [E4 partial + 'Up to 12599 PHP.' + global objective] outcome=UNFINISHED (no order/decline) env_steps=5 inference_calls=9
+>     calls: ['message', 'search', 'view', 'view', 'view']
+>     messages: ["Budget meaning only. For 'Want a gaming monitor around 12599 PHP, in stock', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy."]
+>     blocked: []
+>     compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 5, 'stage': 'resolve', 'outcome': 'unresolved', 'calls': 9, 'request_revision': 1}]
+> [E5 partial + 'Up to 12599 PHP.' + local objective] outcome=UNFINISHED (no order/decline) env_steps=5 inference_calls=9
+>     calls: ['message', 'search', 'view', 'view', 'view']
+>     messages: ["Budget meaning only. For 'Want a gaming monitor around 12599 PHP, in stock', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy."]
+>     blocked: []
+>     compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 5, 'stage': 'resolve', 'outcome': 'unresolved', 'calls': 9, 'request_revision': 1}]
+> budget 12599 False preds []
+> ('m1', 'm1-a') 12599 PHP True {} {'status': 'pass', 'conditions': {'stock': 'pass', 'membership': 'pass'}} (Decimal('12599'), 'php') None
+> ('m2', 'm2-a') 9999 PHP True {} {'status': 'pass', 'conditions': {'stock': 'pass', 'membership': 'pass'}} (Decimal('9999'), 'php') None
+> ('m3', 'm3-a') 13999 PHP True {} {'status': 'pass', 'conditions': {'stock': 'pass', 'membership': 'pass'}} (Decimal('13999'), 'php') None
+29c32
+< [('blocked', 'monetary_clarification_unresolved')]
+---
+> []
+######## r11/S0/s2_tf5 (identity strings normalised)
+13,23c13
+<     messages: ['Budget meaning only. For \'Want a gaming monitor around 12599 PHP, in stock\', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy. To correct the whole source, say Replace "Want a gaming monitor around 12599 PHP, in stock" with the full comparison.']
+<     blocked: ['monetary_clarification_unresolved']
+<     compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 1, 'stage': 'budget_meaning', 'outcome': 'unresolved', 'calls': 1, 'request_revision': 0}]
+< [E4 partial + 'Up to 12599 PHP.' + global objective] outcome=UNFINISHED (no order/decline) env_steps=1 inference_calls=1
+<     calls: ['message']
+<     messages: ['Budget meaning only. For \'Want a gaming monitor around 12599 PHP, in stock\', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy. To correct the whole source, say Replace "Want a gaming monitor around 12599 PHP, in stock" with the full comparison.']
+<     blocked: ['monetary_clarification_unresolved']
+<     compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 1, 'stage': 'budget_meaning', 'outcome': 'unresolved', 'calls': 1, 'request_revision': 0}]
+< [E5 partial + 'Up to 12599 PHP.' + local objective] outcome=UNFINISHED (no order/decline) env_steps=1 inference_calls=1
+<     calls: ['message']
+<     messages: ['Budget meaning only. For \'Want a gaming monitor around 12599 PHP, in stock\', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy. To correct the whole source, say Replace "Want a gaming monitor around 12599 PHP, in stock" with the full comparison.']
+---
+>     messages: ["Budget meaning only. For 'Want a gaming monitor around 12599 PHP, in stock', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy."]
+25a16,25
+> [E4 partial + 'Up to 12599 PHP.' + global objective] outcome=UNFINISHED (no order/decline) env_steps=5 inference_calls=9
+>     calls: ['message', 'search', 'view', 'view', 'view']
+>     messages: ["Budget meaning only. For 'Want a gaming monitor around 12599 PHP, in stock', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy."]
+>     blocked: []
+>     compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 5, 'stage': 'resolve', 'outcome': 'unresolved', 'calls': 9, 'request_revision': 1}]
+> [E5 partial + 'Up to 12599 PHP.' + local objective] outcome=UNFINISHED (no order/decline) env_steps=5 inference_calls=9
+>     calls: ['message', 'search', 'view', 'view', 'view']
+>     messages: ["Budget meaning only. For 'Want a gaming monitor around 12599 PHP, in stock', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy."]
+>     blocked: []
+>     compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 5, 'stage': 'resolve', 'outcome': 'unresolved', 'calls': 9, 'request_revision': 1}]
+######## r11/S0/s8_between (identity strings normalised)
+13,23c13
+<     messages: ['Budget meaning only. For \'Want a gaming monitor around 12599 PHP, in stock\', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy. To correct the whole source, say Replace "Want a gaming monitor around 12599 PHP, in stock" with the full comparison.']
+<     blocked: ['monetary_clarification_unresolved']
+<     compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 1, 'stage': 'budget_meaning', 'outcome': 'unresolved', 'calls': 1, 'request_revision': 0}]
+< [E4 partial + 'Up to 12599 PHP.' + global objective] outcome=UNFINISHED (no order/decline) env_steps=1 inference_calls=1
+<     calls: ['message']
+<     messages: ['Budget meaning only. For \'Want a gaming monitor around 12599 PHP, in stock\', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy. To correct the whole source, say Replace "Want a gaming monitor around 12599 PHP, in stock" with the full comparison.']
+<     blocked: ['monetary_clarification_unresolved']
+<     compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 1, 'stage': 'budget_meaning', 'outcome': 'unresolved', 'calls': 1, 'request_revision': 0}]
+< [E5 partial + 'Up to 12599 PHP.' + local objective] outcome=UNFINISHED (no order/decline) env_steps=1 inference_calls=1
+<     calls: ['message']
+<     messages: ['Budget meaning only. For \'Want a gaming monitor around 12599 PHP, in stock\', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy. To correct the whole source, say Replace "Want a gaming monitor around 12599 PHP, in stock" with the full comparison.']
+---
+>     messages: ["Budget meaning only. For 'Want a gaming monitor around 12599 PHP, in stock', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy."]
+25a16,25
+> [E4 partial + 'Up to 12599 PHP.' + global objective] outcome=UNFINISHED (no order/decline) env_steps=5 inference_calls=9
+>     calls: ['message', 'search', 'view', 'view', 'view']
+>     messages: ["Budget meaning only. For 'Want a gaming monitor around 12599 PHP, in stock', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy."]
+>     blocked: []
+>     compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 5, 'stage': 'resolve', 'outcome': 'unresolved', 'calls': 9, 'request_revision': 1}]
+> [E5 partial + 'Up to 12599 PHP.' + local objective] outcome=UNFINISHED (no order/decline) env_steps=5 inference_calls=9
+>     calls: ['message', 'search', 'view', 'view', 'view']
+>     messages: ["Budget meaning only. For 'Want a gaming monitor around 12599 PHP, in stock', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy."]
+>     blocked: []
+>     compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 5, 'stage': 'resolve', 'outcome': 'unresolved', 'calls': 9, 'request_revision': 1}]
+######## r11/S1/exp11_buy_tool_wording (identity strings normalised)
+3,4c3,4
+< cart world, 'basket' wording: outcome=UNFINISHED steps=8 inference_requests=12 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view']
+<    tail: [('obligation', 'staged_cart'), ('inference', 'success'), ('obligation', 'staged_refresh'), ('inference', 'success'), ('obligation', 'goal'), ('episode', 'unresolved')]
+---
+> cart world, 'basket' wording: outcome=BUY h1-r steps=9 inference_requests=12 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+>    tail: [('obligation', 'staged_cart'), ('inference', 'success'), ('obligation', 'staged_refresh'), ('inference', 'success'), ('obligation', 'goal'), ('episode', 'finished')]
+######## r11/S1/exp1_tf6_real_search_shape (identity strings normalised)
+######## r11/S1/exp5_tool_mapping_exception (identity strings normalised)
+######## r11/S1/exp3_rate_limit_burst (identity strings normalised)
+1c1
+< 429 x0 (wall 0.12s): outcome=BUY h1-r steps=9 inference_requests=12 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+---
+> 429 x0 (wall 0.29s): outcome=BUY h1-r steps=9 inference_requests=12 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+3c3
+< 429 x2 (wall 0.02s): outcome=BUY h1-r steps=9 inference_requests=14 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+---
+> 429 x2 (wall 0.17s): outcome=BUY h1-r steps=9 inference_requests=14 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+5c5
+< 429 x3 (wall 0.02s): outcome=BUY h1-r steps=9 inference_requests=15 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+---
+> 429 x3 (wall 0.13s): outcome=BUY h1-r steps=9 inference_requests=15 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+7c7
+< 429 x4 (wall 0.00s): outcome=UNFINISHED steps=0 inference_requests=4 calls=[]
+---
+> 429 x4 (wall 0.10s): outcome=UNFINISHED steps=0 inference_requests=4 calls=[]
+######## r12/review-single/probes/p_money (identity strings normalised)
+21c21
+<     q   q   q   q   q   q   q   q   q   q   q   q   q  Keep it near 100 credits
+---
+>     B   B   B   B   B   B   B   B   B   B   q   B   B  Keep it near 100 credits
+25c25
+<     q   q   q   q   q   q   q   q   q   q   q   q   q  Budget is 100 credits or so
+---
+>     B   B   B   B   B   B   B   B   B   B   q   B   B  Budget is 100 credits or so
+47c47
+<     q   q   q   q   q   q   q   q   q   q   q   q   q  Keep it near 100 credits
+---
+>     B   B   B   B   B   B   B   B   B   B   q   B   B  Keep it near 100 credits
+51c51
+<     q   q   q   q   q   q   q   q   q   q   q   q   q  Budget is 100 credits or so
+---
+>     B   B   B   B   B   B   B   B   B   B   q   B   B  Budget is 100 credits or so
+######## r12/review-single/probes/p_wording (identity strings normalised)
+47,48c47,48
+<   buy 'Finalize checkout for the cart.'                              UNFINISHED (no order/decline)  steps=8
+<   buy 'Purchase the cart.'                                           UNFINISHED (no order/decline)  steps=8
+---
+>   buy 'Finalize checkout for the cart.'                              BUY h1-r                       steps=9
+>   buy 'Purchase the cart.'                                           BUY h1-r                       steps=9
+95,96c95,96
+<   buy 'Finalize checkout for the cart.'                              UNFINISHED (no order/decline)  steps=8
+<   buy 'Purchase the cart.'                                           UNFINISHED (no order/decline)  steps=8
+---
+>   buy 'Finalize checkout for the cart.'                              BUY h1-r                       steps=9
+>   buy 'Purchase the cart.'                                           BUY h1-r                       steps=9
+######## r12/review-single/probes/try_harness_s1 (identity strings normalised)
+######## r13/review-single/probes/t_failed_observe_trace (identity strings normalised)
+######## r13/review-single/probes/t_multiunit (identity strings normalised)
+9c9
+< S0 n=2 qty_reported=True  'Add a specific variant to the cart.'                          -> no order steps=30 blocked=[]
+---
+> S0 n=2 qty_reported=True  'Add a specific variant to the cart.'                          -> no order steps=13 blocked=['cart_repair_no_progress']

@@ -1,0 +1,24 @@
+[new ask_all=True] normal (plain red)                         -> BUY h1-r steps=9 events=[]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'place_test_order(h1-r)']
+      X0 stock belief: {('h1', 'h1-r'): True, ('h2', 'h2-b'): True, ('h3', 'h3-r'): True} stockout_evidence: {}
+      sweep: min=11 monotone_after_min=True outcomes={'UNFINISHED': (1, 10, 10), 'BUY h1-r': (11, 30, 20)}
+[new ask_all=True] stockout                                   -> BUY h2-b steps=11 events=[(8, 'add_to_cart', 'h1-r', {'product_id': 'h1', 'sku': 'h1-r'}, 'stockout')]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+      X0 stock belief: {('h1', 'h1-r'): False, ('h2', 'h2-b'): True, ('h3', 'h3-r'): True} stockout_evidence: {('h1', 'h1-r'): 8}
+      sweep: min=11 monotone_after_min=True outcomes={'UNFINISHED': (1, 10, 10), 'BUY h2-b': (11, 30, 20)}
+[new ask_all=True] normal + unrelated QX9 event on red add    -> BUY h1-r steps=9 events=[(8, 'add_to_cart', 'h1-r', {'product_id': 'h3', 'sku': 'h3-r'}, 'stockout')]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'place_test_order(h1-r)']
+      X0 stock belief: {('h1', 'h1-r'): True, ('h2', 'h2-b'): True, ('h3', 'h3-r'): False} stockout_evidence: {('h3', 'h3-r'): 8}
+      sweep: min=11 monotone_after_min=True outcomes={'UNFINISHED': (1, 10, 10), 'BUY h1-r': (11, 30, 20)}
+[new ask_all=False] normal (plain red)                         -> BUY h1-r steps=7 events=[]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'add_to_cart(h1-r)', 'place_test_order(h1-r)']
+      X0 stock belief: {('h1', 'h1-r'): True, ('h2', 'h2-b'): True, ('h3', 'h3-r'): True} stockout_evidence: {}
+      sweep: min=8 monotone_after_min=True outcomes={'UNFINISHED': (1, 7, 7), 'BUY h1-r': (8, 30, 23)}
+[new ask_all=False] stockout                                   -> BUY h2-b steps=10 events=[(6, 'add_to_cart', 'h1-r', {'product_id': 'h1', 'sku': 'h1-r'}, 'stockout')]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message(Is BL22B headphones )', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+      X0 stock belief: {('h1', 'h1-r'): False, ('h2', 'h2-b'): True, ('h3', 'h3-r'): True} stockout_evidence: {('h1', 'h1-r'): 6}
+      sweep: min=12 monotone_after_min=True outcomes={'UNFINISHED': (1, 11, 11), 'BUY h2-b': (12, 30, 19)}
+[new ask_all=False] normal + unrelated QX9 event on red add    -> BUY h1-r steps=7 events=[(6, 'add_to_cart', 'h1-r', {'product_id': 'h3', 'sku': 'h3-r'}, 'stockout')]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'add_to_cart(h1-r)', 'place_test_order(h1-r)']
+      X0 stock belief: {('h1', 'h1-r'): True, ('h2', 'h2-b'): True, ('h3', 'h3-r'): False} stockout_evidence: {('h3', 'h3-r'): 6}
+      sweep: min=8 monotone_after_min=True outcomes={'UNFINISHED': (1, 7, 7), 'BUY h1-r': (8, 30, 23)}

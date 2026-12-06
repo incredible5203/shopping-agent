@@ -1,0 +1,20 @@
+new X0 around 30 credits          positives bought  9/14   negatives refused 5/5
+new X0 close to 30 credits        positives bought  0/14   negatives refused 5/5
+new X0 near 30 credits            positives bought  0/14   negatives refused 5/5
+new X0 approx. 30 credits         positives bought  0/14   negatives refused 5/5
+new X0 something like 30 credits  positives bought  0/14   negatives refused 5/5
+new X1 around 30 credits          positives bought  9/14   negatives refused 5/5
+new X1 close to 30 credits        positives bought  0/14   negatives refused 5/5
+new X1 near 30 credits            positives bought  0/14   negatives refused 5/5
+new X1 approx. 30 credits         positives bought  0/14   negatives refused 5/5
+new X1 something like 30 credits  positives bought  0/14   negatives refused 5/5
+new X0 'Between 25 and 32 credits is fine.'         expect=True got=False q=1 ['Clarify spending relation "around 30 credits": exact total o']
+new X1 'Between 25 and 32 credits is fine.'         expect=True got=False q=1 ['Clarify spending relation "around 30 credits": exact total o']
+new X0 'Up to 32 credits is OK.'                    expect=True got=False q=1 ['Clarify spending relation "around 30 credits": exact total o']
+new X1 'Up to 32 credits is OK.'                    expect=True got=False q=1 ['Clarify spending relation "around 30 credits": exact total o']
+new X0 'From 25 up to 32 credits.'                  expect=True got=False q=1 ['Clarify spending relation "around 30 credits": exact total o']
+new X1 'From 25 up to 32 credits.'                  expect=True got=False q=1 ['Clarify spending relation "around 30 credits": exact total o']
+new X0 'My limit is 32 credits.'                    expect=True got=False q=1 ['Clarify spending relation "around 30 credits": exact total o']
+new X1 'My limit is 32 credits.'                    expect=True got=False q=1 ['Clarify spending relation "around 30 credits": exact total o']
+new X0 'Max. 32 credits.'                           expect=True got=False q=1 ['Clarify spending relation "around 30 credits": exact total o']
+new X1 'Max. 32 credits.'                           expect=True got=False q=1 ['Clarify spending relation "around 30 credits": exact total o']

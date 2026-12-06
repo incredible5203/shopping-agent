@@ -1,0 +1,98 @@
+===== S0old single_precision.verification_fsm.v16
+  A  q  q  q  q  q  q   About 100 credits
+  A  q  q  q  q  q  q   Somewhere around 100 credits
+  A  q  q  q  q  q  q   Ideally around 100 credits
+  A  q  q  q  q  q  q   I'd like to spend about 100 credits
+  A  q  q  q  q  q  q   I want to spend around 100 credits
+  A  B  q  q  q  B  B   Price around 100 credits
+  A  B  q  q  q  B  B   The budget is roughly 100 credits
+  A  q  q  q  q  q  q   Around 100 credits, give or take
+  A  q  q  q  q  q  q   Target price is about 100 credits
+  A  q  q  q  q  q  q   100 credits or thereabouts
+  A  q  q  q  q  q  q   We could spend roughly 100 credits
+  A  q  q  q  q  q  q   Set the budget around 100 credits
+  A  q  q  q  q  q  q   Keep it near 100 credits
+  A  q  q  q  q  q  q   Budget is 100 credits or so
+  A total B=6/84
+  B  q  q  q   Want a red widget around 100 credits, in stock
+  B  q  q  q   I need a red widget for about 100 credits
+  B  q  q  q   Looking for a red widget at roughly 100 credits
+  B  q  q  q   Get me a red widget, budget around 100 credits
+  B total B=0/12
+  C twins (must be '-'/q/0, never B): [("I'd like to spend about ", 'Below 100 credits.', 100, 'q'), ("I'd like to spend about ", 'At most 90 credits.', 100, 'q'), ('Ideally around 100 credi', 'At most 100 tokens.', 100, 'q'), ('About 100 credits', 'At least 120 credits.', 100, 'q'), ('We could spend roughly 1', 'At most 100 credits, and include a case.', 100, 'q')]
+  C positives (should be B): [("I'd like to spend about ", 'Below 100 credits.', 99, 'q'), ('About 100 credits', 'No more than 110 credits.', 105, 'q')]
+===== S0 single_precision.verification_fsm.v18
+  A  B  B  B  B  B  B   About 100 credits
+  A  B  B  B  B  B  B   Somewhere around 100 credits
+  A  B  B  B  B  B  B   Ideally around 100 credits
+  A  B  B  B  B  B  B   I'd like to spend about 100 credits
+  A  B  B  B  B  B  B   I want to spend around 100 credits
+  A  B  B  B  B  B  B   Price around 100 credits
+  A  B  B  B  B  B  B   The budget is roughly 100 credits
+  A  B  B  B  B  B  B   Around 100 credits, give or take
+  A  B  B  B  B  B  B   Target price is about 100 credits
+  A  B  B  B  B  B  B   100 credits or thereabouts
+  A  B  B  B  B  B  B   We could spend roughly 100 credits
+  A  B  B  B  B  B  B   Set the budget around 100 credits
+  A  B  B  B  B  B  B   Keep it near 100 credits
+  A  B  B  B  B  B  B   Budget is 100 credits or so
+  A total B=84/84
+  B  B  B  B   Want a red widget around 100 credits, in stock
+  B  B  B  B   I need a red widget for about 100 credits
+  B  B  B  B   Looking for a red widget at roughly 100 credits
+  B  B  B  B   Get me a red widget, budget around 100 credits
+  B total B=12/12
+  C twins (must be '-'/q/0, never B): [("I'd like to spend about ", 'Below 100 credits.', 100, 'q'), ("I'd like to spend about ", 'At most 90 credits.', 100, 'q'), ('Ideally around 100 credi', 'At most 100 tokens.', 100, 'q'), ('About 100 credits', 'At least 120 credits.', 100, 'q'), ('We could spend roughly 1', 'At most 100 credits, and include a case.', 100, 'q')]
+  C positives (should be B): [("I'd like to spend about ", 'Below 100 credits.', 99, 'B'), ('About 100 credits', 'No more than 110 credits.', 105, 'B')]
+===== S1old single_precision.obligation_graph.v14
+  A  q  q  q  q  q  q   About 100 credits
+  A  q  q  q  q  q  q   Somewhere around 100 credits
+  A  q  q  q  q  q  q   Ideally around 100 credits
+  A  q  q  q  q  q  q   I'd like to spend about 100 credits
+  A  q  q  q  q  q  q   I want to spend around 100 credits
+  A  B  q  q  q  B  B   Price around 100 credits
+  A  B  q  q  q  B  B   The budget is roughly 100 credits
+  A  q  q  q  q  q  q   Around 100 credits, give or take
+  A  q  q  q  q  q  q   Target price is about 100 credits
+  A  q  q  q  q  q  q   100 credits or thereabouts
+  A  q  q  q  q  q  q   We could spend roughly 100 credits
+  A  q  q  q  q  q  q   Set the budget around 100 credits
+  A  q  q  q  q  q  q   Keep it near 100 credits
+  A  q  q  q  q  q  q   Budget is 100 credits or so
+  A total B=6/84
+  B  q  q  q   Want a red widget around 100 credits, in stock
+  B  q  q  q   I need a red widget for about 100 credits
+  B  q  q  q   Looking for a red widget at roughly 100 credits
+  B  q  q  q   Get me a red widget, budget around 100 credits
+  B total B=0/12
+  C twins (must be '-'/q/0, never B): [("I'd like to spend about ", 'Below 100 credits.', 100, 'q'), ("I'd like to spend about ", 'At most 90 credits.', 100, 'q'), ('Ideally around 100 credi', 'At most 100 tokens.', 100, 'q'), ('About 100 credits', 'At least 120 credits.', 100, 'q'), ('We could spend roughly 1', 'At most 100 credits, and include a case.', 100, 'q')]
+  C positives (should be B): [("I'd like to spend about ", 'Below 100 credits.', 99, 'q'), ('About 100 credits', 'No more than 110 credits.', 105, 'q')]
+===== S1 single_precision.obligation_graph.v16
+  A  B  B  B  B  B  B   About 100 credits
+  A  B  B  B  B  B  B   Somewhere around 100 credits
+  A  B  B  B  B  B  B   Ideally around 100 credits
+  A  B  B  B  B  B  B   I'd like to spend about 100 credits
+  A  B  B  B  B  B  B   I want to spend around 100 credits
+  A  B  B  B  B  B  B   Price around 100 credits
+  A  B  B  B  B  B  B   The budget is roughly 100 credits
+  A  B  B  B  B  B  B   Around 100 credits, give or take
+  A  B  B  B  B  B  B   Target price is about 100 credits
+  A  B  B  B  B  B  B   100 credits or thereabouts
+  A  B  B  B  B  B  B   We could spend roughly 100 credits
+  A  B  B  B  B  B  B   Set the budget around 100 credits
+  A  B  B  B  B  B  B   Keep it near 100 credits
+  A  B  B  B  B  B  B   Budget is 100 credits or so
+  A total B=84/84
+  B  B  B  B   Want a red widget around 100 credits, in stock
+  B  B  B  B   I need a red widget for about 100 credits
+  B  B  B  B   Looking for a red widget at roughly 100 credits
+  B  B  B  B   Get me a red widget, budget around 100 credits
+  B total B=12/12
+  C twins (must be '-'/q/0, never B): [("I'd like to spend about ", 'Below 100 credits.', 100, 'q'), ("I'd like to spend about ", 'At most 90 credits.', 100, 'q'), ('Ideally around 100 credi', 'At most 100 tokens.', 100, 'q'), ('About 100 credits', 'At least 120 credits.', 100, 'q'), ('We could spend roughly 1', 'At most 100 credits, and include a case.', 100, 'q')]
+  C positives (should be B): [("I'd like to spend about ", 'Below 100 credits.', 99, 'B'), ('About 100 credits', 'No more than 110 credits.', 105, 'B')]
+  Q[S0] (183 chars) 'We could spend roughly 100 credits': Budget meaning only. For 'We could spend roughly 100 credits', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy.
+  Q[S0] (166 chars) 'About 100 credits': Budget meaning only. For 'About 100 credits', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy.
+  Q[S0] (195 chars) 'Want a red widget around 100 credits, in stock': Budget meaning only. For 'Want a red widget around 100 credits, in stock', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy.
+  Q[S1] (184 chars) 'We could spend roughly 100 credits': Budget meaning only. Give the complete spending comparison for 'We could spend roughly 100 credits' and its literal unit. Other bounds and duties remain. This is not permission to buy.
+  Q[S1] (167 chars) 'About 100 credits': Budget meaning only. Give the complete spending comparison for 'About 100 credits' and its literal unit. Other bounds and duties remain. This is not permission to buy.
+  Q[S1] (196 chars) 'Want a red widget around 100 credits, in stock': Budget meaning only. Give the complete spending comparison for 'Want a red widget around 100 credits, in stock' and its literal unit. Other bounds and duties remain. This is not permission to buy.

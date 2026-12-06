@@ -1,0 +1,8 @@
+== 'Yes.' agent.py buys [] msgs 1 steps 9 stop ['purchase schema cannot represent exact basket'] esc None
+   acts ['search:', 'search:', 'view:a', 'view:c', 'view:a', 'view:c', 'message:May I buy 1 x Widget A (ID a),', 'view:a', 'view:c']
+== 'Yes.' agent_v1.py buys [] msgs 1 steps 8 stop ['purchase representation or unchanged rejection'] esc None
+   acts ['search:', 'search:', 'view:c', 'view:a', 'view:c', 'message:May I buy 1 x Widget A (ID a),', 'view:a', 'view:c']
+== 'Okay, the green model, buy it.' agent.py buys [] msgs 3 steps 11 stop ['purchase schema cannot represent exact basket'] esc None
+   acts ['search:', 'search:', 'view:a', 'view:c', 'view:a', 'view:c', 'message:May I buy 1 x Widget A (ID a),', 'message:Do you withdraw only unresolve', 'message:May I buy 1 x Widget A (ID a),', 'view:a', 'view:c']
+== 'Okay, the green model, buy it.' agent_v1.py buys [] msgs 3 steps 10 stop ['purchase representation or unchanged rejection'] esc None
+   acts ['search:', 'search:', 'view:c', 'view:a', 'view:c', 'message:May I buy 1 x Widget A (ID a),', 'message:Do you withdraw only exact unr', 'message:May I buy 1 x Widget A (ID a),', 'view:a', 'view:c']

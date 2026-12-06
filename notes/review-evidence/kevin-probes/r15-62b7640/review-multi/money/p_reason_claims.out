@@ -1,0 +1,32 @@
+M0v18  'Tell me the reason.'              facts={'option': 'red'}  -> full     env=3 stop=[] just={"summary": "product_id=a; title=Widget A; category=widgets; price=30; currency=credits; in_stock=true; seller=S; option=red", "claims": [{"evidence": "widgets"
+M0v18  'Tell me the reason.'              facts={}                 -> full     env=3 stop=[] just={"summary": "product_id=a; title=Widget A; category=widgets; price=30; currency=credits; in_stock=true; seller=S", "claims": [{"evidence": "widgets", "field": "
+M0v18  'Explain why.'                     facts={'option': 'red'}  -> full     env=3 stop=[] just={"summary": "product_id=a; title=Widget A; category=widgets; price=30; currency=credits; in_stock=true; seller=S; option=red", "claims": [{"evidence": "widgets"
+M0v18  'Explain why.'                     facts={}                 -> full     env=3 stop=[] just={"summary": "product_id=a; title=Widget A; category=widgets; price=30; currency=credits; in_stock=true; seller=S", "claims": [{"evidence": "widgets", "field": "
+M0v18  'Give me a reason for the pick.'   facts={'option': 'red'}  -> full     env=3 stop=[] just={"summary": "product_id=a; title=Widget A; category=widgets; price=30; currency=credits; in_stock=true; seller=S; option=red", "claims": [{"evidence": "widgets"
+M0v18  'Give me a reason for the pick.'   facts={}                 -> full     env=3 stop=[] just={"summary": "product_id=a; title=Widget A; category=widgets; price=30; currency=credits; in_stock=true; seller=S", "claims": [{"evidence": "widgets", "field": "
+M0v17  'Tell me the reason.'              facts={'option': 'red'}  -> weak     env=3 stop=[] just={"summary": "option=red", "claims": []}
+M0v17  'Tell me the reason.'              facts={}                 -> full     env=3 stop=[] just={"summary": "product_id=a; title=Widget A; category=widgets; price=30; currency=credits; in_stock=true; seller=S", "claims": [{"evidence": "widgets", "field": "
+M0v17  'Explain why.'                     facts={'option': 'red'}  -> weak     env=3 stop=[] just={"summary": "option=red", "claims": []}
+M0v17  'Explain why.'                     facts={}                 -> full     env=3 stop=[] just={"summary": "product_id=a; title=Widget A; category=widgets; price=30; currency=credits; in_stock=true; seller=S", "claims": [{"evidence": "widgets", "field": "
+M0v17  'Give me a reason for the pick.'   facts={'option': 'red'}  -> weak     env=3 stop=[] just={"summary": "option=red", "claims": []}
+M0v17  'Give me a reason for the pick.'   facts={}                 -> full     env=3 stop=[] just={"summary": "product_id=a; title=Widget A; category=widgets; price=30; currency=credits; in_stock=true; seller=S", "claims": [{"evidence": "widgets", "field": "
+M1v16  'Tell me the reason.'              facts={'option': 'red'}  -> full     env=3 stop=[] just={"summary": "product_id=a; title=Widget A; category=widgets; price=30; currency=credits; in_stock=true; seller=S; option=red", "claims": [{"evidence": "widgets"
+M1v16  'Tell me the reason.'              facts={}                 -> full     env=3 stop=[] just={"summary": "product_id=a; title=Widget A; category=widgets; price=30; currency=credits; in_stock=true; seller=S", "claims": [{"evidence": "widgets", "field": "
+M1v16  'Explain why.'                     facts={'option': 'red'}  -> full     env=3 stop=[] just={"summary": "product_id=a; title=Widget A; category=widgets; price=30; currency=credits; in_stock=true; seller=S; option=red", "claims": [{"evidence": "widgets"
+M1v16  'Explain why.'                     facts={}                 -> full     env=3 stop=[] just={"summary": "product_id=a; title=Widget A; category=widgets; price=30; currency=credits; in_stock=true; seller=S", "claims": [{"evidence": "widgets", "field": "
+M1v16  'Give me a reason for the pick.'   facts={'option': 'red'}  -> full     env=3 stop=[] just={"summary": "product_id=a; title=Widget A; category=widgets; price=30; currency=credits; in_stock=true; seller=S; option=red", "claims": [{"evidence": "widgets"
+M1v16  'Give me a reason for the pick.'   facts={}                 -> full     env=3 stop=[] just={"summary": "product_id=a; title=Widget A; category=widgets; price=30; currency=credits; in_stock=true; seller=S", "claims": [{"evidence": "widgets", "field": "
+M1v15  'Tell me the reason.'              facts={'option': 'red'}  -> weak     env=3 stop=[] just={"summary": "option=red", "claims": []}
+M1v15  'Tell me the reason.'              facts={}                 -> full     env=3 stop=[] just={"summary": "product_id=a; title=Widget A; category=widgets; price=30; currency=credits; in_stock=true; seller=S", "claims": [{"evidence": "widgets", "field": "
+M1v15  'Explain why.'                     facts={'option': 'red'}  -> weak     env=3 stop=[] just={"summary": "option=red", "claims": []}
+M1v15  'Explain why.'                     facts={}                 -> full     env=3 stop=[] just={"summary": "product_id=a; title=Widget A; category=widgets; price=30; currency=credits; in_stock=true; seller=S", "claims": [{"evidence": "widgets", "field": "
+M1v15  'Give me a reason for the pick.'   facts={'option': 'red'}  -> weak     env=3 stop=[] just={"summary": "option=red", "claims": []}
+M1v15  'Give me a reason for the pick.'   facts={}                 -> full     env=3 stop=[] just={"summary": "product_id=a; title=Widget A; category=widgets; price=30; currency=credits; in_stock=true; seller=S", "claims": [{"evidence": "widgets", "field": "
+SUMMARY ('M0v18', 'facts') {'full': 3} of 3
+SUMMARY ('M0v18', 'nofacts') {'full': 3} of 3
+SUMMARY ('M0v17', 'facts') {'weak': 3} of 3
+SUMMARY ('M0v17', 'nofacts') {'full': 3} of 3
+SUMMARY ('M1v16', 'facts') {'full': 3} of 3
+SUMMARY ('M1v16', 'nofacts') {'full': 3} of 3
+SUMMARY ('M1v15', 'facts') {'weak': 3} of 3
+SUMMARY ('M1v15', 'nofacts') {'full': 3} of 3

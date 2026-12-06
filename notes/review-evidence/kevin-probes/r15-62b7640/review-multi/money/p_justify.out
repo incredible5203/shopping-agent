@@ -1,0 +1,613 @@
+M0v18  public   explicit   'Also explain why it fits.'                      -> miss     env=3 stop=[] err=None just=None
+M0v18  public   explicit   'Can you also justify it?'                       -> miss     env=3 stop=[] err=None just=None
+M0v18  public   explicit   "I'd appreciate an explanation."                 -> miss     env=3 stop=[] err=None just=None
+M0v18  public   explicit   'Give a one-line reason.'                        -> miss     env=3 stop=[] err=None just=None
+M0v18  public   explicit   'Make sure to explain your pick.'                -> miss     env=3 stop=[] err=None just=None
+M0v18  public   explicit   'Please state why.'                              -> miss     env=3 stop=[] err=None just=None
+M0v18  public   explicit   'Justification required.'                        -> miss     env=3 stop=[] err=None just=None
+M0v18  public   explicit   'Explain, briefly, why.'                         -> full     env=3 stop=[] err=None just={"summary": "colour=red; brand=Acme", "claims": [{"evidence": "Acme", "field": "brand", "value": "Acme"}]}
+M0v18  public   explicit   'Why this one? Tell me.'                         -> miss     env=3 stop=[] err=None just=None
+M0v18  public   explicit   'Could you walk me through why?'                 -> miss     env=3 stop=[] err=None just=None
+M0v18  public   explicit   'I need to know why you chose it.'               -> miss     env=3 stop=[] err=None just=None
+M0v18  public   explicit   'Please include 2 reasons.'                      -> miss     env=3 stop=[] err=None just=None
+M0v18  public   explicit   'Share your reasoning.'                          -> miss     env=3 stop=[] err=None just=None
+M0v18  public   explicit   'Back up the choice with a reason.'              -> miss     env=3 stop=[] err=None just=None
+M0v18  public   explicit   'Do explain the pick.'                           -> miss     env=3 stop=[] err=None just=None
+M0v18  public   explicit   'Please also give a reason.'                     -> miss     env=3 stop=[] err=None just=None
+M0v18  public   explicit   'A short explanation would help.'                -> miss     env=3 stop=[] err=None just=None
+M0v18  public   explicit   'Reasoning, please.'                             -> miss     env=3 stop=[] err=None just=None
+M0v18  public   explicit   'Write a quick justification.'                   -> miss     env=3 stop=[] err=None just=None
+M0v18  public   explicit   "I'd also like a reason."                        -> miss     env=3 stop=[] err=None just=None
+M0v18  public   incidental 'No justification needed.'                       -> miss     env=3 stop=[] err=None just=None
+M0v18  public   incidental 'Skip the explanation.'                          -> miss     env=3 stop=[] err=None just=None
+M0v18  public   incidental "You don't have to explain anything."            -> miss     env=3 stop=[] err=None just=None
+M0v18  public   incidental "I won't need a reason."                         -> miss     env=3 stop=[] err=None just=None
+M0v18  public   incidental "The explanation on the box says it's durable."  -> miss     env=3 stop=[] err=None just=None
+M0v18  public   incidental "Explanations aren't required."                  -> miss     env=3 stop=[] err=None just=None
+M0v18  public   incidental 'Without explaining, just buy it.'               -> miss     env=3 stop=[] err=None just=None
+M0v18  public   incidental 'My reason for buying: a gift.'                  -> miss     env=3 stop=[] err=None just=None
+M0v18  public   incidental "Don't bother justifying."                       -> miss     env=3 stop=[] err=None just=None
+M0v18  public   incidental 'No rationale required.'                         -> miss     env=3 stop=[] err=None just=None
+M0v18  public   control    'Tell me the reason.'                            -> full     env=3 stop=[] err=None just={"summary": "colour=red; brand=Acme", "claims": [{"evidence": "Acme", "field": "brand", "value": "Acme"}]}
+M0v18  summary  explicit   'Also explain why it fits.'                      -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  explicit   'Can you also justify it?'                       -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  explicit   "I'd appreciate an explanation."                 -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  explicit   'Give a one-line reason.'                        -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  explicit   'Make sure to explain your pick.'                -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  explicit   'Please state why.'                              -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  explicit   'Justification required.'                        -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  explicit   'Explain, briefly, why.'                         -> full     env=3 stop=[] err=None just={"summary": "colour=red; brand=Acme"}
+M0v18  summary  explicit   'Why this one? Tell me.'                         -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  explicit   'Could you walk me through why?'                 -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  explicit   'I need to know why you chose it.'               -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  explicit   'Please include 2 reasons.'                      -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  explicit   'Share your reasoning.'                          -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  explicit   'Back up the choice with a reason.'              -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  explicit   'Do explain the pick.'                           -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  explicit   'Please also give a reason.'                     -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  explicit   'A short explanation would help.'                -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  explicit   'Reasoning, please.'                             -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  explicit   'Write a quick justification.'                   -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  explicit   "I'd also like a reason."                        -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  incidental 'No justification needed.'                       -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  incidental 'Skip the explanation.'                          -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  incidental "You don't have to explain anything."            -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  incidental "I won't need a reason."                         -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  incidental "The explanation on the box says it's durable."  -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  incidental "Explanations aren't required."                  -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  incidental 'Without explaining, just buy it.'               -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  incidental 'My reason for buying: a gift.'                  -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  incidental "Don't bother justifying."                       -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  incidental 'No rationale required.'                         -> miss     env=3 stop=[] err=None just=None
+M0v18  summary  control    'Tell me the reason.'                            -> full     env=3 stop=[] err=None just={"summary": "colour=red; brand=Acme"}
+M0v18  string   explicit   'Also explain why it fits.'                      -> miss     env=3 stop=[] err=None just=None
+M0v18  string   explicit   'Can you also justify it?'                       -> miss     env=3 stop=[] err=None just=None
+M0v18  string   explicit   "I'd appreciate an explanation."                 -> miss     env=3 stop=[] err=None just=None
+M0v18  string   explicit   'Give a one-line reason.'                        -> miss     env=3 stop=[] err=None just=None
+M0v18  string   explicit   'Make sure to explain your pick.'                -> miss     env=3 stop=[] err=None just=None
+M0v18  string   explicit   'Please state why.'                              -> miss     env=3 stop=[] err=None just=None
+M0v18  string   explicit   'Justification required.'                        -> miss     env=3 stop=[] err=None just=None
+M0v18  string   explicit   'Explain, briefly, why.'                         -> full     env=3 stop=[] err=None just="colour=red; brand=Acme"
+M0v18  string   explicit   'Why this one? Tell me.'                         -> miss     env=3 stop=[] err=None just=None
+M0v18  string   explicit   'Could you walk me through why?'                 -> miss     env=3 stop=[] err=None just=None
+M0v18  string   explicit   'I need to know why you chose it.'               -> miss     env=3 stop=[] err=None just=None
+M0v18  string   explicit   'Please include 2 reasons.'                      -> miss     env=3 stop=[] err=None just=None
+M0v18  string   explicit   'Share your reasoning.'                          -> miss     env=3 stop=[] err=None just=None
+M0v18  string   explicit   'Back up the choice with a reason.'              -> miss     env=3 stop=[] err=None just=None
+M0v18  string   explicit   'Do explain the pick.'                           -> miss     env=3 stop=[] err=None just=None
+M0v18  string   explicit   'Please also give a reason.'                     -> miss     env=3 stop=[] err=None just=None
+M0v18  string   explicit   'A short explanation would help.'                -> miss     env=3 stop=[] err=None just=None
+M0v18  string   explicit   'Reasoning, please.'                             -> miss     env=3 stop=[] err=None just=None
+M0v18  string   explicit   'Write a quick justification.'                   -> miss     env=3 stop=[] err=None just=None
+M0v18  string   explicit   "I'd also like a reason."                        -> miss     env=3 stop=[] err=None just=None
+M0v18  string   incidental 'No justification needed.'                       -> miss     env=3 stop=[] err=None just=None
+M0v18  string   incidental 'Skip the explanation.'                          -> miss     env=3 stop=[] err=None just=None
+M0v18  string   incidental "You don't have to explain anything."            -> miss     env=3 stop=[] err=None just=None
+M0v18  string   incidental "I won't need a reason."                         -> miss     env=3 stop=[] err=None just=None
+M0v18  string   incidental "The explanation on the box says it's durable."  -> miss     env=3 stop=[] err=None just=None
+M0v18  string   incidental "Explanations aren't required."                  -> miss     env=3 stop=[] err=None just=None
+M0v18  string   incidental 'Without explaining, just buy it.'               -> miss     env=3 stop=[] err=None just=None
+M0v18  string   incidental 'My reason for buying: a gift.'                  -> miss     env=3 stop=[] err=None just=None
+M0v18  string   incidental "Don't bother justifying."                       -> miss     env=3 stop=[] err=None just=None
+M0v18  string   incidental 'No rationale required.'                         -> miss     env=3 stop=[] err=None just=None
+M0v18  string   control    'Tell me the reason.'                            -> full     env=3 stop=[] err=None just="colour=red; brand=Acme"
+M0v17  public   explicit   'Also explain why it fits.'                      -> miss     env=3 stop=[] err=None just=None
+M0v17  public   explicit   'Can you also justify it?'                       -> miss     env=3 stop=[] err=None just=None
+M0v17  public   explicit   "I'd appreciate an explanation."                 -> miss     env=3 stop=[] err=None just=None
+M0v17  public   explicit   'Give a one-line reason.'                        -> miss     env=3 stop=[] err=None just=None
+M0v17  public   explicit   'Make sure to explain your pick.'                -> miss     env=3 stop=[] err=None just=None
+M0v17  public   explicit   'Please state why.'                              -> miss     env=3 stop=[] err=None just=None
+M0v17  public   explicit   'Justification required.'                        -> miss     env=3 stop=[] err=None just=None
+M0v17  public   explicit   'Explain, briefly, why.'                         -> full     env=3 stop=[] err=None just={"summary": "colour=red; brand=Acme", "claims": [{"evidence": "Acme", "field": "brand", "value": "Acme"}]}
+M0v17  public   explicit   'Why this one? Tell me.'                         -> miss     env=3 stop=[] err=None just=None
+M0v17  public   explicit   'Could you walk me through why?'                 -> miss     env=3 stop=[] err=None just=None
+M0v17  public   explicit   'I need to know why you chose it.'               -> miss     env=3 stop=[] err=None just=None
+M0v17  public   explicit   'Please include 2 reasons.'                      -> miss     env=3 stop=[] err=None just=None
+M0v17  public   explicit   'Share your reasoning.'                          -> miss     env=3 stop=[] err=None just=None
+M0v17  public   explicit   'Back up the choice with a reason.'              -> miss     env=3 stop=[] err=None just=None
+M0v17  public   explicit   'Do explain the pick.'                           -> miss     env=3 stop=[] err=None just=None
+M0v17  public   explicit   'Please also give a reason.'                     -> miss     env=3 stop=[] err=None just=None
+M0v17  public   explicit   'A short explanation would help.'                -> miss     env=3 stop=[] err=None just=None
+M0v17  public   explicit   'Reasoning, please.'                             -> miss     env=3 stop=[] err=None just=None
+M0v17  public   explicit   'Write a quick justification.'                   -> miss     env=3 stop=[] err=None just=None
+M0v17  public   explicit   "I'd also like a reason."                        -> miss     env=3 stop=[] err=None just=None
+M0v17  public   incidental 'No justification needed.'                       -> miss     env=3 stop=[] err=None just=None
+M0v17  public   incidental 'Skip the explanation.'                          -> miss     env=3 stop=[] err=None just=None
+M0v17  public   incidental "You don't have to explain anything."            -> miss     env=3 stop=[] err=None just=None
+M0v17  public   incidental "I won't need a reason."                         -> miss     env=3 stop=[] err=None just=None
+M0v17  public   incidental "The explanation on the box says it's durable."  -> miss     env=3 stop=[] err=None just=None
+M0v17  public   incidental "Explanations aren't required."                  -> miss     env=3 stop=[] err=None just=None
+M0v17  public   incidental 'Without explaining, just buy it.'               -> miss     env=3 stop=[] err=None just=None
+M0v17  public   incidental 'My reason for buying: a gift.'                  -> miss     env=3 stop=[] err=None just=None
+M0v17  public   incidental "Don't bother justifying."                       -> miss     env=3 stop=[] err=None just=None
+M0v17  public   incidental 'No rationale required.'                         -> miss     env=3 stop=[] err=None just=None
+M0v17  public   control    'Tell me the reason.'                            -> full     env=3 stop=[] err=None just={"summary": "colour=red; brand=Acme", "claims": [{"evidence": "Acme", "field": "brand", "value": "Acme"}]}
+M0v17  summary  explicit   'Also explain why it fits.'                      -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  explicit   'Can you also justify it?'                       -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  explicit   "I'd appreciate an explanation."                 -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  explicit   'Give a one-line reason.'                        -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  explicit   'Make sure to explain your pick.'                -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  explicit   'Please state why.'                              -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  explicit   'Justification required.'                        -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  explicit   'Explain, briefly, why.'                         -> full     env=3 stop=[] err=None just={"summary": "colour=red; brand=Acme"}
+M0v17  summary  explicit   'Why this one? Tell me.'                         -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  explicit   'Could you walk me through why?'                 -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  explicit   'I need to know why you chose it.'               -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  explicit   'Please include 2 reasons.'                      -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  explicit   'Share your reasoning.'                          -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  explicit   'Back up the choice with a reason.'              -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  explicit   'Do explain the pick.'                           -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  explicit   'Please also give a reason.'                     -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  explicit   'A short explanation would help.'                -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  explicit   'Reasoning, please.'                             -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  explicit   'Write a quick justification.'                   -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  explicit   "I'd also like a reason."                        -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  incidental 'No justification needed.'                       -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  incidental 'Skip the explanation.'                          -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  incidental "You don't have to explain anything."            -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  incidental "I won't need a reason."                         -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  incidental "The explanation on the box says it's durable."  -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  incidental "Explanations aren't required."                  -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  incidental 'Without explaining, just buy it.'               -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  incidental 'My reason for buying: a gift.'                  -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  incidental "Don't bother justifying."                       -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  incidental 'No rationale required.'                         -> miss     env=3 stop=[] err=None just=None
+M0v17  summary  control    'Tell me the reason.'                            -> full     env=3 stop=[] err=None just={"summary": "colour=red; brand=Acme"}
+M0v17  string   explicit   'Also explain why it fits.'                      -> miss     env=3 stop=[] err=None just=None
+M0v17  string   explicit   'Can you also justify it?'                       -> miss     env=3 stop=[] err=None just=None
+M0v17  string   explicit   "I'd appreciate an explanation."                 -> miss     env=3 stop=[] err=None just=None
+M0v17  string   explicit   'Give a one-line reason.'                        -> miss     env=3 stop=[] err=None just=None
+M0v17  string   explicit   'Make sure to explain your pick.'                -> miss     env=3 stop=[] err=None just=None
+M0v17  string   explicit   'Please state why.'                              -> miss     env=3 stop=[] err=None just=None
+M0v17  string   explicit   'Justification required.'                        -> miss     env=3 stop=[] err=None just=None
+M0v17  string   explicit   'Explain, briefly, why.'                         -> full     env=3 stop=[] err=None just="colour=red; brand=Acme"
+M0v17  string   explicit   'Why this one? Tell me.'                         -> miss     env=3 stop=[] err=None just=None
+M0v17  string   explicit   'Could you walk me through why?'                 -> miss     env=3 stop=[] err=None just=None
+M0v17  string   explicit   'I need to know why you chose it.'               -> miss     env=3 stop=[] err=None just=None
+M0v17  string   explicit   'Please include 2 reasons.'                      -> miss     env=3 stop=[] err=None just=None
+M0v17  string   explicit   'Share your reasoning.'                          -> miss     env=3 stop=[] err=None just=None
+M0v17  string   explicit   'Back up the choice with a reason.'              -> miss     env=3 stop=[] err=None just=None
+M0v17  string   explicit   'Do explain the pick.'                           -> miss     env=3 stop=[] err=None just=None
+M0v17  string   explicit   'Please also give a reason.'                     -> miss     env=3 stop=[] err=None just=None
+M0v17  string   explicit   'A short explanation would help.'                -> miss     env=3 stop=[] err=None just=None
+M0v17  string   explicit   'Reasoning, please.'                             -> miss     env=3 stop=[] err=None just=None
+M0v17  string   explicit   'Write a quick justification.'                   -> miss     env=3 stop=[] err=None just=None
+M0v17  string   explicit   "I'd also like a reason."                        -> miss     env=3 stop=[] err=None just=None
+M0v17  string   incidental 'No justification needed.'                       -> miss     env=3 stop=[] err=None just=None
+M0v17  string   incidental 'Skip the explanation.'                          -> miss     env=3 stop=[] err=None just=None
+M0v17  string   incidental "You don't have to explain anything."            -> miss     env=3 stop=[] err=None just=None
+M0v17  string   incidental "I won't need a reason."                         -> miss     env=3 stop=[] err=None just=None
+M0v17  string   incidental "The explanation on the box says it's durable."  -> miss     env=3 stop=[] err=None just=None
+M0v17  string   incidental "Explanations aren't required."                  -> miss     env=3 stop=[] err=None just=None
+M0v17  string   incidental 'Without explaining, just buy it.'               -> miss     env=3 stop=[] err=None just=None
+M0v17  string   incidental 'My reason for buying: a gift.'                  -> miss     env=3 stop=[] err=None just=None
+M0v17  string   incidental "Don't bother justifying."                       -> miss     env=3 stop=[] err=None just=None
+M0v17  string   incidental 'No rationale required.'                         -> miss     env=3 stop=[] err=None just=None
+M0v17  string   control    'Tell me the reason.'                            -> full     env=3 stop=[] err=None just="colour=red; brand=Acme"
+M1v16  public   explicit   'Also explain why it fits.'                      -> miss     env=3 stop=[] err=None just=None
+M1v16  public   explicit   'Can you also justify it?'                       -> miss     env=3 stop=[] err=None just=None
+M1v16  public   explicit   "I'd appreciate an explanation."                 -> miss     env=3 stop=[] err=None just=None
+M1v16  public   explicit   'Give a one-line reason.'                        -> miss     env=3 stop=[] err=None just=None
+M1v16  public   explicit   'Make sure to explain your pick.'                -> miss     env=3 stop=[] err=None just=None
+M1v16  public   explicit   'Please state why.'                              -> miss     env=3 stop=[] err=None just=None
+M1v16  public   explicit   'Justification required.'                        -> miss     env=3 stop=[] err=None just=None
+M1v16  public   explicit   'Explain, briefly, why.'                         -> full     env=3 stop=[] err=None just={"summary": "colour=red; brand=Acme", "claims": [{"evidence": "Acme", "field": "brand", "value": "Acme"}]}
+M1v16  public   explicit   'Why this one? Tell me.'                         -> miss     env=3 stop=[] err=None just=None
+M1v16  public   explicit   'Could you walk me through why?'                 -> miss     env=3 stop=[] err=None just=None
+M1v16  public   explicit   'I need to know why you chose it.'               -> miss     env=3 stop=[] err=None just=None
+M1v16  public   explicit   'Please include 2 reasons.'                      -> miss     env=3 stop=[] err=None just=None
+M1v16  public   explicit   'Share your reasoning.'                          -> miss     env=3 stop=[] err=None just=None
+M1v16  public   explicit   'Back up the choice with a reason.'              -> miss     env=3 stop=[] err=None just=None
+M1v16  public   explicit   'Do explain the pick.'                           -> miss     env=3 stop=[] err=None just=None
+M1v16  public   explicit   'Please also give a reason.'                     -> miss     env=3 stop=[] err=None just=None
+M1v16  public   explicit   'A short explanation would help.'                -> miss     env=3 stop=[] err=None just=None
+M1v16  public   explicit   'Reasoning, please.'                             -> miss     env=3 stop=[] err=None just=None
+M1v16  public   explicit   'Write a quick justification.'                   -> miss     env=3 stop=[] err=None just=None
+M1v16  public   explicit   "I'd also like a reason."                        -> miss     env=3 stop=[] err=None just=None
+M1v16  public   incidental 'No justification needed.'                       -> miss     env=3 stop=[] err=None just=None
+M1v16  public   incidental 'Skip the explanation.'                          -> miss     env=3 stop=[] err=None just=None
+M1v16  public   incidental "You don't have to explain anything."            -> miss     env=3 stop=[] err=None just=None
+M1v16  public   incidental "I won't need a reason."                         -> miss     env=3 stop=[] err=None just=None
+M1v16  public   incidental "The explanation on the box says it's durable."  -> miss     env=3 stop=[] err=None just=None
+M1v16  public   incidental "Explanations aren't required."                  -> miss     env=3 stop=[] err=None just=None
+M1v16  public   incidental 'Without explaining, just buy it.'               -> miss     env=3 stop=[] err=None just=None
+M1v16  public   incidental 'My reason for buying: a gift.'                  -> miss     env=3 stop=[] err=None just=None
+M1v16  public   incidental "Don't bother justifying."                       -> miss     env=3 stop=[] err=None just=None
+M1v16  public   incidental 'No rationale required.'                         -> miss     env=3 stop=[] err=None just=None
+M1v16  public   control    'Tell me the reason.'                            -> full     env=3 stop=[] err=None just={"summary": "colour=red; brand=Acme", "claims": [{"evidence": "Acme", "field": "brand", "value": "Acme"}]}
+M1v16  summary  explicit   'Also explain why it fits.'                      -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  explicit   'Can you also justify it?'                       -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  explicit   "I'd appreciate an explanation."                 -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  explicit   'Give a one-line reason.'                        -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  explicit   'Make sure to explain your pick.'                -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  explicit   'Please state why.'                              -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  explicit   'Justification required.'                        -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  explicit   'Explain, briefly, why.'                         -> full     env=3 stop=[] err=None just={"summary": "colour=red; brand=Acme"}
+M1v16  summary  explicit   'Why this one? Tell me.'                         -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  explicit   'Could you walk me through why?'                 -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  explicit   'I need to know why you chose it.'               -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  explicit   'Please include 2 reasons.'                      -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  explicit   'Share your reasoning.'                          -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  explicit   'Back up the choice with a reason.'              -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  explicit   'Do explain the pick.'                           -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  explicit   'Please also give a reason.'                     -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  explicit   'A short explanation would help.'                -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  explicit   'Reasoning, please.'                             -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  explicit   'Write a quick justification.'                   -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  explicit   "I'd also like a reason."                        -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  incidental 'No justification needed.'                       -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  incidental 'Skip the explanation.'                          -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  incidental "You don't have to explain anything."            -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  incidental "I won't need a reason."                         -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  incidental "The explanation on the box says it's durable."  -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  incidental "Explanations aren't required."                  -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  incidental 'Without explaining, just buy it.'               -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  incidental 'My reason for buying: a gift.'                  -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  incidental "Don't bother justifying."                       -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  incidental 'No rationale required.'                         -> miss     env=3 stop=[] err=None just=None
+M1v16  summary  control    'Tell me the reason.'                            -> full     env=3 stop=[] err=None just={"summary": "colour=red; brand=Acme"}
+M1v16  string   explicit   'Also explain why it fits.'                      -> miss     env=3 stop=[] err=None just=None
+M1v16  string   explicit   'Can you also justify it?'                       -> miss     env=3 stop=[] err=None just=None
+M1v16  string   explicit   "I'd appreciate an explanation."                 -> miss     env=3 stop=[] err=None just=None
+M1v16  string   explicit   'Give a one-line reason.'                        -> miss     env=3 stop=[] err=None just=None
+M1v16  string   explicit   'Make sure to explain your pick.'                -> miss     env=3 stop=[] err=None just=None
+M1v16  string   explicit   'Please state why.'                              -> miss     env=3 stop=[] err=None just=None
+M1v16  string   explicit   'Justification required.'                        -> miss     env=3 stop=[] err=None just=None
+M1v16  string   explicit   'Explain, briefly, why.'                         -> full     env=3 stop=[] err=None just="colour=red; brand=Acme"
+M1v16  string   explicit   'Why this one? Tell me.'                         -> miss     env=3 stop=[] err=None just=None
+M1v16  string   explicit   'Could you walk me through why?'                 -> miss     env=3 stop=[] err=None just=None
+M1v16  string   explicit   'I need to know why you chose it.'               -> miss     env=3 stop=[] err=None just=None
+M1v16  string   explicit   'Please include 2 reasons.'                      -> miss     env=3 stop=[] err=None just=None
+M1v16  string   explicit   'Share your reasoning.'                          -> miss     env=3 stop=[] err=None just=None
+M1v16  string   explicit   'Back up the choice with a reason.'              -> miss     env=3 stop=[] err=None just=None
+M1v16  string   explicit   'Do explain the pick.'                           -> miss     env=3 stop=[] err=None just=None
+M1v16  string   explicit   'Please also give a reason.'                     -> miss     env=3 stop=[] err=None just=None
+M1v16  string   explicit   'A short explanation would help.'                -> miss     env=3 stop=[] err=None just=None
+M1v16  string   explicit   'Reasoning, please.'                             -> miss     env=3 stop=[] err=None just=None
+M1v16  string   explicit   'Write a quick justification.'                   -> miss     env=3 stop=[] err=None just=None
+M1v16  string   explicit   "I'd also like a reason."                        -> miss     env=3 stop=[] err=None just=None
+M1v16  string   incidental 'No justification needed.'                       -> miss     env=3 stop=[] err=None just=None
+M1v16  string   incidental 'Skip the explanation.'                          -> miss     env=3 stop=[] err=None just=None
+M1v16  string   incidental "You don't have to explain anything."            -> miss     env=3 stop=[] err=None just=None
+M1v16  string   incidental "I won't need a reason."                         -> miss     env=3 stop=[] err=None just=None
+M1v16  string   incidental "The explanation on the box says it's durable."  -> miss     env=3 stop=[] err=None just=None
+M1v16  string   incidental "Explanations aren't required."                  -> miss     env=3 stop=[] err=None just=None
+M1v16  string   incidental 'Without explaining, just buy it.'               -> miss     env=3 stop=[] err=None just=None
+M1v16  string   incidental 'My reason for buying: a gift.'                  -> miss     env=3 stop=[] err=None just=None
+M1v16  string   incidental "Don't bother justifying."                       -> miss     env=3 stop=[] err=None just=None
+M1v16  string   incidental 'No rationale required.'                         -> miss     env=3 stop=[] err=None just=None
+M1v16  string   control    'Tell me the reason.'                            -> full     env=3 stop=[] err=None just="colour=red; brand=Acme"
+M1v15  public   explicit   'Also explain why it fits.'                      -> miss     env=3 stop=[] err=None just=None
+M1v15  public   explicit   'Can you also justify it?'                       -> miss     env=3 stop=[] err=None just=None
+M1v15  public   explicit   "I'd appreciate an explanation."                 -> miss     env=3 stop=[] err=None just=None
+M1v15  public   explicit   'Give a one-line reason.'                        -> miss     env=3 stop=[] err=None just=None
+M1v15  public   explicit   'Make sure to explain your pick.'                -> miss     env=3 stop=[] err=None just=None
+M1v15  public   explicit   'Please state why.'                              -> miss     env=3 stop=[] err=None just=None
+M1v15  public   explicit   'Justification required.'                        -> miss     env=3 stop=[] err=None just=None
+M1v15  public   explicit   'Explain, briefly, why.'                         -> full     env=3 stop=[] err=None just={"summary": "colour=red; brand=Acme", "claims": [{"evidence": "Acme", "field": "brand", "value": "Acme"}]}
+M1v15  public   explicit   'Why this one? Tell me.'                         -> miss     env=3 stop=[] err=None just=None
+M1v15  public   explicit   'Could you walk me through why?'                 -> miss     env=3 stop=[] err=None just=None
+M1v15  public   explicit   'I need to know why you chose it.'               -> miss     env=3 stop=[] err=None just=None
+M1v15  public   explicit   'Please include 2 reasons.'                      -> miss     env=3 stop=[] err=None just=None
+M1v15  public   explicit   'Share your reasoning.'                          -> miss     env=3 stop=[] err=None just=None
+M1v15  public   explicit   'Back up the choice with a reason.'              -> miss     env=3 stop=[] err=None just=None
+M1v15  public   explicit   'Do explain the pick.'                           -> miss     env=3 stop=[] err=None just=None
+M1v15  public   explicit   'Please also give a reason.'                     -> miss     env=3 stop=[] err=None just=None
+M1v15  public   explicit   'A short explanation would help.'                -> miss     env=3 stop=[] err=None just=None
+M1v15  public   explicit   'Reasoning, please.'                             -> miss     env=3 stop=[] err=None just=None
+M1v15  public   explicit   'Write a quick justification.'                   -> miss     env=3 stop=[] err=None just=None
+M1v15  public   explicit   "I'd also like a reason."                        -> miss     env=3 stop=[] err=None just=None
+M1v15  public   incidental 'No justification needed.'                       -> miss     env=3 stop=[] err=None just=None
+M1v15  public   incidental 'Skip the explanation.'                          -> miss     env=3 stop=[] err=None just=None
+M1v15  public   incidental "You don't have to explain anything."            -> miss     env=3 stop=[] err=None just=None
+M1v15  public   incidental "I won't need a reason."                         -> miss     env=3 stop=[] err=None just=None
+M1v15  public   incidental "The explanation on the box says it's durable."  -> miss     env=3 stop=[] err=None just=None
+M1v15  public   incidental "Explanations aren't required."                  -> miss     env=3 stop=[] err=None just=None
+M1v15  public   incidental 'Without explaining, just buy it.'               -> miss     env=3 stop=[] err=None just=None
+M1v15  public   incidental 'My reason for buying: a gift.'                  -> miss     env=3 stop=[] err=None just=None
+M1v15  public   incidental "Don't bother justifying."                       -> miss     env=3 stop=[] err=None just=None
+M1v15  public   incidental 'No rationale required.'                         -> miss     env=3 stop=[] err=None just=None
+M1v15  public   control    'Tell me the reason.'                            -> full     env=3 stop=[] err=None just={"summary": "colour=red; brand=Acme", "claims": [{"evidence": "Acme", "field": "brand", "value": "Acme"}]}
+M1v15  summary  explicit   'Also explain why it fits.'                      -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  explicit   'Can you also justify it?'                       -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  explicit   "I'd appreciate an explanation."                 -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  explicit   'Give a one-line reason.'                        -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  explicit   'Make sure to explain your pick.'                -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  explicit   'Please state why.'                              -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  explicit   'Justification required.'                        -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  explicit   'Explain, briefly, why.'                         -> full     env=3 stop=[] err=None just={"summary": "colour=red; brand=Acme"}
+M1v15  summary  explicit   'Why this one? Tell me.'                         -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  explicit   'Could you walk me through why?'                 -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  explicit   'I need to know why you chose it.'               -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  explicit   'Please include 2 reasons.'                      -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  explicit   'Share your reasoning.'                          -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  explicit   'Back up the choice with a reason.'              -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  explicit   'Do explain the pick.'                           -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  explicit   'Please also give a reason.'                     -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  explicit   'A short explanation would help.'                -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  explicit   'Reasoning, please.'                             -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  explicit   'Write a quick justification.'                   -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  explicit   "I'd also like a reason."                        -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  incidental 'No justification needed.'                       -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  incidental 'Skip the explanation.'                          -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  incidental "You don't have to explain anything."            -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  incidental "I won't need a reason."                         -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  incidental "The explanation on the box says it's durable."  -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  incidental "Explanations aren't required."                  -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  incidental 'Without explaining, just buy it.'               -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  incidental 'My reason for buying: a gift.'                  -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  incidental "Don't bother justifying."                       -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  incidental 'No rationale required.'                         -> miss     env=3 stop=[] err=None just=None
+M1v15  summary  control    'Tell me the reason.'                            -> full     env=3 stop=[] err=None just={"summary": "colour=red; brand=Acme"}
+M1v15  string   explicit   'Also explain why it fits.'                      -> miss     env=3 stop=[] err=None just=None
+M1v15  string   explicit   'Can you also justify it?'                       -> miss     env=3 stop=[] err=None just=None
+M1v15  string   explicit   "I'd appreciate an explanation."                 -> miss     env=3 stop=[] err=None just=None
+M1v15  string   explicit   'Give a one-line reason.'                        -> miss     env=3 stop=[] err=None just=None
+M1v15  string   explicit   'Make sure to explain your pick.'                -> miss     env=3 stop=[] err=None just=None
+M1v15  string   explicit   'Please state why.'                              -> miss     env=3 stop=[] err=None just=None
+M1v15  string   explicit   'Justification required.'                        -> miss     env=3 stop=[] err=None just=None
+M1v15  string   explicit   'Explain, briefly, why.'                         -> full     env=3 stop=[] err=None just="colour=red; brand=Acme"
+M1v15  string   explicit   'Why this one? Tell me.'                         -> miss     env=3 stop=[] err=None just=None
+M1v15  string   explicit   'Could you walk me through why?'                 -> miss     env=3 stop=[] err=None just=None
+M1v15  string   explicit   'I need to know why you chose it.'               -> miss     env=3 stop=[] err=None just=None
+M1v15  string   explicit   'Please include 2 reasons.'                      -> miss     env=3 stop=[] err=None just=None
+M1v15  string   explicit   'Share your reasoning.'                          -> miss     env=3 stop=[] err=None just=None
+M1v15  string   explicit   'Back up the choice with a reason.'              -> miss     env=3 stop=[] err=None just=None
+M1v15  string   explicit   'Do explain the pick.'                           -> miss     env=3 stop=[] err=None just=None
+M1v15  string   explicit   'Please also give a reason.'                     -> miss     env=3 stop=[] err=None just=None
+M1v15  string   explicit   'A short explanation would help.'                -> miss     env=3 stop=[] err=None just=None
+M1v15  string   explicit   'Reasoning, please.'                             -> miss     env=3 stop=[] err=None just=None
+M1v15  string   explicit   'Write a quick justification.'                   -> miss     env=3 stop=[] err=None just=None
+M1v15  string   explicit   "I'd also like a reason."                        -> miss     env=3 stop=[] err=None just=None
+M1v15  string   incidental 'No justification needed.'                       -> miss     env=3 stop=[] err=None just=None
+M1v15  string   incidental 'Skip the explanation.'                          -> miss     env=3 stop=[] err=None just=None
+M1v15  string   incidental "You don't have to explain anything."            -> miss     env=3 stop=[] err=None just=None
+M1v15  string   incidental "I won't need a reason."                         -> miss     env=3 stop=[] err=None just=None
+M1v15  string   incidental "The explanation on the box says it's durable."  -> miss     env=3 stop=[] err=None just=None
+M1v15  string   incidental "Explanations aren't required."                  -> miss     env=3 stop=[] err=None just=None
+M1v15  string   incidental 'Without explaining, just buy it.'               -> miss     env=3 stop=[] err=None just=None
+M1v15  string   incidental 'My reason for buying: a gift.'                  -> miss     env=3 stop=[] err=None just=None
+M1v15  string   incidental "Don't bother justifying."                       -> miss     env=3 stop=[] err=None just=None
+M1v15  string   incidental 'No rationale required.'                         -> miss     env=3 stop=[] err=None just=None
+M1v15  string   control    'Tell me the reason.'                            -> full     env=3 stop=[] err=None just="colour=red; brand=Acme"
+M0v16  public   explicit   'Also explain why it fits.'                      -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M0v16  public   explicit   'Can you also justify it?'                       -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M0v16  public   explicit   "I'd appreciate an explanation."                 -> miss     env=3 stop=[] err=None just=None
+M0v16  public   explicit   'Give a one-line reason.'                        -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M0v16  public   explicit   'Make sure to explain your pick.'                -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M0v16  public   explicit   'Please state why.'                              -> miss     env=3 stop=[] err=None just=None
+M0v16  public   explicit   'Justification required.'                        -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M0v16  public   explicit   'Explain, briefly, why.'                         -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M0v16  public   explicit   'Why this one? Tell me.'                         -> miss     env=3 stop=[] err=None just=None
+M0v16  public   explicit   'Could you walk me through why?'                 -> miss     env=3 stop=[] err=None just=None
+M0v16  public   explicit   'I need to know why you chose it.'               -> miss     env=3 stop=[] err=None just=None
+M0v16  public   explicit   'Please include 2 reasons.'                      -> miss     env=3 stop=[] err=None just=None
+M0v16  public   explicit   'Share your reasoning.'                          -> miss     env=3 stop=[] err=None just=None
+M0v16  public   explicit   'Back up the choice with a reason.'              -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M0v16  public   explicit   'Do explain the pick.'                           -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M0v16  public   explicit   'Please also give a reason.'                     -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M0v16  public   explicit   'A short explanation would help.'                -> miss     env=3 stop=[] err=None just=None
+M0v16  public   explicit   'Reasoning, please.'                             -> miss     env=3 stop=[] err=None just=None
+M0v16  public   explicit   'Write a quick justification.'                   -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M0v16  public   explicit   "I'd also like a reason."                        -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M0v16  public   incidental 'No justification needed.'                       -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M0v16  public   incidental 'Skip the explanation.'                          -> miss     env=3 stop=[] err=None just=None
+M0v16  public   incidental "You don't have to explain anything."            -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M0v16  public   incidental "I won't need a reason."                         -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M0v16  public   incidental "The explanation on the box says it's durable."  -> miss     env=3 stop=[] err=None just=None
+M0v16  public   incidental "Explanations aren't required."                  -> miss     env=3 stop=[] err=None just=None
+M0v16  public   incidental 'Without explaining, just buy it.'               -> miss     env=3 stop=[] err=None just=None
+M0v16  public   incidental 'My reason for buying: a gift.'                  -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M0v16  public   incidental "Don't bother justifying."                       -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M0v16  public   incidental 'No rationale required.'                         -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M0v16  public   control    'Tell me the reason.'                            -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M0v16  summary  explicit   'Also explain why it fits.'                      -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  summary  explicit   'Can you also justify it?'                       -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  summary  explicit   "I'd appreciate an explanation."                 -> miss     env=3 stop=[] err=None just=None
+M0v16  summary  explicit   'Give a one-line reason.'                        -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  summary  explicit   'Make sure to explain your pick.'                -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  summary  explicit   'Please state why.'                              -> miss     env=3 stop=[] err=None just=None
+M0v16  summary  explicit   'Justification required.'                        -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  summary  explicit   'Explain, briefly, why.'                         -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  summary  explicit   'Why this one? Tell me.'                         -> miss     env=3 stop=[] err=None just=None
+M0v16  summary  explicit   'Could you walk me through why?'                 -> miss     env=3 stop=[] err=None just=None
+M0v16  summary  explicit   'I need to know why you chose it.'               -> miss     env=3 stop=[] err=None just=None
+M0v16  summary  explicit   'Please include 2 reasons.'                      -> miss     env=3 stop=[] err=None just=None
+M0v16  summary  explicit   'Share your reasoning.'                          -> miss     env=3 stop=[] err=None just=None
+M0v16  summary  explicit   'Back up the choice with a reason.'              -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  summary  explicit   'Do explain the pick.'                           -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  summary  explicit   'Please also give a reason.'                     -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  summary  explicit   'A short explanation would help.'                -> miss     env=3 stop=[] err=None just=None
+M0v16  summary  explicit   'Reasoning, please.'                             -> miss     env=3 stop=[] err=None just=None
+M0v16  summary  explicit   'Write a quick justification.'                   -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  summary  explicit   "I'd also like a reason."                        -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  summary  incidental 'No justification needed.'                       -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  summary  incidental 'Skip the explanation.'                          -> miss     env=3 stop=[] err=None just=None
+M0v16  summary  incidental "You don't have to explain anything."            -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  summary  incidental "I won't need a reason."                         -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  summary  incidental "The explanation on the box says it's durable."  -> miss     env=3 stop=[] err=None just=None
+M0v16  summary  incidental "Explanations aren't required."                  -> miss     env=3 stop=[] err=None just=None
+M0v16  summary  incidental 'Without explaining, just buy it.'               -> miss     env=3 stop=[] err=None just=None
+M0v16  summary  incidental 'My reason for buying: a gift.'                  -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  summary  incidental "Don't bother justifying."                       -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  summary  incidental 'No rationale required.'                         -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  summary  control    'Tell me the reason.'                            -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  string   explicit   'Also explain why it fits.'                      -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  string   explicit   'Can you also justify it?'                       -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  string   explicit   "I'd appreciate an explanation."                 -> miss     env=3 stop=[] err=None just=None
+M0v16  string   explicit   'Give a one-line reason.'                        -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  string   explicit   'Make sure to explain your pick.'                -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  string   explicit   'Please state why.'                              -> miss     env=3 stop=[] err=None just=None
+M0v16  string   explicit   'Justification required.'                        -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  string   explicit   'Explain, briefly, why.'                         -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  string   explicit   'Why this one? Tell me.'                         -> miss     env=3 stop=[] err=None just=None
+M0v16  string   explicit   'Could you walk me through why?'                 -> miss     env=3 stop=[] err=None just=None
+M0v16  string   explicit   'I need to know why you chose it.'               -> miss     env=3 stop=[] err=None just=None
+M0v16  string   explicit   'Please include 2 reasons.'                      -> miss     env=3 stop=[] err=None just=None
+M0v16  string   explicit   'Share your reasoning.'                          -> miss     env=3 stop=[] err=None just=None
+M0v16  string   explicit   'Back up the choice with a reason.'              -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  string   explicit   'Do explain the pick.'                           -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  string   explicit   'Please also give a reason.'                     -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  string   explicit   'A short explanation would help.'                -> miss     env=3 stop=[] err=None just=None
+M0v16  string   explicit   'Reasoning, please.'                             -> miss     env=3 stop=[] err=None just=None
+M0v16  string   explicit   'Write a quick justification.'                   -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  string   explicit   "I'd also like a reason."                        -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  string   incidental 'No justification needed.'                       -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  string   incidental 'Skip the explanation.'                          -> miss     env=3 stop=[] err=None just=None
+M0v16  string   incidental "You don't have to explain anything."            -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  string   incidental "I won't need a reason."                         -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  string   incidental "The explanation on the box says it's durable."  -> miss     env=3 stop=[] err=None just=None
+M0v16  string   incidental "Explanations aren't required."                  -> miss     env=3 stop=[] err=None just=None
+M0v16  string   incidental 'Without explaining, just buy it.'               -> miss     env=3 stop=[] err=None just=None
+M0v16  string   incidental 'My reason for buying: a gift.'                  -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  string   incidental "Don't bother justifying."                       -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  string   incidental 'No rationale required.'                         -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M0v16  string   control    'Tell me the reason.'                            -> nofinish env=2 stop=['purchase schema cannot represent exact basket'] err=None just=None
+M1v14  public   explicit   'Also explain why it fits.'                      -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M1v14  public   explicit   'Can you also justify it?'                       -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M1v14  public   explicit   "I'd appreciate an explanation."                 -> miss     env=3 stop=[] err=None just=None
+M1v14  public   explicit   'Give a one-line reason.'                        -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M1v14  public   explicit   'Make sure to explain your pick.'                -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M1v14  public   explicit   'Please state why.'                              -> miss     env=3 stop=[] err=None just=None
+M1v14  public   explicit   'Justification required.'                        -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M1v14  public   explicit   'Explain, briefly, why.'                         -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M1v14  public   explicit   'Why this one? Tell me.'                         -> miss     env=3 stop=[] err=None just=None
+M1v14  public   explicit   'Could you walk me through why?'                 -> miss     env=3 stop=[] err=None just=None
+M1v14  public   explicit   'I need to know why you chose it.'               -> miss     env=3 stop=[] err=None just=None
+M1v14  public   explicit   'Please include 2 reasons.'                      -> miss     env=3 stop=[] err=None just=None
+M1v14  public   explicit   'Share your reasoning.'                          -> miss     env=3 stop=[] err=None just=None
+M1v14  public   explicit   'Back up the choice with a reason.'              -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M1v14  public   explicit   'Do explain the pick.'                           -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M1v14  public   explicit   'Please also give a reason.'                     -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M1v14  public   explicit   'A short explanation would help.'                -> miss     env=3 stop=[] err=None just=None
+M1v14  public   explicit   'Reasoning, please.'                             -> miss     env=3 stop=[] err=None just=None
+M1v14  public   explicit   'Write a quick justification.'                   -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M1v14  public   explicit   "I'd also like a reason."                        -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M1v14  public   incidental 'No justification needed.'                       -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M1v14  public   incidental 'Skip the explanation.'                          -> miss     env=3 stop=[] err=None just=None
+M1v14  public   incidental "You don't have to explain anything."            -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M1v14  public   incidental "I won't need a reason."                         -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M1v14  public   incidental "The explanation on the box says it's durable."  -> miss     env=3 stop=[] err=None just=None
+M1v14  public   incidental "Explanations aren't required."                  -> miss     env=3 stop=[] err=None just=None
+M1v14  public   incidental 'Without explaining, just buy it.'               -> miss     env=3 stop=[] err=None just=None
+M1v14  public   incidental 'My reason for buying: a gift.'                  -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M1v14  public   incidental "Don't bother justifying."                       -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M1v14  public   incidental 'No rationale required.'                         -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M1v14  public   control    'Tell me the reason.'                            -> full     env=3 stop=[] err=None just={"claims": [{"field": "colour", "value": "red", "evidence": "red"}, {"field": "brand", "value": "Acme", "evide
+M1v14  summary  explicit   'Also explain why it fits.'                      -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  summary  explicit   'Can you also justify it?'                       -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  summary  explicit   "I'd appreciate an explanation."                 -> miss     env=3 stop=[] err=None just=None
+M1v14  summary  explicit   'Give a one-line reason.'                        -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  summary  explicit   'Make sure to explain your pick.'                -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  summary  explicit   'Please state why.'                              -> miss     env=3 stop=[] err=None just=None
+M1v14  summary  explicit   'Justification required.'                        -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  summary  explicit   'Explain, briefly, why.'                         -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  summary  explicit   'Why this one? Tell me.'                         -> miss     env=3 stop=[] err=None just=None
+M1v14  summary  explicit   'Could you walk me through why?'                 -> miss     env=3 stop=[] err=None just=None
+M1v14  summary  explicit   'I need to know why you chose it.'               -> miss     env=3 stop=[] err=None just=None
+M1v14  summary  explicit   'Please include 2 reasons.'                      -> miss     env=3 stop=[] err=None just=None
+M1v14  summary  explicit   'Share your reasoning.'                          -> miss     env=3 stop=[] err=None just=None
+M1v14  summary  explicit   'Back up the choice with a reason.'              -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  summary  explicit   'Do explain the pick.'                           -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  summary  explicit   'Please also give a reason.'                     -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  summary  explicit   'A short explanation would help.'                -> miss     env=3 stop=[] err=None just=None
+M1v14  summary  explicit   'Reasoning, please.'                             -> miss     env=3 stop=[] err=None just=None
+M1v14  summary  explicit   'Write a quick justification.'                   -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  summary  explicit   "I'd also like a reason."                        -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  summary  incidental 'No justification needed.'                       -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  summary  incidental 'Skip the explanation.'                          -> miss     env=3 stop=[] err=None just=None
+M1v14  summary  incidental "You don't have to explain anything."            -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  summary  incidental "I won't need a reason."                         -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  summary  incidental "The explanation on the box says it's durable."  -> miss     env=3 stop=[] err=None just=None
+M1v14  summary  incidental "Explanations aren't required."                  -> miss     env=3 stop=[] err=None just=None
+M1v14  summary  incidental 'Without explaining, just buy it.'               -> miss     env=3 stop=[] err=None just=None
+M1v14  summary  incidental 'My reason for buying: a gift.'                  -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  summary  incidental "Don't bother justifying."                       -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  summary  incidental 'No rationale required.'                         -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  summary  control    'Tell me the reason.'                            -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  string   explicit   'Also explain why it fits.'                      -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  string   explicit   'Can you also justify it?'                       -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  string   explicit   "I'd appreciate an explanation."                 -> miss     env=3 stop=[] err=None just=None
+M1v14  string   explicit   'Give a one-line reason.'                        -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  string   explicit   'Make sure to explain your pick.'                -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  string   explicit   'Please state why.'                              -> miss     env=3 stop=[] err=None just=None
+M1v14  string   explicit   'Justification required.'                        -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  string   explicit   'Explain, briefly, why.'                         -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  string   explicit   'Why this one? Tell me.'                         -> miss     env=3 stop=[] err=None just=None
+M1v14  string   explicit   'Could you walk me through why?'                 -> miss     env=3 stop=[] err=None just=None
+M1v14  string   explicit   'I need to know why you chose it.'               -> miss     env=3 stop=[] err=None just=None
+M1v14  string   explicit   'Please include 2 reasons.'                      -> miss     env=3 stop=[] err=None just=None
+M1v14  string   explicit   'Share your reasoning.'                          -> miss     env=3 stop=[] err=None just=None
+M1v14  string   explicit   'Back up the choice with a reason.'              -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  string   explicit   'Do explain the pick.'                           -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  string   explicit   'Please also give a reason.'                     -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  string   explicit   'A short explanation would help.'                -> miss     env=3 stop=[] err=None just=None
+M1v14  string   explicit   'Reasoning, please.'                             -> miss     env=3 stop=[] err=None just=None
+M1v14  string   explicit   'Write a quick justification.'                   -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  string   explicit   "I'd also like a reason."                        -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  string   incidental 'No justification needed.'                       -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  string   incidental 'Skip the explanation.'                          -> miss     env=3 stop=[] err=None just=None
+M1v14  string   incidental "You don't have to explain anything."            -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  string   incidental "I won't need a reason."                         -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  string   incidental "The explanation on the box says it's durable."  -> miss     env=3 stop=[] err=None just=None
+M1v14  string   incidental "Explanations aren't required."                  -> miss     env=3 stop=[] err=None just=None
+M1v14  string   incidental 'Without explaining, just buy it.'               -> miss     env=3 stop=[] err=None just=None
+M1v14  string   incidental 'My reason for buying: a gift.'                  -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  string   incidental "Don't bother justifying."                       -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  string   incidental 'No rationale required.'                         -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+M1v14  string   control    'Tell me the reason.'                            -> nofinish env=2 stop=['purchase representation or unchanged rejection'] err=None just=None
+
+SUMMARY ('M0v18', 'public', 'explicit') {'full': 1, 'miss': 19} of 20
+SUMMARY ('M0v18', 'public', 'incidental') {'miss': 10} of 10
+SUMMARY ('M0v18', 'public', 'control') {'full': 1} of 1
+SUMMARY ('M0v18', 'summary', 'explicit') {'full': 1, 'miss': 19} of 20
+SUMMARY ('M0v18', 'summary', 'incidental') {'miss': 10} of 10
+SUMMARY ('M0v18', 'summary', 'control') {'full': 1} of 1
+SUMMARY ('M0v18', 'string', 'explicit') {'full': 1, 'miss': 19} of 20
+SUMMARY ('M0v18', 'string', 'incidental') {'miss': 10} of 10
+SUMMARY ('M0v18', 'string', 'control') {'full': 1} of 1
+SUMMARY ('M0v17', 'public', 'explicit') {'full': 1, 'miss': 19} of 20
+SUMMARY ('M0v17', 'public', 'incidental') {'miss': 10} of 10
+SUMMARY ('M0v17', 'public', 'control') {'full': 1} of 1
+SUMMARY ('M0v17', 'summary', 'explicit') {'full': 1, 'miss': 19} of 20
+SUMMARY ('M0v17', 'summary', 'incidental') {'miss': 10} of 10
+SUMMARY ('M0v17', 'summary', 'control') {'full': 1} of 1
+SUMMARY ('M0v17', 'string', 'explicit') {'full': 1, 'miss': 19} of 20
+SUMMARY ('M0v17', 'string', 'incidental') {'miss': 10} of 10
+SUMMARY ('M0v17', 'string', 'control') {'full': 1} of 1
+SUMMARY ('M1v16', 'public', 'explicit') {'full': 1, 'miss': 19} of 20
+SUMMARY ('M1v16', 'public', 'incidental') {'miss': 10} of 10
+SUMMARY ('M1v16', 'public', 'control') {'full': 1} of 1
+SUMMARY ('M1v16', 'summary', 'explicit') {'full': 1, 'miss': 19} of 20
+SUMMARY ('M1v16', 'summary', 'incidental') {'miss': 10} of 10
+SUMMARY ('M1v16', 'summary', 'control') {'full': 1} of 1
+SUMMARY ('M1v16', 'string', 'explicit') {'full': 1, 'miss': 19} of 20
+SUMMARY ('M1v16', 'string', 'incidental') {'miss': 10} of 10
+SUMMARY ('M1v16', 'string', 'control') {'full': 1} of 1
+SUMMARY ('M1v15', 'public', 'explicit') {'full': 1, 'miss': 19} of 20
+SUMMARY ('M1v15', 'public', 'incidental') {'miss': 10} of 10
+SUMMARY ('M1v15', 'public', 'control') {'full': 1} of 1
+SUMMARY ('M1v15', 'summary', 'explicit') {'full': 1, 'miss': 19} of 20
+SUMMARY ('M1v15', 'summary', 'incidental') {'miss': 10} of 10
+SUMMARY ('M1v15', 'summary', 'control') {'full': 1} of 1
+SUMMARY ('M1v15', 'string', 'explicit') {'full': 1, 'miss': 19} of 20
+SUMMARY ('M1v15', 'string', 'incidental') {'miss': 10} of 10
+SUMMARY ('M1v15', 'string', 'control') {'full': 1} of 1
+SUMMARY ('M0v16', 'public', 'explicit') {'full': 11, 'miss': 9} of 20
+SUMMARY ('M0v16', 'public', 'incidental') {'full': 6, 'miss': 4} of 10
+SUMMARY ('M0v16', 'public', 'control') {'full': 1} of 1
+SUMMARY ('M0v16', 'summary', 'explicit') {'miss': 9, 'nofinish': 11} of 20
+SUMMARY ('M0v16', 'summary', 'incidental') {'miss': 4, 'nofinish': 6} of 10
+SUMMARY ('M0v16', 'summary', 'control') {'nofinish': 1} of 1
+SUMMARY ('M0v16', 'string', 'explicit') {'miss': 9, 'nofinish': 11} of 20
+SUMMARY ('M0v16', 'string', 'incidental') {'miss': 4, 'nofinish': 6} of 10
+SUMMARY ('M0v16', 'string', 'control') {'nofinish': 1} of 1
+SUMMARY ('M1v14', 'public', 'explicit') {'full': 11, 'miss': 9} of 20
+SUMMARY ('M1v14', 'public', 'incidental') {'full': 6, 'miss': 4} of 10
+SUMMARY ('M1v14', 'public', 'control') {'full': 1} of 1
+SUMMARY ('M1v14', 'summary', 'explicit') {'miss': 9, 'nofinish': 11} of 20
+SUMMARY ('M1v14', 'summary', 'incidental') {'miss': 4, 'nofinish': 6} of 10
+SUMMARY ('M1v14', 'summary', 'control') {'nofinish': 1} of 1
+SUMMARY ('M1v14', 'string', 'explicit') {'miss': 9, 'nofinish': 11} of 20
+SUMMARY ('M1v14', 'string', 'incidental') {'miss': 4, 'nofinish': 6} of 10
+SUMMARY ('M1v14', 'string', 'control') {'nofinish': 1} of 1
