@@ -1,0 +1,130 @@
+{
+  "status": "all ten owned Python and family evidence complete/frozen; coordinator source4 running; committed artifact acceptance pending",
+  "supersedes_source_readiness": "../late-source-debt/addendum.md and manifest-2.json are exact prior checkpoint witnesses",
+  "new_loss_scope_cases": 22,
+  "all_new_multi_r14_cases": 340,
+  "old_tests_changed": false,
+  "model_policy_asts_unchanged": true,
+  "six_native_optional_method_asts_unchanged": true,
+  "m1_shared_work_bound": 20000,
+  "gates": [
+    {
+      "label": "focus-1",
+      "command": "PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python -m pytest -q --tb=short tests/test_six_candidate_r14_multi_source_debt.py tests/test_multi_r7_remediation.py -k 'test_r13_complete_money_expressions_in_actual_tf6_contract or test_omitted_same_model_before_model_change_keeps_actual_branch_order'",
+      "returncode": 0,
+      "stdout": "focus-1.stdout",
+      "stderr": "focus-1.stderr",
+      "summary": "36 passed, 928 deselected in 3.19s",
+      "note": "Development checkpoint before unknown-stock clarification; possible changing input, not final acceptance."
+    },
+    {
+      "label": "focus-2",
+      "command": "PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python -m pytest -q --tb=short tests/test_six_candidate_r14_multi_loss_scope.py tests/test_six_candidate_r14_multi_source_debt.py tests/test_multi_r7_remediation.py -k 'test_r13_complete_money_expressions_in_actual_tf6_contract or test_omitted_same_model_before_model_change_keeps_actual_branch_order or test_initial_hard_budget_failure_is_not_a_selected_offer_loss or test_selected_price_change_does_not_certify_stock_loss or test_native_loss_certificate_keeps_identity_freshness_and_unknown_separate'",
+      "returncode": 0,
+      "stdout": "focus-2.stdout",
+      "stderr": "focus-2.stderr",
+      "summary": "58 passed, 928 deselected in 5.00s",
+      "note": "Stable frozen current source; selected cases overlap other gates."
+    },
+    {
+      "label": "final-focus",
+      "command": "PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python -m pytest -q --tb=short tests/test_six_candidate_r14_multi_acceptance.py tests/test_six_candidate_r14_multi_boundaries.py tests/test_six_candidate_r14_multi_source_debt.py tests/test_six_candidate_r14_multi_loss_scope.py tests/test_multi_r7_remediation.py tests/test_multi_optimizer_v2.py tests/test_multi_specialization_policy.py tests/test_specialist_candidate_parity.py -k 'not single_precision'",
+      "returncode": 0,
+      "stdout": "final-focus.stdout",
+      "stderr": "final-focus.stderr",
+      "summary": "1548 passed, 210 deselected in 133.87s (0:02:13)",
+      "note": "Stable frozen current source; selected cases overlap other gates."
+    }
+  ],
+  "native_comparisons": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r14-remediation/multi/late-loss-scope/compare.py",
+      "returncode": 0,
+      "stdout": "native-comparison.json",
+      "stderr": "native-comparison.stderr",
+      "stable": true,
+      "source_sha256": {
+        "implementations/multi_optimizer/agent.py": "72cfe1012489309d130735cfe5e98f5b159579ecf19ce669c7f5c940a804a84c",
+        "implementations/multi_optimizer/alternate.py": "a3cb29bca1bd1298c353736664d7d9980d858f4915d49935f15e7c1bf42f59de"
+      },
+      "rows": 28,
+      "acceptance_counts": {
+        "('control', False)": 10,
+        "('control', True)": 4,
+        "('current', True)": 14
+      },
+      "performance": {
+        "M0:control": {
+          "rows": 7,
+          "environment_calls": 53,
+          "shopper_messages": 0,
+          "scripted_inference_requests": 44
+        },
+        "M0:current": {
+          "rows": 7,
+          "environment_calls": 69,
+          "shopper_messages": 0,
+          "scripted_inference_requests": 44
+        },
+        "M1:control": {
+          "rows": 7,
+          "environment_calls": 54,
+          "shopper_messages": 0,
+          "scripted_inference_requests": 44
+        },
+        "M1:current": {
+          "rows": 7,
+          "environment_calls": 70,
+          "shopper_messages": 0,
+          "scripted_inference_requests": 44
+        }
+      }
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r14-remediation/multi/late-source-debt/compare.py",
+      "returncode": 0,
+      "stdout": "native-prior-104.json",
+      "stderr": "native-prior-104.stderr",
+      "stable": true,
+      "source_sha256": {
+        "implementations/multi_optimizer/agent.py": "72cfe1012489309d130735cfe5e98f5b159579ecf19ce669c7f5c940a804a84c",
+        "implementations/multi_optimizer/alternate.py": "a3cb29bca1bd1298c353736664d7d9980d858f4915d49935f15e7c1bf42f59de"
+      },
+      "rows": 104,
+      "acceptance_counts": {
+        "('control', False)": 24,
+        "('control', True)": 28,
+        "('current', True)": 52
+      },
+      "performance": {
+        "M0:control": {
+          "rows": 26,
+          "environment_calls": 177,
+          "shopper_messages": 2,
+          "scripted_inference_requests": 112
+        },
+        "M0:current": {
+          "rows": 26,
+          "environment_calls": 131,
+          "shopper_messages": 2,
+          "scripted_inference_requests": 104
+        },
+        "M1:control": {
+          "rows": 26,
+          "environment_calls": 195,
+          "shopper_messages": 14,
+          "scripted_inference_requests": 124
+        },
+        "M1:current": {
+          "rows": 26,
+          "environment_calls": 136,
+          "shopper_messages": 4,
+          "scripted_inference_requests": 106
+        }
+      }
+    }
+  ],
+  "preserved_previous_manifest_sha256": "1887cce6c44f3faa15248fdef906c518678774d5e27fe405d5b00f092e97d46c",
+  "previous_evidence_files_unchanged": 103,
+  "loss_semantics": "Actual eligible selectedoffer+currentrequest/epoch+freshnegative stock can latch debt. Unknown/missing stock blocks dependent work without certifying loss. Once latched, source debt is conservatively retained across later revisions rather than reasserted as a new event."
+}

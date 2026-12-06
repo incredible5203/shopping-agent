@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r14-remediation/historical_child.py", line 142, in main
+    runpy.run_path(str(script), run_name="__main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round13-ec62c34/independence/consts.py", line 9, in <module>
+    a = consts(ROOT / 'miners' / fam / 'agent.py'); b = consts(ROOT / 'miners' / fam / 'agent_v1.py')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round13-ec62c34/independence/consts.py", line 6, in consts
+    t = ast.parse(Path(p).read_text())
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.12.15/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.12.15/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r14-remediation/historical_child.py", line 70, in guarded_io_open
+    return original_io_open(remap(file), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'miners/01_single_precision/agent.py'

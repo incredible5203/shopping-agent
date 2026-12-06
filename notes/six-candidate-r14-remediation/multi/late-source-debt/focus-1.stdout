@@ -1,0 +1,53 @@
+..........................FF..FF..FF..FF................................ [ 66%]
+.....................................                                    [100%]
+=================================== FAILURES ===================================
+_ test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-False-True-False] _
+tests/test_six_candidate_r14_multi_source_debt.py:74: in test_omitted_same_model_before_model_change_keeps_actual_branch_order
+    assert any(name=='add_to_cart' and args.get('sku')=='h1-r' for name,args in world.calls)
+E   assert False
+E    +  where False = any(<generator object test_omitted_same_model_before_model_change_keeps_actual_branch_order.<locals>.<genexpr> at 0x7ff3aeb88200>)
+_ test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-False-True-True] _
+tests/test_six_candidate_r14_multi_source_debt.py:74: in test_omitted_same_model_before_model_change_keeps_actual_branch_order
+    assert any(name=='add_to_cart' and args.get('sku')=='h1-r' for name,args in world.calls)
+E   assert False
+E    +  where False = any(<generator object test_omitted_same_model_before_model_change_keeps_actual_branch_order.<locals>.<genexpr> at 0x7ff3ae759a80>)
+_ test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-True-True-False] _
+tests/test_six_candidate_r14_multi_source_debt.py:74: in test_omitted_same_model_before_model_change_keeps_actual_branch_order
+    assert any(name=='add_to_cart' and args.get('sku')=='h1-r' for name,args in world.calls)
+E   assert False
+E    +  where False = any(<generator object test_omitted_same_model_before_model_change_keeps_actual_branch_order.<locals>.<genexpr> at 0x7ff3ae982500>)
+_ test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-True-True-True] _
+tests/test_six_candidate_r14_multi_source_debt.py:74: in test_omitted_same_model_before_model_change_keeps_actual_branch_order
+    assert any(name=='add_to_cart' and args.get('sku')=='h1-r' for name,args in world.calls)
+E   assert False
+E    +  where False = any(<generator object test_omitted_same_model_before_model_change_keeps_actual_branch_order.<locals>.<genexpr> at 0x7ff3ae7a10e0>)
+_ test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-False-True-False] _
+tests/test_six_candidate_r14_multi_source_debt.py:74: in test_omitted_same_model_before_model_change_keeps_actual_branch_order
+    assert any(name=='add_to_cart' and args.get('sku')=='h1-r' for name,args in world.calls)
+E   assert False
+E    +  where False = any(<generator object test_omitted_same_model_before_model_change_keeps_actual_branch_order.<locals>.<genexpr> at 0x7ff3ae7a2960>)
+_ test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-False-True-True] _
+tests/test_six_candidate_r14_multi_source_debt.py:74: in test_omitted_same_model_before_model_change_keeps_actual_branch_order
+    assert any(name=='add_to_cart' and args.get('sku')=='h1-r' for name,args in world.calls)
+E   assert False
+E    +  where False = any(<generator object test_omitted_same_model_before_model_change_keeps_actual_branch_order.<locals>.<genexpr> at 0x7ff3ae4c6f80>)
+_ test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-True-True-False] _
+tests/test_six_candidate_r14_multi_source_debt.py:74: in test_omitted_same_model_before_model_change_keeps_actual_branch_order
+    assert any(name=='add_to_cart' and args.get('sku')=='h1-r' for name,args in world.calls)
+E   assert False
+E    +  where False = any(<generator object test_omitted_same_model_before_model_change_keeps_actual_branch_order.<locals>.<genexpr> at 0x7ff3ae4c6f80>)
+_ test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-True-True-True] _
+tests/test_six_candidate_r14_multi_source_debt.py:74: in test_omitted_same_model_before_model_change_keeps_actual_branch_order
+    assert any(name=='add_to_cart' and args.get('sku')=='h1-r' for name,args in world.calls)
+E   assert False
+E    +  where False = any(<generator object test_omitted_same_model_before_model_change_keeps_actual_branch_order.<locals>.<genexpr> at 0x7ff3ae889620>)
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-False-True-False]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-False-True-True]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-True-True-False]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-True-True-True]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-False-True-False]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-False-True-True]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-True-True-False]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-True-True-True]
+8 failed, 101 passed in 4.11s

@@ -23,5 +23,7 @@
     "family-source-1.stdout",
     "affected-source-1.stdout",
     "refreeze-focus-1.stdout"
-  ]
+  ],
+  "binding_note": "Frozen checkpoint captured during the local final gate with no later source/test/helper mutation; independent final native replays confirm exact same source bytes before/after. Coordinator source-final-2 additionally binds all source/test/helper inputs before and after the complete successful gate.",
+  "coordinator_source_result": "7470 passed,0failed/error/skipped; completeinputs stable; see coordinated-source-reference.json"
 }

@@ -1292,6 +1292,30 @@ def conditional_tier_permission(trigger,fallback,source):
     return alternative_found
 
 
+def source_order_cells(source,plan):
+    """Retain an omitted ordered loss branch without inventing its tiers."""
+    guards={}
+    for match in re.finditer(r'(?:^|[.!?\n])\s*((?:if|should)\b[^.!?\n]*)',source,re.I):
+        clause=match[1].strip()
+        if not re.search(r'\bbefore\s+(?:changing|switching)\b',clause,re.I):continue
+        if not conditional_tier_permission({'quote':clause},{'quote':source},source):raise ValueError('ordered conditional source is not independent of preferred work')
+        if any(in_source(clause,row.get('quote','')) for row in plan.get('fallbacks',[]) or []):continue
+        prior=source[:match.start(1)].rstrip().rstrip('.!?\n ')
+        preference=re.fullmatch(r'I\s+(?:strongly\s+)?prefer\s+(?:the\s+)?(.+)',re.split(r'[.!?\n]',prior)[-1].strip(),re.I)
+        if not preference or len(plan.get('items',[]))!=1 or plan.get('choice_groups') or plan.get('eligibility_by_item') or plan.get('eligibility'):raise ValueError('omitted ordered branch has no independently bound preferred scope')
+        item=str(plan['items'][0]['key']);rest=preference[1];conditions={}
+        for rule in plan.get('predicates',[]):
+            value=rule.get('value')
+            if str(rule.get('item'))!=item or rule.get('hard',True) is not False or rule.get('op')!='eq' or not isinstance(value,str) or not value:continue
+            pattern=r'(?<!\w)'+re.escape(value)+r'(?!\w)'
+            if re.search(pattern,rest,re.I):
+                conditions[str(rule['key'])]=deepcopy(rule);rest=re.sub(pattern,' ',rest,flags=re.I)
+        rest=re.sub(r'\b(?:the|and)\b',' ',rest,flags=re.I)
+        if not conditions or rest.strip(' ,/&-'):raise ValueError('preferred source values remain unrepresented')
+        guards[item]={'quote':clause,'conditions':conditions}
+    return guards
+
+
 def nonexecution_result(contract,description,observation):
     """Use only a declared, affirmative typed non-execution result contract."""
     row=contract.get('nonexecution')
@@ -1350,6 +1374,7 @@ def source_frontier_objective(source,plan):
     acquire the payable coordinate. Unknown residual meaning stays unresolved.
     """
     objective=deepcopy(plan.get('objective') or {'mode':'none','scope':'item','criteria':[]})
+    objective.pop('_source_debt',None)
     for row in objective.get('criteria',[]):
         if isinstance(row,dict):row.pop('_source_total',None)
     def subsequent(rest,criteria,index):
@@ -1403,6 +1428,12 @@ def source_frontier_objective(source,plan):
                             except ValueError:pass
                 if matched:row['_source_total']=True
             if not matched:raise ValueError('named aggregate cannot inherit an omitted or mismatched coordinate')
+    for match in re.finditer(r'\bcheapest\b',source,re.I):
+        criteria=objective.get('criteria',[]);quote=objective.get('quote','')
+        owned=in_source(quote,source) and bool(re.search(r'\bcheapest\b',quote,re.I))
+        represented=objective.get('mode')!='none' and criteria and criteria[0].get('field') in {'@price','@payable_total'} and criteria[0].get('direction','min')=='min' and not criteria[0].get('order')
+        represented=represented and (objective.get('mode')=='lexicographic' or len(criteria)==1)
+        if not owned or not represented:objective['_source_debt']={'target':'objective','quote':match[0],'source':'request','attempted':True,'reason':'explicit monetary superlative has no faithful compiled coordinate'}
     return objective
 
 
@@ -1442,6 +1473,7 @@ class FrontierLedger:
         self.money_bounds=native_price_intervals(c.get('money_bounds',[]),self.request,self.items)
         self.dimensions_unbound=price_interval_coverage(self.money_bounds,self.request,c)
         self.budget=deepcopy(c.get('budget'));self.objective=deepcopy(c.get('objective') or {'mode':'none','scope':'item','criteria':[]});self.seller=deepcopy(c.get('same_seller'));self.question_limit=deepcopy(c.get('question_limit'));self.voucher=deepcopy(c.get('voucher'))
+        if self.objective.get('_source_debt'):self.pending.append(deepcopy(self.objective['_source_debt']))
         self.source_total_objective=stable((self.objective,sorted((key,row['quantity']) for key,row in self.items.items())))
         if c.get('money_uncertainty') is not None and not self.budget:raise ValueError('monetary gap requires a sourced amount and literal unit')
         if self.budget and (dec(self.budget.get('value')) is None or not self.budget.get('unit') or not in_source(self.budget.get('quote'),self.request)):raise ValueError('budget needs its actual unit and quote')
@@ -1497,6 +1529,7 @@ class FrontierLedger:
             if not ids or len(set(ids))!=len(ids) or set(ids)-set(self.items) or set(ids)&grouped or type(group.get('min')) is not int or type(group.get('max')) is not int or not 1<=group['min']<=group['max']<=len(ids) or not in_source(group.get('quote'),self.request):raise ValueError('invalid item-choice cardinality')
             grouped|=set(ids)
         self.optional=grouped;self.fallback={}
+        self.source_branch_guards=source_order_cells(self.request,c)
         for fallback in c.get('fallbacks',[]):
             item=str(fallback.get('item'));tiers=fallback.get('tiers',[])
             if item not in self.items or item in self.fallback or not 2<=len(tiers)<=8 or not in_source(fallback.get('quote'),self.request):raise ValueError('unbound ordered preference')
@@ -1922,6 +1955,8 @@ class FrontierLedger:
         member=True if generic else self.members.get((item,key,offer['stamp']))
         votes.append(0 if member is None or offer['parent'] else 1 if member else -1)
         if votes[-1]!=1:reasons.append('membership')
+        guard=self.source_branch_guards.get(item)
+        if guard and self.source_order_loss(item) and any(self.rules.get(name)!=rule or self.predicate(name,offer,True)!=1 for name,rule in guard['conditions'].items()):votes.append(0);reasons.append('omitted ordered alternative remains unresolved')
         for name,rule in self.rules.items():
             if str(rule['item'])==item and name not in self.owned[item] and rule.get('hard',True) and not rule.get('retired'):
                 verdict=self.predicate(name,offer);votes.append(verdict)
@@ -2141,6 +2176,23 @@ class FrontierLedger:
         if not record or not record['ready'] or int(record['source'])<=selected['step']:return False
         available,_=self.value(record,'@stock')
         return available is False or dec(available) is not None and dec(available)<selected['quantity']
+
+    def source_order_loss(self,item):
+        """An omitted conditional stays latent until its owned selection loses stock."""
+        guard=self.source_branch_guards.get(item)
+        if not guard:return False
+        if guard.get('loss'):return True
+        selected=getattr(self,'committed_offers',{}).get(item)
+        if not selected or selected['epoch']!=self.epoch:return False
+        record=self.offers.get(tuple(selected['key']))
+        if not record or not record['ready']:return True
+        available,_=self.value(record,'@stock')
+        if available is not True and available is not False and dec(available) is None:return True
+        if int(record['source'])<=selected['step']:return False
+        if available is False or dec(available) is not None and dec(available)<selected['quantity']:
+            guard['loss']={**deepcopy(selected),'observed_source':record['source'],'store_revision':self.revision}
+            return True
+        return False
 
     def fallback_rank(self,lines):
         ranks={}
@@ -3396,7 +3448,9 @@ class BasketFrontierAgent:
                 if not hasattr(self.state,'committed_offers'):self.state.committed_offers={}
                 for line in lines:
                     item=str(line['item'])
-                    if self.state.fallback_rank([line]).get(item)==0:
+                    guard=self.state.source_branch_guards.get(item)
+                    preferred=guard and all(self.state.rules.get(name)==rule and self.state.predicate(name,self.state.offers[(line['id'],line.get('sku',''))],True)==1 for name,rule in guard['conditions'].items())
+                    if self.state.fallback_rank([line]).get(item)==0 or preferred:
                         prior=self.state.committed_offers.get(item)
                         if not prior or tuple(prior['key'])!=(line['id'],line.get('sku','')) or prior['epoch']!=self.state.epoch:
                             self.state.committed_offers[item]={'key':[line['id'],line.get('sku','')],'quantity':line['quantity'],'epoch':self.state.epoch,'step':self.step}

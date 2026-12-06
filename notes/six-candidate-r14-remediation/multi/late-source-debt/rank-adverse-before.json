@@ -1,0 +1,689 @@
+[
+  {
+    "source": "implementations/multi_optimizer/agent.py",
+    "sha256": "a5105bf2a7a3c57f61aab1c7a28c46988dff9f3f015bcd653661e86121bfcf85",
+    "query": "Buy the cheapest widget within 100 credits.",
+    "contract": {
+      "complete": true,
+      "unresolved": [],
+      "items": [
+        {
+          "key": "1",
+          "kind": "widget",
+          "quote": "widget",
+          "quantity": 1,
+          "generic": false
+        }
+      ],
+      "predicates": [],
+      "budget": {
+        "value": 100,
+        "unit": "credits",
+        "quote": "100 credits"
+      },
+      "same_seller": null,
+      "question_limit": null,
+      "objective": {
+        "mode": "lexicographic",
+        "scope": "item",
+        "criteria": [
+          {
+            "field": "@price",
+            "direction": "min",
+            "order": [
+              40,
+              30
+            ]
+          }
+        ],
+        "quote": "cheapest"
+      },
+      "duties": [],
+      "clarifications": [],
+      "requires_quote": false,
+      "actions": [
+        {
+          "role": "search",
+          "tool": "search",
+          "args": {
+            "query": "widget"
+          },
+          "item": "1",
+          "records": {
+            "rows": [
+              "results"
+            ],
+            "id": [
+              "product_id"
+            ],
+            "title": [
+              "title"
+            ],
+            "price": [
+              "price"
+            ],
+            "unit": [
+              "currency"
+            ],
+            "stock": [
+              "in_stock"
+            ]
+          },
+          "scope": {
+            "description_quote": "Enumerate all products in the requested catalogue; results exhaust that catalogue when has_more is false.",
+            "total": [
+              "total"
+            ],
+            "has_more": [
+              "has_more"
+            ]
+          }
+        },
+        {
+          "role": "detail",
+          "tool": "view",
+          "args": {},
+          "slots": {
+            "id": [
+              "product_id"
+            ]
+          },
+          "records": {
+            "rows": [],
+            "id": [
+              "product_id"
+            ],
+            "title": [
+              "title"
+            ],
+            "category": [
+              "category"
+            ],
+            "attributes": [
+              "facts"
+            ],
+            "price": [
+              "price"
+            ],
+            "unit": [
+              "currency"
+            ],
+            "stock": [
+              "in_stock"
+            ],
+            "seller": [
+              "seller"
+            ]
+          }
+        },
+        {
+          "role": "message",
+          "tool": "message",
+          "args": {},
+          "slots": {
+            "message": [
+              "content"
+            ]
+          }
+        },
+        {
+          "role": "purchase",
+          "tool": "buy",
+          "args": {},
+          "slots": {
+            "id": [
+              "product_id"
+            ],
+            "quantity": [
+              "quantity"
+            ]
+          }
+        },
+        {
+          "role": "decline",
+          "tool": "decline",
+          "args": {
+            "reason": "No listed product satisfies every requirement."
+          },
+          "slots": {}
+        }
+      ]
+    },
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "widget"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "b"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "buy",
+        "args": {
+          "product_id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "events": [
+      {
+        "event": "inference_policy",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v18",
+        "thinking_requested": false,
+        "reference_model_ignored": false,
+        "pin": false
+      },
+      {
+        "event": "compiled_object",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v18",
+        "purpose": "compile",
+        "hash": "c8045558975f614badfb8f2ff15d9cde7a6c42fc9b6adea08908a2a94834a413"
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v18",
+        "purpose": "compile",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+        "status": null,
+        "outcome": "successful",
+        "payload_bytes": 12509,
+        "output_budget": 5000,
+        "elapsed_seconds": 0.0009999999999763531,
+        "specialist_attempts": 0,
+        "estimated_prompt_tokens": 14611,
+        "output_reserve_tokens": 5000,
+        "context_margin_tokens": 32768,
+        "model_context_tokens": 1000000,
+        "estimated_context_fits": true,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.001",
+        "successful_cost_unknown": 0,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "cached_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v18",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v18",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "compiled_object",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v18",
+        "purpose": "relate",
+        "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v18",
+        "purpose": "relate",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+        "status": null,
+        "outcome": "successful",
+        "payload_bytes": 3188,
+        "output_budget": 1800,
+        "elapsed_seconds": 0.0009999999999763531,
+        "specialist_attempts": 0,
+        "estimated_prompt_tokens": 5290,
+        "output_reserve_tokens": 1800,
+        "context_margin_tokens": 32768,
+        "model_context_tokens": 1000000,
+        "estimated_context_fits": true,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.002",
+        "successful_cost_unknown": 0,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "cached_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "event": "store_profile",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v18",
+        "mode": "focused_bounds",
+        "confidence": 0.25,
+        "profile_revision": 1,
+        "sample_count": 1,
+        "category_count": 1
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v18",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "compiled_object",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v18",
+        "purpose": "relate",
+        "hash": "4a515bc677895327e0d5816353d634b173dac161279c8edb4988b9d89d8555ff"
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v18",
+        "purpose": "relate",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+        "status": null,
+        "outcome": "successful",
+        "payload_bytes": 3279,
+        "output_budget": 1800,
+        "elapsed_seconds": 0.0009999999999763531,
+        "specialist_attempts": 0,
+        "estimated_prompt_tokens": 5381,
+        "output_reserve_tokens": 1800,
+        "context_margin_tokens": 32768,
+        "model_context_tokens": 1000000,
+        "estimated_context_fits": true,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.003",
+        "successful_cost_unknown": 0,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "cached_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "event": "store_profile",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v18",
+        "mode": "focused_bounds",
+        "confidence": 0.5,
+        "profile_revision": 2,
+        "sample_count": 2,
+        "category_count": 1
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v18",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "interpretation_reused",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v18",
+        "reason": "fresh physical facts match the prior scoped semantic evidence"
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v18",
+        "effect": "terminal",
+        "terminal": true,
+        "nested_source": false
+      }
+    ]
+  },
+  {
+    "source": "implementations/multi_optimizer/alternate.py",
+    "sha256": "9e6eccb66c935a8be9de5305094de8a9534960945048fc9d5f781b42f82a131a",
+    "query": "Buy the cheapest widget within 100 credits.",
+    "contract": {
+      "complete": true,
+      "unresolved": [],
+      "items": [
+        {
+          "key": "1",
+          "kind": "widget",
+          "quote": "widget",
+          "quantity": 1,
+          "generic": false
+        }
+      ],
+      "predicates": [],
+      "budget": {
+        "value": 100,
+        "unit": "credits",
+        "quote": "100 credits"
+      },
+      "same_seller": null,
+      "question_limit": null,
+      "objective": {
+        "mode": "lexicographic",
+        "scope": "item",
+        "criteria": [
+          {
+            "field": "@price",
+            "direction": "min",
+            "order": [
+              40,
+              30
+            ]
+          }
+        ],
+        "quote": "cheapest"
+      },
+      "duties": [],
+      "clarifications": [],
+      "requires_quote": false,
+      "actions": [
+        {
+          "role": "search",
+          "tool": "search",
+          "args": {
+            "query": "widget"
+          },
+          "item": "1",
+          "records": {
+            "rows": [
+              "results"
+            ],
+            "id": [
+              "product_id"
+            ],
+            "title": [
+              "title"
+            ],
+            "price": [
+              "price"
+            ],
+            "unit": [
+              "currency"
+            ],
+            "stock": [
+              "in_stock"
+            ]
+          },
+          "scope": {
+            "description_quote": "Enumerate all products in the requested catalogue; results exhaust that catalogue when has_more is false.",
+            "total": [
+              "total"
+            ],
+            "has_more": [
+              "has_more"
+            ]
+          }
+        },
+        {
+          "role": "detail",
+          "tool": "view",
+          "args": {},
+          "slots": {
+            "id": [
+              "product_id"
+            ]
+          },
+          "records": {
+            "rows": [],
+            "id": [
+              "product_id"
+            ],
+            "title": [
+              "title"
+            ],
+            "category": [
+              "category"
+            ],
+            "attributes": [
+              "facts"
+            ],
+            "price": [
+              "price"
+            ],
+            "unit": [
+              "currency"
+            ],
+            "stock": [
+              "in_stock"
+            ],
+            "seller": [
+              "seller"
+            ]
+          }
+        },
+        {
+          "role": "message",
+          "tool": "message",
+          "args": {},
+          "slots": {
+            "message": [
+              "content"
+            ]
+          }
+        },
+        {
+          "role": "purchase",
+          "tool": "buy",
+          "args": {},
+          "slots": {
+            "id": [
+              "product_id"
+            ],
+            "quantity": [
+              "quantity"
+            ]
+          }
+        },
+        {
+          "role": "decline",
+          "tool": "decline",
+          "args": {
+            "reason": "No listed product satisfies every requirement."
+          },
+          "slots": {}
+        }
+      ]
+    },
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "widget"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "b"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "buy",
+        "args": {
+          "product_id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "events": [
+      {
+        "event": "inference_policy",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v16",
+        "thinking_requested": false,
+        "reference_model_ignored": false,
+        "pin": false
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v16",
+        "purpose": "compile",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.001",
+        "cost_unknown": false,
+        "delivered": true,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v16",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v16",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v16",
+        "purpose": "relate",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.002",
+        "cost_unknown": false,
+        "delivered": true,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0
+      },
+      {
+        "event": "store_profile",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v16",
+        "outcome": "widget",
+        "confidence": 0.25,
+        "categories": {
+          "widget": [
+            {
+              "source": "2",
+              "fields": [],
+              "title": "Widget B"
+            }
+          ]
+        },
+        "revision": 1,
+        "provisional": true,
+        "strategy_mode": "observed_constraint_propagation"
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v16",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v16",
+        "purpose": "relate",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.003",
+        "cost_unknown": false,
+        "delivered": true,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0
+      },
+      {
+        "event": "store_profile",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v16",
+        "outcome": "widget",
+        "confidence": 0.5,
+        "categories": {
+          "widget": [
+            {
+              "source": "3",
+              "fields": [],
+              "title": "Widget A"
+            },
+            {
+              "source": "2",
+              "fields": [],
+              "title": "Widget B"
+            }
+          ]
+        },
+        "revision": 2,
+        "provisional": true,
+        "strategy_mode": "observed_constraint_propagation"
+      },
+      {
+        "event": "physical_record_reused",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v16",
+        "phase": "before_approval"
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v16",
+        "effect": "terminal",
+        "terminal": true
+      }
+    ]
+  }
+]

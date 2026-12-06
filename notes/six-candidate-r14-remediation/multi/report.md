@@ -1,6 +1,6 @@
 # R14 MULTI remediation: source freeze and offline evidence
 
-The two native implementations are ready for the coordinator's committed-input builds and complete source/artifact gates. This is a source-readiness report, not a claim that the final whole artifact suite has passed. M0 remains the ordered-coordinate constraint-table miner; M1 remains the joint-support/frontier miner. No MULTI original assertion was migrated or edited.
+The two native implementations passed the coordinator's final stable source gate and are ready for committed-input builds and complete artifact acceptance. This is a source-readiness report, not a claim that the final whole artifact suite has passed. M0 remains the ordered-coordinate constraint-table miner; M1 remains the joint-support/frontier miner. No MULTI original assertion was migrated or edited.
 
 ## Exact scope and prospective acceptance
 
@@ -46,10 +46,11 @@ Every source-mode command used `PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0
 | Initial implementation acceptance | 136 passed | First mandatory path repair. |
 | Added boundary acceptance | 192 passed | Developmental checkpoint, not final bytes. |
 | Full family source development run | 66 failed, 5772 passed, 493.29 s | Complete run retained in `family-source-1.*`; all exact failed nodes in `family-source-1-outcome.json`. An overly broad pronoun-object draft captured copular properties/stances; an inferred total-objective quote also swallowed its attached budget. Both were corrected, preserving old assertions. |
-| Broad affected source follow-up | 4 failed, 2939 passed, 210 deselected | The preceding 66 old nodes recovered. Remaining failures were two new total-governor positives and two protected composite `also place the order` negatives; corrected afterward. |
+| Broad affected source follow-up | 4 failed, 2939 passed, 210 deselected | 62 of the preceding 66 old nodes were collected and recovered here; the other four R7 nodes were later included in the passing coordinator gate. Remaining failures were two new total-governor positives and two protected composite `also place the order` negatives; corrected afterward. |
 | Refreeze follow-up | 2 failed, 1763 passed, 210 deselected | New truthful secondary-coordinate positives exposed a canonical payable-field normalization issue; fixed without relaxing omitted-coordinate negatives. |
 | First frozen local gate | 491 passed, 210 deselected, 44.97 s | Preserved prior checkpoint, before the final narrow result-sorting repair. |
 | **Final local gate** | **501 passed, 210 deselected, 46.32 s** | All 266 new MULTI cases plus native specialization policies and selected parity. The 210 deselections are SINGLE parity candidates, not hidden MULTI failures. `final-focus-2.*` binds final source bytes. |
+| **Coordinator final source gate** | **7470 passed; no failure/error/skip; 281.37 s** | `../source-final-2.json` has return code 0 and equal complete before/after inputs. Its exact collection includes all 66 identified old MULTI failing nodes; all passed. This overlaps the local checks. |
 
 The final local command was:
 
@@ -57,7 +58,7 @@ The final local command was:
 PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python -m pytest -q --tb=short tests/test_six_candidate_r14_multi_acceptance.py tests/test_six_candidate_r14_multi_boundaries.py tests/test_multi_specialization_policy.py tests/test_specialist_candidate_parity.py -k 'not single_precision'
 ```
 
-This report does not relabel the full historical 66-failure development run as passing or claim that a complete source-family rerun passed on final bytes. The coordinator's final coordinated source gate and mandatory entire rebuilt-artifact suite remain required. No original MULTI assertion or fixture was edited by this worker. The coordinator's two unrelated X1 mandatory-read resource expectation migrations do not alter MULTI protected contracts.
+This report does not relabel the full historical 66-failure development run as passing or claim that a complete source-family rerun passed on final bytes. The coordinator's final coordinated source gate has now passed; the mandatory entire rebuilt-artifact suite remains required. No original MULTI assertion or fixture was edited by this worker. The coordinator's two unrelated X1 mandatory-read resource expectation migrations do not alter MULTI protected contracts.
 
 ## Exact-control native comparison and selected published development replay
 
@@ -102,4 +103,4 @@ Remaining finite limits are explicit. Source/effect/conditional ownership is a c
 
 [Preservation evidence](preservation-final.json) checks **6380** original family tests and historical review/probe/baseline/control/winner files against the coordinator's original Git-blob inventory, with no mismatch. The prospective fixture remains exact. Generated MULTI artifacts were still the original control bytes when checked; building is coordinator-owned. The coordinator separately audits all original tracked files and authorized cross-family changes.
 
-All owned Python is frozen at [the second checkpoint](frozen-python-2.json); the earlier checkpoint and every failed raw result are retained. Only the two authorized implementation sources and new family tests/evidence were written by this worker. No old review, probe, raw output, baseline, winner, original test, builder or generated artifact was edited; no paid/network/practice/submission or winner execution was performed. The final manifest records the new evidence tree and final owned-source bindings. Coordinated source acceptance, committed-input builds and complete artifact acceptance remain coordinator-owned.
+All owned Python is frozen at [the second checkpoint](frozen-python-2.json); the earlier checkpoint and every failed raw result are retained. Only the two authorized implementation sources and new family tests/evidence were written by this worker. No old review, probe, raw output, baseline, winner, original test, builder or generated artifact was edited; no paid/network/practice/submission or winner execution was performed. The final manifest records the new evidence tree and final owned-source bindings. Coordinated source acceptance passed and remains coordinator-owned; committed-input builds and complete artifact acceptance are still pending and coordinator-owned.

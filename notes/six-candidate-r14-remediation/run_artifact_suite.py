@@ -7,6 +7,7 @@ fixtures and artifact mode are unchanged. Cache/temp directories are independent
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
+from collections import Counter
 import json
 import os
 from pathlib import Path
@@ -15,6 +16,7 @@ import sys
 import tempfile
 import time
 import xml.etree.ElementTree as ET
+from _pytest.junitxml import bin_xml_escape
 
 
 def main():
@@ -64,9 +66,22 @@ def main():
                   "errors": sum(c.find("error") is not None for c in cases),
                   "skipped": sum(c.find("skipped") is not None for c in cases)}
         assert counts["executed"] == len(nodes), label + " execution coverage drift"
+        expected_cases = []
+        for node in nodes:
+            prefix, bracket, parameters = node.partition("[")
+            parts = prefix.split("::")
+            classname = parts[0][:-3].replace("/", ".")
+            if len(parts) > 2:
+                classname += "." + ".".join(parts[1:-1])
+            expected_cases.append((bin_xml_escape(classname),
+                                   bin_xml_escape(parts[-1] + bracket + parameters)))
+        actual_cases = [(case.get("classname"), case.get("name")) for case in cases]
+        assert len(set(expected_cases)) == len(expected_cases), label + " ambiguous JUnit identity"
+        assert Counter(actual_cases) == Counter(expected_cases), label + " executed node identity drift"
         record = {"index": index, "collection": inventory, "command": command,
                   "returncode": run.returncode, "elapsed_seconds": time.monotonic() - started,
-                  "paths": shard["paths"], "nodes": nodes, "counts": counts}
+                  "paths": shard["paths"], "nodes": nodes, "counts": counts,
+                  "exact_executed_node_identities": True}
         (output / (label + ".json")).write_text(json.dumps(record, indent=2) + "\n")
         print(json.dumps({key: record[key] for key in ("index", "returncode", "elapsed_seconds", "counts")}), flush=True)
         return record
@@ -76,12 +91,13 @@ def main():
     union = [node for row in rows for node in row["nodes"]]
     assert len(union) == len(set(union)) and sorted(union) == sorted(all_nodes)
     report = {"full_collection": full_collect, "full_nodes": all_nodes,
-              "file_disjoint": True, "exact_node_union": True, "shards": rows,
+              "file_disjoint": True, "exact_node_union": True,
+              "exact_executed_node_identities": all(row["exact_executed_node_identities"] for row in rows), "shards": rows,
               "counts": {key: sum(row["counts"][key] for row in rows)
                          for key in ("executed", "failures", "errors", "skipped")}}
     (output / "suite.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({"complete_suite": True, "counts": report["counts"], "report": str(output / "suite.json")}), flush=True)
-    return 0 if all(row["returncode"] == 0 for row in rows) else 1
+    return 0 if all(row["returncode"] == 0 and not any(row["counts"][key] for key in ("failures", "errors", "skipped")) for row in rows) else 1
 
 
 if __name__ == "__main__":

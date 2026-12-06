@@ -1,0 +1,64 @@
+{
+  "status": "all Python candidate freeze after numeric cheapest-rank correction; local finalfocus2 running; no further Python edits planned",
+  "previous_checkpoint": "../frozen-python-2.json",
+  "sources": {
+    "implementations/multi_optimizer/agent.py": {
+      "model_policy_ast_sha256": "1ada900f19ac916df1f5fa5f41cd6fa9c4d63d4c9b677bf429ecb6eb06dd8887",
+      "model_policy_unchanged": true,
+      "native_method_asts": {
+        "CandidateTable.acquisition_priority": "a299b522e5b58ab00fa8ade3c22beb2a90ae0f38908ea63f00a18767c644861f",
+        "CandidateTable.competitive": "18a32cd009e0e00f6cada85dd36fdb33b0833fda6224a3c42789fffae38577b9",
+        "CandidateTable.bounded_baskets": "89e097261b5f7740f876fa1728c813583564f1d3a875df364bdc6d715edbd8eb",
+        "OptimizerEpisode.ordered_proof_priority": "cc01402eab9b0537b1f398fb6cc19d5b32ad5da8fde2c98e07ae5fc440adef81"
+      },
+      "native_methods_unchanged": true,
+      "syntax_valid": true,
+      "source_size_pass": true
+    },
+    "implementations/multi_optimizer/alternate.py": {
+      "model_policy_ast_sha256": "357dea6904d86007c0113307e6a2813a7eff27e0caae4993d384ec166502ed8a",
+      "model_policy_unchanged": true,
+      "native_method_asts": {
+        "FrontierLedger.frontier": "73b59d100a2f76c4c1f5bef9c47cab5e63e47f77b2dcad3b118fa884f800d827",
+        "FrontierLedger.support_domains": "cd9c7179ceef71c6c71ba215cf572fe5e8358a01196ca8837f8eb83e5a911368"
+      },
+      "native_methods_unchanged": true,
+      "syntax_valid": true,
+      "source_size_pass": true
+    }
+  },
+  "files": {
+    "implementations/multi_optimizer/agent.py": {
+      "sha256": "47f79f2925e5bdb621abaf751a940d2e512a697bfc9bae1b72ab4dc96c3b375b",
+      "bytes": 392221
+    },
+    "implementations/multi_optimizer/alternate.py": {
+      "sha256": "8b606d9f21d0449285e2023c8ff3a9c6cdb73c180710f3d3377ba2b8f3ffe8c5",
+      "bytes": 309522
+    },
+    "tests/test_six_candidate_r14_multi_acceptance.py": {
+      "sha256": "23bcc39d978b6563f236ef40fe82486d0ca5f191da27a425a680c6df0276ff70",
+      "bytes": 11128
+    },
+    "tests/test_six_candidate_r14_multi_boundaries.py": {
+      "sha256": "86c1f822d41576963503b315815ac9089b7e657736715775e6b36bedb541beae",
+      "bytes": 13551
+    },
+    "notes/six-candidate-r14-remediation/multi/compare_delivery.py": {
+      "sha256": "9337cd73761bef370e60f15fcc45792dbbf7d2c762e857f5d8b608ccf7db9576",
+      "bytes": 7773
+    },
+    "notes/six-candidate-r14-remediation/multi/replay_review_probe.py": {
+      "sha256": "64c407abdaadf2488deac2abf42aa5eeab097f976297ea386fadb0930124754f",
+      "bytes": 2644
+    },
+    "tests/test_six_candidate_r14_multi_source_debt.py": {
+      "sha256": "07a555fa500957a23fdda0f8d67a9fab66da4008b13bf7d9ae7f202071ce319d",
+      "bytes": 4804
+    },
+    "notes/six-candidate-r14-remediation/multi/late-source-debt/compare.py": {
+      "sha256": "6f68da867de47fe5e4ac112a7089e320e88b3e394a4ad6aa371e5a57e296a465",
+      "bytes": 3658
+    }
+  }
+}

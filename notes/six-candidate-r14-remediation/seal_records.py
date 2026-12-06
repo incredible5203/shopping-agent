@@ -43,13 +43,13 @@ def validate():
     source_folder = (ROOT / checks["source"]["command"][-1]).resolve()
     assert source_folder.is_relative_to(HERE)
     source_suite = json.loads((source_folder / "suite.json").read_text())
-    assert source_suite["file_disjoint"] and source_suite["exact_node_union"]
+    assert source_suite["file_disjoint"] and source_suite["exact_node_union"] and source_suite["exact_executed_node_identities"]
     assert source_suite["counts"]["executed"] >= 3000
     assert all(source_suite["counts"][key] == 0 for key in ("failures", "errors", "skipped"))
     suite_folder = (ROOT / checks["artifact-suite"]["command"][-1]).resolve()
     assert suite_folder.is_relative_to(HERE)
     suite = json.loads((suite_folder / "suite.json").read_text())
-    assert suite["file_disjoint"] and suite["exact_node_union"]
+    assert suite["file_disjoint"] and suite["exact_node_union"] and suite["exact_executed_node_identities"]
     prospective = json.loads((HERE / "preimplementation-acceptance.json").read_text())
     assert suite["counts"]["executed"] >= 15839 + prospective["total_collected_cases"]
     assert all(suite["counts"][key] == 0 for key in ("failures", "errors", "skipped"))

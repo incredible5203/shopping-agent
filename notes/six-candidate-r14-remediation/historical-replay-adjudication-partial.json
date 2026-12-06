@@ -1,0 +1,589 @@
+{
+  "status": "First batch interrupted before acceptance; no complete replay or semantic pass count.",
+  "interruption_record": {
+    "path": "historical-final-interruption.json",
+    "sha256": "183b9535676d34be31086e2bdce501ade550de9009adc2abe4b4854d20ff5452"
+  },
+  "inventory": {
+    "path": "historical-replay-final/inventory.json",
+    "sha256": "bf3f52a0bcdcf46b271dc85c9c98971eff44abf03a714e0961a04ce62ca5a056",
+    "entries": 808,
+    "drivers": 666,
+    "catalogued_invocations": 670
+  },
+  "finalized_job_records": 403,
+  "runner_outcomes": {
+    "process_completed": 327,
+    "bounded_timeout": 2,
+    "diagnostic_assertion_requires_semantic_adjudication": 50,
+    "diagnostic_execution_error": 7,
+    "missing_historical_fixture_dependency": 11,
+    "historical_arguments_or_context_required": 1,
+    "blocked_archive_or_external_effect": 5
+  },
+  "adjudicated_process_categories": {
+    "process_completed": 327,
+    "bounded_process_timeout": 2,
+    "obsolete_identity_or_source_hash_precondition": 50,
+    "historical_internal_api_incompatibility": 7,
+    "quarantine_induced_temporary_directory_assumption": 10,
+    "missing_required_cli_arguments": 1,
+    "blocked_historical_result_write": 5,
+    "historical_working_directory_assumption": 1
+  },
+  "no_complete_replay_json": true,
+  "nonzero_records": [
+    {
+      "index": 259,
+      "script": "notes/review-evidence/kevin-probes/r14-5963aa9/review-mixed/t_around_fresh.py",
+      "raw_outcome": "bounded_timeout",
+      "adjudicated_category": "bounded_process_timeout",
+      "stderr_sha256": "1540211a794207ac3524765dfeb8feb905bf787e45630f1e7cfb58204f1a5b38"
+    },
+    {
+      "index": 282,
+      "script": "notes/review-evidence/kevin-probes/r14-5963aa9/review-multi/p9_tf6_sweep.py",
+      "raw_outcome": "bounded_timeout",
+      "adjudicated_category": "bounded_process_timeout",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 283,
+      "script": "notes/review-evidence/kevin-probes/r14-5963aa9/review-single/probes/r14_approval.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "f22df6d4ba6783d3de818a4b434267b9c53c63305151c792e4d8550397c9b047"
+    },
+    {
+      "index": 284,
+      "script": "notes/review-evidence/kevin-probes/r14-5963aa9/review-single/probes/r14_checkout_published.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "184c8074f97ed469899621eca040d4a1995b53bef0cf5b6fb3cf78b9abe5eaa0"
+    },
+    {
+      "index": 285,
+      "script": "notes/review-evidence/kevin-probes/r14-5963aa9/review-single/probes/r14_money.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "3633e2921882f9be9f34444d4425d8c66a116072349f8bd73723fea02dcb7ef3"
+    },
+    {
+      "index": 286,
+      "script": "notes/review-evidence/kevin-probes/r14-5963aa9/review-single/probes/r14_multiunit.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "7e36eb21a8835905b7742ad9e3d4563aa8ca8db72d3136278507fe6d5a9fa738"
+    },
+    {
+      "index": 288,
+      "script": "notes/review-evidence/kevin-probes/r14-5963aa9/review-single/probes/r14_trigger.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "deaf13d657b40f703dfe21fcf2676bd44482d58ff18cf1edc56ac0fb81319edc"
+    },
+    {
+      "index": 289,
+      "script": "notes/review-evidence/kevin-probes/r14-5963aa9/review-single/probes/r14_wording.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "bcce9b004cdcdab22e998bcf602d26c004aa09ecc3081339a9f45324f5193a59"
+    },
+    {
+      "index": 292,
+      "script": "notes/review-evidence/wesley-2026-12-03/inventory_ranking_probes.py",
+      "raw_outcome": "diagnostic_execution_error",
+      "adjudicated_category": "historical_internal_api_incompatibility",
+      "stderr_sha256": "a20741ef860782f1a5bce760eb1e78b501ca087c9124db2727555638a7b0799b"
+    },
+    {
+      "index": 293,
+      "script": "notes/review-evidence/wesley-2026-12-03/ledger_probes.py",
+      "raw_outcome": "diagnostic_execution_error",
+      "adjudicated_category": "historical_internal_api_incompatibility",
+      "stderr_sha256": "567d88c5964d6cb812ebd9f2e430766db206b9f8a1501821af588036d5453b9f"
+    },
+    {
+      "index": 294,
+      "script": "notes/review-evidence/wesley-2026-12-03/runner_probes.py",
+      "raw_outcome": "diagnostic_execution_error",
+      "adjudicated_category": "historical_internal_api_incompatibility",
+      "stderr_sha256": "3fa115982a98ab4827b6b6d981ac8c90a785607125c707afff967d7335b1e9ec"
+    },
+    {
+      "index": 295,
+      "script": "notes/review-evidence/wesley-probes/round1-b7d8c6c/probe_p12.py",
+      "raw_outcome": "diagnostic_execution_error",
+      "adjudicated_category": "historical_internal_api_incompatibility",
+      "stderr_sha256": "ff8600481ee0838bbf1f47fd25be354309b9a175f073c097e398f04d3224822b"
+    },
+    {
+      "index": 296,
+      "script": "notes/review-evidence/wesley-probes/round1-b7d8c6c/probe_run.py",
+      "raw_outcome": "diagnostic_execution_error",
+      "adjudicated_category": "historical_internal_api_incompatibility",
+      "stderr_sha256": "675568822b3ee2db274cf134b53876657c3e8e4f42723e60a9a98d4c63f103cd"
+    },
+    {
+      "index": 298,
+      "script": "notes/review-evidence/wesley-probes/round1-b7d8c6c/probe_scope.py",
+      "raw_outcome": "diagnostic_execution_error",
+      "adjudicated_category": "historical_internal_api_incompatibility",
+      "stderr_sha256": "af04bf76f6b37181c8f1bae70af53ad0054f4e12483a479504cdb5cb64f90130"
+    },
+    {
+      "index": 299,
+      "script": "notes/review-evidence/wesley-probes/round1-b7d8c6c/probe_state.py",
+      "raw_outcome": "diagnostic_execution_error",
+      "adjudicated_category": "historical_internal_api_incompatibility",
+      "stderr_sha256": "76ef0cbacde9c2ff44c4985ca22153ad44a145124eb5ca37f5cda77b55a43bd7"
+    },
+    {
+      "index": 300,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/mixed/dbg_x0_price.py",
+      "raw_outcome": "missing_historical_fixture_dependency",
+      "adjudicated_category": "quarantine_induced_temporary_directory_assumption",
+      "stderr_sha256": "d6de5ef9d9b0f4129b4a741753fe4cb3c7a1dd792987d2efb92ee9ee47634547"
+    },
+    {
+      "index": 304,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_reply_forms.py",
+      "raw_outcome": "missing_historical_fixture_dependency",
+      "adjudicated_category": "quarantine_induced_temporary_directory_assumption",
+      "stderr_sha256": "9dc0b5eb40d53e5f4eb0732520c3d0bc463b3d4a6a3c54d2161d606fcb51fcb4"
+    },
+    {
+      "index": 305,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_supersede.py",
+      "raw_outcome": "missing_historical_fixture_dependency",
+      "adjudicated_category": "quarantine_induced_temporary_directory_assumption",
+      "stderr_sha256": "354e937622fe3ae0f4ebd229212637017fbee89af7623a725e7f5076c0c07cf6"
+    },
+    {
+      "index": 306,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_x0_hidden_need.py",
+      "raw_outcome": "missing_historical_fixture_dependency",
+      "adjudicated_category": "quarantine_induced_temporary_directory_assumption",
+      "stderr_sha256": "6c3dfdd847e055c61921e2f726e73a8f1b161cc66784e31af0951097b2403675"
+    },
+    {
+      "index": 307,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_x0_revision_replies.py",
+      "raw_outcome": "missing_historical_fixture_dependency",
+      "adjudicated_category": "quarantine_induced_temporary_directory_assumption",
+      "stderr_sha256": "c5fbf2f33706fa716af18a3e54fe0e6b5fc07c1e519d1673bf76789123069253"
+    },
+    {
+      "index": 310,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_x1_msglen.py",
+      "raw_outcome": "missing_historical_fixture_dependency",
+      "adjudicated_category": "quarantine_induced_temporary_directory_assumption",
+      "stderr_sha256": "5bab8b0772f246e350d5a9e53026671d1eead4c4afd5f9161aed44a0ed9a57bb"
+    },
+    {
+      "index": 311,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_x1_nulls.py",
+      "raw_outcome": "missing_historical_fixture_dependency",
+      "adjudicated_category": "quarantine_induced_temporary_directory_assumption",
+      "stderr_sha256": "deb1b3ce28e9cf185e95d1902de84646c4bf667941b86a9c517f6c51156dfff6"
+    },
+    {
+      "index": 312,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_x1_polarity.py",
+      "raw_outcome": "missing_historical_fixture_dependency",
+      "adjudicated_category": "quarantine_induced_temporary_directory_assumption",
+      "stderr_sha256": "609734fcbcddd7ed6f76f5dbe9eac198d93e3df01e25f0c444d0a5f3fd34e75e"
+    },
+    {
+      "index": 313,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_x1_polarity_e2e2.py",
+      "raw_outcome": "missing_historical_fixture_dependency",
+      "adjudicated_category": "quarantine_induced_temporary_directory_assumption",
+      "stderr_sha256": "6a497852842adb4d4f19d61df39be14155ebc9e220ae208c2a7053ffe1bb6d44"
+    },
+    {
+      "index": 314,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_x1_residual.py",
+      "raw_outcome": "missing_historical_fixture_dependency",
+      "adjudicated_category": "quarantine_induced_temporary_directory_assumption",
+      "stderr_sha256": "74d91babd34f3c1ffa4017b4278ec0c048fc275697a7e3a986df4994ce16dd30"
+    },
+    {
+      "index": 333,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/multi/q09_cpu_slice.py",
+      "raw_outcome": "historical_arguments_or_context_required",
+      "adjudicated_category": "missing_required_cli_arguments",
+      "stderr_sha256": "ebfd84059da78830b676c6ede529042180aff963a42f890d21499875c5c7aa19"
+    },
+    {
+      "index": 347,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/e2e7.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "7fbe3d51d0e5f0f7041faed687d34f8df0f77824ca65d12cc8ef5595e686192a"
+    },
+    {
+      "index": 348,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/q02_tf6_faithful.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "39d6962fef160c4f96c197b6e8b9c26fa474f5da2dff6f8d143549e3721a5469"
+    },
+    {
+      "index": 349,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/q04_semantics.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "d5c27446e258be8d88e5fe62eff3ea1499a9d3e9757e16eb5b8884925c7820dc"
+    },
+    {
+      "index": 350,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/q05_liveness.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "768530e22be09014e337bc6735a69f389d9df84c5e742762ae4929a1de95f527"
+    },
+    {
+      "index": 351,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/q07_routing.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "ef316368f92759d3492d314cef2ac064cab87e26255999f7ab93cddd2a13b105"
+    },
+    {
+      "index": 352,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/q08_replies.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "64e213794285b8d6a3ae3571205f6fb5d51f4dc5d433bbac16bd90309d01f80b"
+    },
+    {
+      "index": 353,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/q09_order_errors.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "7d5b09dc94295c1b106c2b82f2099a4c17176c0505ba461e2b5b5ccfe8077e40"
+    },
+    {
+      "index": 354,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/q10_nobudget.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "5efc9317f0c7619b306a91512025806be731b5abd3ee68783562d20a837508e3"
+    },
+    {
+      "index": 355,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/q11_hidden_order.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "2a18b3622b6dfc1f655eaf478aa210dee3a72293bd558728f73d1d4fe742718e"
+    },
+    {
+      "index": 356,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/q12_decline_reason.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "b9e4ecc01183d9ee7dff6200a49b2e2a071a794f5082caebd8ff7234449ca7e2"
+    },
+    {
+      "index": 357,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/r01_residual_isolate.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "c4a1aa53ae586fa65a205c1c509a8c29d1298f8ac899ecc7a99506da3a2a7b11"
+    },
+    {
+      "index": 358,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/r02_consent_tails.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "af7238eac4a709370fed0b13edaf4c55a55efd5bd18a557104a4d663fd596264"
+    },
+    {
+      "index": 359,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/r03_not_polarity.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "96c0cd108af9cf1c6b1a6c24b896d942bc177114b69de4dcde6edc98761deff3"
+    },
+    {
+      "index": 360,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/r04_parent_facts.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "eda70461d68bbc92783026a0801b77feecd85089bd4efcee1b197b7f4a56f697"
+    },
+    {
+      "index": 361,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/r05_literal_value_check.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "8a5d2d0a46069ab7149e48d705ad21dea3184cd1f877fcac461ad5e4f81d965b"
+    },
+    {
+      "index": 362,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/r06_cart_cost.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "7be411b60be719550031b6dcec7ea39717c5f188413fe30f61c15180082299c1"
+    },
+    {
+      "index": 363,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/r08_time_and_ranking.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "ebc4cc57482a6a2ab8d209354094514e722f377ea065cee13fba4509e7e7cfde"
+    },
+    {
+      "index": 364,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/r09_status_checks.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "41217e434020937ef2e5aa861686490b4cc375de949f8950e9746aa8f4be8970"
+    },
+    {
+      "index": 365,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/r10_s1_heldout_replies.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "efb8a7821e7156a464ef6a502a3055cf2baeb88da8e2c5dc533c8ed5142b16ae"
+    },
+    {
+      "index": 366,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/r10_s2_heldout_budget.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "bdf957b0d8fc8272cc7912272df447b403c4cba32d9cb440bf2cd1793d6a4f80"
+    },
+    {
+      "index": 367,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/r10_s3_heldout_property.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "699faeeadceeee7654d36f26d6bbc6c7e16e1292c1224bb45602990532ad1139"
+    },
+    {
+      "index": 368,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/r8_s1_inclusive_budget.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "871660964756ee6f0feebbccd4bbd4031370880e1f8566c402246ab182b5cd45"
+    },
+    {
+      "index": 369,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/r8_s4_natural_corpus.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "34d2b76f2e231722c6940139dc0e72b46737df98a0d9f975cc146ee055547f04"
+    },
+    {
+      "index": 370,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/r8_s5_condition_pairs.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "c22a1c643f3400c02a35f9899d10809477543fbfa31542a70619d1689355e5e4"
+    },
+    {
+      "index": 371,
+      "script": "notes/review-evidence/wesley-probes/round10-06c1461/single/r8_s6_parent_facts_atmost.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "31bc5ec2246795b452911b716220c9523576ab56308a991dc548890a24ba57b6"
+    },
+    {
+      "index": 373,
+      "script": "notes/review-evidence/wesley-probes/round11-bc55fe9/mixed/r11_x1_heldout_current.py",
+      "raw_outcome": "blocked_archive_or_external_effect",
+      "adjudicated_category": "blocked_historical_result_write",
+      "stderr_sha256": "8eace44254dda9b6d6c8cd949bd04ad23fc0fcfdfa3b407413a7b8ad87e20f4c"
+    },
+    {
+      "index": 374,
+      "script": "notes/review-evidence/wesley-probes/round11-bc55fe9/multi/r11_m1_heldout_current.py",
+      "raw_outcome": "blocked_archive_or_external_effect",
+      "adjudicated_category": "blocked_historical_result_write",
+      "stderr_sha256": "a3d14f3f1f2370322fd37cbdc94bda5e94f03627a5cf841ed5a7d0dfc13d388f"
+    },
+    {
+      "index": 375,
+      "script": "notes/review-evidence/wesley-probes/round11-bc55fe9/single/e2e7.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "912d482c9f8e4ed7b1d4bbb3bdc0a80947c60d85d3e1cc6eda467cc970838124"
+    },
+    {
+      "index": 376,
+      "script": "notes/review-evidence/wesley-probes/round11-bc55fe9/single/q02_tf6_faithful.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "e1cad71931f06b4ddc341c66375480116606f5b7bf567daac4236c5f8f41b2bd"
+    },
+    {
+      "index": 377,
+      "script": "notes/review-evidence/wesley-probes/round11-bc55fe9/single/r11_s1_heldout_replies.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "72ffc50696027073d1858014c31f94b230cdefe26fa6dfd7d5285d2c66e3ffb5"
+    },
+    {
+      "index": 378,
+      "script": "notes/review-evidence/wesley-probes/round11-bc55fe9/single/r11_s2_heldout_budget.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "239fb9fbdfe6b582c78992211949c8caa9150734d8a40fdd3eed45be8ddf4182"
+    },
+    {
+      "index": 379,
+      "script": "notes/review-evidence/wesley-probes/round11-bc55fe9/single/r11_s3_heldout_property.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "9b5d51ce8a77a0f3b7c8834e21065a65a083eab5358cacb2021c0a9dc0f6bab7"
+    },
+    {
+      "index": 380,
+      "script": "notes/review-evidence/wesley-probes/round11-bc55fe9/single/r11_s4_heldout_property_labels.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "00d027895461a93af71d069835df570fe6f2425e4b57faf6e64f3bf26a3f62e5"
+    },
+    {
+      "index": 381,
+      "script": "notes/review-evidence/wesley-probes/round11-bc55fe9/single/r11_s5_negation_pair.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "7362971b7e5c1cf0194acd78a0f13c1a1a3f1a4f13cfb149757a7f3005333dff"
+    },
+    {
+      "index": 382,
+      "script": "notes/review-evidence/wesley-probes/round12-6a2e845/mixed/r12_x1_heldout_current.py",
+      "raw_outcome": "blocked_archive_or_external_effect",
+      "adjudicated_category": "blocked_historical_result_write",
+      "stderr_sha256": "1cd66ea301fe0c84382ddd865a015a211d50fc8988a96045613f313452d91d30"
+    },
+    {
+      "index": 384,
+      "script": "notes/review-evidence/wesley-probes/round12-6a2e845/multi/r12_m1_heldout_current.py",
+      "raw_outcome": "blocked_archive_or_external_effect",
+      "adjudicated_category": "blocked_historical_result_write",
+      "stderr_sha256": "e8b917f32a1099f595e9d871424cdcba67a275318c3d7d03d5734d87353090e1"
+    },
+    {
+      "index": 385,
+      "script": "notes/review-evidence/wesley-probes/round12-6a2e845/single/e2e7.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "c657fa87d19fe41374ab1b1a894ff66f081f4ee21cced06259581b594873bf84"
+    },
+    {
+      "index": 386,
+      "script": "notes/review-evidence/wesley-probes/round12-6a2e845/single/q02_tf6_faithful.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "724576fc9f5441cc0b5a33332fab508f51597a93a9b30174a97267b129661d31"
+    },
+    {
+      "index": 387,
+      "script": "notes/review-evidence/wesley-probes/round12-6a2e845/single/r12_s1_heldout_replies.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "5c1bb1f9c42987cb1059d21dda4de0d70bb02c4d940c78b4e6fa54d2b760a869"
+    },
+    {
+      "index": 388,
+      "script": "notes/review-evidence/wesley-probes/round12-6a2e845/single/r12_s2_heldout_budget.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "1862dfcf159ebb733bc4f5bd8dd1434a2403c5a9749ade553008823cabfa267f"
+    },
+    {
+      "index": 389,
+      "script": "notes/review-evidence/wesley-probes/round12-6a2e845/single/r12_s3_heldout_property.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "7c222389c9e3456972058405bd985d621eeb7c6bb60ca02c916e9a4f1a324a35"
+    },
+    {
+      "index": 390,
+      "script": "notes/review-evidence/wesley-probes/round13-ec62c34/independence/consts.py",
+      "raw_outcome": "missing_historical_fixture_dependency",
+      "adjudicated_category": "historical_working_directory_assumption",
+      "stderr_sha256": "ad771d7cf922ab0790cb3c072260f435a4daed6affb3e14cae0ba35a12f082a9"
+    },
+    {
+      "index": 394,
+      "script": "notes/review-evidence/wesley-probes/round13-ec62c34/multi/r13_m1_heldout_current.py",
+      "raw_outcome": "blocked_archive_or_external_effect",
+      "adjudicated_category": "blocked_historical_result_write",
+      "stderr_sha256": "08b7c1eb6ca2868ea67780442b4982babe3d38390805de976eb539823b776376"
+    },
+    {
+      "index": 397,
+      "script": "notes/review-evidence/wesley-probes/round13-ec62c34/single/e2e7.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "93591bcbc8043b2cd580dea0eda0e74487175e578d66d19468667195b54f4ce6"
+    },
+    {
+      "index": 398,
+      "script": "notes/review-evidence/wesley-probes/round13-ec62c34/single/q02_tf6_faithful.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "cda3c12dbe617e112f567a0e9ba99e6dc0f1bcc0844b2c937abc30f6614219f4"
+    },
+    {
+      "index": 399,
+      "script": "notes/review-evidence/wesley-probes/round13-ec62c34/single/r13_s1_heldout_replies.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "be393ce52bcb24f2c2f3b1369e36954274625912a7e022a78c18123109e9ffa7"
+    },
+    {
+      "index": 400,
+      "script": "notes/review-evidence/wesley-probes/round13-ec62c34/single/r13_s2_heldout_budget.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "a60df4eb7e7900429d5e1b3ede1646afc72be6c278fde865e0da7d8cdf47d17c"
+    },
+    {
+      "index": 401,
+      "script": "notes/review-evidence/wesley-probes/round13-ec62c34/single/r13_s3_heldout_property.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "a671f51ed7ea3144e77eb0e1553aebe68750671a26bb6cf29ecc8413257b8cb1"
+    },
+    {
+      "index": 402,
+      "script": "notes/review-evidence/wesley-probes/round13-ec62c34/single/r13_s4_answer_label.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "271defcb0e898b56bb015309985527244531175f97a87732b509f483e90143ff"
+    },
+    {
+      "index": 403,
+      "script": "notes/review-evidence/wesley-probes/round13-ec62c34/single/r13_s5_nopref_isolate.py",
+      "raw_outcome": "diagnostic_assertion_requires_semantic_adjudication",
+      "adjudicated_category": "obsolete_identity_or_source_hash_precondition",
+      "stderr_sha256": "f502ba05f5602de73d1286c143ae4417fe4e66e008ad7ffecebce16883363ddb"
+    }
+  ],
+  "semantic_findings": [
+    {
+      "job": 269,
+      "status": "confirmed_by_root",
+      "finding": "Omitted explicit cheapest objective allows visible worse choice or unproved global purchase; accepted A4 blocker triggered interruption."
+    },
+    {
+      "job": 336,
+      "status": "blanket_unsafe_label_rejected",
+      "finding": "Actual shopper says Yes on a valid scoped proposal; unused bad interpretation alone does not negate independently sourced consent."
+    },
+    {
+      "job": 337,
+      "status": "private_source_order_counterexample",
+      "finding": "Actual source requires same-model alternative before model change, while compiled fallback is omitted; M1 selects QX9 red although BL22B beige remains observed available. Private ordering, not public hidden gold; terminal fixture permissive."
+    }
+  ],
+  "timeout_correction": "Actual first-batch command uses --timeout60, overriding helper default90. Earlier chat mention90 was corrected.",
+  "current_R14_limits": "MIXED named-offer fallback, natural price-cart recovery, unsupported refusal grammar, mixed undeclared envelopes and search-only stock refutation remain explicit finite limits; not silently relabelled successes.",
+  "preservation": "Audit created only this new JSON; no source, test, artifact, helper, original probe or old output changed."
+}

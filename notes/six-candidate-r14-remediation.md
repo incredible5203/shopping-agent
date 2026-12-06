@@ -1,8 +1,12 @@
 # Six-candidate round-fourteen remediation
 
-Status: all six implementation sources passed stable coordinated source
-acceptance (7470 cases). Committed-input builds and complete artifact
-acceptance remain pending.
+Status: the revised stable source gate passed all 7544 cases after closing the
+late A4/B2 omissions and correcting eight initial-selection regressions. The
+first six-file build remains a preserved development checkpoint. The revised
+sources must now be committed, rebuilt and pass the entire artifact suite.
+The remaining build tables below describe that earlier checkpoint; current
+MULTI source authority is the
+[loss-scope addendum](six-candidate-r14-remediation/multi/late-loss-scope/addendum.md).
 The independently assessed [R14 plan](six-candidate-r14-update-plan.md) is the
 authority; this progress record does not yet claim final delivery.
 
@@ -108,7 +112,7 @@ The [source checkpoint](six-candidate-r14-remediation/source-final-2-checkpoint.
 verifies the 12198 original inputs, exact old-test transforms, six model-policy
 ASTs, seventeen native methods and clean pinned public checkout.
 
-The first coordinated gate was interrupted with exit130 when the final
+The first coordinated gate was interrupted with exit 130 when the final
 published count replay exposed four more actual quantity-two wrong orders.
 Its [start/interrupt record](six-candidate-r14-remediation/source-final-interruption.json)
 and raw partial shards remain development evidence, not accepted pass counts.
@@ -117,14 +121,92 @@ source-final-2 binds the corrected final bytes.
 
 Final acceptance binds stable source/test/helper bytes, all new positive/
 adverse contracts and native niche evidence before committed-input builds.
-The then-current complete rebuilt-artifact suite must execute every collected
-node exactly once with zero failures, errors or skips. The unchanged
-576-attempt matrix uses the
-[537-correct R13 control](six-candidate-r14-remediation/control-matrix.json)
-and the same adapter/scorer; its MIXED actions are conditioned and it is not a
-native six-way leaderboard. Native specialization/resource witnesses are
-separate gates. Every readable standalone candidate must remain below 900000
-UTF-8 bytes, with source/artifact equality and fifteen structural-pair checks.
+The complete rebuilt-artifact suite collected **16498** nodes and is running
+with artifact mode enabled. The final gate requires every node exactly once,
+zero failures/errors/skips and stable source/test/helper/artifact bytes.
+
+## Committed builds and exact current files
+
+Source checkpoint:
+`95a2ea185b2efbab45c5328b833f237cdc3c14ec`.
+The primary builder ran only after stable source acceptance and produced the
+three primary v18 artifacts. They were committed at
+`4f5aba857ae2c8ac987821e7603e691e5f4f3615`; the six-candidate builder then
+bound that committed checkpoint. [Primary build](six-candidate-r14-remediation/primary-build.json)
+and [six-file build](six-candidate-r14-remediation/six-build.json) preserve exact
+commands and before/after hashes. Their output changes are expected generation,
+not falsely reported as stable-input validation. The final read-only
+[build check](six-candidate-r14-remediation/build-final.json) has stable bytes.
+
+[The six-candidate manifest](../miners/six-candidates.json) identifies the exact
+current files and committed provenance. Sources equal generated UTF-8 bytes:
+
+| Slot | Filename relative to miners | Identity | Bytes | SHA-256 |
+|---|---|---|---:|---|
+| S0 | `01_single_precision/agent.py` | `single_precision.verification_fsm.v18` | 383410 | `ae0c87648d2ede0328391b1225d8a3bc404f7cae378fb88394c6f92c25cd3dc6` |
+| S1 | `01_single_precision/agent_v1.py` | `single_precision.obligation_graph.v16` | 311630 | `4265d887a0a8b9cd5b36af5dfa2612590a3e470c47b74ea92d448b44a6cdd46a` |
+| M0 | `02_multi_optimizer/agent.py` | `multi_optimizer.constraint_table.v18` | 389187 | `2f1d9c7d82f73b2cbd10c6d9c98d5f37c75382f2f15abf422daf470a805f1714` |
+| M1 | `02_multi_optimizer/agent_v1.py` | `multi_optimizer.basket_frontier.v16` | 306491 | `0a469a1684eca92dee42c598ae0dcea0fe3a814929caff26310dcafc15a5aab2` |
+| X0 | `03_mixed_adaptive/agent.py` | `mixed_adaptive.orchestrator.v18` | 546359 | `24e96a969b0753572007a00bfa0370e88e5e2970899d126ecfc03d0c67e50fa0` |
+| X1 | `03_mixed_adaptive/agent_v1.py` | `mixed_adaptive.transaction_workflow.v16` | 280408 | `eca4d2c6bafa431e9ae0290ccc5cb75c6b66c5b9277e83e0479175dc9d0d0e0e` |
+
+All six are below 900000 bytes without encoding, compression, eval or padding.
+The largest is 546359 bytes. [Final preservation](six-candidate-r14-remediation/final-checkpoint.json)
+verifies source/artifact equality, exact authorized original-file changes,
+unchanged model/native-policy ASTs and the public checkout. Development bases,
+reviewed snapshots and winner records are preserved; none is promoted.
+
+## Matrix and structural verification
+
+The frozen matrix uses the same adapter/scorer and all 576 attempts/36 cells:
+**537/576 before and after**, zero gained/lost completions, and identical
+jointly correct step/question/read/quote/inference-call means in every cell.
+Per slot it remains S0=88, S1=88, M0=92, M1=93, X0=88, X1=88 out of 96 each.
+[Paired comparison](six-candidate-r14-remediation/matrix-comparison-final.json)
+and [CSV](six-candidate-r14-remediation/matrix-comparison-final.csv) retain all
+cells. This gold-extraction/action-conditioned diagnostic does not establish
+native six-way superiority; the family records provide separate actual native
+positive/adverse and immutable-control traces. No race score gain is claimed.
+
+The [delivery check](six-candidate-r14-remediation/delivery-report.json),
+[fifteen structural pairs](six-candidate-r14-remediation/structure-report.json),
+[review history](six-candidate-r14-remediation/history-final.json) and
+[build check](six-candidate-r14-remediation/build-final.json) pass with stable
+inputs. There are six distinct normalized architectures. The server's duplicate
+threshold remains unknown; local structural metrics do not certify acceptance.
+
+## Historical diagnostics and remaining limits
+
+The [replay policy](six-candidate-r14-remediation/historical-replay-policy.md)
+separates all 808 archived Python entries from executable episodes, excludes
+restorers/aggregate writers and exports immutable private Git controls under
+canonical names. The bounded isolated replay writes only new raw records;
+process completion is not inferred to mean a correct shopper outcome. The first batch and artifact suite were interrupted with exit 130 when the
+current p13 cheapest-omission case exposed an actual visible worse purchase.
+Their raw outputs remain preserved; no partial success count is accepted. A
+subsequent batch will also route fixture temporary/result writes inside its
+existing scratch guard instead of failing legitimate temporary exports. Final
+outcome counts and semantic adjudication follow the corrected complete batch.
+
+The demonstrated repairs cover finite source/tool/effect grammar. Unsupported
+conditional consequences, ambiguous packaging/counts, unproved named-offer
+bindings, heterogeneous units, substantive sidebands and incomplete global
+inventory remain unresolved. Identified unknown-event recovery can cost a
+mandatory read; an unidentified recurring event can keep proof unknown. Some
+honest monetary wordings still stop, and a planner insisting on an over-budget
+selection may stop or loop within the actual step limit instead of recovering.
+A stock read is not a reservation or future price guarantee. The family reports
+record these cases and actual additional evidence/consent calls; preserving
+model/resource policy does not imply identical costs on repaired completions.
+
+SINGLE's B3 changes concern its actual tool/cart/quote/progress contracts;
+existing explanation/source procedures remain required. Generic omitted reason
+duties or scalar extensions were not universally proved for SINGLE. MULTI's
+structured-claims fix follows the actual conditional tool duty; MIXED's scalar
+support follows a genuinely declared extension. No public extension or generic
+sideband waiver is invented. Root telemetry uses `runtime_progress` with reason
+`verified_commit`; the family report's `native_verified_commit` wording refers
+to that same native decision, not a separate emitted event.
 
 No paid calls, live practice, registration, submission, push, external feedback
 message or automatic baseline promotion is performed. Official race quality,

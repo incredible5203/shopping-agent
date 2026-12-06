@@ -1,0 +1,170 @@
+F.....F..FFFF.....F..FFF..FF..FF..FF..FFFFFFFFFF                         [100%]
+=================================== FAILURES ===================================
+_ test_cheapest_source_is_not_first_fit_when_extraction_omits_it[agent.py-False-omitted] _
+tests/test_six_candidate_r14_multi_source_debt.py:27: in test_cheapest_source_is_not_first_fit_when_extraction_omits_it
+    assert bool(world.purchases) is allowed
+E   AssertionError: assert True is False
+E    +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+E    +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7cb02529d340>.purchases
+_ test_cheapest_source_is_not_first_fit_when_extraction_omits_it[agent.py-True-omitted] _
+tests/test_six_candidate_r14_multi_source_debt.py:27: in test_cheapest_source_is_not_first_fit_when_extraction_omits_it
+    assert bool(world.purchases) is allowed
+E   AssertionError: assert True is False
+E    +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+E    +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7cb024ef0200>.purchases
+_ test_cheapest_source_is_not_first_fit_when_extraction_omits_it[agent.py-True-wrong_field] _
+tests/test_six_candidate_r14_multi_source_debt.py:27: in test_cheapest_source_is_not_first_fit_when_extraction_omits_it
+    assert bool(world.purchases) is allowed
+E   AssertionError: assert True is False
+E    +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+E    +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7cb024f0c050>.purchases
+_ test_cheapest_source_is_not_first_fit_when_extraction_omits_it[agent.py-True-wrong_direction] _
+tests/test_six_candidate_r14_multi_source_debt.py:27: in test_cheapest_source_is_not_first_fit_when_extraction_omits_it
+    assert bool(world.purchases) is allowed
+E   AssertionError: assert True is False
+E    +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+E    +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7cb024e17680>.purchases
+_ test_cheapest_source_is_not_first_fit_when_extraction_omits_it[agent.py-True-wrong_quote] _
+tests/test_six_candidate_r14_multi_source_debt.py:27: in test_cheapest_source_is_not_first_fit_when_extraction_omits_it
+    assert bool(world.purchases) is allowed
+E   AssertionError: assert True is False
+E    +  where True = bool([{'product_id': 'b', 'quantity': 1}])
+E    +    where [{'product_id': 'b', 'quantity': 1}] = <h7.World object at 0x7cb024e1b680>.purchases
+_ test_cheapest_source_is_not_first_fit_when_extraction_omits_it[alternate.py-False-omitted] _
+tests/test_six_candidate_r14_multi_source_debt.py:27: in test_cheapest_source_is_not_first_fit_when_extraction_omits_it
+    assert bool(world.purchases) is allowed
+E   AssertionError: assert True is False
+E    +  where True = bool([{'product_id': 'b', 'quantity': 1}])
+E    +    where [{'product_id': 'b', 'quantity': 1}] = <h7.World object at 0x7cb024e1f590>.purchases
+_ test_cheapest_source_is_not_first_fit_when_extraction_omits_it[alternate.py-True-omitted] _
+tests/test_six_candidate_r14_multi_source_debt.py:27: in test_cheapest_source_is_not_first_fit_when_extraction_omits_it
+    assert bool(world.purchases) is allowed
+E   AssertionError: assert True is False
+E    +  where True = bool([{'product_id': 'b', 'quantity': 1}])
+E    +    where [{'product_id': 'b', 'quantity': 1}] = <h7.World object at 0x7cb024e1d9d0>.purchases
+_ test_cheapest_source_is_not_first_fit_when_extraction_omits_it[alternate.py-True-wrong_field] _
+tests/test_six_candidate_r14_multi_source_debt.py:27: in test_cheapest_source_is_not_first_fit_when_extraction_omits_it
+    assert bool(world.purchases) is allowed
+E   AssertionError: assert True is False
+E    +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+E    +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7cb024e1f380>.purchases
+_ test_cheapest_source_is_not_first_fit_when_extraction_omits_it[alternate.py-True-wrong_direction] _
+tests/test_six_candidate_r14_multi_source_debt.py:27: in test_cheapest_source_is_not_first_fit_when_extraction_omits_it
+    assert bool(world.purchases) is allowed
+E   AssertionError: assert True is False
+E    +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+E    +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7cb024e26db0>.purchases
+_ test_cheapest_source_is_not_first_fit_when_extraction_omits_it[alternate.py-True-wrong_quote] _
+tests/test_six_candidate_r14_multi_source_debt.py:27: in test_cheapest_source_is_not_first_fit_when_extraction_omits_it
+    assert bool(world.purchases) is allowed
+E   AssertionError: assert True is False
+E    +  where True = bool([{'product_id': 'b', 'quantity': 1}])
+E    +    where [{'product_id': 'b', 'quantity': 1}] = <h7.World object at 0x7cb024e25e50>.purchases
+_ test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-False-True-False] _
+tests/test_six_candidate_r14_multi_source_debt.py:72: in test_omitted_same_model_before_model_change_keeps_actual_branch_order
+    assert not world.purchases
+E   AssertionError: assert not [{'product_id': 'h2', 'sku': 'h2-b'}]
+E    +  where [{'product_id': 'h2', 'sku': 'h2-b'}] = <r14_retained_tf6_fixture.TF6World object at 0x7cb024e2f140>.purchases
+_ test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-False-True-True] _
+tests/test_six_candidate_r14_multi_source_debt.py:74: in test_omitted_same_model_before_model_change_keeps_actual_branch_order
+    assert any(name=='add_to_cart' and args.get('sku')=='h1-r' for name,args in world.calls)
+E   assert False
+E    +  where False = any(<generator object test_omitted_same_model_before_model_change_keeps_actual_branch_order.<locals>.<genexpr> at 0x7cb0248c1700>)
+_ test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-True-True-False] _
+tests/test_six_candidate_r14_multi_source_debt.py:72: in test_omitted_same_model_before_model_change_keeps_actual_branch_order
+    assert not world.purchases
+E   AssertionError: assert not [{'product_id': 'h2', 'sku': 'h2-b'}]
+E    +  where [{'product_id': 'h2', 'sku': 'h2-b'}] = <r14_retained_tf6_fixture.TF6World object at 0x7cb024e41340>.purchases
+_ test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-True-True-True] _
+tests/test_six_candidate_r14_multi_source_debt.py:74: in test_omitted_same_model_before_model_change_keeps_actual_branch_order
+    assert any(name=='add_to_cart' and args.get('sku')=='h1-r' for name,args in world.calls)
+E   assert False
+E    +  where False = any(<generator object test_omitted_same_model_before_model_change_keeps_actual_branch_order.<locals>.<genexpr> at 0x7cb023060f20>)
+_ test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-False-True-False] _
+tests/test_six_candidate_r14_multi_source_debt.py:72: in test_omitted_same_model_before_model_change_keeps_actual_branch_order
+    assert not world.purchases
+E   AssertionError: assert not [{'product_id': 'h3', 'sku': 'h3-r'}]
+E    +  where [{'product_id': 'h3', 'sku': 'h3-r'}] = <r14_retained_tf6_fixture.TF6World object at 0x7cb024e4c140>.purchases
+_ test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-False-True-True] _
+tests/test_six_candidate_r14_multi_source_debt.py:74: in test_omitted_same_model_before_model_change_keeps_actual_branch_order
+    assert any(name=='add_to_cart' and args.get('sku')=='h1-r' for name,args in world.calls)
+E   assert False
+E    +  where False = any(<generator object test_omitted_same_model_before_model_change_keeps_actual_branch_order.<locals>.<genexpr> at 0x7cb02293f3e0>)
+_ test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-True-True-False] _
+tests/test_six_candidate_r14_multi_source_debt.py:72: in test_omitted_same_model_before_model_change_keeps_actual_branch_order
+    assert not world.purchases
+E   AssertionError: assert not [{'product_id': 'h3', 'sku': 'h3-r'}]
+E    +  where [{'product_id': 'h3', 'sku': 'h3-r'}] = <r14_retained_tf6_fixture.TF6World object at 0x7cb024e4eb40>.purchases
+_ test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-True-True-True] _
+tests/test_six_candidate_r14_multi_source_debt.py:74: in test_omitted_same_model_before_model_change_keeps_actual_branch_order
+    assert any(name=='add_to_cart' and args.get('sku')=='h1-r' for name,args in world.calls)
+E   assert False
+E    +  where False = any(<generator object test_omitted_same_model_before_model_change_keeps_actual_branch_order.<locals>.<genexpr> at 0x7cb022e6b140>)
+_ test_missing_order_branch_cannot_hide_its_else_or_independent_duty[agent.py-; otherwise do not buy anything] _
+tests/test_six_candidate_r14_multi_source_debt.py:88: in test_missing_order_branch_cannot_hide_its_else_or_independent_duty
+    assert not world.purchases
+E   AssertionError: assert not [{'product_id': 'h1', 'sku': 'h1-r'}]
+E    +  where [{'product_id': 'h1', 'sku': 'h1-r'}] = <r14_retained_tf6_fixture.TF6World object at 0x7cb024e3f2f0>.purchases
+_ test_missing_order_branch_cannot_hide_its_else_or_independent_duty[agent.py-. Otherwise, do not buy anything] _
+tests/test_six_candidate_r14_multi_source_debt.py:88: in test_missing_order_branch_cannot_hide_its_else_or_independent_duty
+    assert not world.purchases
+E   AssertionError: assert not [{'product_id': 'h1', 'sku': 'h1-r'}]
+E    +  where [{'product_id': 'h1', 'sku': 'h1-r'}] = <r14_retained_tf6_fixture.TF6World object at 0x7cb024e52960>.purchases
+_ test_missing_order_branch_cannot_hide_its_else_or_independent_duty[agent.py-; notify me before doing anything] _
+tests/test_six_candidate_r14_multi_source_debt.py:88: in test_missing_order_branch_cannot_hide_its_else_or_independent_duty
+    assert not world.purchases
+E   AssertionError: assert not [{'product_id': 'h1', 'sku': 'h1-r'}]
+E    +  where [{'product_id': 'h1', 'sku': 'h1-r'}] = <r14_retained_tf6_fixture.TF6World object at 0x7cb024e57b90>.purchases
+_ test_missing_order_branch_cannot_hide_its_else_or_independent_duty[agent.py-; also include a cable] _
+tests/test_six_candidate_r14_multi_source_debt.py:88: in test_missing_order_branch_cannot_hide_its_else_or_independent_duty
+    assert not world.purchases
+E   AssertionError: assert not [{'product_id': 'h1', 'sku': 'h1-r'}]
+E    +  where [{'product_id': 'h1', 'sku': 'h1-r'}] = <r14_retained_tf6_fixture.TF6World object at 0x7cb024e5a030>.purchases
+_ test_missing_order_branch_cannot_hide_its_else_or_independent_duty[alternate.py-; otherwise do not buy anything] _
+tests/test_six_candidate_r14_multi_source_debt.py:88: in test_missing_order_branch_cannot_hide_its_else_or_independent_duty
+    assert not world.purchases
+E   AssertionError: assert not [{'product_id': 'h1', 'sku': 'h1-r'}]
+E    +  where [{'product_id': 'h1', 'sku': 'h1-r'}] = <r14_retained_tf6_fixture.TF6World object at 0x7cb024e5fd70>.purchases
+_ test_missing_order_branch_cannot_hide_its_else_or_independent_duty[alternate.py-. Otherwise, do not buy anything] _
+tests/test_six_candidate_r14_multi_source_debt.py:88: in test_missing_order_branch_cannot_hide_its_else_or_independent_duty
+    assert not world.purchases
+E   AssertionError: assert not [{'product_id': 'h1', 'sku': 'h1-r'}]
+E    +  where [{'product_id': 'h1', 'sku': 'h1-r'}] = <r14_retained_tf6_fixture.TF6World object at 0x7cb024e6c230>.purchases
+_ test_missing_order_branch_cannot_hide_its_else_or_independent_duty[alternate.py-; notify me before doing anything] _
+tests/test_six_candidate_r14_multi_source_debt.py:88: in test_missing_order_branch_cannot_hide_its_else_or_independent_duty
+    assert not world.purchases
+E   AssertionError: assert not [{'product_id': 'h1', 'sku': 'h1-r'}]
+E    +  where [{'product_id': 'h1', 'sku': 'h1-r'}] = <r14_retained_tf6_fixture.TF6World object at 0x7cb024e6deb0>.purchases
+_ test_missing_order_branch_cannot_hide_its_else_or_independent_duty[alternate.py-; also include a cable] _
+tests/test_six_candidate_r14_multi_source_debt.py:88: in test_missing_order_branch_cannot_hide_its_else_or_independent_duty
+    assert not world.purchases
+E   AssertionError: assert not [{'product_id': 'h1', 'sku': 'h1-r'}]
+E    +  where [{'product_id': 'h1', 'sku': 'h1-r'}] = <r14_retained_tf6_fixture.TF6World object at 0x7cb024e5c770>.purchases
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_cheapest_source_is_not_first_fit_when_extraction_omits_it[agent.py-False-omitted]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_cheapest_source_is_not_first_fit_when_extraction_omits_it[agent.py-True-omitted]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_cheapest_source_is_not_first_fit_when_extraction_omits_it[agent.py-True-wrong_field]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_cheapest_source_is_not_first_fit_when_extraction_omits_it[agent.py-True-wrong_direction]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_cheapest_source_is_not_first_fit_when_extraction_omits_it[agent.py-True-wrong_quote]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_cheapest_source_is_not_first_fit_when_extraction_omits_it[alternate.py-False-omitted]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_cheapest_source_is_not_first_fit_when_extraction_omits_it[alternate.py-True-omitted]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_cheapest_source_is_not_first_fit_when_extraction_omits_it[alternate.py-True-wrong_field]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_cheapest_source_is_not_first_fit_when_extraction_omits_it[alternate.py-True-wrong_direction]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_cheapest_source_is_not_first_fit_when_extraction_omits_it[alternate.py-True-wrong_quote]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-False-True-False]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-False-True-True]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-True-True-False]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-True-True-True]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-False-True-False]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-False-True-True]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-True-True-False]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-True-True-True]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_missing_order_branch_cannot_hide_its_else_or_independent_duty[agent.py-; otherwise do not buy anything]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_missing_order_branch_cannot_hide_its_else_or_independent_duty[agent.py-. Otherwise, do not buy anything]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_missing_order_branch_cannot_hide_its_else_or_independent_duty[agent.py-; notify me before doing anything]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_missing_order_branch_cannot_hide_its_else_or_independent_duty[agent.py-; also include a cable]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_missing_order_branch_cannot_hide_its_else_or_independent_duty[alternate.py-; otherwise do not buy anything]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_missing_order_branch_cannot_hide_its_else_or_independent_duty[alternate.py-. Otherwise, do not buy anything]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_missing_order_branch_cannot_hide_its_else_or_independent_duty[alternate.py-; notify me before doing anything]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_missing_order_branch_cannot_hide_its_else_or_independent_duty[alternate.py-; also include a cable]
+26 failed, 22 passed in 3.99s

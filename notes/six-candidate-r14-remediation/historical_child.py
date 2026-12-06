@@ -31,6 +31,17 @@ def main() -> int:
     assert not any(word in script.name.lower() for word in ("restore", "rerun_all"))
     scratch = Path(tempfile.mkdtemp(prefix="oro-r14-historical-",
                                     dir=os.environ.get("ORO_REPLAY_TEMP_PARENT")))
+    temporary = scratch / "temporary"
+    results = scratch / "results"
+    temporary.mkdir()
+    results.mkdir()
+    # Historical fixtures may legitimately export private Git controls or
+    # request their own result directory. Keep both inside the existing guard.
+    # tempfile already cached the parent while creating scratch, so changing
+    # only TMPDIR would not change its actual subsequent write destination.
+    tempfile.tempdir = str(temporary)
+    os.environ["TMPDIR"] = str(temporary)
+    os.environ["PROBE_RESULTS_DIR"] = str(results)
     aliases = {}
     controls = []
     for shell in sorted((ARCHIVE / "kevin-probes").rglob("restore_old_agents.sh")):
@@ -135,6 +146,8 @@ def main() -> int:
     print(json.dumps({"r14_replay_script": str(script.relative_to(ROOT)),
                       "script_sha256": hashlib.sha256(script.read_bytes()).hexdigest(),
                       "scratch_directory": str(scratch),
+                      "isolated_temporary_directory": str(temporary),
+                      "isolated_results_directory": str(results),
                       "arguments": arguments, "private_git_controls": controls,
                       "scope": "Read-only published diagnostic; exit code is not a semantic acceptance verdict."}), flush=True)
     sys.addaudithook(audit)

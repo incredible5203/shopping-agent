@@ -1,0 +1,238 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+........................................................................ [ 28%]
+........................................................................ [ 31%]
+FFFF......FFFF.......................................................... [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+........................................................................ [ 74%]
+........................................................................ [ 77%]
+........................................................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+..............................................................           [100%]
+=================================== FAILURES ===================================
+_ test_r13_complete_money_expressions_in_actual_tf6_contract[agent.py-strictly under 459 PHP-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+expression = 'strictly under 459 PHP', strict = True
+
+    @pytest.mark.parametrize('expression,strict',[
+        *[(text,False) for text in CORPORA[-1][1]['INCLUSIVE']],
+        *[(text,True) for text in CORPORA[-1][1]['STRICT']],
+    ])
+    def test_r13_complete_money_expressions_in_actual_tf6_contract(target,expression,strict):
+        from test_multi_r4_remediation import tf6
+        products=[tf6.vprod('h1','BL22B headphones red','h1-r',459,color='red',model='BL22B'),
+            tf6.vprod('h2','BL22B headphones beige','h2-b',459,color='beige',model='BL22B'),
+            tf6.vprod('h3','QX9 headphones red','h3-r',399,color='red',model='QX9')]
+        c=tf6.tf6_contract();c['budget']['strict']=not strict
+        world=tf6.TF6World(copy.deepcopy(products),tf6.TF6Q.replace('at or below 459 PHP',expression),stockout_on_add=None,shopper=lambda q,w:'No preference.',max_steps=30)
+        execute(target,world,c,relate=tf6.tf6_relate)
+>       assert world.purchases==[{'product_id':'h3','sku':'h3-r'} if strict else {'product_id':'h1','sku':'h1-r'}]
+E       AssertionError: assert [] == [{'product_id...sku': 'h3-r'}]
+E         
+E         Right contains one more item: {'product_id': 'h3', 'sku': 'h3-r'}
+E         Use -v to get more diff
+
+tests/test_multi_r7_remediation.py:165: AssertionError
+_ test_r13_complete_money_expressions_in_actual_tf6_contract[agent.py-costing less than 459 PHP-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+expression = 'costing less than 459 PHP', strict = True
+
+    @pytest.mark.parametrize('expression,strict',[
+        *[(text,False) for text in CORPORA[-1][1]['INCLUSIVE']],
+        *[(text,True) for text in CORPORA[-1][1]['STRICT']],
+    ])
+    def test_r13_complete_money_expressions_in_actual_tf6_contract(target,expression,strict):
+        from test_multi_r4_remediation import tf6
+        products=[tf6.vprod('h1','BL22B headphones red','h1-r',459,color='red',model='BL22B'),
+            tf6.vprod('h2','BL22B headphones beige','h2-b',459,color='beige',model='BL22B'),
+            tf6.vprod('h3','QX9 headphones red','h3-r',399,color='red',model='QX9')]
+        c=tf6.tf6_contract();c['budget']['strict']=not strict
+        world=tf6.TF6World(copy.deepcopy(products),tf6.TF6Q.replace('at or below 459 PHP',expression),stockout_on_add=None,shopper=lambda q,w:'No preference.',max_steps=30)
+        execute(target,world,c,relate=tf6.tf6_relate)
+>       assert world.purchases==[{'product_id':'h3','sku':'h3-r'} if strict else {'product_id':'h1','sku':'h1-r'}]
+E       AssertionError: assert [] == [{'product_id...sku': 'h3-r'}]
+E         
+E         Right contains one more item: {'product_id': 'h3', 'sku': 'h3-r'}
+E         Use -v to get more diff
+
+tests/test_multi_r7_remediation.py:165: AssertionError
+_ test_r13_complete_money_expressions_in_actual_tf6_contract[agent.py-priced below 459 PHP-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+expression = 'priced below 459 PHP', strict = True
+
+    @pytest.mark.parametrize('expression,strict',[
+        *[(text,False) for text in CORPORA[-1][1]['INCLUSIVE']],
+        *[(text,True) for text in CORPORA[-1][1]['STRICT']],
+    ])
+    def test_r13_complete_money_expressions_in_actual_tf6_contract(target,expression,strict):
+        from test_multi_r4_remediation import tf6
+        products=[tf6.vprod('h1','BL22B headphones red','h1-r',459,color='red',model='BL22B'),
+            tf6.vprod('h2','BL22B headphones beige','h2-b',459,color='beige',model='BL22B'),
+            tf6.vprod('h3','QX9 headphones red','h3-r',399,color='red',model='QX9')]
+        c=tf6.tf6_contract();c['budget']['strict']=not strict
+        world=tf6.TF6World(copy.deepcopy(products),tf6.TF6Q.replace('at or below 459 PHP',expression),stockout_on_add=None,shopper=lambda q,w:'No preference.',max_steps=30)
+        execute(target,world,c,relate=tf6.tf6_relate)
+>       assert world.purchases==[{'product_id':'h3','sku':'h3-r'} if strict else {'product_id':'h1','sku':'h1-r'}]
+E       AssertionError: assert [] == [{'product_id...sku': 'h3-r'}]
+E         
+E         Right contains one more item: {'product_id': 'h3', 'sku': 'h3-r'}
+E         Use -v to get more diff
+
+tests/test_multi_r7_remediation.py:165: AssertionError
+_ test_r13_complete_money_expressions_in_actual_tf6_contract[agent.py-a price under 459 PHP-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+expression = 'a price under 459 PHP', strict = True
+
+    @pytest.mark.parametrize('expression,strict',[
+        *[(text,False) for text in CORPORA[-1][1]['INCLUSIVE']],
+        *[(text,True) for text in CORPORA[-1][1]['STRICT']],
+    ])
+    def test_r13_complete_money_expressions_in_actual_tf6_contract(target,expression,strict):
+        from test_multi_r4_remediation import tf6
+        products=[tf6.vprod('h1','BL22B headphones red','h1-r',459,color='red',model='BL22B'),
+            tf6.vprod('h2','BL22B headphones beige','h2-b',459,color='beige',model='BL22B'),
+            tf6.vprod('h3','QX9 headphones red','h3-r',399,color='red',model='QX9')]
+        c=tf6.tf6_contract();c['budget']['strict']=not strict
+        world=tf6.TF6World(copy.deepcopy(products),tf6.TF6Q.replace('at or below 459 PHP',expression),stockout_on_add=None,shopper=lambda q,w:'No preference.',max_steps=30)
+        execute(target,world,c,relate=tf6.tf6_relate)
+>       assert world.purchases==[{'product_id':'h3','sku':'h3-r'} if strict else {'product_id':'h1','sku':'h1-r'}]
+E       AssertionError: assert [] == [{'product_id...sku': 'h3-r'}]
+E         
+E         Right contains one more item: {'product_id': 'h3', 'sku': 'h3-r'}
+E         Use -v to get more diff
+
+tests/test_multi_r7_remediation.py:165: AssertionError
+_ test_r13_complete_money_expressions_in_actual_tf6_contract[alternate.py-strictly under 459 PHP-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+expression = 'strictly under 459 PHP', strict = True
+
+    @pytest.mark.parametrize('expression,strict',[
+        *[(text,False) for text in CORPORA[-1][1]['INCLUSIVE']],
+        *[(text,True) for text in CORPORA[-1][1]['STRICT']],
+    ])
+    def test_r13_complete_money_expressions_in_actual_tf6_contract(target,expression,strict):
+        from test_multi_r4_remediation import tf6
+        products=[tf6.vprod('h1','BL22B headphones red','h1-r',459,color='red',model='BL22B'),
+            tf6.vprod('h2','BL22B headphones beige','h2-b',459,color='beige',model='BL22B'),
+            tf6.vprod('h3','QX9 headphones red','h3-r',399,color='red',model='QX9')]
+        c=tf6.tf6_contract();c['budget']['strict']=not strict
+        world=tf6.TF6World(copy.deepcopy(products),tf6.TF6Q.replace('at or below 459 PHP',expression),stockout_on_add=None,shopper=lambda q,w:'No preference.',max_steps=30)
+        execute(target,world,c,relate=tf6.tf6_relate)
+>       assert world.purchases==[{'product_id':'h3','sku':'h3-r'} if strict else {'product_id':'h1','sku':'h1-r'}]
+E       AssertionError: assert [] == [{'product_id...sku': 'h3-r'}]
+E         
+E         Right contains one more item: {'product_id': 'h3', 'sku': 'h3-r'}
+E         Use -v to get more diff
+
+tests/test_multi_r7_remediation.py:165: AssertionError
+_ test_r13_complete_money_expressions_in_actual_tf6_contract[alternate.py-costing less than 459 PHP-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+expression = 'costing less than 459 PHP', strict = True
+
+    @pytest.mark.parametrize('expression,strict',[
+        *[(text,False) for text in CORPORA[-1][1]['INCLUSIVE']],
+        *[(text,True) for text in CORPORA[-1][1]['STRICT']],
+    ])
+    def test_r13_complete_money_expressions_in_actual_tf6_contract(target,expression,strict):
+        from test_multi_r4_remediation import tf6
+        products=[tf6.vprod('h1','BL22B headphones red','h1-r',459,color='red',model='BL22B'),
+            tf6.vprod('h2','BL22B headphones beige','h2-b',459,color='beige',model='BL22B'),
+            tf6.vprod('h3','QX9 headphones red','h3-r',399,color='red',model='QX9')]
+        c=tf6.tf6_contract();c['budget']['strict']=not strict
+        world=tf6.TF6World(copy.deepcopy(products),tf6.TF6Q.replace('at or below 459 PHP',expression),stockout_on_add=None,shopper=lambda q,w:'No preference.',max_steps=30)
+        execute(target,world,c,relate=tf6.tf6_relate)
+>       assert world.purchases==[{'product_id':'h3','sku':'h3-r'} if strict else {'product_id':'h1','sku':'h1-r'}]
+E       AssertionError: assert [] == [{'product_id...sku': 'h3-r'}]
+E         
+E         Right contains one more item: {'product_id': 'h3', 'sku': 'h3-r'}
+E         Use -v to get more diff
+
+tests/test_multi_r7_remediation.py:165: AssertionError
+_ test_r13_complete_money_expressions_in_actual_tf6_contract[alternate.py-priced below 459 PHP-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+expression = 'priced below 459 PHP', strict = True
+
+    @pytest.mark.parametrize('expression,strict',[
+        *[(text,False) for text in CORPORA[-1][1]['INCLUSIVE']],
+        *[(text,True) for text in CORPORA[-1][1]['STRICT']],
+    ])
+    def test_r13_complete_money_expressions_in_actual_tf6_contract(target,expression,strict):
+        from test_multi_r4_remediation import tf6
+        products=[tf6.vprod('h1','BL22B headphones red','h1-r',459,color='red',model='BL22B'),
+            tf6.vprod('h2','BL22B headphones beige','h2-b',459,color='beige',model='BL22B'),
+            tf6.vprod('h3','QX9 headphones red','h3-r',399,color='red',model='QX9')]
+        c=tf6.tf6_contract();c['budget']['strict']=not strict
+        world=tf6.TF6World(copy.deepcopy(products),tf6.TF6Q.replace('at or below 459 PHP',expression),stockout_on_add=None,shopper=lambda q,w:'No preference.',max_steps=30)
+        execute(target,world,c,relate=tf6.tf6_relate)
+>       assert world.purchases==[{'product_id':'h3','sku':'h3-r'} if strict else {'product_id':'h1','sku':'h1-r'}]
+E       AssertionError: assert [] == [{'product_id...sku': 'h3-r'}]
+E         
+E         Right contains one more item: {'product_id': 'h3', 'sku': 'h3-r'}
+E         Use -v to get more diff
+
+tests/test_multi_r7_remediation.py:165: AssertionError
+_ test_r13_complete_money_expressions_in_actual_tf6_contract[alternate.py-a price under 459 PHP-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+expression = 'a price under 459 PHP', strict = True
+
+    @pytest.mark.parametrize('expression,strict',[
+        *[(text,False) for text in CORPORA[-1][1]['INCLUSIVE']],
+        *[(text,True) for text in CORPORA[-1][1]['STRICT']],
+    ])
+    def test_r13_complete_money_expressions_in_actual_tf6_contract(target,expression,strict):
+        from test_multi_r4_remediation import tf6
+        products=[tf6.vprod('h1','BL22B headphones red','h1-r',459,color='red',model='BL22B'),
+            tf6.vprod('h2','BL22B headphones beige','h2-b',459,color='beige',model='BL22B'),
+            tf6.vprod('h3','QX9 headphones red','h3-r',399,color='red',model='QX9')]
+        c=tf6.tf6_contract();c['budget']['strict']=not strict
+        world=tf6.TF6World(copy.deepcopy(products),tf6.TF6Q.replace('at or below 459 PHP',expression),stockout_on_add=None,shopper=lambda q,w:'No preference.',max_steps=30)
+        execute(target,world,c,relate=tf6.tf6_relate)
+>       assert world.purchases==[{'product_id':'h3','sku':'h3-r'} if strict else {'product_id':'h1','sku':'h1-r'}]
+E       AssertionError: assert [] == [{'product_id...sku': 'h3-r'}]
+E         
+E         Right contains one more item: {'product_id': 'h3', 'sku': 'h3-r'}
+E         Use -v to get more diff
+
+tests/test_multi_r7_remediation.py:165: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r7_remediation.py::test_r13_complete_money_expressions_in_actual_tf6_contract[agent.py-strictly under 459 PHP-True]
+FAILED tests/test_multi_r7_remediation.py::test_r13_complete_money_expressions_in_actual_tf6_contract[agent.py-costing less than 459 PHP-True]
+FAILED tests/test_multi_r7_remediation.py::test_r13_complete_money_expressions_in_actual_tf6_contract[agent.py-priced below 459 PHP-True]
+FAILED tests/test_multi_r7_remediation.py::test_r13_complete_money_expressions_in_actual_tf6_contract[agent.py-a price under 459 PHP-True]
+FAILED tests/test_multi_r7_remediation.py::test_r13_complete_money_expressions_in_actual_tf6_contract[alternate.py-strictly under 459 PHP-True]
+FAILED tests/test_multi_r7_remediation.py::test_r13_complete_money_expressions_in_actual_tf6_contract[alternate.py-costing less than 459 PHP-True]
+FAILED tests/test_multi_r7_remediation.py::test_r13_complete_money_expressions_in_actual_tf6_contract[alternate.py-priced below 459 PHP-True]
+FAILED tests/test_multi_r7_remediation.py::test_r13_complete_money_expressions_in_actual_tf6_contract[alternate.py-a price under 459 PHP-True]
+8 failed, 2502 passed in 278.87s (0:04:38)

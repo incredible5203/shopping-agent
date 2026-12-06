@@ -1,0 +1,137 @@
+{
+  "status": "all owned Python frozen; coordinator source-final-3 running; whole artifact acceptance pending",
+  "prospective_frozen136_unchanged": true,
+  "new_late_native_cases": 52,
+  "all_new_multi_r14_cases": 318,
+  "gates": [
+    {
+      "label": "acceptance-before",
+      "command": "PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python -m pytest -q --tb=short tests/test_six_candidate_r14_multi_source_debt.py",
+      "stdout": "acceptance-before.stdout",
+      "stderr": "acceptance-before.stderr",
+      "returncode": 1,
+      "summary": "26 failed, 22 passed in 3.99s",
+      "failed_nodes": [
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_cheapest_source_is_not_first_fit_when_extraction_omits_it[agent.py-False-omitted]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_cheapest_source_is_not_first_fit_when_extraction_omits_it[agent.py-True-omitted]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_cheapest_source_is_not_first_fit_when_extraction_omits_it[agent.py-True-wrong_field]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_cheapest_source_is_not_first_fit_when_extraction_omits_it[agent.py-True-wrong_direction]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_cheapest_source_is_not_first_fit_when_extraction_omits_it[agent.py-True-wrong_quote]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_cheapest_source_is_not_first_fit_when_extraction_omits_it[alternate.py-False-omitted]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_cheapest_source_is_not_first_fit_when_extraction_omits_it[alternate.py-True-omitted]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_cheapest_source_is_not_first_fit_when_extraction_omits_it[alternate.py-True-wrong_field]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_cheapest_source_is_not_first_fit_when_extraction_omits_it[alternate.py-True-wrong_direction]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_cheapest_source_is_not_first_fit_when_extraction_omits_it[alternate.py-True-wrong_quote]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-False-True-False]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-False-True-True]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-True-True-False]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-True-True-True]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-False-True-False]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-False-True-True]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-True-True-False]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-True-True-True]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_missing_order_branch_cannot_hide_its_else_or_independent_duty[agent.py-; otherwise do not buy anything]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_missing_order_branch_cannot_hide_its_else_or_independent_duty[agent.py-. Otherwise, do not buy anything]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_missing_order_branch_cannot_hide_its_else_or_independent_duty[agent.py-; notify me before doing anything]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_missing_order_branch_cannot_hide_its_else_or_independent_duty[agent.py-; also include a cable]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_missing_order_branch_cannot_hide_its_else_or_independent_duty[alternate.py-; otherwise do not buy anything]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_missing_order_branch_cannot_hide_its_else_or_independent_duty[alternate.py-. Otherwise, do not buy anything]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_missing_order_branch_cannot_hide_its_else_or_independent_duty[alternate.py-; notify me before doing anything]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_missing_order_branch_cannot_hide_its_else_or_independent_duty[alternate.py-; also include a cable]"
+      ]
+    },
+    {
+      "label": "focus-1",
+      "command": "PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python -m pytest -q --tb=short tests/test_six_candidate_r14_multi_source_debt.py tests/test_multi_optimizer_v2.py",
+      "stdout": "focus-1.stdout",
+      "stderr": "focus-1.stderr",
+      "returncode": 1,
+      "summary": "8 failed, 101 passed in 4.11s",
+      "failed_nodes": [
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-False-True-False]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-False-True-True]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-True-True-False]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[agent.py-True-True-True]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-False-True-False]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-False-True-True]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-True-True-False]",
+        "tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-True-True-True]"
+      ]
+    },
+    {
+      "label": "focus-2",
+      "command": "PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python -m pytest -q --tb=short tests/test_six_candidate_r14_multi_source_debt.py tests/test_multi_optimizer_v2.py",
+      "stdout": "focus-2.stdout",
+      "stderr": "focus-2.stderr",
+      "returncode": 0,
+      "summary": "109 passed in 4.18s",
+      "failed_nodes": []
+    },
+    {
+      "label": "final-focus",
+      "command": "PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python -m pytest -q --tb=short tests/test_six_candidate_r14_multi_acceptance.py tests/test_six_candidate_r14_multi_boundaries.py tests/test_six_candidate_r14_multi_source_debt.py tests/test_multi_optimizer_v2.py tests/test_multi_r3_remediation.py tests/test_multi_specialization_policy.py tests/test_specialist_candidate_parity.py -k 'not single_precision'",
+      "stdout": "final-focus.stdout",
+      "stderr": "final-focus.stderr",
+      "returncode": 0,
+      "summary": "794 passed, 210 deselected in 63.68s (0:01:03)",
+      "failed_nodes": []
+    },
+    {
+      "label": "final-focus-2",
+      "command": "PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python -m pytest -q --tb=short tests/test_six_candidate_r14_multi_acceptance.py tests/test_six_candidate_r14_multi_boundaries.py tests/test_six_candidate_r14_multi_source_debt.py tests/test_multi_optimizer_v2.py tests/test_multi_r3_remediation.py tests/test_multi_specialization_policy.py tests/test_specialist_candidate_parity.py -k 'not single_precision'",
+      "stdout": "final-focus-2.stdout",
+      "stderr": "final-focus-2.stderr",
+      "returncode": 0,
+      "summary": "798 passed, 210 deselected in 64.24s (0:01:04)",
+      "failed_nodes": []
+    }
+  ],
+  "comparison": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r14-remediation/multi/late-source-debt/compare.py",
+    "stdout": "native-comparison-2.json",
+    "stderr": "native-comparison-2.stderr",
+    "returncode": 0,
+    "control": "95a2ea185b2efbab45c5328b833f237cdc3c14ec",
+    "source_hashes": {
+      "implementations/multi_optimizer/agent.py": "47f79f2925e5bdb621abaf751a940d2e512a697bfc9bae1b72ab4dc96c3b375b",
+      "implementations/multi_optimizer/alternate.py": "8b606d9f21d0449285e2023c8ff3a9c6cdb73c180710f3d3377ba2b8f3ffe8c5"
+    },
+    "stable": true,
+    "rows": 104,
+    "acceptance_counts": {
+      "control:False": 24,
+      "control:True": 28,
+      "current:True": 52
+    },
+    "performance": {
+      "M0:control": {
+        "rows": 26,
+        "environment_calls": 177,
+        "shopper_messages": 2,
+        "inference_requests": 112
+      },
+      "M0:current": {
+        "rows": 26,
+        "environment_calls": 131,
+        "shopper_messages": 2,
+        "inference_requests": 104
+      },
+      "M1:control": {
+        "rows": 26,
+        "environment_calls": 195,
+        "shopper_messages": 14,
+        "inference_requests": 124
+      },
+      "M1:current": {
+        "rows": 26,
+        "environment_calls": 136,
+        "shopper_messages": 4,
+        "inference_requests": 106
+      }
+    }
+  },
+  "fixture_correction": "Only new draft tuple-unpacking of call dictionaries was corrected; 26/22 initial raw includes fixture errors. Corrected 48-case immutable control22failed/26passed; final52-case control24failed/28passed. No soft preference retirement in relevant actual zero-message traces.",
+  "prior_evidence_files_unchanged": 78,
+  "previous_manifest_sha256": "208e011edfd7b9e035f16d77a051b20a0a8fb2626cda913b128d857e22ef4093",
+  "coordinator_note": "The earlier7470 source gate belongs to previous hashes; source-final-3 and committed artifact rebuild required. Do not sum overlapping counts."
+}
