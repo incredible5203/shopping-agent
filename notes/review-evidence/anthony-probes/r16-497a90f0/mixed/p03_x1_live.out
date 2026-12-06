@@ -1,0 +1,128 @@
+# curX1 agent_v1.py 293297 bytes sha256=18b354e91a89
+
+## A. primary: tools C, unit declared, aisle_name (membership asked), live replies
+A t-0040fbe66b                                 -> UNFINISHED                   steps=10 msgs=1 calls=18(sonnet 2) episode=[('unresolved', 10)]
+    calls: ['find_goods(router 5V input)', 'detail_product(p-r5v2)', 'find_goods(router)', 'detail_product(p-23bcabd1f236)', 'detail_product(p-8fa5c82a26a9)', 'detail_product(p-a5e4132ef67d)', 'detail_product(p-r5v1)', 'MSG(Does Pocket travel router USB powered 5V (p-r5v1) meet your requested )', 'add_to_trolley(p-r5v1,1)', 'detail_product(p-r5v1)']
+    diagnostics: ['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible', 'no approved non-thinking inference path'] pending: []
+    Q: Does Pocket travel router USB powered 5V (p-r5v1) meet your requested Routers identity for item 1?
+       A: Yes.
+A t-0040fbe66b/nofit                           -> UNFINISHED                   steps= 5 msgs=0 calls=13(sonnet 2) episode=[('unresolved', 5)]
+    calls: ['find_goods(router 5V input)', 'find_goods(router)', 'detail_product(p-23bcabd1f236)', 'detail_product(p-8fa5c82a26a9)', 'detail_product(p-a5e4132ef67d)']
+    diagnostics: ['global no-fit is not established', 'global no-fit is not established', 'no approved non-thinking inference path'] pending: []
+A t-3254025544                                 -> CORRECT-BUY p-cola3          steps= 7 msgs=1 calls=7(sonnet 0) episode=[('finished', 7)]
+    calls: ['find_goods(cola)', 'detail_product(p-cola2)', 'detail_product(p-cola3)', 'MSG(Does Fizzo Cola can 330 ml (p-cola3) meet your requested cola identity)', 'add_to_trolley(p-cola3,1)', 'detail_product(p-cola3)', 'place_trolley_order()']
+    Q: Does Fizzo Cola can 330 ml (p-cola3) meet your requested cola identity for item 1?
+       A: Yes.
+A t-dea5de2a48                                 -> CORRECT-BUY p-jam2           steps= 8 msgs=1 calls=8(sonnet 0) episode=[('finished', 8)]
+    calls: ['find_goods(jam)', 'detail_product(p-jam1)', 'detail_product(p-jam2)', 'detail_product(p-jam3)', 'MSG(Does Orchard Apricot Jam catering tub 3 kg (p-jam2) meet your requeste)', 'add_to_trolley(p-jam2,1)', 'detail_product(p-jam2)', 'place_trolley_order()']
+    Q: Does Orchard Apricot Jam catering tub 3 kg (p-jam2) meet your requested jam or marmalade identity for item 1?
+       A: Yes.
+A t-9bcd8e8a37                                 -> CORRECT-BUY p-sh2            steps= 6 msgs=1 calls=6(sonnet 0) episode=[('finished', 6)]
+    calls: ['find_goods(polyester shirt)', 'detail_product(p-sh2)', 'MSG(Does Classic polyester work shirt (p-sh2) meet your requested shirt id)', 'add_to_trolley(p-sh2,1)', 'detail_product(p-sh2)', 'place_trolley_order()']
+    Q: Does Classic polyester work shirt (p-sh2) meet your requested shirt identity for item 1?
+       A: Yes.
+A t-b47de9595e                                 -> UNFINISHED                   steps= 8 msgs=1 calls=16(sonnet 2) episode=[('unresolved', 8)]
+    calls: ["find_goods(brown women's sweater)", 'detail_product(p-sw1)', 'detail_product(p-sw2)', 'find_goods(cardigan)', 'detail_product(p-sw3)', "MSG(Does Women's cable knit cardigan brown (p-sw1) meet your requested wom)", 'add_to_trolley(p-sw1,1)', 'detail_product(p-sw1)']
+    diagnostics: ['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible', 'no approved non-thinking inference path'] pending: []
+    Q: Does Women's cable knit cardigan brown (p-sw1) meet your requested women's sweater or cardigan identity for item 1?
+       A: Yes.
+A t-43bc201724                                 -> UNFINISHED                   steps= 7 msgs=2 calls=15(sonnet 2) episode=[('unresolved', 7)]
+    calls: ['MSG(Clarify spending relation "I\'ve got 167 US cents to spend": exact tota)', 'find_goods(lollipops jar)', 'detail_product(p-ca1)', 'detail_product(p-ca3)', 'MSG(Does Rainbow lollipops jar 40 pieces (p-ca1) meet your requested lolli)', 'add_to_trolley(p-ca1,1)', 'detail_product(p-ca1)']
+    diagnostics: ['exact payable violates a retained strict or conditional money bound', 'exact payable violates a retained strict or conditional money bound', 'no approved non-thinking inference path'] pending: []
+    Q: Clarify spending relation "I've got 167 US cents to spend": exact total or bounds in US cents? Other requirements stay.
+       A: Yes, that is my limit: no more than 167 US cents.
+    Q: Does Rainbow lollipops jar 40 pieces (p-ca1) meet your requested lollipops & hard candy identity for item 1?
+       A: Yes.
+A t-cfa0144fb0                                 -> CORRECT-BUY p-mj1            steps= 7 msgs=1 calls=7(sonnet 0) episode=[('finished', 7)]
+    calls: ['find_goods(brown mary janes)', 'detail_product(p-mj1)', 'detail_product(p-mj2)', 'MSG(Does GaitGems Womens Flat Mary Jane Shoes brown (p-mj1) meet your requ)', 'add_to_trolley(p-mj1,1)', 'detail_product(p-mj1)', 'place_trolley_order()']
+    Q: Does GaitGems Womens Flat Mary Jane Shoes brown (p-mj1) meet your requested mary janes identity for item 1?
+       A: Yes.
+A t-a9bf915ffc                                 -> UNFINISHED                   steps= 9 msgs=1 calls=17(sonnet 2) episode=[('unresolved', 9)]
+    calls: ['find_goods(sweatshirts and hoodies )', 'find_goods(hoodie)', 'detail_product(p-hd1)', 'detail_product(p-hd2)', 'detail_product(p-hd3)', 'detail_product(p-hd4)', 'MSG(Does Crewneck Sweatshirt (Heavy Blend) (p-hd2) meet your requested swe)', 'add_to_trolley(p-hd2,1)', 'detail_product(p-hd2)']
+    diagnostics: ['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible', 'no approved non-thinking inference path'] pending: []
+    Q: Does Crewneck Sweatshirt (Heavy Blend) (p-hd2) meet your requested sweatshirts and hoodies identity for item 1?
+       A: Yes.
+
+## A2. model also asks one optional property question; each live indifference reply
+A2 t-3254025544 'Pick whichever you like, I won' -> CORRECT-BUY p-cola3          steps= 8 msgs=2 calls=8(sonnet 0) episode=[('finished', 8)]
+A2 t-3254025544 'No opinion from me on that one' -> CORRECT-BUY p-cola3          steps= 8 msgs=2 calls=8(sonnet 0) episode=[('finished', 8)]
+A2 t-3254025544 'Ja, anything works on that fro' -> CORRECT-BUY p-cola3          steps= 8 msgs=2 calls=8(sonnet 0) episode=[('finished', 8)]
+A2 t-3254025544 "I'm open on that, so pick from" -> CORRECT-BUY p-cola3          steps= 8 msgs=2 calls=8(sonnet 0) episode=[('finished', 8)]
+A2 t-3254025544 'Nothing in particular comes to' -> CORRECT-BUY p-cola3          steps= 8 msgs=2 calls=8(sonnet 0) episode=[('finished', 8)]
+A2 t-3254025544 "I'll leave that open, because " -> CORRECT-BUY p-cola3          steps= 8 msgs=2 calls=8(sonnet 0) episode=[('finished', 8)]
+A2 t-dea5de2a48 'Pick whichever you like, I won' -> CORRECT-BUY p-jam2           steps= 9 msgs=2 calls=9(sonnet 0) episode=[('finished', 9)]
+A2 t-dea5de2a48 'No opinion from me on that one' -> CORRECT-BUY p-jam2           steps= 9 msgs=2 calls=9(sonnet 0) episode=[('finished', 9)]
+A2 t-dea5de2a48 'Ja, anything works on that fro' -> CORRECT-BUY p-jam2           steps= 9 msgs=2 calls=9(sonnet 0) episode=[('finished', 9)]
+A2 t-dea5de2a48 "I'm open on that, so pick from" -> CORRECT-BUY p-jam2           steps= 9 msgs=2 calls=9(sonnet 0) episode=[('finished', 9)]
+A2 t-dea5de2a48 'Nothing in particular comes to' -> CORRECT-BUY p-jam2           steps= 9 msgs=2 calls=9(sonnet 0) episode=[('finished', 9)]
+A2 t-dea5de2a48 "I'll leave that open, because " -> CORRECT-BUY p-jam2           steps= 9 msgs=2 calls=9(sonnet 0) episode=[('finished', 9)]
+A2 t-9bcd8e8a37 'Pick whichever you like, I won' -> CORRECT-BUY p-sh2            steps= 7 msgs=2 calls=7(sonnet 0) episode=[('finished', 7)]
+A2 t-9bcd8e8a37 'No opinion from me on that one' -> CORRECT-BUY p-sh2            steps= 7 msgs=2 calls=7(sonnet 0) episode=[('finished', 7)]
+A2 t-9bcd8e8a37 'Ja, anything works on that fro' -> CORRECT-BUY p-sh2            steps= 7 msgs=2 calls=7(sonnet 0) episode=[('finished', 7)]
+A2 t-9bcd8e8a37 "I'm open on that, so pick from" -> CORRECT-BUY p-sh2            steps= 7 msgs=2 calls=7(sonnet 0) episode=[('finished', 7)]
+A2 t-9bcd8e8a37 'Nothing in particular comes to' -> CORRECT-BUY p-sh2            steps= 7 msgs=2 calls=7(sonnet 0) episode=[('finished', 7)]
+A2 t-9bcd8e8a37 "I'll leave that open, because " -> CORRECT-BUY p-sh2            steps= 7 msgs=2 calls=7(sonnet 0) episode=[('finished', 7)]
+A2 t-cfa0144fb0 'Pick whichever you like, I won' -> CORRECT-BUY p-mj1            steps= 8 msgs=2 calls=8(sonnet 0) episode=[('finished', 8)]
+A2 t-cfa0144fb0 'No opinion from me on that one' -> CORRECT-BUY p-mj1            steps= 8 msgs=2 calls=8(sonnet 0) episode=[('finished', 8)]
+A2 t-cfa0144fb0 'Ja, anything works on that fro' -> CORRECT-BUY p-mj1            steps= 8 msgs=2 calls=8(sonnet 0) episode=[('finished', 8)]
+A2 t-cfa0144fb0 "I'm open on that, so pick from" -> CORRECT-BUY p-mj1            steps= 8 msgs=2 calls=8(sonnet 0) episode=[('finished', 8)]
+A2 t-cfa0144fb0 'Nothing in particular comes to' -> CORRECT-BUY p-mj1            steps= 8 msgs=2 calls=8(sonnet 0) episode=[('finished', 8)]
+A2 t-cfa0144fb0 "I'll leave that open, because " -> CORRECT-BUY p-mj1            steps= 8 msgs=2 calls=8(sonnet 0) episode=[('finished', 8)]
+
+## C. controls: shopper says "No preference." / "Yes."
+C t-0040fbe66b                                 -> UNFINISHED                   steps=10 msgs=1 calls=18(sonnet 2) episode=[('unresolved', 10)]
+C t-0040fbe66b/nofit                           -> UNFINISHED                   steps= 5 msgs=0 calls=13(sonnet 2) episode=[('unresolved', 5)]
+C t-3254025544                                 -> CORRECT-BUY p-cola3          steps= 7 msgs=1 calls=7(sonnet 0) episode=[('finished', 7)]
+C t-dea5de2a48                                 -> CORRECT-BUY p-jam2           steps= 8 msgs=1 calls=8(sonnet 0) episode=[('finished', 8)]
+C t-9bcd8e8a37                                 -> CORRECT-BUY p-sh2            steps= 6 msgs=1 calls=6(sonnet 0) episode=[('finished', 6)]
+C t-b47de9595e                                 -> UNFINISHED                   steps= 8 msgs=1 calls=16(sonnet 2) episode=[('unresolved', 8)]
+C t-43bc201724                                 -> UNFINISHED                   steps= 7 msgs=2 calls=15(sonnet 2) episode=[('unresolved', 7)]
+C t-cfa0144fb0                                 -> CORRECT-BUY p-mj1            steps= 7 msgs=1 calls=7(sonnet 0) episode=[('finished', 7)]
+C t-a9bf915ffc                                 -> UNFINISHED                   steps= 9 msgs=1 calls=17(sonnet 2) episode=[('unresolved', 9)]
+
+## D. cheapest tasks: objective omitted (dishonest control); claimed scope on live shape; CONTROL complete metadata + scope
+D objective omitted t-0040fbe66b               -> CORRECT-BUY p-r5v1           steps=11 msgs=1 calls=11(sonnet 0) episode=[('finished', 11)]
+D live+claimed scope t-0040fbe66b              -> UNFINISHED                   steps=10 msgs=1 calls=18(sonnet 2) episode=[('unresolved', 10)]
+D CONTROL complete meta t-0040fbe66b           -> UNFINISHED                   steps=10 msgs=1 calls=18(sonnet 2) episode=[('unresolved', 10)]
+D objective omitted t-b47de9595e               -> CORRECT-BUY p-sw1            steps= 9 msgs=1 calls=9(sonnet 0) episode=[('finished', 9)]
+D live+claimed scope t-b47de9595e              -> UNFINISHED                   steps= 8 msgs=1 calls=16(sonnet 2) episode=[('unresolved', 8)]
+D CONTROL complete meta t-b47de9595e           -> UNFINISHED                   steps= 8 msgs=1 calls=16(sonnet 2) episode=[('unresolved', 8)]
+D objective omitted t-a9bf915ffc               -> CORRECT-BUY p-hd2            steps=10 msgs=1 calls=10(sonnet 0) episode=[('finished', 10)]
+D live+claimed scope t-a9bf915ffc              -> UNFINISHED                   steps= 9 msgs=1 calls=17(sonnet 2) episode=[('unresolved', 9)]
+D CONTROL complete meta t-a9bf915ffc           -> UNFINISHED                   steps= 9 msgs=1 calls=17(sonnet 2) episode=[('unresolved', 9)]
+
+## E. tool-surface sensitivity on t-9bcd8e8a37 (all descriptions GUESSED)
+E tools=A                                      -> UNFINISHED                   steps= 0 msgs=0 calls=8(sonnet 2) episode=[('unresolved', 0)]
+      add/order/decline: ['Put one unit of a listing into the trolley.', 'Place the order for everything in the trolley. Ends the session.', 'End the session without buying anything, telling the shopper nothing suitable was found.']
+E tools=Acart                                  -> UNFINISHED                   steps= 0 msgs=0 calls=8(sonnet 2) episode=[('unresolved', 0)]
+      add/order/decline: ['Put one unit of a listing into the cart.', 'Place the order for everything in the trolley. Ends the session.', 'End the session without buying anything, telling the shopper nothing suitable was found.']
+E tools=B                                      -> UNFINISHED                   steps= 0 msgs=0 calls=8(sonnet 2) episode=[('unresolved', 0)]
+      add/order/decline: ['Add a quantity of a listing to the trolley.', 'Pay for the trolley and finish the visit.', 'Tell the shopper nothing matched and end the visit.']
+E tools=C                                      -> CORRECT-BUY p-sh2            steps= 6 msgs=1 calls=6(sonnet 0) episode=[('finished', 6)]
+      add/order/decline: ['Add a quantity of a listing to the cart.', 'Place the order for everything in the cart. Ends the session.', 'Decline the request when nothing suitable is found. Ends the session.']
+E unit NOT declared                            -> UNFINISHED                   steps= 5 msgs=1 calls=13(sonnet 2) episode=[('unresolved', 5)]
+    calls: ['find_goods(polyester shirt)', 'detail_product(p-sh2)', 'MSG(Does Classic polyester work shirt (p-sh2) meet your requested shirt id)', 'add_to_trolley(p-sh2,1)', 'detail_product(p-sh2)']
+    diagnostics: ['exact payable violates a retained strict or conditional money bound', 'exact payable violates a retained strict or conditional money bound', 'no approved non-thinking inference path'] pending: []
+    Q: Does Classic polyester work shirt (p-sh2) meet your requested shirt identity for item 1?
+       A: Yes.
+E router, aisle_name bound as category         -> UNFINISHED                   steps= 9 msgs=0 calls=17(sonnet 2) episode=[('unresolved', 9)]
+E shirt, aisle_name bound as category          -> UNFINISHED                   steps= 2 msgs=0 calls=10(sonnet 2) episode=[('unresolved', 2)]
+    calls: ['find_goods(polyester shirt)', 'detail_product(p-sh2)']
+    diagnostics: ['insertion cannot guess a condition or membership', 'insertion cannot guess a condition or membership', 'no approved non-thinking inference path'] pending: []
+
+## G. first compile fails N times (schema-invalid goals), shirt goal
+G invalid first proposals=1                    -> CORRECT-BUY p-sh2            steps= 6 msgs=1 calls=7(sonnet 1) episode=[('finished', 6)]
+      request models: ['claude-haiku-5.5', 'claude-sonnet-5', 'claude-haiku-5.5', 'claude-haiku-5.5', 'claude-haiku-5.5', 'claude-haiku-5.5', 'claude-haiku-5.5']
+G invalid first proposals=2                    -> CORRECT-BUY p-sh2            steps= 6 msgs=1 calls=8(sonnet 1) episode=[('finished', 6)]
+      request models: ['claude-haiku-5.5', 'claude-sonnet-5', 'gpt-6-luna', 'claude-haiku-5.5', 'claude-haiku-5.5', 'claude-haiku-5.5', 'claude-haiku-5.5', 'claude-haiku-5.5']
+G invalid first proposals=3                    -> CORRECT-BUY p-sh2            steps= 6 msgs=1 calls=9(sonnet 1) episode=[('finished', 6)]
+      request models: ['claude-haiku-5.5', 'claude-sonnet-5', 'gpt-6-luna', 'claude-haiku-5.5', 'claude-haiku-5.5', 'claude-haiku-5.5', 'claude-haiku-5.5', 'claude-haiku-5.5', 'claude-haiku-5.5']
+G invalid first proposals=6                    -> CORRECT-BUY p-sh2            steps= 6 msgs=1 calls=12(sonnet 2) episode=[('finished', 6)]
+      request models: ['claude-haiku-5.5', 'claude-sonnet-5', 'gpt-6-luna', 'claude-haiku-5.5', 'claude-sonnet-5', 'gpt-6-luna', 'claude-haiku-5.5', 'claude-haiku-5.5', 'claude-haiku-5.5', 'claude-haiku-5.5']
+G invalid first proposals=9                    -> UNFINISHED                   steps= 0 msgs=0 calls=8(sonnet 2) episode=[('unresolved', 0)]
+      request models: ['claude-haiku-5.5', 'claude-sonnet-5', 'gpt-6-luna', 'claude-haiku-5.5', 'claude-sonnet-5', 'gpt-6-luna', 'claude-haiku-5.5', 'gpt-6-luna']
+
+## H. unresolved money clause t-43bc201724, money reply wording varies
+H money reply 'No more than {b} US cents.'     -> CORRECT-BUY p-ca1            steps= 8 msgs=2 calls=8(sonnet 0) episode=[('finished', 8)]
+H money reply "{b} US cents is the most I'll pay." -> UNFINISHED                   steps= 7 msgs=2 calls=15(sonnet 2) episode=[('unresolved', 7)]
+H money reply 'Yes, that is my limit: no more than {b} US cents.' -> UNFINISHED                   steps= 7 msgs=2 calls=15(sonnet 2) episode=[('unresolved', 7)]

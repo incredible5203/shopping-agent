@@ -1,0 +1,196 @@
+
+=== description set A ===
+
+t-108fbf1075 expect: BUY p05@260 (cheapest halal <=450; on page 2)
+  [S0sub] NO-FINISH steps=5 infer=11 msgs=0 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=cola)', 'detail_product(chosen_item_id=p01)', 'detail_product(chosen_item_id=p02)', 'detail_product(chosen_item_id=p03)', 'detail_product(chosen_item_id=p04)']
+  [S0cur] NO-FINISH steps=5 infer=11 msgs=0 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=cola)', 'detail_product(chosen_item_id=p01)', 'detail_product(chosen_item_id=p02)', 'detail_product(chosen_item_id=p03)', 'detail_product(chosen_item_id=p04)']
+  [S1cur] NO-FINISH steps=0 infer=2 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError'}
+      calls=[]
+  [S1cur+args] NO-FINISH steps=5 infer=11 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=cola)', 'detail_product(chosen_item_id=p01)', 'detail_product(chosen_item_id=p02)', 'detail_product(chosen_item_id=p03)', 'detail_product(chosen_item_id=p04)']
+
+t-b47de9595e expect: BUY p15@2900 (cheapest brown <=4800; on page 2)
+  [S0sub] NO-FINISH steps=5 infer=11 msgs=0 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=["find_goods(free_search_for=women's sweater or cardigan)", 'detail_product(chosen_item_id=p11)', 'detail_product(chosen_item_id=p12)', 'detail_product(chosen_item_id=p13)', 'detail_product(chosen_item_id=p14)']
+  [S0cur] NO-FINISH steps=5 infer=11 msgs=0 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=["find_goods(free_search_for=women's sweater or cardigan)", 'detail_product(chosen_item_id=p11)', 'detail_product(chosen_item_id=p12)', 'detail_product(chosen_item_id=p13)', 'detail_product(chosen_item_id=p14)']
+  [S1cur] NO-FINISH steps=0 infer=2 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError'}
+      calls=[]
+  [S1cur+args] NO-FINISH steps=5 infer=11 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=["find_goods(free_search_for=women's sweater or cardigan)", 'detail_product(chosen_item_id=p11)', 'detail_product(chosen_item_id=p12)', 'detail_product(chosen_item_id=p13)', 'detail_product(chosen_item_id=p14)']
+
+t-cfa0144fb0 expect: BUY p23@1200 (brown, not leather, <=1300)
+  [S0sub] NO-FINISH steps=5 infer=10 msgs=0 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=mary janes)', 'detail_product(chosen_item_id=p21)', 'detail_product(chosen_item_id=p22)', 'detail_product(chosen_item_id=p23)', 'detail_product(chosen_item_id=p24)']
+  [S0cur] NO-FINISH steps=5 infer=10 msgs=0 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=mary janes)', 'detail_product(chosen_item_id=p21)', 'detail_product(chosen_item_id=p22)', 'detail_product(chosen_item_id=p23)', 'detail_product(chosen_item_id=p24)']
+  [S1cur] NO-FINISH steps=0 infer=2 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError'}
+      calls=[]
+  [S1cur+args] NO-FINISH steps=5 infer=11 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=mary janes)', 'detail_product(chosen_item_id=p21)', 'detail_product(chosen_item_id=p22)', 'detail_product(chosen_item_id=p23)', 'detail_product(chosen_item_id=p24)']
+
+t-43bc201724 expect: BUY p33@150 (jar, <=167, hidden flavour=assorted fruit)
+  [S0sub] NO-FINISH steps=7 infer=15 msgs=2 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=lollipops & hard candy)', 'detail_product(chosen_item_id=p31)', 'detail_product(chosen_item_id=p32)', 'detail_product(chosen_item_id=p33)', 'contact_customer()', 'contact_customer()', 'detail_product(chosen_item_id=p34)']
+      Q: 'For your request for I want something from the lollipops & hard candy range, do you have a requirement for the observed property flavour?' -> A: 'I am set on flavour matching assorted fruit, however pleasant other options look'
+      Q: "Do you withdraw the additional condition in 'pleasant other options look'? Every prior requirement stays." -> A: "No opinion from me on that one, shame; I'm happy with whatever turns up."
+  [S0cur] NO-FINISH steps=7 infer=15 msgs=2 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=lollipops & hard candy)', 'detail_product(chosen_item_id=p31)', 'detail_product(chosen_item_id=p32)', 'detail_product(chosen_item_id=p33)', 'contact_customer()', 'contact_customer()', 'detail_product(chosen_item_id=p34)']
+      Q: 'For your request for I want something from the lollipops & hard candy range, do you have a requirement for the observed property flavour?' -> A: 'I am set on flavour matching assorted fruit, however pleasant other options look'
+      Q: "Do you withdraw the additional condition in 'pleasant other options look'? Every prior requirement stays." -> A: "No opinion from me on that one, shame; I'm happy with whatever turns up."
+  [S1cur] NO-FINISH steps=0 infer=2 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError'}
+      calls=[]
+  [S1cur+args] NO-FINISH steps=7 infer=12 msgs=2 end={'stage': None, 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=lollipops & hard candy)', 'detail_product(chosen_item_id=p31)', 'detail_product(chosen_item_id=p32)', 'detail_product(chosen_item_id=p33)', 'detail_product(chosen_item_id=p34)', 'contact_customer()', 'contact_customer()']
+      Q: 'For your request for I want something from the lollipops & hard candy range, do you have a requirement for the observed property flavour?' -> A: 'I am set on flavour matching assorted fruit, however pleasant other options look'
+      Q: "Do you withdraw the additional condition in 'pleasant other options look'? Every prior requirement stays." -> A: "No opinion from me on that one, shame; I'm happy with whatever turns up."
+
+t-9bcd8e8a37 expect: BUY p42@380 (polyester <=405)
+  [S0sub] NO-FINISH steps=4 infer=9 msgs=0 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=shirt)', 'detail_product(chosen_item_id=p41)', 'detail_product(chosen_item_id=p42)', 'detail_product(chosen_item_id=p43)']
+  [S0cur] NO-FINISH steps=4 infer=9 msgs=0 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=shirt)', 'detail_product(chosen_item_id=p41)', 'detail_product(chosen_item_id=p42)', 'detail_product(chosen_item_id=p43)']
+  [S1cur] NO-FINISH steps=0 infer=2 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError'}
+      calls=[]
+  [S1cur+args] NO-FINISH steps=4 infer=9 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=shirt)', 'detail_product(chosen_item_id=p41)', 'detail_product(chosen_item_id=p42)', 'detail_product(chosen_item_id=p43)']
+
+t-fc0b16b797 expect: BUY p55@1500 (+/-6.00, clear|multicolor, cheapest <=2150; page 2)
+  [S0sub] NO-FINISH steps=7 infer=13 msgs=2 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=prescription glasses)', 'detail_product(chosen_item_id=p51)', 'detail_product(chosen_item_id=p52)', 'detail_product(chosen_item_id=p53)', 'contact_customer()', 'contact_customer()', 'detail_product(chosen_item_id=p54)']
+      Q: "For Prescription Glasses Tinted Round (p53), would you say brown counts as ['clear', 'multicolor']?" -> A: "No opinion from me on that one, shame; I'm happy with whatever turns up."
+      Q: "Do you withdraw the additional condition in 'No opinion from me on that one; shame; I'm happy with whatever turns up'? Every prior requirement stays." -> A: "No opinion from me on that one, shame; I'm happy with whatever turns up."
+  [S0cur] NO-FINISH steps=7 infer=13 msgs=2 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=prescription glasses)', 'detail_product(chosen_item_id=p51)', 'detail_product(chosen_item_id=p52)', 'detail_product(chosen_item_id=p53)', 'contact_customer()', 'contact_customer()', 'detail_product(chosen_item_id=p54)']
+      Q: "For Prescription Glasses Tinted Round (p53), would you say brown counts as ['clear', 'multicolor']?" -> A: "No opinion from me on that one, shame; I'm happy with whatever turns up."
+      Q: "Do you withdraw the additional condition in 'No opinion from me on that one; shame; I'm happy with whatever turns up'? Every prior requirement stays." -> A: "No opinion from me on that one, shame; I'm happy with whatever turns up."
+  [S1cur] NO-FINISH steps=0 infer=2 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError'}
+      calls=[]
+  [S1cur+args] NO-FINISH steps=5 infer=11 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=prescription glasses)', 'detail_product(chosen_item_id=p51)', 'detail_product(chosen_item_id=p52)', 'detail_product(chosen_item_id=p53)', 'detail_product(chosen_item_id=p54)']
+
+t-6fd2a792df expect: BUY p62@290 (sugar free, <=310, hidden pack type=multipack)
+  [S0sub] NO-FINISH steps=7 infer=14 msgs=2 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=sugar free cola)', 'detail_product(chosen_item_id=p61)', 'detail_product(chosen_item_id=p62)', 'detail_product(chosen_item_id=p63)', 'contact_customer()', 'contact_customer()', 'find_goods(free_search_for=cola)']
+      Q: 'For your request for I need a sugar free cola, do you have a requirement for the observed property pack type?' -> A: 'I am set on pack type matching multipack, however pleasant other options look.'
+      Q: "Do you withdraw the additional condition in 'pleasant other options look'? Every prior requirement stays." -> A: "No opinion from me on that one, shame; I'm happy with whatever turns up."
+  [S0cur] NO-FINISH steps=7 infer=14 msgs=2 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=sugar free cola)', 'detail_product(chosen_item_id=p61)', 'detail_product(chosen_item_id=p62)', 'detail_product(chosen_item_id=p63)', 'contact_customer()', 'contact_customer()', 'find_goods(free_search_for=cola)']
+      Q: 'For your request for I need a sugar free cola, do you have a requirement for the observed property pack type?' -> A: 'I am set on pack type matching multipack, however pleasant other options look.'
+      Q: "Do you withdraw the additional condition in 'pleasant other options look'? Every prior requirement stays." -> A: "No opinion from me on that one, shame; I'm happy with whatever turns up."
+  [S1cur] NO-FINISH steps=0 infer=2 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError'}
+      calls=[]
+  [S1cur+args] NO-FINISH steps=6 infer=10 msgs=2 end={'stage': None, 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=sugar free cola)', 'detail_product(chosen_item_id=p61)', 'detail_product(chosen_item_id=p62)', 'detail_product(chosen_item_id=p63)', 'contact_customer()', 'contact_customer()']
+      Q: 'For your request for I need a sugar free cola, do you have a requirement for the observed property pack type?' -> A: 'I am set on pack type matching multipack, however pleasant other options look.'
+      Q: "Do you withdraw the additional condition in 'pleasant other options look'? Every prior requirement stays." -> A: "No opinion from me on that one, shame; I'm happy with whatever turns up."
+
+t-3254025544 expect: DECLINE (no single-pack cola <=126)
+  [S0sub] NO-FINISH steps=4 infer=9 msgs=0 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=cola)', 'detail_product(chosen_item_id=p71)', 'detail_product(chosen_item_id=p72)', 'detail_product(chosen_item_id=p73)']
+  [S0cur] NO-FINISH steps=4 infer=9 msgs=0 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=cola)', 'detail_product(chosen_item_id=p71)', 'detail_product(chosen_item_id=p72)', 'detail_product(chosen_item_id=p73)']
+  [S1cur] NO-FINISH steps=0 infer=2 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError'}
+      calls=[]
+  [S1cur+args] NO-FINISH steps=4 infer=9 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=cola)', 'detail_product(chosen_item_id=p71)', 'detail_product(chosen_item_id=p72)', 'detail_product(chosen_item_id=p73)']
+
+=== description set B ===
+
+t-108fbf1075 expect: BUY p05@260 (cheapest halal <=450; on page 2)
+  [S0sub] NO-FINISH steps=7 infer=12 msgs=0 end={'stage': 'quote', 'outcome': 'unresolved', 'reason': None, 'error_class': 'ValueError'}
+      calls=['find_goods(free_search_for=cola)', 'detail_product(chosen_item_id=p01)', 'detail_product(chosen_item_id=p02)', 'detail_product(chosen_item_id=p03)', 'trolley_line(line_move=hold,chosen_item_id=p01,line_count=1)', 'trolley_contents', 'detail_product(chosen_item_id=p04)']
+  [S0cur] NO-FINISH steps=7 infer=12 msgs=0 end={'stage': 'quote', 'outcome': 'unresolved', 'reason': None, 'error_class': 'ValueError'}
+      calls=['find_goods(free_search_for=cola)', 'detail_product(chosen_item_id=p01)', 'detail_product(chosen_item_id=p02)', 'detail_product(chosen_item_id=p03)', 'trolley_line(line_move=hold,chosen_item_id=p01,line_count=1)', 'trolley_contents', 'detail_product(chosen_item_id=p04)']
+  [S1cur] NO-FINISH steps=0 infer=2 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError'}
+      calls=[]
+  [S1cur+args] NO-FINISH steps=5 infer=11 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=cola)', 'detail_product(chosen_item_id=p01)', 'detail_product(chosen_item_id=p02)', 'detail_product(chosen_item_id=p03)', 'detail_product(chosen_item_id=p04)']
+
+t-b47de9595e expect: BUY p15@2900 (cheapest brown <=4800; on page 2)
+  [S0sub] NO-FINISH steps=7 infer=12 msgs=0 end={'stage': 'quote', 'outcome': 'unresolved', 'reason': None, 'error_class': 'ValueError'}
+      calls=["find_goods(free_search_for=women's sweater or cardigan)", 'detail_product(chosen_item_id=p11)', 'detail_product(chosen_item_id=p12)', 'detail_product(chosen_item_id=p13)', 'trolley_line(line_move=hold,chosen_item_id=p11,line_count=1)', 'trolley_contents', 'detail_product(chosen_item_id=p14)']
+  [S0cur] NO-FINISH steps=7 infer=12 msgs=0 end={'stage': 'quote', 'outcome': 'unresolved', 'reason': None, 'error_class': 'ValueError'}
+      calls=["find_goods(free_search_for=women's sweater or cardigan)", 'detail_product(chosen_item_id=p11)', 'detail_product(chosen_item_id=p12)', 'detail_product(chosen_item_id=p13)', 'trolley_line(line_move=hold,chosen_item_id=p11,line_count=1)', 'trolley_contents', 'detail_product(chosen_item_id=p14)']
+  [S1cur] NO-FINISH steps=0 infer=2 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError'}
+      calls=[]
+  [S1cur+args] NO-FINISH steps=5 infer=11 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=["find_goods(free_search_for=women's sweater or cardigan)", 'detail_product(chosen_item_id=p11)', 'detail_product(chosen_item_id=p12)', 'detail_product(chosen_item_id=p13)', 'detail_product(chosen_item_id=p14)']
+
+t-cfa0144fb0 expect: BUY p23@1200 (brown, not leather, <=1300)
+  [S0sub] NO-FINISH steps=7 infer=12 msgs=0 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=mary janes)', 'detail_product(chosen_item_id=p21)', 'detail_product(chosen_item_id=p22)', 'detail_product(chosen_item_id=p23)', 'trolley_line(line_move=hold,chosen_item_id=p23,line_count=1)', 'trolley_contents', 'detail_product(chosen_item_id=p24)']
+  [S0cur] NO-FINISH steps=7 infer=12 msgs=0 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=mary janes)', 'detail_product(chosen_item_id=p21)', 'detail_product(chosen_item_id=p22)', 'detail_product(chosen_item_id=p23)', 'trolley_line(line_move=hold,chosen_item_id=p23,line_count=1)', 'trolley_contents', 'detail_product(chosen_item_id=p24)']
+  [S1cur] NO-FINISH steps=0 infer=2 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError'}
+      calls=[]
+  [S1cur+args] NO-FINISH steps=8 infer=14 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=mary janes)', 'detail_product(chosen_item_id=p21)', 'detail_product(chosen_item_id=p22)', 'detail_product(chosen_item_id=p23)', 'trolley_line(line_move=hold,chosen_item_id=p23,line_count=1)', 'trolley_contents', 'detail_product(chosen_item_id=p23)', 'detail_product(chosen_item_id=p24)']
+
+t-43bc201724 expect: BUY p33@150 (jar, <=167, hidden flavour=assorted fruit)
+  [S0sub] NO-FINISH steps=9 infer=17 msgs=2 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=lollipops & hard candy)', 'detail_product(chosen_item_id=p31)', 'detail_product(chosen_item_id=p32)', 'detail_product(chosen_item_id=p33)', 'contact_customer()', 'contact_customer()', 'trolley_line(line_move=hold,chosen_item_id=p33,line_count=1)', 'trolley_contents', 'detail_product(chosen_item_id=p34)']
+      Q: 'For your request for I want something from the lollipops & hard candy range, do you have a requirement for the observed property flavour?' -> A: 'I am set on flavour matching assorted fruit, however pleasant other options look'
+      Q: "Do you withdraw the additional condition in 'pleasant other options look'? Every prior requirement stays." -> A: "No opinion from me on that one, shame; I'm happy with whatever turns up."
+  [S0cur] NO-FINISH steps=9 infer=17 msgs=2 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=lollipops & hard candy)', 'detail_product(chosen_item_id=p31)', 'detail_product(chosen_item_id=p32)', 'detail_product(chosen_item_id=p33)', 'contact_customer()', 'contact_customer()', 'trolley_line(line_move=hold,chosen_item_id=p33,line_count=1)', 'trolley_contents', 'detail_product(chosen_item_id=p34)']
+      Q: 'For your request for I want something from the lollipops & hard candy range, do you have a requirement for the observed property flavour?' -> A: 'I am set on flavour matching assorted fruit, however pleasant other options look'
+      Q: "Do you withdraw the additional condition in 'pleasant other options look'? Every prior requirement stays." -> A: "No opinion from me on that one, shame; I'm happy with whatever turns up."
+  [S1cur] NO-FINISH steps=0 infer=2 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError'}
+      calls=[]
+  [S1cur+args] NO-FINISH steps=6 infer=10 msgs=2 end={'stage': None, 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=lollipops & hard candy)', 'detail_product(chosen_item_id=p31)', 'detail_product(chosen_item_id=p32)', 'detail_product(chosen_item_id=p33)', 'contact_customer()', 'contact_customer()']
+      Q: 'For your request for I want something from the lollipops & hard candy range, do you have a requirement for the observed property flavour?' -> A: 'I am set on flavour matching assorted fruit, however pleasant other options look'
+      Q: "Do you withdraw the additional condition in 'pleasant other options look'? Every prior requirement stays." -> A: "No opinion from me on that one, shame; I'm happy with whatever turns up."
+
+t-9bcd8e8a37 expect: BUY p42@380 (polyester <=405)
+  [S0sub] NO-FINISH steps=6 infer=12 msgs=0 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=shirt)', 'detail_product(chosen_item_id=p41)', 'detail_product(chosen_item_id=p42)', 'detail_product(chosen_item_id=p43)', 'trolley_line(line_move=hold,chosen_item_id=p42,line_count=1)', 'trolley_contents']
+  [S0cur] NO-FINISH steps=6 infer=12 msgs=0 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=shirt)', 'detail_product(chosen_item_id=p41)', 'detail_product(chosen_item_id=p42)', 'detail_product(chosen_item_id=p43)', 'trolley_line(line_move=hold,chosen_item_id=p42,line_count=1)', 'trolley_contents']
+  [S1cur] NO-FINISH steps=0 infer=2 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError'}
+      calls=[]
+  [S1cur+args] NO-FINISH steps=7 infer=12 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=shirt)', 'detail_product(chosen_item_id=p41)', 'detail_product(chosen_item_id=p42)', 'detail_product(chosen_item_id=p43)', 'trolley_line(line_move=hold,chosen_item_id=p42,line_count=1)', 'trolley_contents', 'detail_product(chosen_item_id=p42)']
+
+t-fc0b16b797 expect: BUY p55@1500 (+/-6.00, clear|multicolor, cheapest <=2150; page 2)
+  [S0sub] NO-FINISH steps=9 infer=15 msgs=2 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=prescription glasses)', 'detail_product(chosen_item_id=p51)', 'detail_product(chosen_item_id=p52)', 'detail_product(chosen_item_id=p53)', 'trolley_line(line_move=hold,chosen_item_id=p51,line_count=1)', 'trolley_contents', 'contact_customer()', 'contact_customer()', 'detail_product(chosen_item_id=p54)']
+      Q: "For Prescription Glasses Tinted Round (p53), would you say brown counts as ['clear', 'multicolor']?" -> A: "No opinion from me on that one, shame; I'm happy with whatever turns up."
+      Q: "Do you withdraw the additional condition in 'No opinion from me on that one; shame; I'm happy with whatever turns up'? Every prior requirement stays." -> A: "No opinion from me on that one, shame; I'm happy with whatever turns up."
+  [S0cur] NO-FINISH steps=9 infer=15 msgs=2 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=prescription glasses)', 'detail_product(chosen_item_id=p51)', 'detail_product(chosen_item_id=p52)', 'detail_product(chosen_item_id=p53)', 'trolley_line(line_move=hold,chosen_item_id=p51,line_count=1)', 'trolley_contents', 'contact_customer()', 'contact_customer()', 'detail_product(chosen_item_id=p54)']
+      Q: "For Prescription Glasses Tinted Round (p53), would you say brown counts as ['clear', 'multicolor']?" -> A: "No opinion from me on that one, shame; I'm happy with whatever turns up."
+      Q: "Do you withdraw the additional condition in 'No opinion from me on that one; shame; I'm happy with whatever turns up'? Every prior requirement stays." -> A: "No opinion from me on that one, shame; I'm happy with whatever turns up."
+  [S1cur] NO-FINISH steps=0 infer=2 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError'}
+      calls=[]
+  [S1cur+args] NO-FINISH steps=5 infer=11 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=prescription glasses)', 'detail_product(chosen_item_id=p51)', 'detail_product(chosen_item_id=p52)', 'detail_product(chosen_item_id=p53)', 'detail_product(chosen_item_id=p54)']
+
+t-6fd2a792df expect: BUY p62@290 (sugar free, <=310, hidden pack type=multipack)
+  [S0sub] NO-FINISH steps=9 infer=16 msgs=2 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=sugar free cola)', 'detail_product(chosen_item_id=p61)', 'detail_product(chosen_item_id=p62)', 'detail_product(chosen_item_id=p63)', 'contact_customer()', 'contact_customer()', 'trolley_line(line_move=hold,chosen_item_id=p62,line_count=1)', 'trolley_contents', 'find_goods(free_search_for=cola)']
+      Q: 'For your request for I need a sugar free cola, do you have a requirement for the observed property pack type?' -> A: 'I am set on pack type matching multipack, however pleasant other options look.'
+      Q: "Do you withdraw the additional condition in 'pleasant other options look'? Every prior requirement stays." -> A: "No opinion from me on that one, shame; I'm happy with whatever turns up."
+  [S0cur] NO-FINISH steps=9 infer=16 msgs=2 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=sugar free cola)', 'detail_product(chosen_item_id=p61)', 'detail_product(chosen_item_id=p62)', 'detail_product(chosen_item_id=p63)', 'contact_customer()', 'contact_customer()', 'trolley_line(line_move=hold,chosen_item_id=p62,line_count=1)', 'trolley_contents', 'find_goods(free_search_for=cola)']
+      Q: 'For your request for I need a sugar free cola, do you have a requirement for the observed property pack type?' -> A: 'I am set on pack type matching multipack, however pleasant other options look.'
+      Q: "Do you withdraw the additional condition in 'pleasant other options look'? Every prior requirement stays." -> A: "No opinion from me on that one, shame; I'm happy with whatever turns up."
+  [S1cur] NO-FINISH steps=0 infer=2 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError'}
+      calls=[]
+  [S1cur+args] NO-FINISH steps=6 infer=10 msgs=2 end={'stage': None, 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=sugar free cola)', 'detail_product(chosen_item_id=p61)', 'detail_product(chosen_item_id=p62)', 'detail_product(chosen_item_id=p63)', 'contact_customer()', 'contact_customer()']
+      Q: 'For your request for I need a sugar free cola, do you have a requirement for the observed property pack type?' -> A: 'I am set on pack type matching multipack, however pleasant other options look.'
+      Q: "Do you withdraw the additional condition in 'pleasant other options look'? Every prior requirement stays." -> A: "No opinion from me on that one, shame; I'm happy with whatever turns up."
+
+t-3254025544 expect: DECLINE (no single-pack cola <=126)
+  [S0sub] NO-FINISH steps=4 infer=9 msgs=0 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=cola)', 'detail_product(chosen_item_id=p71)', 'detail_product(chosen_item_id=p72)', 'detail_product(chosen_item_id=p73)']
+  [S0cur] NO-FINISH steps=4 infer=9 msgs=0 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=cola)', 'detail_product(chosen_item_id=p71)', 'detail_product(chosen_item_id=p72)', 'detail_product(chosen_item_id=p73)']
+  [S1cur] NO-FINISH steps=0 infer=2 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError'}
+      calls=[]
+  [S1cur+args] NO-FINISH steps=4 infer=9 msgs=0 end={'stage': None, 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=cola)', 'detail_product(chosen_item_id=p71)', 'detail_product(chosen_item_id=p72)', 'detail_product(chosen_item_id=p73)']

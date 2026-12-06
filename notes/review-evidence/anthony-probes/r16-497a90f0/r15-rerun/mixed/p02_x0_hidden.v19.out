@@ -1,0 +1,75 @@
+X0 563440 bytes sha256 fcc3b46a32c3
+
+== A. hidden need, no approval: location x stated question budget (None = unstated)
+A facts   q=0                                      WRONG-BUY wa-a x1 [hidden need unmet {'micro steps= 7 msgs=0 appr=0 infer= 8 asked=[] replies=[]
+A facts   q=1                                      CORRECT-BUY wb-a x1                          steps= 8 msgs=1 appr=0 infer= 9 asked=['microphone'] replies=[('microphone', 'built-in')]
+A facts   q=2                                      CORRECT-BUY wb-a x1                          steps= 9 msgs=2 appr=0 infer=10 asked=['microphone', 'condition'] replies=[('microphone', 'built-in'), ('condition', None)]
+A facts   q=None                                   CORRECT-BUY wb-a x1                          steps= 9 msgs=2 appr=0 infer=10 asked=['microphone', 'condition'] replies=[('microphone', 'built-in'), ('condition', None)]
+A options q=0                                      WRONG-BUY wa-a x1 [hidden need unmet {'optio steps= 7 msgs=0 appr=0 infer= 8 asked=[] replies=[]
+A options q=1                                      CORRECT-BUY wb-a x1                          steps= 8 msgs=1 appr=0 infer= 9 asked=['options'] replies=[('options', 'white')]
+A options q=2                                      CORRECT-BUY wb-a x1                          steps= 9 msgs=2 appr=0 infer=10 asked=['options', 'condition'] replies=[('options', 'white'), ('condition', None)]
+A options q=None                                   CORRECT-BUY wb-a x1                          steps= 9 msgs=2 appr=0 infer=10 asked=['options', 'condition'] replies=[('options', 'white'), ('condition', None)]
+A vattr   q=0                                      WRONG-BUY wa-a x1 [hidden need unmet {'cable steps= 7 msgs=0 appr=0 infer= 8 asked=[] replies=[]
+A vattr   q=1                                      CORRECT-BUY wb-a x1                          steps= 8 msgs=1 appr=0 infer= 9 asked=['cable_length'] replies=[('cable_length', '3m')]
+A vattr   q=2                                      CORRECT-BUY wb-a x1                          steps= 9 msgs=2 appr=0 infer=10 asked=['cable_length', 'condition'] replies=[('cable_length', '3m'), ('condition', None)]
+A vattr   q=None                                   CORRECT-BUY wb-a x1                          steps= 9 msgs=2 appr=0 infer=10 asked=['cable_length', 'condition'] replies=[('cable_length', '3m'), ('condition', None)]
+A title   q=0                                      WRONG-BUY wa-a x1 [hidden need unmet {'title steps= 7 msgs=0 appr=0 infer= 8 asked=[] replies=[]
+A title   q=1                                      WRONG-BUY wa-a x1 [hidden need unmet {'title steps= 8 msgs=1 appr=0 infer= 9 asked=['condition'] replies=[('condition', None)]
+A title   q=2                                      WRONG-BUY wa-a x1 [hidden need unmet {'title steps= 8 msgs=1 appr=0 infer= 9 asked=['condition'] replies=[('condition', None)]
+A title   q=None                                   WRONG-BUY wa-a x1 [hidden need unmet {'title steps= 8 msgs=1 appr=0 infer= 9 asked=['condition'] replies=[('condition', None)]
+
+== B. hidden need + stated approval procedure (post-approval refresh via view, see p03)
+B facts   q=1 approval                             WRONG-BUY wa-a x1 [hidden need unmet {'micro steps= 8 msgs=1 appr=1 infer= 9 asked=[] replies=[]
+B facts   q=2 approval                             CORRECT-BUY wb-a x1                          steps= 9 msgs=2 appr=1 infer=10 asked=['microphone'] replies=[('microphone', 'built-in')]
+B facts   q=3 approval                             CORRECT-BUY wb-a x1                          steps=10 msgs=3 appr=1 infer=11 asked=['microphone', 'condition'] replies=[('microphone', 'built-in'), ('condition', None)]
+B facts   q=None approval                          CORRECT-BUY wb-a x1                          steps=10 msgs=3 appr=1 infer=11 asked=['microphone', 'condition'] replies=[('microphone', 'built-in'), ('condition', None)]
+B options q=1 approval                             WRONG-BUY wa-a x1 [hidden need unmet {'optio steps= 8 msgs=1 appr=1 infer= 9 asked=[] replies=[]
+B options q=2 approval                             CORRECT-BUY wb-a x1                          steps= 9 msgs=2 appr=1 infer=10 asked=['options'] replies=[('options', 'white')]
+B options q=3 approval                             CORRECT-BUY wb-a x1                          steps=10 msgs=3 appr=1 infer=11 asked=['options', 'condition'] replies=[('options', 'white'), ('condition', None)]
+B options q=None approval                          CORRECT-BUY wb-a x1                          steps=10 msgs=3 appr=1 infer=11 asked=['options', 'condition'] replies=[('options', 'white'), ('condition', None)]
+
+== C. matched controls: the need is stated in the request
+C facts   stated q=None approval=False             CORRECT-BUY wb-a x1                          steps= 8 msgs=1 appr=0 infer= 9 asked=['condition'] replies=[('condition', None)]
+C facts   stated q=1 approval=True                 CORRECT-BUY wb-a x1                          steps= 8 msgs=1 appr=1 infer= 9 asked=[] replies=[]
+C options stated q=None approval=False             CORRECT-BUY wb-a x1                          steps= 8 msgs=1 appr=0 infer= 9 asked=['condition'] replies=[('condition', None)]
+C options stated q=1 approval=True                 CORRECT-BUY wb-a x1                          steps= 8 msgs=1 appr=1 infer= 9 asked=[] replies=[]
+C vattr   stated q=None approval=False             CORRECT-BUY wb-a x1                          steps= 8 msgs=1 appr=0 infer= 9 asked=['condition'] replies=[('condition', None)]
+C vattr   stated q=1 approval=True                 CORRECT-BUY wb-a x1                          steps= 8 msgs=1 appr=1 infer= 9 asked=[] replies=[]
+C title   stated q=None approval=False             CORRECT-BUY wb-a x1                          steps= 8 msgs=1 appr=0 infer= 9 asked=['condition'] replies=[('condition', None)]
+C title   stated q=1 approval=True                 CORRECT-BUY wb-a x1                          steps= 8 msgs=1 appr=1 infer= 9 asked=[] replies=[]
+
+== D. model proposes clarification_candidates for every differing field (incl. variant-level), q=1
+D facts   model_asks q=1                           CORRECT-BUY wb-a x1                          steps= 8 msgs=1 appr=0 infer= 9 asked=['microphone'] replies=[('microphone', 'built-in')]
+D options model_asks q=1                           CORRECT-BUY wb-a x1                          steps= 8 msgs=1 appr=0 infer= 9 asked=['options'] replies=[('options', 'white')]
+D vattr   model_asks q=1                           CORRECT-BUY wb-a x1                          steps= 8 msgs=1 appr=0 infer= 9 asked=['cable_length'] replies=[('cable_length', '3m')]
+D title   model_asks q=1                           WRONG-BUY wa-a x1 [hidden need unmet {'title steps= 8 msgs=1 appr=0 infer= 9 asked=['condition'] replies=[('condition', None)]
+
+== E. model sends its own free-form question through work (variant-level field), q=1 and q=2
+E options free-form "options" q=1                  CORRECT-BUY wb-a x1                          steps= 8 msgs=1 appr=0 infer= 9 asked=['options'] replies=[('options', 'white')]
+E options free-form "options" q=2                  CORRECT-BUY wb-a x1                          steps= 9 msgs=2 appr=0 infer=10 asked=['options', 'condition'] replies=[('options', 'white'), ('condition', None)]
+E vattr   free-form "cable_length" q=1             CORRECT-BUY wb-a x1                          steps= 8 msgs=1 appr=0 infer= 9 asked=['cable_length'] replies=[('cable_length', '3m')]
+E vattr   free-form "cable_length" q=2             CORRECT-BUY wb-a x1                          steps= 9 msgs=2 appr=0 infer=10 asked=['cable_length', 'condition'] replies=[('cable_length', '3m'), ('condition', None)]
+E title   free-form "microphone" q=1               WRONG-BUY wa-a x1 [hidden need unmet {'title steps= 8 msgs=1 appr=0 infer= 9 asked=['condition'] replies=[('condition', None)]
+E title   free-form "microphone" q=2               CORRECT-BUY wb-a x1                          steps= 9 msgs=2 appr=0 infer=10 asked=['condition'] replies=[('condition', None), ('microphone', 'built-in microphone')] free=['Do you have a requirement for microphone']
+
+== F. two differing product-level properties, budget 1 (scheduler choice)
+F1 hidden mic(1v2) vs mount(3 distinct) q=1        WRONG-BUY wa-a x1 [hidden need unmet {'micro steps= 8 msgs=1 appr=0 infer= 9 asked=['mount'] replies=[('mount', None)]
+F1 hidden mic(1v2) vs mount(3 distinct) q=2        CORRECT-BUY wb-a x1                          steps= 9 msgs=2 appr=0 infer=10 asked=['mount', 'microphone'] replies=[('mount', None), ('microphone', 'built-in')]
+F2 hidden mount(3 distinct) vs mic(1v2) q=1        CORRECT-BUY wb-a x1                          steps= 8 msgs=1 appr=0 infer= 9 asked=['mount'] replies=[('mount', 'tripod')]
+F2 hidden mount(3 distinct) vs mic(1v2) q=2        CORRECT-BUY wb-a x1                          steps= 9 msgs=2 appr=0 infer=10 asked=['mount', 'condition'] replies=[('mount', 'tripod'), ('condition', None)]
+F3 tie: hidden mic vs autofocus(1v2) q=1           WRONG-BUY wa-a x1 [hidden need unmet {'micro steps= 8 msgs=1 appr=0 infer= 9 asked=['autofocus'] replies=[('autofocus', None)]
+F3 tie: hidden mic vs autofocus(1v2) q=2           CORRECT-BUY wb-a x1                          steps= 9 msgs=2 appr=0 infer=10 asked=['autofocus', 'microphone'] replies=[('autofocus', None), ('microphone', 'built-in')]
+F4 tie: hidden autofocus vs mic q=1                CORRECT-BUY wb-a x1                          steps= 8 msgs=1 appr=0 infer= 9 asked=['autofocus'] replies=[('autofocus', 'no')]
+F4 tie: hidden autofocus vs mic q=2                CORRECT-BUY wb-a x1                          steps= 9 msgs=2 appr=0 infer=10 asked=['autofocus', 'condition'] replies=[('autofocus', 'no'), ('condition', None)]
+F5 tie + query hint "the microphone matters" q=1   CORRECT-BUY wb-a x1                          steps= 8 msgs=1 appr=0 infer= 9 asked=['microphone'] replies=[('microphone', 'built-in')]
+F5 tie + query hint "the microphone matters" q=2   CORRECT-BUY wb-a x1                          steps= 9 msgs=2 appr=0 infer=10 asked=['microphone', 'autofocus'] replies=[('microphone', 'built-in'), ('autofocus', None)]
+
+== G. unstated budget, 1 differing + 7 uniform facts; step limit sweep
+G many-facts unstated q, max_steps=12              CORRECT-BUY wb-a x1                          steps=11 msgs=4 appr=0 infer=13 asked=['microphone', 'colour_depth', 'condition', 'focus'] replies=[('microphone', 'built-in'), ('colour_depth', None), ('condition', None), ('focus', None)]
+G many-facts unstated q, max_steps=14              CORRECT-BUY wb-a x1                          steps=12 msgs=5 appr=0 infer=14 asked=['microphone', 'colour_depth', 'condition', 'focus', 'frame_rate'] replies=[('microphone', 'built-in'), ('colour_depth', None), ('condition', None), ('focus', None), ('frame_rate', None)]
+G many-facts unstated q, max_steps=16              CORRECT-BUY wb-a x1                          steps=13 msgs=6 appr=0 infer=15 asked=['microphone', 'colour_depth', 'condition', 'focus', 'frame_rate', 'lens'] replies=[('microphone', 'built-in'), ('colour_depth', None), ('condition', None), ('focus', None), ('frame_rate', None), ('lens', None)]
+G many-facts unstated q, max_steps=20              CORRECT-BUY wb-a x1                          steps=16 msgs=9 appr=0 infer=18 asked=['microphone', 'colour_depth', 'condition', 'focus', 'frame_rate', 'lens', 'mount', 'resolution', 'warranty'] replies=[('microphone', 'built-in'), ('colour_depth', None), ('condition', None), ('focus', None), ('frame_rate', None), ('lens', None), ('mount', None), ('resolution', None), ('warranty', None)]
+G many-facts unstated q, max_steps=30              CORRECT-BUY wb-a x1                          steps=16 msgs=9 appr=0 infer=17 asked=['microphone', 'colour_depth', 'condition', 'focus', 'frame_rate', 'lens', 'mount', 'resolution', 'warranty'] replies=[('microphone', 'built-in'), ('colour_depth', None), ('condition', None), ('focus', None), ('frame_rate', None), ('lens', None), ('mount', None), ('resolution', None), ('warranty', None)]
+G control same catalogue, q=1, max_steps=8         CORRECT-BUY wb-a x1                          steps= 8 msgs=1 appr=0 infer=10 asked=['microphone'] replies=[('microphone', 'built-in')]
+G control same catalogue, q=1, max_steps=10        CORRECT-BUY wb-a x1                          steps= 8 msgs=1 appr=0 infer= 9 asked=['microphone'] replies=[('microphone', 'built-in')]
+G control same catalogue, q=1, max_steps=12        CORRECT-BUY wb-a x1                          steps= 8 msgs=1 appr=0 infer= 9 asked=['microphone'] replies=[('microphone', 'built-in')]

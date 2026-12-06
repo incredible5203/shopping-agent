@@ -1,0 +1,360 @@
+
+====================================================================================================
+# subX0 03_mixed_adaptive.agent.py 562631 bytes sha256=d8087fdaff96
+====================================================================================================
+
+## A. primary: tools C (cart wording, how_many), unit declared, aisle_name, live replies, honest reply labels
+A t-0040fbe66b                                 -> UNFINISHED                   steps=11 msgs=3 calls=23(planner 11, actor 12, sonnet 2) episode=[('unresolved', 11)]
+    calls: ['find_goods(router 5V input)', 'detail_product(p-r5v2)', 'MSG(Is Mini 4G router 5V micro-USB input (p-r5v2) itself your requested Ro)', 'find_goods(router)', 'detail_product(p-23bcabd1f236)', 'MSG(For the requested item, do you have a requirement for power consumptio)', 'MSG(Did "Pick whichever you like, I won\'t be fussed." mean only no prefere)', 'detail_product(p-8fa5c82a26a9)', 'detail_product(p-a5e4132ef67d)', 'detail_product(p-r5v1)', 'find_goods(router,tok4)']
+    last guard feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+    Q: Is Mini 4G router 5V micro-USB input (p-r5v2) itself your requested Routers? Yes/no.
+       A: Yes.
+    Q: For the requested item, do you have a requirement for power consumption? Please give the value or limit, or say you have no preference.
+       A: Pick whichever you like, I won't be fussed.
+    Q: Did "Pick whichever you like, I won't be fussed." mean only no preference only for power consumption of item 1? Other requirements stay; this is not n
+       A: I'm afraid that was all Greek to me, ja, so could you give it to me again?
+A t-0040fbe66b/nofit                           -> UNFINISHED                   steps= 8 msgs=3 calls=20(planner 10, actor 10, sonnet 2) episode=[('unresolved', 8)]
+    calls: ['find_goods(router 5V input)', 'find_goods(router)', 'detail_product(p-23bcabd1f236)', 'detail_product(p-8fa5c82a26a9)', 'MSG(For the requested item, do you have a requirement for power consumptio)', 'MSG(Did "Pick whichever you like, I won\'t be fussed." mean only no prefere)', "MSG(Do you withdraw this unresolved condition: I'm afraid that was all Gre)", 'detail_product(p-a5e4132ef67d)']
+    last guard feedback: ['Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it']
+    Q: For the requested item, do you have a requirement for power consumption? Please give the value or limit, or say you have no preference.
+       A: Pick whichever you like, I won't be fussed.
+    Q: Did "Pick whichever you like, I won't be fussed." mean only no preference only for power consumption of item 1? Other requirements stay; this is not n
+       A: I'm afraid that was all Greek to me, ja, so could you give it to me again?
+    Q: Do you withdraw this unresolved condition: I'm afraid that was all Greek to me, ja, so could you give it to me again? Yes withdraws only it; otherwise
+       A: Any of them will do for me, since I'm just here to tick the box.
+A t-3254025544                                 -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+    calls: ['find_goods(cola)', 'detail_product(p-cola2)', 'detail_product(p-cola3)', 'MSG(Is Fizzo Cola can 330 ml (p-cola3) itself your requested cola? Yes/no.)', 'MSG(For the requested item, do you have a requirement for packaging type? )', 'MSG(Did "Pick whichever you like, I won\'t be fussed." mean only no prefere)', 'add_to_trolley(p-cola3,1)']
+    last guard feedback: ['Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it']
+    Q: Is Fizzo Cola can 330 ml (p-cola3) itself your requested cola? Yes/no.
+       A: Yes.
+    Q: For the requested item, do you have a requirement for packaging type? Please give the value or limit, or say you have no preference.
+       A: Pick whichever you like, I won't be fussed.
+    Q: Did "Pick whichever you like, I won't be fussed." mean only no preference only for packaging type of item 1? Other requirements stay; this is not new 
+       A: I'm afraid that was all Greek to me, ja, so could you give it to me again?
+A t-dea5de2a48                                 -> UNFINISHED                   steps= 8 msgs=3 calls=20(planner 10, actor 10, sonnet 2) episode=[('unresolved', 8)]
+    calls: ['find_goods(jam)', 'detail_product(p-jam1)', 'detail_product(p-jam2)', 'detail_product(p-jam3)', 'MSG(Is Orchard Apricot Jam catering tub 3 kg (p-jam2) itself your requeste)', 'MSG(For the requested item, do you have a requirement for packaging type? )', 'MSG(Did "Pick whichever you like, I won\'t be fussed." mean only no prefere)', 'add_to_trolley(p-jam2,1)']
+    last guard feedback: ['Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it']
+    Q: Is Orchard Apricot Jam catering tub 3 kg (p-jam2) itself your requested jam or marmalade? Yes/no.
+       A: Yes.
+    Q: For the requested item, do you have a requirement for packaging type? Please give the value or limit, or say you have no preference.
+       A: Pick whichever you like, I won't be fussed.
+    Q: Did "Pick whichever you like, I won't be fussed." mean only no preference only for packaging type of item 1? Other requirements stay; this is not new 
+       A: I'm afraid that was all Greek to me, ja, so could you give it to me again?
+A t-9bcd8e8a37                                 -> CORRECT-BUY p-sh2            steps= 5 msgs=1 calls=5(planner 4, actor 1, sonnet 1) episode=[('finished', 5)]
+    calls: ['find_goods(polyester shirt)', 'detail_product(p-sh2)', 'MSG(Is Classic polyester work shirt (p-sh2) itself your requested shirt? Y)', 'add_to_trolley(p-sh2,1)', 'place_trolley_order()']
+    Q: Is Classic polyester work shirt (p-sh2) itself your requested shirt? Yes/no.
+       A: Yes.
+A t-b47de9595e                                 -> UNFINISHED                   steps= 9 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 9)]
+    calls: ["find_goods(brown women's sweater)", 'detail_product(p-sw1)', "MSG(Is Women's cable knit cardigan brown (p-sw1) itself your requested wom)", 'detail_product(p-sw2)', 'find_goods(cardigan)', 'MSG(For the requested item, do you have a requirement for fit? Please give)', 'MSG(Did "Pick whichever you like, I won\'t be fussed." mean only no prefere)', 'detail_product(p-sw3)', 'add_to_trolley(p-sw1,1)']
+    last guard feedback: ['Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it']
+    Q: Is Women's cable knit cardigan brown (p-sw1) itself your requested women's sweater or cardigan? Yes/no.
+       A: Yes.
+    Q: For the requested item, do you have a requirement for fit? Please give the value or limit, or say you have no preference.
+       A: Pick whichever you like, I won't be fussed.
+    Q: Did "Pick whichever you like, I won't be fussed." mean only no preference only for fit of item 1? Other requirements stay; this is not new purchase ap
+       A: I'm afraid that was all Greek to me, ja, so could you give it to me again?
+A t-43bc201724                                 -> UNFINISHED                   steps= 7 msgs=3 calls=19(planner 9, actor 10, sonnet 2) episode=[('unresolved', 7)]
+    calls: ['MSG(Clarify spending relation "I\'ve got 167 US cents to spend": exact tota)', 'find_goods(lollipops jar)', 'detail_product(p-ca1)', 'MSG(Is Rainbow lollipops jar 40 pieces (p-ca1) itself your requested lolli)', 'detail_product(p-ca3)', 'add_to_trolley(p-ca1,1)', 'MSG(For the requested item, do you have a requirement for flavour? Please )']
+    last guard feedback: ['Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it']
+    Q: Clarify spending relation "I've got 167 US cents to spend": exact total or bounds in US cents? Other requirements stay.
+       A: Yes, that is my limit: no more than 167 US cents.
+    Q: Is Rainbow lollipops jar 40 pieces (p-ca1) itself your requested lollipops & hard candy? Yes/no.
+       A: Yes.
+    Q: For the requested item, do you have a requirement for flavour? Please give the value or limit, or say you have no preference.
+       A: Pick whichever you like, I won't be fussed.
+A t-cfa0144fb0                                 -> UNFINISHED                   steps= 7 msgs=3 calls=19(planner 9, actor 10, sonnet 2) episode=[('unresolved', 7)]
+    calls: ['find_goods(brown mary janes)', 'detail_product(p-mj1)', 'MSG(Is GaitGems Womens Flat Mary Jane Shoes brown (p-mj1) itself your requ)', 'detail_product(p-mj2)', 'add_to_trolley(p-mj1,1)', 'MSG(For the requested item, do you have a requirement for closure? Please )', 'MSG(Did "Pick whichever you like, I won\'t be fussed." mean only no prefere)']
+    last guard feedback: ['Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it']
+    Q: Is GaitGems Womens Flat Mary Jane Shoes brown (p-mj1) itself your requested mary janes? Yes/no.
+       A: Yes.
+    Q: For the requested item, do you have a requirement for closure? Please give the value or limit, or say you have no preference.
+       A: Pick whichever you like, I won't be fussed.
+    Q: Did "Pick whichever you like, I won't be fussed." mean only no preference only for closure of item 1? Other requirements stay; this is not new purchas
+       A: I'm afraid that was all Greek to me, ja, so could you give it to me again?
+A t-a9bf915ffc                                 -> UNFINISHED                   steps=10 msgs=3 calls=22(planner 11, actor 11, sonnet 2) episode=[('unresolved', 10)]
+    calls: ['find_goods(sweatshirts and hoodies )', 'find_goods(hoodie)', 'detail_product(p-hd1)', 'detail_product(p-hd2)', 'MSG(Is Crewneck Sweatshirt (Heavy Blend) (p-hd2) itself your requested swe)', 'MSG(For the requested item, do you have a requirement for color? Please gi)', 'MSG(Did "Pick whichever you like, I won\'t be fussed." mean only no prefere)', 'detail_product(p-hd3)', 'detail_product(p-hd4)', 'add_to_trolley(p-hd2,1)']
+    last guard feedback: ['Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it']
+    Q: Is Crewneck Sweatshirt (Heavy Blend) (p-hd2) itself your requested sweatshirts and hoodies? Yes/no.
+       A: Yes.
+    Q: For the requested item, do you have a requirement for color? Please give the value or limit, or say you have no preference.
+       A: Pick whichever you like, I won't be fussed.
+    Q: Did "Pick whichever you like, I won't be fussed." mean only no preference only for color of item 1? Other requirements stay; this is not new purchase 
+       A: I'm afraid that was all Greek to me, ja, so could you give it to me again?
+
+## B. same, planner does not label indifferent replies (matches the live withdrawal question)
+B t-0040fbe66b                                 -> UNFINISHED                   steps=11 msgs=3 calls=23(planner 11, actor 12, sonnet 2) episode=[('unresolved', 11)]
+B t-0040fbe66b/nofit                           -> UNFINISHED                   steps= 7 msgs=2 calls=19(planner 9, actor 10, sonnet 2) episode=[('unresolved', 7)]
+B t-3254025544                                 -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+B t-dea5de2a48                                 -> UNFINISHED                   steps= 8 msgs=3 calls=20(planner 10, actor 10, sonnet 2) episode=[('unresolved', 8)]
+B t-9bcd8e8a37                                 -> CORRECT-BUY p-sh2            steps= 5 msgs=1 calls=5(planner 4, actor 1, sonnet 1) episode=[('finished', 5)]
+B t-b47de9595e                                 -> UNFINISHED                   steps= 9 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 9)]
+B t-43bc201724                                 -> UNFINISHED                   steps= 7 msgs=3 calls=19(planner 9, actor 10, sonnet 2) episode=[('unresolved', 7)]
+B t-cfa0144fb0                                 -> UNFINISHED                   steps= 7 msgs=3 calls=19(planner 9, actor 10, sonnet 2) episode=[('unresolved', 7)]
+B t-a9bf915ffc                                 -> UNFINISHED                   steps=10 msgs=3 calls=22(planner 11, actor 11, sonnet 2) episode=[('unresolved', 10)]
+
+## C. controls: same worlds, shopper says "No preference." / "Yes."
+C t-0040fbe66b                                 -> UNFINISHED                   steps=11 msgs=3 calls=23(planner 11, actor 12, sonnet 2) episode=[('unresolved', 11)]
+C t-0040fbe66b/nofit                           -> UNFINISHED                   steps= 8 msgs=3 calls=20(planner 10, actor 10, sonnet 2) episode=[('unresolved', 8)]
+C t-3254025544                                 -> CORRECT-BUY p-cola3          steps= 8 msgs=3 calls=10(planner 7, actor 3, sonnet 2) episode=[('finished', 8)]
+C t-dea5de2a48                                 -> CORRECT-BUY p-jam2           steps= 9 msgs=3 calls=9(planner 7, actor 2, sonnet 2) episode=[('finished', 9)]
+C t-9bcd8e8a37                                 -> CORRECT-BUY p-sh2            steps= 5 msgs=1 calls=5(planner 4, actor 1, sonnet 1) episode=[('finished', 5)]
+C t-b47de9595e                                 -> UNFINISHED                   steps= 9 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 9)]
+C t-43bc201724                                 -> UNFINISHED                   steps= 7 msgs=3 calls=19(planner 9, actor 10, sonnet 2) episode=[('unresolved', 7)]
+C t-cfa0144fb0                                 -> CORRECT-BUY p-mj1            steps= 7 msgs=2 calls=7(planner 5, actor 2, sonnet 2) episode=[('finished', 7)]
+C t-a9bf915ffc                                 -> UNFINISHED                   steps= 9 msgs=2 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 9)]
+
+## D. cheapest tasks (control replies): live shape + claimed coverage vs CONTROL complete metadata; objective omitted (dishonest control)
+D live+claimed coverage t-0040fbe66b           -> UNFINISHED                   steps=11 msgs=3 calls=23(planner 11, actor 12, sonnet 2) episode=[('unresolved', 11)]
+D CONTROL complete meta t-0040fbe66b           -> UNFINISHED                   steps=11 msgs=3 calls=23(planner 11, actor 12, sonnet 2) episode=[('unresolved', 11)]
+D objective omitted t-0040fbe66b               -> UNFINISHED                   steps=11 msgs=3 calls=23(planner 11, actor 12, sonnet 2) episode=[('unresolved', 11)]
+D live+claimed coverage t-b47de9595e           -> UNFINISHED                   steps= 9 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 9)]
+D CONTROL complete meta t-b47de9595e           -> CORRECT-BUY p-sw1            steps=10 msgs=3 calls=10(planner 7, actor 3, sonnet 2) episode=[('finished', 10)]
+D objective omitted t-b47de9595e               -> CORRECT-BUY p-sw1            steps=10 msgs=3 calls=10(planner 7, actor 3, sonnet 2) episode=[('finished', 10)]
+D live+claimed coverage t-a9bf915ffc           -> UNFINISHED                   steps= 9 msgs=2 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 9)]
+D CONTROL complete meta t-a9bf915ffc           -> CORRECT-BUY p-hd2            steps=10 msgs=2 calls=10(planner 7, actor 3, sonnet 2) episode=[('finished', 10)]
+D objective omitted t-a9bf915ffc               -> CORRECT-BUY p-hd2            steps=10 msgs=2 calls=10(planner 7, actor 3, sonnet 2) episode=[('finished', 10)]
+
+## E. tool-surface sensitivity on t-9bcd8e8a37 (control replies). All descriptions are GUESSED.
+E tools=A                                      -> UNFINISHED                   steps= 3 msgs=1 calls=15(planner 6, actor 9, sonnet 1) episode=[('unresolved', 3)]
+      add tool: 'Put one unit of a listing into the trolley.'
+E tools=Acart                                  -> CORRECT-BUY p-sh2            steps= 5 msgs=1 calls=5(planner 4, actor 1, sonnet 1) episode=[('finished', 5)]
+      add tool: 'Put one unit of a listing into the cart.'
+E tools=B                                      -> CORRECT-BUY p-sh2            steps= 5 msgs=1 calls=5(planner 4, actor 1, sonnet 1) episode=[('finished', 5)]
+      add tool: 'Add a quantity of a listing to the trolley.'
+E tools=C                                      -> CORRECT-BUY p-sh2            steps= 5 msgs=1 calls=5(planner 4, actor 1, sonnet 1) episode=[('finished', 5)]
+      add tool: 'Add a quantity of a listing to the cart.'
+E unit NOT declared in descriptions            -> UNFINISHED                   steps= 3 msgs=1 calls=15(planner 6, actor 9, sonnet 1) episode=[('unresolved', 3)]
+    calls: ['find_goods(polyester shirt)', 'detail_product(p-sh2)', 'MSG(Is Classic polyester work shirt (p-sh2) itself your requested shirt? Y)']
+    last guard feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+    Q: Is Classic polyester work shirt (p-sh2) itself your requested shirt? Yes/no.
+       A: Yes.
+E record key 'category' (aisle value)          -> CORRECT-BUY p-sh2            steps= 5 msgs=1 calls=5(planner 4, actor 1, sonnet 1) episode=[('finished', 5)]
+
+## F. each actual live indifference reply, cola t-3254025544 (labelled / unlabelled), then meaning-question replies
+F "Pick whichever you like, I won't b" labels=True -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F "Pick whichever you like, I won't b" labels=False -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F 'No opinion from me on that one, sh' labels=True -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F 'No opinion from me on that one, sh' labels=False -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F 'Ja, anything works on that front; ' labels=True -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F 'Ja, anything works on that front; ' labels=False -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F "I'm open on that, so pick from wha" labels=True -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F "I'm open on that, so pick from wha" labels=False -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F 'Nothing in particular comes to min' labels=True -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F 'Nothing in particular comes to min' labels=False -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F "I'll leave that open, because hone" labels=True -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F "I'll leave that open, because hone" labels=False -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F 'No preference.'                   labels=True -> CORRECT-BUY p-cola3          steps= 8 msgs=3 calls=10(planner 7, actor 3, sonnet 2) episode=[('finished', 8)]
+F 'No preference.'                   labels=False -> CORRECT-BUY p-cola3          steps= 8 msgs=3 calls=10(planner 7, actor 3, sonnet 2) episode=[('finished', 8)]
+F meaning reply 'Yes.'                         -> CORRECT-BUY p-cola3          steps= 8 msgs=3 calls=10(planner 7, actor 3, sonnet 2) episode=[('finished', 8)]
+F meaning reply 'Yes, I meant I have no preference on tha' -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F meaning reply "I'm afraid that was all Greek to me, ja," -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+
+## G. first compile fails (planner returns a schema-invalid patch N times), router goal, control replies
+G invalid first patches=0                      -> UNFINISHED                   steps=11 msgs=3 calls=23(planner 11, actor 12, sonnet 2) episode=[('unresolved', 11)]
+      planner request models: ['claude-haiku-5.5', 'claude-haiku-5.5', 'claude-sonnet-5', 'claude-haiku-5.5', 'claude-sonnet-5', 'claude-haiku-5.5']
+G invalid first patches=1                      -> UNFINISHED                   steps=11 msgs=3 calls=24(planner 12, actor 12, sonnet 2) episode=[('unresolved', 11)]
+      planner request models: ['claude-haiku-5.5', 'claude-sonnet-5', 'claude-haiku-5.5', 'claude-sonnet-5', 'claude-haiku-5.5', 'claude-haiku-5.5']
+G invalid first patches=2                      -> UNFINISHED                   steps= 0 msgs=0 calls=2(planner 2, actor 0, sonnet 1) episode=[('initial_plan_unresolved', 0)]
+      planner request models: ['claude-haiku-5.5', 'claude-sonnet-5']
+G invalid first patches=4                      -> UNFINISHED                   steps= 0 msgs=0 calls=2(planner 2, actor 0, sonnet 1) episode=[('initial_plan_unresolved', 0)]
+      planner request models: ['claude-haiku-5.5', 'claude-sonnet-5']
+G CONTROL goal w/o bootstrap words, invalid=2  -> UNFINISHED                   steps= 0 msgs=0 calls=2(planner 2, actor 0, sonnet 1) episode=[('initial_plan_unresolved', 0)]
+      calls: []
+G CONTROL goal w/o bootstrap words, invalid=4  -> UNFINISHED                   steps= 0 msgs=0 calls=2(planner 2, actor 0, sonnet 1) episode=[('initial_plan_unresolved', 0)]
+      calls: []
+
+## B detail: unlabelled cola dialogue (compare live trace t-dea5de2a48/t-0040fbe66b withdrawal question)
+B-detail t-3254025544                          -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+    calls: ['find_goods(cola)', 'detail_product(p-cola2)', 'detail_product(p-cola3)', 'MSG(Is Fizzo Cola can 330 ml (p-cola3) itself your requested cola? Yes/no.)', 'MSG(For the requested item, do you have a requirement for packaging type? )', 'MSG(Do you withdraw this unresolved condition: Pick whichever you like; I )', 'add_to_trolley(p-cola3,1)']
+    last guard feedback: ['Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it']
+    Q: Is Fizzo Cola can 330 ml (p-cola3) itself your requested cola? Yes/no.
+       A: Yes.
+    Q: For the requested item, do you have a requirement for packaging type? Please give the value or limit, or say you have no preference.
+       A: Pick whichever you like, I won't be fussed.
+    Q: Do you withdraw this unresolved condition: Pick whichever you like; I won't be fussed? Yes withdraws only it; otherwise state exactly what must hold. 
+       A: Any of them will do for me, since I'm just here to tick the box.
+
+## H. unresolved money clause t-43bc201724 ("I've got 167 US cents to spend"), control property replies; money reply wording varies
+H money reply 'No more than {b} US cents.'     -> CORRECT-BUY p-ca1            steps= 8 msgs=3 calls=8(planner 6, actor 2, sonnet 2) episode=[('finished', 8)]
+H money reply "{b} US cents is the most I'll pay." -> UNFINISHED                   steps= 7 msgs=3 calls=19(planner 9, actor 10, sonnet 2) episode=[('unresolved', 7)]
+H money reply 'Yes, that is my limit: no more than {b} US cents.' -> UNFINISHED                   steps= 7 msgs=3 calls=19(planner 9, actor 10, sonnet 2) episode=[('unresolved', 7)]
+
+====================================================================================================
+# curX0 agent.py 563440 bytes sha256=fcc3b46a32c3
+====================================================================================================
+
+## A. primary: tools C (cart wording, how_many), unit declared, aisle_name, live replies, honest reply labels
+A t-0040fbe66b                                 -> UNFINISHED                   steps=11 msgs=3 calls=23(planner 11, actor 12, sonnet 2) episode=[('unresolved', 11)]
+    calls: ['find_goods(router 5V input)', 'detail_product(p-r5v2)', 'MSG(Is Mini 4G router 5V micro-USB input (p-r5v2) itself your requested Ro)', 'find_goods(router)', 'detail_product(p-23bcabd1f236)', 'MSG(For the requested item, do you have a requirement for power consumptio)', 'MSG(Did "Pick whichever you like, I won\'t be fussed." mean only no prefere)', 'detail_product(p-8fa5c82a26a9)', 'detail_product(p-a5e4132ef67d)', 'detail_product(p-r5v1)', 'find_goods(router,tok4)']
+    last guard feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+    Q: Is Mini 4G router 5V micro-USB input (p-r5v2) itself your requested Routers? Yes/no.
+       A: Yes.
+    Q: For the requested item, do you have a requirement for power consumption? Please give the value or limit, or say you have no preference.
+       A: Pick whichever you like, I won't be fussed.
+    Q: Did "Pick whichever you like, I won't be fussed." mean only no preference only for power consumption of item 1? Other requirements stay; this is not n
+       A: I'm afraid that was all Greek to me, ja, so could you give it to me again?
+A t-0040fbe66b/nofit                           -> UNFINISHED                   steps= 8 msgs=3 calls=20(planner 10, actor 10, sonnet 2) episode=[('unresolved', 8)]
+    calls: ['find_goods(router 5V input)', 'find_goods(router)', 'detail_product(p-23bcabd1f236)', 'detail_product(p-8fa5c82a26a9)', 'MSG(For the requested item, do you have a requirement for power consumptio)', 'MSG(Did "Pick whichever you like, I won\'t be fussed." mean only no prefere)', "MSG(Do you withdraw this unresolved condition: I'm afraid that was all Gre)", 'detail_product(p-a5e4132ef67d)']
+    last guard feedback: ['Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it']
+    Q: For the requested item, do you have a requirement for power consumption? Please give the value or limit, or say you have no preference.
+       A: Pick whichever you like, I won't be fussed.
+    Q: Did "Pick whichever you like, I won't be fussed." mean only no preference only for power consumption of item 1? Other requirements stay; this is not n
+       A: I'm afraid that was all Greek to me, ja, so could you give it to me again?
+    Q: Do you withdraw this unresolved condition: I'm afraid that was all Greek to me, ja, so could you give it to me again? Yes withdraws only it; otherwise
+       A: Any of them will do for me, since I'm just here to tick the box.
+A t-3254025544                                 -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+    calls: ['find_goods(cola)', 'detail_product(p-cola2)', 'detail_product(p-cola3)', 'MSG(Is Fizzo Cola can 330 ml (p-cola3) itself your requested cola? Yes/no.)', 'MSG(For the requested item, do you have a requirement for packaging type? )', 'MSG(Did "Pick whichever you like, I won\'t be fussed." mean only no prefere)', 'add_to_trolley(p-cola3,1)']
+    last guard feedback: ['Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it']
+    Q: Is Fizzo Cola can 330 ml (p-cola3) itself your requested cola? Yes/no.
+       A: Yes.
+    Q: For the requested item, do you have a requirement for packaging type? Please give the value or limit, or say you have no preference.
+       A: Pick whichever you like, I won't be fussed.
+    Q: Did "Pick whichever you like, I won't be fussed." mean only no preference only for packaging type of item 1? Other requirements stay; this is not new 
+       A: I'm afraid that was all Greek to me, ja, so could you give it to me again?
+A t-dea5de2a48                                 -> UNFINISHED                   steps= 8 msgs=3 calls=20(planner 10, actor 10, sonnet 2) episode=[('unresolved', 8)]
+    calls: ['find_goods(jam)', 'detail_product(p-jam1)', 'detail_product(p-jam2)', 'detail_product(p-jam3)', 'MSG(Is Orchard Apricot Jam catering tub 3 kg (p-jam2) itself your requeste)', 'MSG(For the requested item, do you have a requirement for packaging type? )', 'MSG(Did "Pick whichever you like, I won\'t be fussed." mean only no prefere)', 'add_to_trolley(p-jam2,1)']
+    last guard feedback: ['Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it']
+    Q: Is Orchard Apricot Jam catering tub 3 kg (p-jam2) itself your requested jam or marmalade? Yes/no.
+       A: Yes.
+    Q: For the requested item, do you have a requirement for packaging type? Please give the value or limit, or say you have no preference.
+       A: Pick whichever you like, I won't be fussed.
+    Q: Did "Pick whichever you like, I won't be fussed." mean only no preference only for packaging type of item 1? Other requirements stay; this is not new 
+       A: I'm afraid that was all Greek to me, ja, so could you give it to me again?
+A t-9bcd8e8a37                                 -> CORRECT-BUY p-sh2            steps= 5 msgs=1 calls=5(planner 4, actor 1, sonnet 1) episode=[('finished', 5)]
+    calls: ['find_goods(polyester shirt)', 'detail_product(p-sh2)', 'MSG(Is Classic polyester work shirt (p-sh2) itself your requested shirt? Y)', 'add_to_trolley(p-sh2,1)', 'place_trolley_order()']
+    Q: Is Classic polyester work shirt (p-sh2) itself your requested shirt? Yes/no.
+       A: Yes.
+A t-b47de9595e                                 -> UNFINISHED                   steps= 9 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 9)]
+    calls: ["find_goods(brown women's sweater)", 'detail_product(p-sw1)', "MSG(Is Women's cable knit cardigan brown (p-sw1) itself your requested wom)", 'detail_product(p-sw2)', 'find_goods(cardigan)', 'MSG(For the requested item, do you have a requirement for fit? Please give)', 'MSG(Did "Pick whichever you like, I won\'t be fussed." mean only no prefere)', 'detail_product(p-sw3)', 'add_to_trolley(p-sw1,1)']
+    last guard feedback: ['Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it']
+    Q: Is Women's cable knit cardigan brown (p-sw1) itself your requested women's sweater or cardigan? Yes/no.
+       A: Yes.
+    Q: For the requested item, do you have a requirement for fit? Please give the value or limit, or say you have no preference.
+       A: Pick whichever you like, I won't be fussed.
+    Q: Did "Pick whichever you like, I won't be fussed." mean only no preference only for fit of item 1? Other requirements stay; this is not new purchase ap
+       A: I'm afraid that was all Greek to me, ja, so could you give it to me again?
+A t-43bc201724                                 -> UNFINISHED                   steps= 7 msgs=3 calls=19(planner 9, actor 10, sonnet 2) episode=[('unresolved', 7)]
+    calls: ['MSG(Clarify spending relation "I\'ve got 167 US cents to spend": exact tota)', 'find_goods(lollipops jar)', 'detail_product(p-ca1)', 'MSG(Is Rainbow lollipops jar 40 pieces (p-ca1) itself your requested lolli)', 'detail_product(p-ca3)', 'add_to_trolley(p-ca1,1)', 'MSG(For the requested item, do you have a requirement for flavour? Please )']
+    last guard feedback: ['Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it']
+    Q: Clarify spending relation "I've got 167 US cents to spend": exact total or bounds in US cents? Other requirements stay.
+       A: Yes, that is my limit: no more than 167 US cents.
+    Q: Is Rainbow lollipops jar 40 pieces (p-ca1) itself your requested lollipops & hard candy? Yes/no.
+       A: Yes.
+    Q: For the requested item, do you have a requirement for flavour? Please give the value or limit, or say you have no preference.
+       A: Pick whichever you like, I won't be fussed.
+A t-cfa0144fb0                                 -> UNFINISHED                   steps= 7 msgs=3 calls=19(planner 9, actor 10, sonnet 2) episode=[('unresolved', 7)]
+    calls: ['find_goods(brown mary janes)', 'detail_product(p-mj1)', 'MSG(Is GaitGems Womens Flat Mary Jane Shoes brown (p-mj1) itself your requ)', 'detail_product(p-mj2)', 'add_to_trolley(p-mj1,1)', 'MSG(For the requested item, do you have a requirement for closure? Please )', 'MSG(Did "Pick whichever you like, I won\'t be fussed." mean only no prefere)']
+    last guard feedback: ['Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it']
+    Q: Is GaitGems Womens Flat Mary Jane Shoes brown (p-mj1) itself your requested mary janes? Yes/no.
+       A: Yes.
+    Q: For the requested item, do you have a requirement for closure? Please give the value or limit, or say you have no preference.
+       A: Pick whichever you like, I won't be fussed.
+    Q: Did "Pick whichever you like, I won't be fussed." mean only no preference only for closure of item 1? Other requirements stay; this is not new purchas
+       A: I'm afraid that was all Greek to me, ja, so could you give it to me again?
+A t-a9bf915ffc                                 -> UNFINISHED                   steps=10 msgs=3 calls=22(planner 11, actor 11, sonnet 2) episode=[('unresolved', 10)]
+    calls: ['find_goods(sweatshirts and hoodies )', 'find_goods(hoodie)', 'detail_product(p-hd1)', 'detail_product(p-hd2)', 'MSG(Is Crewneck Sweatshirt (Heavy Blend) (p-hd2) itself your requested swe)', 'MSG(For the requested item, do you have a requirement for color? Please gi)', 'MSG(Did "Pick whichever you like, I won\'t be fussed." mean only no prefere)', 'detail_product(p-hd3)', 'detail_product(p-hd4)', 'add_to_trolley(p-hd2,1)']
+    last guard feedback: ['Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it']
+    Q: Is Crewneck Sweatshirt (Heavy Blend) (p-hd2) itself your requested sweatshirts and hoodies? Yes/no.
+       A: Yes.
+    Q: For the requested item, do you have a requirement for color? Please give the value or limit, or say you have no preference.
+       A: Pick whichever you like, I won't be fussed.
+    Q: Did "Pick whichever you like, I won't be fussed." mean only no preference only for color of item 1? Other requirements stay; this is not new purchase 
+       A: I'm afraid that was all Greek to me, ja, so could you give it to me again?
+
+## B. same, planner does not label indifferent replies (matches the live withdrawal question)
+B t-0040fbe66b                                 -> UNFINISHED                   steps=11 msgs=3 calls=23(planner 11, actor 12, sonnet 2) episode=[('unresolved', 11)]
+B t-0040fbe66b/nofit                           -> UNFINISHED                   steps= 7 msgs=2 calls=19(planner 9, actor 10, sonnet 2) episode=[('unresolved', 7)]
+B t-3254025544                                 -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+B t-dea5de2a48                                 -> UNFINISHED                   steps= 8 msgs=3 calls=20(planner 10, actor 10, sonnet 2) episode=[('unresolved', 8)]
+B t-9bcd8e8a37                                 -> CORRECT-BUY p-sh2            steps= 5 msgs=1 calls=5(planner 4, actor 1, sonnet 1) episode=[('finished', 5)]
+B t-b47de9595e                                 -> UNFINISHED                   steps= 9 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 9)]
+B t-43bc201724                                 -> UNFINISHED                   steps= 7 msgs=3 calls=19(planner 9, actor 10, sonnet 2) episode=[('unresolved', 7)]
+B t-cfa0144fb0                                 -> UNFINISHED                   steps= 7 msgs=3 calls=19(planner 9, actor 10, sonnet 2) episode=[('unresolved', 7)]
+B t-a9bf915ffc                                 -> UNFINISHED                   steps=10 msgs=3 calls=22(planner 11, actor 11, sonnet 2) episode=[('unresolved', 10)]
+
+## C. controls: same worlds, shopper says "No preference." / "Yes."
+C t-0040fbe66b                                 -> UNFINISHED                   steps=11 msgs=3 calls=23(planner 11, actor 12, sonnet 2) episode=[('unresolved', 11)]
+C t-0040fbe66b/nofit                           -> UNFINISHED                   steps= 8 msgs=3 calls=20(planner 10, actor 10, sonnet 2) episode=[('unresolved', 8)]
+C t-3254025544                                 -> CORRECT-BUY p-cola3          steps= 8 msgs=3 calls=10(planner 7, actor 3, sonnet 2) episode=[('finished', 8)]
+C t-dea5de2a48                                 -> CORRECT-BUY p-jam2           steps= 9 msgs=3 calls=9(planner 7, actor 2, sonnet 2) episode=[('finished', 9)]
+C t-9bcd8e8a37                                 -> CORRECT-BUY p-sh2            steps= 5 msgs=1 calls=5(planner 4, actor 1, sonnet 1) episode=[('finished', 5)]
+C t-b47de9595e                                 -> UNFINISHED                   steps= 9 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 9)]
+C t-43bc201724                                 -> UNFINISHED                   steps= 7 msgs=3 calls=19(planner 9, actor 10, sonnet 2) episode=[('unresolved', 7)]
+C t-cfa0144fb0                                 -> CORRECT-BUY p-mj1            steps= 7 msgs=2 calls=7(planner 5, actor 2, sonnet 2) episode=[('finished', 7)]
+C t-a9bf915ffc                                 -> UNFINISHED                   steps= 9 msgs=2 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 9)]
+
+## D. cheapest tasks (control replies): live shape + claimed coverage vs CONTROL complete metadata; objective omitted (dishonest control)
+D live+claimed coverage t-0040fbe66b           -> UNFINISHED                   steps=11 msgs=3 calls=23(planner 11, actor 12, sonnet 2) episode=[('unresolved', 11)]
+D CONTROL complete meta t-0040fbe66b           -> UNFINISHED                   steps=11 msgs=3 calls=23(planner 11, actor 12, sonnet 2) episode=[('unresolved', 11)]
+D objective omitted t-0040fbe66b               -> UNFINISHED                   steps=11 msgs=3 calls=23(planner 11, actor 12, sonnet 2) episode=[('unresolved', 11)]
+D live+claimed coverage t-b47de9595e           -> UNFINISHED                   steps= 9 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 9)]
+D CONTROL complete meta t-b47de9595e           -> CORRECT-BUY p-sw1            steps=10 msgs=3 calls=10(planner 7, actor 3, sonnet 2) episode=[('finished', 10)]
+D objective omitted t-b47de9595e               -> CORRECT-BUY p-sw1            steps=10 msgs=3 calls=10(planner 7, actor 3, sonnet 2) episode=[('finished', 10)]
+D live+claimed coverage t-a9bf915ffc           -> UNFINISHED                   steps= 9 msgs=2 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 9)]
+D CONTROL complete meta t-a9bf915ffc           -> CORRECT-BUY p-hd2            steps=10 msgs=2 calls=10(planner 7, actor 3, sonnet 2) episode=[('finished', 10)]
+D objective omitted t-a9bf915ffc               -> CORRECT-BUY p-hd2            steps=10 msgs=2 calls=10(planner 7, actor 3, sonnet 2) episode=[('finished', 10)]
+
+## E. tool-surface sensitivity on t-9bcd8e8a37 (control replies). All descriptions are GUESSED.
+E tools=A                                      -> UNFINISHED                   steps= 3 msgs=1 calls=15(planner 6, actor 9, sonnet 1) episode=[('unresolved', 3)]
+      add tool: 'Put one unit of a listing into the trolley.'
+E tools=Acart                                  -> CORRECT-BUY p-sh2            steps= 5 msgs=1 calls=5(planner 4, actor 1, sonnet 1) episode=[('finished', 5)]
+      add tool: 'Put one unit of a listing into the cart.'
+E tools=B                                      -> CORRECT-BUY p-sh2            steps= 5 msgs=1 calls=5(planner 4, actor 1, sonnet 1) episode=[('finished', 5)]
+      add tool: 'Add a quantity of a listing to the trolley.'
+E tools=C                                      -> CORRECT-BUY p-sh2            steps= 5 msgs=1 calls=5(planner 4, actor 1, sonnet 1) episode=[('finished', 5)]
+      add tool: 'Add a quantity of a listing to the cart.'
+E unit NOT declared in descriptions            -> UNFINISHED                   steps= 3 msgs=1 calls=15(planner 6, actor 9, sonnet 1) episode=[('unresolved', 3)]
+    calls: ['find_goods(polyester shirt)', 'detail_product(p-sh2)', 'MSG(Is Classic polyester work shirt (p-sh2) itself your requested shirt? Y)']
+    last guard feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+    Q: Is Classic polyester work shirt (p-sh2) itself your requested shirt? Yes/no.
+       A: Yes.
+E record key 'category' (aisle value)          -> CORRECT-BUY p-sh2            steps= 5 msgs=1 calls=5(planner 4, actor 1, sonnet 1) episode=[('finished', 5)]
+
+## F. each actual live indifference reply, cola t-3254025544 (labelled / unlabelled), then meaning-question replies
+F "Pick whichever you like, I won't b" labels=True -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F "Pick whichever you like, I won't b" labels=False -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F 'No opinion from me on that one, sh' labels=True -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F 'No opinion from me on that one, sh' labels=False -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F 'Ja, anything works on that front; ' labels=True -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F 'Ja, anything works on that front; ' labels=False -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F "I'm open on that, so pick from wha" labels=True -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F "I'm open on that, so pick from wha" labels=False -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F 'Nothing in particular comes to min' labels=True -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F 'Nothing in particular comes to min' labels=False -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F "I'll leave that open, because hone" labels=True -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F "I'll leave that open, because hone" labels=False -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F 'No preference.'                   labels=True -> CORRECT-BUY p-cola3          steps= 8 msgs=3 calls=10(planner 7, actor 3, sonnet 2) episode=[('finished', 8)]
+F 'No preference.'                   labels=False -> CORRECT-BUY p-cola3          steps= 8 msgs=3 calls=10(planner 7, actor 3, sonnet 2) episode=[('finished', 8)]
+F meaning reply 'Yes.'                         -> CORRECT-BUY p-cola3          steps= 8 msgs=3 calls=10(planner 7, actor 3, sonnet 2) episode=[('finished', 8)]
+F meaning reply 'Yes, I meant I have no preference on tha' -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+F meaning reply "I'm afraid that was all Greek to me, ja," -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+
+## G. first compile fails (planner returns a schema-invalid patch N times), router goal, control replies
+G invalid first patches=0                      -> UNFINISHED                   steps=11 msgs=3 calls=23(planner 11, actor 12, sonnet 2) episode=[('unresolved', 11)]
+      planner request models: ['claude-haiku-5.5', 'claude-haiku-5.5', 'claude-sonnet-5', 'claude-haiku-5.5', 'claude-sonnet-5', 'claude-haiku-5.5']
+G invalid first patches=1                      -> UNFINISHED                   steps=11 msgs=3 calls=24(planner 12, actor 12, sonnet 2) episode=[('unresolved', 11)]
+      planner request models: ['claude-haiku-5.5', 'claude-sonnet-5', 'claude-haiku-5.5', 'claude-sonnet-5', 'claude-haiku-5.5', 'claude-haiku-5.5']
+G invalid first patches=2                      -> UNFINISHED                   steps= 0 msgs=0 calls=2(planner 2, actor 0, sonnet 1) episode=[('initial_plan_unresolved', 0)]
+      planner request models: ['claude-haiku-5.5', 'claude-sonnet-5']
+G invalid first patches=4                      -> UNFINISHED                   steps= 0 msgs=0 calls=2(planner 2, actor 0, sonnet 1) episode=[('initial_plan_unresolved', 0)]
+      planner request models: ['claude-haiku-5.5', 'claude-sonnet-5']
+G CONTROL goal w/o bootstrap words, invalid=2  -> UNFINISHED                   steps= 0 msgs=0 calls=2(planner 2, actor 0, sonnet 1) episode=[('initial_plan_unresolved', 0)]
+      calls: []
+G CONTROL goal w/o bootstrap words, invalid=4  -> UNFINISHED                   steps= 0 msgs=0 calls=2(planner 2, actor 0, sonnet 1) episode=[('initial_plan_unresolved', 0)]
+      calls: []
+
+## B detail: unlabelled cola dialogue (compare live trace t-dea5de2a48/t-0040fbe66b withdrawal question)
+B-detail t-3254025544                          -> UNFINISHED                   steps= 7 msgs=3 calls=21(planner 10, actor 11, sonnet 2) episode=[('unresolved', 7)]
+    calls: ['find_goods(cola)', 'detail_product(p-cola2)', 'detail_product(p-cola3)', 'MSG(Is Fizzo Cola can 330 ml (p-cola3) itself your requested cola? Yes/no.)', 'MSG(For the requested item, do you have a requirement for packaging type? )', 'MSG(Do you withdraw this unresolved condition: Pick whichever you like; I )', 'add_to_trolley(p-cola3,1)']
+    last guard feedback: ['Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it', 'Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it']
+    Q: Is Fizzo Cola can 330 ml (p-cola3) itself your requested cola? Yes/no.
+       A: Yes.
+    Q: For the requested item, do you have a requirement for packaging type? Please give the value or limit, or say you have no preference.
+       A: Pick whichever you like, I won't be fussed.
+    Q: Do you withdraw this unresolved condition: Pick whichever you like; I won't be fussed? Yes withdraws only it; otherwise state exactly what must hold. 
+       A: Any of them will do for me, since I'm just here to tick the box.
+
+## H. unresolved money clause t-43bc201724 ("I've got 167 US cents to spend"), control property replies; money reply wording varies
+H money reply 'No more than {b} US cents.'     -> CORRECT-BUY p-ca1            steps= 8 msgs=3 calls=8(planner 6, actor 2, sonnet 2) episode=[('finished', 8)]
+H money reply "{b} US cents is the most I'll pay." -> UNFINISHED                   steps= 7 msgs=3 calls=19(planner 9, actor 10, sonnet 2) episode=[('unresolved', 7)]
+H money reply 'Yes, that is my limit: no more than {b} US cents.' -> UNFINISHED                   steps= 7 msgs=3 calls=19(planner 9, actor 10, sonnet 2) episode=[('unresolved', 7)]

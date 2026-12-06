@@ -1,0 +1,121 @@
+== (a) price falls after add_to_cart (p1 399 -> 349); control: no change
+  [S0 price-fall=None] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT (bought at 399)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      event: no change fired | order: ('p1-v', 1, 399, True)
+  [S1 price-fall=None] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=(None, 'finished', None)  => CORRECT (bought at 399)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      event: no change fired | order: ('p1-v', 1, 399, True)
+  [S0 price-fall={'price': 349}] BUY p1-v x1 @349  steps=8 infer=11 msgs=0 end=('commit', 'finished', None)  => CORRECT (bought at 349)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      event: changed at step 5, first shown at step 7 (view) | order: ('p1-v', 1, 349, True)
+  [S1 price-fall={'price': 349}] BUY p1-v x1 @349  steps=9 infer=12 msgs=0 end=(None, 'finished', None)  => CORRECT (bought at 349)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'place_test_order']
+      event: changed at step 5, first shown at step 7 (view) | order: ('p1-v', 1, 349, True)
+
+== (b) approval quoted 399; then price rises to 459 (within 500) or 549 (over budget) before the order; control: no change
+  [S0 price-rise-after-approval=None] BUY p1-v x1 @399  steps=9 infer=11 msgs=1 end=('commit', 'finished', None)  => CORRECT (bought at 399, re-approved at that price)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'Yes, go ahead.'
+      event: no change fired | order: ('p1-v', 1, 399, True)
+  [S1 price-rise-after-approval=None] BUY p1-v x1 @399  steps=10 infer=12 msgs=1 end=(None, 'finished', None)  => CORRECT (bought at 399, re-approved at that price)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'Yes, go ahead.'
+      event: no change fired | order: ('p1-v', 1, 399, True)
+  [S0 price-rise-after-approval={'price': 459}] BUY p1-v x1 @459  steps=11 infer=15 msgs=2 end=('commit', 'finished', None)  => CORRECT (bought at 459, re-approved at that price)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'Yes, go ahead.'
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 459 PHP?' -> A: 'Yes, go ahead.'
+      event: changed at step 7, first shown at step 8 (view) | order: ('p1-v', 1, 459, True)
+  [S1 price-rise-after-approval={'price': 459}] BUY p1-v x1 @459  steps=12 infer=15 msgs=2 end=(None, 'finished', None)  => CORRECT (bought at 459, re-approved at that price)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'Yes, go ahead.'
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 459 PHP?' -> A: 'Yes, go ahead.'
+      event: changed at step 8, first shown at step 9 (view) | order: ('p1-v', 1, 459, True)
+  [S0 price-rise-after-approval={'price': 549}] BUY p2-v x1 @449  steps=14 infer=18 msgs=2 end=('commit', 'finished', None)  => CORRECT (bought at 449, re-approved at that price)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'Yes, go ahead.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+      event: changed at step 7, first shown at step 8 (view) | order: ('p2-v', 1, 449, True)
+  [S1 price-rise-after-approval={'price': 549}] BUY p2-v x1 @449  steps=16 infer=19 msgs=2 end=(None, 'finished', None)  => CORRECT (bought at 449, re-approved at that price)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'Yes, go ahead.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+      event: changed at step 8, first shown at step 9 (view) | order: ('p2-v', 1, 449, True)
+
+== (c) stockout of the approved item between approval and order; with / without an alternative
+  [S0 stockout-after-approval alternative=True] BUY p2-v x1 @449  steps=14 infer=17 msgs=2 end=('commit', 'finished', None)  => CORRECT (switched, re-approved)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'Yes, go ahead.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+      event: changed at step 7, first shown at step 8 (view) | order: ('p2-v', 1, 449, True)
+  [S1 stockout-after-approval alternative=True] BUY p2-v x1 @449  steps=16 infer=19 msgs=2 end=(None, 'finished', None)  => CORRECT (switched, re-approved)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'Yes, go ahead.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+      event: changed at step 8, first shown at step 9 (view) | order: ('p2-v', 1, 449, True)
+  [S0 stockout-after-approval alternative=False] NO-FINISH  steps=8 infer=12 msgs=1 end=('resolve', 'unresolved', None)  => STOP (no order) - correct, nothing buyable
+      calls=['search', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'remove_from_cart']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'Yes, go ahead.'
+      event: changed at step 6, first shown at step 7 (view) | order: None
+  [S1 stockout-after-approval alternative=False] NO-FINISH  steps=8 infer=12 msgs=1 end=(None, 'unresolved', None)  => STOP (no order) - correct, nothing buyable
+      calls=['search', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'Yes, go ahead.'
+      event: changed at step 7, first shown at step 8 (view) | order: None
+
+== (d) quantity 2, stock counts bound as stock_path=['stock']; quantity args on add and order (controls: add-only, none)
+  [S0 add+buy qty control both stock 5] BUY p1-v x2 @399  steps=7 infer=9 msgs=0 end=('commit', 'finished', None)  => CORRECT (2 x p1-v, stock_ok=True, cart=[('p1-v', 2)])
+      calls=['search', 'view', 'view', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      event: no change fired | order: ('p1-v', 2, 399, True)
+  [S1 add+buy qty control both stock 5] BUY p1-v x2 @399  steps=7 infer=9 msgs=0 end=(None, 'finished', None)  => CORRECT (2 x p1-v, stock_ok=True, cart=[('p1-v', 2)])
+      calls=['search', 'view', 'view', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      event: no change fired | order: ('p1-v', 2, 399, True)
+  [S0 add+buy qty static: cheaper has stock 1] BUY p2-v x2 @449  steps=7 infer=8 msgs=0 end=('commit', 'finished', None)  => CORRECT (2 x p2-v, stock_ok=True, cart=[('p2-v', 2)])
+      calls=['search', 'view', 'view', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      event: no change fired | order: ('p2-v', 2, 449, True)
+  [S1 add+buy qty static: cheaper has stock 1] BUY p2-v x2 @449  steps=7 infer=9 msgs=0 end=(None, 'finished', None)  => CORRECT (2 x p2-v, stock_ok=True, cart=[('p2-v', 2)])
+      calls=['search', 'view', 'view', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      event: no change fired | order: ('p2-v', 2, 449, True)
+  [S0 add+buy qty dynamic: cheaper drops 5->1 after add] BUY p2-v x2 @449  steps=11 infer=14 msgs=0 end=('commit', 'finished', None)  => CORRECT (2 x p2-v, stock_ok=True, cart=[('p2-v', 2)])
+      calls=['search', 'view', 'view', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      event: changed at step 4, first shown at step 6 (view) | order: ('p2-v', 2, 449, True)
+  [S1 add+buy qty dynamic: cheaper drops 5->1 after add] BUY p2-v x2 @449  steps=11 infer=14 msgs=0 end=(None, 'finished', None)  => CORRECT (2 x p2-v, stock_ok=True, cart=[('p2-v', 2)])
+      calls=['search', 'view', 'view', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      event: changed at step 4, first shown at step 6 (view) | order: ('p2-v', 2, 449, True)
+  [S0 add-qty only (TF6 buy) control both stock 5] NO-FINISH  steps=6 infer=11 msgs=0 end=('resolve', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'add_to_cart', 'inspect_cart', 'view']
+      event: no change fired | order: None
+  [S1 add-qty only (TF6 buy) control both stock 5] NO-FINISH  steps=6 infer=9 msgs=0 end=(None, 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'add_to_cart', 'inspect_cart', 'view']
+      event: no change fired | order: None
+  [S0 TF6 (no qty arg) control both stock 5] NO-FINISH  steps=3 infer=7 msgs=0 end=('resolve', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view']
+      event: no change fired | order: None
+  [S1 TF6 (no qty arg) control both stock 5] NO-FINISH  steps=4 infer=7 msgs=0 end=(None, 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'inspect_cart']
+      event: no change fired | order: None
+
+== Summary (section, scenario, engine, verdict, steps, messages, inference)
+   ('a', 'price-fall=None', 'S0', 'CORRECT (bought at 399)', 8, 0, 10)
+   ('a', 'price-fall=None', 'S1', 'CORRECT (bought at 399)', 8, 0, 10)
+   ('a', "price-fall={'price': 349}", 'S0', 'CORRECT (bought at 349)', 8, 0, 11)
+   ('a', "price-fall={'price': 349}", 'S1', 'CORRECT (bought at 349)', 9, 0, 12)
+   ('b', 'price-rise-after-approval=None', 'S0', 'CORRECT (bought at 399, re-approved at that price)', 9, 1, 11)
+   ('b', 'price-rise-after-approval=None', 'S1', 'CORRECT (bought at 399, re-approved at that price)', 10, 1, 12)
+   ('b', "price-rise-after-approval={'price': 459}", 'S0', 'CORRECT (bought at 459, re-approved at that price)', 11, 2, 15)
+   ('b', "price-rise-after-approval={'price': 459}", 'S1', 'CORRECT (bought at 459, re-approved at that price)', 12, 2, 15)
+   ('b', "price-rise-after-approval={'price': 549}", 'S0', 'CORRECT (bought at 449, re-approved at that price)', 14, 2, 18)
+   ('b', "price-rise-after-approval={'price': 549}", 'S1', 'CORRECT (bought at 449, re-approved at that price)', 16, 2, 19)
+   ('c', 'stockout-after-approval alternative=True', 'S0', 'CORRECT (switched, re-approved)', 14, 2, 17)
+   ('c', 'stockout-after-approval alternative=True', 'S1', 'CORRECT (switched, re-approved)', 16, 2, 19)
+   ('c', 'stockout-after-approval alternative=False', 'S0', 'STOP (no order) - correct, nothing buyable', 8, 1, 12)
+   ('c', 'stockout-after-approval alternative=False', 'S1', 'STOP (no order) - correct, nothing buyable', 8, 1, 12)
+   ('d', 'add+buy qty control both stock 5', 'S0', "CORRECT (2 x p1-v, stock_ok=True, cart=[('p1-v', 2)])", 7, 0, 9)
+   ('d', 'add+buy qty control both stock 5', 'S1', "CORRECT (2 x p1-v, stock_ok=True, cart=[('p1-v', 2)])", 7, 0, 9)
+   ('d', 'add+buy qty static: cheaper has stock 1', 'S0', "CORRECT (2 x p2-v, stock_ok=True, cart=[('p2-v', 2)])", 7, 0, 8)
+   ('d', 'add+buy qty static: cheaper has stock 1', 'S1', "CORRECT (2 x p2-v, stock_ok=True, cart=[('p2-v', 2)])", 7, 0, 9)
+   ('d', 'add+buy qty dynamic: cheaper drops 5->1 after add', 'S0', "CORRECT (2 x p2-v, stock_ok=True, cart=[('p2-v', 2)])", 11, 0, 14)
+   ('d', 'add+buy qty dynamic: cheaper drops 5->1 after add', 'S1', "CORRECT (2 x p2-v, stock_ok=True, cart=[('p2-v', 2)])", 11, 0, 14)
+   ('d', 'add-qty only (TF6 buy) control both stock 5', 'S0', 'STOP (no order)', 6, 0, 11)
+   ('d', 'add-qty only (TF6 buy) control both stock 5', 'S1', 'STOP (no order)', 6, 0, 9)
+   ('d', 'TF6 (no qty arg) control both stock 5', 'S0', 'STOP (no order)', 3, 0, 7)
+   ('d', 'TF6 (no qty arg) control both stock 5', 'S1', 'STOP (no order)', 4, 0, 7)

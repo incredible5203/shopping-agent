@@ -1,0 +1,42 @@
+
+### p01_x1_controls: rows old=16 new=16; outcome counts old={'ORDER': 8} new={'ORDER': 8}; outcome changed in 0 rows; 0 other lines differ (counts/feedback/labels)
+
+### p02_x0_hidden: rows old=74 new=74; outcome counts old={'WRONG-BUY': 26, 'CORRECT-BUY': 34} new={'WRONG-BUY': 13, 'CORRECT-BUY': 47}; outcome changed in 13 rows; 32 other lines differ (counts/feedback/labels)
+  A options q=1                                      WRONG-BUY wa-a x1 [ | WRONG-BUY                                -> CORRECT-BUY                              | steps= 8 msgs=1 asked=['condition'] -> steps= 8 msgs=1 asked=['options']
+  A options q=2                                      WRONG-BUY wa-a x1 [ | WRONG-BUY                                -> CORRECT-BUY                              | steps= 8 msgs=1 asked=['condition'] -> steps= 9 msgs=2 infer=10 asked=['options', 'condition']
+  A options q=None                                   WRONG-BUY wa-a x1 [ | WRONG-BUY                                -> CORRECT-BUY                              | steps= 8 msgs=1 asked=['condition'] -> steps= 9 msgs=2 infer=10 asked=['options', 'condition']
+  A vattr   q=1                                      WRONG-BUY wa-a x1 [ | WRONG-BUY                                -> CORRECT-BUY                              | steps= 8 msgs=1 asked=['condition'] -> steps= 8 msgs=1 asked=['cable_length']
+  A vattr   q=2                                      WRONG-BUY wa-a x1 [ | WRONG-BUY                                -> CORRECT-BUY                              | steps= 8 msgs=1 asked=['condition'] -> steps= 9 msgs=2 infer=10 asked=['cable_length', 'condition']
+  A vattr   q=None                                   WRONG-BUY wa-a x1 [ | WRONG-BUY                                -> CORRECT-BUY                              | steps= 8 msgs=1 asked=['condition'] -> steps= 9 msgs=2 infer=10 asked=['cable_length', 'condition']
+  B options q=2 approval                             WRONG-BUY wa-a x1 [ | WRONG-BUY                                -> CORRECT-BUY                              | steps= 9 msgs=2 infer=10 asked=['condition'] -> steps= 9 msgs=2 infer=10 asked=['options']
+  B options q=3 approval                             WRONG-BUY wa-a x1 [ | WRONG-BUY                                -> CORRECT-BUY                              | steps= 9 msgs=2 infer=10 asked=['condition'] -> steps=10 msgs=3 infer=11 asked=['options', 'condition']
+  B options q=None approval                          WRONG-BUY wa-a x1 [ | WRONG-BUY                                -> CORRECT-BUY                              | steps= 9 msgs=2 infer=10 asked=['condition'] -> steps=10 msgs=3 infer=11 asked=['options', 'condition']
+  D options model_asks q=1                           WRONG-BUY wa-a x1 [ | WRONG-BUY                                -> CORRECT-BUY                              | steps= 8 msgs=1 asked=['condition'] -> steps= 8 msgs=1 asked=['options']
+  D vattr   model_asks q=1                           WRONG-BUY wa-a x1 [ | WRONG-BUY                                -> CORRECT-BUY                              | steps= 8 msgs=1 asked=['condition'] -> steps= 8 msgs=1 asked=['cable_length']
+  E options free-form "options" q=1                  WRONG-BUY wa-a x1 [ | WRONG-BUY                                -> CORRECT-BUY                              | steps= 8 msgs=1 asked=['condition'] -> steps= 8 msgs=1 asked=['options']
+  E vattr   free-form "cable_length" q=1             WRONG-BUY wa-a x1 [ | WRONG-BUY                                -> CORRECT-BUY                              | steps= 8 msgs=1 asked=['condition'] -> steps= 8 msgs=1 asked=['cable_length']
+
+### p03_x0_approval_refresh: rows old=38 new=38; outcome counts old={'CORRECT-BUY': 5, 'UNFINISHED': 11} new={'CORRECT-BUY': 10, 'UNFINISHED': 6}; outcome changed in 5 rows; 6 other lines differ (counts/feedback/labels)
+  approval read=after_approval q=None            UNFINISHED              | UNFINISHED                               -> CORRECT-BUY                              | steps=29 msgs=11 infer=66 -> steps=10 infer=11
+  approval read=after_approval q=2               UNFINISHED              | UNFINISHED                               -> CORRECT-BUY                              | steps= 7 infer=19 -> steps= 8
+  approval read=after_approval q=3               UNFINISHED              | UNFINISHED                               -> CORRECT-BUY                              | steps= 8 infer=20 -> steps= 9 infer=10
+  approval read=after_approval max_steps=12      UNFINISHED              | UNFINISHED                               -> CORRECT-BUY                              | steps=12 steps=11 infer=27 -> steps=12 steps=10 infer=11
+  approval read=after_approval max_steps=20      UNFINISHED              | UNFINISHED                               -> CORRECT-BUY                              | steps=20 steps=19 infer=44 -> steps=20 steps=10 infer=11
+
+### p04_x1_hidden: rows old=51 new=51; outcome counts old={'WRONG-BUY': 6, 'CORRECT-BUY': 27, 'UNFINISHED': 8} new={'WRONG-BUY': 8, 'CORRECT-BUY': 30, 'UNFINISHED': 3}; outcome changed in 5 rows; 0 other lines differ (counts/feedback/labels)
+  B facts   q=1 approval optional=False                UNFINISHED        | UNFINISHED                               -> WRONG-BUY                                | steps= 6 msgs=1 infer=14 -> steps= 9 msgs=1
+  B facts   q=2 approval optional=True                 UNFINISHED        | UNFINISHED                               -> CORRECT-BUY                              | steps= 7 msgs=1 infer=15 -> steps= 9 msgs=2 infer=10
+  B options q=1 approval optional=False                UNFINISHED        | UNFINISHED                               -> WRONG-BUY                                | steps= 6 msgs=1 infer=14 -> steps= 9 msgs=1
+  B options q=2 approval optional=True                 UNFINISHED        | UNFINISHED                               -> CORRECT-BUY                              | steps= 7 msgs=1 infer=15 -> steps= 9 msgs=2 infer=10
+  E facts no-hidden q=1 approval optional=False        UNFINISHED        | UNFINISHED                               -> CORRECT-BUY                              | steps= 6 msgs=1 infer=14 -> steps= 9 msgs=1
+
+### p05_x0_tools: rows old=21 new=21; outcome counts old={'CORRECT-BUY': 11, 'UNFINISHED': 3} new={'CORRECT-BUY': 11, 'UNFINISHED': 3}; outcome changed in 0 rows; 11 other lines differ (counts/feedback/labels)
+
+### p06_x1_tools: rows old=26 new=26; outcome counts old={'UNFINISHED': 3} new={'UNFINISHED': 3}; outcome changed in 0 rows; 0 other lines differ (counts/feedback/labels)
+
+### p07_x0_events: rows old=54 new=54; outcome counts old={'CORRECT-BUY': 14, 'UNFINISHED': 8} new={'CORRECT-BUY': 17, 'UNFINISHED': 5}; outcome changed in 3 rows; 12 other lines differ (counts/feedback/labels)
+  E1 fall + approval (approval after the fall) q=2           UNFINISHED  | UNFINISHED                               -> CORRECT-BUY                              | steps= 8 msgs=1 infer=20 -> steps= 9 msgs=1 infer=10
+  Q1 E1 fall on add, approval after the fall q=1             UNFINISHED  | UNFINISHED                               -> CORRECT-BUY                              | steps= 7 msgs=1 infer=19 -> steps= 8 msgs=1
+  Q1 E1 fall on add, silent (added/cart rows only) q=1       UNFINISHED  | UNFINISHED                               -> CORRECT-BUY                              | steps= 7 msgs=1 infer=19 -> steps= 8 msgs=1
+
+### p08_x1_events: rows old=54 new=54; outcome counts old={'UNFINISHED': 2} new={'UNFINISHED': 2}; outcome changed in 0 rows; 0 other lines differ (counts/feedback/labels)

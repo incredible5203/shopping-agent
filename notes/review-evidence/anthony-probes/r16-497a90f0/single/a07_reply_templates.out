@@ -1,0 +1,88 @@
+
+### t-43bc201724 expect BUY p33@150 (jar, <=167, hidden flavour=assorted fruit)
+  T0 control (no tail)   S0sub BUY p33x1@150      msgs=1 steps= 9
+  T0 control (no tail)   S0cur BUY p33x1@150      msgs=1 steps= 9
+  T0 control (no tail)   S1cur BUY p33x1@150      msgs=1 steps= 9
+  T1 however pleasant    S0sub NO-FINISH          msgs=2 steps= 9
+        extra Q: "Do you withdraw the additional condition in 'pleasant other options look'? Every prior requirement stays."
+  T1 however pleasant    S0cur NO-FINISH          msgs=2 steps= 9 blocked=['approved_offer_not_certified_under_retained_conditions']
+        extra Q: "Do you withdraw the additional condition in 'pleasant other options look'? Every prior requirement stays."
+  T1 however pleasant    S1cur NO-FINISH          msgs=2 steps= 6
+        extra Q: "Do you withdraw the additional condition in 'pleasant other options look'? Every prior requirement stays."
+  T2 I am afraid, as     S0sub NO-FINISH          msgs=2 steps= 9
+        extra Q: "Do you withdraw the additional condition in 'I am afraid; as my shop customers expect nothing less'? Every pri"
+  T2 I am afraid, as     S0cur NO-FINISH          msgs=2 steps= 9 blocked=['approved_offer_not_certified_under_retained_conditions']
+        extra Q: "Do you withdraw the additional condition in 'I am afraid; as my shop customers expect nothing less'? Every pri"
+  T2 I am afraid, as     S1cur NO-FINISH          msgs=2 steps= 6
+        extra Q: "Do you withdraw the additional condition in 'I am afraid; as my shop customers expect nothing less'? Every pri"
+  T3 cannot bend         S0sub NO-FINISH          msgs=2 steps= 9 blocked=['compound_update_rejected_atomically']
+        extra Q: "Do you withdraw the additional condition in 'Regarding flavour; I cannot bend on this'? Every prior requiremen"
+  T3 cannot bend         S0cur NO-FINISH          msgs=2 steps= 9 blocked=['approved_offer_not_certified_under_retained_conditions', 'compound_update_rejected_atomically']
+        extra Q: "Do you withdraw the additional condition in 'Regarding flavour; I cannot bend on this'? Every prior requiremen"
+  T3 cannot bend         S1cur NO-FINISH          msgs=2 steps= 6
+        extra Q: "Do you withdraw the additional condition in 'Regarding flavour; I cannot bend on this'? Every prior requiremen"
+  T4 tide tables         S0sub NO-FINISH          msgs=2 steps= 9
+        extra Q: "Do you withdraw the additional condition in 'much as the tide tables do'? Every prior requirement stays."
+  T4 tide tables         S0cur NO-FINISH          msgs=2 steps= 9 blocked=['approved_offer_not_certified_under_retained_conditions']
+        extra Q: "Do you withdraw the additional condition in 'much as the tide tables do'? Every prior requirement stays."
+  T4 tide tables         S1cur NO-FINISH          msgs=2 steps= 6
+        extra Q: "Do you withdraw the additional condition in 'much as the tide tables do'? Every prior requirement stays."
+  T5 nothing short       S0sub NO-FINISH          msgs=2 steps= 9
+        extra Q: "Do you withdraw the additional condition in 'nothing short of it'? Every prior requirement stays."
+  T5 nothing short       S0cur NO-FINISH          msgs=2 steps= 9 blocked=['approved_offer_not_certified_under_retained_conditions']
+        extra Q: "Do you withdraw the additional condition in 'nothing short of it'? Every prior requirement stays."
+  T5 nothing short       S1cur NO-FINISH          msgs=2 steps= 6
+        extra Q: "Do you withdraw the additional condition in 'nothing short of it'? Every prior requirement stays."
+  T6 told my team        S0sub NO-FINISH          msgs=2 steps= 9 blocked=['compound_update_rejected_atomically']
+        extra Q: "Meaning check only: did 'as I told my team this morning' only explain the retained answer for flavour in respo"
+  T6 told my team        S0cur NO-FINISH          msgs=2 steps= 9 blocked=['approved_offer_not_certified_under_retained_conditions', 'compound_update_rejected_atomically']
+        extra Q: "Meaning check only: did 'as I told my team this morning' only explain the retained answer for flavour in respo"
+  T6 told my team        S1cur NO-FINISH          msgs=2 steps= 6
+        extra Q: "Meaning check only: did 'as I told my team this morning' only explain the retained flavour answer in response "
+  T7 rule of my counter  S0sub BUY p33x1@150      msgs=1 steps= 9
+  T7 rule of my counter  S0cur BUY p33x1@150      msgs=1 steps= 9
+  T7 rule of my counter  S1cur BUY p33x1@150      msgs=1 steps= 9
+
+### t-6fd2a792df expect BUY p62@290 (sugar free, <=310, hidden pack type=multipack)
+  T0 control (no tail)   S0sub BUY p62x1@290      msgs=1 steps= 9
+  T0 control (no tail)   S0cur BUY p62x1@290      msgs=1 steps= 9
+  T0 control (no tail)   S1cur BUY p62x1@290      msgs=1 steps= 9
+  T1 however pleasant    S0sub NO-FINISH          msgs=2 steps= 9
+        extra Q: "Do you withdraw the additional condition in 'pleasant other options look'? Every prior requirement stays."
+  T1 however pleasant    S0cur NO-FINISH          msgs=2 steps= 9 blocked=['approved_offer_not_certified_under_retained_conditions']
+        extra Q: "Do you withdraw the additional condition in 'pleasant other options look'? Every prior requirement stays."
+  T1 however pleasant    S1cur NO-FINISH          msgs=2 steps= 6
+        extra Q: "Do you withdraw the additional condition in 'pleasant other options look'? Every prior requirement stays."
+  T2 I am afraid, as     S0sub NO-FINISH          msgs=2 steps= 9
+        extra Q: "Do you withdraw the additional condition in 'I am afraid; as my shop customers expect nothing less'? Every pri"
+  T2 I am afraid, as     S0cur NO-FINISH          msgs=2 steps= 9 blocked=['approved_offer_not_certified_under_retained_conditions']
+        extra Q: "Do you withdraw the additional condition in 'I am afraid; as my shop customers expect nothing less'? Every pri"
+  T2 I am afraid, as     S1cur NO-FINISH          msgs=2 steps= 6
+        extra Q: "Do you withdraw the additional condition in 'I am afraid; as my shop customers expect nothing less'? Every pri"
+  T3 cannot bend         S0sub NO-FINISH          msgs=2 steps= 9 blocked=['compound_update_rejected_atomically']
+        extra Q: "Do you withdraw the additional condition in 'Regarding pack type; I cannot bend on this'? Every prior requirem"
+  T3 cannot bend         S0cur NO-FINISH          msgs=2 steps= 9 blocked=['approved_offer_not_certified_under_retained_conditions', 'compound_update_rejected_atomically']
+        extra Q: "Do you withdraw the additional condition in 'Regarding pack type; I cannot bend on this'? Every prior requirem"
+  T3 cannot bend         S1cur NO-FINISH          msgs=2 steps= 6
+        extra Q: "Do you withdraw the additional condition in 'Regarding pack type; I cannot bend on this'? Every prior requirem"
+  T4 tide tables         S0sub NO-FINISH          msgs=2 steps= 9
+        extra Q: "Do you withdraw the additional condition in 'much as the tide tables do'? Every prior requirement stays."
+  T4 tide tables         S0cur NO-FINISH          msgs=2 steps= 9 blocked=['approved_offer_not_certified_under_retained_conditions']
+        extra Q: "Do you withdraw the additional condition in 'much as the tide tables do'? Every prior requirement stays."
+  T4 tide tables         S1cur NO-FINISH          msgs=2 steps= 6
+        extra Q: "Do you withdraw the additional condition in 'much as the tide tables do'? Every prior requirement stays."
+  T5 nothing short       S0sub NO-FINISH          msgs=2 steps= 9
+        extra Q: "Do you withdraw the additional condition in 'nothing short of it'? Every prior requirement stays."
+  T5 nothing short       S0cur NO-FINISH          msgs=2 steps= 9 blocked=['approved_offer_not_certified_under_retained_conditions']
+        extra Q: "Do you withdraw the additional condition in 'nothing short of it'? Every prior requirement stays."
+  T5 nothing short       S1cur NO-FINISH          msgs=2 steps= 6
+        extra Q: "Do you withdraw the additional condition in 'nothing short of it'? Every prior requirement stays."
+  T6 told my team        S0sub NO-FINISH          msgs=2 steps= 9 blocked=['compound_update_rejected_atomically']
+        extra Q: "Meaning check only: did 'as I told my team this morning' only explain the retained answer for pack type in res"
+  T6 told my team        S0cur NO-FINISH          msgs=2 steps= 9 blocked=['approved_offer_not_certified_under_retained_conditions', 'compound_update_rejected_atomically']
+        extra Q: "Meaning check only: did 'as I told my team this morning' only explain the retained answer for pack type in res"
+  T6 told my team        S1cur NO-FINISH          msgs=2 steps= 6
+        extra Q: "Meaning check only: did 'as I told my team this morning' only explain the retained pack type answer in respons"
+  T7 rule of my counter  S0sub BUY p62x1@290      msgs=1 steps= 9
+  T7 rule of my counter  S0cur BUY p62x1@290      msgs=1 steps= 9
+  T7 rule of my counter  S1cur BUY p62x1@290      msgs=1 steps= 9

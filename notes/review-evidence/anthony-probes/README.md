@@ -59,3 +59,46 @@ Reviewed delivery: `62b7640` (sources `dd7e8c9`).
 | `r15-62b7640/single/` | S0 `verification_fsm.v18`, S1 `obligation_graph.v16` | `alib.py` | `h01` hidden needs, `h04` TF5-shaped facts, `d05` diagnostics, `t02` tool surfaces, `c03` store changes |
 | `r15-62b7640/multi/` | M0 `constraint_table.v18`, M1 `basket_frontier.v16` | `ah.py` (imports Wesley's round-7 `h7` runner read-only) | `p01` hidden-need location, `p02` several properties, `p03` tool surfaces, `p04` store changes, `p05` answer phrasing and objectives |
 | `r15-62b7640/mixed/` | X0 `orchestrator.v18`, X1 `transaction_workflow.v16` | `x0h.py`, `x1common.py`, `x1model.py`, `x1worlds.py`, `hcat.py`, `stub/` | `p01` X1 controls, `p02`/`p04` hidden needs, `p03` X0 approval refresh, `p05`/`p06` tool surfaces, `p07`/`p08` store changes |
+
+## Round 16: `r16-497a90f0/`
+
+These probes back `miners/*/REVIEW_Anthony_six_candidates_r16.md` and
+[the submitted-agent review](../../submissions/primary-v19-4520891/anthony-review.md).
+The reviewed delivery is `497a90f0` (sources `14962e8c` and `73beee99`, primary
+build `1745670d`). The submitted primaries free, win and mind are Git `45208916`.
+
+- **`restore_submitted.sh`.** Run it first. It recreates the three submitted
+  primary files under `submitted/` from Git `45208916` and prints their SHA-256
+  (`05d0da80be7d…`, `b84e1d7dc3e2…`, `d8087fdaff96…`). The files are not committed
+  because Git holds their exact bytes.
+- **`single/`, `multi/`, `mixed/`.** Live-shaped probes. The world is rebuilt from
+  the released qualifying traces:
+  - `find_goods(free_search_for, token_token)` → `{count_count, further, listings_set}`;
+  - a flat `detail_product` record with no variants and no currency;
+  - `contact_customer(note_text)` and `trolley_contents()`.
+
+  The 30 real goal texts are used verbatim. The add, order and decline tools were
+  never seen live, so their names and descriptions are guessed and varied. Each
+  harness (`llib.py`, `lw.py`, `common.py` with `livefx.py`) loads the submitted
+  and current files.
+- **`live/money_gate.py`.** Applies M0's closed money grammar to the 30 budget
+  sentences. It recognises 0/30. The reviews explain why this is not the gate.
+- **`r15-rerun/`.** The round-15 probes rerun on the current files (`*.v19.out`).
+  The single harness ran with its pins updated to v19/v17; that copy is
+  `r15-rerun/single/alib_v19_pins.py`. `mixed/p05_r15_closure.py` compares these
+  outputs with the committed round-15 outputs.
+
+Every script was rerun before the reviews were written and reproduced its saved
+output, with two exceptions that differ only in numbers that carry no outcome:
+`multi/p01_compile_gate` prints elapsed seconds, and `mixed/p04_cost` prints
+request bytes that include `seconds_left`. After `restore_submitted.sh`, these
+were rerun from the repository copies and reproduced their saved output:
+
+- `single/a05_live_signature.py`
+- `multi/p05_live_rows.py`
+- `mixed/p02_x0_live.py`
+- `mixed/p05_r15_closure.py`
+
+Run each script from its own folder. Scripts that take arguments record them in
+their output headers: `single/a02_end_to_end.py A B`, and
+`single/a03_post_compile_diag.py` with the three argument sets shown in its `.out`.

@@ -1,0 +1,46 @@
+## static sizes
+subX0 03_mixed_adaptive.agent.py 562631 bytes sha256=d8087fdaff96 _PLANNER bytes=35339 _ACTOR bytes=917 SPECIALIST_LIMIT=2 per episode FAMILY refresh_interval(mixed)=2
+curX0 agent.py 563440 bytes sha256=fcc3b46a32c3 _PLANNER bytes=35339 _ACTOR bytes=917 SPECIALIST_LIMIT=2 per episode FAMILY refresh_interval(mixed)=2
+curX1 agent_v1.py 293297 bytes sha256=18b354e91a89 INSTRUCTIONS bytes=13637 SPECIALIST_LIMIT=2 per episode
+live-shaped tool list bytes=2215 (sent in every X0 planner/actor request and every X1 snapshot)
+subX0 lines touching accumulated cost: [2484, 2548, 2556]
+curX0 lines touching accumulated cost: [2484, 2548, 2556]
+curX1 lines touching accumulated cost: [265, 289, 3542]
+
+## subX0: per-episode inference volume (live-shaped worlds, tools C, live replies)
+t-0040fbe66b         UNFINISHED               steps=11 calls=23 sonnet=2 req_bytes total= 912349 max= 61225 mean= 39667 out_bytes(planner) mean= 3690  est $0.1007-0.1873  context bytes first/last=5414/22331
+t-0040fbe66b/nofit   UNFINISHED               steps= 8 calls=20 sonnet=2 req_bytes total= 774063 max= 59701 mean= 38703 out_bytes(planner) mean= 3565  est $0.0978-0.1786  context bytes first/last=5415/21148
+t-3254025544         UNFINISHED               steps= 7 calls=21 sonnet=2 req_bytes total= 787198 max= 59344 mean= 37485 out_bytes(planner) mean= 3651  est $0.0970-0.1796  context bytes first/last=5635/20521
+t-dea5de2a48         UNFINISHED               steps= 8 calls=20 sonnet=2 req_bytes total= 763300 max= 59202 mean= 38165 out_bytes(planner) mean= 3284  est $0.0937-0.1773  context bytes first/last=5007/20335
+t-9bcd8e8a37         CORRECT-BUY p-sh2        steps= 5 calls= 5 sonnet=1 req_bytes total= 204069 max= 50923 mean= 40813 out_bytes(planner) mean= 2792  est $0.0384-0.0726  context bytes first/last=5008/12814
+t-b47de9595e         UNFINISHED               steps= 9 calls=21 sonnet=2 req_bytes total= 782629 max= 59073 mean= 37268 out_bytes(planner) mean= 3425  est $0.0932-0.1769  context bytes first/last=4947/20224
+t-43bc201724         UNFINISHED               steps= 7 calls=19 sonnet=2 req_bytes total= 691395 max= 57616 mean= 36389 out_bytes(planner) mean= 3655  est $0.0891-0.1684  context bytes first/last=5736/19155
+t-cfa0144fb0         UNFINISHED               steps= 7 calls=19 sonnet=2 req_bytes total= 688280 max= 57707 mean= 36225 out_bytes(planner) mean= 3472  est $0.0912-0.1702  context bytes first/last=5110/19061
+t-a9bf915ffc         UNFINISHED               steps=10 calls=22 sonnet=2 req_bytes total= 856642 max= 60233 mean= 38938 out_bytes(planner) mean= 3628  est $0.0984-0.1838  context bytes first/last=5002/21172
+MEAN per episode: calls=18.9 sonnet=1.9 est $0.0888-0.1661  => 30 episodes: calls=566 sonnet=56 est $2.67-4.98 (cap $2 per run)
+Sonnet allowance alone: 2/episode x 30 = 60 calls; at 60-90 KB request and 2,500 output tokens each => $3.30-$4.20 per run
+
+## curX1: per-episode inference volume (live-shaped worlds, tools C, live replies)
+t-0040fbe66b         UNFINISHED               steps=10 calls=18 sonnet=2 req_bytes total= 525584 max= 32995 mean= 29199 out_bytes(planner) mean=  805  est $0.0519-0.1571
+t-0040fbe66b/nofit   UNFINISHED               steps= 5 calls=13 sonnet=2 req_bytes total= 321849 max= 26631 mean= 24757 out_bytes(planner) mean=  375  est $0.0345-0.1335
+t-3254025544         CORRECT-BUY p-cola3      steps= 7 calls= 7 sonnet=0 req_bytes total= 163328 max= 26128 mean= 23332 out_bytes(planner) mean=  977  est $0.0051-0.0177
+t-dea5de2a48         CORRECT-BUY p-jam2       steps= 8 calls= 8 sonnet=0 req_bytes total= 189082 max= 27049 mean= 23635 out_bytes(planner) mean=  849  est $0.0057-0.0203
+t-9bcd8e8a37         CORRECT-BUY p-sh2        steps= 6 calls= 6 sonnet=0 req_bytes total= 125417 max= 22845 mean= 20902 out_bytes(planner) mean= 1031  est $0.0040-0.0147
+t-b47de9595e         UNFINISHED               steps= 8 calls=16 sonnet=2 req_bytes total= 397624 max= 27017 mean= 24851 out_bytes(planner) mean=  831  est $0.0424-0.1418
+t-43bc201724         UNFINISHED               steps= 7 calls=15 sonnet=2 req_bytes total= 415121 max= 29816 mean= 27674 out_bytes(planner) mean= 1222  est $0.0480-0.1440
+t-cfa0144fb0         CORRECT-BUY p-mj1        steps= 7 calls= 7 sonnet=0 req_bytes total= 156345 max= 24869 mean= 22335 out_bytes(planner) mean=  953  est $0.0049-0.0175
+t-a9bf915ffc         UNFINISHED               steps= 9 calls=17 sonnet=2 req_bytes total= 442286 max= 28671 mean= 26016 out_bytes(planner) mean=  808  est $0.0453-0.1471
+MEAN per episode: calls=11.9 sonnet=1.1 est $0.0269-0.0882  => 30 episodes: calls=356 sonnet=33 est $0.81-2.65 (cap $2 per run)
+Sonnet allowance alone: 2/episode x 30 = 60 calls; at 60-90 KB request and 2,500 output tokens each => $3.30-$4.20 per run
+
+## live record arithmetic (runs.json): mean cost per reported inference call
+  $2.114 / 172 calls = $0.0123 per call = 3.5x a Haiku call of 25k input + 2k output tokens ($0.0035); a Sonnet call of 25k + 2.5k costs $0.0750. If the rest were such Haiku calls, ~21 of the 172 calls were Sonnet-sized.
+  $2.085 / 191 calls = $0.0109 per call = 3.1x a Haiku call of 25k input + 2k output tokens ($0.0035); a Sonnet call of 25k + 2.5k costs $0.0750. If the rest were such Haiku calls, ~20 of the 191 calls were Sonnet-sized.
+
+## reaction to key exhaustion: proxy answers 403 "key limit exceeded" to every inference call after call k (router task)
+subX0 k=0 -> UNFINISHED steps=0 inference calls=2 (after exhaustion=2) episode=[('initial_plan_unresolved', 0)]
+curX1 k=0 -> UNFINISHED steps=0 inference calls=6 (after exhaustion=6) episode=[('unresolved', 0)]
+subX0 k=3 -> UNFINISHED steps=4 inference calls=9 (after exhaustion=6) episode=[('unresolved', 4)]
+curX1 k=3 -> UNFINISHED steps=3 inference calls=9 (after exhaustion=6) episode=[('unresolved', 3)]
+subX0 k=8 -> UNFINISHED steps=8 inference calls=12 (after exhaustion=4) episode=[('unresolved', 8)]
+curX1 k=8 -> UNFINISHED steps=8 inference calls=14 (after exhaustion=6) episode=[('unresolved', 8)]
