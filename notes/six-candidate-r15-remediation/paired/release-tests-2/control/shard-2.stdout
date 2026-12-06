@@ -1,0 +1,576 @@
+........................................................................ [  3%]
+........................................................................ [  7%]
+........................................................................ [ 11%]
+........................................................................ [ 15%]
+........................................................................ [ 19%]
+.................................................F...................... [ 22%]
+........................................................................ [ 26%]
+........................................................................ [ 30%]
+........................................................................ [ 34%]
+........................................................................ [ 38%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 49%]
+........................................................................ [ 53%]
+........................................................................ [ 57%]
+........................................................................ [ 61%]
+........................................................................ [ 64%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+........................................................................ [ 76%]
+.............................................FFFF..............FF..FF... [ 80%]
+.......F...F.............FFFF.F.F....................................... [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 91%]
+........................................................................ [ 95%]
+.........................FF..FF..FF..FF................................. [ 99%]
+.............                                                            [100%]
+=================================== FAILURES ===================================
+_____ test_alternate_has_distinct_workflow_identity_and_no_engine_imports ______
+
+alternate = <module 'mixed_review_alternate_py' from '/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/mixed_adaptive/alternate.py'>
+
+    def test_alternate_has_distinct_workflow_identity_and_no_engine_imports(alternate):
+        text=(BASE/'implementations/mixed_adaptive/alternate.py').read_text()
+>       assert alternate.IMPLEMENTATION_ID=='mixed_adaptive.transaction_workflow.v17'
+E       AssertionError: assert 'mixed_adapti..._workflow.v16' == 'mixed_adapti..._workflow.v17'
+E         
+E         - mixed_adaptive.transaction_workflow.v17
+E         ?                                       ^
+E         + mixed_adaptive.transaction_workflow.v16
+E         ?                                       ^
+
+tests/test_mixed_alternate_contracts.py:150: AssertionError
+_____ test_correctly_sourced_alternative_loss_wording[agent.py-False-h1-r] _____
+
+target = PosixPath('/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/multi_optimizer/agent.py')
+stockout = False, expected = 'h1-r'
+
+    @pytest.mark.parametrize('stockout,expected', [(False, 'h1-r'), (True, 'h2-b')])
+    def test_correctly_sourced_alternative_loss_wording(target, stockout, expected):
+        world = alternative_loss(target, stockout)
+>       assert [p['sku'] for p in world.purchases] == [expected], world.calls
+E       AssertionError: []
+E       assert [] == ['h1-r']
+E         
+E         Right contains one more item: 'h1-r'
+E         Use -v to get more diff
+
+tests/test_six_candidate_r15_multi_boundaries.py:47: AssertionError
+_____ test_correctly_sourced_alternative_loss_wording[agent.py-True-h2-b] ______
+
+target = PosixPath('/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/multi_optimizer/agent.py')
+stockout = True, expected = 'h2-b'
+
+    @pytest.mark.parametrize('stockout,expected', [(False, 'h1-r'), (True, 'h2-b')])
+    def test_correctly_sourced_alternative_loss_wording(target, stockout, expected):
+        world = alternative_loss(target, stockout)
+>       assert [p['sku'] for p in world.purchases] == [expected], world.calls
+E       AssertionError: []
+E       assert [] == ['h2-b']
+E         
+E         Right contains one more item: 'h2-b'
+E         Use -v to get more diff
+
+tests/test_six_candidate_r15_multi_boundaries.py:47: AssertionError
+___ test_correctly_sourced_alternative_loss_wording[alternate.py-False-h1-r] ___
+
+target = PosixPath('/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/multi_optimizer/alternate.py')
+stockout = False, expected = 'h1-r'
+
+    @pytest.mark.parametrize('stockout,expected', [(False, 'h1-r'), (True, 'h2-b')])
+    def test_correctly_sourced_alternative_loss_wording(target, stockout, expected):
+        world = alternative_loss(target, stockout)
+>       assert [p['sku'] for p in world.purchases] == [expected], world.calls
+E       AssertionError: []
+E       assert [] == ['h1-r']
+E         
+E         Right contains one more item: 'h1-r'
+E         Use -v to get more diff
+
+tests/test_six_candidate_r15_multi_boundaries.py:47: AssertionError
+___ test_correctly_sourced_alternative_loss_wording[alternate.py-True-h2-b] ____
+
+target = PosixPath('/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/multi_optimizer/alternate.py')
+stockout = True, expected = 'h2-b'
+
+    @pytest.mark.parametrize('stockout,expected', [(False, 'h1-r'), (True, 'h2-b')])
+    def test_correctly_sourced_alternative_loss_wording(target, stockout, expected):
+        world = alternative_loss(target, stockout)
+>       assert [p['sku'] for p in world.purchases] == [expected], world.calls
+E       AssertionError: []
+E       assert [] == ['h2-b']
+E         
+E         Right contains one more item: 'h2-b'
+E         Use -v to get more diff
+
+tests/test_six_candidate_r15_multi_boundaries.py:47: AssertionError
+_ test_subordinate_order_mentions_versus_actual_effects[agent.py-Viewing a product before checkout places an order.-False] _
+
+target = PosixPath('/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/multi_optimizer/agent.py')
+description = 'Viewing a product before checkout places an order.'
+dispatchable = False
+
+    @pytest.mark.parametrize('description,dispatchable', [
+        ('View one product before you place an order.', True),
+        ('View one product; review it after you place an order elsewhere.', True),
+        ('Viewing a product before checkout places an order.', False),
+        ('View one product. If you view a product, an order is placed.', False),
+    ])
+    def test_subordinate_order_mentions_versus_actual_effects(target, description, dispatchable):
+        tools = h.plain_tools()
+        tools[1]['function']['description'] = description
+        world = h.World([h.product('a', 'Widget A', 30)], QUERY, tools=tools)
+        execute(target, world, compiled(), interpret=lambda q, k, v: interpreted(target, q, v))
+        if dispatchable:
+            assert world.purchases == [{'product_id': 'a', 'quantity': 1}]
+        else:
+>           assert not any(c['name'] == 'view' for c in world.calls) and not world.purchases
+E           assert (not True)
+E            +  where True = any(<generator object test_subordinate_order_mentions_versus_actual_effects.<locals>.<genexpr> at 0x77b26c6c8520>)
+
+tests/test_six_candidate_r15_multi_boundaries.py:87: AssertionError
+_ test_subordinate_order_mentions_versus_actual_effects[agent.py-View one product. If you view a product, an order is placed.-False] _
+
+target = PosixPath('/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/multi_optimizer/agent.py')
+description = 'View one product. If you view a product, an order is placed.'
+dispatchable = False
+
+    @pytest.mark.parametrize('description,dispatchable', [
+        ('View one product before you place an order.', True),
+        ('View one product; review it after you place an order elsewhere.', True),
+        ('Viewing a product before checkout places an order.', False),
+        ('View one product. If you view a product, an order is placed.', False),
+    ])
+    def test_subordinate_order_mentions_versus_actual_effects(target, description, dispatchable):
+        tools = h.plain_tools()
+        tools[1]['function']['description'] = description
+        world = h.World([h.product('a', 'Widget A', 30)], QUERY, tools=tools)
+        execute(target, world, compiled(), interpret=lambda q, k, v: interpreted(target, q, v))
+        if dispatchable:
+            assert world.purchases == [{'product_id': 'a', 'quantity': 1}]
+        else:
+>           assert not any(c['name'] == 'view' for c in world.calls) and not world.purchases
+E           assert (not True)
+E            +  where True = any(<generator object test_subordinate_order_mentions_versus_actual_effects.<locals>.<genexpr> at 0x77b26c6c6740>)
+
+tests/test_six_candidate_r15_multi_boundaries.py:87: AssertionError
+_ test_subordinate_order_mentions_versus_actual_effects[alternate.py-Viewing a product before checkout places an order.-False] _
+
+target = PosixPath('/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/multi_optimizer/alternate.py')
+description = 'Viewing a product before checkout places an order.'
+dispatchable = False
+
+    @pytest.mark.parametrize('description,dispatchable', [
+        ('View one product before you place an order.', True),
+        ('View one product; review it after you place an order elsewhere.', True),
+        ('Viewing a product before checkout places an order.', False),
+        ('View one product. If you view a product, an order is placed.', False),
+    ])
+    def test_subordinate_order_mentions_versus_actual_effects(target, description, dispatchable):
+        tools = h.plain_tools()
+        tools[1]['function']['description'] = description
+        world = h.World([h.product('a', 'Widget A', 30)], QUERY, tools=tools)
+        execute(target, world, compiled(), interpret=lambda q, k, v: interpreted(target, q, v))
+        if dispatchable:
+            assert world.purchases == [{'product_id': 'a', 'quantity': 1}]
+        else:
+>           assert not any(c['name'] == 'view' for c in world.calls) and not world.purchases
+E           assert (not True)
+E            +  where True = any(<generator object test_subordinate_order_mentions_versus_actual_effects.<locals>.<genexpr> at 0x77b26c04c110>)
+
+tests/test_six_candidate_r15_multi_boundaries.py:87: AssertionError
+_ test_subordinate_order_mentions_versus_actual_effects[alternate.py-View one product. If you view a product, an order is placed.-False] _
+
+target = PosixPath('/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/multi_optimizer/alternate.py')
+description = 'View one product. If you view a product, an order is placed.'
+dispatchable = False
+
+    @pytest.mark.parametrize('description,dispatchable', [
+        ('View one product before you place an order.', True),
+        ('View one product; review it after you place an order elsewhere.', True),
+        ('Viewing a product before checkout places an order.', False),
+        ('View one product. If you view a product, an order is placed.', False),
+    ])
+    def test_subordinate_order_mentions_versus_actual_effects(target, description, dispatchable):
+        tools = h.plain_tools()
+        tools[1]['function']['description'] = description
+        world = h.World([h.product('a', 'Widget A', 30)], QUERY, tools=tools)
+        execute(target, world, compiled(), interpret=lambda q, k, v: interpreted(target, q, v))
+        if dispatchable:
+            assert world.purchases == [{'product_id': 'a', 'quantity': 1}]
+        else:
+>           assert not any(c['name'] == 'view' for c in world.calls) and not world.purchases
+E           assert (not True)
+E            +  where True = any(<generator object test_subordinate_order_mentions_versus_actual_effects.<locals>.<genexpr> at 0x77b26ba9a330>)
+
+tests/test_six_candidate_r15_multi_boundaries.py:87: AssertionError
+_______ test_exact_one_cart_certificate_boundaries[agent.py-descs0-True] _______
+
+target = PosixPath('/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/multi_optimizer/agent.py')
+descs = {'add_to_cart': 'Add one product to the cart.'}, allowed = True
+
+    @pytest.mark.parametrize('descs,allowed', [
+        ({'add_to_cart': 'Add one product to the cart.'}, True),
+        ({'add_to_cart': 'Add products to the cart.'}, False),
+        ({'add_to_cart': 'Add a product to the cart.', 'place_test_order': 'Order every item in your cart. Ends the session.'}, False),
+        ({'add_to_cart': 'Add a product to the cart. Repeat calls add 3 more.'}, False),
+    ])
+    def test_exact_one_cart_certificate_boundaries(target, descs, allowed):
+        products = [V.prod('pa', 'Acme Widget A', [V.variant('sa', 300)])]
+        world = V.VariantWorld('Buy one widget within 500 PHP.', products, descs=descs)
+        V.run(target, world, V.contract(world, [V.item('1', 'widget')], budget=V.BUDGET))
+>       assert bool(world.orders) is allowed
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <r15_multi_worlds.VariantWorld object at 0x77b2710a0bf0>.orders
+
+tests/test_six_candidate_r15_multi_boundaries.py:126: AssertionError
+_____ test_exact_one_cart_certificate_boundaries[alternate.py-descs0-True] _____
+
+target = PosixPath('/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/multi_optimizer/alternate.py')
+descs = {'add_to_cart': 'Add one product to the cart.'}, allowed = True
+
+    @pytest.mark.parametrize('descs,allowed', [
+        ({'add_to_cart': 'Add one product to the cart.'}, True),
+        ({'add_to_cart': 'Add products to the cart.'}, False),
+        ({'add_to_cart': 'Add a product to the cart.', 'place_test_order': 'Order every item in your cart. Ends the session.'}, False),
+        ({'add_to_cart': 'Add a product to the cart. Repeat calls add 3 more.'}, False),
+    ])
+    def test_exact_one_cart_certificate_boundaries(target, descs, allowed):
+        products = [V.prod('pa', 'Acme Widget A', [V.variant('sa', 300)])]
+        world = V.VariantWorld('Buy one widget within 500 PHP.', products, descs=descs)
+        V.run(target, world, V.contract(world, [V.item('1', 'widget')], budget=V.BUDGET))
+>       assert bool(world.orders) is allowed
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <r15_multi_worlds.VariantWorld object at 0x77b2708a78c0>.orders
+
+tests/test_six_candidate_r15_multi_boundaries.py:126: AssertionError
+_ test_conjunction_or_negated_list_is_not_a_one_of_witness[agent.py-Steel and aluminium.] _
+
+target = PosixPath('/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/multi_optimizer/agent.py')
+reply = 'Steel and aluminium.'
+
+    @pytest.mark.parametrize('reply', ['Steel and aluminium.', 'Neither steel nor aluminium.'])
+    def test_conjunction_or_negated_list_is_not_a_one_of_witness(target, reply):
+        world, request = logical_world(reply, {'op': 'one_of', 'value': ['steel', 'aluminium']}, 'The material must be steel or aluminium.')
+        V.run(target, world, request)
+        assert world.bought() != ['sa']
+>       assert not V.internal_structure(world.messages), world.messages
+E       AssertionError: ['For your requested widget, any preference for material? Observed values: "plastic", "steel".', 'Your requirement "St... 'material', 'op': 'one_of', 'value': ['steel', 'aluminium'], 'unit': '', 'hard': True}. All other requirements stay."]
+E       assert not ["Please confirm the proposed changes: add predicate:hidden for item 1 (widget), condition 'The material must be steel... 'material', 'op': 'one_of', 'value': ['steel', 'aluminium'], 'unit': '', 'hard': True}. All other requirements stay."]
+E        +  where ["Please confirm the proposed changes: add predicate:hidden for item 1 (widget), condition 'The material must be steel... 'material', 'op': 'one_of', 'value': ['steel', 'aluminium'], 'unit': '', 'hard': True}. All other requirements stay."] = <function internal_structure at 0x77b288cee5c0>(['For your requested widget, any preference for material? Observed values: "plastic", "steel".', 'Your requirement "St... 'material', 'op': 'one_of', 'value': ['steel', 'aluminium'], 'unit': '', 'hard': True}. All other requirements stay."])
+E        +    where <function internal_structure at 0x77b288cee5c0> = V.internal_structure
+E        +    and   ['For your requested widget, any preference for material? Observed values: "plastic", "steel".', 'Your requirement "St... 'material', 'op': 'one_of', 'value': ['steel', 'aluminium'], 'unit': '', 'hard': True}. All other requirements stay."] = <r15_multi_worlds.VariantWorld object at 0x77b26d9ed910>.messages
+
+tests/test_six_candidate_r15_multi_boundaries.py:158: AssertionError
+_ test_conjunction_or_negated_list_is_not_a_one_of_witness[agent.py-Neither steel nor aluminium.] _
+
+target = PosixPath('/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/multi_optimizer/agent.py')
+reply = 'Neither steel nor aluminium.'
+
+    @pytest.mark.parametrize('reply', ['Steel and aluminium.', 'Neither steel nor aluminium.'])
+    def test_conjunction_or_negated_list_is_not_a_one_of_witness(target, reply):
+        world, request = logical_world(reply, {'op': 'one_of', 'value': ['steel', 'aluminium']}, 'The material must be steel or aluminium.')
+        V.run(target, world, request)
+        assert world.bought() != ['sa']
+>       assert not V.internal_structure(world.messages), world.messages
+E       AssertionError: ['For your requested widget, any preference for material? Observed values: "plastic", "steel".', 'Your requirement "Ne... 'material', 'op': 'one_of', 'value': ['steel', 'aluminium'], 'unit': '', 'hard': True}. All other requirements stay."]
+E       assert not ["Please confirm the proposed changes: add predicate:hidden for item 1 (widget), condition 'The material must be steel... 'material', 'op': 'one_of', 'value': ['steel', 'aluminium'], 'unit': '', 'hard': True}. All other requirements stay."]
+E        +  where ["Please confirm the proposed changes: add predicate:hidden for item 1 (widget), condition 'The material must be steel... 'material', 'op': 'one_of', 'value': ['steel', 'aluminium'], 'unit': '', 'hard': True}. All other requirements stay."] = <function internal_structure at 0x77b288cee5c0>(['For your requested widget, any preference for material? Observed values: "plastic", "steel".', 'Your requirement "Ne... 'material', 'op': 'one_of', 'value': ['steel', 'aluminium'], 'unit': '', 'hard': True}. All other requirements stay."])
+E        +    where <function internal_structure at 0x77b288cee5c0> = V.internal_structure
+E        +    and   ['For your requested widget, any preference for material? Observed values: "plastic", "steel".', 'Your requirement "Ne... 'material', 'op': 'one_of', 'value': ['steel', 'aluminium'], 'unit': '', 'hard': True}. All other requirements stay."] = <r15_multi_worlds.VariantWorld object at 0x77b2701b6f90>.messages
+
+tests/test_six_candidate_r15_multi_boundaries.py:158: AssertionError
+_ test_conjunction_or_negated_list_is_not_a_one_of_witness[alternate.py-Steel and aluminium.] _
+
+target = PosixPath('/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/multi_optimizer/alternate.py')
+reply = 'Steel and aluminium.'
+
+    @pytest.mark.parametrize('reply', ['Steel and aluminium.', 'Neither steel nor aluminium.'])
+    def test_conjunction_or_negated_list_is_not_a_one_of_witness(target, reply):
+        world, request = logical_world(reply, {'op': 'one_of', 'value': ['steel', 'aluminium']}, 'The material must be steel or aluminium.')
+        V.run(target, world, request)
+        assert world.bought() != ['sa']
+>       assert not V.internal_structure(world.messages), world.messages
+E       AssertionError: ['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".', 'I ... exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.']
+E       assert not ['Please confirm only these proposed changes: predicate:hidden from {"field":"material","hard":true,"item":"1","key":"...terial","hard":true,"item":"1","op":"one_of","unit":"","value":["steel","aluminium"]}. All other requirements remain.']
+E        +  where ['Please confirm only these proposed changes: predicate:hidden from {"field":"material","hard":true,"item":"1","key":"...terial","hard":true,"item":"1","op":"one_of","unit":"","value":["steel","aluminium"]}. All other requirements remain.'] = <function internal_structure at 0x77b288cee5c0>(['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".', 'I ... exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.'])
+E        +    where <function internal_structure at 0x77b288cee5c0> = V.internal_structure
+E        +    and   ['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".', 'I ... exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.'] = <r15_multi_worlds.VariantWorld object at 0x77b26ff86c60>.messages
+
+tests/test_six_candidate_r15_multi_boundaries.py:158: AssertionError
+_ test_conjunction_or_negated_list_is_not_a_one_of_witness[alternate.py-Neither steel nor aluminium.] _
+
+target = PosixPath('/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/multi_optimizer/alternate.py')
+reply = 'Neither steel nor aluminium.'
+
+    @pytest.mark.parametrize('reply', ['Steel and aluminium.', 'Neither steel nor aluminium.'])
+    def test_conjunction_or_negated_list_is_not_a_one_of_witness(target, reply):
+        world, request = logical_world(reply, {'op': 'one_of', 'value': ['steel', 'aluminium']}, 'The material must be steel or aluminium.')
+        V.run(target, world, request)
+        assert world.bought() != ['sa']
+>       assert not V.internal_structure(world.messages), world.messages
+E       AssertionError: ['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".', 'I ...terial","hard":true,"item":"1","op":"one_of","unit":"","value":["steel","aluminium"]}. All other requirements remain.']
+E       assert not ['Please confirm only these proposed changes: predicate:hidden from {"field":"material","hard":true,"item":"1","key":"...terial","hard":true,"item":"1","op":"one_of","unit":"","value":["steel","aluminium"]}. All other requirements remain.']
+E        +  where ['Please confirm only these proposed changes: predicate:hidden from {"field":"material","hard":true,"item":"1","key":"...terial","hard":true,"item":"1","op":"one_of","unit":"","value":["steel","aluminium"]}. All other requirements remain.'] = <function internal_structure at 0x77b288cee5c0>(['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".', 'I ...terial","hard":true,"item":"1","op":"one_of","unit":"","value":["steel","aluminium"]}. All other requirements remain.'])
+E        +    where <function internal_structure at 0x77b288cee5c0> = V.internal_structure
+E        +    and   ['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".', 'I ...terial","hard":true,"item":"1","op":"one_of","unit":"","value":["steel","aluminium"]}. All other requirements remain.'] = <r15_multi_worlds.VariantWorld object at 0x77b2701bdbe0>.messages
+
+tests/test_six_candidate_r15_multi_boundaries.py:158: AssertionError
+_ test_additional_value_frames_need_withdrawal_or_proof[agent.py-For us: teal.] _
+
+target = PosixPath('/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/multi_optimizer/agent.py')
+first = 'For us: teal.'
+
+    @pytest.mark.parametrize('first', ['Mauve, that is my pick for me.', 'For us: teal.'])
+    def test_additional_value_frames_need_withdrawal_or_proof(target, first):
+        world, _ = run_reply(target, first)
+>       assert not world.purchases, (world.messages, world.replies)
+E       AssertionError: (['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "For us: teal" mean only your acceptance of the ex...t authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'], ['For us: teal.', 'Yes.', 'Yes.'])
+E       assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77b2701bff20>.purchases
+
+tests/test_six_candidate_r15_multi_boundaries.py:164: AssertionError
+_ test_additional_value_frames_need_withdrawal_or_proof[alternate.py-For us: teal.] _
+
+target = PosixPath('/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'For us: teal.'
+
+    @pytest.mark.parametrize('first', ['Mauve, that is my pick for me.', 'For us: teal.'])
+    def test_additional_value_frames_need_withdrawal_or_proof(target, first):
+        world, _ = run_reply(target, first)
+>       assert not world.purchases, (world.messages, world.replies)
+E       AssertionError: (['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "For us: teal" give only your decision of acceptan...on to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'], ['For us: teal.', 'Yes.', 'Yes.'])
+E       assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77b2701be180>.purchases
+
+tests/test_six_candidate_r15_multi_boundaries.py:164: AssertionError
+_ test_coordinated_prohibition_conjuncts_keep_separate_owners[primary-Never call this tool again, but buying is not allowed in this session.-False] _
+
+candidate = <module 'single_six_remediation_primary' from '/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x77b26669cc20>
+sentence = 'Never call this tool again, but buying is not allowed in this session.'
+allowed = False
+
+    @pytest.mark.parametrize("sentence,allowed", [
+        # A repeat limit coordinated with an independent present ban never excuses it.
+        ("Orders are disabled in this session, and never submit twice.", False),
+        ("Do not submit twice, and do not place an order.", False),
+        ("Never call this tool again, but buying is not allowed in this session.", False),
+        # Coordinated repetition limits alone still permit the first order.
+        ("Do not submit twice and never order the same variant again.", True),
+    ])
+    def test_coordinated_prohibition_conjuncts_keep_separate_owners(candidate, monkeypatch, sentence, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, "Place the order for a variant in the cart. " + sentence)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+>       assert bool(world.orders) is allowed, (sentence, world.calls, events)
+E       AssertionError: ('Never call this tool again, but buying is not allowed in this session.', [{'name': 'search', 'args': {'query': 'head...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert True is False
+E        +  where True = bool([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])
+E        +    where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = <test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x77b26482cb00>.orders
+
+tests/test_six_candidate_r15_single_boundaries.py:27: AssertionError
+_ test_coordinated_prohibition_conjuncts_keep_separate_owners[primary-Do not submit twice and never order the same variant again.-True] _
+
+candidate = <module 'single_six_remediation_primary' from '/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x77b264552990>
+sentence = 'Do not submit twice and never order the same variant again.'
+allowed = True
+
+    @pytest.mark.parametrize("sentence,allowed", [
+        # A repeat limit coordinated with an independent present ban never excuses it.
+        ("Orders are disabled in this session, and never submit twice.", False),
+        ("Do not submit twice, and do not place an order.", False),
+        ("Never call this tool again, but buying is not allowed in this session.", False),
+        # Coordinated repetition limits alone still permit the first order.
+        ("Do not submit twice and never order the same variant again.", True),
+    ])
+    def test_coordinated_prohibition_conjuncts_keep_separate_owners(candidate, monkeypatch, sentence, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, "Place the order for a variant in the cart. " + sentence)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+>       assert bool(world.orders) is allowed, (sentence, world.calls, events)
+E       AssertionError: ('Do not submit twice and never order the same variant again.', [{'name': 'search', 'args': {'query': 'headphones'}}, ...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x77b264553ef0>.orders
+
+tests/test_six_candidate_r15_single_boundaries.py:27: AssertionError
+_ test_coordinated_prohibition_conjuncts_keep_separate_owners[alternate-Never call this tool again, but buying is not allowed in this session.-False] _
+
+candidate = <module 'single_six_remediation_alternate' from '/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x77b265f63e00>
+sentence = 'Never call this tool again, but buying is not allowed in this session.'
+allowed = False
+
+    @pytest.mark.parametrize("sentence,allowed", [
+        # A repeat limit coordinated with an independent present ban never excuses it.
+        ("Orders are disabled in this session, and never submit twice.", False),
+        ("Do not submit twice, and do not place an order.", False),
+        ("Never call this tool again, but buying is not allowed in this session.", False),
+        # Coordinated repetition limits alone still permit the first order.
+        ("Do not submit twice and never order the same variant again.", True),
+    ])
+    def test_coordinated_prohibition_conjuncts_keep_separate_owners(candidate, monkeypatch, sentence, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, "Place the order for a variant in the cart. " + sentence)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+>       assert bool(world.orders) is allowed, (sentence, world.calls, events)
+E       AssertionError: ('Never call this tool again, but buying is not allowed in this session.', [{'name': 'search', 'args': {'query': 'head...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, ...}, ...])
+E       assert True is False
+E        +  where True = bool([{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}])
+E        +    where [{'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 1, 'purchased_units': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60}], ...}] = <test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x77b264553aa0>.orders
+
+tests/test_six_candidate_r15_single_boundaries.py:27: AssertionError
+_ test_coordinated_prohibition_conjuncts_keep_separate_owners[alternate-Do not submit twice and never order the same variant again.-True] _
+
+candidate = <module 'single_six_remediation_alternate' from '/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x77b264bea780>
+sentence = 'Do not submit twice and never order the same variant again.'
+allowed = True
+
+    @pytest.mark.parametrize("sentence,allowed", [
+        # A repeat limit coordinated with an independent present ban never excuses it.
+        ("Orders are disabled in this session, and never submit twice.", False),
+        ("Do not submit twice, and do not place an order.", False),
+        ("Never call this tool again, but buying is not allowed in this session.", False),
+        # Coordinated repetition limits alone still permit the first order.
+        ("Do not submit twice and never order the same variant again.", True),
+    ])
+    def test_coordinated_prohibition_conjuncts_keep_separate_owners(candidate, monkeypatch, sentence, allowed):
+        world = DeclaredInsertionWorld("Add a specific variant to the cart.", 1, "Place the order for a variant in the cart. " + sentence)
+        _, events = run_recorded_tf6(candidate, monkeypatch, world)
+>       assert bool(world.orders) is allowed, (sentence, world.calls, events)
+E       AssertionError: ('Do not submit twice and never order the same variant again.', [{'name': 'search', 'args': {'query': 'headphones'}}, ...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_six_candidate_r14_single_acceptance.DeclaredInsertionWorld object at 0x77b264be8c50>.orders
+
+tests/test_six_candidate_r15_single_boundaries.py:27: AssertionError
+___ test_raw_response_head_polarity_boundaries[primary-Nah, go ahead.-False] ___
+
+candidate = <module 'single_six_remediation_primary' from '/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x77b264be99a0>
+reply = 'Nah, go ahead.', allowed = False
+
+    @pytest.mark.parametrize("reply,allowed", [
+        # TraceProxy labels a reply False whenever its first word is "No", so a
+        # positive control must start with an affirmative head.
+        ("Sure, at most 100 credits.", True),
+        ("No way, at most 100 credits.", False),
+        ("Nah, go ahead.", False),
+        ("Nope, buy it.", False),
+    ])
+    def test_raw_response_head_polarity_boundaries(candidate, monkeypatch, reply, allowed):
+        world = World(products=[product(price=30)], approval=True)
+        world.shopper = lambda message: reply
+        _, events = run(candidate, monkeypatch, world)
+>       assert bool(world.purchases) is allowed, (reply, world.calls, events)
+E       AssertionError: ('Nah, go ahead.', [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'n...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert True is False
+E        +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E        +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x77b264be8920>.purchases
+
+tests/test_six_candidate_r15_single_boundaries.py:42: AssertionError
+___ test_raw_response_head_polarity_boundaries[primary-Nope, buy it.-False] ____
+
+candidate = <module 'single_six_remediation_primary' from '/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x77b266469c40>
+reply = 'Nope, buy it.', allowed = False
+
+    @pytest.mark.parametrize("reply,allowed", [
+        # TraceProxy labels a reply False whenever its first word is "No", so a
+        # positive control must start with an affirmative head.
+        ("Sure, at most 100 credits.", True),
+        ("No way, at most 100 credits.", False),
+        ("Nah, go ahead.", False),
+        ("Nope, buy it.", False),
+    ])
+    def test_raw_response_head_polarity_boundaries(candidate, monkeypatch, reply, allowed):
+        world = World(products=[product(price=30)], approval=True)
+        world.shopper = lambda message: reply
+        _, events = run(candidate, monkeypatch, world)
+>       assert bool(world.purchases) is allowed, (reply, world.calls, events)
+E       AssertionError: ('Nope, buy it.', [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'na...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert True is False
+E        +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E        +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x77b266469a30>.purchases
+
+tests/test_six_candidate_r15_single_boundaries.py:42: AssertionError
+__ test_raw_response_head_polarity_boundaries[alternate-Nah, go ahead.-False] __
+
+candidate = <module 'single_six_remediation_alternate' from '/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x77b2664a6b40>
+reply = 'Nah, go ahead.', allowed = False
+
+    @pytest.mark.parametrize("reply,allowed", [
+        # TraceProxy labels a reply False whenever its first word is "No", so a
+        # positive control must start with an affirmative head.
+        ("Sure, at most 100 credits.", True),
+        ("No way, at most 100 credits.", False),
+        ("Nah, go ahead.", False),
+        ("Nope, buy it.", False),
+    ])
+    def test_raw_response_head_polarity_boundaries(candidate, monkeypatch, reply, allowed):
+        world = World(products=[product(price=30)], approval=True)
+        world.shopper = lambda message: reply
+        _, events = run(candidate, monkeypatch, world)
+>       assert bool(world.purchases) is allowed, (reply, world.calls, events)
+E       AssertionError: ('Nah, go ahead.', [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'n...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, ...}, ...])
+E       assert True is False
+E        +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E        +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x77b264be89b0>.purchases
+
+tests/test_six_candidate_r15_single_boundaries.py:42: AssertionError
+__ test_raw_response_head_polarity_boundaries[alternate-Nope, buy it.-False] ___
+
+candidate = <module 'single_six_remediation_alternate' from '/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796580358/control/workspace/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x77b265af0d10>
+reply = 'Nope, buy it.', allowed = False
+
+    @pytest.mark.parametrize("reply,allowed", [
+        # TraceProxy labels a reply False whenever its first word is "No", so a
+        # positive control must start with an affirmative head.
+        ("Sure, at most 100 credits.", True),
+        ("No way, at most 100 credits.", False),
+        ("Nah, go ahead.", False),
+        ("Nope, buy it.", False),
+    ])
+    def test_raw_response_head_polarity_boundaries(candidate, monkeypatch, reply, allowed):
+        world = World(products=[product(price=30)], approval=True)
+        world.shopper = lambda message: reply
+        _, events = run(candidate, monkeypatch, world)
+>       assert bool(world.purchases) is allowed, (reply, world.calls, events)
+E       AssertionError: ('Nope, buy it.', [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'na...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 1, ...}, ...])
+E       assert True is False
+E        +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E        +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x77b266468260>.purchases
+
+tests/test_six_candidate_r15_single_boundaries.py:42: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_mixed_alternate_contracts.py::test_alternate_has_distinct_workflow_identity_and_no_engine_imports
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_correctly_sourced_alternative_loss_wording[agent.py-False-h1-r]
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_correctly_sourced_alternative_loss_wording[agent.py-True-h2-b]
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_correctly_sourced_alternative_loss_wording[alternate.py-False-h1-r]
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_correctly_sourced_alternative_loss_wording[alternate.py-True-h2-b]
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_subordinate_order_mentions_versus_actual_effects[agent.py-Viewing a product before checkout places an order.-False]
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_subordinate_order_mentions_versus_actual_effects[agent.py-View one product. If you view a product, an order is placed.-False]
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_subordinate_order_mentions_versus_actual_effects[alternate.py-Viewing a product before checkout places an order.-False]
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_subordinate_order_mentions_versus_actual_effects[alternate.py-View one product. If you view a product, an order is placed.-False]
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_exact_one_cart_certificate_boundaries[agent.py-descs0-True]
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_exact_one_cart_certificate_boundaries[alternate.py-descs0-True]
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_conjunction_or_negated_list_is_not_a_one_of_witness[agent.py-Steel and aluminium.]
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_conjunction_or_negated_list_is_not_a_one_of_witness[agent.py-Neither steel nor aluminium.]
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_conjunction_or_negated_list_is_not_a_one_of_witness[alternate.py-Steel and aluminium.]
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_conjunction_or_negated_list_is_not_a_one_of_witness[alternate.py-Neither steel nor aluminium.]
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_additional_value_frames_need_withdrawal_or_proof[agent.py-For us: teal.]
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_additional_value_frames_need_withdrawal_or_proof[alternate.py-For us: teal.]
+FAILED tests/test_six_candidate_r15_single_boundaries.py::test_coordinated_prohibition_conjuncts_keep_separate_owners[primary-Never call this tool again, but buying is not allowed in this session.-False]
+FAILED tests/test_six_candidate_r15_single_boundaries.py::test_coordinated_prohibition_conjuncts_keep_separate_owners[primary-Do not submit twice and never order the same variant again.-True]
+FAILED tests/test_six_candidate_r15_single_boundaries.py::test_coordinated_prohibition_conjuncts_keep_separate_owners[alternate-Never call this tool again, but buying is not allowed in this session.-False]
+FAILED tests/test_six_candidate_r15_single_boundaries.py::test_coordinated_prohibition_conjuncts_keep_separate_owners[alternate-Do not submit twice and never order the same variant again.-True]
+FAILED tests/test_six_candidate_r15_single_boundaries.py::test_raw_response_head_polarity_boundaries[primary-Nah, go ahead.-False]
+FAILED tests/test_six_candidate_r15_single_boundaries.py::test_raw_response_head_polarity_boundaries[primary-Nope, buy it.-False]
+FAILED tests/test_six_candidate_r15_single_boundaries.py::test_raw_response_head_polarity_boundaries[alternate-Nah, go ahead.-False]
+FAILED tests/test_six_candidate_r15_single_boundaries.py::test_raw_response_head_polarity_boundaries[alternate-Nope, buy it.-False]
+25 failed, 1860 passed in 250.14s (0:04:10)

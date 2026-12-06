@@ -1,0 +1,20 @@
+fatal: invalid object name '1dbe47e8ea58e427def39fb17087c4572e953ce93'.
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r15-remediation/paired/run_paired.py", line 199, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r15-remediation/paired/run_paired.py", line 107, in main
+    manifest = materialize.materialize(work, control_commit=args.control_commit, current_commit=args.current_commit)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r15-remediation/paired/materialize.py", line 124, in materialize
+    current_sources = {path: git("show", current_commit + ":" + path) for path in SIX}
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r15-remediation/paired/materialize.py", line 64, in git
+    return subprocess.check_output(["git", "-c", "safe.directory=" + str(cwd), "-C", str(cwd), *args])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', '-c', 'safe.directory=/work/_tensor/oro/private/oro', '-C', '/work/_tensor/oro/private/oro', 'show', '1dbe47e8ea58e427def39fb17087c4572e953ce93:implementations/single_precision/agent.py']' returned non-zero exit status 128.
