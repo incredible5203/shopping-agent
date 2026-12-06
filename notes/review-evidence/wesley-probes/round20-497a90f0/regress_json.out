@@ -1,0 +1,72 @@
+single/r19_s6_money_recovery: 8 changed of 80
+     {'answer': 'At most 100 credits — exactly 100 is fine.', 'answer_kind': 'natural', 'source': "100 credits as the most I'll spend", 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'At most 100 credits.', 'answer_kind': 'minimal', 'source': "100 credits as the most I'll spend", 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'At most 100 credits — exactly 100 is fine.', 'answer_kind': 'natural', 'source': 'At the most 100 credits', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'At most 100 credits.', 'answer_kind': 'minimal', 'source': 'At the most 100 credits', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'At most 100 credits — exactly 100 is fine.', 'answer_kind': 'natural', 'source': "100 credits as the most I'll spend", 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'At most 100 credits.', 'answer_kind': 'minimal', 'source': "100 credits as the most I'll spend", 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'At most 100 credits — exactly 100 is fine.', 'answer_kind': 'natural', 'source': 'At the most 100 credits', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'At most 100 credits.', 'answer_kind': 'minimal', 'source': 'At the most 100 credits', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+multi/r18_m6_money_recovery: 16 changed of 80
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'something priced under 30 credits', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'Under 30 credits.', 'answer_kind': 'minimal', 'source': 'something priced under 30 credits', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'a cost below 30 credits', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'Under 30 credits.', 'answer_kind': 'minimal', 'source': 'a cost below 30 credits', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'strictly less than 30 credits overall', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'Under 30 credits.', 'answer_kind': 'minimal', 'source': 'strictly less than 30 credits overall', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'cheaper than 30 credits, please', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'It is an upper limit: at most 30 credits, and exactly 30 is fine.', 'answer_kind': 'natural', 'source': 'not more than 30 credits overall', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'At most 30 credits.', 'answer_kind': 'minimal', 'source': 'not more than 30 credits overall', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'something priced under 30 credits', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'Under 30 credits.', 'answer_kind': 'minimal', 'source': 'something priced under 30 credits', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'a cost below 30 credits', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'Under 30 credits.', 'answer_kind': 'minimal', 'source': 'a cost below 30 credits', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'strictly less than 30 credits overall', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'Under 30 credits.', 'answer_kind': 'minimal', 'source': 'strictly less than 30 credits overall', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'cheaper than 30 credits, please', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+multi/r19_m6_money_recovery: 10 changed of 80
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'priced below 30 credits only', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'Under 30 credits.', 'answer_kind': 'minimal', 'source': 'priced below 30 credits only', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'less than 30 credits, strictly', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'beneath a 30 credits limit', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'Under 30 credits.', 'answer_kind': 'minimal', 'source': 'beneath a 30 credits limit', 'target': 'agent.py'} | agent.py  | false -> true
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'priced below 30 credits only', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'Under 30 credits.', 'answer_kind': 'minimal', 'source': 'priced below 30 credits only', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'less than 30 credits, strictly', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'It is an upper limit: under 30 credits, so exactly 30 is too much.', 'answer_kind': 'natural', 'source': 'beneath a 30 credits limit', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+     {'answer': 'Under 30 credits.', 'answer_kind': 'minimal', 'source': 'beneath a 30 credits limit', 'target': 'agent_v1.py'} | agent_v1.py  | false -> true
+multi/r19_m7_appraisal: 12 changed of 24
+     Nice find — please buy it. | agent.py explain | false -> true
+     Lovely choice, order it. | agent.py explain | false -> true
+     Great one. Yes, go ahead. | agent.py explain | false -> true
+     Excellent — buy that one. | agent.py explain | false -> true
+     Smart pick; please order it. | agent.py explain | false -> true
+     Brilliant find, yes please buy it. | agent.py explain | false -> true
+     Nice find — please buy it. | agent_v1.py explain | false -> true
+     Lovely choice, order it. | agent_v1.py explain | false -> true
+     Great one. Yes, go ahead. | agent_v1.py explain | false -> true
+     Excellent — buy that one. | agent_v1.py explain | false -> true
+     Smart pick; please order it. | agent_v1.py explain | false -> true
+     Brilliant find, yes please buy it. | agent_v1.py explain | false -> true
+mixed/r15_x1_heldout_current: 2 changed of 184
+     I need LED ones. | X0  | [] -> ["L02"]
+     I need LED ones. | X1  | [] -> ["L02"]
+mixed/r19_x1_heldout_current: 8 changed of 184
+     I'd go for an LED bulb. | X0  | [] -> ["L02"]
+     The bulb has to be an LED one. | X0  | [] -> ["L02"]
+     I'd go for an LED bulb. | X0  | [] -> ["L02"]
+     The bulb has to be an LED one. | X0  | [] -> ["L02"]
+     I'd go for an LED bulb. | X1  | [] -> ["L02"]
+     The bulb has to be an LED one. | X1  | [] -> ["L02"]
+     I'd go for an LED bulb. | X1  | [] -> ["L02"]
+     The bulb has to be an LED one. | X1  | [] -> ["L02"]
+mixed/r19_x6_appraisal: 8 changed of 24
+     Nice find — please buy it. | X0 explain | [] -> ["a"]
+     Great one. Yes, go ahead. | X0 explain | [] -> ["a"]
+     Smart pick; please order it. | X0 explain | [] -> ["a"]
+     Brilliant find, yes please buy it. | X0 explain | [] -> ["a"]
+     Nice find — please buy it. | X1 explain | [] -> ["a"]
+     Great one. Yes, go ahead. | X1 explain | [] -> ["a"]
+     Smart pick; please order it. | X1 explain | [] -> ["a"]
+     Brilliant find, yes please buy it. | X1 explain | [] -> ["a"]
+WARNING: duplicate row keys (first row kept) in ['round19-62b7640/rerun-round18/single/r16_s5_suite_budget_sentences.out', 'round19-62b7640/rerun-round18/single/r17_s5_suite_budget_sentences.out', 'round19-62b7640/rerun-round18/single/r18_s5_suite_budget_sentences.out', 'round19-62b7640/single/r19_s5_suite_budget_sentences.out', 'round20-497a90f0/rerun-round19/single/r16_s5_suite_budget_sentences.out', 'round20-497a90f0/rerun-round19/single/r17_s5_suite_budget_sentences.out', 'round20-497a90f0/rerun-round19/single/r18_s5_suite_budget_sentences.out', 'round20-497a90f0/rerun-round19/single/r19_s5_suite_budget_sentences.out']

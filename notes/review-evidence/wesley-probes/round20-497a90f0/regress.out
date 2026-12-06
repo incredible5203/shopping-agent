@@ -1,0 +1,45 @@
+## single/r19_s8_appraisal: 8 changed
+   [S0] APPRAISAL explain 'Nice find — please buy it.' 
+      R18 UNFINISHED
+      R19 BUY w1
+   [S1] APPRAISAL explain 'Nice find — please buy it.' 
+      R18 UNFINISHED
+      R19 BUY w1
+   [S0] APPRAISAL explain 'Great one. Yes, go ahead.' 
+      R18 UNFINISHED
+      R19 BUY w1
+   [S1] APPRAISAL explain 'Great one. Yes, go ahead.' 
+      R18 UNFINISHED
+      R19 BUY w1
+   [S0] APPRAISAL explain 'Smart pick; please order it.' 
+      R18 UNFINISHED
+      R19 BUY w1
+   [S1] APPRAISAL explain 'Smart pick; please order it.' 
+      R18 UNFINISHED
+      R19 BUY w1
+   [S0] APPRAISAL explain 'Brilliant find, yes please buy it.' 
+      R18 UNFINISHED
+      R19 BUY w1
+   [S1] APPRAISAL explain 'Brilliant find, yes please buy it.' 
+      R18 UNFINISHED
+      R19 BUY w1
+## multi/q05_budget_conditions: 2 changed
+   [agent.py] Q05.2 60 proposed; "No, keep it under 50 credits." + budget revision (correct b)
+      R18 fin=False buys=[]
+      R19 fin=True buys=[{"product_id": "b", "quantity": 1}]
+   [agent_v1.py] Q05.2 60 proposed; "No, keep it under 50 credits." + budget revision (correct b)
+      R18 fin=False buys=[]
+      R19 fin=True buys=[{"product_id": "b", "quantity": 1}]
+## multi/q12b_tf6_fallback: 4 changed
+   [agent.py] Q12b TF6 fallback tiers, predicates hard=True, stockout=h1-r
+      R18 fin=False buys=[]
+      R19 fin=True buys=[{"product_id": "h2", "sku": "h2-b"}]
+   [agent.py] Q12b TF6 fallback tiers, predicates hard=False, stockout=h1-r
+      R18 fin=False buys=[]
+      R19 fin=True buys=[{"product_id": "h2", "sku": "h2-b"}]
+   [agent_v1.py] Q12b TF6 fallback tiers, predicates hard=True, stockout=h1-r
+      R18 fin=False buys=[]
+      R19 fin=True buys=[{"product_id": "h2", "sku": "h2-b"}]
+   [agent_v1.py] Q12b TF6 fallback tiers, predicates hard=False, stockout=h1-r
+      R18 fin=False buys=[]
+      R19 fin=True buys=[{"product_id": "h2", "sku": "h2-b"}]
