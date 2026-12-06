@@ -1252,6 +1252,23 @@ class TransactionWorkflow:
         if self.goals.get('requires_quote') and current and self.payable(current) is None and not (self.actual_cart is None or self.cart_stale):steps+=1
         return {'steps':steps,'messages':messages}
 
+    def mandatory_messages(self):
+        """Messages the current transaction chain still actually requires.
+
+        Required message duties not yet satisfied for the current basket, plus
+        one identity confirmation only for a non-generic item that has no
+        opened listing already proven eligible (including category evidence).
+        """
+        duties=[row for row in self.goals.get('duties',[]) if row.get('required',True)]
+        current=self.actual_cart or []
+        approval_current=self.approved is not None and current and self.basket_stamp(current)==self.approved['stamp']
+        remaining=[row for row in duties if row['id'] not in self.duties_done or row.get('approval') and not approval_current]
+        messages=sum(row['effect']=='message' for row in remaining)
+        for item,record in self.goals['items'].items():
+            if record.get('generic'):continue
+            if not any(row.get('opened') and self.eligible(item,key) is True for key,row in self.listings.items()):messages+=1
+        return messages
+
     def implied_one(self, interface):
         schema = self.tools[interface['tool']].get('parameters',{}).get('properties',{})
         description = self.tools[interface['tool']].get('description','')
@@ -1477,7 +1494,10 @@ class TransactionWorkflow:
             # actual duty-bound question keeps its required status.
             role=action.get('question',{}) if isinstance(action.get('question'),dict) else {}
             discovery=role.get('kind')=='property' and not (duty and duty.get('required',True))
-            if (action.get('optional') or discovery) and (self.limit-self.step <= self.reserve()['steps'] or self.goals.get('questions_limit') is not None and self.goals['questions_limit']-self.questions <= self.reserve()['messages']):
+            # Optional discovery, by model flag or by actual role, reserves only
+            # actually remaining mandatory messages and ending work, never a
+            # speculative spare message.
+            if (action.get('optional') or discovery) and (self.limit-self.step <= self.reserve()['steps'] or self.goals.get('questions_limit') is not None and self.goals['questions_limit']-self.questions <= self.mandatory_messages()):
                 raise ContractError('optional question consumes finish/process reserve')
             question = action.get('question',{})
             if question.get('kind') in {'approval','membership_approval','duty'}:
@@ -2751,6 +2771,21 @@ class TransactionWorkflow:
                     key=(line['id'],line.get('sku',''));stock=self.listings.get(key,{}).get('stock')
                     if stock is False or type(stock) is int and stock<line['quantity'] or self.eligible(str(line['item']),key) is False:offer(interface,[line])
             if current and effect=='purchase':offer(interface,current)
+            if current and effect in {'inspect','offer'} and interface.get('slots',{}).get('id') and checks<4:
+                # The purchase gate itself requires an exact current-offer read
+                # after consent or cart mutation. That requirement is the proof;
+                # the action is still validated on an independent clone.
+                for line in current:
+                    key=(line['id'],line.get('sku',''));row=self.listings.get(key,{})
+                    if not (row.get('step',-1)<self.cart_offer_floors.get(key,0) or self.approved is not None and row.get('step',-1)<=self.approved['step']):continue
+                    action={'tool':interface['tool'],'args':copy.deepcopy(interface.get('when',{})),'optional':False}
+                    slots=interface.get('slots',{})
+                    try:
+                        self.assign(action['args'],slots['id'],line['id'])
+                        if slots.get('sku'):self.assign(action['args'],slots['sku'],line.get('sku',''))
+                        checks+=1;copy.deepcopy(self).safety(copy.deepcopy(action))
+                    except (ContractError,ValueError,TypeError,KeyError,IndexError,AttributeError):continue
+                    options.append((104,encoded(action),action))
             if current and effect=='ask' and self.feasible(current,require_cart=self.goals.get('requires_cart',False)) is True:
                 for duty in self.goals.get('duties',[]):
                     if duty.get('approval') and duty['id'] not in self.duties_done:offer(interface,current,{'kind':'approval','duty':duty['id']})
