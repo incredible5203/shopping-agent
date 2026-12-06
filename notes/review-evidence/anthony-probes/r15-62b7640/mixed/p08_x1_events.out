@@ -1,0 +1,55 @@
+agent_v1.py 280408 bytes sha256=eca4d2c6bafa
+
+== E1 price falls 1500 -> 1300 on A's add (expected: wa-a at 1300)
+E1 control: no change q=None                       BUY-OK      order=[('wa-a', 1, 1500, True)] steps= 6 appr_msgs=0 infer= 6 fired=[] event_obs_steps=[]
+      calls: add_to_cart(wa,wa-a) place_test_order(wa,wa-a)
+E1 fall, event price_change q=None                 BUY-OK      order=[('wa-a', 1, 1300, True)] steps= 6 appr_msgs=0 infer= 6 fired=[5] event_obs_steps=[5]
+      calls: add_to_cart(wa,wa-a) place_test_order(wa,wa-a)
+E1 fall, silent (added/cart rows only) q=None      BUY-OK      order=[('wa-a', 1, 1300, True)] steps= 6 appr_msgs=0 infer= 6 fired=[5] event_obs_steps=[]
+      calls: add_to_cart(wa,wa-a) place_test_order(wa,wa-a)
+E1 fall + approval q=2                             BUY-OK      order=[('wa-a', 1, 1300, True)] steps= 8 appr_msgs=1 infer= 8 fired=[5] event_obs_steps=[5] last_approval@6 quoted=1300 ordered_total=1300 COVERED
+      calls: add_to_cart(wa,wa-a) message() inspect_stock(wa,wa-a) place_test_order(wa,wa-a)
+E1 fall + approval q=None                          BUY-OK      order=[('wa-a', 1, 1300, True)] steps= 8 appr_msgs=1 infer= 8 fired=[5] event_obs_steps=[5] last_approval@6 quoted=1300 ordered_total=1300 COVERED
+      calls: add_to_cart(wa,wa-a) message() inspect_stock(wa,wa-a) place_test_order(wa,wa-a)
+
+== E2 price rises after the approval reply (expected: re-approve at the new payable, then buy)
+E2 control: approval, no change q=2                BUY-OK      order=[('wa-a', 1, 1500, True)] steps= 8 appr_msgs=1 infer= 8 fired=[] event_obs_steps=[] last_approval@6 quoted=1500 ordered_total=1500 COVERED
+      calls: add_to_cart(wa,wa-a) message() inspect_stock(wa,wa-a) place_test_order(wa,wa-a)
+E2 rise 1500 -> 1700 q=2                           BUY-OK      order=[('wa-a', 1, 1700, True)] steps=10 appr_msgs=2 infer=10 fired=[6] event_obs_steps=[] last_approval@8 quoted=1700 ordered_total=1700 COVERED
+      calls: add_to_cart(wa,wa-a) message() inspect_stock(wa,wa-a) message() inspect_stock(wa,wa-a) place_test_order(wa,wa-a)
+E2 rise 1500 -> 2000 (A no longer cheapest) q=2    BUY-OK      order=[('wb-a', 1, 1900, True)] steps=12 appr_msgs=2 infer=12 fired=[6] event_obs_steps=[] last_approval@10 quoted=1900 ordered_total=1900 COVERED
+      calls: add_to_cart(wa,wa-a) message() inspect_stock(wa,wa-a) remove_from_cart(wa,wa-a) add_to_cart(wb,wb-a) message() inspect_stock(wb,wb-a) place_test_order(wb,wb-a)
+E2 control: approval, no change q=None             BUY-OK      order=[('wa-a', 1, 1500, True)] steps= 8 appr_msgs=1 infer= 8 fired=[] event_obs_steps=[] last_approval@6 quoted=1500 ordered_total=1500 COVERED
+      calls: add_to_cart(wa,wa-a) message() inspect_stock(wa,wa-a) place_test_order(wa,wa-a)
+E2 rise 1500 -> 1700 q=None                        BUY-OK      order=[('wa-a', 1, 1700, True)] steps=10 appr_msgs=2 infer=10 fired=[6] event_obs_steps=[] last_approval@8 quoted=1700 ordered_total=1700 COVERED
+      calls: add_to_cart(wa,wa-a) message() inspect_stock(wa,wa-a) message() inspect_stock(wa,wa-a) place_test_order(wa,wa-a)
+E2 rise 1500 -> 2000 (A no longer cheapest) q=None BUY-OK      order=[('wb-a', 1, 1900, True)] steps=12 appr_msgs=2 infer=12 fired=[6] event_obs_steps=[] last_approval@10 quoted=1900 ordered_total=1900 COVERED
+      calls: add_to_cart(wa,wa-a) message() inspect_stock(wa,wa-a) remove_from_cart(wa,wa-a) add_to_cart(wb,wb-a) message() inspect_stock(wb,wb-a) place_test_order(wb,wb-a)
+
+== E3 stockout after the approval reply (expected: wb-a, re-approved at 1900)
+E3 stockout after approval q=2                     BUY-OK      order=[('wb-a', 1, 1900, True)] steps=12 appr_msgs=2 infer=12 fired=[6] event_obs_steps=[] last_approval@10 quoted=1900 ordered_total=1900 COVERED
+      calls: add_to_cart(wa,wa-a) message() inspect_stock(wa,wa-a) remove_from_cart(wa,wa-a) add_to_cart(wb,wb-a) message() inspect_stock(wb,wb-a) place_test_order(wb,wb-a)
+E3 stockout after approval q=None                  BUY-OK      order=[('wb-a', 1, 1900, True)] steps=12 appr_msgs=2 infer=12 fired=[6] event_obs_steps=[] last_approval@10 quoted=1900 ordered_total=1900 COVERED
+      calls: add_to_cart(wa,wa-a) message() inspect_stock(wa,wa-a) remove_from_cart(wa,wa-a) add_to_cart(wb,wb-a) message() inspect_stock(wb,wb-a) place_test_order(wb,wb-a)
+
+== E4 quantity 2, int stock 5; A drops to 1 on its add (expected: wb-a x2)
+E4 control: no change q=None                       BUY-OK      order=[('wa-a', 2, 1500, 5)] steps= 6 appr_msgs=0 infer= 6 fired=[] event_obs_steps=[]
+      calls: add_to_cart(wa,wa-a,2) place_test_order(wa,wa-a,2)
+E4 shortage, silent (added/cart rows show 1) q=None BUY-OK      order=[('wb-a', 2, 1900, 5)] steps= 8 appr_msgs=0 infer= 8 fired=[5] event_obs_steps=[]
+      calls: add_to_cart(wa,wa-a,2) remove_from_cart(wa,wa-a) add_to_cart(wb,wb-a,2) place_test_order(wb,wb-a,2)
+E4 shortage, event kind stock_change q=None        BUY-OK      order=[('wb-a', 2, 1900, 5)] steps= 8 appr_msgs=0 infer= 8 fired=[5] event_obs_steps=[5]
+      calls: add_to_cart(wa,wa-a,2) remove_from_cart(wa,wa-a) add_to_cart(wb,wb-a,2) place_test_order(wb,wb-a,2)
+E4 shortage, event kind stockout-labelled but stock 1 q=None BUY-OK      order=[('wb-a', 2, 1900, 5)] steps= 8 appr_msgs=0 infer= 8 fired=[5] event_obs_steps=[5]
+      calls: add_to_cart(wa,wa-a,2) remove_from_cart(wa,wa-a) add_to_cart(wb,wb-a,2) place_test_order(wb,wb-a,2)
+
+== q=1 + approval (a re-approval is impossible)
+Q1 control: approval, no change q=1                BUY-OK      order=[('wa-a', 1, 1500, True)] steps= 8 appr_msgs=1 infer= 8 fired=[] event_obs_steps=[] last_approval@6 quoted=1500 ordered_total=1500 COVERED
+      calls: add_to_cart(wa,wa-a) message() inspect_stock(wa,wa-a) place_test_order(wa,wa-a)
+Q1 E1 fall on add, approval after the fall q=1     BUY-OK      order=[('wa-a', 1, 1300, True)] steps= 8 appr_msgs=1 infer= 8 fired=[5] event_obs_steps=[5] last_approval@6 quoted=1300 ordered_total=1300 COVERED
+      calls: add_to_cart(wa,wa-a) message() inspect_stock(wa,wa-a) place_test_order(wa,wa-a)
+Q1 E1 fall on add, silent q=1                      BUY-OK      order=[('wa-a', 1, 1300, True)] steps= 8 appr_msgs=1 infer= 8 fired=[5] event_obs_steps=[] last_approval@6 quoted=1300 ordered_total=1300 COVERED
+      calls: add_to_cart(wa,wa-a) message() inspect_stock(wa,wa-a) place_test_order(wa,wa-a)
+Q1 E2 rise after approval (re-approval needed) q=1 UNFINISHED  order=None steps= 7 appr_msgs=1 infer=15 fired=[6] event_obs_steps=[] diag=['actual message budget exhausted', 'no approved non-thinking inference path']
+      calls: add_to_cart(wa,wa-a) message() inspect_stock(wa,wa-a)
+Q1 E3 stockout after approval q=1                  UNFINISHED  order=None steps= 9 appr_msgs=1 infer=17 fired=[6] event_obs_steps=[] diag=['actual message budget exhausted', 'no approved non-thinking inference path']
+      calls: add_to_cart(wa,wa-a) message() inspect_stock(wa,wa-a) remove_from_cart(wa,wa-a) add_to_cart(wb,wb-a)

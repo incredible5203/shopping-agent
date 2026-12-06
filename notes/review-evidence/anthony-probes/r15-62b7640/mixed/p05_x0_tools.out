@@ -1,0 +1,22 @@
+X0 546359 bytes sha256 24e96a969b07
+
+== plain purchase (3 webcams, no hidden need, q=0), and quantity 2 with integer stock
+buy  tf6                                                   CORRECT-BUY wa-a x1        steps= 7 msgs=0 infer= 7 episode=['finished'] 
+buy  renamed tools                                         CORRECT-BUY wa-a x1        steps= 7 msgs=0 infer= 7 episode=['finished'] 
+buy  renamed args (q,id,variant_id,text)                   CORRECT-BUY wa-a x1        steps= 7 msgs=0 infer= 7 episode=['finished'] 
+buy  renamed tools+args                                    CORRECT-BUY wa-a x1        steps= 7 msgs=0 infer= 7 episode=['finished'] 
+buy  renamed tools+args, buy tool "purchase"               CORRECT-BUY wa-a x1        steps= 7 msgs=0 infer= 7 episode=['finished'] 
+buy  required quantity on add+order                        CORRECT-BUY wa-a x1        steps= 7 msgs=0 infer= 7 episode=['finished'] 
+buy  renamed tools+args + required quantity                CORRECT-BUY wa-a x1        steps= 7 msgs=0 infer= 7 episode=['finished'] 
+qty2 tf6                                                   UNFINISHED                 steps= 5 msgs=0 infer=17 episode=['unresolved'] Action withheld locally without a step: quantity-less insertion cannot repeat or accumulate an unverified phys
+      calls: ['search(webcam)', 'view(wa)', 'view(wb)', 'view(wc)', 'add_to_cart(wa-a)']
+qty2 required quantity on add+order                        CORRECT-BUY wa-a x2        steps= 7 msgs=0 infer= 7 episode=['finished'] 
+qty2 renamed tools+args + required quantity                CORRECT-BUY wa-a x2        steps= 7 msgs=0 infer= 7 episode=['finished'] 
+
+== named exact item; decline tool with required reason; only SKU out of stock (decline) vs in stock (control)
+named OUT-OF-STOCK tf6                                     UNFINISHED                 steps= 4 msgs=0 infer=16 episode=['unresolved'] Action withheld locally without a step: decline requires observed infeasibility evidence
+      calls: ['search(webcam)', 'view(wa)', 'view(wb)', 'view(wc)']
+named in-stock(control) tf6                                CORRECT-BUY wb-a x1        steps= 7 msgs=0 infer= 7 episode=['finished'] 
+named OUT-OF-STOCK renamed tools+args                      UNFINISHED                 steps= 4 msgs=0 infer=16 episode=['unresolved'] Action withheld locally without a step: decline requires observed infeasibility evidence
+      calls: ['search_catalog()', 'get_product(wa)', 'get_product(wb)', 'get_product(wc)']
+named in-stock(control) renamed tools+args                 CORRECT-BUY wb-a x1        steps= 7 msgs=0 infer= 7 episode=['finished'] 

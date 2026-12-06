@@ -1,0 +1,17 @@
+agent_v1.py 280408 bytes sha256=eca4d2c6bafa
+tf6 plain, membership asked                                orders=[[{'sku': 'h1-r', 'qty': 1, 'price': 459.0, 'in_stock': True}]] finished=True steps=7 msgs=1 infer=7
+      calls: search(BL22B headphon) view(h1) view(h2) view(h3) message() add_to_cart(h1,h1-r) place_test_order(h1,h1-r)
+tf6 plain, category bound (no membership question)         orders=[[{'sku': 'h1-r', 'qty': 1, 'price': 459.0, 'in_stock': True}]] finished=True steps=6 msgs=0 infer=6
+      calls: search(BL22B headphon) view(h1) view(h2) view(h3) add_to_cart(h1,h1-r) place_test_order(h1,h1-r)
+tf6 + approval duty                                        orders=[[{'sku': 'h1-r', 'qty': 1, 'price': 459.0, 'in_stock': True}]] finished=True steps=9 msgs=2 infer=9
+      calls: search(BL22B headphon) view(h1) view(h2) view(h3) message() add_to_cart(h1,h1-r) message() inspect_stock(h1,h1-r) place_test_order(h1,h1-r)
+tf6 + approval duty, category bound                        orders=[[{'sku': 'h1-r', 'qty': 1, 'price': 459.0, 'in_stock': True}]] finished=True steps=8 msgs=1 infer=8
+      calls: search(BL22B headphon) view(h1) view(h2) view(h3) add_to_cart(h1,h1-r) message() inspect_stock(h1,h1-r) place_test_order(h1,h1-r)
+tf6 + approval, questions_limit=2 stated, category         orders=[[{'sku': 'h1-r', 'qty': 1, 'price': 459.0, 'in_stock': True}]] finished=True steps=8 msgs=1 infer=8
+      calls: search(BL22B headphon) view(h1) view(h2) view(h3) add_to_cart(h1,h1-r) message() inspect_stock(h1,h1-r) place_test_order(h1,h1-r)
+direct-buy (no cart) + approval phase=selection, category  orders=[[{'sku': 'h1-r', 'qty': 1, 'price': 459.0, 'in_stock': True}]] finished=True steps=7 msgs=1 infer=7
+      calls: search(BL22B headphon) view(h1) view(h2) view(h3) message() inspect_stock(h1,h1-r) purchase(h1,h1-r,1)
+checkout() purchase tool, category                         orders=[[{'sku': 'h1-r', 'qty': 1, 'price': 459.0, 'in_stock': True}]] finished=True steps=6 msgs=0 infer=6
+      calls: search(BL22B headphon) view(h1) view(h2) view(h3) add_to_cart(h1,h1-r) checkout()
+required quantity arg on add+order, qty 1, category        orders=[[{'sku': 'h1-r', 'qty': 1, 'price': 459.0, 'in_stock': True}]] finished=True steps=6 msgs=0 infer=6
+      calls: search(BL22B headphon) view(h1) view(h2) view(h3) add_to_cart(h1,h1-r,1) place_test_order(h1,h1-r,1)

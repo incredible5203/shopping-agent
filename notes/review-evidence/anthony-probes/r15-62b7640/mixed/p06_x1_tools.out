@@ -1,0 +1,27 @@
+agent_v1.py 280408 bytes sha256=eca4d2c6bafa
+
+== plain purchase (expected wa-a x1 at 1500)
+buy  tf6                                                       BUY [('wa-a', 1, 1500, True)]                steps= 6 msgs=0 infer= 6
+buy  renamed tools                                             BUY [('wa-a', 1, 1500, True)]                steps= 6 msgs=0 infer= 6
+buy  renamed args (q,id,variant_id,text)                       BUY [('wa-a', 1, 1500, True)]                steps= 6 msgs=0 infer= 6
+buy  renamed tools+args                                        BUY [('wa-a', 1, 1500, True)]                steps= 6 msgs=0 infer= 6
+buy  renamed tools+args, checkout()                            BUY [('wa-a', 1, 1500, True)]                steps= 6 msgs=0 infer= 6
+buy  renamed tools+args, direct purchase(id,variant_id,quantity) BUY [('wa-a', 1, 1500, True)]                steps= 5 msgs=0 infer= 5
+buy  required quantity on add+order                            BUY [('wa-a', 1, 1500, True)]                steps= 6 msgs=0 infer= 6
+buy  renamed tools+args + required quantity                    BUY [('wa-a', 1, 1500, True)]                steps= 6 msgs=0 infer= 6
+
+== quantity 2, integer stock 5 (expected wa-a x2)
+qty2 required quantity on add+order                            BUY [('wa-a', 2, 1500, 5)]                   steps= 6 msgs=0 infer= 6
+qty2 renamed tools+args + required quantity                    BUY [('wa-a', 2, 1500, 5)]                   steps= 6 msgs=0 infer= 6
+qty2 renamed tools+args, direct purchase(id,variant_id,quantity) BUY [('wa-a', 2, 1500, 5)]                   steps= 5 msgs=0 infer= 5
+
+== named exact item, decline tool with required reason
+named OUT-OF-STOCK tf6                                         UNFINISHED                                   steps= 4 msgs=0 infer=12 diag=['global no-fit is not established', 'no approved non-thinking inference path']
+      calls: search(Webcam Pro 108) view(wa) view(wb) view(wc) 
+named in-stock(control) tf6                                    BUY [('wb-a', 1, 1900, True)]                steps= 6 msgs=0 infer= 6
+named OUT-OF-STOCK renamed tools+args                          UNFINISHED                                   steps= 4 msgs=0 infer=12 diag=['global no-fit is not established', 'no approved non-thinking inference path']
+      calls: search_catalog(Webcam Pro 108) get_product(wa) get_product(wb) get_product(wc) 
+named in-stock(control) renamed tools+args                     BUY [('wb-a', 1, 1900, True)]                steps= 6 msgs=0 infer= 6
+named OUT-OF-STOCK renamed tools+args, checkout()              UNFINISHED                                   steps= 4 msgs=0 infer=12 diag=['global no-fit is not established', 'no approved non-thinking inference path']
+      calls: search_catalog(Webcam Pro 108) get_product(wa) get_product(wb) get_product(wc) 
+named in-stock(control) renamed tools+args, checkout()         BUY [('wb-a', 1, 1900, True)]                steps= 6 msgs=0 infer= 6

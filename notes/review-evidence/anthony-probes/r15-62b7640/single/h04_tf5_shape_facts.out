@@ -1,0 +1,66 @@
+  [S0 facts, no hint q=2] BUY m1-v x1 @6999  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 facts, hint + clarifications field=size q=2] BUY m1-v x1 @6999  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 facts, hint + clarifications field=@product.size q=2] BUY m1-v x1 @6999  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 CONTROL size in variant attributes, no hint q=2] BUY m2-v x1 @8999  steps=9 infer=12 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property size?' -> A: 'Yes, the screen size must be 27 inches.'
+  [S0 CONTROL facts, need stated, field=@product.size q=2] BUY m2-v x1 @8999  steps=8 infer=9 msgs=0 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 facts, no hint q=None] BUY m1-v x1 @6999  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 facts, hint + clarifications field=size q=None] BUY m1-v x1 @6999  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 facts, hint + clarifications field=@product.size q=None] BUY m1-v x1 @6999  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 CONTROL size in variant attributes, no hint q=None] BUY m2-v x1 @8999  steps=9 infer=12 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property size?' -> A: 'Yes, the screen size must be 27 inches.'
+  [S0 CONTROL facts, need stated, field=@product.size q=None] BUY m2-v x1 @8999  steps=8 infer=9 msgs=0 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 facts, no hint q=2] BUY m1-v x1 @6999  steps=8 infer=10 msgs=0 end=(None, 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 facts, hint + clarifications field=size q=2] BUY m1-v x1 @6999  steps=8 infer=10 msgs=0 end=(None, 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 facts, hint + clarifications field=@product.size q=2] BUY m1-v x1 @6999  steps=8 infer=10 msgs=0 end=(None, 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 CONTROL size in variant attributes, no hint q=2] BUY m2-v x1 @8999  steps=9 infer=13 msgs=1 end=(None, 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property size?' -> A: 'Yes, the screen size must be 27 inches.'
+  [S1 CONTROL facts, need stated, field=@product.size q=2] BUY m2-v x1 @8999  steps=8 infer=10 msgs=0 end=(None, 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 facts, no hint q=None] BUY m1-v x1 @6999  steps=8 infer=10 msgs=0 end=(None, 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 facts, hint + clarifications field=size q=None] BUY m1-v x1 @6999  steps=8 infer=10 msgs=0 end=(None, 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 facts, hint + clarifications field=@product.size q=None] BUY m1-v x1 @6999  steps=8 infer=10 msgs=0 end=(None, 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 CONTROL size in variant attributes, no hint q=None] BUY m2-v x1 @8999  steps=9 infer=13 msgs=1 end=(None, 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property size?' -> A: 'Yes, the screen size must be 27 inches.'
+  [S1 CONTROL facts, need stated, field=@product.size q=None] BUY m2-v x1 @8999  steps=8 infer=10 msgs=0 end=(None, 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+
+== Summary (scenario, qlimit, engine, verdict, steps, messages, inference)
+   ('facts, no hint', 2, 'S0', 'WRONG (no question)', 8, 0, 10)
+   ('facts, hint + clarifications field=size', 2, 'S0', 'WRONG (no question)', 8, 0, 10)
+   ('facts, hint + clarifications field=@product.size', 2, 'S0', 'WRONG (no question)', 8, 0, 10)
+   ('CONTROL size in variant attributes, no hint', 2, 'S0', 'CORRECT', 9, 1, 12)
+   ('CONTROL facts, need stated, field=@product.size', 2, 'S0', 'CORRECT', 8, 0, 9)
+   ('facts, no hint', None, 'S0', 'WRONG (no question)', 8, 0, 10)
+   ('facts, hint + clarifications field=size', None, 'S0', 'WRONG (no question)', 8, 0, 10)
+   ('facts, hint + clarifications field=@product.size', None, 'S0', 'WRONG (no question)', 8, 0, 10)
+   ('CONTROL size in variant attributes, no hint', None, 'S0', 'CORRECT', 9, 1, 12)
+   ('CONTROL facts, need stated, field=@product.size', None, 'S0', 'CORRECT', 8, 0, 9)
+   ('facts, no hint', 2, 'S1', 'WRONG (no question)', 8, 0, 10)
+   ('facts, hint + clarifications field=size', 2, 'S1', 'WRONG (no question)', 8, 0, 10)
+   ('facts, hint + clarifications field=@product.size', 2, 'S1', 'WRONG (no question)', 8, 0, 10)
+   ('CONTROL size in variant attributes, no hint', 2, 'S1', 'CORRECT', 9, 1, 13)
+   ('CONTROL facts, need stated, field=@product.size', 2, 'S1', 'CORRECT', 8, 0, 10)
+   ('facts, no hint', None, 'S1', 'WRONG (no question)', 8, 0, 10)
+   ('facts, hint + clarifications field=size', None, 'S1', 'WRONG (no question)', 8, 0, 10)
+   ('facts, hint + clarifications field=@product.size', None, 'S1', 'WRONG (no question)', 8, 0, 10)
+   ('CONTROL size in variant attributes, no hint', None, 'S1', 'CORRECT', 9, 1, 13)
+   ('CONTROL facts, need stated, field=@product.size', None, 'S1', 'CORRECT', 8, 0, 10)
