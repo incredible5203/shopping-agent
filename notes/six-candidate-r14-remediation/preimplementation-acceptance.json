@@ -1,0 +1,36 @@
+{
+  "starting_commit": "a6615faeb0064ff777da0ff440d153a0c362e417",
+  "sources_before_any_edit": {
+    "implementations/single_precision/agent.py": "96ba33047bee1de38cc7fa0c9d4eedb7c673e7aa11756b0f163aa03fe859cd84",
+    "implementations/single_precision/alternate.py": "ddeeb40e8f3d63c664cf80e4ab7cf7d216c33fe2c131bd67688f4f26815efd71",
+    "implementations/multi_optimizer/agent.py": "8367b69d5cc292bbefe4d9969a1592961f73e2e37faaff27dd6cbe6e53832111",
+    "implementations/multi_optimizer/alternate.py": "332806a804b8120ac202a9af1f5d3c5a138549fb944ee76f4e0936b0224e7e72",
+    "implementations/mixed_adaptive/agent.py": "de20e9ac99a0c5a5f60445fb0b36ba202647533c0559021e5937d1daea5901e9",
+    "implementations/mixed_adaptive/alternate.py": "8c4d27677bc565e5bb2fe58688380acf4c81752370a013ccc71b808c7d01b750"
+  },
+  "fixtures": [
+    {
+      "path": "tests/test_six_candidate_r14_single_acceptance.py",
+      "bytes": 11123,
+      "sha256": "9815e8b44b46b7a360523ac6264558cee5fc89fac9e264f9fa1cd1a2afba92ca",
+      "collected_cases": 68,
+      "role": "Prospective visible native positive/adverse development acceptance; frozen before any implementation edit."
+    },
+    {
+      "path": "tests/test_six_candidate_r14_multi_acceptance.py",
+      "bytes": 11128,
+      "sha256": "23bcc39d978b6563f236ef40fe82486d0ca5f191da27a425a680c6df0276ff70",
+      "collected_cases": 136,
+      "role": "Prospective visible native positive/adverse development acceptance; frozen before any implementation edit."
+    },
+    {
+      "path": "tests/test_six_candidate_r14_mixed_acceptance.py",
+      "bytes": 12192,
+      "sha256": "69c3868c524e70313b087ab204fb94e7e4accf65da56d7e112e9cecc80721e21",
+      "collected_cases": 67,
+      "role": "Prospective visible native positive/adverse development acceptance; frozen before any implementation edit."
+    }
+  ],
+  "total_collected_cases": 271,
+  "scope": "All three independently authored prospective fixtures committed before six source edits. Current-source red runs and prefreeze fixture corrections retained under each family evidence folder; not unseen evaluation."
+}
