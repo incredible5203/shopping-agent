@@ -1,7 +1,7 @@
 """Private ORO submission. Runtime-derived evidence; no archived agent imports."""
 from __future__ import annotations
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v16'
+IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v17'
 import json
 import math
 import re
@@ -11,19 +11,26 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 from typing import Any
 
-def _message_payload(value):
+def _message_payload(value, reply_schema=None):
     """Separate validated delivery structure from exactly one shopper reply."""
     value=_decode(value)
+    if reply_schema is not None and (not isinstance(reply_schema,dict) or reply_schema.get('type')!='object' or _schema_errors(value,reply_schema)):return None
     if not isinstance(value,dict):return value
     if value.get('error') not in (None,False,'',[]) or value.get('sent') is False:return None
     fields=[key for key in ('answer','reply','response','message','value','text','content','shopper','shopper_reply','replies') if key in value]
     metadata=set(value)-set(fields)
+    declared=False
+    if reply_schema is not None:
+        if not isinstance(reply_schema,dict) or reply_schema.get('type')!='object' or _schema_errors(value,reply_schema):return None
+        properties=reply_schema.get('properties',{})
+        declared=reply_schema.get('additionalProperties') is False and all(re.search(r'\b(?:transport|delivery) metadata\b',str(properties.get(key,{}).get('description','')),re.I) for key in metadata)
     valid=(metadata<= {'sent','questions_remaining','questions_used','from','role','status','error'}
         and ('sent' not in value or type(value['sent']) is bool)
         and all(type(value[key]) is int and value[key]>=0 for key in ('questions_remaining','questions_used') if key in value)
         and ('from' not in value or value['from'] in ('shopper','user'))
         and ('role' not in value or value['role'] in ('shopper','user'))
         and ('status' not in value or value['status'] in ('sent','delivered','success')))
+    valid=valid or declared
     if len(fields)!=1:return None if valid and not fields else value
     if not valid:return value
     answer=value[fields[0]]
@@ -2593,6 +2600,8 @@ class LivePlan:
         self.implicit_cart_units, self.read_repetitions = {}, {}
         self.money_uncertainties, self.money_questions, self.money_answers = {}, {}, {}
         self.money_reasks = set()
+        self.business_event_first_seen = {}
+        self.visible_offer_keys = {}
 
     def money_scope(self, source_id):
         return _stable((self.sources.get(source_id,{}).get('value'),self.engine.requirement_revision,
@@ -2611,12 +2620,17 @@ class LivePlan:
             if len(parsed)!=1 or not parsed[0].get('unresolved') or parsed[0]['value']!=value or text.count(quote)!=1 or 'span' not in parsed[0]:continue
             outer=re.split(r'[.!?;,](?!\d)|\b(?:and|but)\b',text[:text.index(quote)],flags=re.I)[-1]
             if re.search(r"\b(?:not|no|never|don't|do not)\b|n't\b",outer,re.I):continue
-            key=_stable((source_id,text,quote,value,unit))
             span=[text.index(quote)+offset for offset in parsed[0]['span']]
+            key=_stable((source_id,text,span,value,unit))
             literal=r'\s+'+re.escape(value)+r'\s+'+re.escape(unit)
             equality=bool(re.fullmatch(r'(?:equal to|exactly)'+literal,quote.strip(),re.I if source_id=='query' else 0))
             approximate=bool(re.fullmatch(r'around'+literal,quote.strip(),re.I if source_id=='query' else 0))
             original=[{'value':value,'unit':unit,'strict':False,'lower':side,'unresolved':False} for side in (False,True)] if equality else []
+            if key in self.money_uncertainties:
+                existing=self.money_uncertainties[key]
+                existing['approximate_target']=existing.get('approximate_target',False) or approximate
+                if approximate:existing['quote']=quote
+                continue
             self.money_uncertainties.setdefault(key,{'source_id':source_id,'source_text':text,'quote':quote,'value':value,'unit':unit,'span':span,
                 'original_rules':original,'approximate_target':approximate})
 
@@ -2713,6 +2727,14 @@ class LivePlan:
                 if not isinstance(relation,str) or tail[6+last:].strip():return False
             except (ValueError,TypeError):return False
             text=relation;replacement=True
+        answer=text.strip().rstrip('.!?').strip()
+        literal=r'(?-i:'+re.escape(debt['unit'])+r')'
+        number=r'(\d+(?:\.\d+)?)'
+        interval=re.fullmatch(r'(?:between|from)\s+'+number+r'(?:\s+'+literal+r')?\s+(?:and|to)\s+'+number+r'\s+'+literal,answer,re.I) or re.fullmatch(number+r'\s+to\s+'+number+r'\s+'+literal,answer,re.I)
+        if interval:text='at least '+interval[1]+' '+debt['unit']+' and at most '+interval[2]+' '+debt['unit']
+        else:
+            cap=re.fullmatch(r'(?:anything\s+)?(up to\s+\d+(?:\.\d+)?\s+'+literal+r')(?:\s+is fine)?',answer,re.I)
+            if cap:text=cap[1]
         rows=[]
         for fragment in re.split(r'\s+and\s+|[—–]|[;.!?](?!\d)',text):
             fragment=fragment.strip()
@@ -3061,22 +3083,37 @@ class LivePlan:
         quote=trigger.get('quote');source_id=str(trigger.get('source_id',fallback.get('source_id','query')))
         entry={'source_id':source_id,'quote':quote}
         if not isinstance(quote,str) or not self.grounded(entry) or quote not in fallback['quote']:raise ValueError('fallback trigger lacks exact source')
-        if not re.fullmatch(r'(?:if|when) that (?:exact )?(?:offer|item|variant|selected offer|selected item|selected variant|colou?r/model) (?:disappears|becomes unavailable|goes out of stock|is gone|is unavailable)',quote.strip(' ,.;:'),re.I):raise ValueError('selected-offer trigger cannot relabel a global condition')
+        supported=bool(re.fullmatch(r'(?:if|when) that (?:exact )?(?:offer|item|variant|selected offer|selected item|selected variant|colou?r/model) (?:disappears|becomes unavailable|goes out of stock|is gone|is unavailable)',quote.strip(' ,.;:'),re.I))
+        unknown_loss=not supported and bool(re.fullmatch(r'(?:if|when|should)\s+[^.!?;]+?\s+(?:disappears?|sells out|becomes unavailable|goes out of stock)',quote.strip(' ,.;:'),re.I)) and not re.search(r'\b(?:no|not|never|all|every|anywhere|remain)\b',quote,re.I)
+        if not supported and not unknown_loss:raise ValueError('selected-offer trigger cannot relabel a global condition')
         first,last=trigger.get('from_tier',0),trigger.get('to_tier',1)
         if type(first) is not int or type(last) is not int or first!=0 or last!=1 or last>=len(fallback['tiers']):raise ValueError('fallback trigger licenses only the first next tier')
         tail=fallback['quote'].split(quote,1)[1]
         permission=re.search(r'\b(?:try|choose|use|pick|buy|select) another\b',tail,re.I)
         if permission is None or re.search(r"\b(?:no|not|never|don\'t|do not)\b",re.split(r'[.;]',tail[:permission.start()])[-1],re.I):raise ValueError('source does not permit the proposed fallback')
+        # Every return can make the current tier independent, including an
+        # unresolved retained-field mapping. Own the complete actual conditional.
+        source=self.sources.get(source_id,{}).get('value')
+        if not isinstance(source,str) or source.count(quote)!=1:raise ValueError('fallback needs one actual conditional source')
+        position=source.index(quote);before=source[:position].rstrip()
+        clauses=re.split(r'[.!?]',source[position+len(quote):],1)
+        consequence=clauses[0].strip(' ,:');continuation=clauses[1].lstrip() if len(clauses)>1 else ''
+        alternative=r'(?:try|choose|use|pick|buy|select)\s+another(?:\s+[\w-]+)?(?:\s+of\s+(?:the\s+)?same\s+[\w-]+)?(?:\s+before\s+changing\s+[\w-]+)?'
+        retained=r'keep\s+(?:the\s+)?(?:budget(?:\s+and\s+(?:the\s+)?stock\s+requirement)?|stock\s+requirement)\s+(?:firm|unchanged)'
+        effects=[part.strip() for part in consequence.split(';')]
+        if before and before[-1] not in '.!?;' or re.match(r'(?:otherwise|else|if|when|should|unless)\b',continuation,re.I) or sum(bool(re.fullmatch(alternative,part,re.I)) for part in effects)!=1 or any(not re.fullmatch(alternative+'|'+retained,part,re.I) for part in effects):raise ValueError('fallback cannot isolate an unowned conditional consequence')
+        if unknown_loss:return {'source_id':source_id,'quote':quote,'from_tier':first,'to_tier':last,'unresolved':True}
         original=fallback['tiers'][0]['conditions'];next_ids=fallback['tiers'][1]['conditions']
         for retained in re.finditer(r'\bsame ([\w-]+)',tail,re.I):
             field=retained[1].casefold()
             ids=[str(identifier) for identifier in original if self.requirements.get(str(identifier),{}).get('field','').casefold()==field]
-            if not ids or any(identifier not in map(str,next_ids) for identifier in ids):raise ValueError('next fallback tier must retain source field '+field)
+            if not ids:return {'source_id':source_id,'quote':quote,'from_tier':first,'to_tier':last,'unresolved':True}
+            if any(identifier not in map(str,next_ids) for identifier in ids):raise ValueError('next fallback tier must retain source field '+field)
         return {'source_id':source_id,'quote':quote,'from_tier':first,'to_tier':last}
 
     def selected_loss_permits(self, fallback, line, selected):
         trigger=self.selected_loss_contract(fallback)
-        if not trigger or selected!=trigger['to_tier']:return False
+        if not trigger or trigger.get('unresolved') or selected!=trigger['to_tier']:return False
         for (item,key),proof in self.selected_offers.items():
             if item!=line.item or proof['revision']!=self.engine.requirement_revision or proof['quantity']!=line.quantity or proof['fallback']!=_stable(fallback) or proof['tier']!=trigger['from_tier']:continue
             stock=self.engine._field(key,'@stock')[0]
@@ -3105,6 +3142,28 @@ class LivePlan:
                 if not self.coverage_proven(proof) and not self.selected_loss_permits(fallback,line,index):
                     unknown.append('earlier fallback inventory: ' + line.item)
                     continue
+                for observed_key,witness in self.visible_offer_keys.items():
+                    if observed_key in self.engine.candidates:continue
+                    if not observed_key[1] and self.full_steps.get(observed_key[0],-1)>=witness['step'] and any(key[0]==observed_key[0] and key[1] for key in self.engine.candidates):continue
+                    if self.decision_evidence().member(self,observed_key,line.item)=='nonmember':continue
+                    row=witness['row'];attributes=_attributes(row)
+                    def row_refuted(tier):
+                        for identifier in tier['conditions']:
+                            rule=self.requirements.get(str(identifier),{});field=rule.get('field')
+                            actual=_first(row,_TITLE_KEYS) if field=='@title' else attributes.get(field,row.get(field))
+                            if actual is not None and self.engine._compare(actual,rule.get('value'),rule.get('op','eq'),'',rule.get('unit','')) is False:return True
+                        return False
+                    if not all(row_refuted(tier) for tier in tiers[:index]):unknown.append('unopened exact fallback offer: '+_stable(observed_key))
+                represented={key[0] for key in self.engine.candidates}
+                for product in self.profile.products.values():
+                    if product.identifier in represented or self.decision_evidence().member(self,(product.identifier,''),line.item)=='nonmember':continue
+                    def refuted(tier):
+                        for identifier in tier['conditions']:
+                            rule=self.requirements.get(str(identifier),{});field=rule.get('field')
+                            observed=product.title if field=='@title' else product.attributes.get(field)
+                            if observed is not None and self.engine._compare(observed,rule.get('value'),rule.get('op','eq'),'',rule.get('unit','')) is False:return True
+                        return False
+                    if not all(refuted(tier) for tier in tiers[:index]):unknown.append('unopened earlier fallback competitor: '+product.identifier)
                 for key in self.active_keys(line.item):
                     hard = self.semantic_assessment(key, line.item, self.engine.evaluate(key, item=line.item))
                     stock, _ = self.engine._field(key, '@stock')
@@ -3329,7 +3388,7 @@ class LivePlan:
             for field,value in product.attributes.items():
                 if not isinstance(value,str) or not value.strip():continue
                 if not all(unit['quote'].strip().casefold()==str(value).casefold() for unit in units):continue
-                if re.fullmatch(r'\s*no[, .—–]+i (?:need|require)(?: it)?(?: in| with)?\s+'+re.escape(str(value))+r'[.!]?\s*',text,re.I):matches[field,_stable(value)]=(field,value)
+                if re.fullmatch(r'\s*(?:no|nope)\b[, .—–]+(?:(?:i|we) (?:need|require|want)(?: it)?(?: in| with)?\s+|(?:it|this|that) (?:has|needs) to be\s+|keep\s+)?'+re.escape(str(value))+r'(?: please)?[.!]?\s*',text,re.I):matches[field,_stable(value)]=(field,value)
         if len(matches)!=1:return False
         field,value=next(iter(matches.values()));item=next(iter(items))
         self.reply_independent_obligations.pop(origin,None);self.pending_reply_conditions.pop(origin,None)
@@ -3499,6 +3558,9 @@ class LivePlan:
     def condition_recovery(self):
         if self.ambiguous_effects or self.confirmed_terminal_effects:return
         for source_id, record in self.pending_reply_conditions.items():
+            # Unvalidated compound delivery structure remains pending. Its JSON
+            # is not an authoritative shopper condition to ask them to retract.
+            if not isinstance(self.sources.get(source_id,{}).get('value'),str):continue
             debt=self.reply_independent_obligations.get(source_id)
             if debt and debt['units']:
                 root=self.dialogue_recovery_root(source_id,'argument')
@@ -4448,12 +4510,25 @@ class LivePlan:
             if not isinstance(event, dict):
                 continue
             label = str(event.get('type', event.get('kind', event.get('event', '')))).casefold()
-            event_id = _first(event, _ID_KEYS - {'sku'})
-            key = (str(event_id), str(event.get('sku', ''))) if event_id is not None else action_key
-            if label in {'stockout', 'out_of_stock', 'unavailable'} and key:
-                affected.add(key)
-                stockouts.add(key)
-                self.stockout_quantities[key] = _stock_fact(event.get('in_stock_after', False))
+            identity=_stable(event)
+            repeated=identity in self.business_event_first_seen
+            self.business_event_first_seen.setdefault(identity,step)
+            target=event.get('target',event)
+            event_id=_first(target,_ID_KEYS-{'sku'}) if isinstance(target,dict) else None
+            event_sku=_first(target,{'sku','variant id','variant identifier'}) if isinstance(target,dict) else None
+            top_id=_first(event,_ID_KEYS-{'sku'});top_sku=_first(event,{'sku','variant id','variant identifier'})
+            conflict='target' in event and (top_id is not None and (event_id is None or str(top_id)!=str(event_id)) or top_sku is not None and (event_sku is None or str(top_sku)!=str(event_sku)))
+            if conflict:event_id=event_sku=None
+            exact=event_id is not None and (event_sku is not None or (str(event_id),'') in self.engine.candidates and not any(key[0]==str(event_id) and key[1] for key in self.engine.candidates))
+            keys={(str(event_id),str(event_sku))} if event_id is not None and event_sku is not None else {key for key in self.engine.candidates if key[0]==str(event_id)} if event_id is not None else set()
+            key=(str(event_id),str(event_sku or '')) if event_id is not None else None
+            if label in {'stockout', 'out_of_stock', 'unavailable'}:
+                if not keys:
+                    self.engine.note_event();self.event_floor=max(self.event_floor,step);self.process_dirty=True
+                affected.update(keys)
+                if exact and not repeated:
+                    stockouts.update(keys)
+                    for target_key in keys:self.stockout_quantities[target_key]=_stock_fact(event.get('in_stock_after',False))
             elif re.search(r'\b(?:prices?|stock|inventory|catalog(?:ue)?)\b.{0,50}\b(?:changed|updated)\b', label):
                 if key:
                     affected.add(key)
@@ -4626,7 +4701,7 @@ class LivePlan:
         patch, warnings = (dict(patch), [])
         for optional in ('variant_bindings','cost_policy','cart_projection','voucher','coverage_evidence','decline_evidence','coverage_evidence_by_item','decline_evidence_by_item','decline_scope'):
             if patch.get(optional,False) is None:patch.pop(optional)
-        for optional in ('fallbacks','relations','choice_groups','criteria','procedures','clarification_candidates','clarification_results','evidence_questions','membership_evidence','search_exclusions','opening_claims'):
+        for optional in ('fallbacks','relations','choice_groups','criteria','procedures','clarification_candidates','clarification_results','evidence_questions','membership_evidence','search_exclusions','opening_claims','requirement_updates','unit_relations','cost_quotes','effect_reconciliations','drops','changes','completed_procedures','procedure_actions','binding_corrections','rule_updates','transactions','pending_revisions','value_resolutions'):
             # Omission retains committed state; a null no-op cannot erase it.
             if patch.get(optional,False) is None and (optional!='procedures' or getattr(self,'request_compiled',False)):patch.pop(optional)
         for key in ('work', 'labels'):
@@ -5774,7 +5849,7 @@ class LivePlan:
         if catalog.roles.get(name) == 'message':
             kind = 'message'
         if kind=='message':
-            raw_delivery=observation;observation=_message_payload(observation)
+            raw_delivery=observation;observation=_message_payload(observation,self.tools.get(name,{}).get('function',{}).get('response_schema'))
             if observation is None:
                 self.sources[str(step)]={'role':'environment','value':raw_delivery,'tool':name,'args':args,'kind':'message_delivery'}
                 self.questions_used+=1
@@ -5854,6 +5929,24 @@ class LivePlan:
             full_role = 'compare'
         self.profile.ingest(observation, role=full_role, source=name, args=args, query_field=catalog.query_fields.get(name))
         decoded = _decode(observation)
+        if kind=='search':
+            # Keep exact observed parent/SKU identity even when a summary for
+            # an already opened parent is intentionally not a full replacement.
+            pending=[(decoded,0)];visited=0
+            while pending and visited<5000:
+                value,depth=pending.pop();visited+=1
+                if depth>12:continue
+                if isinstance(value,list):pending.extend((row,depth+1) for row in value[:1000])
+                elif isinstance(value,dict):
+                    parent=_first(value,_ID_KEYS-{'sku'});sku=_first(value,{'sku','variant id','variant identifier'})
+                    if isinstance(parent,(str,int)) and not isinstance(parent,bool) and (sku is not None or _first(value,_TITLE_KEYS) is not None or _attributes(value)):
+                        self.visible_offer_keys[str(parent),str(sku or '')]={'step':step,'source_id':str(step),'revision':self.engine.requirement_revision,'row':deepcopy(value)}
+                        variants=_path(value,(self.plan.get('variant_bindings') or {}).get('path'))
+                        if isinstance(variants,list):
+                            for variant in variants:
+                                child=_path(variant,(self.plan.get('variant_bindings') or {}).get('sku_path')) if isinstance(variant,dict) else None
+                                if child is not None:self.visible_offer_keys[str(parent),str(child)]={'step':step,'source_id':str(step),'revision':self.engine.requirement_revision,'row':deepcopy(variant)}
+                    pending.extend((part,depth+1) for key,part in value.items() if isinstance(part,(dict,list)) and _key(key) not in _ATTRIBUTE_KEYS|{'variants','seller','vendor'})
         context_id = _path(args, role.get('id_path')) if role.get('id_path') else _first(args, _ID_KEYS - {'sku'})
         context_sku = _path(args, role.get('sku_path')) if role.get('sku_path') else _first(args, {'sku', 'variant id', 'variant identifier'})
         if kind == 'offer' and context_id is not None and (str(context_id) in self.profile.products):
@@ -5956,13 +6049,32 @@ class LivePlan:
         description=str(function.get('description',''))
         schema=function.get('parameters',{}).get('properties',{})
         if any(_key(field) in {'quantity','count','units','amount'} for field in schema):return False
-        # Cardinality applies to the complete declaration, not just its first
-        # convenient clause. A missing quantity slot alone proves nothing.
-        if re.search(r'\b(?:two|three|four|five|several|multiple|many|all|each)\s+(?:items?|products?|units?|variants?|listings?|skus?)\b|\b(?:[2-9]|[1-9]\d+)\s+(?:items?|products?|units?|variants?|listings?|skus?)\b|\b(?:except|unless|depending|quantity|quantities)\b',description,re.I):return False
+        # Parse declaration clauses, retaining every possible mutation/cardinality.
+        clauses=[part.strip() for part in re.split(r'[.;](?!\d)',description) if part.strip()]
+        if re.search(r'\b(?:except|unless|depending)\b',description,re.I):return False
+        effect=[]
+        for clause in clauses:
+            returned=r'returns? (?:(?:the |all )?(?:current |updated )?cart(?: contents| items| lines)?|(?:all )?(?:items|products|lines)(?: currently)? in (?:the |your )?cart)'
+            verification=r'(?:use [\w.-]+ to (?:verify|inspect|read|check)(?: (?:the |your )?cart)?|(?:inspect|verify|read|check) (?:the |your )?(?:current |updated )?cart)'
+            separate=r'(?:the order is placed separately|ends? nothing)'
+            if re.fullmatch(returned+'|'+verification+'|'+separate,clause,re.I):continue
+            default=re.fullmatch(r'quantity defaults? to (\d+)',clause,re.I)
+            if default:
+                if default[1]!='1':return False
+                continue
+            if re.fullmatch(r'each call adds (?:one|1) unit',clause,re.I):continue
+            effect.append(clause)
+        if len(effect)!=1:return False
+        text=effect[0]
+        if re.search(r'\b(?:two|three|four|five|several|multiple|many|all|each)\s+(?:items?|products?|units?|variants?|listings?|skus?)\b|\b(?:[2-9]|[1-9]\d+)\s+(?:items?|products?|units?|variants?|listings?|skus?)\b',text,re.I):return False
+        text=re.sub(r'\s*\((?:one|1) unit per call\)\s*','',text,flags=re.I)
         noun=r'(?:item|listing|product|unit|variant|sku)'
         explicit=r'\b(?:add|adds|buy|purchase|order)\s+(?:exactly\s+)?(?:one|1|a single)\s+'+noun+r'\b|\b(?:place|submit)\s+(?:an? |the )?order\s+for\s+(?:one|1|a single)\s+'+noun+r'\b|\border (?:the|a) '+noun+r'\s*\(one unit\)'
+        terminal=r'(?:buy|purchase|order)\s+(?:exactly\s+)?(?:one|1|a single)\s+'+noun+r'|(?:place|submit)\s+(?:an? |the )?order\s+for\s+(?:one|1|a single)\s+'+noun+r'|order (?:the|a) '+noun+r'\s*\(one unit\)'
         singular=r'\s*(?:add|adds|put|puts)\s+(?:exactly\s+)?(?:a|an|the|one|1|a single)\s+(?:(?:chosen|selected|specific|specified)\s+)?(?:product\s+)?'+noun+r'\s+(?:to|into|in)\s+(?:(?:the|your|a)\s+)?(?:shopping\s+)?(?:cart|basket)\s*[.!]?\s*'
-        return bool(re.search(explicit,description,re.I) or re.fullmatch(singular,description,re.I))
+        destination=r'(?:\s+(?:to|into|in|from)\s+(?:(?:the|your|a)\s+)?(?:shopping\s+)?(?:cart|basket))?'
+        finalizer=r'\s+and\s+(?:finish|end|close)(?:\s+(?:the\s+)?(?:episode|session))?'
+        return bool(re.fullmatch('(?:'+explicit+')'+destination,text.strip(' .!?'),re.I) or re.fullmatch(singular,text,re.I) or re.fullmatch('(?:'+terminal+')'+destination+finalizer,text.strip(' .!?'),re.I))
 
     def finish_only_contract(self, name):
         description = str(self.tools.get(name, {}).get('function', {}).get('description', ''))
@@ -6182,6 +6294,8 @@ class LivePlan:
                 return (False, 'decline cannot replace unknown or feasible candidates')
             return (True, 'decline procedure is ready')
         lines = self.terminal_lines(args, role)
+        if self.cart and not self.cart_dirty and self.engine._line_scope(lines)!=self.engine._line_scope(self.cart):
+            return False,'terminal lines must reconcile the complete actual cart'
         if not self.strict_payable_allowed(lines):
             return False, 'the current exact payable violates a retained strict or conditional money bound'
         stock_path = self.plan.get('record_bindings', {}).get('stock_path')

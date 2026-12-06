@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.verification_fsm.v16"
+IMPLEMENTATION_ID = "single_precision.verification_fsm.v17"
 MISSING = object()
 
 
@@ -491,6 +491,7 @@ class VerificationFSM:
         self.event_history = set()
         self.reference_attempts = Counter()
         self.unit_additions = set()
+        self.finish_observation_attempts = set()
         self.compile_error = None
         self.latencies = []
         self.cart_dirty = False
@@ -655,7 +656,8 @@ class VerificationFSM:
                 self.compile_error = {"reason": "invalid_tool_paths", "tool": tool["name"]}
                 return False
             description = self.schemas[tool["name"]].get("description", "")
-            if tool["role"] == "quote" and paths.get("id") and not re.search(r"\b(?:payable|fees?|charges?|including|quote)\b|\b(?:cart|basket|order)\b.{0,60}\b(?:total|final)\b|\b(?:total|final)\b.{0,60}\b(?:cart|basket|order)\b", description, re.I) or tool["role"] == "quote" and paths.get("id") and re.search(r"\b(?:stock|availability)\b", description, re.I) and not re.search(r"\b(?:payable|fees?|charges?|cart|basket)\b", description, re.I):
+            line_only = re.search(r"\b(?:one|a|single|each)\s+(?:variant|SKU|product|item)\s+line\b|\b(?:unit|line)\s+(?:price|total)\b", description, re.I) and not re.search(r"\b(?:whole|entire|all)\s+(?:cart|basket|order)\b|\b(?:fees?|charges?|payable)\b", description, re.I)
+            if tool["role"] == "quote" and paths.get("id") and (line_only or not re.search(r"\b(?:payable|fees?|charges?|including|quote)\b|\b(?:cart|basket|order)\b.{0,60}\b(?:total|final)\b|\b(?:total|final)\b.{0,60}\b(?:cart|basket|order)\b", description, re.I) or re.search(r"\b(?:stock|availability)\b", description, re.I) and not re.search(r"\b(?:payable|fees?|charges?|cart|basket)\b", description, re.I)):
                 tool = {**tool, "role": "detail"}
             self.tools.setdefault(tool["role"], []).append(copy.deepcopy(tool))
             if tool["role"] == "search":
@@ -957,9 +959,19 @@ class VerificationFSM:
         if not isinstance(trigger, dict) or trigger.get("kind") != "selected_offer_loss" or type(trigger.get("next_tier")) is not int or trigger["next_tier"] != 1 or tier != 1: return False
         quote = trigger.get("quote")
         if not isinstance(quote, str) or not quote or self.query.count(quote) != 1 or rule.get("quote", "") not in quote: return False
-        if re.search(r"\b(?:any|every|all|anywhere|none)\b|\bno\s+eligible\b|\b(?:do not|don't|never|must not|cannot|can't)\b", quote, re.I): return False
-        if not re.search(r"\b(?:if|when)\b.{0,100}\b(?:selected|chosen|that exact|this exact)\b.{0,100}\b(?:disappears?|unavailable|out of stock|removed|over budget)\b", quote, re.I): return False
+        conditional = re.match(r"\s*(?:if|when|should)\s+(.+?)(?:,|;)", quote, re.I)
+        if not conditional: return False
+        antecedent = conditional[1]
+        if re.search(r"\b(?:any|every|all|anywhere|none)\b|\bno\s+eligible\b", antecedent, re.I): return False
+        loss = r"\b(?:disappears?|unavailable|out of stock|removed|over budget|sells? out|sold out|no longer available|not available)\b"
+        remainder = re.sub(loss, " LOSS ", antecedent, flags=re.I)
+        if not re.search(r"\b(?:selected|chosen|that exact|this exact)\b", antecedent, re.I) or "LOSS" not in remainder or re.search(r"\b(?:not|no|never|unless|cannot|can't|don't|do not)\b", remainder, re.I): return False
         if not re.match(r"\s*(?:try|choose|select|use|switch|change|consider)\b", rule.get("quote", ""), re.I): return False
+        consequence = quote[conditional.end():].strip(" .;")
+        if consequence.count(rule["quote"]) != 1: return False
+        invariant, tail = consequence.split(rule["quote"], 1)
+        if tail.strip(" .;"): return False
+        if invariant.strip(" ,;") and not re.fullmatch(r"\s*(?:(?:keep|retain|preserve)\s+(?:(?:the\s+)?budget\s+and\s+stock\s+requirement|all\s+(?:other\s+)?(?:hard\s+)?requirements)(?:\s+firm)?|(?:do not|don't|never)\s+relax\s+(?:the\s+)?budget\s+or\s+stock\s+requirement)\s*[,;]?\s*", invariant, re.I): return False
         origin = self.selected_origins.get(item["id"])
         if not origin or origin["request"] != self.request_revision or origin["quantity"] != item["quantity"]: return False
         prior = self.listings.get(origin["key"])
@@ -1475,7 +1487,8 @@ class VerificationFSM:
         if role == "cart_view" and isinstance(identity, dict) and isinstance(observation, dict) and observation.get("complete") is not False:
             path, quote = identity.get("lines_path"), identity.get("quote", "")
             description = self.schemas[tool["name"]].get("description", "")
-            if isinstance(path, list) and path and isinstance(quote, str) and quote and quote in description and all(isinstance(part, str) and re.search(r"(?<!\w)"+re.escape(part)+r"(?!\w)", quote, re.I) for part in path) and re.search(r"\b(?:inspect|view|read|show|return)\b.{0,80}\b(?:cart|basket)\b", quote, re.I) and not re.search(r"\b(?:not|never|past|history|log|previous|may|might)\b", quote, re.I) and at(observation, path, MISSING) == []:
+            statement = re.sub(r"\(\s*may be empty\s*\)", "", quote, flags=re.I) if isinstance(quote, str) else ""
+            if isinstance(path, list) and path and isinstance(quote, str) and quote and quote in description and all(isinstance(part, str) and re.search(r"(?<!\w)"+re.escape(part)+r"(?!\w)", quote, re.I) for part in path) and re.search(r"\b(?:inspect|view|read|show|return|list|get|retrieve|fetch|look at)\b.{0,80}\b(?:cart|basket)\b", statement, re.I) and not re.search(r"\b(?:not|never|past|history|log|previous|may|might)\b", statement, re.I) and self.effect(tool["name"], self.sources[self.step].get("args", {})) == "read" and at(observation, path, MISSING) == []:
                 self.cart, self.cart_known, self.cart_dirty = (), True, False
         if extracted:
             for event in extracted.get("events", []):
@@ -2477,10 +2490,27 @@ class VerificationFSM:
             approximate = re.search(r"\b(?:around|about|roughly|approximately|near|(?:low|high)ish(?:\s+at)?)\s*$", prefix, re.I)
             precision = bool(approximate) and not re.search(r"\b(?:not|no|never)\s*$", prefix[:approximate.start()], re.I)
             if precision:
-                stem = prefix[:approximate.start()]
-                precision = bool(re.fullmatch(r"\s*(?:(?:my|our|the|a|an)\s+)?(?:total(?:\s+budget)?|budget|spending|spend|price|cost)(?:\s+(?:is|must be|may be|should be))?\s*", stem, re.I) and re.fullmatch(r"\s*[.!]?\s*", self.query[match.end():end]))
+                precision = self.approximate_money_proposition(quote, number(match.group(1)), unit)
             debts.append({"quote": quote, "span": [match.start(), match.end()], "amount": number(match.group(1)), "unit": unit, "single_operand": len(operands) == 1, "resolved": False, "retained": fixed, "precision": precision})
         return debts
+
+    def approximate_money_proposition(self, source, value, unit):
+        """Account for an entire positive financial approximation proposition.
+
+        The modifier owns a monetary operand, not every word in its sentence.
+        Unknown conditions, objects and negated modifiers are left unresolved.
+        """
+        operands = list(re.finditer(r"(?<![\w.+-])(\d+(?:\.\d+)?)\s*"+re.escape(unit)+r"(?!\w)", source))
+        if len(operands) != 1 or number(operands[0][1]) != value: return False
+        sentence = source[:operands[0].start()]+" AMOUNT "+source[operands[0].end():]
+        approximation = r"(?:around|about|roughly|approximately|near|(?:low|high)ish(?:\s+at)?)"
+        subject = r"(?:(?:my|our|the|a|an)\s+)?(?:total(?:\s+(?:budget|spending|price|cost))?|budget|spending|price|cost|ceiling|outlay)"
+        actor = r"(?:(?:I|we)\s+(?:(?:can|may|could|would)\s+)?)?"
+        financial_act = actor+r"(?:spend|pay|budget|allocate)\s+"+approximation+r"\s+AMOUNT"
+        dimension = r"(?:(?:keep|set|use)\s+)?"+subject+r"(?:\s+(?:is|must be|may be|should be|at))?\s+"+approximation+r"\s+AMOUNT"
+        amount_first = approximation+r"\s+AMOUNT(?:\s+(?:total|overall|to spend))?(?:\s+(?:would be|is)\s+(?:ideal|preferred|the target))?"
+        available = r"(?:I|we)\s+have\s+"+approximation+r"\s+AMOUNT\s+to\s+(?:spend|pay)"
+        return bool(re.fullmatch(r"\s*(?:"+financial_act+"|"+dimension+"|"+amount_first+"|"+available+r")[.!]?\s*", sentence, re.I))
 
     def debt_source_relation(self, prefix, value, unit, quote):
         """Retain a complete original relation, including outer negation."""
@@ -3571,7 +3601,10 @@ class VerificationFSM:
             for start, _, clause in self.reply_segments(text):
                 if self.money_operators(clause): continue
                 literal = clause.strip().casefold()
-                explicit = literal in {"yes", "true"} or self.bound_purchase_act(clause, question) or self.proposal_appraisal(clause)
+                atom = re.sub(r"^(?:please\s+)|(?:\s+please)$", "", literal).strip()
+                # Reuse the native decision atoms, independently of the money
+                # clause. Extra objects/conditions cannot enter this atom.
+                explicit = atom in {"yes", "true", "yep", "sure", "certainly", "absolutely"} or self.bound_purchase_act(clause, question) or self.proposal_appraisal(clause)
                 scoped = self.scoped_reply_handoff(clause, question, result, text, start) is True and any(isinstance(row, dict) and row.get("kind") == "answer" and row.get("quote", "").strip(" .!?").casefold() == literal for row in result.get("source_clauses", []))
                 permission |= explicit or scoped
             if not permission: answers = []
@@ -4564,6 +4597,18 @@ class VerificationFSM:
         # declaration's multiplicity, including parenthetical restrictions.
         count_word = r"(?:[+-]?\d+(?:\.\d+)?|zero|one|two|three|four|five|six|seven|eight|nine|ten)"
         for clause in re.split(r"[;!?()]|\.(?!\d)", description):
+            passive = r"\b(?:units?|items?|variants?|products?)\s+(?:added|inserted|purchased|ordered)\s*(?:(?:is|are)\s*)?[:=]?\s*("+count_word+r")\b|\b(?:added|inserted|purchased|ordered)\s+(?:units?|items?|variants?|products?)\s*[:=]\s*("+count_word+r")\b"
+            if any(not re.fullmatch(r"(?:\+?1(?:\.0+)?|one)", match[1] or match[2], re.I) for match in re.finditer(passive, clause, re.I)): return False
+            count_effect = re.search(r"\b(?:units?|items?|variants?|products?)\b.{0,30}\b(?:added|inserted|purchased|ordered)\b|\b(?:insertion|purchase|order)\s+quantity\b", clause, re.I)
+            if count_effect and re.search(r"\b(?:up to|from|between|ranges?|variable|unknown|unspecified)\b", clause, re.I): return False
+            if count_effect:
+                expression = re.split(r",|\b(?:and|but)\b(?=\s*(?:stock|inventory|price|total|cart|basket|response|result)\b)", clause[count_effect.end():], maxsplit=1, flags=re.I)[0]
+                counts = re.findall(r"(?<!\w)("+count_word+r")(?!\w)", expression, re.I)
+                if re.search(r"\b(?:can|may|might|could)\b", expression, re.I) or any(not re.fullmatch(r"(?:\+?1(?:\.0+)?|one)", count, re.I) for count in counts): return False
+                # This later clause owns operation cardinality. An earlier
+                # singular object cannot supply the missing count/polarity.
+                certain_one = r"\s*[:=]?\s*(?:(?:is|are|equals?|defaults?\s+to)\s+)?(?:(?:always|exactly|fixed\s+at)\s+)?(?:one|\+?1(?:\.0+)?)(?:\s+units?)?(?:\s+(?:per|each)\s+call)?\s*"
+                if not re.fullmatch(certain_one, expression, re.I): return False
             for declaration in re.finditer(r"\bquantity\s*(?:(?:added|inserted|purchased|ordered)\s*)?(?:is|equals?|defaults?\s+to|[:=])\s*(?:(?:always|exactly|fixed\s+at)\s+)?("+count_word+r")\b", clause, re.I):
                 # Inventory quantity is a fact about availability, not the
                 # quantity inserted by this act. Keep those owners separate.
@@ -4576,7 +4621,7 @@ class VerificationFSM:
                 count = declaration.group(1) or declaration.group(2)
                 if not re.fullmatch(r"(?:\+?1(?:\.0+)?|one)", count, re.I):
                     return False
-        if re.search(r"\bquantity\b[^.;!?]{0,50}\b(?:not\s+(?:fixed|one|1)|variable|unknown|unspecified|unbounded)\b|\b(?:all|every)\s+(?:available\s+)?(?:units?|items?|variants?|products?)\b|\b(?:adds?|puts?|inserts?|buys?|purchases?|orders?)\b[^.;!?]{0,35}\b(?:(?:0|[2-9]|[1-9]\d+)|two|three|four|five|six|seven|eight|nine|ten)\s+(?:units?|items?|variants?|products?)\b", description, re.I):
+        if re.search(r"\bquantity\b[^.;!?]{0,50}\b(?:not\s+(?:fixed|one|1)|variable|unknown|unspecified|unbounded)\b|\b(?:adds?|puts?|inserts?|buys?|purchases?|orders?)\b[^.;!?]{0,35}\b(?:(?:0|[2-9]|[1-9]\d+)|two|three|four|five|six|seven|eight|nine|ten|all|every)\s+(?:available\s+)?(?:units?|items?|variants?|products?)\b", description, re.I):
             return False
         if re.search(r"\b(?:multiple|several|variable)\s+(?:units|items|products|variants)\s+(?:per|each)\s+call\b|\b(?:per|each)\s+call\b.{0,30}\b(?:multiple|several|variable)\b", description, re.I): return False
         # Quantity belongs to the purchasing/insertion act, not unrelated
@@ -4591,6 +4636,31 @@ class VerificationFSM:
             if re.search(r"\b(?:one|single|exactly 1|1 unit)\b", scope, re.I) or re.match(verb+r"\s+1(?:\s+(?:of|unit|item|product|variant))?\b", clause[act.start():], re.I): return True
             if re.match(verb+r"\s+(?:a|an|the|the selected|the specified|a specific)\s+(?:product\s+)?(?:variant|product|item|unit)\b", clause[act.start():], re.I): return True
         return bool(re.search(r"\bquantity\b.{0,20}\b(?:always|exactly|fixed)\b.{0,8}\b(?:one|1)\b", description, re.I) and not re.search(r"\bquantity\b.{0,35}\b(?:not|variable|up to)\b", description, re.I))
+
+    def cart_checkout_contract(self, tool):
+        """The purchase effect and its object, not unrelated warning polarity."""
+        declaration = str(self.schemas[tool["name"]].get("description", ""))
+        for later in re.split(r"[.!?;]", declaration)[1:]:
+            if re.search(r"\b(?:if|unless|provided|only when)\b|\b(?:some|partial)\b.{0,30}\b(?:lines?|items?|cart|basket)\b", later, re.I): return False
+            negative_act = re.search(r"\b(?:do not|don't|never|cannot|can't|must not)\b.{0,35}\b(?:buy|purchase|order|checkout|check out|submit|pay)\b", later, re.I)
+            if negative_act: return False
+            if re.search(r"\bnever\s+call\s+twice\b", later, re.I) and any(source.get("tool") == tool["name"] and source.get("role") == "buy" for source in self.sources.values()): return False
+        principal = re.split(r"[.!?;]", declaration, maxsplit=1)[0].strip()
+        if re.search(r"\b(?:not|never|except|some|partial|only some)\b", principal, re.I): return False
+        if re.search(r"\b(?:if|unless|provided|only when)\b", principal, re.I):
+            condition = re.search(r"\s+unless\s+(?:it|the cart|the basket)\s+is\s+empty\s*$", principal, re.I)
+            if not condition or not self.cart_known or not self.cart: return False
+            principal = principal[:condition.start()]
+        return bool(re.fullmatch(r"(?:(?:complete|proceed to)\s+)?(?:checkout|check out)(?:\s+(?:with\s+)?(?:the|your|current|the current)\s+(?:cart|basket))?|(?:pay\s+for|buy|purchase)\s+(?:everything|all(?:\s+items)?|what is)\s+in\s+the\s+(?:cart|basket)|(?:submit\s+the\s+(?:cart|basket)\s+as\s+an?\s+order)|(?:(?:place|complete|submit|execute)\s+(?:the\s+)?(?:order|purchase)\b.*\b(?:cart|basket)(?:\s+contents)?)", principal, re.I))
+
+    def purchase_scope_restrictions(self, tool):
+        # A later operation precondition is not erased by an earlier singular
+        # effect certificate. Irreversibility/change warnings have other verbs.
+        for clause in re.split(r"[.!?;]", str(self.schemas[tool["name"]].get("description", "")))[1:]:
+            if re.match(r"\s*(?:the\s+)?(?:purchas(?:e|ing)|ordering|checkout|payment|(?:placing|submitting)\s+(?:this|the|an?)\s+order)\s+(?:is|are)\s+(?:(?:strictly|currently)\s+)?(?:prohibited|forbidden|disallowed|not\s+(?:allowed|permitted))\b", clause, re.I): return False
+            if re.search(r"\b(?:do not|don't|never|cannot|can't|must not)\b.{0,35}\b(?:buy|purchase|order|checkout|check out|submit|pay)\b|\b(?:only\s+some|partial)\b.{0,30}\b(?:lines?|items?|cart|basket)\b", clause, re.I): return False
+            if re.match(r"\s*(?:only if|unless|provided|only when)\b", clause, re.I): return False
+        return True
 
     def recover_cart_view(self):
         view = self.tool("cart_view")
@@ -4704,6 +4774,9 @@ class VerificationFSM:
         if self.pending_blocks(lines):
             observation_debts = [p for p in self.pending.values() if p.get("task") == "single.observe"]
             if observation_debts and all(isinstance(p.get("evidence_scope"), dict) and str(p["evidence_scope"].get("id", "")) not in {row.identifier for _, row, _ in lines} for p in observation_debts):
+                attempt = fingerprint((self.request_revision, self.active_scope, self.cart_revision, [(row.key, row.revision) for _, row, _ in lines], [(p.get("source"), p.get("task"), p.get("evidence_scope")) for p in observation_debts]))
+                if attempt in self.finish_observation_attempts: return False
+                self.finish_observation_attempts.add(attempt)
                 if not self.refresh_selected(lines): return False
                 lines = [(item, self.listings.get(row.key, row), quantity) for item, row, quantity in lines]
             if self.pending_blocks(lines): return False
@@ -4730,7 +4803,7 @@ class VerificationFSM:
         if any(not self.duty_complete(duty, lines) for duty in self.contract.get("procedures", []) if duty["when"] == "before_buy"):
             return False
         tool = self.tool("buy")
-        if not tool:
+        if not tool or not self.purchase_scope_restrictions(tool):
             return False
         if tool.get("paths", {}).get("lines"):
             args = self.arguments(tool, lines=[{"id": identifier, "sku": sku, "quantity": quantity} for identifier, sku, quantity in exact_scope((p.identifier, p.sku, quantity) for _, p, quantity in lines)])
@@ -4742,7 +4815,7 @@ class VerificationFSM:
             values = {"id": listing.identifier, "sku": listing.sku}
             if tool.get("paths", {}).get("quantity"):
                 values["quantity"] = quantity
-            elif quantity != 1 or not (self.one_unit_contract(tool) or self.cart_known and self.cart == self.active_scope and re.search(r"\b(?:checkout|check out|order|purchase)\b.{0,100}\b(?:cart|basket)\b", str(self.schemas[tool["name"]].get("description", "")), re.I) and not re.search(r"\b(?:not|never|except|unless|some)\b", str(self.schemas[tool["name"]].get("description", "")), re.I)):
+            elif quantity != 1 or not (self.one_unit_contract(tool) or self.cart_known and self.cart == self.active_scope and self.cart_checkout_contract(tool)):
                 return False
             args = self.arguments(tool, **values)
         elif self.cart_known:

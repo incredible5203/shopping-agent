@@ -1,7 +1,7 @@
 # Multi-attribute optimization
 
-Current implementation: **`multi_optimizer.constraint_table.v16`**, an independent candidate-table constraint and optimization engine.
-The standalone submission candidate is [agent.py](agent.py): **358,657
+Current implementation: **`multi_optimizer.constraint_table.v17`**, an independent candidate-table constraint and optimization engine.
+The standalone submission candidate is [agent.py](agent.py): **378,568
 UTF-8 bytes**, strictly below 900,000. Status: `development_candidate`.
 
 The designated development base remains **`multi_optimizer.v1`**;
@@ -48,6 +48,6 @@ acceptance. No live submission or automatic baseline promotion is implied.
 selected by the user; it is not the earlier reviewed v1 snapshot. That original
 is preserved under `controls/reviewed_agent_v1/` with Git witnesses.
 The [six-candidate manifest](../six-candidates.json) identifies the six current
-review targets across three families. See the [current repair and validation record](../../notes/six-candidate-r12-remediation.md).
+review targets across three families. See the [current repair and validation record](../../notes/six-candidate-r13-remediation.md).
 Build/check both slots with `python3 prepare_six_miners.py` after the active
 source/artifact inputs are committed. Neither slot is automatically registered.
