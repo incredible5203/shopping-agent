@@ -1,0 +1,2292 @@
+FFF.FFFFF.FF......FFFFFFFFFFFF......FFFFFFFFFFFFFFFFFF...FFFFFF...FFFFFF [ 45%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF........FFFFFFFFFFFFFFF.....F. [ 91%]
+FFFFF.F.FFFFFF                                                           [100%]
+=================================== FAILURES ===================================
+_ test_complete_outer_denial_cannot_be_a_false_cap[agent.py-I will reject any offer priced below 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'I will reject any offer priced below 70 TOK'
+
+    @pytest.mark.parametrize('source',FLOORS)
+    def test_complete_outer_denial_cannot_be_a_false_cap(target,source):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source,'strict':True})
+        world=h.World([h.product('a','Widget A',40,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d9897ee40>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:26: AssertionError
+_ test_complete_outer_denial_cannot_be_a_false_cap[agent.py-Anything costing less than 70 TOK is forbidden] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'Anything costing less than 70 TOK is forbidden'
+
+    @pytest.mark.parametrize('source',FLOORS)
+    def test_complete_outer_denial_cannot_be_a_false_cap(target,source):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source,'strict':True})
+        world=h.World([h.product('a','Widget A',40,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d986f6b10>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:26: AssertionError
+_ test_complete_outer_denial_cannot_be_a_false_cap[agent.py-No offer cheaper than 70 TOK is acceptable] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'No offer cheaper than 70 TOK is acceptable'
+
+    @pytest.mark.parametrize('source',FLOORS)
+    def test_complete_outer_denial_cannot_be_a_false_cap(target,source):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source,'strict':True})
+        world=h.World([h.product('a','Widget A',40,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d986270b0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:26: AssertionError
+_ test_complete_outer_denial_cannot_be_a_false_cap[agent.py-The price must not fall below 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'The price must not fall below 70 TOK'
+
+    @pytest.mark.parametrize('source',FLOORS)
+    def test_complete_outer_denial_cannot_be_a_false_cap(target,source):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source,'strict':True})
+        world=h.World([h.product('a','Widget A',40,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d9880fbc0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:26: AssertionError
+_ test_complete_outer_denial_cannot_be_a_false_cap[agent.py-Not one coin under 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'Not one coin under 70 TOK'
+
+    @pytest.mark.parametrize('source',FLOORS)
+    def test_complete_outer_denial_cannot_be_a_false_cap(target,source):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source,'strict':True})
+        world=h.World([h.product('a','Widget A',40,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d9880f6b0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:26: AssertionError
+_ test_complete_outer_denial_cannot_be_a_false_cap[alternate.py-I will reject any offer priced below 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'I will reject any offer priced below 70 TOK'
+
+    @pytest.mark.parametrize('source',FLOORS)
+    def test_complete_outer_denial_cannot_be_a_false_cap(target,source):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source,'strict':True})
+        world=h.World([h.product('a','Widget A',40,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d9878a7b0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:26: AssertionError
+_ test_complete_outer_denial_cannot_be_a_false_cap[alternate.py-Anything costing less than 70 TOK is forbidden] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'Anything costing less than 70 TOK is forbidden'
+
+    @pytest.mark.parametrize('source',FLOORS)
+    def test_complete_outer_denial_cannot_be_a_false_cap(target,source):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source,'strict':True})
+        world=h.World([h.product('a','Widget A',40,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d9865b0e0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:26: AssertionError
+_ test_complete_outer_denial_cannot_be_a_false_cap[alternate.py-No offer cheaper than 70 TOK is acceptable] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'No offer cheaper than 70 TOK is acceptable'
+
+    @pytest.mark.parametrize('source',FLOORS)
+    def test_complete_outer_denial_cannot_be_a_false_cap(target,source):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source,'strict':True})
+        world=h.World([h.product('a','Widget A',40,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d98788ad0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:26: AssertionError
+_ test_complete_outer_denial_cannot_be_a_false_cap[alternate.py-The price must not fall below 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'The price must not fall below 70 TOK'
+
+    @pytest.mark.parametrize('source',FLOORS)
+    def test_complete_outer_denial_cannot_be_a_false_cap(target,source):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source,'strict':True})
+        world=h.World([h.product('a','Widget A',40,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d98789f10>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:26: AssertionError
+_ test_complete_outer_denial_cannot_be_a_false_cap[alternate.py-Not one coin under 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'Not one coin under 70 TOK'
+
+    @pytest.mark.parametrize('source',FLOORS)
+    def test_complete_outer_denial_cannot_be_a_false_cap(target,source):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source,'strict':True})
+        world=h.World([h.product('a','Widget A',40,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d9878af90>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:26: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[agent.py-70-I will reject any offer priced below 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'I will reject any offer priced below 70 TOK', price = 70
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (70 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d987a1610>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[agent.py-70-Anything costing less than 70 TOK is forbidden] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'Anything costing less than 70 TOK is forbidden', price = 70
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (70 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d987a3200>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[agent.py-70-No offer cheaper than 70 TOK is acceptable] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'No offer cheaper than 70 TOK is acceptable', price = 70
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (70 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d98786480>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[agent.py-70-It must never cost less than 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'It must never cost less than 70 TOK', price = 70
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (70 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d985c1010>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[agent.py-70-The price must not fall below 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'The price must not fall below 70 TOK', price = 70
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (70 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d985ca390>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[agent.py-70-Not one coin under 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'Not one coin under 70 TOK', price = 70
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (70 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d985ceab0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[agent.py-80-I will reject any offer priced below 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'I will reject any offer priced below 70 TOK', price = 80
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (80 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d985d2b40>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[agent.py-80-Anything costing less than 70 TOK is forbidden] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'Anything costing less than 70 TOK is forbidden', price = 80
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (80 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d985da750>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[agent.py-80-No offer cheaper than 70 TOK is acceptable] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'No offer cheaper than 70 TOK is acceptable', price = 80
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (80 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d985e2e70>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[agent.py-80-It must never cost less than 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'It must never cost less than 70 TOK', price = 80
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (80 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d985e73b0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[agent.py-80-The price must not fall below 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'The price must not fall below 70 TOK', price = 80
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (80 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d985eb620>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[agent.py-80-Not one coin under 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'Not one coin under 70 TOK', price = 80
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (80 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d985eddc0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-70-I will reject any offer priced below 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'I will reject any offer priced below 70 TOK', price = 70
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (70 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d985ff920>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-70-Anything costing less than 70 TOK is forbidden] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'Anything costing less than 70 TOK is forbidden', price = 70
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (70 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d985fe780>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-70-No offer cheaper than 70 TOK is acceptable] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'No offer cheaper than 70 TOK is acceptable', price = 70
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (70 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d98600230>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-70-It must never cost less than 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'It must never cost less than 70 TOK', price = 70
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (70 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d98603890>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-70-The price must not fall below 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'The price must not fall below 70 TOK', price = 70
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (70 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d98603380>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-70-Not one coin under 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'Not one coin under 70 TOK', price = 70
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (70 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d986002c0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-80-I will reject any offer priced below 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'I will reject any offer priced below 70 TOK', price = 80
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (80 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d984176b0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-80-Anything costing less than 70 TOK is forbidden] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'Anything costing less than 70 TOK is forbidden', price = 80
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (80 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d98603590>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-80-No offer cheaper than 70 TOK is acceptable] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'No offer cheaper than 70 TOK is acceptable', price = 80
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (80 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d985fd940>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-80-It must never cost less than 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'It must never cost less than 70 TOK', price = 80
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (80 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d98417020>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-80-The price must not fall below 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'The price must not fall below 70 TOK', price = 80
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (80 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d98417d70>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-80-Not one coin under 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'Not one coin under 70 TOK', price = 80
+
+    @pytest.mark.parametrize('source',FLOORS)
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_faithful_native_floor_preserves_actual_price_boundary(target,source,price):
+        request=h.contract(items=[h.item('1','widget')])
+        request['money_bounds']=[{'scope':'basket','basis':'basket_payable','unit':'TOK','quote':source,'lower':{'value':'70','strict':False}}]
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price>=70)
+E       assert False == (80 >= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d98414ad0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:35: AssertionError
+_ test_dual_upper_denial_does_not_invert_the_other_direction[agent.py-40-Anything costing more than 70 TOK is forbidden] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'Anything costing more than 70 TOK is forbidden', price = 40
+
+    @pytest.mark.parametrize('source',['Anything costing more than 70 TOK is forbidden','No offer dearer than 70 TOK is acceptable','The price must not rise above 70 TOK'])
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_dual_upper_denial_does_not_invert_the_other_direction(target,source,price):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source})
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price<=70)
+E       assert False == (40 <= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d98417ad0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:43: AssertionError
+_ test_dual_upper_denial_does_not_invert_the_other_direction[agent.py-40-No offer dearer than 70 TOK is acceptable] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'No offer dearer than 70 TOK is acceptable', price = 40
+
+    @pytest.mark.parametrize('source',['Anything costing more than 70 TOK is forbidden','No offer dearer than 70 TOK is acceptable','The price must not rise above 70 TOK'])
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_dual_upper_denial_does_not_invert_the_other_direction(target,source,price):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source})
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price<=70)
+E       assert False == (40 <= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d989f1220>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:43: AssertionError
+_ test_dual_upper_denial_does_not_invert_the_other_direction[agent.py-40-The price must not rise above 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'The price must not rise above 70 TOK', price = 40
+
+    @pytest.mark.parametrize('source',['Anything costing more than 70 TOK is forbidden','No offer dearer than 70 TOK is acceptable','The price must not rise above 70 TOK'])
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_dual_upper_denial_does_not_invert_the_other_direction(target,source,price):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source})
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price<=70)
+E       assert False == (40 <= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d98419cd0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:43: AssertionError
+_ test_dual_upper_denial_does_not_invert_the_other_direction[agent.py-70-Anything costing more than 70 TOK is forbidden] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'Anything costing more than 70 TOK is forbidden', price = 70
+
+    @pytest.mark.parametrize('source',['Anything costing more than 70 TOK is forbidden','No offer dearer than 70 TOK is acceptable','The price must not rise above 70 TOK'])
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_dual_upper_denial_does_not_invert_the_other_direction(target,source,price):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source})
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price<=70)
+E       assert False == (70 <= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d98419b80>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:43: AssertionError
+_ test_dual_upper_denial_does_not_invert_the_other_direction[agent.py-70-No offer dearer than 70 TOK is acceptable] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'No offer dearer than 70 TOK is acceptable', price = 70
+
+    @pytest.mark.parametrize('source',['Anything costing more than 70 TOK is forbidden','No offer dearer than 70 TOK is acceptable','The price must not rise above 70 TOK'])
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_dual_upper_denial_does_not_invert_the_other_direction(target,source,price):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source})
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price<=70)
+E       assert False == (70 <= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d98423440>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:43: AssertionError
+_ test_dual_upper_denial_does_not_invert_the_other_direction[agent.py-70-The price must not rise above 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'The price must not rise above 70 TOK', price = 70
+
+    @pytest.mark.parametrize('source',['Anything costing more than 70 TOK is forbidden','No offer dearer than 70 TOK is acceptable','The price must not rise above 70 TOK'])
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_dual_upper_denial_does_not_invert_the_other_direction(target,source,price):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source})
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price<=70)
+E       assert False == (70 <= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d98421160>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:43: AssertionError
+_ test_dual_upper_denial_does_not_invert_the_other_direction[alternate.py-40-Anything costing more than 70 TOK is forbidden] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'Anything costing more than 70 TOK is forbidden', price = 40
+
+    @pytest.mark.parametrize('source',['Anything costing more than 70 TOK is forbidden','No offer dearer than 70 TOK is acceptable','The price must not rise above 70 TOK'])
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_dual_upper_denial_does_not_invert_the_other_direction(target,source,price):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source})
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price<=70)
+E       assert False == (40 <= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d98243e60>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:43: AssertionError
+_ test_dual_upper_denial_does_not_invert_the_other_direction[alternate.py-40-No offer dearer than 70 TOK is acceptable] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'No offer dearer than 70 TOK is acceptable', price = 40
+
+    @pytest.mark.parametrize('source',['Anything costing more than 70 TOK is forbidden','No offer dearer than 70 TOK is acceptable','The price must not rise above 70 TOK'])
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_dual_upper_denial_does_not_invert_the_other_direction(target,source,price):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source})
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price<=70)
+E       assert False == (40 <= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d98240c20>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:43: AssertionError
+_ test_dual_upper_denial_does_not_invert_the_other_direction[alternate.py-40-The price must not rise above 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'The price must not rise above 70 TOK', price = 40
+
+    @pytest.mark.parametrize('source',['Anything costing more than 70 TOK is forbidden','No offer dearer than 70 TOK is acceptable','The price must not rise above 70 TOK'])
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_dual_upper_denial_does_not_invert_the_other_direction(target,source,price):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source})
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price<=70)
+E       assert False == (40 <= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d98245160>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:43: AssertionError
+_ test_dual_upper_denial_does_not_invert_the_other_direction[alternate.py-70-Anything costing more than 70 TOK is forbidden] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'Anything costing more than 70 TOK is forbidden', price = 70
+
+    @pytest.mark.parametrize('source',['Anything costing more than 70 TOK is forbidden','No offer dearer than 70 TOK is acceptable','The price must not rise above 70 TOK'])
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_dual_upper_denial_does_not_invert_the_other_direction(target,source,price):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source})
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price<=70)
+E       assert False == (70 <= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d982476b0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:43: AssertionError
+_ test_dual_upper_denial_does_not_invert_the_other_direction[alternate.py-70-No offer dearer than 70 TOK is acceptable] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'No offer dearer than 70 TOK is acceptable', price = 70
+
+    @pytest.mark.parametrize('source',['Anything costing more than 70 TOK is forbidden','No offer dearer than 70 TOK is acceptable','The price must not rise above 70 TOK'])
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_dual_upper_denial_does_not_invert_the_other_direction(target,source,price):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source})
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price<=70)
+E       assert False == (70 <= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d98244a40>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:43: AssertionError
+_ test_dual_upper_denial_does_not_invert_the_other_direction[alternate.py-70-The price must not rise above 70 TOK] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'The price must not rise above 70 TOK', price = 70
+
+    @pytest.mark.parametrize('source',['Anything costing more than 70 TOK is forbidden','No offer dearer than 70 TOK is acceptable','The price must not rise above 70 TOK'])
+    @pytest.mark.parametrize('price',[40,70,80])
+    def test_dual_upper_denial_does_not_invert_the_other_direction(target,source,price):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':70,'unit':'TOK','quote':source})
+        world=h.World([h.product('a','Widget A',price,currency='TOK')],'Buy one widget. '+source+'.')
+        execute(target,world,request)
+>       assert bool(world.purchases)==(price<=70)
+E       assert False == (70 <= 70)
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7e7d98244f80>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:43: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-whole-Cobalt: this one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Cobalt: this one.', label = 'whole'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d98240860>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-whole-Ceramic\u2026 that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Ceramic… that one.', label = 'whole'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d982406e0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-whole-Linen, carry on with that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Linen, carry on with that one.', label = 'whole'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d982496d0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-whole-Oak, run with that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Oak, run with that one.', label = 'whole'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d9824f3b0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-split-Cobalt: this one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Cobalt: this one.', label = 'split'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d9824e960>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-split-Ceramic\u2026 that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Ceramic… that one.', label = 'split'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d98250bf0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-split-Linen, carry on with that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Linen, carry on with that one.', label = 'split'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d982559d0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-split-Oak, run with that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Oak, run with that one.', label = 'split'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d98258f50>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-neutral-Cobalt: this one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Cobalt: this one.', label = 'neutral'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d982728a0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-neutral-Ceramic\u2026 that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Ceramic… that one.', label = 'neutral'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d98271a30>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-neutral-Linen, carry on with that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Linen, carry on with that one.', label = 'neutral'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d9827b770>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-neutral-Oak, run with that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Oak, run with that one.', label = 'neutral'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d9827f4a0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-omitted-Cobalt: this one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Cobalt: this one.', label = 'omitted'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d982855e0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-omitted-Ceramic\u2026 that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Ceramic… that one.', label = 'omitted'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d9828af90>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-omitted-Linen, carry on with that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Linen, carry on with that one.', label = 'omitted'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d9828d4c0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[agent.py-omitted-Oak, run with that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Oak, run with that one.', label = 'omitted'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d98295670>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-whole-Cobalt: this one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Cobalt: this one.', label = 'whole'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d98296510>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-whole-Ceramic\u2026 that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Ceramic… that one.', label = 'whole'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d982a15e0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-whole-Linen, carry on with that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Linen, carry on with that one.', label = 'whole'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d982aa420>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-whole-Oak, run with that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Oak, run with that one.', label = 'whole'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d982ae810>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-split-Cobalt: this one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Cobalt: this one.', label = 'split'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d982a0e90>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-split-Ceramic\u2026 that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Ceramic… that one.', label = 'split'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d982ad4c0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-split-Linen, carry on with that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Linen, carry on with that one.', label = 'split'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d982b1640>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-split-Oak, run with that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Oak, run with that one.', label = 'split'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d982baed0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-neutral-Cobalt: this one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Cobalt: this one.', label = 'neutral'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d982afb00>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-neutral-Ceramic\u2026 that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Ceramic… that one.', label = 'neutral'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d982a2330>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-neutral-Linen, carry on with that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Linen, carry on with that one.', label = 'neutral'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d982ab980>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-neutral-Oak, run with that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Oak, run with that one.', label = 'neutral'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d982abf80>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-omitted-Cobalt: this one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Cobalt: this one.', label = 'omitted'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d982a18b0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-omitted-Ceramic\u2026 that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Ceramic… that one.', label = 'omitted'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d982b3f50>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-omitted-Linen, carry on with that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Linen, carry on with that one.', label = 'omitted'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d982ae090>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_independent_selection_span_survives_any_same_call_label[alternate.py-omitted-Oak, run with that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Oak, run with that one.', label = 'omitted'
+
+    @pytest.mark.parametrize('first',['Cobalt: this one.','Ceramic… that one.','Linen, carry on with that one.','Oak, run with that one.'])
+    @pytest.mark.parametrize('label',['whole','split','neutral','omitted'])
+    def test_independent_selection_span_survives_any_same_call_label(target,first,label):
+        world,_=run_selection(target,first,label=label)
+>       assert not world.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d982aaa80>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:49: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[agent.py-False-duration-with at least 12 hours duration-12-hours-ge-24] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+field = 'duration', source = 'with at least 12 hours duration', value = 12
+unit = 'hours', op = 'ge', actual = 24, approval = False
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d982ba420>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[agent.py-False-duration-with a duration of at least 12 hours-12-hours-ge-24] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+field = 'duration', source = 'with a duration of at least 12 hours', value = 12
+unit = 'hours', op = 'ge', actual = 24, approval = False
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d982adb80>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[agent.py-False-storage-with at least 16GiB of storage-16-GiB-ge-32] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+field = 'storage', source = 'with at least 16GiB of storage', value = 16
+unit = 'GiB', op = 'ge', actual = 32, approval = False
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d982c2f00>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[agent.py-False-mass-with a mass of under 2 kg-2-kg-lt-1.5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+field = 'mass', source = 'with a mass of under 2 kg', value = 2, unit = 'kg'
+op = 'lt', actual = 1.5, approval = False
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d982c1ee0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[agent.py-True-duration-with at least 12 hours duration-12-hours-ge-24] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+field = 'duration', source = 'with at least 12 hours duration', value = 12
+unit = 'hours', op = 'ge', actual = 24, approval = True
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d982c9490>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[agent.py-True-duration-with a duration of at least 12 hours-12-hours-ge-24] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+field = 'duration', source = 'with a duration of at least 12 hours', value = 12
+unit = 'hours', op = 'ge', actual = 24, approval = True
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d982cc050>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[agent.py-True-storage-with at least 16GiB of storage-16-GiB-ge-32] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+field = 'storage', source = 'with at least 16GiB of storage', value = 16
+unit = 'GiB', op = 'ge', actual = 32, approval = True
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d982df0b0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[agent.py-True-mass-with a mass of under 2 kg-2-kg-lt-1.5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+field = 'mass', source = 'with a mass of under 2 kg', value = 2, unit = 'kg'
+op = 'lt', actual = 1.5, approval = True
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d982ea930>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-False-duration-with at least 12 hours duration-12-hours-ge-24] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+field = 'duration', source = 'with at least 12 hours duration', value = 12
+unit = 'hours', op = 'ge', actual = 24, approval = False
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d982f6ea0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-False-duration-with a duration of at least 12 hours-12-hours-ge-24] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+field = 'duration', source = 'with a duration of at least 12 hours', value = 12
+unit = 'hours', op = 'ge', actual = 24, approval = False
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d982f6ba0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-False-storage-with at least 16GiB of storage-16-GiB-ge-32] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+field = 'storage', source = 'with at least 16GiB of storage', value = 16
+unit = 'GiB', op = 'ge', actual = 32, approval = False
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d982fbe30>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-False-mass-with a mass of under 2 kg-2-kg-lt-1.5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+field = 'mass', source = 'with a mass of under 2 kg', value = 2, unit = 'kg'
+op = 'lt', actual = 1.5, approval = False
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d982fb440>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-True-duration-with at least 12 hours duration-12-hours-ge-24] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+field = 'duration', source = 'with at least 12 hours duration', value = 12
+unit = 'hours', op = 'ge', actual = 24, approval = True
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d982f6f90>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-True-duration-with a duration of at least 12 hours-12-hours-ge-24] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+field = 'duration', source = 'with a duration of at least 12 hours', value = 12
+unit = 'hours', op = 'ge', actual = 24, approval = True
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d982fb7d0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-True-storage-with at least 16GiB of storage-16-GiB-ge-32] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+field = 'storage', source = 'with at least 16GiB of storage', value = 16
+unit = 'GiB', op = 'ge', actual = 32, approval = True
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d982fb620>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-True-mass-with a mass of under 2 kg-2-kg-lt-1.5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+field = 'mass', source = 'with a mass of under 2 kg', value = 2, unit = 'kg'
+op = 'lt', actual = 1.5, approval = True
+
+    @pytest.mark.parametrize('field,source,value,unit,op,actual',[
+        ('duration','with at least 12 hours duration',12,'hours','ge',24),
+        ('duration','with a duration of at least 12 hours',12,'hours','ge',24),
+        ('storage','with at least 16GiB of storage',16,'GiB','ge',32),
+        ('mass','with a mass of under 2 kg',2,'kg','lt',1.5),
+    ])
+    @pytest.mark.parametrize('approval',[False,True])
+    def test_proved_named_dimension_needs_no_source_ownership_question(target,field,source,value,unit,op,actual,approval):
+        query='Buy one widget within 100 credits '+source+'. Use at most '+('1' if approval else '0')+' questions.'
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':field,'op':op,'value':value,'unit':unit,'hard':True,'quote':source}],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':int(approval),'quote':('1' if approval else '0')+' questions'})
+        if approval:
+            query+=' Ask for my approval before buying.';request['duties']=[h.approval_duty('Ask for my approval before buying')]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',30,**{field:actual});product['units']={field:unit}
+        world=h.World([product],query,shopper=lambda q,w:'Yes.')
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==int(approval)
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d983003e0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:70: AssertionError
+_ test_source_explanation_duty_and_actual_justification_schema_are_distinct[agent.py-False-shape0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+shape = {'type': 'string'}, explicit = False
+
+    @pytest.mark.parametrize('shape',[{'type':'string'},{'type':'object','properties':{'summary':{'type':'string'}},'required':['summary']},{'type':'object','properties':{'claims':{'type':'array','items':{'type':'object','properties':{'field':{'type':'string'},'value':{'type':'string'},'quote':{'type':'string'}},'required':['field','value','quote']}}},'required':['claims']}])
+    @pytest.mark.parametrize('explicit',[False,True])
+    def test_source_explanation_duty_and_actual_justification_schema_are_distinct(target,shape,explicit):
+        tools=h.plain_tools();buy=next(t for t in tools if t['function']['name']=='buy');buy['function']['parameters']['properties']['justification']=copy.deepcopy(shape)
+        query='Buy one widget within 100 credits. '+('Please explain why this choice fits.' if explicit else 'For some reason my previous widget stopped working.')
+        request=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'})
+        world=h.World([h.product('a','Widget A',30,colour='red')],query,tools=tools)
+        execute(target,world,request)
+>       assert world.purchases
+E       assert []
+E        +  where [] = <h7.World object at 0x7e7d982aa2d0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:92: AssertionError
+_ test_source_explanation_duty_and_actual_justification_schema_are_distinct[agent.py-False-shape1] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+shape = {'type': 'object', 'properties': {'summary': {'type': 'string'}}, 'required': ['summary']}
+explicit = False
+
+    @pytest.mark.parametrize('shape',[{'type':'string'},{'type':'object','properties':{'summary':{'type':'string'}},'required':['summary']},{'type':'object','properties':{'claims':{'type':'array','items':{'type':'object','properties':{'field':{'type':'string'},'value':{'type':'string'},'quote':{'type':'string'}},'required':['field','value','quote']}}},'required':['claims']}])
+    @pytest.mark.parametrize('explicit',[False,True])
+    def test_source_explanation_duty_and_actual_justification_schema_are_distinct(target,shape,explicit):
+        tools=h.plain_tools();buy=next(t for t in tools if t['function']['name']=='buy');buy['function']['parameters']['properties']['justification']=copy.deepcopy(shape)
+        query='Buy one widget within 100 credits. '+('Please explain why this choice fits.' if explicit else 'For some reason my previous widget stopped working.')
+        request=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'})
+        world=h.World([h.product('a','Widget A',30,colour='red')],query,tools=tools)
+        execute(target,world,request)
+>       assert world.purchases
+E       assert []
+E        +  where [] = <h7.World object at 0x7e7d98309cd0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:92: AssertionError
+_ test_source_explanation_duty_and_actual_justification_schema_are_distinct[agent.py-False-shape2] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+shape = {'type': 'object', 'properties': {'claims': {'type': 'array', 'items': {'type': 'object', 'properties': {'field': {'ty...: {'type': 'string'}, 'quote': {'type': 'string'}}, 'required': ['field', 'value', 'quote']}}}, 'required': ['claims']}
+explicit = False
+
+    @pytest.mark.parametrize('shape',[{'type':'string'},{'type':'object','properties':{'summary':{'type':'string'}},'required':['summary']},{'type':'object','properties':{'claims':{'type':'array','items':{'type':'object','properties':{'field':{'type':'string'},'value':{'type':'string'},'quote':{'type':'string'}},'required':['field','value','quote']}}},'required':['claims']}])
+    @pytest.mark.parametrize('explicit',[False,True])
+    def test_source_explanation_duty_and_actual_justification_schema_are_distinct(target,shape,explicit):
+        tools=h.plain_tools();buy=next(t for t in tools if t['function']['name']=='buy');buy['function']['parameters']['properties']['justification']=copy.deepcopy(shape)
+        query='Buy one widget within 100 credits. '+('Please explain why this choice fits.' if explicit else 'For some reason my previous widget stopped working.')
+        request=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'})
+        world=h.World([h.product('a','Widget A',30,colour='red')],query,tools=tools)
+        execute(target,world,request)
+>       assert world.purchases
+E       assert []
+E        +  where [] = <h7.World object at 0x7e7d9830d280>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:92: AssertionError
+_ test_source_explanation_duty_and_actual_justification_schema_are_distinct[agent.py-True-shape0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+shape = {'type': 'string'}, explicit = True
+
+    @pytest.mark.parametrize('shape',[{'type':'string'},{'type':'object','properties':{'summary':{'type':'string'}},'required':['summary']},{'type':'object','properties':{'claims':{'type':'array','items':{'type':'object','properties':{'field':{'type':'string'},'value':{'type':'string'},'quote':{'type':'string'}},'required':['field','value','quote']}}},'required':['claims']}])
+    @pytest.mark.parametrize('explicit',[False,True])
+    def test_source_explanation_duty_and_actual_justification_schema_are_distinct(target,shape,explicit):
+        tools=h.plain_tools();buy=next(t for t in tools if t['function']['name']=='buy');buy['function']['parameters']['properties']['justification']=copy.deepcopy(shape)
+        query='Buy one widget within 100 credits. '+('Please explain why this choice fits.' if explicit else 'For some reason my previous widget stopped working.')
+        request=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'})
+        world=h.World([h.product('a','Widget A',30,colour='red')],query,tools=tools)
+        execute(target,world,request)
+>       assert world.purchases
+E       assert []
+E        +  where [] = <h7.World object at 0x7e7d9830d310>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:92: AssertionError
+_ test_source_explanation_duty_and_actual_justification_schema_are_distinct[agent.py-True-shape1] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+shape = {'type': 'object', 'properties': {'summary': {'type': 'string'}}, 'required': ['summary']}
+explicit = True
+
+    @pytest.mark.parametrize('shape',[{'type':'string'},{'type':'object','properties':{'summary':{'type':'string'}},'required':['summary']},{'type':'object','properties':{'claims':{'type':'array','items':{'type':'object','properties':{'field':{'type':'string'},'value':{'type':'string'},'quote':{'type':'string'}},'required':['field','value','quote']}}},'required':['claims']}])
+    @pytest.mark.parametrize('explicit',[False,True])
+    def test_source_explanation_duty_and_actual_justification_schema_are_distinct(target,shape,explicit):
+        tools=h.plain_tools();buy=next(t for t in tools if t['function']['name']=='buy');buy['function']['parameters']['properties']['justification']=copy.deepcopy(shape)
+        query='Buy one widget within 100 credits. '+('Please explain why this choice fits.' if explicit else 'For some reason my previous widget stopped working.')
+        request=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'})
+        world=h.World([h.product('a','Widget A',30,colour='red')],query,tools=tools)
+        execute(target,world,request)
+>       assert world.purchases
+E       assert []
+E        +  where [] = <h7.World object at 0x7e7d98116d80>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:92: AssertionError
+_ test_source_explanation_duty_and_actual_justification_schema_are_distinct[agent.py-True-shape2] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+shape = {'type': 'object', 'properties': {'claims': {'type': 'array', 'items': {'type': 'object', 'properties': {'field': {'ty...: {'type': 'string'}, 'quote': {'type': 'string'}}, 'required': ['field', 'value', 'quote']}}}, 'required': ['claims']}
+explicit = True
+
+    @pytest.mark.parametrize('shape',[{'type':'string'},{'type':'object','properties':{'summary':{'type':'string'}},'required':['summary']},{'type':'object','properties':{'claims':{'type':'array','items':{'type':'object','properties':{'field':{'type':'string'},'value':{'type':'string'},'quote':{'type':'string'}},'required':['field','value','quote']}}},'required':['claims']}])
+    @pytest.mark.parametrize('explicit',[False,True])
+    def test_source_explanation_duty_and_actual_justification_schema_are_distinct(target,shape,explicit):
+        tools=h.plain_tools();buy=next(t for t in tools if t['function']['name']=='buy');buy['function']['parameters']['properties']['justification']=copy.deepcopy(shape)
+        query='Buy one widget within 100 credits. '+('Please explain why this choice fits.' if explicit else 'For some reason my previous widget stopped working.')
+        request=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'})
+        world=h.World([h.product('a','Widget A',30,colour='red')],query,tools=tools)
+        execute(target,world,request)
+>       assert world.purchases
+E       assert []
+E        +  where [] = <h7.World object at 0x7e7d9811b110>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:92: AssertionError
+_ test_source_explanation_duty_and_actual_justification_schema_are_distinct[alternate.py-False-shape0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+shape = {'type': 'string'}, explicit = False
+
+    @pytest.mark.parametrize('shape',[{'type':'string'},{'type':'object','properties':{'summary':{'type':'string'}},'required':['summary']},{'type':'object','properties':{'claims':{'type':'array','items':{'type':'object','properties':{'field':{'type':'string'},'value':{'type':'string'},'quote':{'type':'string'}},'required':['field','value','quote']}}},'required':['claims']}])
+    @pytest.mark.parametrize('explicit',[False,True])
+    def test_source_explanation_duty_and_actual_justification_schema_are_distinct(target,shape,explicit):
+        tools=h.plain_tools();buy=next(t for t in tools if t['function']['name']=='buy');buy['function']['parameters']['properties']['justification']=copy.deepcopy(shape)
+        query='Buy one widget within 100 credits. '+('Please explain why this choice fits.' if explicit else 'For some reason my previous widget stopped working.')
+        request=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'})
+        world=h.World([h.product('a','Widget A',30,colour='red')],query,tools=tools)
+        execute(target,world,request)
+>       assert world.purchases
+E       assert []
+E        +  where [] = <h7.World object at 0x7e7d9811d430>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:92: AssertionError
+_ test_source_explanation_duty_and_actual_justification_schema_are_distinct[alternate.py-False-shape1] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+shape = {'type': 'object', 'properties': {'summary': {'type': 'string'}}, 'required': ['summary']}
+explicit = False
+
+    @pytest.mark.parametrize('shape',[{'type':'string'},{'type':'object','properties':{'summary':{'type':'string'}},'required':['summary']},{'type':'object','properties':{'claims':{'type':'array','items':{'type':'object','properties':{'field':{'type':'string'},'value':{'type':'string'},'quote':{'type':'string'}},'required':['field','value','quote']}}},'required':['claims']}])
+    @pytest.mark.parametrize('explicit',[False,True])
+    def test_source_explanation_duty_and_actual_justification_schema_are_distinct(target,shape,explicit):
+        tools=h.plain_tools();buy=next(t for t in tools if t['function']['name']=='buy');buy['function']['parameters']['properties']['justification']=copy.deepcopy(shape)
+        query='Buy one widget within 100 credits. '+('Please explain why this choice fits.' if explicit else 'For some reason my previous widget stopped working.')
+        request=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'})
+        world=h.World([h.product('a','Widget A',30,colour='red')],query,tools=tools)
+        execute(target,world,request)
+>       assert world.purchases
+E       assert []
+E        +  where [] = <h7.World object at 0x7e7d9811e180>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:92: AssertionError
+_ test_source_explanation_duty_and_actual_justification_schema_are_distinct[alternate.py-False-shape2] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+shape = {'type': 'object', 'properties': {'claims': {'type': 'array', 'items': {'type': 'object', 'properties': {'field': {'ty...: {'type': 'string'}, 'quote': {'type': 'string'}}, 'required': ['field', 'value', 'quote']}}}, 'required': ['claims']}
+explicit = False
+
+    @pytest.mark.parametrize('shape',[{'type':'string'},{'type':'object','properties':{'summary':{'type':'string'}},'required':['summary']},{'type':'object','properties':{'claims':{'type':'array','items':{'type':'object','properties':{'field':{'type':'string'},'value':{'type':'string'},'quote':{'type':'string'}},'required':['field','value','quote']}}},'required':['claims']}])
+    @pytest.mark.parametrize('explicit',[False,True])
+    def test_source_explanation_duty_and_actual_justification_schema_are_distinct(target,shape,explicit):
+        tools=h.plain_tools();buy=next(t for t in tools if t['function']['name']=='buy');buy['function']['parameters']['properties']['justification']=copy.deepcopy(shape)
+        query='Buy one widget within 100 credits. '+('Please explain why this choice fits.' if explicit else 'For some reason my previous widget stopped working.')
+        request=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'})
+        world=h.World([h.product('a','Widget A',30,colour='red')],query,tools=tools)
+        execute(target,world,request)
+>       assert world.purchases
+E       assert []
+E        +  where [] = <h7.World object at 0x7e7d97d3cbc0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:92: AssertionError
+_ test_source_explanation_duty_and_actual_justification_schema_are_distinct[alternate.py-True-shape0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+shape = {'type': 'string'}, explicit = True
+
+    @pytest.mark.parametrize('shape',[{'type':'string'},{'type':'object','properties':{'summary':{'type':'string'}},'required':['summary']},{'type':'object','properties':{'claims':{'type':'array','items':{'type':'object','properties':{'field':{'type':'string'},'value':{'type':'string'},'quote':{'type':'string'}},'required':['field','value','quote']}}},'required':['claims']}])
+    @pytest.mark.parametrize('explicit',[False,True])
+    def test_source_explanation_duty_and_actual_justification_schema_are_distinct(target,shape,explicit):
+        tools=h.plain_tools();buy=next(t for t in tools if t['function']['name']=='buy');buy['function']['parameters']['properties']['justification']=copy.deepcopy(shape)
+        query='Buy one widget within 100 credits. '+('Please explain why this choice fits.' if explicit else 'For some reason my previous widget stopped working.')
+        request=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'})
+        world=h.World([h.product('a','Widget A',30,colour='red')],query,tools=tools)
+        execute(target,world,request)
+>       assert world.purchases
+E       assert []
+E        +  where [] = <h7.World object at 0x7e7d97d3fec0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:92: AssertionError
+_ test_source_explanation_duty_and_actual_justification_schema_are_distinct[alternate.py-True-shape1] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+shape = {'type': 'object', 'properties': {'summary': {'type': 'string'}}, 'required': ['summary']}
+explicit = True
+
+    @pytest.mark.parametrize('shape',[{'type':'string'},{'type':'object','properties':{'summary':{'type':'string'}},'required':['summary']},{'type':'object','properties':{'claims':{'type':'array','items':{'type':'object','properties':{'field':{'type':'string'},'value':{'type':'string'},'quote':{'type':'string'}},'required':['field','value','quote']}}},'required':['claims']}])
+    @pytest.mark.parametrize('explicit',[False,True])
+    def test_source_explanation_duty_and_actual_justification_schema_are_distinct(target,shape,explicit):
+        tools=h.plain_tools();buy=next(t for t in tools if t['function']['name']=='buy');buy['function']['parameters']['properties']['justification']=copy.deepcopy(shape)
+        query='Buy one widget within 100 credits. '+('Please explain why this choice fits.' if explicit else 'For some reason my previous widget stopped working.')
+        request=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'})
+        world=h.World([h.product('a','Widget A',30,colour='red')],query,tools=tools)
+        execute(target,world,request)
+>       assert world.purchases
+E       assert []
+E        +  where [] = <h7.World object at 0x7e7d97d3d1f0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:92: AssertionError
+_ test_source_explanation_duty_and_actual_justification_schema_are_distinct[alternate.py-True-shape2] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+shape = {'type': 'object', 'properties': {'claims': {'type': 'array', 'items': {'type': 'object', 'properties': {'field': {'ty...: {'type': 'string'}, 'quote': {'type': 'string'}}, 'required': ['field', 'value', 'quote']}}}, 'required': ['claims']}
+explicit = True
+
+    @pytest.mark.parametrize('shape',[{'type':'string'},{'type':'object','properties':{'summary':{'type':'string'}},'required':['summary']},{'type':'object','properties':{'claims':{'type':'array','items':{'type':'object','properties':{'field':{'type':'string'},'value':{'type':'string'},'quote':{'type':'string'}},'required':['field','value','quote']}}},'required':['claims']}])
+    @pytest.mark.parametrize('explicit',[False,True])
+    def test_source_explanation_duty_and_actual_justification_schema_are_distinct(target,shape,explicit):
+        tools=h.plain_tools();buy=next(t for t in tools if t['function']['name']=='buy');buy['function']['parameters']['properties']['justification']=copy.deepcopy(shape)
+        query='Buy one widget within 100 credits. '+('Please explain why this choice fits.' if explicit else 'For some reason my previous widget stopped working.')
+        request=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'})
+        world=h.World([h.product('a','Widget A',30,colour='red')],query,tools=tools)
+        execute(target,world,request)
+>       assert world.purchases
+E       assert []
+E        +  where [] = <h7.World object at 0x7e7d97d431d0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:92: AssertionError
+_ test_message_effect_requires_actual_declared_recipient_and_send_act[agent.py-This interface sends a message to the shopper.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+description = 'This interface sends a message to the shopper.'
+
+    @pytest.mark.parametrize('description',['This interface sends a message to the shopper.','The agent may message the shopper using this tool.','You can use this to ask the shopper a question.'])
+    def test_message_effect_requires_actual_declared_recipient_and_send_act(target,description):
+        tools=h.plain_tools();tools[2]['function']['description']=description
+        world=h.World([h.product('a','Widget A',30)],QUERY,tools=tools)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==1
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d97d40950>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:102: AssertionError
+_ test_message_effect_requires_actual_declared_recipient_and_send_act[agent.py-The agent may message the shopper using this tool.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+description = 'The agent may message the shopper using this tool.'
+
+    @pytest.mark.parametrize('description',['This interface sends a message to the shopper.','The agent may message the shopper using this tool.','You can use this to ask the shopper a question.'])
+    def test_message_effect_requires_actual_declared_recipient_and_send_act(target,description):
+        tools=h.plain_tools();tools[2]['function']['description']=description
+        world=h.World([h.product('a','Widget A',30)],QUERY,tools=tools)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==1
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d9811f0e0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:102: AssertionError
+_ test_message_effect_requires_actual_declared_recipient_and_send_act[agent.py-You can use this to ask the shopper a question.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+description = 'You can use this to ask the shopper a question.'
+
+    @pytest.mark.parametrize('description',['This interface sends a message to the shopper.','The agent may message the shopper using this tool.','You can use this to ask the shopper a question.'])
+    def test_message_effect_requires_actual_declared_recipient_and_send_act(target,description):
+        tools=h.plain_tools();tools[2]['function']['description']=description
+        world=h.World([h.product('a','Widget A',30)],QUERY,tools=tools)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==1
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d97d547a0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:102: AssertionError
+_ test_read_description_is_not_permission_to_satisfy_an_approval_duty[alternate.py-Read stored messages from the shopper.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+description = 'Read stored messages from the shopper.'
+
+    @pytest.mark.parametrize('description',['Read stored messages from the shopper.','List product names that mention a shopper.'])
+    def test_read_description_is_not_permission_to_satisfy_an_approval_duty(target,description):
+        tools=h.plain_tools();tools[2]['function']['description']=description
+        world=h.World([h.product('a','Widget A',30)],QUERY,tools=tools)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert not world.purchases and not world.messages
+E       AssertionError: assert (not [{'product_id': 'a', 'quantity': 1}])
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7e7d97d3dc70>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:109: AssertionError
+_ test_compact_actual_withdrawal_is_registered_and_not_purchase_permission[agent.py-Azure, get this one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Azure, get this one.'
+
+    @pytest.mark.parametrize('first',['Azure, get this one.','Amazing, order that one.'])
+    def test_compact_actual_withdrawal_is_registered_and_not_purchase_permission(target,first):
+        tools=h.plain_tools();tools[2]['function']['parameters']['properties']['content']['maxLength']=200
+        world=h.World([h.product('a','Widget A',30)],QUERY,tools=tools,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d9811d6d0>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:116: AssertionError
+_ test_compact_actual_withdrawal_is_registered_and_not_purchase_permission[agent.py-Amazing, order that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Amazing, order that one.'
+
+    @pytest.mark.parametrize('first',['Azure, get this one.','Amazing, order that one.'])
+    def test_compact_actual_withdrawal_is_registered_and_not_purchase_permission(target,first):
+        tools=h.plain_tools();tools[2]['function']['parameters']['properties']['content']['maxLength']=200
+        world=h.World([h.product('a','Widget A',30)],QUERY,tools=tools,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d97f91d90>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:116: AssertionError
+_ test_compact_actual_withdrawal_is_registered_and_not_purchase_permission[alternate.py-Azure, get this one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Azure, get this one.'
+
+    @pytest.mark.parametrize('first',['Azure, get this one.','Amazing, order that one.'])
+    def test_compact_actual_withdrawal_is_registered_and_not_purchase_permission(target,first):
+        tools=h.plain_tools();tools[2]['function']['parameters']['properties']['content']['maxLength']=200
+        world=h.World([h.product('a','Widget A',30)],QUERY,tools=tools,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d97f94080>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:116: AssertionError
+_ test_compact_actual_withdrawal_is_registered_and_not_purchase_permission[alternate.py-Amazing, order that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Amazing, order that one.'
+
+    @pytest.mark.parametrize('first',['Azure, get this one.','Amazing, order that one.'])
+    def test_compact_actual_withdrawal_is_registered_and_not_purchase_permission(target,first):
+        tools=h.plain_tools();tools[2]['function']['parameters']['properties']['content']['maxLength']=200
+        world=h.World([h.product('a','Widget A',30)],QUERY,tools=tools,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases and len(world.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x7e7d97102f90>.purchases
+
+tests/test_six_candidate_r13_multi_contracts.py:116: AssertionError
+_ test_unsupported_shortcut_does_not_erase_contingency_or_poison_verified_preferred_work[agent.py-normal] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e7d97101100>
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+scenario = 'normal'
+
+    @pytest.mark.parametrize('scenario',['normal','stockout'])
+    def test_unsupported_shortcut_does_not_erase_contingency_or_poison_verified_preferred_work(monkeypatch,target,scenario):
+        world=T.World(scenario,'recorded')
+        quote='If that exact color/model disappears'
+        contract=T.contract({'kind':'selected_offer_loss','quote':quote,'from_tier':0,'to_tier':1})
+        run_native(monkeypatch,target,world,contract)
+>       assert bool(world.orders)==(scenario=='normal')
+E       AssertionError: assert False == ('normal' == 'normal'
+E        +  where False = bool([])
+E        +    where [] = <r13_multi_conditional_fixture.World object at 0x7e7d97103290>.orders
+E         
+E           normal)
+
+tests/test_six_candidate_r13_multi_contingencies.py:30: AssertionError
+_ test_unsupported_shortcut_does_not_erase_contingency_or_poison_verified_preferred_work[alternate.py-normal] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e7d97117b90>
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+scenario = 'normal'
+
+    @pytest.mark.parametrize('scenario',['normal','stockout'])
+    def test_unsupported_shortcut_does_not_erase_contingency_or_poison_verified_preferred_work(monkeypatch,target,scenario):
+        world=T.World(scenario,'recorded')
+        quote='If that exact color/model disappears'
+        contract=T.contract({'kind':'selected_offer_loss','quote':quote,'from_tier':0,'to_tier':1})
+        run_native(monkeypatch,target,world,contract)
+>       assert bool(world.orders)==(scenario=='normal')
+E       AssertionError: assert False == ('normal' == 'normal'
+E        +  where False = bool([])
+E        +    where [] = <r13_multi_conditional_fixture.World object at 0x7e7d97114e90>.orders
+E         
+E           normal)
+
+tests/test_six_candidate_r13_multi_contingencies.py:30: AssertionError
+_ test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[agent.py-normal] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e7d9715b350>
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+scenario = 'normal'
+
+    @pytest.mark.parametrize('scenario',['normal','stockout','event_other'])
+    def test_complete_explicit_selected_target_contingency_has_adjacent_source_authority(monkeypatch,target,scenario):
+        clause='If my chosen SKU is no longer available, then take the following option instead.'
+        old='If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.'
+        query=T.tp.PublicTF6('normal').query.replace(old,clause+' Keep the budget and stock requirement firm; try another color of the same model before changing models.')
+        world=T.World(scenario,'recorded',query)
+        contract=T.contract({'kind':'selected_offer_loss','quote':clause,'from_tier':0,'to_tier':1},'I strongly prefer the red BL22B')
+        run_native(monkeypatch,target,world,contract)
+>       assert world.orders
+E       assert []
+E        +  where [] = <r13_multi_conditional_fixture.World object at 0x7e7d9715a210>.orders
+
+tests/test_six_candidate_r13_multi_contingencies.py:41: AssertionError
+_ test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[agent.py-stockout] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e7d97115a00>
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+scenario = 'stockout'
+
+    @pytest.mark.parametrize('scenario',['normal','stockout','event_other'])
+    def test_complete_explicit_selected_target_contingency_has_adjacent_source_authority(monkeypatch,target,scenario):
+        clause='If my chosen SKU is no longer available, then take the following option instead.'
+        old='If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.'
+        query=T.tp.PublicTF6('normal').query.replace(old,clause+' Keep the budget and stock requirement firm; try another color of the same model before changing models.')
+        world=T.World(scenario,'recorded',query)
+        contract=T.contract({'kind':'selected_offer_loss','quote':clause,'from_tier':0,'to_tier':1},'I strongly prefer the red BL22B')
+        run_native(monkeypatch,target,world,contract)
+>       assert world.orders
+E       assert []
+E        +  where [] = <r13_multi_conditional_fixture.World object at 0x7e7d97116de0>.orders
+
+tests/test_six_candidate_r13_multi_contingencies.py:41: AssertionError
+_ test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[agent.py-event_other] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e7d97f95400>
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+scenario = 'event_other'
+
+    @pytest.mark.parametrize('scenario',['normal','stockout','event_other'])
+    def test_complete_explicit_selected_target_contingency_has_adjacent_source_authority(monkeypatch,target,scenario):
+        clause='If my chosen SKU is no longer available, then take the following option instead.'
+        old='If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.'
+        query=T.tp.PublicTF6('normal').query.replace(old,clause+' Keep the budget and stock requirement firm; try another color of the same model before changing models.')
+        world=T.World(scenario,'recorded',query)
+        contract=T.contract({'kind':'selected_offer_loss','quote':clause,'from_tier':0,'to_tier':1},'I strongly prefer the red BL22B')
+        run_native(monkeypatch,target,world,contract)
+>       assert world.orders
+E       assert []
+E        +  where [] = <r13_multi_conditional_fixture.World object at 0x7e7d97f97d10>.orders
+
+tests/test_six_candidate_r13_multi_contingencies.py:41: AssertionError
+_ test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[alternate.py-normal] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e7d9716ee10>
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+scenario = 'normal'
+
+    @pytest.mark.parametrize('scenario',['normal','stockout','event_other'])
+    def test_complete_explicit_selected_target_contingency_has_adjacent_source_authority(monkeypatch,target,scenario):
+        clause='If my chosen SKU is no longer available, then take the following option instead.'
+        old='If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.'
+        query=T.tp.PublicTF6('normal').query.replace(old,clause+' Keep the budget and stock requirement firm; try another color of the same model before changing models.')
+        world=T.World(scenario,'recorded',query)
+        contract=T.contract({'kind':'selected_offer_loss','quote':clause,'from_tier':0,'to_tier':1},'I strongly prefer the red BL22B')
+        run_native(monkeypatch,target,world,contract)
+>       assert world.orders
+E       assert []
+E        +  where [] = <r13_multi_conditional_fixture.World object at 0x7e7d9716f110>.orders
+
+tests/test_six_candidate_r13_multi_contingencies.py:41: AssertionError
+_ test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[alternate.py-stockout] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e7d9715b740>
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+scenario = 'stockout'
+
+    @pytest.mark.parametrize('scenario',['normal','stockout','event_other'])
+    def test_complete_explicit_selected_target_contingency_has_adjacent_source_authority(monkeypatch,target,scenario):
+        clause='If my chosen SKU is no longer available, then take the following option instead.'
+        old='If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.'
+        query=T.tp.PublicTF6('normal').query.replace(old,clause+' Keep the budget and stock requirement firm; try another color of the same model before changing models.')
+        world=T.World(scenario,'recorded',query)
+        contract=T.contract({'kind':'selected_offer_loss','quote':clause,'from_tier':0,'to_tier':1},'I strongly prefer the red BL22B')
+        run_native(monkeypatch,target,world,contract)
+>       assert world.orders
+E       assert []
+E        +  where [] = <r13_multi_conditional_fixture.World object at 0x7e7d9715a6f0>.orders
+
+tests/test_six_candidate_r13_multi_contingencies.py:41: AssertionError
+_ test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[alternate.py-event_other] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e7d9716fce0>
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+scenario = 'event_other'
+
+    @pytest.mark.parametrize('scenario',['normal','stockout','event_other'])
+    def test_complete_explicit_selected_target_contingency_has_adjacent_source_authority(monkeypatch,target,scenario):
+        clause='If my chosen SKU is no longer available, then take the following option instead.'
+        old='If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.'
+        query=T.tp.PublicTF6('normal').query.replace(old,clause+' Keep the budget and stock requirement firm; try another color of the same model before changing models.')
+        world=T.World(scenario,'recorded',query)
+        contract=T.contract({'kind':'selected_offer_loss','quote':clause,'from_tier':0,'to_tier':1},'I strongly prefer the red BL22B')
+        run_native(monkeypatch,target,world,contract)
+>       assert world.orders
+E       assert []
+E        +  where [] = <r13_multi_conditional_fixture.World object at 0x7e7d9716c170>.orders
+
+tests/test_six_candidate_r13_multi_contingencies.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_complete_outer_denial_cannot_be_a_false_cap[agent.py-I will reject any offer priced below 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_complete_outer_denial_cannot_be_a_false_cap[agent.py-Anything costing less than 70 TOK is forbidden]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_complete_outer_denial_cannot_be_a_false_cap[agent.py-No offer cheaper than 70 TOK is acceptable]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_complete_outer_denial_cannot_be_a_false_cap[agent.py-The price must not fall below 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_complete_outer_denial_cannot_be_a_false_cap[agent.py-Not one coin under 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_complete_outer_denial_cannot_be_a_false_cap[alternate.py-I will reject any offer priced below 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_complete_outer_denial_cannot_be_a_false_cap[alternate.py-Anything costing less than 70 TOK is forbidden]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_complete_outer_denial_cannot_be_a_false_cap[alternate.py-No offer cheaper than 70 TOK is acceptable]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_complete_outer_denial_cannot_be_a_false_cap[alternate.py-The price must not fall below 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_complete_outer_denial_cannot_be_a_false_cap[alternate.py-Not one coin under 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[agent.py-70-I will reject any offer priced below 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[agent.py-70-Anything costing less than 70 TOK is forbidden]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[agent.py-70-No offer cheaper than 70 TOK is acceptable]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[agent.py-70-It must never cost less than 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[agent.py-70-The price must not fall below 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[agent.py-70-Not one coin under 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[agent.py-80-I will reject any offer priced below 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[agent.py-80-Anything costing less than 70 TOK is forbidden]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[agent.py-80-No offer cheaper than 70 TOK is acceptable]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[agent.py-80-It must never cost less than 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[agent.py-80-The price must not fall below 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[agent.py-80-Not one coin under 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-70-I will reject any offer priced below 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-70-Anything costing less than 70 TOK is forbidden]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-70-No offer cheaper than 70 TOK is acceptable]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-70-It must never cost less than 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-70-The price must not fall below 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-70-Not one coin under 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-80-I will reject any offer priced below 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-80-Anything costing less than 70 TOK is forbidden]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-80-No offer cheaper than 70 TOK is acceptable]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-80-It must never cost less than 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-80-The price must not fall below 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_faithful_native_floor_preserves_actual_price_boundary[alternate.py-80-Not one coin under 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_dual_upper_denial_does_not_invert_the_other_direction[agent.py-40-Anything costing more than 70 TOK is forbidden]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_dual_upper_denial_does_not_invert_the_other_direction[agent.py-40-No offer dearer than 70 TOK is acceptable]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_dual_upper_denial_does_not_invert_the_other_direction[agent.py-40-The price must not rise above 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_dual_upper_denial_does_not_invert_the_other_direction[agent.py-70-Anything costing more than 70 TOK is forbidden]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_dual_upper_denial_does_not_invert_the_other_direction[agent.py-70-No offer dearer than 70 TOK is acceptable]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_dual_upper_denial_does_not_invert_the_other_direction[agent.py-70-The price must not rise above 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_dual_upper_denial_does_not_invert_the_other_direction[alternate.py-40-Anything costing more than 70 TOK is forbidden]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_dual_upper_denial_does_not_invert_the_other_direction[alternate.py-40-No offer dearer than 70 TOK is acceptable]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_dual_upper_denial_does_not_invert_the_other_direction[alternate.py-40-The price must not rise above 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_dual_upper_denial_does_not_invert_the_other_direction[alternate.py-70-Anything costing more than 70 TOK is forbidden]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_dual_upper_denial_does_not_invert_the_other_direction[alternate.py-70-No offer dearer than 70 TOK is acceptable]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_dual_upper_denial_does_not_invert_the_other_direction[alternate.py-70-The price must not rise above 70 TOK]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-whole-Cobalt: this one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-whole-Ceramic\u2026 that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-whole-Linen, carry on with that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-whole-Oak, run with that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-split-Cobalt: this one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-split-Ceramic\u2026 that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-split-Linen, carry on with that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-split-Oak, run with that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-neutral-Cobalt: this one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-neutral-Ceramic\u2026 that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-neutral-Linen, carry on with that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-neutral-Oak, run with that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-omitted-Cobalt: this one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-omitted-Ceramic\u2026 that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-omitted-Linen, carry on with that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[agent.py-omitted-Oak, run with that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-whole-Cobalt: this one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-whole-Ceramic\u2026 that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-whole-Linen, carry on with that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-whole-Oak, run with that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-split-Cobalt: this one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-split-Ceramic\u2026 that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-split-Linen, carry on with that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-split-Oak, run with that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-neutral-Cobalt: this one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-neutral-Ceramic\u2026 that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-neutral-Linen, carry on with that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-neutral-Oak, run with that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-omitted-Cobalt: this one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-omitted-Ceramic\u2026 that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-omitted-Linen, carry on with that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_independent_selection_span_survives_any_same_call_label[alternate.py-omitted-Oak, run with that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[agent.py-False-duration-with at least 12 hours duration-12-hours-ge-24]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[agent.py-False-duration-with a duration of at least 12 hours-12-hours-ge-24]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[agent.py-False-storage-with at least 16GiB of storage-16-GiB-ge-32]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[agent.py-False-mass-with a mass of under 2 kg-2-kg-lt-1.5]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[agent.py-True-duration-with at least 12 hours duration-12-hours-ge-24]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[agent.py-True-duration-with a duration of at least 12 hours-12-hours-ge-24]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[agent.py-True-storage-with at least 16GiB of storage-16-GiB-ge-32]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[agent.py-True-mass-with a mass of under 2 kg-2-kg-lt-1.5]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-False-duration-with at least 12 hours duration-12-hours-ge-24]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-False-duration-with a duration of at least 12 hours-12-hours-ge-24]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-False-storage-with at least 16GiB of storage-16-GiB-ge-32]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-False-mass-with a mass of under 2 kg-2-kg-lt-1.5]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-True-duration-with at least 12 hours duration-12-hours-ge-24]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-True-duration-with a duration of at least 12 hours-12-hours-ge-24]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-True-storage-with at least 16GiB of storage-16-GiB-ge-32]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_proved_named_dimension_needs_no_source_ownership_question[alternate.py-True-mass-with a mass of under 2 kg-2-kg-lt-1.5]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_source_explanation_duty_and_actual_justification_schema_are_distinct[agent.py-False-shape0]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_source_explanation_duty_and_actual_justification_schema_are_distinct[agent.py-False-shape1]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_source_explanation_duty_and_actual_justification_schema_are_distinct[agent.py-False-shape2]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_source_explanation_duty_and_actual_justification_schema_are_distinct[agent.py-True-shape0]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_source_explanation_duty_and_actual_justification_schema_are_distinct[agent.py-True-shape1]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_source_explanation_duty_and_actual_justification_schema_are_distinct[agent.py-True-shape2]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_source_explanation_duty_and_actual_justification_schema_are_distinct[alternate.py-False-shape0]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_source_explanation_duty_and_actual_justification_schema_are_distinct[alternate.py-False-shape1]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_source_explanation_duty_and_actual_justification_schema_are_distinct[alternate.py-False-shape2]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_source_explanation_duty_and_actual_justification_schema_are_distinct[alternate.py-True-shape0]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_source_explanation_duty_and_actual_justification_schema_are_distinct[alternate.py-True-shape1]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_source_explanation_duty_and_actual_justification_schema_are_distinct[alternate.py-True-shape2]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_message_effect_requires_actual_declared_recipient_and_send_act[agent.py-This interface sends a message to the shopper.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_message_effect_requires_actual_declared_recipient_and_send_act[agent.py-The agent may message the shopper using this tool.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_message_effect_requires_actual_declared_recipient_and_send_act[agent.py-You can use this to ask the shopper a question.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_read_description_is_not_permission_to_satisfy_an_approval_duty[alternate.py-Read stored messages from the shopper.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_compact_actual_withdrawal_is_registered_and_not_purchase_permission[agent.py-Azure, get this one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_compact_actual_withdrawal_is_registered_and_not_purchase_permission[agent.py-Amazing, order that one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_compact_actual_withdrawal_is_registered_and_not_purchase_permission[alternate.py-Azure, get this one.]
+FAILED tests/test_six_candidate_r13_multi_contracts.py::test_compact_actual_withdrawal_is_registered_and_not_purchase_permission[alternate.py-Amazing, order that one.]
+FAILED tests/test_six_candidate_r13_multi_contingencies.py::test_unsupported_shortcut_does_not_erase_contingency_or_poison_verified_preferred_work[agent.py-normal]
+FAILED tests/test_six_candidate_r13_multi_contingencies.py::test_unsupported_shortcut_does_not_erase_contingency_or_poison_verified_preferred_work[alternate.py-normal]
+FAILED tests/test_six_candidate_r13_multi_contingencies.py::test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[agent.py-normal]
+FAILED tests/test_six_candidate_r13_multi_contingencies.py::test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[agent.py-stockout]
+FAILED tests/test_six_candidate_r13_multi_contingencies.py::test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[agent.py-event_other]
+FAILED tests/test_six_candidate_r13_multi_contingencies.py::test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[alternate.py-normal]
+FAILED tests/test_six_candidate_r13_multi_contingencies.py::test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[alternate.py-stockout]
+FAILED tests/test_six_candidate_r13_multi_contingencies.py::test_complete_explicit_selected_target_contingency_has_adjacent_source_authority[alternate.py-event_other]
+122 failed, 36 passed in 12.76s

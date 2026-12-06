@@ -1,0 +1,11 @@
+{
+  "starting_commit": "3f9d8a3c4e6be17ba72be983693a7e9d01fe3b66",
+  "transforms": [
+    {
+      "path": "tests/test_mixed_alternate_contracts.py",
+      "old": "assert alternate.IMPLEMENTATION_ID=='mixed_adaptive.transaction_workflow.v14'",
+      "new": "assert alternate.IMPLEMENTATION_ID=='mixed_adaptive.transaction_workflow.v15'",
+      "reason": "Advance the current candidate identity without changing behavioral expectations."
+    }
+  ]
+}

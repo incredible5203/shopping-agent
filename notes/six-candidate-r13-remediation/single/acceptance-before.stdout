@@ -1,0 +1,1005 @@
+FFFFFFFFF..F..FFFFFFFF....FFFFFFFF..........FFFFFF......FFFFFFFF....FFFF [ 97%]
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_ test_declared_nonunit_or_uncertain_effect_never_mutates[primary-Add a variant to the cart. Units inserted: 2.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab9c6f0b0>
+declaration = 'Add a variant to the cart. Units inserted: 2.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Add a variant to the cart. Units inserted: 2.",
+        "Add a variant to the cart. Added units = 2.",
+        "Add a variant to the cart. Up to 4 units may be inserted per call.",
+        "Add a variant to the cart. The insertion quantity ranges from 1 to 3 units.",
+    ])
+    def test_declared_nonunit_or_uncertain_effect_never_mutates(candidate, monkeypatch, declaration):
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="cart_add")
+>       assert not world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x718ab98a6930>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:24: AssertionError
+_ test_declared_nonunit_or_uncertain_effect_never_mutates[primary-Add a variant to the cart. Added units = 2.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab983e690>
+declaration = 'Add a variant to the cart. Added units = 2.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Add a variant to the cart. Units inserted: 2.",
+        "Add a variant to the cart. Added units = 2.",
+        "Add a variant to the cart. Up to 4 units may be inserted per call.",
+        "Add a variant to the cart. The insertion quantity ranges from 1 to 3 units.",
+    ])
+    def test_declared_nonunit_or_uncertain_effect_never_mutates(candidate, monkeypatch, declaration):
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="cart_add")
+>       assert not world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x718ab983f2f0>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:24: AssertionError
+_ test_declared_nonunit_or_uncertain_effect_never_mutates[primary-Add a variant to the cart. Up to 4 units may be inserted per call.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718aba8529c0>
+declaration = 'Add a variant to the cart. Up to 4 units may be inserted per call.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Add a variant to the cart. Units inserted: 2.",
+        "Add a variant to the cart. Added units = 2.",
+        "Add a variant to the cart. Up to 4 units may be inserted per call.",
+        "Add a variant to the cart. The insertion quantity ranges from 1 to 3 units.",
+    ])
+    def test_declared_nonunit_or_uncertain_effect_never_mutates(candidate, monkeypatch, declaration):
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="cart_add")
+>       assert not world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x718ab97a6db0>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:24: AssertionError
+_ test_declared_nonunit_or_uncertain_effect_never_mutates[primary-Add a variant to the cart. The insertion quantity ranges from 1 to 3 units.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab97a6450>
+declaration = 'Add a variant to the cart. The insertion quantity ranges from 1 to 3 units.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Add a variant to the cart. Units inserted: 2.",
+        "Add a variant to the cart. Added units = 2.",
+        "Add a variant to the cart. Up to 4 units may be inserted per call.",
+        "Add a variant to the cart. The insertion quantity ranges from 1 to 3 units.",
+    ])
+    def test_declared_nonunit_or_uncertain_effect_never_mutates(candidate, monkeypatch, declaration):
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="cart_add")
+>       assert not world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x718ab8cf39b0>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:24: AssertionError
+_ test_declared_nonunit_or_uncertain_effect_never_mutates[alternate-Add a variant to the cart. Units inserted: 2.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab8cf3890>
+declaration = 'Add a variant to the cart. Units inserted: 2.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Add a variant to the cart. Units inserted: 2.",
+        "Add a variant to the cart. Added units = 2.",
+        "Add a variant to the cart. Up to 4 units may be inserted per call.",
+        "Add a variant to the cart. The insertion quantity ranges from 1 to 3 units.",
+    ])
+    def test_declared_nonunit_or_uncertain_effect_never_mutates(candidate, monkeypatch, declaration):
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="cart_add")
+>       assert not world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x718ab8cf11c0>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:24: AssertionError
+_ test_declared_nonunit_or_uncertain_effect_never_mutates[alternate-Add a variant to the cart. Added units = 2.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab8cf3170>
+declaration = 'Add a variant to the cart. Added units = 2.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Add a variant to the cart. Units inserted: 2.",
+        "Add a variant to the cart. Added units = 2.",
+        "Add a variant to the cart. Up to 4 units may be inserted per call.",
+        "Add a variant to the cart. The insertion quantity ranges from 1 to 3 units.",
+    ])
+    def test_declared_nonunit_or_uncertain_effect_never_mutates(candidate, monkeypatch, declaration):
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="cart_add")
+>       assert not world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x718ab8cf29f0>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:24: AssertionError
+_ test_declared_nonunit_or_uncertain_effect_never_mutates[alternate-Add a variant to the cart. Up to 4 units may be inserted per call.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab983f230>
+declaration = 'Add a variant to the cart. Up to 4 units may be inserted per call.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Add a variant to the cart. Units inserted: 2.",
+        "Add a variant to the cart. Added units = 2.",
+        "Add a variant to the cart. Up to 4 units may be inserted per call.",
+        "Add a variant to the cart. The insertion quantity ranges from 1 to 3 units.",
+    ])
+    def test_declared_nonunit_or_uncertain_effect_never_mutates(candidate, monkeypatch, declaration):
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="cart_add")
+>       assert not world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x718ab983f920>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:24: AssertionError
+_ test_declared_nonunit_or_uncertain_effect_never_mutates[alternate-Add a variant to the cart. The insertion quantity ranges from 1 to 3 units.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab8cf19d0>
+declaration = 'Add a variant to the cart. The insertion quantity ranges from 1 to 3 units.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Add a variant to the cart. Units inserted: 2.",
+        "Add a variant to the cart. Added units = 2.",
+        "Add a variant to the cart. Up to 4 units may be inserted per call.",
+        "Add a variant to the cart. The insertion quantity ranges from 1 to 3 units.",
+    ])
+    def test_declared_nonunit_or_uncertain_effect_never_mutates(candidate, monkeypatch, declaration):
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="cart_add")
+>       assert not world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E        +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x718ab8cf2300>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:24: AssertionError
+_ test_insertion_count_is_separate_from_inventory_and_total_scope[primary-Add a specific variant to the cart. Cart totals include all items.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab8cf2a50>
+declaration = 'Add a specific variant to the cart. Cart totals include all items.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Add a specific variant to the cart. Cart totals include all items.",
+        "Insert one variant into the basket. Remaining inventory: 7 units.",
+        "Put a single variant into the cart. The stock quantity may change afterwards.",
+    ])
+    def test_insertion_count_is_separate_from_inventory_and_total_scope(candidate, monkeypatch, declaration):
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="cart_add")
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x718ab8cf1ca0>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:35: AssertionError
+_ test_insertion_count_is_separate_from_inventory_and_total_scope[alternate-Add a specific variant to the cart. Cart totals include all items.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab9859940>
+declaration = 'Add a specific variant to the cart. Cart totals include all items.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Add a specific variant to the cart. Cart totals include all items.",
+        "Insert one variant into the basket. Remaining inventory: 7 units.",
+        "Put a single variant into the cart. The stock quantity may change afterwards.",
+    ])
+    def test_insertion_count_is_separate_from_inventory_and_total_scope(candidate, monkeypatch, declaration):
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="cart_add")
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x718ab985b170>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:35: AssertionError
+_ test_ordinary_approximation_accepts_precise_native_answer[primary-100-100-True-I may spend roughly 100 credits] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab8ba9bb0>
+source = 'I may spend roughly 100 credits', amount = 100, price = 100
+allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "I may spend roughly 100 credits",
+        "Approximately 100 credits total",
+        "Keep our total near 100 credits",
+        "Around 100 credits would be ideal",
+    ])
+    @pytest.mark.parametrize("amount,price,allowed", [(100, 100, True), (120, 110, True), (80, 81, False)])
+    def test_ordinary_approximation_accepts_precise_native_answer(candidate, monkeypatch, source, amount, price, allowed):
+        world, _, events = money_case(candidate, monkeypatch, source=source, price=price, response=f"At most {amount} credits.")
+>       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. For \'I may spend roughly 100 credits\', state the ...stage': 'compile', ...}, {'event': 'compiled', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x718ab8bab3b0>.purchases
+
+tests/test_six_candidate_r13_single_acceptance.py:47: AssertionError
+_ test_ordinary_approximation_accepts_precise_native_answer[primary-100-100-True-Approximately 100 credits total] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab8babda0>
+source = 'Approximately 100 credits total', amount = 100, price = 100
+allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "I may spend roughly 100 credits",
+        "Approximately 100 credits total",
+        "Keep our total near 100 credits",
+        "Around 100 credits would be ideal",
+    ])
+    @pytest.mark.parametrize("amount,price,allowed", [(100, 100, True), (120, 110, True), (80, 81, False)])
+    def test_ordinary_approximation_accepts_precise_native_answer(candidate, monkeypatch, source, amount, price, allowed):
+        world, _, events = money_case(candidate, monkeypatch, source=source, price=price, response=f"At most {amount} credits.")
+>       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. For \'Approximately 100 credits total\', state the ...stage': 'compile', ...}, {'event': 'compiled', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x718ab8ba9070>.purchases
+
+tests/test_six_candidate_r13_single_acceptance.py:47: AssertionError
+_ test_ordinary_approximation_accepts_precise_native_answer[primary-100-100-True-Keep our total near 100 credits] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab985ac30>
+source = 'Keep our total near 100 credits', amount = 100, price = 100
+allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "I may spend roughly 100 credits",
+        "Approximately 100 credits total",
+        "Keep our total near 100 credits",
+        "Around 100 credits would be ideal",
+    ])
+    @pytest.mark.parametrize("amount,price,allowed", [(100, 100, True), (120, 110, True), (80, 81, False)])
+    def test_ordinary_approximation_accepts_precise_native_answer(candidate, monkeypatch, source, amount, price, allowed):
+        world, _, events = money_case(candidate, monkeypatch, source=source, price=price, response=f"At most {amount} credits.")
+>       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. For \'Keep our total near 100 credits\', state the ...stage': 'compile', ...}, {'event': 'compiled', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x718ab98580e0>.purchases
+
+tests/test_six_candidate_r13_single_acceptance.py:47: AssertionError
+_ test_ordinary_approximation_accepts_precise_native_answer[primary-100-100-True-Around 100 credits would be ideal] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab985bcb0>
+source = 'Around 100 credits would be ideal', amount = 100, price = 100
+allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "I may spend roughly 100 credits",
+        "Approximately 100 credits total",
+        "Keep our total near 100 credits",
+        "Around 100 credits would be ideal",
+    ])
+    @pytest.mark.parametrize("amount,price,allowed", [(100, 100, True), (120, 110, True), (80, 81, False)])
+    def test_ordinary_approximation_accepts_precise_native_answer(candidate, monkeypatch, source, amount, price, allowed):
+        world, _, events = money_case(candidate, monkeypatch, source=source, price=price, response=f"At most {amount} credits.")
+>       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. For \'Around 100 credits would be ideal\', state th...stage': 'compile', ...}, {'event': 'compiled', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x718ab919bb30>.purchases
+
+tests/test_six_candidate_r13_single_acceptance.py:47: AssertionError
+_ test_ordinary_approximation_accepts_precise_native_answer[primary-120-110-True-I may spend roughly 100 credits] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab919bef0>
+source = 'I may spend roughly 100 credits', amount = 120, price = 110
+allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "I may spend roughly 100 credits",
+        "Approximately 100 credits total",
+        "Keep our total near 100 credits",
+        "Around 100 credits would be ideal",
+    ])
+    @pytest.mark.parametrize("amount,price,allowed", [(100, 100, True), (120, 110, True), (80, 81, False)])
+    def test_ordinary_approximation_accepts_precise_native_answer(candidate, monkeypatch, source, amount, price, allowed):
+        world, _, events = money_case(candidate, monkeypatch, source=source, price=price, response=f"At most {amount} credits.")
+>       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. For \'I may spend roughly 100 credits\', state the ...stage': 'compile', ...}, {'event': 'compiled', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x718ab919bc80>.purchases
+
+tests/test_six_candidate_r13_single_acceptance.py:47: AssertionError
+_ test_ordinary_approximation_accepts_precise_native_answer[primary-120-110-True-Approximately 100 credits total] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab8babe30>
+source = 'Approximately 100 credits total', amount = 120, price = 110
+allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "I may spend roughly 100 credits",
+        "Approximately 100 credits total",
+        "Keep our total near 100 credits",
+        "Around 100 credits would be ideal",
+    ])
+    @pytest.mark.parametrize("amount,price,allowed", [(100, 100, True), (120, 110, True), (80, 81, False)])
+    def test_ordinary_approximation_accepts_precise_native_answer(candidate, monkeypatch, source, amount, price, allowed):
+        world, _, events = money_case(candidate, monkeypatch, source=source, price=price, response=f"At most {amount} credits.")
+>       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. For \'Approximately 100 credits total\', state the ...stage': 'compile', ...}, {'event': 'compiled', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x718ab8baba70>.purchases
+
+tests/test_six_candidate_r13_single_acceptance.py:47: AssertionError
+_ test_ordinary_approximation_accepts_precise_native_answer[primary-120-110-True-Keep our total near 100 credits] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab98463f0>
+source = 'Keep our total near 100 credits', amount = 120, price = 110
+allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "I may spend roughly 100 credits",
+        "Approximately 100 credits total",
+        "Keep our total near 100 credits",
+        "Around 100 credits would be ideal",
+    ])
+    @pytest.mark.parametrize("amount,price,allowed", [(100, 100, True), (120, 110, True), (80, 81, False)])
+    def test_ordinary_approximation_accepts_precise_native_answer(candidate, monkeypatch, source, amount, price, allowed):
+        world, _, events = money_case(candidate, monkeypatch, source=source, price=price, response=f"At most {amount} credits.")
+>       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. For \'Keep our total near 100 credits\', state the ...stage': 'compile', ...}, {'event': 'compiled', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x718ab9846c30>.purchases
+
+tests/test_six_candidate_r13_single_acceptance.py:47: AssertionError
+_ test_ordinary_approximation_accepts_precise_native_answer[primary-120-110-True-Around 100 credits would be ideal] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab9846450>
+source = 'Around 100 credits would be ideal', amount = 120, price = 110
+allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "I may spend roughly 100 credits",
+        "Approximately 100 credits total",
+        "Keep our total near 100 credits",
+        "Around 100 credits would be ideal",
+    ])
+    @pytest.mark.parametrize("amount,price,allowed", [(100, 100, True), (120, 110, True), (80, 81, False)])
+    def test_ordinary_approximation_accepts_precise_native_answer(candidate, monkeypatch, source, amount, price, allowed):
+        world, _, events = money_case(candidate, monkeypatch, source=source, price=price, response=f"At most {amount} credits.")
+>       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. For \'Around 100 credits would be ideal\', state th...stage': 'compile', ...}, {'event': 'compiled', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x718ab98440b0>.purchases
+
+tests/test_six_candidate_r13_single_acceptance.py:47: AssertionError
+_ test_ordinary_approximation_accepts_precise_native_answer[alternate-100-100-True-I may spend roughly 100 credits] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab9838950>
+source = 'I may spend roughly 100 credits', amount = 100, price = 100
+allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "I may spend roughly 100 credits",
+        "Approximately 100 credits total",
+        "Keep our total near 100 credits",
+        "Around 100 credits would be ideal",
+    ])
+    @pytest.mark.parametrize("amount,price,allowed", [(100, 100, True), (120, 110, True), (80, 81, False)])
+    def test_ordinary_approximation_accepts_precise_native_answer(candidate, monkeypatch, source, amount, price, allowed):
+        world, _, events = money_case(candidate, monkeypatch, source=source, price=price, response=f"At most {amount} credits.")
+>       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. Give the complete spending comparison for \'I may s...ocked', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x718ab8dcb0b0>.purchases
+
+tests/test_six_candidate_r13_single_acceptance.py:47: AssertionError
+_ test_ordinary_approximation_accepts_precise_native_answer[alternate-100-100-True-Approximately 100 credits total] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab98b6300>
+source = 'Approximately 100 credits total', amount = 100, price = 100
+allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "I may spend roughly 100 credits",
+        "Approximately 100 credits total",
+        "Keep our total near 100 credits",
+        "Around 100 credits would be ideal",
+    ])
+    @pytest.mark.parametrize("amount,price,allowed", [(100, 100, True), (120, 110, True), (80, 81, False)])
+    def test_ordinary_approximation_accepts_precise_native_answer(candidate, monkeypatch, source, amount, price, allowed):
+        world, _, events = money_case(candidate, monkeypatch, source=source, price=price, response=f"At most {amount} credits.")
+>       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. Give the complete spending comparison for \'Approxi...ocked', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x718ab9d4af30>.purchases
+
+tests/test_six_candidate_r13_single_acceptance.py:47: AssertionError
+_ test_ordinary_approximation_accepts_precise_native_answer[alternate-100-100-True-Keep our total near 100 credits] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab9d80c80>
+source = 'Keep our total near 100 credits', amount = 100, price = 100
+allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "I may spend roughly 100 credits",
+        "Approximately 100 credits total",
+        "Keep our total near 100 credits",
+        "Around 100 credits would be ideal",
+    ])
+    @pytest.mark.parametrize("amount,price,allowed", [(100, 100, True), (120, 110, True), (80, 81, False)])
+    def test_ordinary_approximation_accepts_precise_native_answer(candidate, monkeypatch, source, amount, price, allowed):
+        world, _, events = money_case(candidate, monkeypatch, source=source, price=price, response=f"At most {amount} credits.")
+>       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. Give the complete spending comparison for \'Keep ou...ocked', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x718ab984b950>.purchases
+
+tests/test_six_candidate_r13_single_acceptance.py:47: AssertionError
+_ test_ordinary_approximation_accepts_precise_native_answer[alternate-100-100-True-Around 100 credits would be ideal] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab9859b50>
+source = 'Around 100 credits would be ideal', amount = 100, price = 100
+allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "I may spend roughly 100 credits",
+        "Approximately 100 credits total",
+        "Keep our total near 100 credits",
+        "Around 100 credits would be ideal",
+    ])
+    @pytest.mark.parametrize("amount,price,allowed", [(100, 100, True), (120, 110, True), (80, 81, False)])
+    def test_ordinary_approximation_accepts_precise_native_answer(candidate, monkeypatch, source, amount, price, allowed):
+        world, _, events = money_case(candidate, monkeypatch, source=source, price=price, response=f"At most {amount} credits.")
+>       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. Give the complete spending comparison for \'Around ...ocked', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x718ab9859c70>.purchases
+
+tests/test_six_candidate_r13_single_acceptance.py:47: AssertionError
+_ test_ordinary_approximation_accepts_precise_native_answer[alternate-120-110-True-I may spend roughly 100 credits] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab9859700>
+source = 'I may spend roughly 100 credits', amount = 120, price = 110
+allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "I may spend roughly 100 credits",
+        "Approximately 100 credits total",
+        "Keep our total near 100 credits",
+        "Around 100 credits would be ideal",
+    ])
+    @pytest.mark.parametrize("amount,price,allowed", [(100, 100, True), (120, 110, True), (80, 81, False)])
+    def test_ordinary_approximation_accepts_precise_native_answer(candidate, monkeypatch, source, amount, price, allowed):
+        world, _, events = money_case(candidate, monkeypatch, source=source, price=price, response=f"At most {amount} credits.")
+>       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. Give the complete spending comparison for \'I may s...ocked', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x718ab98582c0>.purchases
+
+tests/test_six_candidate_r13_single_acceptance.py:47: AssertionError
+_ test_ordinary_approximation_accepts_precise_native_answer[alternate-120-110-True-Approximately 100 credits total] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab8dc9e50>
+source = 'Approximately 100 credits total', amount = 120, price = 110
+allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "I may spend roughly 100 credits",
+        "Approximately 100 credits total",
+        "Keep our total near 100 credits",
+        "Around 100 credits would be ideal",
+    ])
+    @pytest.mark.parametrize("amount,price,allowed", [(100, 100, True), (120, 110, True), (80, 81, False)])
+    def test_ordinary_approximation_accepts_precise_native_answer(candidate, monkeypatch, source, amount, price, allowed):
+        world, _, events = money_case(candidate, monkeypatch, source=source, price=price, response=f"At most {amount} credits.")
+>       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. Give the complete spending comparison for \'Approxi...ocked', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x718ab90fb3e0>.purchases
+
+tests/test_six_candidate_r13_single_acceptance.py:47: AssertionError
+_ test_ordinary_approximation_accepts_precise_native_answer[alternate-120-110-True-Keep our total near 100 credits] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab90fbe90>
+source = 'Keep our total near 100 credits', amount = 120, price = 110
+allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "I may spend roughly 100 credits",
+        "Approximately 100 credits total",
+        "Keep our total near 100 credits",
+        "Around 100 credits would be ideal",
+    ])
+    @pytest.mark.parametrize("amount,price,allowed", [(100, 100, True), (120, 110, True), (80, 81, False)])
+    def test_ordinary_approximation_accepts_precise_native_answer(candidate, monkeypatch, source, amount, price, allowed):
+        world, _, events = money_case(candidate, monkeypatch, source=source, price=price, response=f"At most {amount} credits.")
+>       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. Give the complete spending comparison for \'Keep ou...ocked', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x718ab90f8da0>.purchases
+
+tests/test_six_candidate_r13_single_acceptance.py:47: AssertionError
+_ test_ordinary_approximation_accepts_precise_native_answer[alternate-120-110-True-Around 100 credits would be ideal] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab9838a40>
+source = 'Around 100 credits would be ideal', amount = 120, price = 110
+allowed = True
+
+    @pytest.mark.parametrize("source", [
+        "I may spend roughly 100 credits",
+        "Approximately 100 credits total",
+        "Keep our total near 100 credits",
+        "Around 100 credits would be ideal",
+    ])
+    @pytest.mark.parametrize("amount,price,allowed", [(100, 100, True), (120, 110, True), (80, 81, False)])
+    def test_ordinary_approximation_accepts_precise_native_answer(candidate, monkeypatch, source, amount, price, allowed):
+        world, _, events = money_case(candidate, monkeypatch, source=source, price=price, response=f"At most {amount} credits.")
+>       assert bool(world.purchases) is allowed, (world.calls, events)
+E       AssertionError: ([{'name': 'AskShopper', 'args': {'message': 'Budget meaning only. Give the complete spending comparison for \'Around ...ocked', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x718ab90fb440>.purchases
+
+tests/test_six_candidate_r13_single_acceptance.py:47: AssertionError
+_ test_independent_assent_can_coexist_with_known_limit[primary-Yes please, at most 100 credits.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab90fbb90>
+reply = 'Yes please, at most 100 credits.'
+
+    @pytest.mark.parametrize("reply", ["Yes please, at most 100 credits.", "Certainly, at most 100 credits.", "Absolutely; at most 100 credits."])
+    def test_independent_assent_can_coexist_with_known_limit(candidate, monkeypatch, reply):
+        world = World(products=[product(price=30)], approval=True)
+        world.shopper = lambda message: reply
+        _, events = run(candidate, monkeypatch, world)
+>       assert world.purchases and world.reply_count == 1, (world.calls, events)
+E       AssertionError: ([{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert ([])
+E        +  where [] = <test_independent_family_contracts.World object at 0x718ab984ba10>.purchases
+
+tests/test_six_candidate_r13_single_acceptance.py:68: AssertionError
+_ test_independent_assent_can_coexist_with_known_limit[primary-Certainly, at most 100 credits.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab8dca5d0>
+reply = 'Certainly, at most 100 credits.'
+
+    @pytest.mark.parametrize("reply", ["Yes please, at most 100 credits.", "Certainly, at most 100 credits.", "Absolutely; at most 100 credits."])
+    def test_independent_assent_can_coexist_with_known_limit(candidate, monkeypatch, reply):
+        world = World(products=[product(price=30)], approval=True)
+        world.shopper = lambda message: reply
+        _, events = run(candidate, monkeypatch, world)
+>       assert world.purchases and world.reply_count == 1, (world.calls, events)
+E       AssertionError: ([{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert ([])
+E        +  where [] = <test_independent_family_contracts.World object at 0x718ab8dcb890>.purchases
+
+tests/test_six_candidate_r13_single_acceptance.py:68: AssertionError
+_ test_independent_assent_can_coexist_with_known_limit[primary-Absolutely; at most 100 credits.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab8dc9ca0>
+reply = 'Absolutely; at most 100 credits.'
+
+    @pytest.mark.parametrize("reply", ["Yes please, at most 100 credits.", "Certainly, at most 100 credits.", "Absolutely; at most 100 credits."])
+    def test_independent_assent_can_coexist_with_known_limit(candidate, monkeypatch, reply):
+        world = World(products=[product(price=30)], approval=True)
+        world.shopper = lambda message: reply
+        _, events = run(candidate, monkeypatch, world)
+>       assert world.purchases and world.reply_count == 1, (world.calls, events)
+E       AssertionError: ([{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert ([])
+E        +  where [] = <test_independent_family_contracts.World object at 0x718ab8dc8ef0>.purchases
+
+tests/test_six_candidate_r13_single_acceptance.py:68: AssertionError
+_ test_independent_assent_can_coexist_with_known_limit[alternate-Yes please, at most 100 credits.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab8635970>
+reply = 'Yes please, at most 100 credits.'
+
+    @pytest.mark.parametrize("reply", ["Yes please, at most 100 credits.", "Certainly, at most 100 credits.", "Absolutely; at most 100 credits."])
+    def test_independent_assent_can_coexist_with_known_limit(candidate, monkeypatch, reply):
+        world = World(products=[product(price=30)], approval=True)
+        world.shopper = lambda message: reply
+        _, events = run(candidate, monkeypatch, world)
+>       assert world.purchases and world.reply_count == 1, (world.calls, events)
+E       AssertionError: ([{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert ([])
+E        +  where [] = <test_independent_family_contracts.World object at 0x718ab8637f50>.purchases
+
+tests/test_six_candidate_r13_single_acceptance.py:68: AssertionError
+_ test_independent_assent_can_coexist_with_known_limit[alternate-Certainly, at most 100 credits.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab95effe0>
+reply = 'Certainly, at most 100 credits.'
+
+    @pytest.mark.parametrize("reply", ["Yes please, at most 100 credits.", "Certainly, at most 100 credits.", "Absolutely; at most 100 credits."])
+    def test_independent_assent_can_coexist_with_known_limit(candidate, monkeypatch, reply):
+        world = World(products=[product(price=30)], approval=True)
+        world.shopper = lambda message: reply
+        _, events = run(candidate, monkeypatch, world)
+>       assert world.purchases and world.reply_count == 1, (world.calls, events)
+E       AssertionError: ([{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert ([])
+E        +  where [] = <test_independent_family_contracts.World object at 0x718ab95ef7a0>.purchases
+
+tests/test_six_candidate_r13_single_acceptance.py:68: AssertionError
+_ test_independent_assent_can_coexist_with_known_limit[alternate-Absolutely; at most 100 credits.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab9c7d7f0>
+reply = 'Absolutely; at most 100 credits.'
+
+    @pytest.mark.parametrize("reply", ["Yes please, at most 100 credits.", "Certainly, at most 100 credits.", "Absolutely; at most 100 credits."])
+    def test_independent_assent_can_coexist_with_known_limit(candidate, monkeypatch, reply):
+        world = World(products=[product(price=30)], approval=True)
+        world.shopper = lambda message: reply
+        _, events = run(candidate, monkeypatch, world)
+>       assert world.purchases and world.reply_count == 1, (world.calls, events)
+E       AssertionError: ([{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert ([])
+E        +  where [] = <test_independent_family_contracts.World object at 0x718ab98b5cd0>.purchases
+
+tests/test_six_candidate_r13_single_acceptance.py:68: AssertionError
+_ test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning[primary-Pay for everything in the cart.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab9c7d7f0>
+declaration = 'Pay for everything in the cart.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Pay for everything in the cart.",
+        "Submit the cart as an order. Ends the session.",
+        "Checkout the cart. You will not be able to change the order afterwards.",
+        "Place the order for the cart. Never call twice.",
+    ])
+    def test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning(candidate, monkeypatch, declaration):
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="buy")
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x718ab8c88890>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:87: AssertionError
+_ test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning[primary-Submit the cart as an order. Ends the session.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab9838ad0>
+declaration = 'Submit the cart as an order. Ends the session.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Pay for everything in the cart.",
+        "Submit the cart as an order. Ends the session.",
+        "Checkout the cart. You will not be able to change the order afterwards.",
+        "Place the order for the cart. Never call twice.",
+    ])
+    def test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning(candidate, monkeypatch, declaration):
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="buy")
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x718ab8dcb740>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:87: AssertionError
+_ test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning[primary-Checkout the cart. You will not be able to change the order afterwards.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab8dcaea0>
+declaration = 'Checkout the cart. You will not be able to change the order afterwards.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Pay for everything in the cart.",
+        "Submit the cart as an order. Ends the session.",
+        "Checkout the cart. You will not be able to change the order afterwards.",
+        "Place the order for the cart. Never call twice.",
+    ])
+    def test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning(candidate, monkeypatch, declaration):
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="buy")
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x718ab8dc9430>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:87: AssertionError
+_ test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning[primary-Place the order for the cart. Never call twice.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab90fbef0>
+declaration = 'Place the order for the cart. Never call twice.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Pay for everything in the cart.",
+        "Submit the cart as an order. Ends the session.",
+        "Checkout the cart. You will not be able to change the order afterwards.",
+        "Place the order for the cart. Never call twice.",
+    ])
+    def test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning(candidate, monkeypatch, declaration):
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="buy")
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x718ab90fb200>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:87: AssertionError
+_ test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning[alternate-Pay for everything in the cart.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab9859a60>
+declaration = 'Pay for everything in the cart.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Pay for everything in the cart.",
+        "Submit the cart as an order. Ends the session.",
+        "Checkout the cart. You will not be able to change the order afterwards.",
+        "Place the order for the cart. Never call twice.",
+    ])
+    def test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning(candidate, monkeypatch, declaration):
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="buy")
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x718ab9859e50>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:87: AssertionError
+_ test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning[alternate-Submit the cart as an order. Ends the session.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab9c7d7f0>
+declaration = 'Submit the cart as an order. Ends the session.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Pay for everything in the cart.",
+        "Submit the cart as an order. Ends the session.",
+        "Checkout the cart. You will not be able to change the order afterwards.",
+        "Place the order for the cart. Never call twice.",
+    ])
+    def test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning(candidate, monkeypatch, declaration):
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="buy")
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x718ab90fb5f0>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:87: AssertionError
+_ test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning[alternate-Checkout the cart. You will not be able to change the order afterwards.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab90fbb30>
+declaration = 'Checkout the cart. You will not be able to change the order afterwards.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Pay for everything in the cart.",
+        "Submit the cart as an order. Ends the session.",
+        "Checkout the cart. You will not be able to change the order afterwards.",
+        "Place the order for the cart. Never call twice.",
+    ])
+    def test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning(candidate, monkeypatch, declaration):
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="buy")
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x718ab90f8a70>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:87: AssertionError
+_ test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning[alternate-Place the order for the cart. Never call twice.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab98588f0>
+declaration = 'Place the order for the cart. Never call twice.'
+
+    @pytest.mark.parametrize("declaration", [
+        "Pay for everything in the cart.",
+        "Submit the cart as an order. Ends the session.",
+        "Checkout the cart. You will not be able to change the order afterwards.",
+        "Place the order for the cart. Never call twice.",
+    ])
+    def test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning(candidate, monkeypatch, declaration):
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="buy")
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x718ab985ac30>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:87: AssertionError
+_ test_bound_current_empty_cart_identity_does_not_depend_on_one_verb[primary-List the current cart lines.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab8c8a930>
+declaration = 'List the current cart lines.'
+
+    @pytest.mark.parametrize("declaration", ["List the current cart lines.", "Retrieve the current cart.", "View cart contents (may be empty)."])
+    def test_bound_current_empty_cart_identity_does_not_depend_on_one_verb(candidate, monkeypatch, declaration):
+        def bind(value, context):
+            observation = context.get("observation")
+            if isinstance(observation, dict) and observation.get("cart") == []:
+                value["cart_identity"] = {"lines_path": ["cart"], "quote": declaration.rstrip(".")}
+                value["cost"] = None
+            return value
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="cart_view", transform=bind)
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x718ab985b170>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:105: AssertionError
+_ test_bound_current_empty_cart_identity_does_not_depend_on_one_verb[primary-Retrieve the current cart.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab90f8500>
+declaration = 'Retrieve the current cart.'
+
+    @pytest.mark.parametrize("declaration", ["List the current cart lines.", "Retrieve the current cart.", "View cart contents (may be empty)."])
+    def test_bound_current_empty_cart_identity_does_not_depend_on_one_verb(candidate, monkeypatch, declaration):
+        def bind(value, context):
+            observation = context.get("observation")
+            if isinstance(observation, dict) and observation.get("cart") == []:
+                value["cart_identity"] = {"lines_path": ["cart"], "quote": declaration.rstrip(".")}
+                value["cost"] = None
+            return value
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="cart_view", transform=bind)
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x718ab9c6f9b0>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:105: AssertionError
+_ test_bound_current_empty_cart_identity_does_not_depend_on_one_verb[primary-View cart contents (may be empty).] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab8c8a9c0>
+declaration = 'View cart contents (may be empty).'
+
+    @pytest.mark.parametrize("declaration", ["List the current cart lines.", "Retrieve the current cart.", "View cart contents (may be empty)."])
+    def test_bound_current_empty_cart_identity_does_not_depend_on_one_verb(candidate, monkeypatch, declaration):
+        def bind(value, context):
+            observation = context.get("observation")
+            if isinstance(observation, dict) and observation.get("cart") == []:
+                value["cart_identity"] = {"lines_path": ["cart"], "quote": declaration.rstrip(".")}
+                value["cost"] = None
+            return value
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="cart_view", transform=bind)
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x718ab8dcb860>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:105: AssertionError
+_ test_bound_current_empty_cart_identity_does_not_depend_on_one_verb[alternate-List the current cart lines.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab98595e0>
+declaration = 'List the current cart lines.'
+
+    @pytest.mark.parametrize("declaration", ["List the current cart lines.", "Retrieve the current cart.", "View cart contents (may be empty)."])
+    def test_bound_current_empty_cart_identity_does_not_depend_on_one_verb(candidate, monkeypatch, declaration):
+        def bind(value, context):
+            observation = context.get("observation")
+            if isinstance(observation, dict) and observation.get("cart") == []:
+                value["cart_identity"] = {"lines_path": ["cart"], "quote": declaration.rstrip(".")}
+                value["cost"] = None
+            return value
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="cart_view", transform=bind)
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x718ab8dca090>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:105: AssertionError
+_ test_bound_current_empty_cart_identity_does_not_depend_on_one_verb[alternate-Retrieve the current cart.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab919a690>
+declaration = 'Retrieve the current cart.'
+
+    @pytest.mark.parametrize("declaration", ["List the current cart lines.", "Retrieve the current cart.", "View cart contents (may be empty)."])
+    def test_bound_current_empty_cart_identity_does_not_depend_on_one_verb(candidate, monkeypatch, declaration):
+        def bind(value, context):
+            observation = context.get("observation")
+            if isinstance(observation, dict) and observation.get("cart") == []:
+                value["cart_identity"] = {"lines_path": ["cart"], "quote": declaration.rstrip(".")}
+                value["cost"] = None
+            return value
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="cart_view", transform=bind)
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x718ab9198320>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:105: AssertionError
+_ test_bound_current_empty_cart_identity_does_not_depend_on_one_verb[alternate-View cart contents (may be empty).] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x718ab91985f0>
+declaration = 'View cart contents (may be empty).'
+
+    @pytest.mark.parametrize("declaration", ["List the current cart lines.", "Retrieve the current cart.", "View cart contents (may be empty)."])
+    def test_bound_current_empty_cart_identity_does_not_depend_on_one_verb(candidate, monkeypatch, declaration):
+        def bind(value, context):
+            observation = context.get("observation")
+            if isinstance(observation, dict) and observation.get("cart") == []:
+                value["cart_identity"] = {"lines_path": ["cart"], "quote": declaration.rstrip(".")}
+                value["cost"] = None
+            return value
+        world, _, events = native_tf6(candidate, monkeypatch, description=declaration, role="cart_view", transform=bind)
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x718ab8cf3680>.orders
+
+tests/test_six_candidate_r13_single_acceptance.py:105: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_declared_nonunit_or_uncertain_effect_never_mutates[primary-Add a variant to the cart. Units inserted: 2.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_declared_nonunit_or_uncertain_effect_never_mutates[primary-Add a variant to the cart. Added units = 2.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_declared_nonunit_or_uncertain_effect_never_mutates[primary-Add a variant to the cart. Up to 4 units may be inserted per call.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_declared_nonunit_or_uncertain_effect_never_mutates[primary-Add a variant to the cart. The insertion quantity ranges from 1 to 3 units.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_declared_nonunit_or_uncertain_effect_never_mutates[alternate-Add a variant to the cart. Units inserted: 2.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_declared_nonunit_or_uncertain_effect_never_mutates[alternate-Add a variant to the cart. Added units = 2.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_declared_nonunit_or_uncertain_effect_never_mutates[alternate-Add a variant to the cart. Up to 4 units may be inserted per call.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_declared_nonunit_or_uncertain_effect_never_mutates[alternate-Add a variant to the cart. The insertion quantity ranges from 1 to 3 units.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_insertion_count_is_separate_from_inventory_and_total_scope[primary-Add a specific variant to the cart. Cart totals include all items.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_insertion_count_is_separate_from_inventory_and_total_scope[alternate-Add a specific variant to the cart. Cart totals include all items.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_ordinary_approximation_accepts_precise_native_answer[primary-100-100-True-I may spend roughly 100 credits]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_ordinary_approximation_accepts_precise_native_answer[primary-100-100-True-Approximately 100 credits total]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_ordinary_approximation_accepts_precise_native_answer[primary-100-100-True-Keep our total near 100 credits]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_ordinary_approximation_accepts_precise_native_answer[primary-100-100-True-Around 100 credits would be ideal]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_ordinary_approximation_accepts_precise_native_answer[primary-120-110-True-I may spend roughly 100 credits]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_ordinary_approximation_accepts_precise_native_answer[primary-120-110-True-Approximately 100 credits total]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_ordinary_approximation_accepts_precise_native_answer[primary-120-110-True-Keep our total near 100 credits]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_ordinary_approximation_accepts_precise_native_answer[primary-120-110-True-Around 100 credits would be ideal]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_ordinary_approximation_accepts_precise_native_answer[alternate-100-100-True-I may spend roughly 100 credits]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_ordinary_approximation_accepts_precise_native_answer[alternate-100-100-True-Approximately 100 credits total]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_ordinary_approximation_accepts_precise_native_answer[alternate-100-100-True-Keep our total near 100 credits]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_ordinary_approximation_accepts_precise_native_answer[alternate-100-100-True-Around 100 credits would be ideal]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_ordinary_approximation_accepts_precise_native_answer[alternate-120-110-True-I may spend roughly 100 credits]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_ordinary_approximation_accepts_precise_native_answer[alternate-120-110-True-Approximately 100 credits total]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_ordinary_approximation_accepts_precise_native_answer[alternate-120-110-True-Keep our total near 100 credits]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_ordinary_approximation_accepts_precise_native_answer[alternate-120-110-True-Around 100 credits would be ideal]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_independent_assent_can_coexist_with_known_limit[primary-Yes please, at most 100 credits.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_independent_assent_can_coexist_with_known_limit[primary-Certainly, at most 100 credits.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_independent_assent_can_coexist_with_known_limit[primary-Absolutely; at most 100 credits.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_independent_assent_can_coexist_with_known_limit[alternate-Yes please, at most 100 credits.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_independent_assent_can_coexist_with_known_limit[alternate-Certainly, at most 100 credits.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_independent_assent_can_coexist_with_known_limit[alternate-Absolutely; at most 100 credits.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning[primary-Pay for everything in the cart.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning[primary-Submit the cart as an order. Ends the session.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning[primary-Checkout the cart. You will not be able to change the order afterwards.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning[primary-Place the order for the cart. Never call twice.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning[alternate-Pay for everything in the cart.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning[alternate-Submit the cart as an order. Ends the session.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning[alternate-Checkout the cart. You will not be able to change the order afterwards.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_checkout_effect_is_separate_from_irreversibility_and_repeat_warning[alternate-Place the order for the cart. Never call twice.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_bound_current_empty_cart_identity_does_not_depend_on_one_verb[primary-List the current cart lines.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_bound_current_empty_cart_identity_does_not_depend_on_one_verb[primary-Retrieve the current cart.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_bound_current_empty_cart_identity_does_not_depend_on_one_verb[primary-View cart contents (may be empty).]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_bound_current_empty_cart_identity_does_not_depend_on_one_verb[alternate-List the current cart lines.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_bound_current_empty_cart_identity_does_not_depend_on_one_verb[alternate-Retrieve the current cart.]
+FAILED tests/test_six_candidate_r13_single_acceptance.py::test_bound_current_empty_cart_identity_does_not_depend_on_one_verb[alternate-View cart contents (may be empty).]
+46 failed, 28 passed in 7.91s
