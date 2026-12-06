@@ -1,0 +1,504 @@
+{
+ "agent": "submitted/mixed_adaptive.py",
+ "task": "t-38edeb49f9",
+ "variant": "neutral",
+ "price_unit": "",
+ "elapsed_s": 0.1,
+ "world_steps": 9,
+ "world_calls": [
+  [
+   "find_goods",
+   {
+    "free_search_for": "dining room set plastic"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-239119046405"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-6b10840a20f0"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-e39da671f26a"
+   }
+  ],
+  [
+   "contact_customer",
+   {
+    "note_text": "For the requested item, do you have a requirement for about text? Please give the value or limit, or say you have no preference."
+   }
+  ],
+  [
+   "contact_customer",
+   {
+    "note_text": "Did \"Pick whichever you like, I won't be fussed.\" mean only no preference only for about_text of item 1? Other requirements stay; this is not new purchase approval."
+   }
+  ],
+  [
+   "contact_customer",
+   {
+    "note_text": "For the requested item, do you have a requirement for aisle name? Please give the value or limit, or say you have no preference."
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-33e8e52c5d52"
+   }
+  ],
+  [
+   "trolley_contents",
+   {}
+  ]
+ ],
+ "outcome": null,
+ "inference_calls": 17,
+ "by_purpose_model": {
+  "planner|anthropic/claude-haiku-5.5": 5,
+  "actor|anthropic/claude-haiku-5.5": 3,
+  "planner|anthropic/claude-sonnet-5": 2,
+  "actor|openai/gpt-6-luna": 7
+ },
+ "mean_request_bytes": 39110,
+ "max_request_bytes": 63447,
+ "episode_events": [
+  {
+   "event": "episode",
+   "family": "mixed_adaptive",
+   "step": 9,
+   "inference_calls": 17,
+   "outcome": "unresolved",
+   "omitted_telemetry_events": 0
+  }
+ ],
+ "last_guard_feedback": [
+  "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+  "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+  "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart"
+ ],
+ "guard_diag": [
+  {
+   "tool": "put_in_trolley",
+   "args": {
+    "chosen_item_id": "p-e39da671f26a",
+    "how_many": 1
+   },
+   "reason": "an unverified or currently unaffordable item cannot enter the cart",
+   "base": {
+    "status": "unknown",
+    "failed": [],
+    "unknown": [
+     "price/unit: p-e39da671f26a",
+     "@price",
+     "requested product membership is unresolved"
+    ]
+   },
+   "unary": {
+    "passed": false,
+    "detail": "Assessment(status='unknown', failures=(), unknown=('@price',), satisfied=('material', '@stock'))"
+   },
+   "member": "unresolved",
+   "money_unit": "US cents",
+   "price_unit": ""
+  },
+  {
+   "tool": "put_in_trolley",
+   "args": {
+    "chosen_item_id": "p-e39da671f26a",
+    "how_many": 1
+   },
+   "reason": "an unverified or currently unaffordable item cannot enter the cart",
+   "base": {
+    "status": "unknown",
+    "failed": [],
+    "unknown": [
+     "price/unit: p-e39da671f26a",
+     "@price",
+     "requested product membership is unresolved"
+    ]
+   },
+   "unary": {
+    "passed": false,
+    "detail": "Assessment(status='unknown', failures=(), unknown=('@price',), satisfied=('material', '@stock'))"
+   },
+   "member": "unresolved",
+   "money_unit": "US cents",
+   "price_unit": ""
+  }
+ ],
+ "patch_reply_keys": [
+  [],
+  [
+   "membership_evidence"
+  ],
+  [
+   "membership_evidence"
+  ],
+  [
+   "clarification_results",
+   "membership_evidence",
+   "reply_interpretations"
+  ],
+  [
+   "clarification_results",
+   "membership_evidence",
+   "reply_interpretations"
+  ],
+  [
+   "clarification_results",
+   "membership_evidence",
+   "reply_interpretations"
+  ],
+  [
+   "clarification_results",
+   "membership_evidence",
+   "reply_interpretations"
+  ]
+ ],
+ "call_log": [
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 41988,
+   "steps_left": 38,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 15313,
+   "steps_left": 37,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": [
+     "r_material",
+     "r_price",
+     "r_stock"
+    ]
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 51968,
+   "steps_left": 36,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": [
+     "r_material"
+    ]
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 55672,
+   "steps_left": 34,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-sonnet-5",
+   "bytes": 57264,
+   "steps_left": 33,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-sonnet-5",
+   "bytes": 59494,
+   "steps_left": 32,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 60857,
+   "steps_left": 31,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 28148,
+   "steps_left": 30,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 63447,
+   "steps_left": 29,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 28458,
+   "steps_left": 29,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "openai/gpt-6-luna",
+   "bytes": 28560,
+   "steps_left": 29,
+   "guard_feedback": [
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "openai/gpt-6-luna",
+   "bytes": 28671,
+   "steps_left": 29,
+   "guard_feedback": [
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "openai/gpt-6-luna",
+   "bytes": 28784,
+   "steps_left": 29,
+   "guard_feedback": [
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "openai/gpt-6-luna",
+   "bytes": 28895,
+   "steps_left": 29,
+   "guard_feedback": [
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "openai/gpt-6-luna",
+   "bytes": 29007,
+   "steps_left": 29,
+   "guard_feedback": [
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "openai/gpt-6-luna",
+   "bytes": 29119,
+   "steps_left": 29,
+   "guard_feedback": [
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "openai/gpt-6-luna",
+   "bytes": 29232,
+   "steps_left": 29,
+   "guard_feedback": [
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  }
+ ]
+}

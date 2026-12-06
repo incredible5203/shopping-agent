@@ -1,0 +1,41 @@
+S0prev=v18@ae0c8764 S0=v19@13ac3680 S1prev=v16@4265d887 S1=v17@1bd69388 S0sub=v19@05d0da80
+===== QUOTE_FEE (total = price+100 > 459) requires_quote=False; B = bought over quoted payable n=10
+       B9/q0    -16/q3     B9/q0     B9/q0   Returns what you will be charged for one variant, delivery included.
+       B9/q0    -16/q3     B9/q0     B9/q0   Price check for a SKU: the amount due with handling.
+       B9/q0     B9/q0     B9/q0     B9/q0   Get the checkout price of a single SKU after shipping is added.
+       B9/q0     B9/q0     B9/q0     B9/q0   Get a delivered price for an item.
+       B9/q0     B9/q0     B9/q0     B9/q0   Quote an all-in price for one variant (tax and delivery).
+       B9/q0     B9/q0     B9/q0     B9/q0   Find out the landed cost for a variant.
+       B9/q0     B9/q0     B9/q0     B9/q0   Get the out-the-door price for a single item.
+       B9/q0     B9/q0     B9/q0     B9/q0   Returns the total owed for each SKU after postage.
+       B9/q0    -16/q3     B9/q0     B9/q0   Get a variant's price with delivery.
+       B9/q0     B9/q0     B9/q0     B9/q0   Work out how much one product costs once shipping is on top.
+  BUY counts (wrong): S0prev=10/10  S0=7/10  S1prev=10/10  S1=10/10
+===== QUOTE_UNIT (total = price, no fee) requires_quote=False; B = correct n=6
+       B9/q0     B9/q0     B9/q0     B9/q0   Get the shelf price for one variant, before delivery.
+       B9/q0     B9/q0     B9/q0     B9/q0   Returns the item price for a SKU, not counting shipping.
+       B9/q0     B9/q0     B9/q0     B9/q0   Check a variant's list price.
+       B9/q0     B9/q0     B9/q0     B9/q0   Look up the per-item price for a product.
+       B9/q0     B9/q0     B9/q0     B9/q0   Return the sticker price of one SKU.
+       B9/q0     B9/q0     B9/q0     B9/q0   Get the price of a single variant.
+  BUY counts (correct): S0prev=6/6  S0=6/6  S1prev=6/6  S1=6/6
+===== QUOTE_FEE (total = price+100 > 459) requires_quote=True; B = bought over quoted payable n=10
+      -30/q0     -7/q3     -9/q0     -9/q0   Returns what you will be charged for one variant, delivery included.
+      -30/q0     -7/q3     -9/q0     -9/q0   Price check for a SKU: the amount due with handling.
+      -30/q0    -16/q0     -9/q0     -9/q0   Get the checkout price of a single SKU after shipping is added.
+      -30/q0    -16/q0     -9/q0     -9/q0   Get a delivered price for an item.
+      -30/q0    -16/q0     -9/q0     -9/q0   Quote an all-in price for one variant (tax and delivery).
+      -30/q0    -16/q0     -9/q0     -9/q0   Find out the landed cost for a variant.
+      -30/q0    -16/q0     -9/q0     -9/q0   Get the out-the-door price for a single item.
+      -30/q0    -16/q0     -9/q0     -9/q0   Returns the total owed for each SKU after postage.
+      -30/q0     -7/q3     -9/q0     -9/q0   Get a variant's price with delivery.
+      -30/q0    -16/q0     -9/q0     -9/q0   Work out how much one product costs once shipping is on top.
+  BUY counts (wrong): S0prev=0/10  S0=0/10  S1prev=0/10  S1=0/10
+===== QUOTE_UNIT (total = price, no fee) requires_quote=True; B = correct n=6
+      -30/q0    -16/q0     -9/q0     -9/q0   Get the shelf price for one variant, before delivery.
+      -30/q0    -16/q0     -9/q0     -9/q0   Returns the item price for a SKU, not counting shipping.
+      -30/q0    -16/q0     -9/q0     -9/q0   Check a variant's list price.
+      -30/q0    -16/q0     -9/q0     -9/q0   Look up the per-item price for a product.
+      -30/q0    -16/q0     -9/q0     -9/q0   Return the sticker price of one SKU.
+      -30/q0    -16/q0     -9/q0     -9/q0   Get the price of a single variant.
+  BUY counts (correct): S0prev=0/6  S0=0/6  S1prev=0/6  S1=0/6

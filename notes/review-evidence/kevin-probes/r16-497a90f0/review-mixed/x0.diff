@@ -1,0 +1,416 @@
+diff --git a/implementations/mixed_adaptive/agent.py b/implementations/mixed_adaptive/agent.py
+index ccedb280..899baedc 100644
+--- a/implementations/mixed_adaptive/agent.py
++++ b/implementations/mixed_adaptive/agent.py
+@@ -1,7 +1,7 @@
+ """Private ORO submission. Runtime-derived evidence; no archived agent imports."""
+ from __future__ import annotations
+ BUILD_FAMILY = 'mixed_adaptive'
+-IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v18'
++IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v19'
+ import json
+ import math
+ import re
+@@ -39,6 +39,57 @@ def _message_payload(value, reply_schema=None):
+         answer=answer[0]
+     return _message_payload(answer) if isinstance(answer,dict) else answer
+ 
++_PROPERTY_CHOICE_FRAME = frozenset('go for one ones needs needed choose pick take opt'.split())
++
++
++def _detach_hedged_preferences(text):
++    """Remove leading self-contained `if possible` preference sentences.
++
++    Such a sentence has a possibility hedge as its only antecedent and a
++    preference as its consequent, with no fallback anaphora, negation, purchase,
++    messaging, sequencing or else branch. It stays a separate query sentence
++    for the compiler; every other later conditional remains in scope.
++    """
++    while True:
++        match = re.match(r"\s*((?:if|when) (?:(?:it(?:'s| is) )?possible|you can),?\s+[^.!?]*[.!]?)", text, re.I)
++        if not match:
++            return text
++        sentence = match[1]
++        consequent = re.sub(r"^(?:if|when) (?:(?:it(?:'s| is) )?possible|you can),?\s+", '', sentence, flags=re.I)
++        preference = re.fullmatch(r"(?:i(?:'d| would) (?:like|prefer|appreciate)\s+[^.!?]+|[^.!?]+ would be (?:nice|great|good|preferred))[.!]?", consequent.strip(), re.I)
++        blocked = re.search(r"\b(?:otherwise|else|not|no|never|don't|unless|instead|before|after|then|buy|order|purchase|checkout|message|ask|tell|notify|contact|approve|approval|cancel|decline|fails?|failed|disappears?|unavailable|gone|another|different|that|this|these|those|same)\b|n't|\d", consequent, re.I)
++        if not preference or blocked:
++            return text
++        text = text[match.end():].lstrip()
++
++
++def _comment_disposition(observation):
++    """A complete reply saying the named fragment was only a comment.
++
++    Every clause must be that explicit classification, an explicit no-added-
++    request statement or a positive purchase act. Any other clause, including
++    a new condition, value, negation or question, defeats the whole reading.
++    """
++    text = _reply_value(observation)
++    if not isinstance(text, str) or '?' in text:
++        return False
++    object_ = r"(?: (?:on|about) (?:your|the|that|this) (?:choice|pick|selection|suggestion|proposal|find|item))?"
++    comment = False
++    for match in re.finditer(r'[^.!;,\u2014\u2013]+', text):
++        clause = ' '.join(match[0].replace('\u2019', "'").split()).casefold()
++        if not clause:
++            continue
++        if re.fullmatch(r"(?:that|it|this|those|these|the (?:first |earlier )?(?:part|bit|words?)) (?:was|were|is) (?:just |only |merely |simply )?(?:a |an )?(?:comment|remark|observation|aside|compliment)s?" + object_, clause) or re.fullmatch(r"(?:i|we) (?:was|were) (?:just |only |merely |simply )(?:commenting|remarking)" + object_, clause):
++            comment = True
++            continue
++        if re.fullmatch(r"nothing (?:more|else)|no (?:other |added |additional )?(?:conditions?|requirements?|requests?)|not (?:a|any) (?:condition|requirement)", clause):
++            continue
++        if _reply_polarity(clause) is True or _bound_speech_act(clause) == 'yes':
++            continue
++        return False
++    return comment
++
++
+ def _reply_value(value):
+     """Unwrap only a single answer; never discard a compound condition."""
+     value = _decode(value)
+@@ -1893,10 +1944,29 @@ class DecisionEvidence:
+                 state.procedure_proposals[procedure_id] = lines
+             state.work.append({'kind': 'question', 'tool_name': name, 'args': args, 'required': kind in {'opening', 'membership_approval'}, 'benefit': 1})
+ 
++    @staticmethod
++    def offer_coordinate_names(state):
++        """Names that the validated record/variant bindings own as offer facts."""
++        names = set()
++        for bindings in (state.plan.get('record_bindings'), state.plan.get('variant_bindings')):
++            if not isinstance(bindings, dict):
++                continue
++            for path_name in ('price_path', 'stock_path', 'currency_path', 'sku_path'):
++                path = bindings.get(path_name)
++                if isinstance(path, list) and len(path) == 1 and isinstance(path[0], str):
++                    names.add(path[0])
++        return names
++
+     def membership_snapshot(self, state, key, item):
+         candidate = state.profile.products.get(key[0])
+         facts = state.engine.candidates.get(key)
+-        return _stable((self.intent_decision(self.intents.get(item, {})), key, candidate.title, candidate.category, candidate.attributes, facts.attributes, facts.units)) if candidate and facts else ''
++        if not (candidate and facts):
++            return ''
++        # Identity membership excludes separately bound current price/stock
++        # coordinates; their changes invalidate eligibility, cost and consent.
++        owned = self.offer_coordinate_names(state)
++        identity = {name: value for name, value in facts.attributes.items() if name not in owned}
++        return _stable((self.intent_decision(self.intents.get(item, {})), key, candidate.title, candidate.category, candidate.attributes, identity, facts.units))
+ 
+     def question_allowed(self, state, full_role, args):
+         """An evidence question is one actual action for one current binding."""
+@@ -3102,6 +3172,7 @@ class LivePlan:
+             if prefix==before or not re.search(r'\bprefer\b',clause,re.I) or re.search(r"\b(?:not|no|never|unless|must)\b|n't",clause,re.I) or any(row.get('quote') not in clause for row in rows):raise ValueError('conditional prefix is not an owned preference')
+         pieces=re.split(r'[.!?]',source[position+len(quote):],1)
+         body=pieces[0].strip(' ,:');continuation=pieces[1].lstrip() if len(pieces)>1 else ''
++        continuation=_detach_hedged_preferences(continuation)
+         if re.match(r'(?:if|when|should|unless)\b',continuation,re.I) or re.search(r'(?:^|[.!?;,]|\band)\s*(?:otherwise|else)\b',continuation,re.I):raise ValueError('dependent continuation remains part of conditional')
+         verbs=r'try|choose|use|pick|buy|select|keep'
+         clauses=[part.strip(' ,:') for part in re.split(r';|\s+and\s+(?=(?:'+verbs+r')\b)',body,flags=re.I)]
+@@ -3136,17 +3207,70 @@ class LivePlan:
+         source=self.sources.get(source_id,{}).get('value')
+         if not isinstance(source,str) or source.count(quote)!=1:raise ValueError('fallback needs one actual conditional source')
+         effects=self.conditional_effects(source,quote,fallback)
+-        if unknown_loss:return {'source_id':source_id,'quote':quote,'from_tier':first,'to_tier':last,'unresolved':True}
++        if unknown_loss:return {'source_id':source_id,'quote':quote,'from_tier':first,'to_tier':last,'unresolved':True,'effects':effects}
+         original=fallback['tiers'][0]['conditions'];next_ids=fallback['tiers'][1]['conditions']
+         for effect in effects:
+             if effect['kind']!='next_tier' or not effect.get('retained'):continue
+             field=effect['retained'].casefold()
+             if field in {'item','offer','variant'}:continue
+             ids=[str(identifier) for identifier in original if self.requirements.get(str(identifier),{}).get('field','').casefold()==field]
+-            if not ids:return {'source_id':source_id,'quote':quote,'from_tier':first,'to_tier':last,'unresolved':True}
++            if not ids:return {'source_id':source_id,'quote':quote,'from_tier':first,'to_tier':last,'unresolved':True,'effects':effects}
+             if any(identifier not in map(str,next_ids) for identifier in ids):raise ValueError('next fallback tier must retain source field '+field)
+         return {'source_id':source_id,'quote':quote,'from_tier':first,'to_tier':last,'effects':effects}
+ 
++    def lost_selection(self, fallback, line):
++        """The actually lost first-tier selected key for this line's item, if any."""
++        for (item,key),proof in self.selected_offers.items():
++            if item!=line.item or key==line.key or proof['fallback']!=_stable(fallback) or proof['tier']!=0:continue
++            stock=self.engine._field(key,'@stock')[0]
++            current=max(self.stockout_evidence.get(key,-1),self.last_stock_change.get(key,-1),self.full_steps.get(key[0],-1))
++            if current>proof['step'] and (stock is False or type(stock) is int and stock<proof['quantity']):return key
++        return None
++
++    def changed_coordinate(self, fallback, line, index):
++        """Enforce a source's parsed `another/a different <field>` coordinate.
++
++        The coordinate binds to an exact first-tier field: one named by the
++        source word itself, or the single field the permitted next tier drops
++        after source-retained fields are removed. The alternative must differ
++        from the actual lost selected reference (or the first-tier equality
++        value when no selection was made). Compiler omissions cannot certify a
++        difference; unknown mapping or values return None, never permission.
++        """
++        try:contract=self.selected_loss_contract(fallback)
++        except ValueError:return None
++        if not contract:return True
++        if index==0 and self.lost_selection(fallback,line) is not None:index=contract['to_tier']
++        if index!=contract['to_tier']:return True
++        effect=next((row for row in contract.get('effects',[]) if row.get('kind')=='next_tier'),None)
++        word=effect.get('field') if effect else None
++        if not isinstance(word,str) or _label(word) in {'item','offer','variant','one'}:return True
++        tiers=fallback['tiers'];first=[str(identifier) for identifier in tiers[0]['conditions']]
++        rules={identifier:self.requirements.get(identifier,{}) for identifier in first}
++        fields=[str(rule.get('field')) for rule in rules.values() if isinstance(rule.get('field'),str)]
++        def stem(text):return _label(text).replace('_',' ').rstrip('s')
++        named=sorted({field for field in fields if stem(field)==stem(word)})
++        if not named:
++            kept={str(identifier) for identifier in tiers[index]['conditions']}
++            retained=_label(effect.get('retained') or '')
++            named=sorted({str(rule.get('field')) for identifier,rule in rules.items() if identifier not in kept and isinstance(rule.get('field'),str) and stem(rule['field'])!=stem(retained)})
++        if len(named)!=1:return None
++        field=named[0]
++        if field.startswith('@'):return None
++        reference=None
++        for (item,key),proof in self.selected_offers.items():
++            if item==line.item and proof['fallback']==_stable(fallback) and proof['tier']==contract['from_tier'] and key!=line.key:
++                value=self.engine._field(key,field)[0]
++                reference=value if value is not None and value is not _ABSENT else None
++                break
++        if reference is None:
++            equalities=[rule.get('value') for rule in rules.values() if rule.get('field')==field and rule.get('op','eq')=='eq']
++            reference=equalities[0] if len(equalities)==1 else None
++        actual=self.engine._field(line.key,field)[0]
++        if reference is None or actual is None or actual is _ABSENT:return None
++        same=self.engine._compare(actual,reference,'eq')
++        return None if same is None else not same
++
+     def selected_loss_permits(self, fallback, line, selected):
+         trigger=self.selected_loss_contract(fallback)
+         if not trigger or trigger.get('unresolved') or selected!=trigger['to_tier']:return False
+@@ -3173,11 +3297,20 @@ class LivePlan:
+                     (unknown if None in selected_values else failed).append('fallback tier: ' + line.item)
+                     continue
+                 if index == 0:
++                    # After an actual selected-offer loss, a source-changed
++                    # coordinate also governs same-tier alternatives.
++                    changed = self.changed_coordinate(fallback, line, 0)
++                    if changed is not True:
++                        (failed if changed is False else unknown).append('source changed coordinate: ' + line.item)
+                     continue
+                 proof = (self.plan.get('coverage_evidence_by_item') or {}).get(line.item, self.plan.get('coverage_evidence'))
+                 if not self.coverage_proven(proof) and not self.selected_loss_permits(fallback,line,index):
+                     unknown.append('earlier fallback inventory: ' + line.item)
+                     continue
++                changed = self.changed_coordinate(fallback, line, index)
++                if changed is not True:
++                    (failed if changed is False else unknown).append('source changed coordinate: ' + line.item)
++                    continue
+                 for observed_key,witness in self.visible_offer_keys.items():
+                     if observed_key in self.engine.candidates:continue
+                     if not observed_key[1] and self.full_steps.get(observed_key[0],-1)>=witness['step'] and any(key[0]==observed_key[0] and key[1] for key in self.engine.candidates):continue
+@@ -4243,6 +4376,10 @@ class LivePlan:
+                         if negative != (row.get('op') in {'ne', 'not_contains'}):
+                             continue
+                         allowed = grammar | {'item'} | set(_words(item)) | set(_words(row.get('field', ''))) | set(_words(row.get('unit', ''))) | value_words
++                        if asked and row.get('field') == asked.field and str(item) == str(asked.item):
++                            # A complete choice/necessity frame answering this
++                            # exact property question; other objects stay unowned.
++                            allowed |= _PROPERTY_CHOICE_FRAME
+                         if words <= allowed:
+                             represented = True
+                             break
+@@ -4557,10 +4694,31 @@ class LivePlan:
+             if role.get('role') in {'cart_add','buy'}:
+                 try:targets.update(line.key for line in self.terminal_lines(args,role))
+                 except (ValueError,TypeError,KeyError):pass
++        price_debts=getattr(self,'price_refresh_targets',{})
++        for key,since in list(price_debts.items()):
++            price=self.engine._field(key,'@price')[0]
++            if price is not None and price is not _ABSENT and self.price_evidence_step(key)>since:price_debts.pop(key,None)
++        targets|=set(price_debts)
++        attempts=getattr(self,'price_refresh_attempts',None)
++        if attempts is None:self.price_refresh_attempts={};attempts=self.price_refresh_attempts
++        pending_parents=getattr(self,'stock_refresh_targets',set())
++        variants=self.plan.get('variant_bindings') if isinstance(self.plan.get('variant_bindings'),dict) else {}
++        array=variants.get('path')
+         for key in sorted(targets):
+             floor=self.offer_floors.get((*key,'in_stock'),-1)
+             stock=self.engine._field(key,'@stock')[0]
+-            if floor<0 or stock is not None and stock is not _ABSENT:continue
++            if not key[1] and key in pending_parents and floor>=0 and isinstance(array,list) and array:
++                # A targetless notice on a parent read leaves a parent-level
++                # placeholder. One later complete current parent detail whose
++                # exact SKUs all report stock retires only that placeholder.
++                skus=[candidate for candidate in self.engine.candidates if candidate[0]==key[0] and candidate[1]]
++                entries=_path(self.raw.get(key[0],{}),array)
++                listed={str(_path(entry,variants.get('sku_path'))) for entry in entries if isinstance(entry,dict)} if isinstance(entries,list) else set()
++                fresh=self.field_steps.get((key[0],str(array[0])),-1)>=floor
++                if skus and fresh and {candidate[1] for candidate in skus}<=listed and all(self.engine._field(candidate,'@stock')[0] not in (None,_ABSENT) for candidate in skus):
++                    pending_parents.discard(key);continue
++            price_debt=key in price_debts and attempts.get((key,price_debts[key]),0)<2
++            if not price_debt and (floor<0 or stock is not None and stock is not _ABSENT):continue
+             for source in reversed(list(self.sources.values())):
+                 name,args=source.get('tool'),source.get('args',{});role=self.role(name,args)
+                 if role.get('role') not in {'detail','offer','compare'}:continue
+@@ -4568,9 +4726,49 @@ class LivePlan:
+                 sku=_path(args,role.get('sku_path')) if role.get('sku_path') else _first(args,{'sku'})
+                 if identifier is None or str(identifier)!=key[0] or sku is not None and str(sku)!=key[1] or _schema_errors(args,self.tools.get(name,{}).get('function',{}).get('parameters',{})):continue
+                 if self.read_repetitions.get(self.read_context(name,args),0):break
+-                if not any(row.get('tool_name')==name and row.get('args')==args for row in self.work):self.work.insert(0,{'kind':'refresh','required':True,'benefit':12,'tool_name':name,'args':deepcopy(args)})
++                if not any(row.get('tool_name')==name and row.get('args')==args for row in self.work):
++                    self.work.insert(0,{'kind':'refresh','required':True,'benefit':12,'tool_name':name,'args':deepcopy(args)})
++                    if price_debt:attempts[key,price_debts[key]]=attempts.get((key,price_debts[key]),0)+1
+                 break
+ 
++    def unchanged_offer_read(self, key, decoded, outputs, seller_seen):
++        """A fresh exact read repeating current price/stock is freshness, not change.
++
++        Freshness floors advance regardless. Any differing, missing, unparsed
++        or previously unknown bound coordinate remains a semantic offer event.
++        """
++        if seller_seen or not outputs or not isinstance(decoded, dict) or key not in self.engine.candidates:
++            return False
++        bindings = self.plan.get('record_bindings', {})
++        for output in outputs:
++            if output == 'price':
++                path, unit_path = bindings.get('price_path'), bindings.get('currency_path')
++                unit = _path(decoded, unit_path) if unit_path else ''
++                new = parse_amount(_path(decoded, path), str(unit or '')) if path else None
++                old = self.engine._field(key, '@price')[0]
++                if new is None or old is None or old is _ABSENT or self.engine._compare(new, old, 'eq') is not True:
++                    return False
++            else:
++                path = bindings.get('stock_path')
++                new = _stock_fact(_path(decoded, path)) if path else None
++                old = self.engine._field(key, '@stock')[0]
++                if new is None or old is None or old is _ABSENT or new != old or type(new) is not type(old):
++                    return False
++        return True
++
++    def price_evidence_step(self, key):
++        """Latest actual bound observation step for this exact key's price."""
++        bindings=self.plan.get('record_bindings',{});price_path=bindings.get('price_path') if isinstance(bindings,dict) else None
++        if not isinstance(price_path,list) or not price_path:return -1
++        if not key[1]:return self.field_steps.get((key[0],str(price_path[0])),-1)
++        seen=self.sku_field_steps.get((key[0],key[1],str(price_path[0])),-1)
++        variants=self.plan.get('variant_bindings')
++        if isinstance(variants,dict) and isinstance(variants.get('path'),list) and variants['path']:
++            entries=_path(self.raw.get(key[0],{}),variants['path'])
++            if isinstance(entries,list) and any(isinstance(entry,dict) and str(_path(entry,variants.get('sku_path')))==key[1] for entry in entries):
++                seen=max(seen,self.field_steps.get((key[0],str(variants['path'][0])),-1))
++        return seen
++
+     def observe_current_prices(self, data, args, role, step):
+         """Install agreeing current physical-offer facts, not historical prices.
+ 
+@@ -4626,9 +4824,16 @@ class LivePlan:
+             unit=event.get('currency');value=parse_amount(event.get('new_price'),str(unit or ''))
+             if value is None or value.amount<0 or not isinstance(unit,str) or not unit:affected_unknown.update(keys);continue
+             for key in keys:witnesses.setdefault(key,set()).add((value.amount,unit))
++        conflicts=getattr(self,'price_refresh_targets',None)
++        if conflicts is None:self.price_refresh_targets={};conflicts=self.price_refresh_targets
+         for key in set(witnesses)|affected_unknown:
+             values=witnesses.get(key,set());valid=len(values)==1 and key not in affected_unknown
+             value,unit=next(iter(values)) if valid else (None,'')
++            # Contradictory or unusable current evidence for an actual physical
++            # line is an exact scoped price-acquisition debt. Only subsequent
++            # agreeing evidence for that same key clears it; never the cheaper.
++            if len(values)>1 and (key in dispatched or any(line.key==key for line in self.cart)):conflicts[key]=step
++            elif valid and conflicts.get(key,step)<step:conflicts.pop(key,None)
+             before=self.engine._field(key,'@price')
+             storage=self.variant_offers.setdefault(key,{}) if key[1] else self.raw.setdefault(key[0],{})
+             def put(path,value):
+@@ -5611,6 +5816,10 @@ class LivePlan:
+             fresh = source_id.isdigit() and int(source_id) > self.approval_floor and (self.procedure_attempts.get(identifier) == source_id)
+             raw_true = (source['value'] is True or completion.get('path') is not None and _path(source['value'], completion.get('path')) is True) if source else False
+             interpreted_true = completion.get('passed') is True and self.grounded(completion, shopper_only=False) and (source.get('role') != 'shopper' or _reply_polarity(source.get('value')) is True)
++            if source and source.get('role') == 'shopper' and not self.declared_scalar_reply(source):
++                # A bare non-text shopper scalar has no attributable consent
++                # without an actual declared scalar reply contract.
++                raw_true = interpreted_true = False
+             if source and identifier in self.engine.procedures and (not self.cart_dirty) and (not self.constraint_diagnostics) and fresh and (raw_true or interpreted_true):
+                 procedure = self.engine.procedures[identifier]
+                 snapshot = self.procedure_attempt_snapshots.get(identifier)
+@@ -5647,16 +5856,52 @@ class LivePlan:
+         self.last_plan_step = step
+         self.process_dirty = self.cart_dirty
+ 
++    def declared_scalar_reply(self, source: dict[str, Any]) -> bool:
++        """Text replies need no scalar contract; a bare scalar needs its declared type."""
++        value = _reply_value(source.get('value'))
++        if isinstance(value, (str, dict, list)) or value is None or not isinstance(value, (bool, int, float)):
++            return True
++        schema = self.tools.get(source.get('tool'), {}).get('function', {}).get('response_schema')
++        declared = {'boolean'} if isinstance(value, bool) else {'integer', 'number'} if isinstance(value, int) else {'number'}
++        return isinstance(schema, dict) and schema.get('type') in declared
++
+     def question_inventory(self) -> dict[str, list[dict[str, Any]]]:
++        """Grounded observed fields per item, one record per exact current offer.
++
++        Parent facts and each opened SKU's own fresh variant fields (options,
++        bound attribute records or other variant keys) keep their owner. Bound
++        price/stock/currency/SKU coordinates and structured containers are not
++        shopper-property fields. No catalogue or hidden value is inferred.
++        """
+         inventory: dict[str, list[dict[str, Any]]] = {}
+         quantities = self.plan.get('expected_quantities', {})
++        owned = DecisionEvidence.offer_coordinate_names(self)
+         for product in self.profile.opened:
+             item = self.plan.get('candidate_items', {}).get(product.identifier)
+             if item is None and len(quantities) == 1:
+                 item = next(iter(quantities))
+-            if item is not None:
+-                inventory.setdefault(str(item), []).append(dict(product.attributes))
+-        return inventory
++            if item is None:
++                continue
++            base = dict(product.attributes)
++            records = []
++            for key in sorted(key for key in self.engine.candidates if key[0] == product.identifier and key[1]):
++                record = dict(base)
++                for field, value in self.engine.candidates[key].attributes.items():
++                    if field in base or field in owned or not isinstance(field, str) or field.startswith('@') or isinstance(value, (dict, list)) or value is None:
++                        continue
++                    record[field] = value
++                records.append((record, set(record) - set(base)))
++            inventory.setdefault(str(item), []).extend(records or [(base, set())])
++        # A variant-only field joins discovery only where it carries an actual
++        # observed difference for the item or the request names it. A uniform
++        # unrelated variant field must not crowd out request-relevant work.
++        query = set(_words(self.sources.get('query', {}).get('value', '')))
++        output: dict[str, list[dict[str, Any]]] = {}
++        for item, rows in inventory.items():
++            widened = {field for _, added in rows for field in added}
++            keep = {field for field in widened if len({_stable(record[field]) for record, added in rows if field in added}) > 1 or set(_words(field)) & query}
++            output[item] = [{name: value for name, value in record.items() if name not in added or name in keep} for record, added in rows]
++        return output
+ 
+     def compile_clarifications(self, patch: dict[str, Any]) -> None:
+         for result in patch.get('clarification_results', []):
+@@ -5966,6 +6211,11 @@ class LivePlan:
+                         attributes = _path(entry, variants.get('attributes_path')) if variants.get('attributes_path') is not None else entry
+                         if not isinstance(attributes, dict):
+                             continue
++                        # Bound price/stock/currency/SKU coordinates are offer
++                        # facts with their own floors, not SKU attributes; a
++                        # stale copy must not revise identity or consent.
++                        owned = DecisionEvidence.offer_coordinate_names(self)
++                        attributes = {name: value for name, value in attributes.items() if name not in owned}
+                         variant_kwargs = {'price_unit': kwargs['price_unit']}
+                         if variants.get('currency_path') is not None:
+                             variant_currency = _path(entry, variants['currency_path'])
+@@ -6063,6 +6313,10 @@ class LivePlan:
+                 correction=self.explanatory_role_answer(observation,explanation) if polarity is None else None
+                 if correction is not None:
+                     polarity=correction['answer'];self.sources[str(step)]['role_confirmation_ownership']=correction['ownership']
++                elif polarity is None and not withdrawal.get('semantic') and _comment_disposition(observation):
++                    # The exact registered fragment was only a comment: that is
++                    # its withdrawal as a condition, never a new purchase approval.
++                    polarity=True;self.sources[str(step)]['comment_disposition']=deepcopy(withdrawal.get('argument_units') or withdrawal['source_id'])
+                 if not withdrawal.get('semantic'):self.retain_argument_answer(str(step),withdrawal,observation)
+                 valid=not withdrawal.get('semantic')
+                 if withdrawal.get('argument_units'):
+@@ -6135,7 +6389,8 @@ class LivePlan:
+             outputs = outputs or ([] if seller_seen else ['price', 'in_stock'])
+             for output in outputs:
+                 self.offer_floors[key[0], key[1], output] = step
+-            self.engine.note_event(keys=[key], fields=['@price' if output == 'price' else '@stock' for output in outputs])
++            if not self.unchanged_offer_read(key, decoded, outputs, bool(seller_seen)):
++                self.engine.note_event(keys=[key], fields=['@price' if output == 'price' else '@stock' for output in outputs])
+             if isinstance(decoded, dict) and _first(decoded, _ID_KEYS - {'sku'}) is None:
+                 decoded = {'id': context_id, **decoded}
+             if isinstance(decoded, dict) and context_sku is not None and (_first(decoded, {'sku', 'variant id', 'variant identifier'}) is None):

@@ -1,0 +1,25 @@
+##### x0 v18
+  POS If you can, I'd prefer fast shipping.                                normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  POS If possible, quick delivery would be great.                          normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  POS Where possible, I'd like fast shipping.                              normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  POS If it's possible, I'd appreciate a gift receipt.                     normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  POS Ideally, I'd like fast shipping.                                     normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  POS If possible, please ship it quickly.                                 normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  POS If you can, fast shipping would be nice.                             normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  POS If possible I would like it gift-wrapped.                            normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  POS If it is possible, I would prefer express delivery.                  normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  POS If you have a choice, I'd like fast shipping.                        normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  POS If possible, I'd like fast shipping, thanks.                         normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  POS Fast shipping would be nice if possible.                             normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  POS If possible, I'd like the box kept intact.                           normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  POS When you can, I'd prefer a quick turnaround.                         normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  NEG If possible, I'd prefer to wait for the red one rather than switch.  normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  NEG If you can, I'd prefer the QX9 over the beige.                       normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  NEG If possible, I would like to skip the beige.                         normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  NEG If possible, I'd prefer a different model.                           normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  NEG If possible, I'd like the beige one instead.                         normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  NEG If possible, I'd rather keep the red even if it takes longer.        normal: UNFINISHED/0 | stockout: UNFINISHED/0
+TOTAL x0 v18 NEG normal   plan-runs-as-script (BUY red normal / beige stockout) 0/6
+TOTAL x0 v18 NEG stockout plan-runs-as-script (BUY red normal / beige stockout) 0/6
+TOTAL x0 v18 POS normal   plan-runs-as-script (BUY red normal / beige stockout) 3/14
+TOTAL x0 v18 POS stockout plan-runs-as-script (BUY red normal / beige stockout) 3/14

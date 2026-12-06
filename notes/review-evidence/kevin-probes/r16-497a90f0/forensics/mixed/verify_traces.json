@@ -1,0 +1,136 @@
+{
+ "episodes": 60,
+ "zero_step": 34,
+ "end": {
+  "budget_exhausted": 60
+ },
+ "termination": {
+  "unknown": 34,
+  "no_final_order": 26
+ },
+ "tools": {
+  "find_goods": 88,
+  "detail_product": 94,
+  "contact_customer": 15,
+  "trolley_contents": 3
+ },
+ "world_calls": 200,
+ "messages": 15,
+ "withdrawal_questions": 4,
+ "withdrawal_detail": [
+  {
+   "task": "t-275498f5da",
+   "run": "06b15a91-c307",
+   "step": 7,
+   "prev_reply": "Ja, anything works on that front; I'm not casting a lead.",
+   "question": "Do you withdraw this unresolved condition: Ja, anything works on that front; I'm not casting a lead? Yes withdraws only it; otherwise state exactly what must ho",
+   "reply": "Any of them will do for me, since I'm just here to tick the box."
+  },
+  {
+   "task": "t-0040fbe66b",
+   "run": "06b15a91-693e",
+   "step": 9,
+   "prev_reply": "Pick whichever you like, I won't be fussed.",
+   "question": "Do you withdraw this unresolved condition: Pick whichever you like; I won't be fussed? Yes withdraws only it; otherwise state exactly what must hold. All establ",
+   "reply": "Any of them will do for me, since I'm just here to tick the box."
+  },
+  {
+   "task": "t-dea5de2a48",
+   "run": "06b15a91-c307",
+   "step": 9,
+   "prev_reply": "No opinion from me on that one, shame; I'm happy with whatever turns up.",
+   "question": "Do you withdraw this unresolved condition: No opinion from me on that one, shame; I'm happy with whatever turns up? Yes withdraws only it; otherwise state exact",
+   "reply": "I'm open on that, so pick from whatever's on the shelf."
+  },
+  {
+   "task": "t-3254025544",
+   "run": "06b15a91-c307",
+   "step": 9,
+   "prev_reply": "Consider packaging type closed, with cans and nothing different.",
+   "question": "Do you withdraw this unresolved condition: Consider packaging type closed, with cans; nothing different? Yes withdraws only it; otherwise state exactly what mus",
+   "reply": "Consider packaging type closed, with cans and nothing different."
+  }
+ ],
+ "no_preference_replies": 12,
+ "no_pref_detail": [
+  [
+   "t-38edeb49f9",
+   "06b15a91-693e",
+   "I'll leave that open, because honestly any option suits me."
+  ],
+  [
+   "t-fc0b16b797",
+   "06b15a91-c307",
+   "I'm open on that, so pick from whatever's on the shelf."
+  ],
+  [
+   "t-3254025544",
+   "06b15a91-693e",
+   "Ja, anything works on that front; I'm not casting a lead."
+  ],
+  [
+   "t-275498f5da",
+   "06b15a91-c307",
+   "Ja, anything works on that front; I'm not casting a lead."
+  ],
+  [
+   "t-275498f5da",
+   "06b15a91-c307",
+   "Any of them will do for me, since I'm just here to tick the box."
+  ],
+  [
+   "t-0040fbe66b",
+   "06b15a91-693e",
+   "Pick whichever you like, I won't be fussed."
+  ],
+  [
+   "t-0040fbe66b",
+   "06b15a91-693e",
+   "Any of them will do for me, since I'm just here to tick the box."
+  ],
+  [
+   "t-dea5de2a48",
+   "06b15a91-c307",
+   "No opinion from me on that one, shame; I'm happy with whatever turns up."
+  ],
+  [
+   "t-dea5de2a48",
+   "06b15a91-c307",
+   "I'm open on that, so pick from whatever's on the shelf."
+  ],
+  [
+   "t-3553587b35",
+   "06b15a91-c307",
+   "Pick whichever you like, I won't be fussed."
+  ],
+  [
+   "t-2f74bb051d",
+   "06b15a91-693e",
+   "No opinion from me on that one, shame; I'm happy with whatever turns up."
+  ],
+  [
+   "t-4c419a2ae3",
+   "06b15a91-c307",
+   "Nothing in particular comes to mind, so surprise me."
+  ]
+ ],
+ "per_run": {
+  "06b15a91-693e": {
+   "zero": 18,
+   "eps": 30,
+   "steps": 83,
+   "find_goods": 33,
+   "detail_product": 45,
+   "contact_customer": 5
+  },
+  "06b15a91-c307": {
+   "zero": 16,
+   "eps": 30,
+   "steps": 117,
+   "trolley_contents": 3,
+   "find_goods": 55,
+   "detail_product": 49,
+   "contact_customer": 10
+  }
+ }
+}

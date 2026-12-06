@@ -1,0 +1,122 @@
+{
+ "artifact": "../submitted/single_precision.py",
+ "task": "t-38edeb49f9",
+ "flags": [
+  "unit",
+  "unit_cents"
+ ],
+ "variant": "unit",
+ "steps": 5,
+ "world_calls": [
+  [
+   "find_goods",
+   {
+    "free_search_for": "Dining room sets"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-66c7273dde6a"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-6ab4be5c1b0b"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-7228321fd1f1"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-9669d2ceec5b"
+   }
+  ]
+ ],
+ "outcome": null,
+ "inference_calls": 11,
+ "by_task": {
+  "single.observe": 5,
+  "single.relation": 4,
+  "single.request": 1,
+  "single.search": 1
+ },
+ "by_model": {
+  "anthropic/claude-haiku-5.5": 11
+ },
+ "request_chars": [
+  [
+   "single.request",
+   "anthropic/claude-haiku-5.5",
+   10380
+  ],
+  [
+   "single.observe",
+   "anthropic/claude-haiku-5.5",
+   5911
+  ],
+  [
+   "single.observe",
+   "anthropic/claude-haiku-5.5",
+   4523
+  ],
+  [
+   "single.relation",
+   "anthropic/claude-haiku-5.5",
+   2337
+  ],
+  [
+   "single.observe",
+   "anthropic/claude-haiku-5.5",
+   4523
+  ],
+  [
+   "single.relation",
+   "anthropic/claude-haiku-5.5",
+   2337
+  ],
+  [
+   "single.observe",
+   "anthropic/claude-haiku-5.5",
+   4523
+  ],
+  [
+   "single.relation",
+   "anthropic/claude-haiku-5.5",
+   2337
+  ],
+  [
+   "single.observe",
+   "anthropic/claude-haiku-5.5",
+   4523
+  ],
+  [
+   "single.relation",
+   "anthropic/claude-haiku-5.5",
+   2337
+  ],
+  [
+   "single.search",
+   "anthropic/claude-haiku-5.5",
+   4615
+  ]
+ ],
+ "compile_errors": [],
+ "blocked_events": [
+  {
+   "event": "episode",
+   "step": 5,
+   "stage": "resolve",
+   "outcome": "unresolved",
+   "calls": 11,
+   "request_revision": 0
+  }
+ ],
+ "seconds": 0.01
+}

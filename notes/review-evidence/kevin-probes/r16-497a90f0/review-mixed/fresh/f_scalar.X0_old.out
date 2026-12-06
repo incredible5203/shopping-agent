@@ -1,0 +1,11 @@
+X0 old declared boolean false                   -> UNFINISHED steps=7  asks=1 ok 
+X0 old declared integer 1                       -> UNFINISHED steps=7  asks=1 ok 
+X0 old declared number + bare true              -> UNFINISHED steps=7  asks=1 ok 
+X0 old declared string + bare true              -> UNFINISHED steps=7  asks=1 ok 
+X0 old undeclared {"value": true}               -> BUY a      steps=8  asks=1 WRONG 
+X0 old undeclared [true]                        -> UNFINISHED steps=7  asks=1 ok 
+X0 old undeclared text "true"                   -> UNFINISHED steps=8  asks=2  
+X0 old undeclared text "Yes, go ahead."         -> UNFINISHED steps=7  asks=1 LOST 
+X0 old declared boolean (+description) true     -> BUY a      steps=8  asks=1 ok 
+X0 old declared type list [boolean,null] true   -> BUY a      steps=8  asks=1  
+X0 old declared object {approved:true}          -> UNFINISHED steps=7  asks=1  

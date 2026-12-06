@@ -1,0 +1,49 @@
+{
+ "artifact": "../submitted/single_precision.py",
+ "task": "t-6d9462687c",
+ "flags": [
+  "noq",
+  "unit"
+ ],
+ "variant": "unit",
+ "steps": 0,
+ "world_calls": [],
+ "outcome": null,
+ "inference_calls": 2,
+ "by_task": {
+  "single.request": 2
+ },
+ "by_model": {
+  "anthropic/claude-haiku-5.5": 1,
+  "anthropic/claude-sonnet-5": 1
+ },
+ "request_chars": [
+  [
+   "single.request",
+   "anthropic/claude-haiku-5.5",
+   10476
+  ],
+  [
+   "single.request",
+   "anthropic/claude-sonnet-5",
+   14451
+  ]
+ ],
+ "compile_errors": [
+  {
+   "reason": "unowned_financial_unit",
+   "source": "Only what's on the shelf, thanks, nothing that has to be ordered in or waited on. I want something from dining room sets where the table base is solid. I closed the month-end books at four and walked into the empty dining room, a bare stage waiting for its set. I can spend 2200 US cents, not a cent over. Total of 3 messages from your side, no more. I want a solid table base, and Sunday lunch guests will take in the whole ensemble the moment they walk in. Wrap up inside 38 steps, otherwise it doesn't count. Nothing found? Just say so, and don't offer a substitute. The rest of the house is done, so this is the last scene."
+  }
+ ],
+ "blocked_events": [
+  {
+   "event": "episode",
+   "step": 0,
+   "stage": "compile",
+   "outcome": "unresolved",
+   "reason": "request_compilation_failed",
+   "calls": 2
+  }
+ ],
+ "seconds": 0.01
+}

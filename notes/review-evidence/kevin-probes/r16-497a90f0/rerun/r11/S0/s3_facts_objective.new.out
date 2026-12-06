@@ -1,0 +1,19 @@
+[F1 hard condition on parent fact 'model'] outcome=UNFINISHED (no order/decline) env_steps=4 inference_calls=9
+    calls: ['search', 'view', 'view', 'view']
+    blocked: []
+[F2 same condition bound to @title] outcome=UNFINISHED (no order/decline) env_steps=11 inference_calls=14
+    calls: ['search', 'view', 'view', 'view', 'message', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message']
+    messages: ['For your request for headphones, do you have a requirement for the observed property model?', 'What model do you need for headphones? Observed values: . Say no preference if none.', 'For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?', 'For BL22B headphones beige (h2/h2-b), would you say BL22B headphones beige counts as BL22B?']
+    blocked: ['approved_offer_not_certified_under_retained_conditions']
+[G1 cheapest, objective.global=True] outcome=UNFINISHED (no order/decline) env_steps=11 inference_calls=14
+    calls: ['search', 'view', 'view', 'view', 'message', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message']
+    messages: ['For your request for headphones, do you have a requirement for the observed property model?', 'What model do you need for headphones? Observed values: . Say no preference if none.', 'For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?', 'For BL22B headphones beige (h2/h2-b), would you say BL22B headphones beige counts as BL22B?']
+    blocked: []
+[G2 cheapest, objective.global omitted] outcome=UNFINISHED (no order/decline) env_steps=11 inference_calls=14
+    calls: ['search', 'view', 'view', 'view', 'message', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message']
+    messages: ['For your request for headphones, do you have a requirement for the observed property model?', 'What model do you need for headphones? Observed values: . Say no preference if none.', 'For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?', 'For BL22B headphones beige (h2/h2-b), would you say BL22B headphones beige counts as BL22B?']
+    blocked: []
+[G3 cheapest, objective.global=False] outcome=UNFINISHED (no order/decline) env_steps=11 inference_calls=14
+    calls: ['search', 'view', 'view', 'view', 'message', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message']
+    messages: ['For your request for headphones, do you have a requirement for the observed property model?', 'What model do you need for headphones? Observed values: . Say no preference if none.', 'For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?', 'For BL22B headphones beige (h2/h2-b), would you say BL22B headphones beige counts as BL22B?']
+    blocked: []

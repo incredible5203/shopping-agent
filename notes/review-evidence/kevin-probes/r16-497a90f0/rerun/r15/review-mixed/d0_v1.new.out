@@ -1,0 +1,7 @@
+v18 BUY h1-r@459 10 ['search(BL22B headphones)', 'view(h1)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'message(Is BL22B headphones )', 'message(Is QX9 headphones re)', 'add_to_cart(h1-r)', 'place_test_order(h1-r)']
+refresh targets: set()
+candidates: [('h1', ''), ('h1', 'h1-r'), ('h2', ''), ('h2', 'h2-b'), ('h3', ''), ('h3', 'h3-r')]
+floors: {('h1', '', 'in_stock'): 3, ('h1', 'h1-r', 'in_stock'): 3}
+stock: {('h1', ''): True, ('h1', 'h1-r'): True, ('h2', ''): True, ('h2', 'h2-b'): True, ('h3', ''): True, ('h3', 'h3-r'): True}
+sweep V1 natural: min=12 monotone=True {'UNFINISHED': (1, 11, 11), 'BUY h1-r@459': (12, 30, 19)}
+sweep plain normal: min=11 monotone=True {'UNFINISHED': (1, 10, 10), 'BUY h1-r@459': (11, 30, 20)}

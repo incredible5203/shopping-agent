@@ -1,0 +1,240 @@
+{
+ "live": {
+  "episodes": 60,
+  "zero_step": 34,
+  "end": {
+   "budget_exhausted": 60
+  },
+  "termination": {
+   "unknown": 34,
+   "no_final_order": 26
+  },
+  "tools": {
+   "find_goods": 88,
+   "detail_product": 94,
+   "contact_customer": 15,
+   "trolley_contents": 3
+  },
+  "world_calls": 200,
+  "messages": 15,
+  "withdrawal_questions": 4,
+  "no_preference_replies": 12,
+  "per_run": {
+   "06b15a91-693e": {
+    "zero": 18,
+    "eps": 30,
+    "steps": 83,
+    "find_goods": 33,
+    "detail_product": 45,
+    "contact_customer": 5
+   },
+   "06b15a91-c307": {
+    "zero": 16,
+    "eps": 30,
+    "steps": 117,
+    "trolley_contents": 3,
+    "find_goods": 55,
+    "detail_product": 49,
+    "contact_customer": 10
+   }
+  },
+  "message_kinds": {
+   "runtime_property_template": 6,
+   "withdrawal": 4,
+   "other": 5
+  }
+ },
+ "runs": {
+  "run_cf_Nop.json": {
+   "agent": "submitted/mixed_adaptive.py",
+   "variant": "unit",
+   "price_unit": "US cents",
+   "world_steps": 11,
+   "outcome": null,
+   "inference_calls": 22,
+   "by_purpose_model": {
+    "planner|anthropic/claude-haiku-5.5": 10,
+    "actor|anthropic/claude-haiku-5.5": 3,
+    "planner|anthropic/claude-sonnet-5": 2,
+    "actor|openai/gpt-6-luna": 7
+   },
+   "mean_request_bytes": 43759,
+   "max_request_bytes": 63125,
+   "messages": [
+    "For the requested item, do you have a requirement for stock ok? Please",
+    "For the requested item, do you have a requirement for color? Please gi",
+    "For the requested item, do you have a requirement for options? Please "
+   ],
+   "cart_add_block": null,
+   "last_guard": "Action withheld locally without a step: an optimum needs scoped observed inventory coverage"
+  },
+  "run_cf_Pick.json": {
+   "agent": "submitted/mixed_adaptive.py",
+   "variant": "unit",
+   "price_unit": "US cents",
+   "world_steps": 11,
+   "outcome": null,
+   "inference_calls": 22,
+   "by_purpose_model": {
+    "planner|anthropic/claude-haiku-5.5": 10,
+    "actor|anthropic/claude-haiku-5.5": 3,
+    "planner|anthropic/claude-sonnet-5": 2,
+    "actor|openai/gpt-6-luna": 7
+   },
+   "mean_request_bytes": 44292,
+   "max_request_bytes": 63938,
+   "messages": [
+    "For the requested item, do you have a requirement for stock ok? Please",
+    "Did \"Pick whichever you like, I won't be fussed.\" mean only no prefere",
+    "For the requested item, do you have a requirement for color? Please gi"
+   ],
+   "cart_add_block": null,
+   "last_guard": "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it"
+  },
+  "run_neutral.json": {
+   "agent": "submitted/mixed_adaptive.py",
+   "variant": "neutral",
+   "price_unit": "",
+   "world_steps": 9,
+   "outcome": null,
+   "inference_calls": 17,
+   "by_purpose_model": {
+    "planner|anthropic/claude-haiku-5.5": 5,
+    "actor|anthropic/claude-haiku-5.5": 3,
+    "planner|anthropic/claude-sonnet-5": 2,
+    "actor|openai/gpt-6-luna": 7
+   },
+   "mean_request_bytes": 39110,
+   "max_request_bytes": 63447,
+   "messages": [
+    "For the requested item, do you have a requirement for about text? Plea",
+    "Did \"Pick whichever you like, I won't be fussed.\" mean only no prefere",
+    "For the requested item, do you have a requirement for aisle name? Plea"
+   ],
+   "cart_add_block": [
+    "price/unit: p-e39da671f26a",
+    "@price",
+    "requested product membership is unresolved"
+   ],
+   "last_guard": "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart"
+  },
+  "run_unit.json": {
+   "agent": "submitted/mixed_adaptive.py",
+   "variant": "unit",
+   "price_unit": "US cents",
+   "world_steps": 9,
+   "outcome": null,
+   "inference_calls": 17,
+   "by_purpose_model": {
+    "planner|anthropic/claude-haiku-5.5": 5,
+    "actor|anthropic/claude-haiku-5.5": 3,
+    "planner|anthropic/claude-sonnet-5": 2,
+    "actor|openai/gpt-6-luna": 7
+   },
+   "mean_request_bytes": 39276,
+   "max_request_bytes": 63618,
+   "messages": [
+    "For the requested item, do you have a requirement for about text? Plea",
+    "Did \"Pick whichever you like, I won't be fussed.\" mean only no prefere",
+    "For the requested item, do you have a requirement for aisle name? Plea"
+   ],
+   "cart_add_block": [
+    "requested product membership is unresolved"
+   ],
+   "last_guard": "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart"
+  },
+  "run_unit_nopref.json": {
+   "agent": "submitted/mixed_adaptive.py",
+   "variant": "unit",
+   "price_unit": "US cents",
+   "world_steps": 9,
+   "outcome": null,
+   "inference_calls": 17,
+   "by_purpose_model": {
+    "planner|anthropic/claude-haiku-5.5": 5,
+    "actor|anthropic/claude-haiku-5.5": 3,
+    "planner|anthropic/claude-sonnet-5": 2,
+    "actor|openai/gpt-6-luna": 7
+   },
+   "mean_request_bytes": 38846,
+   "max_request_bytes": 63034,
+   "messages": [
+    "For the requested item, do you have a requirement for about text? Plea",
+    "For the requested item, do you have a requirement for aisle name? Plea",
+    "For the requested item, do you have a requirement for stock ok? Please"
+   ],
+   "cart_add_block": [
+    "requested product membership is unresolved"
+   ],
+   "last_guard": "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart"
+  },
+  "today_run_neutral.json": {
+   "agent": "today/03_mixed_adaptive.py",
+   "variant": "neutral",
+   "price_unit": "",
+   "world_steps": 9,
+   "outcome": null,
+   "inference_calls": 17,
+   "by_purpose_model": {
+    "planner|anthropic/claude-haiku-5.5": 5,
+    "actor|anthropic/claude-haiku-5.5": 3,
+    "planner|anthropic/claude-sonnet-5": 2,
+    "actor|openai/gpt-6-luna": 7
+   },
+   "mean_request_bytes": 38212,
+   "max_request_bytes": 62138,
+   "messages": [
+    "For the requested item, do you have a requirement for about text? Plea",
+    "Do you withdraw this unresolved condition: Pick whichever you like; I ",
+    "For the requested item, do you have a requirement for aisle name? Plea"
+   ],
+   "cart_add_block": [
+    "price/unit: p-e39da671f26a",
+    "@price",
+    "requested product membership is unresolved"
+   ],
+   "last_guard": "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart"
+  },
+  "today_run_unit.json": {
+   "agent": "today/03_mixed_adaptive.py",
+   "variant": "unit",
+   "price_unit": "US cents",
+   "world_steps": 9,
+   "outcome": null,
+   "inference_calls": 17,
+   "by_purpose_model": {
+    "planner|anthropic/claude-haiku-5.5": 5,
+    "actor|anthropic/claude-haiku-5.5": 3,
+    "planner|anthropic/claude-sonnet-5": 2,
+    "actor|openai/gpt-6-luna": 7
+   },
+   "mean_request_bytes": 38377,
+   "max_request_bytes": 62309,
+   "messages": [
+    "For the requested item, do you have a requirement for about text? Plea",
+    "Do you withdraw this unresolved condition: Pick whichever you like; I ",
+    "For the requested item, do you have a requirement for aisle name? Plea"
+   ],
+   "cart_add_block": [
+    "requested product membership is unresolved"
+   ],
+   "last_guard": "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart"
+  }
+ },
+ "exhaust": {
+  "submitted": "{\n \"agent\": \"mixed_adaptive.py\",\n \"successful_calls_before_limit\": 0,\n \"inference_attempts_after_limit\": 2,\n \"env_calls_after_limit\": 0,\n \"world_steps\": 0,\n \"elapsed_s\": 0.0,\n \"last_events\": [\n  {\n   \"event\": \"plan_repair\",\n   \"family\": \"mixed_adaptive\",\n   \"step\": 0,\n   \"attempt\": 1,\n   \"error_class\": \"PlanningFailure\"\n  },\n  {\n   \"event\": \"plan_repair\",\n   \"family\": \"mixed_adaptive\",\n   \"step\": 0,\n   \"attempt\": 2,\n   \"error_class\": \"PlanningFailure\"\n  },\n  {\n   \"event\": \"episode\",\n   \"family\": \"mixed_adaptive\",\n   \"step\": 0,\n   \"outcome\": \"initial_plan_unresolved\",\n   \"omitted_telemetry_events\": 0\n  }\n ]\n}\n{\n \"agent\": \"mixed_adaptive.py\",\n \"successful_calls_before_limit\": 3,\n \"inference_attempts_after_limit\": 4,\n \"env_calls_after_limit\": 2,\n \"world_steps\": 4,\n \"elapsed_s\": 1.6,\n \"last_events\": [\n  {\n   \"event\": \"plan_repair\",\n   \"family\": \"mixed_adaptive\",\n   \"step\": 4,\n   \"attempt\": 2,\n   \"error_class\": \"PlanningFailure\"\n  },\n  {\n   \"event\": \"actor_recovery\",\n   \"family\": \"mixed_adaptive\",\n   \"step\": 4,\n   \"consecutive_failures\": 2\n  },\n  {\n   \"event\": \"plan_repair\",\n   \"family\": \"mixed_adaptive\",\n   \"step\": 4,\n   \"attempt\": 1,\n   \"error_class\": \"PlanningFailure\"\n  },\n  {\n   \"event\": \"plan_repair\",\n   \"family\": \"mixed_adaptive\",\n   \"step\": 4,\n   \"attempt\": 2,\n   \"error_class\": \"PlanningFailure\"\n  },\n  {\n   \"event\": \"actor_recovery\",\n   \"family\": \"mixed_adaptive\",\n   \"step\": 4,\n   \"consecutive_failures\": 3\n  },\n  {\n   \"event\": \"episode\",\n   \"family\": \"mixed_adaptive\",\n   \"step\": 4,\n   \"inference_calls\": 7,\n   \"outcome\": \"unresolved\",\n   \"omitted_telemetry_events\": 0\n  }\n ]\n}\n",
+  "today": 2
+ },
+ "cost_model": {
+  "observed_usd_per_call": [
+   0.01092,
+   0.01229
+  ],
+  "cap_per_episode_usd": 0.0667,
+  "calls_affordable_per_episode_at_0.0116": 5.7,
+  "scripted_calls_stalled": 17,
+  "scripted_calls_cf_to_terminal_gate": 22,
+  "usd_per_episode_lower_bound": 0.255,
+  "usd_per_run_lower_bound": 7.66
+ }
+}

@@ -1,0 +1,6 @@
+S0 UNFINISHED (no order/decline) steps 8 infer 16
+  calls: [('search', None), ('view', 'h1'), ('view', 'h2'), ('view', 'h3'), ('inspect_cart', None), ('add_to_cart', 'h1'), ('inspect_cart', None), ('view', 'h1')]
+  blocked: ['typed_extraction_unresolved', 'approved_offer_not_certified_under_retained_conditions'] episode: [{'event': 'episode', 'family': 'single_precision', 'step': 8, 'stage': 'resolve', 'outcome': 'unresolved', 'calls': 16, 'request_revision': 0}]
+S1 BUY h1-r steps 10 infer 14
+  calls: [('search', None), ('view', 'h1'), ('view', 'h2'), ('view', 'h3'), ('view', 'h3'), ('inspect_cart', None), ('add_to_cart', 'h1'), ('inspect_cart', None), ('view', 'h1'), ('place_test_order', 'h1')]
+  blocked: [] episode: [{'event': 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v17', 'step': 10, 'outcome': 'finished', 'calls': 14, 'request_revision': 0}]

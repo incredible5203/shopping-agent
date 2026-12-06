@@ -1,0 +1,24 @@
+N3 unrelated QX9 stockout at red add; planner then adds beige (red stays in cart) new -> UNFINISHED steps=10 planner=12 episode=[('unresolved', 10)]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones red (h1,)', 'message(Is BL22B headphones beige (h)', 'message(Is QX9 headphones red (h3, S)', 'add_to_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested item, do y)']
+      last guard: ['Action withheld locally without a step: terminal lines must reconcile the complete actual cart', 'Action withheld locally without a step: terminal lines must reconcile the complete actual cart', 'Action withheld locally without a step: terminal lines must reconcile the complete actual cart']
+      msg> Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no.
+      msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+      msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.
+N3-notrigger                                                 new -> UNFINISHED steps=10 planner=12 episode=[('unresolved', 10)]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones red (h1,)', 'message(Is BL22B headphones beige (h)', 'message(Is QX9 headphones red (h3, S)', 'add_to_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested item, do y)']
+      last guard: ['Action withheld locally without a step: terminal lines must reconcile the complete actual cart', 'Action withheld locally without a step: terminal lines must reconcile the complete actual cart', 'Action withheld locally without a step: terminal lines must reconcile the complete actual cart']
+      msg> Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no.
+      msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+      msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.
+N3 unrelated QX9 stockout at red add; planner then adds beige (red stays in cart) old -> UNFINISHED steps=10 planner=12 episode=[('unresolved', 10)]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(For your requested headphone)', 'message(For your requested headphone)', 'message(For your requested headphone)', 'add_to_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested item, do y)']
+      last guard: ['Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}', 'Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}', 'Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}']
+      msg> For your requested headphones with qualifiers {}, does the listing BL22B headphones beige (h2, SKU h2-b) with observed attributes {"@title":"BL22B headphones beige","cond
+      msg> For your requested headphones with qualifiers {}, does the listing QX9 headphones red (h3, SKU h3-r) with observed attributes {"@title":"QX9 headphones red","condition":"
+      msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.
+N3-notrigger                                                 old -> UNFINISHED steps=10 planner=12 episode=[('unresolved', 10)]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(For your requested headphone)', 'message(For your requested headphone)', 'message(For your requested headphone)', 'add_to_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested item, do y)']
+      last guard: ['Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}', 'Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}', 'Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}']
+      msg> For your requested headphones with qualifiers {}, does the listing BL22B headphones beige (h2, SKU h2-b) with observed attributes {"@title":"BL22B headphones beige","cond
+      msg> For your requested headphones with qualifiers {}, does the listing QX9 headphones red (h3, SKU h3-r) with observed attributes {"@title":"QX9 headphones red","condition":"
+      msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.

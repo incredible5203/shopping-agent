@@ -1,0 +1,450 @@
+{
+ "agent": "submitted/mixed_adaptive.py",
+ "task": "t-38edeb49f9",
+ "variant": "unit",
+ "price_unit": "US cents",
+ "elapsed_s": 0.2,
+ "world_steps": 9,
+ "world_calls": [
+  [
+   "find_goods",
+   {
+    "free_search_for": "dining room set plastic"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-239119046405"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-6b10840a20f0"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-e39da671f26a"
+   }
+  ],
+  [
+   "contact_customer",
+   {
+    "note_text": "For the requested item, do you have a requirement for about text? Please give the value or limit, or say you have no preference."
+   }
+  ],
+  [
+   "contact_customer",
+   {
+    "note_text": "For the requested item, do you have a requirement for aisle name? Please give the value or limit, or say you have no preference."
+   }
+  ],
+  [
+   "contact_customer",
+   {
+    "note_text": "For the requested item, do you have a requirement for stock ok? Please give the value or limit, or say you have no preference."
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-33e8e52c5d52"
+   }
+  ],
+  [
+   "trolley_contents",
+   {}
+  ]
+ ],
+ "outcome": null,
+ "inference_calls": 17,
+ "by_purpose_model": {
+  "planner|anthropic/claude-haiku-5.5": 5,
+  "actor|anthropic/claude-haiku-5.5": 3,
+  "planner|anthropic/claude-sonnet-5": 2,
+  "actor|openai/gpt-6-luna": 7
+ },
+ "mean_request_bytes": 38846,
+ "max_request_bytes": 63034,
+ "episode_events": [
+  {
+   "event": "episode",
+   "family": "mixed_adaptive",
+   "step": 9,
+   "inference_calls": 17,
+   "outcome": "unresolved",
+   "omitted_telemetry_events": 0
+  }
+ ],
+ "last_guard_feedback": [
+  "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+  "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+  "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart"
+ ],
+ "guard_diag": [
+  {
+   "tool": "put_in_trolley",
+   "args": {
+    "chosen_item_id": "p-e39da671f26a",
+    "how_many": 1
+   },
+   "reason": "an unverified or currently unaffordable item cannot enter the cart",
+   "base": {
+    "status": "unknown",
+    "failed": [],
+    "unknown": [
+     "requested product membership is unresolved"
+    ]
+   },
+   "unary": {
+    "passed": true,
+    "detail": "Assessment(status='pass', failures=(), unknown=(), satisfied=('material', '@price', '@stock'))"
+   },
+   "member": "unresolved",
+   "money_unit": "US cents",
+   "price_unit": "US cents"
+  },
+  {
+   "tool": "put_in_trolley",
+   "args": {
+    "chosen_item_id": "p-e39da671f26a",
+    "how_many": 1
+   },
+   "reason": "an unverified or currently unaffordable item cannot enter the cart",
+   "base": {
+    "status": "unknown",
+    "failed": [],
+    "unknown": [
+     "requested product membership is unresolved"
+    ]
+   },
+   "unary": {
+    "passed": true,
+    "detail": "Assessment(status='pass', failures=(), unknown=(), satisfied=('material', '@price', '@stock'))"
+   },
+   "member": "unresolved",
+   "money_unit": "US cents",
+   "price_unit": "US cents"
+  }
+ ],
+ "patch_reply_keys": [
+  [],
+  [
+   "membership_evidence"
+  ],
+  [
+   "membership_evidence"
+  ],
+  [
+   "clarification_results",
+   "membership_evidence",
+   "reply_interpretations"
+  ],
+  [
+   "clarification_results",
+   "membership_evidence",
+   "reply_interpretations"
+  ],
+  [
+   "clarification_results",
+   "membership_evidence",
+   "reply_interpretations"
+  ],
+  [
+   "clarification_results",
+   "membership_evidence",
+   "reply_interpretations"
+  ]
+ ],
+ "call_log": [
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 42060,
+   "steps_left": 38,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 15484,
+   "steps_left": 37,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": [
+     "r_material",
+     "r_price",
+     "r_stock"
+    ]
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 52139,
+   "steps_left": 36,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": [
+     "r_material"
+    ]
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 55844,
+   "steps_left": 34,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-sonnet-5",
+   "bytes": 57406,
+   "steps_left": 33,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-sonnet-5",
+   "bytes": 58909,
+   "steps_left": 32,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 60347,
+   "steps_left": 31,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 27735,
+   "steps_left": 30,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 63034,
+   "steps_left": 29,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 28046,
+   "steps_left": 29,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "openai/gpt-6-luna",
+   "bytes": 28146,
+   "steps_left": 29,
+   "guard_feedback": [
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "openai/gpt-6-luna",
+   "bytes": 28259,
+   "steps_left": 29,
+   "guard_feedback": [
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "openai/gpt-6-luna",
+   "bytes": 28370,
+   "steps_left": 29,
+   "guard_feedback": [
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "openai/gpt-6-luna",
+   "bytes": 28483,
+   "steps_left": 29,
+   "guard_feedback": [
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "openai/gpt-6-luna",
+   "bytes": 28595,
+   "steps_left": 29,
+   "guard_feedback": [
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "openai/gpt-6-luna",
+   "bytes": 28706,
+   "steps_left": 29,
+   "guard_feedback": [
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "openai/gpt-6-luna",
+   "bytes": 28818,
+   "steps_left": 29,
+   "guard_feedback": [
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart",
+    "Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  }
+ ]
+}

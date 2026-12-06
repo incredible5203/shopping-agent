@@ -1,0 +1,16 @@
+S0 'Add a variant to the cart (2 units).'
+  calls: [('search', None), ('view', None), ('view', None), ('view', None), ('inspect_cart', None), ('add_to_cart', 'h1-r'), ('inspect_cart', None), ('view', None), ('place_test_order', 'h1-r')]
+  order: {'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'payable': 120, 'currency': 'PHP'}
+  obs after add: [{'added': {'product_id': 'h1', 'sku': 'h1-r', 'price': 60, 'currency': 'PHP', 'in_stock': True, 'options': 'red'}, 'cart': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60, 'currency': 'PHP'}]}]
+S0 'Add a variant to the cart. Adds the variant in pairs.'
+  calls: [('search', None), ('view', None), ('view', None), ('view', None), ('inspect_cart', None), ('add_to_cart', 'h1-r'), ('inspect_cart', None), ('view', None), ('place_test_order', 'h1-r')]
+  order: {'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'payable': 120, 'currency': 'PHP'}
+  obs after add: [{'added': {'product_id': 'h1', 'sku': 'h1-r', 'price': 60, 'currency': 'PHP', 'in_stock': True, 'options': 'red'}, 'cart': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60, 'currency': 'PHP'}]}]
+S1 'Add a variant to the cart (2 units).'
+  calls: [('search', None), ('view', None), ('view', None), ('view', None), ('inspect_cart', None), ('add_to_cart', 'h1-r'), ('inspect_cart', None), ('view', None), ('place_test_order', 'h1-r')]
+  order: {'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'payable': 120, 'currency': 'PHP'}
+  obs after add: [{'added': {'product_id': 'h1', 'sku': 'h1-r', 'price': 60, 'currency': 'PHP', 'in_stock': True, 'options': 'red'}, 'cart': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60, 'currency': 'PHP'}]}]
+S1 'Add a variant to the cart. Adds the variant in pairs.'
+  calls: [('search', None), ('view', None), ('view', None), ('view', None), ('inspect_cart', None), ('add_to_cart', 'h1-r'), ('inspect_cart', None), ('view', None), ('place_test_order', 'h1-r')]
+  order: {'product_id': 'h1', 'sku': 'h1-r', 'quantity_actually_ordered': 2, 'payable': 120, 'currency': 'PHP'}
+  obs after add: [{'added': {'product_id': 'h1', 'sku': 'h1-r', 'price': 60, 'currency': 'PHP', 'in_stock': True, 'options': 'red'}, 'cart': [{'product_id': 'h1', 'sku': 'h1-r', 'price_at_add': 60, 'currency': 'PHP'}]}]

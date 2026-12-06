@@ -1,0 +1,283 @@
+M0 /work/_tensor/oro/private/oro/miners/02_multi_optimizer/agent.py 422361 bytes sha256=1f573ff65da4 id=multi_optimizer.constraint_table.v19
+M1 /work/_tensor/oro/private/oro/miners/02_multi_optimizer/agent_v1.py 342341 bytes sha256=912acf5f5470 id=multi_optimizer.basket_frontier.v17
+M0 S1/cart appr=0 q=None RIGHT    asked=['pref:colour', 'pref:material'] -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S1/cart appr=0 q=1    WRONG    asked=['pref:colour'] -> BUY sax1@300 | steps=9/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S1/cart appr=0 q=2    RIGHT    asked=['pref:colour', 'pref:material'] -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S1/cart appr=1 q=None RIGHT    asked=['pref:colour', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=13/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S1/cart appr=1 q=1    WRONG    asked=['approval'] -> BUY sax1@300 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S1/cart appr=1 q=2    WRONG    asked=['pref:colour', 'approval'] -> BUY sax1@300 | steps=11/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S1/direct appr=0 q=None RIGHT    asked=['pref:colour', 'pref:material'] -> BUY sbx1@400 | steps=8/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S1/direct appr=0 q=1    WRONG    asked=['pref:colour'] -> BUY sax1@300 | steps=6/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S1/direct appr=0 q=2    RIGHT    asked=['pref:colour', 'pref:material'] -> BUY sbx1@400 | steps=8/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S1/direct appr=1 q=None RIGHT    asked=['pref:colour', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=10/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S1/direct appr=1 q=1    WRONG    asked=['approval'] -> BUY sax1@300 | steps=7/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S1/direct appr=1 q=2    WRONG    asked=['pref:colour', 'approval'] -> BUY sax1@300 | steps=8/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S2/cart appr=0 q=None RIGHT    asked=['pref:colour', 'pref:weight'] -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S2/cart appr=0 q=1    RIGHT    asked=['pref:colour'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S2/cart appr=0 q=2    RIGHT    asked=['pref:colour', 'pref:weight'] -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S2/cart appr=1 q=None RIGHT    asked=['pref:colour', 'pref:weight', 'approval'] -> BUY sbx1@400 | steps=13/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S2/cart appr=1 q=1    WRONG    asked=['approval'] -> BUY sax1@300 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S2/cart appr=1 q=2    RIGHT    asked=['pref:colour', 'approval'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S3/cart appr=0 q=None RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=12/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S3/cart appr=0 q=3    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=12/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S3/cart appr=0 q=4    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=12/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S3/cart appr=1 q=None RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=14/30 msgs=4 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S3/cart appr=1 q=3    WRONG    asked=['pref:colour', 'pref:finish', 'approval'] -> BUY sax1@300 | steps=12/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S3/cart appr=1 q=4    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=14/30 msgs=4 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S3/direct appr=0 q=None RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=9/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S3/direct appr=0 q=3    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=9/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S3/direct appr=0 q=4    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=9/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S3/direct appr=1 q=None RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=11/30 msgs=4 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S3/direct appr=1 q=3    WRONG    asked=['pref:colour', 'pref:finish', 'approval'] -> BUY sax1@300 | steps=9/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S3/direct appr=1 q=4    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=11/30 msgs=4 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S4/cart appr=0 q=None RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=12/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S4/cart appr=0 q=3    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=12/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S4/cart appr=0 q=4    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=12/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S4/cart appr=1 q=None RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=14/30 msgs=4 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S4/cart appr=1 q=3    WRONG    asked=['pref:colour', 'pref:finish', 'approval'] -> BUY sax1@300 | steps=12/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S4/cart appr=1 q=4    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=14/30 msgs=4 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S4/direct appr=0 q=None RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=9/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S4/direct appr=0 q=3    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=9/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S4/direct appr=0 q=4    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=9/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S4/direct appr=1 q=None RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=11/30 msgs=4 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S4/direct appr=1 q=3    WRONG    asked=['pref:colour', 'pref:finish', 'approval'] -> BUY sax1@300 | steps=9/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S4/direct appr=1 q=4    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=11/30 msgs=4 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S5/cart appr=0 q=None RIGHT    asked=['pref:colour', 'pref:material'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S5/cart appr=0 q=1    WRONG    asked=['pref:colour'] -> BUY sax1@300 | steps=10/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S5/cart appr=0 q=2    RIGHT    asked=['pref:colour', 'pref:material'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S5/cart appr=1 q=None RIGHT    asked=['pref:colour', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=14/30 msgs=3 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S5/cart appr=1 q=1    WRONG    asked=['approval'] -> BUY sax1@300 | steps=11/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S5/cart appr=1 q=2    WRONG    asked=['pref:colour', 'approval'] -> BUY sax1@300 | steps=12/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S5/direct appr=0 q=None RIGHT    asked=['pref:colour', 'pref:material'] -> BUY sbx1@400 | steps=9/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S5/direct appr=0 q=1    WRONG    asked=['pref:colour'] -> BUY sax1@300 | steps=7/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S5/direct appr=0 q=2    RIGHT    asked=['pref:colour', 'pref:material'] -> BUY sbx1@400 | steps=9/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S5/direct appr=1 q=None RIGHT    asked=['pref:colour', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=11/30 msgs=3 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S5/direct appr=1 q=1    WRONG    asked=['approval'] -> BUY sax1@300 | steps=8/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S5/direct appr=1 q=2    WRONG    asked=['pref:colour', 'approval'] -> BUY sax1@300 | steps=9/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S6/cart appr=0 q=None RIGHT    asked=['pref:material', 'pref:options'] -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S6/cart appr=0 q=1    RIGHT    asked=['pref:material'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S6/cart appr=0 q=2    RIGHT    asked=['pref:material', 'pref:options'] -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S6/cart appr=1 q=None RIGHT    asked=['pref:material', 'pref:options', 'approval'] -> BUY sbx1@400 | steps=13/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S6/cart appr=1 q=1    WRONG    asked=['approval'] -> BUY sax1@300 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S6/cart appr=1 q=2    RIGHT    asked=['pref:material', 'approval'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S7 refusal_with_need loc=facts q=None RIGHT    asked=['pref:material', 'approval'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S7 refusal_with_need loc=facts q=1    NOFINISH asked=['approval'] -> NOFINISH | steps=14/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=['required procedure allowance reserved', 'required purchase consent remains unresolved or refused'] viol=[] esc=None hung=False 
+      msg1 (67ch): 'May I buy 1 x Acme Widget A (ID pa, SKU sa); final payable 300 PHP?' -> 'No, it has to be steel.'
+M0 S7 refusal_with_need loc=facts q=2    RIGHT    asked=['pref:material', 'approval'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+      msg1 (92ch): 'For your requested widget, any preference for material? Observed values: "plastic", "steel".' -> 'It has to be steel, actually.'
+      msg2 (67ch): 'May I buy 1 x Acme Widget B (ID pb, SKU sb); final payable 400 PHP?' -> 'Yes.'
+M0 S7 refusal_with_need loc=title q=None RIGHT    asked=['approval', 'approval'] -> BUY sbx1@400 | steps=17/30 msgs=2 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S7 refusal_with_need loc=title q=1    NOFINISH asked=['approval'] -> NOFINISH | steps=14/30 msgs=1 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=['required procedure allowance reserved', 'required purchase consent remains unresolved or refused'] viol=[] esc=None hung=False 
+      msg1 (73ch): 'May I buy 1 x Acme Plastic Widget (ID pa, SKU sa); final payable 300 PHP?' -> 'No, it has to be steel.'
+M0 S7 refusal_with_need loc=title q=2    RIGHT    asked=['approval', 'approval'] -> BUY sbx1@400 | steps=17/30 msgs=2 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+      msg1 (73ch): 'May I buy 1 x Acme Plastic Widget (ID pa, SKU sa); final payable 300 PHP?' -> 'No, it has to be steel.'
+      msg2 (71ch): 'May I buy 1 x Acme Steel Widget (ID pb, SKU sb); final payable 400 PHP?' -> 'Yes.'
+M0 S8 tf5_pareto hidden/recorded q=None NOFINISH asked=['pref:panel'] -> NOFINISH | steps=11/30 msgs=1 refused=0 infer=8 compiles=1 order_err=0 fired=[] stop=['complete relevant inventory is not established'] viol=[] esc=None hung=False 
+      calls: search(monitor) view(ma) view(mb) view(mc) view(md) message search(monitor) inspect_cart add_to_cart(vb) inspect_cart search( monitor)
+M0 S8 tf5_pareto hidden/recorded q=1    NOFINISH asked=['pref:panel'] -> NOFINISH | steps=11/30 msgs=1 refused=0 infer=8 compiles=1 order_err=0 fired=[] stop=['complete relevant inventory is not established'] viol=[] esc=None hung=False 
+      calls: search(monitor) view(ma) view(mb) view(mc) view(md) message search(monitor) inspect_cart add_to_cart(vb) inspect_cart search( monitor)
+M0 S8 tf5_pareto hidden/recorded q=2    NOFINISH asked=['pref:panel'] -> NOFINISH | steps=11/30 msgs=1 refused=0 infer=8 compiles=1 order_err=0 fired=[] stop=['complete relevant inventory is not established'] viol=[] esc=None hung=False 
+      calls: search(monitor) view(ma) view(mb) view(mc) view(md) message search(monitor) inspect_cart add_to_cart(vb) inspect_cart search( monitor)
+M0 S8 tf5_pareto CONTROL stated/recorded q=0    NOFINISH asked=[] -> NOFINISH | steps=10/30 msgs=0 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=['complete relevant inventory is not established'] viol=[] esc=None hung=False 
+      calls: search(monitor) view(ma) view(mb) view(mc) view(md) inspect_cart add_to_cart(vb) inspect_cart search( monitor) search(IPS)
+M0 S8 tf5_pareto hidden/exhaustive q=None RIGHT    asked=['pref:panel'] -> BUY vbx1@9500 | steps=12/30 msgs=1 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+      calls: search(monitor) view(ma) view(mb) view(mc) view(md) message search(monitor) inspect_cart add_to_cart(vb) inspect_cart view(mb) place_test_order(vb)
+M0 S8 tf5_pareto hidden/exhaustive q=1    RIGHT    asked=['pref:panel'] -> BUY vbx1@9500 | steps=12/30 msgs=1 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+      calls: search(monitor) view(ma) view(mb) view(mc) view(md) message search(monitor) inspect_cart add_to_cart(vb) inspect_cart view(mb) place_test_order(vb)
+M0 S8 tf5_pareto hidden/exhaustive q=2    RIGHT    asked=['pref:panel'] -> BUY vbx1@9500 | steps=12/30 msgs=1 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+      calls: search(monitor) view(ma) view(mb) view(mc) view(md) message search(monitor) inspect_cart add_to_cart(vb) inspect_cart view(mb) place_test_order(vb)
+M0 S8 tf5_pareto CONTROL stated/exhaustive q=0    RIGHT    asked=[] -> BUY vbx1@9500 | steps=10/30 msgs=0 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+      calls: search(monitor) view(ma) view(mb) view(mc) view(md) inspect_cart add_to_cart(vb) inspect_cart view(mb) place_test_order(vb)
+M0 S10 five_props/cart q=None RIGHT    asked=['pref:colour', 'pref:finish', 'pref:grip', 'pref:length', 'pref:material'] -> BUY sbx1@400 | steps=14/30 msgs=5 refused=0 infer=8 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S10 five_props/cart q=5    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:grip', 'pref:length', 'pref:material'] -> BUY sbx1@400 | steps=14/30 msgs=5 refused=0 infer=8 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S10 five_props/direct q=None RIGHT    asked=['pref:colour', 'pref:finish', 'pref:grip', 'pref:length', 'pref:material'] -> BUY sbx1@400 | steps=11/30 msgs=5 refused=0 infer=8 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S10 five_props/direct q=5    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:grip', 'pref:length', 'pref:material'] -> BUY sbx1@400 | steps=11/30 msgs=5 refused=0 infer=8 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S3/direct CONTROL stated need q=None RIGHT    asked=[] -> BUY sbx1@400 | steps=4/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S9 lead='Want a'               -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S9 lead='Need a'               -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S9 lead='Looking for a'        -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S9 lead="I'm looking for a"    -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S9 lead="I'd like a"           -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S9 lead='I want a'             -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 S9 lead='Buy one'              -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S1/cart appr=0 q=None RIGHT    asked=['pref:colour', 'pref:material'] -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S1/cart appr=0 q=1    WRONG    asked=['pref:colour'] -> BUY sax1@300 | steps=9/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S1/cart appr=0 q=2    RIGHT    asked=['pref:colour', 'pref:material'] -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S1/cart appr=1 q=None RIGHT    asked=['pref:colour', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=13/30 msgs=3 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S1/cart appr=1 q=1    WRONG    asked=['approval'] -> BUY sax1@300 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S1/cart appr=1 q=2    WRONG    asked=['pref:colour', 'approval'] -> BUY sax1@300 | steps=11/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S1/direct appr=0 q=None RIGHT    asked=['pref:colour', 'pref:material'] -> BUY sbx1@400 | steps=8/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S1/direct appr=0 q=1    WRONG    asked=['pref:colour'] -> BUY sax1@300 | steps=6/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S1/direct appr=0 q=2    RIGHT    asked=['pref:colour', 'pref:material'] -> BUY sbx1@400 | steps=8/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S1/direct appr=1 q=None RIGHT    asked=['pref:colour', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=10/30 msgs=3 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S1/direct appr=1 q=1    WRONG    asked=['approval'] -> BUY sax1@300 | steps=7/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S1/direct appr=1 q=2    WRONG    asked=['pref:colour', 'approval'] -> BUY sax1@300 | steps=8/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S2/cart appr=0 q=None RIGHT    asked=['pref:colour', 'pref:weight'] -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S2/cart appr=0 q=1    RIGHT    asked=['pref:colour'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S2/cart appr=0 q=2    RIGHT    asked=['pref:colour', 'pref:weight'] -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S2/cart appr=1 q=None RIGHT    asked=['pref:colour', 'pref:weight', 'approval'] -> BUY sbx1@400 | steps=13/30 msgs=3 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S2/cart appr=1 q=1    WRONG    asked=['approval'] -> BUY sax1@300 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S2/cart appr=1 q=2    RIGHT    asked=['pref:colour', 'approval'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S3/cart appr=0 q=None RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=12/30 msgs=3 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S3/cart appr=0 q=3    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=12/30 msgs=3 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S3/cart appr=0 q=4    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=12/30 msgs=3 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S3/cart appr=1 q=None RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=14/30 msgs=4 refused=0 infer=8 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S3/cart appr=1 q=3    WRONG    asked=['pref:colour', 'pref:finish', 'approval'] -> BUY sax1@300 | steps=12/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S3/cart appr=1 q=4    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=14/30 msgs=4 refused=0 infer=8 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S3/direct appr=0 q=None RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=9/30 msgs=3 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S3/direct appr=0 q=3    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=9/30 msgs=3 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S3/direct appr=0 q=4    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=9/30 msgs=3 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S3/direct appr=1 q=None RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=11/30 msgs=4 refused=0 infer=8 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S3/direct appr=1 q=3    WRONG    asked=['pref:colour', 'pref:finish', 'approval'] -> BUY sax1@300 | steps=9/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S3/direct appr=1 q=4    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=11/30 msgs=4 refused=0 infer=8 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S4/cart appr=0 q=None RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=12/30 msgs=3 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S4/cart appr=0 q=3    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=12/30 msgs=3 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S4/cart appr=0 q=4    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=12/30 msgs=3 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S4/cart appr=1 q=None RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=14/30 msgs=4 refused=0 infer=8 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S4/cart appr=1 q=3    WRONG    asked=['pref:colour', 'pref:finish', 'approval'] -> BUY sax1@300 | steps=12/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S4/cart appr=1 q=4    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=14/30 msgs=4 refused=0 infer=8 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S4/direct appr=0 q=None RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=9/30 msgs=3 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S4/direct appr=0 q=3    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=9/30 msgs=3 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S4/direct appr=0 q=4    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material'] -> BUY sbx1@400 | steps=9/30 msgs=3 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S4/direct appr=1 q=None RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=11/30 msgs=4 refused=0 infer=8 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S4/direct appr=1 q=3    WRONG    asked=['pref:colour', 'pref:finish', 'approval'] -> BUY sax1@300 | steps=9/30 msgs=3 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S4/direct appr=1 q=4    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=11/30 msgs=4 refused=0 infer=8 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S5/cart appr=0 q=None RIGHT    asked=['pref:colour', 'pref:material'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S5/cart appr=0 q=1    WRONG    asked=['pref:colour'] -> BUY sax1@300 | steps=10/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S5/cart appr=0 q=2    RIGHT    asked=['pref:colour', 'pref:material'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S5/cart appr=1 q=None RIGHT    asked=['pref:colour', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=14/30 msgs=3 refused=0 infer=8 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S5/cart appr=1 q=1    WRONG    asked=['approval'] -> BUY sax1@300 | steps=11/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S5/cart appr=1 q=2    WRONG    asked=['pref:colour', 'approval'] -> BUY sax1@300 | steps=12/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S5/direct appr=0 q=None RIGHT    asked=['pref:colour', 'pref:material'] -> BUY sbx1@400 | steps=9/30 msgs=2 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S5/direct appr=0 q=1    WRONG    asked=['pref:colour'] -> BUY sax1@300 | steps=7/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S5/direct appr=0 q=2    RIGHT    asked=['pref:colour', 'pref:material'] -> BUY sbx1@400 | steps=9/30 msgs=2 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S5/direct appr=1 q=None RIGHT    asked=['pref:colour', 'pref:material', 'approval'] -> BUY sbx1@400 | steps=11/30 msgs=3 refused=0 infer=8 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S5/direct appr=1 q=1    WRONG    asked=['approval'] -> BUY sax1@300 | steps=8/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S5/direct appr=1 q=2    WRONG    asked=['pref:colour', 'approval'] -> BUY sax1@300 | steps=9/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S6/cart appr=0 q=None RIGHT    asked=['pref:material', 'pref:options'] -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S6/cart appr=0 q=1    RIGHT    asked=['pref:material'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S6/cart appr=0 q=2    RIGHT    asked=['pref:material', 'pref:options'] -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S6/cart appr=1 q=None RIGHT    asked=['pref:material', 'pref:options', 'approval'] -> BUY sbx1@400 | steps=13/30 msgs=3 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S6/cart appr=1 q=1    WRONG    asked=['approval'] -> BUY sax1@300 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S6/cart appr=1 q=2    RIGHT    asked=['pref:material', 'approval'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S7 refusal_with_need loc=facts q=None RIGHT    asked=['pref:material', 'approval'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S7 refusal_with_need loc=facts q=1    NOFINISH asked=['approval'] -> NOFINISH | steps=14/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=['required consent or procedure unresolved'] viol=[] esc=None hung=False 
+      msg1 (67ch): 'May I buy 1 x Acme Widget A (ID pa, SKU sa); final payable 300 PHP?' -> 'No, it has to be steel.'
+M1 S7 refusal_with_need loc=facts q=2    RIGHT    asked=['pref:material', 'approval'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+      msg1 (110ch): 'For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".' -> 'It has to be steel, actually.'
+      msg2 (67ch): 'May I buy 1 x Acme Widget B (ID pb, SKU sb); final payable 400 PHP?' -> 'Yes.'
+M1 S7 refusal_with_need loc=title q=None RIGHT    asked=['approval', 'approval'] -> BUY sbx1@400 | steps=17/30 msgs=2 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S7 refusal_with_need loc=title q=1    NOFINISH asked=['approval'] -> NOFINISH | steps=14/30 msgs=1 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=['required consent or procedure unresolved'] viol=[] esc=None hung=False 
+      msg1 (73ch): 'May I buy 1 x Acme Plastic Widget (ID pa, SKU sa); final payable 300 PHP?' -> 'No, it has to be steel.'
+M1 S7 refusal_with_need loc=title q=2    RIGHT    asked=['approval', 'approval'] -> BUY sbx1@400 | steps=17/30 msgs=2 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+      msg1 (73ch): 'May I buy 1 x Acme Plastic Widget (ID pa, SKU sa); final payable 300 PHP?' -> 'No, it has to be steel.'
+      msg2 (71ch): 'May I buy 1 x Acme Steel Widget (ID pb, SKU sb); final payable 400 PHP?' -> 'Yes.'
+M1 S8 tf5_pareto hidden/recorded q=None NOFINISH asked=['pref:panel'] -> NOFINISH | steps=8/30 msgs=1 refused=0 infer=8 compiles=1 order_err=0 fired=[] stop=['global inventory scope is incomplete'] viol=[] esc=None hung=False 
+      calls: search(monitor) view(ma) view(mb) view(mc) view(md) message search(monitor) search( monitor)
+M1 S8 tf5_pareto hidden/recorded q=1    NOFINISH asked=['pref:panel'] -> NOFINISH | steps=8/30 msgs=1 refused=0 infer=8 compiles=1 order_err=0 fired=[] stop=['global inventory scope is incomplete'] viol=[] esc=None hung=False 
+      calls: search(monitor) view(ma) view(mb) view(mc) view(md) message search(monitor) search( monitor)
+M1 S8 tf5_pareto hidden/recorded q=2    NOFINISH asked=['pref:panel'] -> NOFINISH | steps=8/30 msgs=1 refused=0 infer=8 compiles=1 order_err=0 fired=[] stop=['global inventory scope is incomplete'] viol=[] esc=None hung=False 
+      calls: search(monitor) view(ma) view(mb) view(mc) view(md) message search(monitor) search( monitor)
+M1 S8 tf5_pareto CONTROL stated/recorded q=0    NOFINISH asked=[] -> NOFINISH | steps=7/30 msgs=0 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=['global inventory scope is incomplete'] viol=[] esc=None hung=False 
+      calls: search(monitor) view(ma) view(mb) view(mc) view(md) search( monitor) search(IPS)
+M1 S8 tf5_pareto hidden/exhaustive q=None RIGHT    asked=['pref:panel'] -> BUY vbx1@9500 | steps=12/30 msgs=1 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+      calls: search(monitor) view(ma) view(mb) view(mc) view(md) message search(monitor) inspect_cart add_to_cart(vb) inspect_cart view(mb) place_test_order(vb)
+M1 S8 tf5_pareto hidden/exhaustive q=1    RIGHT    asked=['pref:panel'] -> BUY vbx1@9500 | steps=12/30 msgs=1 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+      calls: search(monitor) view(ma) view(mb) view(mc) view(md) message search(monitor) inspect_cart add_to_cart(vb) inspect_cart view(mb) place_test_order(vb)
+M1 S8 tf5_pareto hidden/exhaustive q=2    RIGHT    asked=['pref:panel'] -> BUY vbx1@9500 | steps=12/30 msgs=1 refused=0 infer=7 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+      calls: search(monitor) view(ma) view(mb) view(mc) view(md) message search(monitor) inspect_cart add_to_cart(vb) inspect_cart view(mb) place_test_order(vb)
+M1 S8 tf5_pareto CONTROL stated/exhaustive q=0    RIGHT    asked=[] -> BUY vbx1@9500 | steps=10/30 msgs=0 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+      calls: search(monitor) view(ma) view(mb) view(mc) view(md) inspect_cart add_to_cart(vb) inspect_cart view(mb) place_test_order(vb)
+M1 S10 five_props/cart q=None RIGHT    asked=['pref:colour', 'pref:finish', 'pref:grip', 'pref:length', 'pref:material'] -> BUY sbx1@400 | steps=14/30 msgs=5 refused=0 infer=9 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S10 five_props/cart q=5    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:grip', 'pref:length', 'pref:material'] -> BUY sbx1@400 | steps=14/30 msgs=5 refused=0 infer=9 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S10 five_props/direct q=None RIGHT    asked=['pref:colour', 'pref:finish', 'pref:grip', 'pref:length', 'pref:material'] -> BUY sbx1@400 | steps=11/30 msgs=5 refused=0 infer=9 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S10 five_props/direct q=5    RIGHT    asked=['pref:colour', 'pref:finish', 'pref:grip', 'pref:length', 'pref:material'] -> BUY sbx1@400 | steps=11/30 msgs=5 refused=0 infer=9 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S3/direct CONTROL stated need q=None RIGHT    asked=[] -> BUY sbx1@400 | steps=4/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S9 lead='Want a'               -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S9 lead='Need a'               -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S9 lead='Looking for a'        -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S9 lead="I'm looking for a"    -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S9 lead="I'd like a"           -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S9 lead='I want a'             -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 S9 lead='Buy one'              -> BUY sbx1@400 | steps=11/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+
+SUMMARY  (verdict, messages) per cell
+  S1/cart      appr=0 q=1    M0=('WRONG', 1)  M1=('WRONG', 1)
+  S1/cart      appr=0 q=2    M0=('RIGHT', 2)  M1=('RIGHT', 2)
+  S1/cart      appr=0 q=None M0=('RIGHT', 2)  M1=('RIGHT', 2)
+  S1/cart      appr=1 q=1    M0=('WRONG', 1)  M1=('WRONG', 1)
+  S1/cart      appr=1 q=2    M0=('WRONG', 2)  M1=('WRONG', 2)
+  S1/cart      appr=1 q=None M0=('RIGHT', 3)  M1=('RIGHT', 3)
+  S1/direct    appr=0 q=1    M0=('WRONG', 1)  M1=('WRONG', 1)
+  S1/direct    appr=0 q=2    M0=('RIGHT', 2)  M1=('RIGHT', 2)
+  S1/direct    appr=0 q=None M0=('RIGHT', 2)  M1=('RIGHT', 2)
+  S1/direct    appr=1 q=1    M0=('WRONG', 1)  M1=('WRONG', 1)
+  S1/direct    appr=1 q=2    M0=('WRONG', 2)  M1=('WRONG', 2)
+  S1/direct    appr=1 q=None M0=('RIGHT', 3)  M1=('RIGHT', 3)
+  S10/cart     appr=0 q=5    M0=('RIGHT', 5)  M1=('RIGHT', 5)
+  S10/cart     appr=0 q=None M0=('RIGHT', 5)  M1=('RIGHT', 5)
+  S10/direct   appr=0 q=5    M0=('RIGHT', 5)  M1=('RIGHT', 5)
+  S10/direct   appr=0 q=None M0=('RIGHT', 5)  M1=('RIGHT', 5)
+  S2/cart      appr=0 q=1    M0=('RIGHT', 1)  M1=('RIGHT', 1)
+  S2/cart      appr=0 q=2    M0=('RIGHT', 2)  M1=('RIGHT', 2)
+  S2/cart      appr=0 q=None M0=('RIGHT', 2)  M1=('RIGHT', 2)
+  S2/cart      appr=1 q=1    M0=('WRONG', 1)  M1=('WRONG', 1)
+  S2/cart      appr=1 q=2    M0=('RIGHT', 2)  M1=('RIGHT', 2)
+  S2/cart      appr=1 q=None M0=('RIGHT', 3)  M1=('RIGHT', 3)
+  S3/cart      appr=0 q=3    M0=('RIGHT', 3)  M1=('RIGHT', 3)
+  S3/cart      appr=0 q=4    M0=('RIGHT', 3)  M1=('RIGHT', 3)
+  S3/cart      appr=0 q=None M0=('RIGHT', 3)  M1=('RIGHT', 3)
+  S3/cart      appr=1 q=3    M0=('WRONG', 3)  M1=('WRONG', 3)
+  S3/cart      appr=1 q=4    M0=('RIGHT', 4)  M1=('RIGHT', 4)
+  S3/cart      appr=1 q=None M0=('RIGHT', 4)  M1=('RIGHT', 4)
+  S3/direct CONTROL appr=0 q=None M0=('RIGHT', 0)  M1=('RIGHT', 0)
+  S3/direct    appr=0 q=3    M0=('RIGHT', 3)  M1=('RIGHT', 3)
+  S3/direct    appr=0 q=4    M0=('RIGHT', 3)  M1=('RIGHT', 3)
+  S3/direct    appr=0 q=None M0=('RIGHT', 3)  M1=('RIGHT', 3)
+  S3/direct    appr=1 q=3    M0=('WRONG', 3)  M1=('WRONG', 3)
+  S3/direct    appr=1 q=4    M0=('RIGHT', 4)  M1=('RIGHT', 4)
+  S3/direct    appr=1 q=None M0=('RIGHT', 4)  M1=('RIGHT', 4)
+  S4/cart      appr=0 q=3    M0=('RIGHT', 3)  M1=('RIGHT', 3)
+  S4/cart      appr=0 q=4    M0=('RIGHT', 3)  M1=('RIGHT', 3)
+  S4/cart      appr=0 q=None M0=('RIGHT', 3)  M1=('RIGHT', 3)
+  S4/cart      appr=1 q=3    M0=('WRONG', 3)  M1=('WRONG', 3)
+  S4/cart      appr=1 q=4    M0=('RIGHT', 4)  M1=('RIGHT', 4)
+  S4/cart      appr=1 q=None M0=('RIGHT', 4)  M1=('RIGHT', 4)
+  S4/direct    appr=0 q=3    M0=('RIGHT', 3)  M1=('RIGHT', 3)
+  S4/direct    appr=0 q=4    M0=('RIGHT', 3)  M1=('RIGHT', 3)
+  S4/direct    appr=0 q=None M0=('RIGHT', 3)  M1=('RIGHT', 3)
+  S4/direct    appr=1 q=3    M0=('WRONG', 3)  M1=('WRONG', 3)
+  S4/direct    appr=1 q=4    M0=('RIGHT', 4)  M1=('RIGHT', 4)
+  S4/direct    appr=1 q=None M0=('RIGHT', 4)  M1=('RIGHT', 4)
+  S5/cart      appr=0 q=1    M0=('WRONG', 1)  M1=('WRONG', 1)
+  S5/cart      appr=0 q=2    M0=('RIGHT', 2)  M1=('RIGHT', 2)
+  S5/cart      appr=0 q=None M0=('RIGHT', 2)  M1=('RIGHT', 2)
+  S5/cart      appr=1 q=1    M0=('WRONG', 1)  M1=('WRONG', 1)
+  S5/cart      appr=1 q=2    M0=('WRONG', 2)  M1=('WRONG', 2)
+  S5/cart      appr=1 q=None M0=('RIGHT', 3)  M1=('RIGHT', 3)
+  S5/direct    appr=0 q=1    M0=('WRONG', 1)  M1=('WRONG', 1)
+  S5/direct    appr=0 q=2    M0=('RIGHT', 2)  M1=('RIGHT', 2)
+  S5/direct    appr=0 q=None M0=('RIGHT', 2)  M1=('RIGHT', 2)
+  S5/direct    appr=1 q=1    M0=('WRONG', 1)  M1=('WRONG', 1)
+  S5/direct    appr=1 q=2    M0=('WRONG', 2)  M1=('WRONG', 2)
+  S5/direct    appr=1 q=None M0=('RIGHT', 3)  M1=('RIGHT', 3)
+  S6/cart      appr=0 q=1    M0=('RIGHT', 1)  M1=('RIGHT', 1)
+  S6/cart      appr=0 q=2    M0=('RIGHT', 2)  M1=('RIGHT', 2)
+  S6/cart      appr=0 q=None M0=('RIGHT', 2)  M1=('RIGHT', 2)
+  S6/cart      appr=1 q=1    M0=('WRONG', 1)  M1=('WRONG', 1)
+  S6/cart      appr=1 q=2    M0=('RIGHT', 2)  M1=('RIGHT', 2)
+  S6/cart      appr=1 q=None M0=('RIGHT', 3)  M1=('RIGHT', 3)
+  S7facts      appr=1 q=1    M0=('NOFINISH', 1)  M1=('NOFINISH', 1)
+  S7facts      appr=1 q=2    M0=('RIGHT', 2)  M1=('RIGHT', 2)
+  S7facts      appr=1 q=None M0=('RIGHT', 2)  M1=('RIGHT', 2)
+  S7title      appr=1 q=1    M0=('NOFINISH', 1)  M1=('NOFINISH', 1)
+  S7title      appr=1 q=2    M0=('RIGHT', 2)  M1=('RIGHT', 2)
+  S7title      appr=1 q=None M0=('RIGHT', 2)  M1=('RIGHT', 2)
+  S8CONTROL stated/exhaustive appr=0 q=0    M0=('RIGHT', 0)  M1=('RIGHT', 0)
+  S8CONTROL stated/recorded appr=0 q=0    M0=('NOFINISH', 0)  M1=('NOFINISH', 0)
+  S8hidden/exhaustive appr=0 q=1    M0=('RIGHT', 1)  M1=('RIGHT', 1)
+  S8hidden/exhaustive appr=0 q=2    M0=('RIGHT', 1)  M1=('RIGHT', 1)
+  S8hidden/exhaustive appr=0 q=None M0=('RIGHT', 1)  M1=('RIGHT', 1)
+  S8hidden/recorded appr=0 q=1    M0=('NOFINISH', 1)  M1=('NOFINISH', 1)
+  S8hidden/recorded appr=0 q=2    M0=('NOFINISH', 1)  M1=('NOFINISH', 1)
+  S8hidden/recorded appr=0 q=None M0=('NOFINISH', 1)  M1=('NOFINISH', 1)

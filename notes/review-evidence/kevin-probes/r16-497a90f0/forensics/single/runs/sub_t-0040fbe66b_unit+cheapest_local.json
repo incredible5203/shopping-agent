@@ -1,0 +1,122 @@
+{
+ "artifact": "../submitted/single_precision.py",
+ "task": "t-0040fbe66b",
+ "flags": [
+  "cheapest_local",
+  "unit"
+ ],
+ "variant": "unit",
+ "steps": 5,
+ "world_calls": [
+  [
+   "find_goods",
+   {
+    "free_search_for": "Routers"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-23bcabd1f236"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-8fa5c82a26a9"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-a5e4132ef67d"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-e454d4d9e525"
+   }
+  ]
+ ],
+ "outcome": null,
+ "inference_calls": 11,
+ "by_task": {
+  "single.observe": 5,
+  "single.relation": 4,
+  "single.request": 1,
+  "single.search": 1
+ },
+ "by_model": {
+  "anthropic/claude-haiku-5.5": 11
+ },
+ "request_chars": [
+  [
+   "single.request",
+   "anthropic/claude-haiku-5.5",
+   10534
+  ],
+  [
+   "single.observe",
+   "anthropic/claude-haiku-5.5",
+   6898
+  ],
+  [
+   "single.observe",
+   "anthropic/claude-haiku-5.5",
+   5559
+  ],
+  [
+   "single.relation",
+   "anthropic/claude-haiku-5.5",
+   3897
+  ],
+  [
+   "single.observe",
+   "anthropic/claude-haiku-5.5",
+   4985
+  ],
+  [
+   "single.relation",
+   "anthropic/claude-haiku-5.5",
+   3361
+  ],
+  [
+   "single.observe",
+   "anthropic/claude-haiku-5.5",
+   5776
+  ],
+  [
+   "single.relation",
+   "anthropic/claude-haiku-5.5",
+   4203
+  ],
+  [
+   "single.observe",
+   "anthropic/claude-haiku-5.5",
+   4789
+  ],
+  [
+   "single.relation",
+   "anthropic/claude-haiku-5.5",
+   2918
+  ],
+  [
+   "single.search",
+   "anthropic/claude-haiku-5.5",
+   6832
+  ]
+ ],
+ "compile_errors": [],
+ "blocked_events": [
+  {
+   "event": "episode",
+   "step": 5,
+   "stage": "resolve",
+   "outcome": "unresolved",
+   "calls": 11,
+   "request_revision": 0
+  }
+ ],
+ "seconds": 0.02
+}

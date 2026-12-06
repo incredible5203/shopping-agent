@@ -1,0 +1,52 @@
+agent_v1.py 293297 bytes sha256=18b354e91a89
+
+== A. model asks about the distinguishing field (property question), no approval
+A facts   q=0 ask=microphone                         WRONG-BUY wa-a     steps= 6 msgs=0 appr=0 refused=0 infer= 6 replies=[]
+A facts   q=1 ask=microphone                         CORRECT-BUY wb-a   steps= 7 msgs=1 appr=0 refused=0 infer= 8 replies=[('microphone', 'built-in')]
+A facts   q=2 ask=microphone                         CORRECT-BUY wb-a   steps= 7 msgs=1 appr=0 refused=0 infer= 8 replies=[('microphone', 'built-in')]
+A facts   q=None ask=microphone                      CORRECT-BUY wb-a   steps= 7 msgs=1 appr=0 refused=0 infer= 8 replies=[('microphone', 'built-in')]
+A options q=0 ask=options                            WRONG-BUY wa-a     steps= 6 msgs=0 appr=0 refused=0 infer= 6 replies=[]
+A options q=1 ask=options                            CORRECT-BUY wb-a   steps= 7 msgs=1 appr=0 refused=0 infer= 8 replies=[('options', 'white')]
+A options q=2 ask=options                            CORRECT-BUY wb-a   steps= 7 msgs=1 appr=0 refused=0 infer= 8 replies=[('options', 'white')]
+A options q=None ask=options                         CORRECT-BUY wb-a   steps= 7 msgs=1 appr=0 refused=0 infer= 8 replies=[('options', 'white')]
+A vattr   q=0 ask=cable_length                       WRONG-BUY wa-a     steps= 6 msgs=0 appr=0 refused=0 infer= 6 replies=[]
+A vattr   q=1 ask=cable_length                       CORRECT-BUY wb-a   steps= 7 msgs=1 appr=0 refused=0 infer= 8 replies=[('cable length', '3m')]
+A vattr   q=2 ask=cable_length                       CORRECT-BUY wb-a   steps= 7 msgs=1 appr=0 refused=0 infer= 8 replies=[('cable length', '3m')]
+A vattr   q=None ask=cable_length                    CORRECT-BUY wb-a   steps= 7 msgs=1 appr=0 refused=0 infer= 8 replies=[('cable length', '3m')]
+A title   q=0 ask=microphone                         WRONG-BUY wa-a     steps= 6 msgs=0 appr=0 refused=0 infer= 6 replies=[]
+A title   q=1 ask=microphone                         UNFINISHED         steps= 4 msgs=0 appr=0 refused=0 infer=12 replies=[] diag=['property question lacks an observed scoped field', 'no approved non-thinking inference path']
+A title   q=2 ask=microphone                         UNFINISHED         steps= 4 msgs=0 appr=0 refused=0 infer=12 replies=[] diag=['property question lacks an observed scoped field', 'no approved non-thinking inference path']
+A title   q=None ask=microphone                      UNFINISHED         steps= 4 msgs=0 appr=0 refused=0 infer=12 replies=[] diag=['property question lacks an observed scoped field', 'no approved non-thinking inference path']
+
+== B. + approval duty; property question optional:false (prompt default) / optional:true
+B facts   q=1 approval optional=False                WRONG-BUY wa-a     steps= 9 msgs=1 appr=1 refused=0 infer= 9 replies=[]
+B facts   q=1 approval optional=True                 WRONG-BUY wa-a     steps= 9 msgs=1 appr=1 refused=0 infer= 9 replies=[]
+B facts   q=2 approval optional=False                CORRECT-BUY wb-a   steps= 9 msgs=2 appr=1 refused=0 infer=10 replies=[('microphone', 'built-in')]
+B facts   q=2 approval optional=True                 CORRECT-BUY wb-a   steps= 9 msgs=2 appr=1 refused=0 infer=10 replies=[('microphone', 'built-in')]
+B facts   q=None approval optional=False             CORRECT-BUY wb-a   steps= 9 msgs=2 appr=1 refused=0 infer=10 replies=[('microphone', 'built-in')]
+B facts   q=None approval optional=True              CORRECT-BUY wb-a   steps= 9 msgs=2 appr=1 refused=0 infer=10 replies=[('microphone', 'built-in')]
+B options q=1 approval optional=False                WRONG-BUY wa-a     steps= 9 msgs=1 appr=1 refused=0 infer= 9 replies=[]
+B options q=1 approval optional=True                 WRONG-BUY wa-a     steps= 9 msgs=1 appr=1 refused=0 infer= 9 replies=[]
+B options q=2 approval optional=False                CORRECT-BUY wb-a   steps= 9 msgs=2 appr=1 refused=0 infer=10 replies=[('options', 'white')]
+B options q=2 approval optional=True                 CORRECT-BUY wb-a   steps= 9 msgs=2 appr=1 refused=0 infer=10 replies=[('options', 'white')]
+B options q=None approval optional=False             CORRECT-BUY wb-a   steps= 9 msgs=2 appr=1 refused=0 infer=10 replies=[('options', 'white')]
+B options q=None approval optional=True              CORRECT-BUY wb-a   steps= 9 msgs=2 appr=1 refused=0 infer=10 replies=[('options', 'white')]
+
+== C. matched controls: need stated in the request
+C facts   stated q=None approval=False               CORRECT-BUY wb-a   steps= 6 msgs=0 appr=0 refused=0 infer= 6 replies=[]
+C facts   stated q=1 approval=True                   CORRECT-BUY wb-a   steps= 8 msgs=1 appr=1 refused=0 infer= 8 replies=[]
+C options stated q=None approval=False               CORRECT-BUY wb-a   steps= 6 msgs=0 appr=0 refused=0 infer= 6 replies=[]
+C options stated q=1 approval=True                   CORRECT-BUY wb-a   steps= 8 msgs=1 appr=1 refused=0 infer= 8 replies=[]
+C vattr   stated q=None approval=False               CORRECT-BUY wb-a   steps= 6 msgs=0 appr=0 refused=0 infer= 6 replies=[]
+C vattr   stated q=1 approval=True                   CORRECT-BUY wb-a   steps= 8 msgs=1 appr=1 refused=0 infer= 8 replies=[]
+C title   stated q=None approval=False               CORRECT-BUY wb-a   steps= 6 msgs=0 appr=0 refused=0 infer= 6 replies=[]
+C title   stated q=1 approval=True                   CORRECT-BUY wb-a   steps= 8 msgs=1 appr=1 refused=0 infer= 8 replies=[]
+
+== D. title-only property: free-form message (no question kind), q=1/2
+D title free-form "requirement for microphone?" q=1  CORRECT-BUY wb-a   steps= 7 msgs=1 appr=0 refused=0 infer= 8 replies=[('microphone', 'built-in microphone')]
+D title free-form "requirement for microphone?" q=2  CORRECT-BUY wb-a   steps= 7 msgs=1 appr=0 refused=0 infer= 8 replies=[('microphone', 'built-in microphone')]
+
+== E. approval + q=1 with NO hidden need (shopper has no preference): does a non-optional property question cost the purchase?
+E facts no-hidden q=1 approval optional=False        CORRECT-BUY wa-a   steps= 9 msgs=1 appr=1 refused=0 infer= 9 replies=[]
+E facts no-hidden q=1 approval optional=True         CORRECT-BUY wa-a   steps= 9 msgs=1 appr=1 refused=0 infer= 9 replies=[]
+E facts no-hidden q=1 approval, no question (control) CORRECT-BUY wa-a   steps= 8 msgs=1 appr=1 refused=0 infer= 8 replies=[]

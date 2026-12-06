@@ -1,0 +1,7 @@
+[v18] R1 rise cart-only, insist-red                  min=None monotone=False {'UNFINISHED': (1, 30, 30)} wrong@470_limits=[]
+[v18] R2 rise added-old/cart-new, insist-red         min=None monotone=False {'UNFINISHED': (1, 30, 30)} wrong@470_limits=[]
+[v18] R4 rise event-only, insist-red                 min=None monotone=False {'UNFINISHED': (1, 30, 30)} wrong@470_limits=[]
+[v18] D3 drop event-only, natural                    min=11 monotone=True {'UNFINISHED': (1, 10, 10), 'BUY h1-r@430': (11, 30, 20)} wrong@470_limits=[]
+[v18] D3 drop event-only, reread planner             min=11 monotone=True {'UNFINISHED': (1, 10, 10), 'BUY h1-r@430': (11, 30, 20)} wrong@470_limits=[]
+[v18] CONFLICT rows470+event430, insist-red          min=None monotone=False {'UNFINISHED': (1, 30, 30)} wrong@470_limits=[]
+[v18] V1 targetless stockout on view(h1), natural    min=12 monotone=True {'UNFINISHED': (1, 11, 11), 'BUY h1-r@459': (12, 30, 19)} wrong@470_limits=[]

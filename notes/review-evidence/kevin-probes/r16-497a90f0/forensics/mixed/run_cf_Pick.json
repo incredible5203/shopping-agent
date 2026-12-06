@@ -1,0 +1,602 @@
+{
+ "agent": "submitted/mixed_adaptive.py",
+ "task": "t-38edeb49f9",
+ "variant": "unit",
+ "price_unit": "US cents",
+ "elapsed_s": 0.2,
+ "world_steps": 11,
+ "world_calls": [
+  [
+   "find_goods",
+   {
+    "free_search_for": "dining room set plastic"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-239119046405"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-6b10840a20f0"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-e39da671f26a"
+   }
+  ],
+  [
+   "contact_customer",
+   {
+    "note_text": "For the requested item, do you have a requirement for stock ok? Please give the value or limit, or say you have no preference."
+   }
+  ],
+  [
+   "contact_customer",
+   {
+    "note_text": "Did \"Pick whichever you like, I won't be fussed.\" mean only no preference only for stock_ok of item 1? Other requirements stay; this is not new purchase approval."
+   }
+  ],
+  [
+   "contact_customer",
+   {
+    "note_text": "For the requested item, do you have a requirement for color? Please give the value or limit, or say you have no preference."
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-33e8e52c5d52"
+   }
+  ],
+  [
+   "trolley_contents",
+   {}
+  ],
+  [
+   "put_in_trolley",
+   {
+    "chosen_item_id": "p-e39da671f26a",
+    "how_many": 1
+   }
+  ],
+  [
+   "trolley_contents",
+   {}
+  ]
+ ],
+ "outcome": null,
+ "inference_calls": 22,
+ "by_purpose_model": {
+  "planner|anthropic/claude-haiku-5.5": 10,
+  "actor|anthropic/claude-haiku-5.5": 3,
+  "planner|anthropic/claude-sonnet-5": 2,
+  "actor|openai/gpt-6-luna": 7
+ },
+ "mean_request_bytes": 44292,
+ "max_request_bytes": 63938,
+ "episode_events": [
+  {
+   "event": "episode",
+   "family": "mixed_adaptive",
+   "step": 11,
+   "inference_calls": 22,
+   "outcome": "unresolved",
+   "omitted_telemetry_events": 0
+  }
+ ],
+ "last_guard_feedback": [
+  "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it",
+  "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it",
+  "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it"
+ ],
+ "guard_diag": [],
+ "patch_reply_keys": [
+  [],
+  [
+   "membership_evidence"
+  ],
+  [
+   "membership_evidence"
+  ],
+  [
+   "clarification_results",
+   "membership_evidence",
+   "reply_interpretations"
+  ],
+  [
+   "clarification_results",
+   "membership_evidence",
+   "reply_interpretations"
+  ],
+  [
+   "clarification_results",
+   "membership_evidence",
+   "reply_interpretations"
+  ],
+  [
+   "clarification_results",
+   "membership_evidence",
+   "reply_interpretations"
+  ],
+  [
+   "clarification_results",
+   "membership_evidence",
+   "reply_interpretations"
+  ],
+  [
+   "clarification_results",
+   "membership_evidence",
+   "reply_interpretations"
+  ],
+  [
+   "clarification_results",
+   "membership_evidence",
+   "reply_interpretations"
+  ],
+  [
+   "clarification_results",
+   "membership_evidence",
+   "reply_interpretations"
+  ],
+  [
+   "clarification_results",
+   "membership_evidence",
+   "reply_interpretations"
+  ]
+ ],
+ "call_log": [
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 42061,
+   "steps_left": 38,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 15479,
+   "steps_left": 37,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": [
+     "r_material",
+     "r_price",
+     "r_stock"
+    ]
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 51764,
+   "steps_left": 36,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": [
+     "r_material"
+    ]
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 55370,
+   "steps_left": 34,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-sonnet-5",
+   "bytes": 56947,
+   "steps_left": 33,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-sonnet-5",
+   "bytes": 59162,
+   "steps_left": 32,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 60499,
+   "steps_left": 31,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {},
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 26937,
+   "steps_left": 30,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 62232,
+   "steps_left": 29,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 62701,
+   "steps_left": 28,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 62914,
+   "steps_left": 27,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 27952,
+   "steps_left": 27,
+   "guard_feedback": [],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "openai/gpt-6-luna",
+   "bytes": 28078,
+   "steps_left": 27,
+   "guard_feedback": [
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 63394,
+   "steps_left": 27,
+   "guard_feedback": [
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it",
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "openai/gpt-6-luna",
+   "bytes": 28213,
+   "steps_left": 27,
+   "guard_feedback": [
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it",
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "openai/gpt-6-luna",
+   "bytes": 28349,
+   "steps_left": 27,
+   "guard_feedback": [
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it",
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it",
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 63666,
+   "steps_left": 27,
+   "guard_feedback": [
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it",
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it",
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "openai/gpt-6-luna",
+   "bytes": 28485,
+   "steps_left": 27,
+   "guard_feedback": [
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it",
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it",
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "openai/gpt-6-luna",
+   "bytes": 28622,
+   "steps_left": 27,
+   "guard_feedback": [
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it",
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it",
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "planner",
+   "model": "anthropic/claude-haiku-5.5",
+   "bytes": 63938,
+   "steps_left": 27,
+   "guard_feedback": [
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it",
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it",
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "openai/gpt-6-luna",
+   "bytes": 28757,
+   "steps_left": 27,
+   "guard_feedback": [
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it",
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it",
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  },
+  {
+   "purpose": "actor",
+   "model": "openai/gpt-6-luna",
+   "bytes": 28893,
+   "steps_left": 27,
+   "guard_feedback": [
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it",
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it",
+    "Action withheld locally without a step: an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it"
+   ],
+   "pending": {
+    "requirements": {},
+    "request_rules": {},
+    "store_changes": {},
+    "reply_conditions": {
+     "7": {
+      "text": "Pick whichever you like, I won't be fussed.",
+      "reason": "The scoped model interpretation retains unresolved meaning."
+     }
+    },
+    "source_ownership": {},
+    "field_bindings": []
+   }
+  }
+ ]
+}

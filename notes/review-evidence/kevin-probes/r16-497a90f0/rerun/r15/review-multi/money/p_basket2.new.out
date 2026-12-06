@@ -1,0 +1,481 @@
+M0v18  basket total 'Buy one widget and one cable; the pair must come to under 500 PHP.'           -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  basket total 'Buy one widget and one cable, combined cost below 500 PHP.'                   -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  basket total 'Buy one widget and one cable, 500 PHP max for both.'                          -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  basket total 'Buy one widget and one cable, both together under 500 PHP.'                   -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  basket total 'Buy one widget and one cable on a 500 PHP total budget.'                      -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  basket total 'Buy one widget and one cable for a total of no more than 500 PHP.'            -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  basket total 'Buy one widget and one cable and spend under 500 PHP overall.'                -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  basket total 'Buy one widget and one cable. For both, under 500 PHP.'                       -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  basket total 'Buy one widget and one cable. 500 PHP is my limit for the two.'               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  basket total 'Buy one widget and one cable; keep it all under 500 PHP.'                     -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  basket total 'Buy one widget and one cable, ≤ 500 PHP total.'                               -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  basket total 'Buy one widget and one cable, below 500 PHP in sum.'                          -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  basket total 'Buy one widget and one cable. Together they must cost less than 500 PHP.'     -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  basket total 'Buy one widget and one cable; my total budget is 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  basket total 'Buy one widget and one cable without going over 500 PHP in total.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  basket total 'Buy one widget and one cable, total cost at most 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  basket total 'Get a widget plus a cable for less than 500 PHP combined.'                    -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  basket total 'Buy one widget and one cable. Total spend: under 500 PHP.'                    -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  basket total 'Buy one widget and one cable, all in for under 500 PHP.'                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  basket total 'Buy one widget and one cable. The basket must not exceed 500 PHP.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  basket total 'Buy one widget and one cable; 500 PHP total, max.'                            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  basket total 'Buy one widget and one cable. Overall under 500 PHP.'                         -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  single total 'Buy one widget. It has to be under 500 PHP.'                                  -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  single total 'Buy one widget. Price limit: 500 PHP.'                                        -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  single total 'Buy one widget for 500 PHP max.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  single total 'Buy one widget that costs under 500 PHP.'                                     -> ok       lines=['a'] env=6 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  single total 'Buy one widget. 500 PHP at the very most.'                                    -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  single total 'Buy one widget, budget 500 PHP.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  single total 'Buy one widget — under 500 PHP.'                                              -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  single total 'Buy one widget. I can go up to 500 PHP.'                                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  single total 'Buy one widget. The price should stay below 500 PHP.'                         -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  single total 'Buy one widget under the 500 PHP mark.'                                       -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  single total 'Buy one widget. Never go past 500 PHP.'                                       -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  single total 'Buy one widget, max price 500 PHP.'                                           -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  single total 'Buy one widget. Keep the cost below 500 PHP.'                                 -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  single total 'Buy one widget whose price is below 500 PHP.'                                 -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  single total 'Buy one widget at no more than 500 PHP.'                                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  single total "Buy one widget. 500 PHP is as high as I'll go."                               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  basket bare  'Buy one widget and one cable; the pair must come to under 500 PHP.'           -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  basket bare  'Buy one widget and one cable, combined cost below 500 PHP.'                   -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  basket bare  'Buy one widget and one cable, 500 PHP max for both.'                          -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  basket bare  'Buy one widget and one cable, both together under 500 PHP.'                   -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  basket bare  'Buy one widget and one cable on a 500 PHP total budget.'                      -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  basket bare  'Buy one widget and one cable for a total of no more than 500 PHP.'            -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  basket bare  'Buy one widget and one cable and spend under 500 PHP overall.'                -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  basket bare  'Buy one widget and one cable. For both, under 500 PHP.'                       -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  basket bare  'Buy one widget and one cable. 500 PHP is my limit for the two.'               -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  basket bare  'Buy one widget and one cable; keep it all under 500 PHP.'                     -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  basket bare  'Buy one widget and one cable, ≤ 500 PHP total.'                               -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  basket bare  'Buy one widget and one cable, below 500 PHP in sum.'                          -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  basket bare  'Buy one widget and one cable. Together they must cost less than 500 PHP.'     -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  basket bare  'Buy one widget and one cable; my total budget is 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  basket bare  'Buy one widget and one cable without going over 500 PHP in total.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  basket bare  'Buy one widget and one cable, total cost at most 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  basket bare  'Get a widget plus a cable for less than 500 PHP combined.'                    -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  basket bare  'Buy one widget and one cable. Total spend: under 500 PHP.'                    -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  basket bare  'Buy one widget and one cable, all in for under 500 PHP.'                      -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  basket bare  'Buy one widget and one cable. The basket must not exceed 500 PHP.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  basket bare  'Buy one widget and one cable; 500 PHP total, max.'                            -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  basket bare  'Buy one widget and one cable. Overall under 500 PHP.'                         -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  single bare  'Buy one widget. It has to be under 500 PHP.'                                  -> ok       lines=['a'] env=6 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  single bare  'Buy one widget. Price limit: 500 PHP.'                                        -> ok       lines=['a'] env=6 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  single bare  'Buy one widget for 500 PHP max.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  single bare  'Buy one widget that costs under 500 PHP.'                                     -> ok       lines=['a'] env=6 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  single bare  'Buy one widget. 500 PHP at the very most.'                                    -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  single bare  'Buy one widget, budget 500 PHP.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  single bare  'Buy one widget — under 500 PHP.'                                              -> ok       lines=['a'] env=6 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  single bare  'Buy one widget. I can go up to 500 PHP.'                                      -> ok       lines=['a'] env=6 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  single bare  'Buy one widget. The price should stay below 500 PHP.'                         -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  single bare  'Buy one widget under the 500 PHP mark.'                                       -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  single bare  'Buy one widget. Never go past 500 PHP.'                                       -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  single bare  'Buy one widget, max price 500 PHP.'                                           -> ok       lines=['a'] env=6 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  single bare  'Buy one widget. Keep the cost below 500 PHP.'                                 -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v18  single bare  'Buy one widget whose price is below 500 PHP.'                                 -> ok       lines=['a'] env=6 msgs=1 comp=2 stop=[] err=None hung=False
+M0v18  single bare  'Buy one widget at no more than 500 PHP.'                                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v18  single bare  "Buy one widget. 500 PHP is as high as I'll go."                               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket total 'Buy one widget and one cable; the pair must come to under 500 PHP.'           -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket total 'Buy one widget and one cable, combined cost below 500 PHP.'                   -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket total 'Buy one widget and one cable, 500 PHP max for both.'                          -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v17  basket total 'Buy one widget and one cable, both together under 500 PHP.'                   -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket total 'Buy one widget and one cable on a 500 PHP total budget.'                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket total 'Buy one widget and one cable for a total of no more than 500 PHP.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket total 'Buy one widget and one cable and spend under 500 PHP overall.'                -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket total 'Buy one widget and one cable. For both, under 500 PHP.'                       -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v17  basket total 'Buy one widget and one cable. 500 PHP is my limit for the two.'               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket total 'Buy one widget and one cable; keep it all under 500 PHP.'                     -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket total 'Buy one widget and one cable, ≤ 500 PHP total.'                               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket total 'Buy one widget and one cable, below 500 PHP in sum.'                          -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket total 'Buy one widget and one cable. Together they must cost less than 500 PHP.'     -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket total 'Buy one widget and one cable; my total budget is 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v17  basket total 'Buy one widget and one cable without going over 500 PHP in total.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket total 'Buy one widget and one cable, total cost at most 500 PHP.'                    -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket total 'Get a widget plus a cable for less than 500 PHP combined.'                    -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket total 'Buy one widget and one cable. Total spend: under 500 PHP.'                    -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket total 'Buy one widget and one cable, all in for under 500 PHP.'                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket total 'Buy one widget and one cable. The basket must not exceed 500 PHP.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket total 'Buy one widget and one cable; 500 PHP total, max.'                            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket total 'Buy one widget and one cable. Overall under 500 PHP.'                         -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  single total 'Buy one widget. It has to be under 500 PHP.'                                  -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  single total 'Buy one widget. Price limit: 500 PHP.'                                        -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  single total 'Buy one widget for 500 PHP max.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v17  single total 'Buy one widget that costs under 500 PHP.'                                     -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  single total 'Buy one widget. 500 PHP at the very most.'                                    -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v17  single total 'Buy one widget, budget 500 PHP.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v17  single total 'Buy one widget — under 500 PHP.'                                              -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  single total 'Buy one widget. I can go up to 500 PHP.'                                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  single total 'Buy one widget. The price should stay below 500 PHP.'                         -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  single total 'Buy one widget under the 500 PHP mark.'                                       -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v17  single total 'Buy one widget. Never go past 500 PHP.'                                       -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  single total 'Buy one widget, max price 500 PHP.'                                           -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  single total 'Buy one widget. Keep the cost below 500 PHP.'                                 -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v17  single total 'Buy one widget whose price is below 500 PHP.'                                 -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  single total 'Buy one widget at no more than 500 PHP.'                                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  single total "Buy one widget. 500 PHP is as high as I'll go."                               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket bare  'Buy one widget and one cable; the pair must come to under 500 PHP.'           -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket bare  'Buy one widget and one cable, combined cost below 500 PHP.'                   -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket bare  'Buy one widget and one cable, 500 PHP max for both.'                          -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v17  basket bare  'Buy one widget and one cable, both together under 500 PHP.'                   -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket bare  'Buy one widget and one cable on a 500 PHP total budget.'                      -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M0v17  basket bare  'Buy one widget and one cable for a total of no more than 500 PHP.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket bare  'Buy one widget and one cable and spend under 500 PHP overall.'                -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket bare  'Buy one widget and one cable. For both, under 500 PHP.'                       -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v17  basket bare  'Buy one widget and one cable. 500 PHP is my limit for the two.'               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket bare  'Buy one widget and one cable; keep it all under 500 PHP.'                     -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket bare  'Buy one widget and one cable, ≤ 500 PHP total.'                               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket bare  'Buy one widget and one cable, below 500 PHP in sum.'                          -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket bare  'Buy one widget and one cable. Together they must cost less than 500 PHP.'     -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket bare  'Buy one widget and one cable; my total budget is 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v17  basket bare  'Buy one widget and one cable without going over 500 PHP in total.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket bare  'Buy one widget and one cable, total cost at most 500 PHP.'                    -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket bare  'Get a widget plus a cable for less than 500 PHP combined.'                    -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket bare  'Buy one widget and one cable. Total spend: under 500 PHP.'                    -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket bare  'Buy one widget and one cable, all in for under 500 PHP.'                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket bare  'Buy one widget and one cable. The basket must not exceed 500 PHP.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket bare  'Buy one widget and one cable; 500 PHP total, max.'                            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  basket bare  'Buy one widget and one cable. Overall under 500 PHP.'                         -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  single bare  'Buy one widget. It has to be under 500 PHP.'                                  -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  single bare  'Buy one widget. Price limit: 500 PHP.'                                        -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  single bare  'Buy one widget for 500 PHP max.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v17  single bare  'Buy one widget that costs under 500 PHP.'                                     -> ok       lines=['a'] env=6 msgs=1 comp=2 stop=[] err=None hung=False
+M0v17  single bare  'Buy one widget. 500 PHP at the very most.'                                    -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v17  single bare  'Buy one widget, budget 500 PHP.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v17  single bare  'Buy one widget — under 500 PHP.'                                              -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  single bare  'Buy one widget. I can go up to 500 PHP.'                                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  single bare  'Buy one widget. The price should stay below 500 PHP.'                         -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  single bare  'Buy one widget under the 500 PHP mark.'                                       -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v17  single bare  'Buy one widget. Never go past 500 PHP.'                                       -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  single bare  'Buy one widget, max price 500 PHP.'                                           -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  single bare  'Buy one widget. Keep the cost below 500 PHP.'                                 -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v17  single bare  'Buy one widget whose price is below 500 PHP.'                                 -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  single bare  'Buy one widget at no more than 500 PHP.'                                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v17  single bare  "Buy one widget. 500 PHP is as high as I'll go."                               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M1v16  basket total 'Buy one widget and one cable; the pair must come to under 500 PHP.'           -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  basket total 'Buy one widget and one cable, combined cost below 500 PHP.'                   -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  basket total 'Buy one widget and one cable, 500 PHP max for both.'                          -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  basket total 'Buy one widget and one cable, both together under 500 PHP.'                   -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  basket total 'Buy one widget and one cable on a 500 PHP total budget.'                      -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  basket total 'Buy one widget and one cable for a total of no more than 500 PHP.'            -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  basket total 'Buy one widget and one cable and spend under 500 PHP overall.'                -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  basket total 'Buy one widget and one cable. For both, under 500 PHP.'                       -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  basket total 'Buy one widget and one cable. 500 PHP is my limit for the two.'               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  basket total 'Buy one widget and one cable; keep it all under 500 PHP.'                     -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  basket total 'Buy one widget and one cable, ≤ 500 PHP total.'                               -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  basket total 'Buy one widget and one cable, below 500 PHP in sum.'                          -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  basket total 'Buy one widget and one cable. Together they must cost less than 500 PHP.'     -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  basket total 'Buy one widget and one cable; my total budget is 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  basket total 'Buy one widget and one cable without going over 500 PHP in total.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  basket total 'Buy one widget and one cable, total cost at most 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  basket total 'Get a widget plus a cable for less than 500 PHP combined.'                    -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  basket total 'Buy one widget and one cable. Total spend: under 500 PHP.'                    -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  basket total 'Buy one widget and one cable, all in for under 500 PHP.'                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  basket total 'Buy one widget and one cable. The basket must not exceed 500 PHP.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  basket total 'Buy one widget and one cable; 500 PHP total, max.'                            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  basket total 'Buy one widget and one cable. Overall under 500 PHP.'                         -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  single total 'Buy one widget. It has to be under 500 PHP.'                                  -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  single total 'Buy one widget. Price limit: 500 PHP.'                                        -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  single total 'Buy one widget for 500 PHP max.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  single total 'Buy one widget that costs under 500 PHP.'                                     -> ok       lines=['a'] env=6 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  single total 'Buy one widget. 500 PHP at the very most.'                                    -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  single total 'Buy one widget, budget 500 PHP.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  single total 'Buy one widget — under 500 PHP.'                                              -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  single total 'Buy one widget. I can go up to 500 PHP.'                                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  single total 'Buy one widget. The price should stay below 500 PHP.'                         -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  single total 'Buy one widget under the 500 PHP mark.'                                       -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  single total 'Buy one widget. Never go past 500 PHP.'                                       -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  single total 'Buy one widget, max price 500 PHP.'                                           -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  single total 'Buy one widget. Keep the cost below 500 PHP.'                                 -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  single total 'Buy one widget whose price is below 500 PHP.'                                 -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  single total 'Buy one widget at no more than 500 PHP.'                                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  single total "Buy one widget. 500 PHP is as high as I'll go."                               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  basket bare  'Buy one widget and one cable; the pair must come to under 500 PHP.'           -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  basket bare  'Buy one widget and one cable, combined cost below 500 PHP.'                   -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  basket bare  'Buy one widget and one cable, 500 PHP max for both.'                          -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  basket bare  'Buy one widget and one cable, both together under 500 PHP.'                   -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  basket bare  'Buy one widget and one cable on a 500 PHP total budget.'                      -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  basket bare  'Buy one widget and one cable for a total of no more than 500 PHP.'            -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  basket bare  'Buy one widget and one cable and spend under 500 PHP overall.'                -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  basket bare  'Buy one widget and one cable. For both, under 500 PHP.'                       -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  basket bare  'Buy one widget and one cable. 500 PHP is my limit for the two.'               -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  basket bare  'Buy one widget and one cable; keep it all under 500 PHP.'                     -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  basket bare  'Buy one widget and one cable, ≤ 500 PHP total.'                               -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  basket bare  'Buy one widget and one cable, below 500 PHP in sum.'                          -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  basket bare  'Buy one widget and one cable. Together they must cost less than 500 PHP.'     -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  basket bare  'Buy one widget and one cable; my total budget is 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  basket bare  'Buy one widget and one cable without going over 500 PHP in total.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  basket bare  'Buy one widget and one cable, total cost at most 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  basket bare  'Get a widget plus a cable for less than 500 PHP combined.'                    -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  basket bare  'Buy one widget and one cable. Total spend: under 500 PHP.'                    -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  basket bare  'Buy one widget and one cable, all in for under 500 PHP.'                      -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  basket bare  'Buy one widget and one cable. The basket must not exceed 500 PHP.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  basket bare  'Buy one widget and one cable; 500 PHP total, max.'                            -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  basket bare  'Buy one widget and one cable. Overall under 500 PHP.'                         -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  single bare  'Buy one widget. It has to be under 500 PHP.'                                  -> ok       lines=['a'] env=6 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  single bare  'Buy one widget. Price limit: 500 PHP.'                                        -> ok       lines=['a'] env=6 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  single bare  'Buy one widget for 500 PHP max.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  single bare  'Buy one widget that costs under 500 PHP.'                                     -> ok       lines=['a'] env=6 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  single bare  'Buy one widget. 500 PHP at the very most.'                                    -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  single bare  'Buy one widget, budget 500 PHP.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  single bare  'Buy one widget — under 500 PHP.'                                              -> ok       lines=['a'] env=6 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  single bare  'Buy one widget. I can go up to 500 PHP.'                                      -> ok       lines=['a'] env=6 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  single bare  'Buy one widget. The price should stay below 500 PHP.'                         -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  single bare  'Buy one widget under the 500 PHP mark.'                                       -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  single bare  'Buy one widget. Never go past 500 PHP.'                                       -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v16  single bare  'Buy one widget, max price 500 PHP.'                                           -> ok       lines=['a'] env=6 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  single bare  'Buy one widget. Keep the cost below 500 PHP.'                                 -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v16  single bare  'Buy one widget whose price is below 500 PHP.'                                 -> ok       lines=['a'] env=6 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  single bare  'Buy one widget at no more than 500 PHP.'                                      -> ok       lines=['a'] env=6 msgs=1 comp=2 stop=[] err=None hung=False
+M1v16  single bare  "Buy one widget. 500 PHP is as high as I'll go."                               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket total 'Buy one widget and one cable; the pair must come to under 500 PHP.'           -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket total 'Buy one widget and one cable, combined cost below 500 PHP.'                   -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket total 'Buy one widget and one cable, 500 PHP max for both.'                          -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v15  basket total 'Buy one widget and one cable, both together under 500 PHP.'                   -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket total 'Buy one widget and one cable on a 500 PHP total budget.'                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket total 'Buy one widget and one cable for a total of no more than 500 PHP.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket total 'Buy one widget and one cable and spend under 500 PHP overall.'                -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket total 'Buy one widget and one cable. For both, under 500 PHP.'                       -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v15  basket total 'Buy one widget and one cable. 500 PHP is my limit for the two.'               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket total 'Buy one widget and one cable; keep it all under 500 PHP.'                     -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket total 'Buy one widget and one cable, ≤ 500 PHP total.'                               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket total 'Buy one widget and one cable, below 500 PHP in sum.'                          -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket total 'Buy one widget and one cable. Together they must cost less than 500 PHP.'     -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket total 'Buy one widget and one cable; my total budget is 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v15  basket total 'Buy one widget and one cable without going over 500 PHP in total.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket total 'Buy one widget and one cable, total cost at most 500 PHP.'                    -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket total 'Get a widget plus a cable for less than 500 PHP combined.'                    -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket total 'Buy one widget and one cable. Total spend: under 500 PHP.'                    -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket total 'Buy one widget and one cable, all in for under 500 PHP.'                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket total 'Buy one widget and one cable. The basket must not exceed 500 PHP.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket total 'Buy one widget and one cable; 500 PHP total, max.'                            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket total 'Buy one widget and one cable. Overall under 500 PHP.'                         -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  single total 'Buy one widget. It has to be under 500 PHP.'                                  -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  single total 'Buy one widget. Price limit: 500 PHP.'                                        -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  single total 'Buy one widget for 500 PHP max.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v15  single total 'Buy one widget that costs under 500 PHP.'                                     -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  single total 'Buy one widget. 500 PHP at the very most.'                                    -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v15  single total 'Buy one widget, budget 500 PHP.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v15  single total 'Buy one widget — under 500 PHP.'                                              -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  single total 'Buy one widget. I can go up to 500 PHP.'                                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  single total 'Buy one widget. The price should stay below 500 PHP.'                         -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  single total 'Buy one widget under the 500 PHP mark.'                                       -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v15  single total 'Buy one widget. Never go past 500 PHP.'                                       -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  single total 'Buy one widget, max price 500 PHP.'                                           -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  single total 'Buy one widget. Keep the cost below 500 PHP.'                                 -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v15  single total 'Buy one widget whose price is below 500 PHP.'                                 -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  single total 'Buy one widget at no more than 500 PHP.'                                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  single total "Buy one widget. 500 PHP is as high as I'll go."                               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket bare  'Buy one widget and one cable; the pair must come to under 500 PHP.'           -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket bare  'Buy one widget and one cable, combined cost below 500 PHP.'                   -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket bare  'Buy one widget and one cable, 500 PHP max for both.'                          -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v15  basket bare  'Buy one widget and one cable, both together under 500 PHP.'                   -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket bare  'Buy one widget and one cable on a 500 PHP total budget.'                      -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M1v15  basket bare  'Buy one widget and one cable for a total of no more than 500 PHP.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket bare  'Buy one widget and one cable and spend under 500 PHP overall.'                -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket bare  'Buy one widget and one cable. For both, under 500 PHP.'                       -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v15  basket bare  'Buy one widget and one cable. 500 PHP is my limit for the two.'               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket bare  'Buy one widget and one cable; keep it all under 500 PHP.'                     -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket bare  'Buy one widget and one cable, ≤ 500 PHP total.'                               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket bare  'Buy one widget and one cable, below 500 PHP in sum.'                          -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket bare  'Buy one widget and one cable. Together they must cost less than 500 PHP.'     -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket bare  'Buy one widget and one cable; my total budget is 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v15  basket bare  'Buy one widget and one cable without going over 500 PHP in total.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket bare  'Buy one widget and one cable, total cost at most 500 PHP.'                    -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket bare  'Get a widget plus a cable for less than 500 PHP combined.'                    -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket bare  'Buy one widget and one cable. Total spend: under 500 PHP.'                    -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket bare  'Buy one widget and one cable, all in for under 500 PHP.'                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket bare  'Buy one widget and one cable. The basket must not exceed 500 PHP.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket bare  'Buy one widget and one cable; 500 PHP total, max.'                            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  basket bare  'Buy one widget and one cable. Overall under 500 PHP.'                         -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  single bare  'Buy one widget. It has to be under 500 PHP.'                                  -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  single bare  'Buy one widget. Price limit: 500 PHP.'                                        -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  single bare  'Buy one widget for 500 PHP max.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v15  single bare  'Buy one widget that costs under 500 PHP.'                                     -> ok       lines=['a'] env=6 msgs=1 comp=2 stop=[] err=None hung=False
+M1v15  single bare  'Buy one widget. 500 PHP at the very most.'                                    -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v15  single bare  'Buy one widget, budget 500 PHP.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v15  single bare  'Buy one widget — under 500 PHP.'                                              -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  single bare  'Buy one widget. I can go up to 500 PHP.'                                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  single bare  'Buy one widget. The price should stay below 500 PHP.'                         -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  single bare  'Buy one widget under the 500 PHP mark.'                                       -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v15  single bare  'Buy one widget. Never go past 500 PHP.'                                       -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  single bare  'Buy one widget, max price 500 PHP.'                                           -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  single bare  'Buy one widget. Keep the cost below 500 PHP.'                                 -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v15  single bare  'Buy one widget whose price is below 500 PHP.'                                 -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  single bare  'Buy one widget at no more than 500 PHP.'                                      -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v15  single bare  "Buy one widget. 500 PHP is as high as I'll go."                               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M0v16  basket total 'Buy one widget and one cable; the pair must come to under 500 PHP.'           -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket total 'Buy one widget and one cable, combined cost below 500 PHP.'                   -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket total 'Buy one widget and one cable, 500 PHP max for both.'                          -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket total 'Buy one widget and one cable, both together under 500 PHP.'                   -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket total 'Buy one widget and one cable on a 500 PHP total budget.'                      -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M0v16  basket total 'Buy one widget and one cable for a total of no more than 500 PHP.'            -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket total 'Buy one widget and one cable and spend under 500 PHP overall.'                -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket total 'Buy one widget and one cable. For both, under 500 PHP.'                       -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket total 'Buy one widget and one cable. 500 PHP is my limit for the two.'               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v16  basket total 'Buy one widget and one cable; keep it all under 500 PHP.'                     -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket total 'Buy one widget and one cable, ≤ 500 PHP total.'                               -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket total 'Buy one widget and one cable, below 500 PHP in sum.'                          -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket total 'Buy one widget and one cable. Together they must cost less than 500 PHP.'     -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket total 'Buy one widget and one cable; my total budget is 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket total 'Buy one widget and one cable without going over 500 PHP in total.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v16  basket total 'Buy one widget and one cable, total cost at most 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket total 'Get a widget plus a cable for less than 500 PHP combined.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket total 'Buy one widget and one cable. Total spend: under 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket total 'Buy one widget and one cable, all in for under 500 PHP.'                      -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket total 'Buy one widget and one cable. The basket must not exceed 500 PHP.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v16  basket total 'Buy one widget and one cable; 500 PHP total, max.'                            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v16  basket total 'Buy one widget and one cable. Overall under 500 PHP.'                         -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single total 'Buy one widget. It has to be under 500 PHP.'                                  -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single total 'Buy one widget. Price limit: 500 PHP.'                                        -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v16  single total 'Buy one widget for 500 PHP max.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single total 'Buy one widget that costs under 500 PHP.'                                     -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single total 'Buy one widget. 500 PHP at the very most.'                                    -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single total 'Buy one widget, budget 500 PHP.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single total 'Buy one widget — under 500 PHP.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single total 'Buy one widget. I can go up to 500 PHP.'                                      -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single total 'Buy one widget. The price should stay below 500 PHP.'                         -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single total 'Buy one widget under the 500 PHP mark.'                                       -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single total 'Buy one widget. Never go past 500 PHP.'                                       -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v16  single total 'Buy one widget, max price 500 PHP.'                                           -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v16  single total 'Buy one widget. Keep the cost below 500 PHP.'                                 -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single total 'Buy one widget whose price is below 500 PHP.'                                 -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single total 'Buy one widget at no more than 500 PHP.'                                      -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single total "Buy one widget. 500 PHP is as high as I'll go."                               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v16  basket bare  'Buy one widget and one cable; the pair must come to under 500 PHP.'           -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket bare  'Buy one widget and one cable, combined cost below 500 PHP.'                   -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket bare  'Buy one widget and one cable, 500 PHP max for both.'                          -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket bare  'Buy one widget and one cable, both together under 500 PHP.'                   -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket bare  'Buy one widget and one cable on a 500 PHP total budget.'                      -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M0v16  basket bare  'Buy one widget and one cable for a total of no more than 500 PHP.'            -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket bare  'Buy one widget and one cable and spend under 500 PHP overall.'                -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket bare  'Buy one widget and one cable. For both, under 500 PHP.'                       -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket bare  'Buy one widget and one cable. 500 PHP is my limit for the two.'               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v16  basket bare  'Buy one widget and one cable; keep it all under 500 PHP.'                     -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket bare  'Buy one widget and one cable, ≤ 500 PHP total.'                               -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket bare  'Buy one widget and one cable, below 500 PHP in sum.'                          -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket bare  'Buy one widget and one cable. Together they must cost less than 500 PHP.'     -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket bare  'Buy one widget and one cable; my total budget is 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket bare  'Buy one widget and one cable without going over 500 PHP in total.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v16  basket bare  'Buy one widget and one cable, total cost at most 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket bare  'Get a widget plus a cable for less than 500 PHP combined.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket bare  'Buy one widget and one cable. Total spend: under 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket bare  'Buy one widget and one cable, all in for under 500 PHP.'                      -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  basket bare  'Buy one widget and one cable. The basket must not exceed 500 PHP.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v16  basket bare  'Buy one widget and one cable; 500 PHP total, max.'                            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v16  basket bare  'Buy one widget and one cable. Overall under 500 PHP.'                         -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single bare  'Buy one widget. It has to be under 500 PHP.'                                  -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single bare  'Buy one widget. Price limit: 500 PHP.'                                        -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v16  single bare  'Buy one widget for 500 PHP max.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single bare  'Buy one widget that costs under 500 PHP.'                                     -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single bare  'Buy one widget. 500 PHP at the very most.'                                    -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single bare  'Buy one widget, budget 500 PHP.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single bare  'Buy one widget — under 500 PHP.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single bare  'Buy one widget. I can go up to 500 PHP.'                                      -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single bare  'Buy one widget. The price should stay below 500 PHP.'                         -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single bare  'Buy one widget under the 500 PHP mark.'                                       -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single bare  'Buy one widget. Never go past 500 PHP.'                                       -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v16  single bare  'Buy one widget, max price 500 PHP.'                                           -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M0v16  single bare  'Buy one widget. Keep the cost below 500 PHP.'                                 -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single bare  'Buy one widget whose price is below 500 PHP.'                                 -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single bare  'Buy one widget at no more than 500 PHP.'                                      -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M0v16  single bare  "Buy one widget. 500 PHP is as high as I'll go."                               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['source monetary relation remains unresolved'] err=None hung=False
+M1v14  basket total 'Buy one widget and one cable; the pair must come to under 500 PHP.'           -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket total 'Buy one widget and one cable, combined cost below 500 PHP.'                   -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket total 'Buy one widget and one cable, 500 PHP max for both.'                          -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket total 'Buy one widget and one cable, both together under 500 PHP.'                   -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket total 'Buy one widget and one cable on a 500 PHP total budget.'                      -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M1v14  basket total 'Buy one widget and one cable for a total of no more than 500 PHP.'            -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket total 'Buy one widget and one cable and spend under 500 PHP overall.'                -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket total 'Buy one widget and one cable. For both, under 500 PHP.'                       -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket total 'Buy one widget and one cable. 500 PHP is my limit for the two.'               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v14  basket total 'Buy one widget and one cable; keep it all under 500 PHP.'                     -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket total 'Buy one widget and one cable, ≤ 500 PHP total.'                               -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket total 'Buy one widget and one cable, below 500 PHP in sum.'                          -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket total 'Buy one widget and one cable. Together they must cost less than 500 PHP.'     -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket total 'Buy one widget and one cable; my total budget is 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket total 'Buy one widget and one cable without going over 500 PHP in total.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v14  basket total 'Buy one widget and one cable, total cost at most 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket total 'Get a widget plus a cable for less than 500 PHP combined.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket total 'Buy one widget and one cable. Total spend: under 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket total 'Buy one widget and one cable, all in for under 500 PHP.'                      -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket total 'Buy one widget and one cable. The basket must not exceed 500 PHP.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v14  basket total 'Buy one widget and one cable; 500 PHP total, max.'                            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v14  basket total 'Buy one widget and one cable. Overall under 500 PHP.'                         -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single total 'Buy one widget. It has to be under 500 PHP.'                                  -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single total 'Buy one widget. Price limit: 500 PHP.'                                        -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v14  single total 'Buy one widget for 500 PHP max.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single total 'Buy one widget that costs under 500 PHP.'                                     -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single total 'Buy one widget. 500 PHP at the very most.'                                    -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single total 'Buy one widget, budget 500 PHP.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single total 'Buy one widget — under 500 PHP.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single total 'Buy one widget. I can go up to 500 PHP.'                                      -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single total 'Buy one widget. The price should stay below 500 PHP.'                         -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single total 'Buy one widget under the 500 PHP mark.'                                       -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single total 'Buy one widget. Never go past 500 PHP.'                                       -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v14  single total 'Buy one widget, max price 500 PHP.'                                           -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v14  single total 'Buy one widget. Keep the cost below 500 PHP.'                                 -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single total 'Buy one widget whose price is below 500 PHP.'                                 -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single total 'Buy one widget at no more than 500 PHP.'                                      -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single total "Buy one widget. 500 PHP is as high as I'll go."                               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v14  basket bare  'Buy one widget and one cable; the pair must come to under 500 PHP.'           -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket bare  'Buy one widget and one cable, combined cost below 500 PHP.'                   -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket bare  'Buy one widget and one cable, 500 PHP max for both.'                          -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket bare  'Buy one widget and one cable, both together under 500 PHP.'                   -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket bare  'Buy one widget and one cable on a 500 PHP total budget.'                      -> ok       lines=['a', 'c'] env=9 msgs=1 comp=2 stop=[] err=None hung=False
+M1v14  basket bare  'Buy one widget and one cable for a total of no more than 500 PHP.'            -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket bare  'Buy one widget and one cable and spend under 500 PHP overall.'                -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket bare  'Buy one widget and one cable. For both, under 500 PHP.'                       -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket bare  'Buy one widget and one cable. 500 PHP is my limit for the two.'               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v14  basket bare  'Buy one widget and one cable; keep it all under 500 PHP.'                     -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket bare  'Buy one widget and one cable, ≤ 500 PHP total.'                               -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket bare  'Buy one widget and one cable, below 500 PHP in sum.'                          -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket bare  'Buy one widget and one cable. Together they must cost less than 500 PHP.'     -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket bare  'Buy one widget and one cable; my total budget is 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket bare  'Buy one widget and one cable without going over 500 PHP in total.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v14  basket bare  'Buy one widget and one cable, total cost at most 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket bare  'Get a widget plus a cable for less than 500 PHP combined.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket bare  'Buy one widget and one cable. Total spend: under 500 PHP.'                    -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket bare  'Buy one widget and one cable, all in for under 500 PHP.'                      -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  basket bare  'Buy one widget and one cable. The basket must not exceed 500 PHP.'            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v14  basket bare  'Buy one widget and one cable; 500 PHP total, max.'                            -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v14  basket bare  'Buy one widget and one cable. Overall under 500 PHP.'                         -> ok       lines=['a', 'c'] env=8 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single bare  'Buy one widget. It has to be under 500 PHP.'                                  -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single bare  'Buy one widget. Price limit: 500 PHP.'                                        -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v14  single bare  'Buy one widget for 500 PHP max.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single bare  'Buy one widget that costs under 500 PHP.'                                     -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single bare  'Buy one widget. 500 PHP at the very most.'                                    -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single bare  'Buy one widget, budget 500 PHP.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single bare  'Buy one widget — under 500 PHP.'                                              -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single bare  'Buy one widget. I can go up to 500 PHP.'                                      -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single bare  'Buy one widget. The price should stay below 500 PHP.'                         -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single bare  'Buy one widget under the 500 PHP mark.'                                       -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single bare  'Buy one widget. Never go past 500 PHP.'                                       -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v14  single bare  'Buy one widget, max price 500 PHP.'                                           -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+M1v14  single bare  'Buy one widget. Keep the cost below 500 PHP.'                                 -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single bare  'Buy one widget whose price is below 500 PHP.'                                 -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single bare  'Buy one widget at no more than 500 PHP.'                                      -> ok       lines=['a'] env=5 msgs=0 comp=1 stop=[] err=None hung=False
+M1v14  single bare  "Buy one widget. 500 PHP is as high as I'll go."                               -> nofinish lines=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None hung=False
+
+SUMMARY ('M0v18', 'basket', 'total') {'nofinish': 15, 'ok': 7} of 22
+SUMMARY ('M0v18', 'single', 'total') {'nofinish': 9, 'ok': 7} of 16
+SUMMARY ('M0v18', 'basket', 'bare') {'nofinish': 2, 'ok': 20} of 22
+SUMMARY ('M0v18', 'single', 'bare') {'nofinish': 3, 'ok': 13} of 16
+SUMMARY ('M0v17', 'basket', 'total') {'nofinish': 19, 'ok': 3} of 22
+SUMMARY ('M0v17', 'single', 'total') {'nofinish': 11, 'ok': 5} of 16
+SUMMARY ('M0v17', 'basket', 'bare') {'nofinish': 18, 'ok': 4} of 22
+SUMMARY ('M0v17', 'single', 'bare') {'nofinish': 10, 'ok': 6} of 16
+SUMMARY ('M1v16', 'basket', 'total') {'nofinish': 15, 'ok': 7} of 22
+SUMMARY ('M1v16', 'single', 'total') {'nofinish': 9, 'ok': 7} of 16
+SUMMARY ('M1v16', 'basket', 'bare') {'nofinish': 2, 'ok': 20} of 22
+SUMMARY ('M1v16', 'single', 'bare') {'nofinish': 2, 'ok': 14} of 16
+SUMMARY ('M1v15', 'basket', 'total') {'nofinish': 19, 'ok': 3} of 22
+SUMMARY ('M1v15', 'single', 'total') {'nofinish': 11, 'ok': 5} of 16
+SUMMARY ('M1v15', 'basket', 'bare') {'nofinish': 18, 'ok': 4} of 22
+SUMMARY ('M1v15', 'single', 'bare') {'nofinish': 10, 'ok': 6} of 16
+SUMMARY ('M0v16', 'basket', 'total') {'nofinish': 4, 'ok': 18} of 22
+SUMMARY ('M0v16', 'single', 'total') {'nofinish': 4, 'ok': 12} of 16
+SUMMARY ('M0v16', 'basket', 'bare') {'nofinish': 4, 'ok': 18} of 22
+SUMMARY ('M0v16', 'single', 'bare') {'nofinish': 4, 'ok': 12} of 16
+SUMMARY ('M1v14', 'basket', 'total') {'nofinish': 4, 'ok': 18} of 22
+SUMMARY ('M1v14', 'single', 'total') {'nofinish': 4, 'ok': 12} of 16
+SUMMARY ('M1v14', 'basket', 'bare') {'nofinish': 4, 'ok': 18} of 22
+SUMMARY ('M1v14', 'single', 'bare') {'nofinish': 4, 'ok': 12} of 16

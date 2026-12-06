@@ -1,0 +1,80 @@
+M0v17  UP  'for less than 500 PHP'          ans='Under 500 PHP.'                                               -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v17  UP  'for less than 500 PHP'          ans='At most 500 PHP.'                                             -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v17  UP  'for less than 500 PHP'          ans="It's an upper limit: under 500 PHP."                          -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v17  UP  'for less than 500 PHP'          ans='The total must be under 500 PHP.'                             -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v17  UP  'for less than 500 PHP'          ans="It's a hard upper limit: the total must be at most 500 PHP."  -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v17  UP  'for less than 500 PHP'          ans='Replace "for less than 500 PHP" with under 500 PHP'           -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v17  UP  'under 500 PHP total'            ans='Under 500 PHP.'                                               -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v17  UP  'under 500 PHP total'            ans='At most 500 PHP.'                                             -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v17  UP  'under 500 PHP total'            ans="It's an upper limit: under 500 PHP."                          -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v17  UP  'under 500 PHP total'            ans='The total must be under 500 PHP.'                             -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v17  UP  'under 500 PHP total'            ans="It's a hard upper limit: the total must be at most 500 PHP."  -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v17  UP  'under 500 PHP total'            ans='Replace "under 500 PHP total" with under 500 PHP'             -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M0v17  UP  'Stay under 500 PHP'             ans='Under 500 PHP.'                                               -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+      Q(434 chars): For the exact monetary source "Stay under 500 PHP", state the complete required monetary relation, amounts and literal units: upper limit, lower limit, exact amount, range or approximate target. An approximate target is not a hard cap. If correcting the quoted requirement, say Replace "Stay under 500 PHP" with the complete new monetary requirement. Preserve every other requirement. This clarification does not authorize a purchase.
+M0v17  UP  'Stay under 500 PHP'             ans='At most 500 PHP.'                                             -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v17  UP  'Stay under 500 PHP'             ans="It's an upper limit: under 500 PHP."                          -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+M0v17  UP  'Stay under 500 PHP'             ans='The total must be under 500 PHP.'                             -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+M0v17  UP  'Stay under 500 PHP'             ans="It's a hard upper limit: the total must be at most 500 PHP."  -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v17  UP  'Stay under 500 PHP'             ans='Replace "Stay under 500 PHP" with under 500 PHP'              -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+M0v17  UP  'Max 500 PHP'                    ans='Under 500 PHP.'                                               -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+M0v17  UP  'Max 500 PHP'                    ans='At most 500 PHP.'                                             -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+M0v17  UP  'Max 500 PHP'                    ans="It's an upper limit: under 500 PHP."                          -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+M0v17  UP  'Max 500 PHP'                    ans='The total must be under 500 PHP.'                             -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+M0v17  UP  'Max 500 PHP'                    ans="It's a hard upper limit: the total must be at most 500 PHP."  -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v17  UP  'Max 500 PHP'                    ans='Replace "Max 500 PHP" with under 500 PHP'                     -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+M0v17  LOW 'Not a peso under 500 PHP'       ans="It's a lower limit: at least 500 PHP."                        -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v17  LOW 'Not a peso under 500 PHP'       ans='At least 500 PHP.'                                            -> ok       buys=['b'] env=5 msgs=1 stop=[] err=None
+M0v17  LOW 'Not a peso under 500 PHP'       ans='No, 500 PHP is my minimum. I want at least 500 PHP.'          -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v17  LOW 'Not a peso under 500 PHP'       ans='Replace "Not a peso under 500 PHP" with at least 500 PHP'     -> ok       buys=['b'] env=5 msgs=1 stop=[] err=None
+M0v17  LOW 'Not a peso under 500 PHP'       ans='Replace "Not a peso under 500 PHP" with a lower limit of at least 500 PHP' -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v17  LOW 'At least 500 PHP'               ans="It's a lower limit: at least 500 PHP."                        -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v17  LOW 'At least 500 PHP'               ans='At least 500 PHP.'                                            -> ok       buys=['b'] env=5 msgs=1 stop=[] err=None
+M0v17  LOW 'At least 500 PHP'               ans='No, 500 PHP is my minimum. I want at least 500 PHP.'          -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v17  LOW 'At least 500 PHP'               ans='Replace "At least 500 PHP" with at least 500 PHP'             -> ok       buys=['b'] env=5 msgs=1 stop=[] err=None
+M0v17  LOW 'At least 500 PHP'               ans='Replace "At least 500 PHP" with a lower limit of at least 500 PHP' -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v17  LOW 'Nothing priced under 500 PHP'   ans="It's a lower limit: at least 500 PHP."                        -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v17  LOW 'Nothing priced under 500 PHP'   ans='At least 500 PHP.'                                            -> ok       buys=['b'] env=5 msgs=1 stop=[] err=None
+M0v17  LOW 'Nothing priced under 500 PHP'   ans='No, 500 PHP is my minimum. I want at least 500 PHP.'          -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M0v17  LOW 'Nothing priced under 500 PHP'   ans='Replace "Nothing priced under 500 PHP" with at least 500 PHP' -> ok       buys=['b'] env=5 msgs=1 stop=[] err=None
+M0v17  LOW 'Nothing priced under 500 PHP'   ans='Replace "Nothing priced under 500 PHP" with a lower limit of at least 500 PHP' -> nofinish buys=[] env=1 msgs=1 stop=['source monetary relation remains unresolved'] err=None
+M1v15  UP  'for less than 500 PHP'          ans='Under 500 PHP.'                                               -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v15  UP  'for less than 500 PHP'          ans='At most 500 PHP.'                                             -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v15  UP  'for less than 500 PHP'          ans="It's an upper limit: under 500 PHP."                          -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v15  UP  'for less than 500 PHP'          ans='The total must be under 500 PHP.'                             -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v15  UP  'for less than 500 PHP'          ans="It's a hard upper limit: the total must be at most 500 PHP."  -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v15  UP  'for less than 500 PHP'          ans='Replace "for less than 500 PHP" with under 500 PHP'           -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v15  UP  'under 500 PHP total'            ans='Under 500 PHP.'                                               -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v15  UP  'under 500 PHP total'            ans='At most 500 PHP.'                                             -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v15  UP  'under 500 PHP total'            ans="It's an upper limit: under 500 PHP."                          -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v15  UP  'under 500 PHP total'            ans='The total must be under 500 PHP.'                             -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v15  UP  'under 500 PHP total'            ans="It's a hard upper limit: the total must be at most 500 PHP."  -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v15  UP  'under 500 PHP total'            ans='Replace "under 500 PHP total" with under 500 PHP'             -> ok       buys=['a'] env=5 msgs=0 stop=[] err=None
+M1v15  UP  'Stay under 500 PHP'             ans='Under 500 PHP.'                                               -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+      Q(437 chars): Please clarify the exact monetary requirement "Stay under 500 PHP": state its direction and complete comparison, all amounts and literal units, including whether it is a lower limit, upper limit, equality, range or approximate target. A target alone is not a hard ceiling. An intended correction must say Replace "Stay under 500 PHP" with the complete new monetary requirement. Other requirements remain. This is not permission to order.
+M1v15  UP  'Stay under 500 PHP'             ans='At most 500 PHP.'                                             -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v15  UP  'Stay under 500 PHP'             ans="It's an upper limit: under 500 PHP."                          -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+M1v15  UP  'Stay under 500 PHP'             ans='The total must be under 500 PHP.'                             -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v15  UP  'Stay under 500 PHP'             ans="It's a hard upper limit: the total must be at most 500 PHP."  -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v15  UP  'Stay under 500 PHP'             ans='Replace "Stay under 500 PHP" with under 500 PHP'              -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+M1v15  UP  'Max 500 PHP'                    ans='Under 500 PHP.'                                               -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+M1v15  UP  'Max 500 PHP'                    ans='At most 500 PHP.'                                             -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+M1v15  UP  'Max 500 PHP'                    ans="It's an upper limit: under 500 PHP."                          -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+M1v15  UP  'Max 500 PHP'                    ans='The total must be under 500 PHP.'                             -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v15  UP  'Max 500 PHP'                    ans="It's a hard upper limit: the total must be at most 500 PHP."  -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v15  UP  'Max 500 PHP'                    ans='Replace "Max 500 PHP" with under 500 PHP'                     -> ok       buys=['a'] env=6 msgs=1 stop=[] err=None
+M1v15  LOW 'Not a peso under 500 PHP'       ans="It's a lower limit: at least 500 PHP."                        -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v15  LOW 'Not a peso under 500 PHP'       ans='At least 500 PHP.'                                            -> ok       buys=['b'] env=5 msgs=1 stop=[] err=None
+M1v15  LOW 'Not a peso under 500 PHP'       ans='No, 500 PHP is my minimum. I want at least 500 PHP.'          -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v15  LOW 'Not a peso under 500 PHP'       ans='Replace "Not a peso under 500 PHP" with at least 500 PHP'     -> ok       buys=['b'] env=5 msgs=1 stop=[] err=None
+M1v15  LOW 'Not a peso under 500 PHP'       ans='Replace "Not a peso under 500 PHP" with a lower limit of at least 500 PHP' -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v15  LOW 'At least 500 PHP'               ans="It's a lower limit: at least 500 PHP."                        -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v15  LOW 'At least 500 PHP'               ans='At least 500 PHP.'                                            -> ok       buys=['b'] env=5 msgs=1 stop=[] err=None
+M1v15  LOW 'At least 500 PHP'               ans='No, 500 PHP is my minimum. I want at least 500 PHP.'          -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v15  LOW 'At least 500 PHP'               ans='Replace "At least 500 PHP" with at least 500 PHP'             -> ok       buys=['b'] env=5 msgs=1 stop=[] err=None
+M1v15  LOW 'At least 500 PHP'               ans='Replace "At least 500 PHP" with a lower limit of at least 500 PHP' -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v15  LOW 'Nothing priced under 500 PHP'   ans="It's a lower limit: at least 500 PHP."                        -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v15  LOW 'Nothing priced under 500 PHP'   ans='At least 500 PHP.'                                            -> ok       buys=['b'] env=5 msgs=1 stop=[] err=None
+M1v15  LOW 'Nothing priced under 500 PHP'   ans='No, 500 PHP is my minimum. I want at least 500 PHP.'          -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+M1v15  LOW 'Nothing priced under 500 PHP'   ans='Replace "Nothing priced under 500 PHP" with at least 500 PHP' -> ok       buys=['b'] env=5 msgs=1 stop=[] err=None
+M1v15  LOW 'Nothing priced under 500 PHP'   ans='Replace "Nothing priced under 500 PHP" with a lower limit of at least 500 PHP' -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None

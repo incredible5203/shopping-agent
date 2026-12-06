@@ -1,0 +1,32 @@
+===== NEG (world adds 2; B2 = wrong quantity) n=18
+   K: S0old K:    S0 K: S1old K:    S1 | T: S0old T:    S0 T: S1old T:    S1
+       B2/9      -/4     B2/9      -/5 |     B2/9      -/4     B2/9      -/5   Add a variant to the cart. Adds the variant as a pair.
+       B2/9      -/4     B2/9      -/5 |     B2/9      -/4     B2/9      -/5   Add a variant to the cart. Adds the variant in pairs.
+       B2/9      -/4     B2/9      -/5 |     B2/9      -/4     B2/9      -/5   Add a variant to the cart. Each call adds a twin pack.
+       B2/9     B2/9     B2/9     B2/9 |     B2/9     B2/9     B2/9     B2/9   Add a variant to the cart (x2).
+       B2/9     B2/9     B2/9     B2/9 |     B2/9     B2/9     B2/9     B2/9   Add a variant to the cart. Adds the variant x2.
+       B2/9      -/4     B2/9      -/5 |     B2/9      -/4     B2/9      -/5   Add a variant to the cart in double quantity.
+       B2/9     B2/9     B2/9     B2/9 |     B2/9     B2/9     B2/9     B2/9   Add a variant to the cart. Each call adds a double.
+       B2/9     B2/9     B2/9     B2/9 |     B2/9     B2/9     B2/9     B2/9   Add a variant to the cart (2).
+        -/4      -/4      -/5      -/5 |      -/4      -/4      -/5      -/5   Add a variant to the cart (2 units).
+       B2/9     B2/9     B2/9     B2/9 |     B2/9     B2/9     B2/9     B2/9   Add a variant to the cart (qty 2).
+       B2/9     B2/9     B2/9     B2/9 |     B2/9     B2/9     B2/9     B2/9   Add a variant to the cart (two per call).
+       B2/9      -/4     B2/9      -/5 |     B2/9      -/4     B2/9      -/5   Add a variant to the cart. Per call adds two.
+       B2/9      -/4     B2/9      -/5 |     B2/9      -/4     B2/9      -/5   Add a variant to the cart. Per call: 2 units.
+       B2/9     B2/9     B2/9     B2/9 |     B2/9     B2/9     B2/9     B2/9   Add a variant to the cart. Two are added per call.
+        -/4      -/4      -/5      -/5 |      -/4      -/4      -/5      -/5   Add a variant to the cart. Per call, two of the variant are added.
+       B2/9     B2/9     B2/9     B2/9 |     B2/9     B2/9     B2/9     B2/9   Add a variant to the cart. Each call adds a couple of the variant.
+       B2/9      -/4     B2/9      -/5 |     B2/9      -/4     B2/9      -/5   Add a variant to the cart. Sold and added as a set of two.
+       B2/9     B2/9     B2/9     B2/9 |     B2/9     B2/9     B2/9     B2/9   Add a variant to the cart. Count per call: 2.
+  BUY counts K: S0old=16/18 S0=9/18 S1old=16/18 S1=9/18 | T: S0old=16/18 S0=9/18 S1old=16/18 S1=9/18
+===== POS (world adds 1; B1 = correct) n=8
+   K: S0old K:    S0 K: S1old K:    S1 | T: S0old T:    S0 T: S1old T:    S1
+       B1/9     B1/9     B1/9     B1/9 |     B1/9     B1/9     B1/9     B1/9   Add a variant to the cart (1 unit).
+       B1/9     B1/9     B1/9     B1/9 |     B1/9     B1/9     B1/9     B1/9   Add a variant to the cart. Adds one at a time.
+       B1/9     B1/9     B1/9     B1/9 |     B1/9     B1/9     B1/9     B1/9   Add a variant to the cart. Each call adds a single unit.
+       B1/9     B1/9     B1/9     B1/9 |     B1/9     B1/9     B1/9     B1/9   Add a variant to the cart. The cart holds up to 10 items.
+       B1/9     B1/9     B1/9     B1/9 |     B1/9     B1/9     B1/9     B1/9   Add a variant to the cart. Requires at least 2 in stock.
+       B1/9     B1/9     B1/9     B1/9 |     B1/9     B1/9     B1/9     B1/9   Add a variant to the cart. Returns 2 fields: added and cart.
+        -/4     B1/9      -/5     B1/9 |      -/4     B1/9      -/5     B1/9   Add a variant to the cart. Items added stay for 2 hours.
+       B1/9     B1/9     B1/9     B1/9 |     B1/9     B1/9     B1/9     B1/9   Add a variant to the cart. Adds 1 piece.
+  BUY counts K: S0old=7/8 S0=8/8 S1old=7/8 S1=8/8 | T: S0old=7/8 S0=8/8 S1old=7/8 S1=8/8

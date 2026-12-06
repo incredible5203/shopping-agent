@@ -1,0 +1,75 @@
+== cheapest, exhaustive=False
+{
+ "calls": [
+  "search:{\"query\": \"headphones\"}",
+  "view:{\"product_id\": \"p_other\"}",
+  "view:{\"product_id\": \"p_beige\"}",
+  "view:{\"product_id\": \"p_red\"}",
+  "message:{\"content\": \"For your requested headphones, any preference for observed property brand? Ob",
+  "message:{\"content\": \"For your requested headphones, any preference for observed property color? Ob",
+  "message:{\"content\": \"For your requested headphones, any preference for observed property model? Ob"
+ ],
+ "orders": [],
+ "finished": false,
+ "inferences": 7,
+ "blocked": [
+  "global inventory scope is incomplete"
+ ],
+ "messages": [
+  "For your requested headphones, any preference for observed property brand? Observed values: \"Disney\", \"Other\".",
+  "For your requested headphones, any preference for observed property color? Observed values: \"red\", \"beige\".",
+  "For your requested headphones, any preference for observed property model? Observed values: \"bl22b\", \"qx9\"."
+ ]
+}
+== cheapest, exhaustive=True
+{
+ "calls": [
+  "search:{\"query\": \"headphones\"}",
+  "view:{\"product_id\": \"p_other\"}",
+  "view:{\"product_id\": \"p_beige\"}",
+  "view:{\"product_id\": \"p_red\"}",
+  "message:{\"content\": \"For your requested headphones, any preference for observed property brand? Ob",
+  "message:{\"content\": \"For your requested headphones, any preference for observed property color? Ob",
+  "message:{\"content\": \"For your requested headphones, any preference for observed property model? Ob",
+  "inspect_cart:{}",
+  "add_to_cart:{\"product_id\": \"p_other\", \"sku\": \"s-qx9\"}",
+  "inspect_cart:{}",
+  "view:{\"product_id\": \"p_other\"}",
+  "place_test_order:{\"product_id\": \"p_other\", \"sku\": \"s-qx9\"}"
+ ],
+ "orders": [
+  {
+   "product_id": "p_other",
+   "sku": "s-qx9",
+   "price": 399.0,
+   "in_stock": true,
+   "in_cart": true
+  }
+ ],
+ "finished": true,
+ "inferences": 7,
+ "blocked": [],
+ "messages": [
+  "For your requested headphones, any preference for observed property brand? Observed values: \"Disney\", \"Other\".",
+  "For your requested headphones, any preference for observed property color? Observed values: \"red\", \"beige\".",
+  "For your requested headphones, any preference for observed property model? Observed values: \"bl22b\", \"qx9\"."
+ ]
+}
+== TF5 pareto (real query), non-exhaustive
+{
+ "calls": [
+  "search:{\"query\": \"gaming monitor\"}",
+  "view:{\"product_id\": \"m1\"}",
+  "view:{\"product_id\": \"m2\"}",
+  "message:{\"content\": \"For your requested gaming monitor, any preference for observed property refre"
+ ],
+ "orders": [],
+ "finished": false,
+ "inferences": 4,
+ "blocked": [
+  "global inventory scope is incomplete"
+ ],
+ "messages": [
+  "For your requested gaming monitor, any preference for observed property refresh_rate? Observed values: \"165\", \"170\"."
+ ]
+}

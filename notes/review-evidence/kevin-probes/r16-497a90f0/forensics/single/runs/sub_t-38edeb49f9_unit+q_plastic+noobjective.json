@@ -1,0 +1,1283 @@
+{
+ "artifact": "../submitted/single_precision.py",
+ "task": "t-38edeb49f9",
+ "flags": [
+  "noobjective",
+  "q_plastic",
+  "unit"
+ ],
+ "variant": "unit",
+ "steps": 12,
+ "world_calls": [
+  [
+   "find_goods",
+   {
+    "free_search_for": "dining room set plastic"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-239119046405"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-6b10840a20f0"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-e39da671f26a"
+   }
+  ],
+  [
+   "put_in_trolley",
+   {
+    "chosen_item_id": "p-e39da671f26a",
+    "how_many": 1
+   }
+  ],
+  [
+   "trolley_contents",
+   {}
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-33e8e52c5d52"
+   }
+  ],
+  [
+   "find_goods",
+   {
+    "free_search_for": "Dining room sets"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-66c7273dde6a"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-6ab4be5c1b0b"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-7228321fd1f1"
+   }
+  ],
+  [
+   "detail_product",
+   {
+    "chosen_item_id": "p-9669d2ceec5b"
+   }
+  ]
+ ],
+ "outcome": null,
+ "inference_calls": 22,
+ "by_task": {
+  "single.observe": 12,
+  "single.relation": 8,
+  "single.request": 1,
+  "single.search": 1
+ },
+ "by_model": {
+  "anthropic/claude-haiku-5.5": 22
+ },
+ "request_chars": [
+  [
+   "single.request",
+   "anthropic/claude-haiku-5.5",
+   10380
+  ],
+  [
+   "single.observe",
+   "anthropic/claude-haiku-5.5",
+   6000
+  ],
+  [
+   "single.observe",
+   "anthropic/claude-haiku-5.5",
+   4381
+  ],
+  [
+   "single.relation",
+   "anthropic/claude-haiku-5.5",
+   2195
+  ],
+  [
+   "single.observe",
+   "anthropic/claude-haiku-5.5",
+   4429
+  ],
+  [
+   "single.relation",
+   "anthropic/claude-haiku-5.5",
+   2243
+  ],
+  [
+   "single.observe",
+   "anthropic/claude-haiku-5.5",
+   4847
+  ],
+  [
+   "single.relation",
+   "anthropic/claude-haiku-5.5",
+   2826
+  ],
+  [
+   "single.observe",
+   "anthropic/claude-haiku-5.5",
+   4196
+  ],
+  [
+   "single.observe",
+   "anthropic/claude-haiku-5.5",
+   4116
+  ],
+  [
+   "single.observe",
+   "anthropic/claude-haiku-5.5",
+   4711
+  ],
+  [
+   "single.relation",
+   "anthropic/claude-haiku-5.5",
+   2496
+  ],
+  [
+   "single.observe",
+   "anthropic/claude-haiku-5.5",
+   5940
+  ],
+  [
+   "single.observe",
+   "anthropic/claude-haiku-5.5",
+   4552
+  ],
+  [
+   "single.relation",
+   "anthropic/claude-haiku-5.5",
+   2337
+  ],
+  [
+   "single.observe",
+   "anthropic/claude-haiku-5.5",
+   4552
+  ],
+  [
+   "single.relation",
+   "anthropic/claude-haiku-5.5",
+   2338
+  ],
+  [
+   "single.observe",
+   "anthropic/claude-haiku-5.5",
+   4552
+  ],
+  [
+   "single.relation",
+   "anthropic/claude-haiku-5.5",
+   2338
+  ],
+  [
+   "single.observe",
+   "anthropic/claude-haiku-5.5",
+   4552
+  ],
+  [
+   "single.relation",
+   "anthropic/claude-haiku-5.5",
+   2338
+  ],
+  [
+   "single.search",
+   "anthropic/claude-haiku-5.5",
+   6758
+  ]
+ ],
+ "compile_errors": [],
+ "blocked_events": [
+  {
+   "event": "episode",
+   "step": 12,
+   "stage": "resolve",
+   "outcome": "unresolved",
+   "calls": 22,
+   "request_revision": 0
+  }
+ ],
+ "seconds": 0.03,
+ "telemetry": [
+  {
+   "event": "compiled",
+   "step": 0,
+   "stage": "compile",
+   "task": "single.request",
+   "content_hash": "e6ab0794b6ce1520ee1de9856930e5ddf2659fc1063903e515400092aae0bbf9"
+  },
+  {
+   "event": "inference",
+   "step": 0,
+   "stage": "compile",
+   "task": "single.request",
+   "purpose": "extract",
+   "model": "anthropic/claude-haiku-5.5",
+   "shape": "e04fcbb83d861867e788a29034d4650273527ff751f55041f1a32cb9be1f724e",
+   "attempt": 1,
+   "status": null,
+   "outcome": "success",
+   "thinking_requested": false,
+   "bytes": 10458,
+   "requested_output_tokens": 5000,
+   "timeout": 40,
+   "elapsed_seconds": 0.0008191773667931557,
+   "prompt_tokens": 1000,
+   "completion_tokens": 200,
+   "cached_tokens": null,
+   "reasoning_tokens": 0,
+   "cost_usd": "0.0",
+   "specialist_attempts": 0,
+   "reported_cost": "0.0",
+   "successful_missing_cost": 0,
+   "rejected_missing_cost": 0,
+   "indeterminate_dispatches": 0
+  },
+  {
+   "event": "semantic_contract",
+   "step": 0,
+   "stage": "compile",
+   "trees": 0,
+   "choice_groups": 0,
+   "relations": 0,
+   "clause_coverage": "spans"
+  },
+  {
+   "event": "compiled_request",
+   "step": 0,
+   "stage": "compile",
+   "items": 1,
+   "conditions": 1,
+   "procedures": 1,
+   "content_hash": "eeba3254ad00ebd25afa2b0e704da11f5c98d64cdd5493f05fa7ea12ac8b3593"
+  },
+  {
+   "event": "environment",
+   "step": 1,
+   "stage": "discover",
+   "tool_role": "search",
+   "action_hash": "e81807ad1b0f157fb4ec480ce01224d1f8f8ea504a5049eaff2e71e7fac4e2d9",
+   "finished": false
+  },
+  {
+   "event": "action_outcome",
+   "step": 1,
+   "stage": "discover",
+   "tool_role": "search",
+   "outcome": "unknown",
+   "finished": false
+  },
+  {
+   "event": "compiled",
+   "step": 1,
+   "stage": "discover",
+   "task": "single.observe",
+   "content_hash": "26d73eb0eb33229832af8de40b0a0346ce552dbf745df79cbbe50240bc9d5279"
+  },
+  {
+   "event": "inference",
+   "step": 1,
+   "stage": "discover",
+   "task": "single.observe",
+   "purpose": "extract",
+   "model": "anthropic/claude-haiku-5.5",
+   "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+   "attempt": 1,
+   "status": null,
+   "outcome": "success",
+   "thinking_requested": false,
+   "bytes": 6078,
+   "requested_output_tokens": 2000,
+   "timeout": 40,
+   "elapsed_seconds": 0.00020493939518928528,
+   "prompt_tokens": 1000,
+   "completion_tokens": 200,
+   "cached_tokens": null,
+   "reasoning_tokens": 0,
+   "cost_usd": "0.0",
+   "specialist_attempts": 0,
+   "reported_cost": "0.0",
+   "successful_missing_cost": 0,
+   "rejected_missing_cost": 0,
+   "indeterminate_dispatches": 0
+  },
+  {
+   "event": "profile",
+   "step": 1,
+   "stage": "discover",
+   "label_state": "unknown",
+   "confidence": 0.0,
+   "observations": 0
+  },
+  {
+   "event": "environment",
+   "step": 2,
+   "stage": "sample",
+   "tool_role": "detail",
+   "action_hash": "000aa627f3c370343eac7cb64be34cbab4865561f00c716c4be78f42291a01bb",
+   "finished": false
+  },
+  {
+   "event": "action_outcome",
+   "step": 2,
+   "stage": "sample",
+   "tool_role": "detail",
+   "outcome": "unknown",
+   "finished": false
+  },
+  {
+   "event": "compiled",
+   "step": 2,
+   "stage": "sample",
+   "task": "single.observe",
+   "content_hash": "29d737b39110fd2c8b81da1f640fc869cbe7376dcfd54b25cd3bb11f73b08f56"
+  },
+  {
+   "event": "inference",
+   "step": 2,
+   "stage": "sample",
+   "task": "single.observe",
+   "purpose": "extract",
+   "model": "anthropic/claude-haiku-5.5",
+   "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+   "attempt": 1,
+   "status": null,
+   "outcome": "success",
+   "thinking_requested": false,
+   "bytes": 4459,
+   "requested_output_tokens": 2000,
+   "timeout": 40,
+   "elapsed_seconds": 0.0001346152275800705,
+   "prompt_tokens": 1000,
+   "completion_tokens": 200,
+   "cached_tokens": null,
+   "reasoning_tokens": 0,
+   "cost_usd": "0.0",
+   "specialist_attempts": 0,
+   "reported_cost": "0.0",
+   "successful_missing_cost": 0,
+   "rejected_missing_cost": 0,
+   "indeterminate_dispatches": 0
+  },
+  {
+   "event": "profile",
+   "step": 2,
+   "stage": "sample",
+   "label_state": "observed",
+   "confidence": 1.0,
+   "observations": 1
+  },
+  {
+   "event": "compiled",
+   "step": 2,
+   "stage": "sample",
+   "task": "single.relation",
+   "content_hash": "1037bcb2fd09fd27283ae3d002dab30e7f22a8d98b2403eff9561141041ebcfe"
+  },
+  {
+   "event": "inference",
+   "step": 2,
+   "stage": "sample",
+   "task": "single.relation",
+   "purpose": "extract",
+   "model": "anthropic/claude-haiku-5.5",
+   "shape": "9a8f054bdf31eee126dd6db22703ea6e45aee0fb3c54f57c70bf5d7cfb1e6729",
+   "attempt": 1,
+   "status": null,
+   "outcome": "success",
+   "thinking_requested": false,
+   "bytes": 2273,
+   "requested_output_tokens": 2000,
+   "timeout": 40,
+   "elapsed_seconds": 0.0001606317237019539,
+   "prompt_tokens": 1000,
+   "completion_tokens": 200,
+   "cached_tokens": null,
+   "reasoning_tokens": 0,
+   "cost_usd": "0.0",
+   "specialist_attempts": 0,
+   "reported_cost": "0.0",
+   "successful_missing_cost": 0,
+   "rejected_missing_cost": 0,
+   "indeterminate_dispatches": 0
+  },
+  {
+   "event": "environment",
+   "step": 3,
+   "stage": "sample",
+   "tool_role": "detail",
+   "action_hash": "e1e6179c950cd771185ef9117d5630d475bcda6b76a34f7f3d72c4ba6734be88",
+   "finished": false
+  },
+  {
+   "event": "action_outcome",
+   "step": 3,
+   "stage": "sample",
+   "tool_role": "detail",
+   "outcome": "unknown",
+   "finished": false
+  },
+  {
+   "event": "compiled",
+   "step": 3,
+   "stage": "sample",
+   "task": "single.observe",
+   "content_hash": "29d737b39110fd2c8b81da1f640fc869cbe7376dcfd54b25cd3bb11f73b08f56"
+  },
+  {
+   "event": "inference",
+   "step": 3,
+   "stage": "sample",
+   "task": "single.observe",
+   "purpose": "extract",
+   "model": "anthropic/claude-haiku-5.5",
+   "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+   "attempt": 1,
+   "status": null,
+   "outcome": "success",
+   "thinking_requested": false,
+   "bytes": 4507,
+   "requested_output_tokens": 2000,
+   "timeout": 40,
+   "elapsed_seconds": 0.00016848277300596237,
+   "prompt_tokens": 1000,
+   "completion_tokens": 200,
+   "cached_tokens": null,
+   "reasoning_tokens": 0,
+   "cost_usd": "0.0",
+   "specialist_attempts": 0,
+   "reported_cost": "0.0",
+   "successful_missing_cost": 0,
+   "rejected_missing_cost": 0,
+   "indeterminate_dispatches": 0
+  },
+  {
+   "event": "profile",
+   "step": 3,
+   "stage": "sample",
+   "label_state": "observed",
+   "confidence": 1.0,
+   "observations": 2
+  },
+  {
+   "event": "compiled",
+   "step": 3,
+   "stage": "sample",
+   "task": "single.relation",
+   "content_hash": "6195f883fe097fe06b1bdded53a1474bf7fb9419407dc3ccb8249c8d180fee57"
+  },
+  {
+   "event": "inference",
+   "step": 3,
+   "stage": "sample",
+   "task": "single.relation",
+   "purpose": "extract",
+   "model": "anthropic/claude-haiku-5.5",
+   "shape": "9a8f054bdf31eee126dd6db22703ea6e45aee0fb3c54f57c70bf5d7cfb1e6729",
+   "attempt": 1,
+   "status": null,
+   "outcome": "success",
+   "thinking_requested": false,
+   "bytes": 2321,
+   "requested_output_tokens": 2000,
+   "timeout": 40,
+   "elapsed_seconds": 0.00011401437222957611,
+   "prompt_tokens": 1000,
+   "completion_tokens": 200,
+   "cached_tokens": null,
+   "reasoning_tokens": 0,
+   "cost_usd": "0.0",
+   "specialist_attempts": 0,
+   "reported_cost": "0.0",
+   "successful_missing_cost": 0,
+   "rejected_missing_cost": 0,
+   "indeterminate_dispatches": 0
+  },
+  {
+   "event": "environment",
+   "step": 4,
+   "stage": "sample",
+   "tool_role": "detail",
+   "action_hash": "f24ddbfc9cf397549b992e736862ee946c6b202444789421286169e8f2a7b76f",
+   "finished": false
+  },
+  {
+   "event": "action_outcome",
+   "step": 4,
+   "stage": "sample",
+   "tool_role": "detail",
+   "outcome": "unknown",
+   "finished": false
+  },
+  {
+   "event": "compiled",
+   "step": 4,
+   "stage": "sample",
+   "task": "single.observe",
+   "content_hash": "29d737b39110fd2c8b81da1f640fc869cbe7376dcfd54b25cd3bb11f73b08f56"
+  },
+  {
+   "event": "inference",
+   "step": 4,
+   "stage": "sample",
+   "task": "single.observe",
+   "purpose": "extract",
+   "model": "anthropic/claude-haiku-5.5",
+   "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+   "attempt": 1,
+   "status": null,
+   "outcome": "success",
+   "thinking_requested": false,
+   "bytes": 4925,
+   "requested_output_tokens": 2000,
+   "timeout": 40,
+   "elapsed_seconds": 0.00013303011655807495,
+   "prompt_tokens": 1000,
+   "completion_tokens": 200,
+   "cached_tokens": null,
+   "reasoning_tokens": 0,
+   "cost_usd": "0.0",
+   "specialist_attempts": 0,
+   "reported_cost": "0.0",
+   "successful_missing_cost": 0,
+   "rejected_missing_cost": 0,
+   "indeterminate_dispatches": 0
+  },
+  {
+   "event": "profile",
+   "step": 4,
+   "stage": "sample",
+   "label_state": "observed",
+   "confidence": 1.0,
+   "observations": 3
+  },
+  {
+   "event": "compiled",
+   "step": 4,
+   "stage": "sample",
+   "task": "single.relation",
+   "content_hash": "d5df6325b762f0c565964760dadfda57e9465b59ddc47872e62ecce23db06a5d"
+  },
+  {
+   "event": "inference",
+   "step": 4,
+   "stage": "sample",
+   "task": "single.relation",
+   "purpose": "extract",
+   "model": "anthropic/claude-haiku-5.5",
+   "shape": "9a8f054bdf31eee126dd6db22703ea6e45aee0fb3c54f57c70bf5d7cfb1e6729",
+   "attempt": 1,
+   "status": null,
+   "outcome": "success",
+   "thinking_requested": false,
+   "bytes": 2904,
+   "requested_output_tokens": 2000,
+   "timeout": 40,
+   "elapsed_seconds": 0.00012911949306726456,
+   "prompt_tokens": 1000,
+   "completion_tokens": 200,
+   "cached_tokens": null,
+   "reasoning_tokens": 0,
+   "cost_usd": "0.0",
+   "specialist_attempts": 0,
+   "reported_cost": "0.0",
+   "successful_missing_cost": 0,
+   "rejected_missing_cost": 0,
+   "indeterminate_dispatches": 0
+  },
+  {
+   "event": "environment",
+   "step": 5,
+   "stage": "quote",
+   "tool_role": "cart_add",
+   "action_hash": "d83c7e1e576557ec413fcfb45073caefb7f7666c7db35bd88fc6f4f87bdc2bd4",
+   "finished": false
+  },
+  {
+   "event": "action_outcome",
+   "step": 5,
+   "stage": "quote",
+   "tool_role": "cart_add",
+   "outcome": "unknown",
+   "finished": false
+  },
+  {
+   "event": "compiled",
+   "step": 5,
+   "stage": "quote",
+   "task": "single.observe",
+   "content_hash": "c1d255bd744cbdc01249774a05261d3ba4f48dda54a604224ed5224e781bbec1"
+  },
+  {
+   "event": "inference",
+   "step": 5,
+   "stage": "quote",
+   "task": "single.observe",
+   "purpose": "extract",
+   "model": "anthropic/claude-haiku-5.5",
+   "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+   "attempt": 1,
+   "status": null,
+   "outcome": "success",
+   "thinking_requested": false,
+   "bytes": 4274,
+   "requested_output_tokens": 2000,
+   "timeout": 40,
+   "elapsed_seconds": 0.00020002759993076324,
+   "prompt_tokens": 1000,
+   "completion_tokens": 200,
+   "cached_tokens": null,
+   "reasoning_tokens": 0,
+   "cost_usd": "0.0",
+   "specialist_attempts": 0,
+   "reported_cost": "0.0",
+   "successful_missing_cost": 0,
+   "rejected_missing_cost": 0,
+   "indeterminate_dispatches": 0
+  },
+  {
+   "event": "profile",
+   "step": 5,
+   "stage": "quote",
+   "label_state": "observed",
+   "confidence": 1.0,
+   "observations": 3
+  },
+  {
+   "event": "environment",
+   "step": 6,
+   "stage": "quote",
+   "tool_role": "cart_view",
+   "action_hash": "c3ea97c35adba88c4f3245485b6afbe83ecef7714023148a5c60c4c3106ebb53",
+   "finished": false
+  },
+  {
+   "event": "action_outcome",
+   "step": 6,
+   "stage": "quote",
+   "tool_role": "cart_view",
+   "outcome": "unknown",
+   "finished": false
+  },
+  {
+   "event": "compiled",
+   "step": 6,
+   "stage": "quote",
+   "task": "single.observe",
+   "content_hash": "c1d255bd744cbdc01249774a05261d3ba4f48dda54a604224ed5224e781bbec1"
+  },
+  {
+   "event": "inference",
+   "step": 6,
+   "stage": "quote",
+   "task": "single.observe",
+   "purpose": "extract",
+   "model": "anthropic/claude-haiku-5.5",
+   "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+   "attempt": 1,
+   "status": null,
+   "outcome": "success",
+   "thinking_requested": false,
+   "bytes": 4194,
+   "requested_output_tokens": 2000,
+   "timeout": 40,
+   "elapsed_seconds": 0.00015923287719488144,
+   "prompt_tokens": 1000,
+   "completion_tokens": 200,
+   "cached_tokens": null,
+   "reasoning_tokens": 0,
+   "cost_usd": "0.0",
+   "specialist_attempts": 0,
+   "reported_cost": "0.0",
+   "successful_missing_cost": 0,
+   "rejected_missing_cost": 0,
+   "indeterminate_dispatches": 0
+  },
+  {
+   "event": "profile",
+   "step": 6,
+   "stage": "quote",
+   "label_state": "observed",
+   "confidence": 1.0,
+   "observations": 3
+  },
+  {
+   "event": "environment",
+   "step": 7,
+   "stage": "resolve",
+   "tool_role": "detail",
+   "action_hash": "9a5b88e67314ec60bdc810d458271675e74066da5fb97d601e58e69d3d3732bc",
+   "finished": false
+  },
+  {
+   "event": "action_outcome",
+   "step": 7,
+   "stage": "resolve",
+   "tool_role": "detail",
+   "outcome": "unknown",
+   "finished": false
+  },
+  {
+   "event": "compiled",
+   "step": 7,
+   "stage": "resolve",
+   "task": "single.observe",
+   "content_hash": "29d737b39110fd2c8b81da1f640fc869cbe7376dcfd54b25cd3bb11f73b08f56"
+  },
+  {
+   "event": "inference",
+   "step": 7,
+   "stage": "resolve",
+   "task": "single.observe",
+   "purpose": "extract",
+   "model": "anthropic/claude-haiku-5.5",
+   "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+   "attempt": 1,
+   "status": null,
+   "outcome": "success",
+   "thinking_requested": false,
+   "bytes": 4789,
+   "requested_output_tokens": 2000,
+   "timeout": 40,
+   "elapsed_seconds": 0.00013354606926441193,
+   "prompt_tokens": 1000,
+   "completion_tokens": 200,
+   "cached_tokens": null,
+   "reasoning_tokens": 0,
+   "cost_usd": "0.0",
+   "specialist_attempts": 0,
+   "reported_cost": "0.0",
+   "successful_missing_cost": 0,
+   "rejected_missing_cost": 0,
+   "indeterminate_dispatches": 0
+  },
+  {
+   "event": "profile",
+   "step": 7,
+   "stage": "resolve",
+   "label_state": "observed",
+   "confidence": 1.0,
+   "observations": 4
+  },
+  {
+   "event": "compiled",
+   "step": 7,
+   "stage": "resolve",
+   "task": "single.relation",
+   "content_hash": "e201ee915a311d657cfeccb2d36859b545d521fe1ed16666560c5aefc2873537"
+  },
+  {
+   "event": "inference",
+   "step": 7,
+   "stage": "resolve",
+   "task": "single.relation",
+   "purpose": "extract",
+   "model": "anthropic/claude-haiku-5.5",
+   "shape": "9a8f054bdf31eee126dd6db22703ea6e45aee0fb3c54f57c70bf5d7cfb1e6729",
+   "attempt": 1,
+   "status": null,
+   "outcome": "success",
+   "thinking_requested": false,
+   "bytes": 2574,
+   "requested_output_tokens": 2000,
+   "timeout": 40,
+   "elapsed_seconds": 0.0001432616263628006,
+   "prompt_tokens": 1000,
+   "completion_tokens": 200,
+   "cached_tokens": null,
+   "reasoning_tokens": 0,
+   "cost_usd": "0.0",
+   "specialist_attempts": 0,
+   "reported_cost": "0.0",
+   "successful_missing_cost": 0,
+   "rejected_missing_cost": 0,
+   "indeterminate_dispatches": 0
+  },
+  {
+   "event": "environment",
+   "step": 8,
+   "stage": "resolve",
+   "tool_role": "search",
+   "action_hash": "463c8bfa158371eedfc1e2bda2b98a41e61d88fc62aae429627db9e9b7e8dc32",
+   "finished": false
+  },
+  {
+   "event": "action_outcome",
+   "step": 8,
+   "stage": "resolve",
+   "tool_role": "search",
+   "outcome": "unknown",
+   "finished": false
+  },
+  {
+   "event": "compiled",
+   "step": 8,
+   "stage": "resolve",
+   "task": "single.observe",
+   "content_hash": "26d73eb0eb33229832af8de40b0a0346ce552dbf745df79cbbe50240bc9d5279"
+  },
+  {
+   "event": "inference",
+   "step": 8,
+   "stage": "resolve",
+   "task": "single.observe",
+   "purpose": "extract",
+   "model": "anthropic/claude-haiku-5.5",
+   "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+   "attempt": 1,
+   "status": null,
+   "outcome": "success",
+   "thinking_requested": false,
+   "bytes": 6018,
+   "requested_output_tokens": 2000,
+   "timeout": 40,
+   "elapsed_seconds": 0.00018646102398633957,
+   "prompt_tokens": 1000,
+   "completion_tokens": 200,
+   "cached_tokens": null,
+   "reasoning_tokens": 0,
+   "cost_usd": "0.0",
+   "specialist_attempts": 0,
+   "reported_cost": "0.0",
+   "successful_missing_cost": 0,
+   "rejected_missing_cost": 0,
+   "indeterminate_dispatches": 0
+  },
+  {
+   "event": "profile",
+   "step": 8,
+   "stage": "resolve",
+   "label_state": "observed",
+   "confidence": 1.0,
+   "observations": 4
+  },
+  {
+   "event": "environment",
+   "step": 9,
+   "stage": "resolve",
+   "tool_role": "detail",
+   "action_hash": "e731e1902535b39e1b91aad35ec3304d80931d41787182c5795e604e9cfdcefe",
+   "finished": false
+  },
+  {
+   "event": "action_outcome",
+   "step": 9,
+   "stage": "resolve",
+   "tool_role": "detail",
+   "outcome": "unknown",
+   "finished": false
+  },
+  {
+   "event": "compiled",
+   "step": 9,
+   "stage": "resolve",
+   "task": "single.observe",
+   "content_hash": "29d737b39110fd2c8b81da1f640fc869cbe7376dcfd54b25cd3bb11f73b08f56"
+  },
+  {
+   "event": "inference",
+   "step": 9,
+   "stage": "resolve",
+   "task": "single.observe",
+   "purpose": "extract",
+   "model": "anthropic/claude-haiku-5.5",
+   "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+   "attempt": 1,
+   "status": null,
+   "outcome": "success",
+   "thinking_requested": false,
+   "bytes": 4630,
+   "requested_output_tokens": 2000,
+   "timeout": 40,
+   "elapsed_seconds": 0.0001316014677286148,
+   "prompt_tokens": 1000,
+   "completion_tokens": 200,
+   "cached_tokens": null,
+   "reasoning_tokens": 0,
+   "cost_usd": "0.0",
+   "specialist_attempts": 0,
+   "reported_cost": "0.0",
+   "successful_missing_cost": 0,
+   "rejected_missing_cost": 0,
+   "indeterminate_dispatches": 0
+  },
+  {
+   "event": "profile",
+   "step": 9,
+   "stage": "resolve",
+   "label_state": "observed",
+   "confidence": 1.0,
+   "observations": 5
+  },
+  {
+   "event": "compiled",
+   "step": 9,
+   "stage": "resolve",
+   "task": "single.relation",
+   "content_hash": "e9a3c2dee5a3a32054e64af18071eef0b46342e895fbbf7a33e3d1aa03f3da79"
+  },
+  {
+   "event": "inference",
+   "step": 9,
+   "stage": "resolve",
+   "task": "single.relation",
+   "purpose": "extract",
+   "model": "anthropic/claude-haiku-5.5",
+   "shape": "9a8f054bdf31eee126dd6db22703ea6e45aee0fb3c54f57c70bf5d7cfb1e6729",
+   "attempt": 1,
+   "status": null,
+   "outcome": "success",
+   "thinking_requested": false,
+   "bytes": 2415,
+   "requested_output_tokens": 2000,
+   "timeout": 40,
+   "elapsed_seconds": 0.00011487770825624466,
+   "prompt_tokens": 1000,
+   "completion_tokens": 200,
+   "cached_tokens": null,
+   "reasoning_tokens": 0,
+   "cost_usd": "0.0",
+   "specialist_attempts": 0,
+   "reported_cost": "0.0",
+   "successful_missing_cost": 0,
+   "rejected_missing_cost": 0,
+   "indeterminate_dispatches": 0
+  },
+  {
+   "event": "environment",
+   "step": 10,
+   "stage": "resolve",
+   "tool_role": "detail",
+   "action_hash": "4d82264b2ea703af44247ae137c1c6abf3e02a4d37012290cf88966fae62ae39",
+   "finished": false
+  },
+  {
+   "event": "action_outcome",
+   "step": 10,
+   "stage": "resolve",
+   "tool_role": "detail",
+   "outcome": "unknown",
+   "finished": false
+  },
+  {
+   "event": "compiled",
+   "step": 10,
+   "stage": "resolve",
+   "task": "single.observe",
+   "content_hash": "29d737b39110fd2c8b81da1f640fc869cbe7376dcfd54b25cd3bb11f73b08f56"
+  },
+  {
+   "event": "inference",
+   "step": 10,
+   "stage": "resolve",
+   "task": "single.observe",
+   "purpose": "extract",
+   "model": "anthropic/claude-haiku-5.5",
+   "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+   "attempt": 1,
+   "status": null,
+   "outcome": "success",
+   "thinking_requested": false,
+   "bytes": 4630,
+   "requested_output_tokens": 2000,
+   "timeout": 40,
+   "elapsed_seconds": 0.0001308675855398178,
+   "prompt_tokens": 1000,
+   "completion_tokens": 200,
+   "cached_tokens": null,
+   "reasoning_tokens": 0,
+   "cost_usd": "0.0",
+   "specialist_attempts": 0,
+   "reported_cost": "0.0",
+   "successful_missing_cost": 0,
+   "rejected_missing_cost": 0,
+   "indeterminate_dispatches": 0
+  },
+  {
+   "event": "profile",
+   "step": 10,
+   "stage": "resolve",
+   "label_state": "observed",
+   "confidence": 1.0,
+   "observations": 6
+  },
+  {
+   "event": "compiled",
+   "step": 10,
+   "stage": "resolve",
+   "task": "single.relation",
+   "content_hash": "b75904ae0951604b5d43248e7ebe38dd7331b75d8df5bd5ddd67d68c77479288"
+  },
+  {
+   "event": "inference",
+   "step": 10,
+   "stage": "resolve",
+   "task": "single.relation",
+   "purpose": "extract",
+   "model": "anthropic/claude-haiku-5.5",
+   "shape": "9a8f054bdf31eee126dd6db22703ea6e45aee0fb3c54f57c70bf5d7cfb1e6729",
+   "attempt": 1,
+   "status": null,
+   "outcome": "success",
+   "thinking_requested": false,
+   "bytes": 2416,
+   "requested_output_tokens": 2000,
+   "timeout": 40,
+   "elapsed_seconds": 0.0001125335693359375,
+   "prompt_tokens": 1000,
+   "completion_tokens": 200,
+   "cached_tokens": null,
+   "reasoning_tokens": 0,
+   "cost_usd": "0.0",
+   "specialist_attempts": 0,
+   "reported_cost": "0.0",
+   "successful_missing_cost": 0,
+   "rejected_missing_cost": 0,
+   "indeterminate_dispatches": 0
+  },
+  {
+   "event": "environment",
+   "step": 11,
+   "stage": "resolve",
+   "tool_role": "detail",
+   "action_hash": "ae212d936374e1d45cd6686ff4ce37c45922cfab0051de59832e21cb55705425",
+   "finished": false
+  },
+  {
+   "event": "action_outcome",
+   "step": 11,
+   "stage": "resolve",
+   "tool_role": "detail",
+   "outcome": "unknown",
+   "finished": false
+  },
+  {
+   "event": "compiled",
+   "step": 11,
+   "stage": "resolve",
+   "task": "single.observe",
+   "content_hash": "29d737b39110fd2c8b81da1f640fc869cbe7376dcfd54b25cd3bb11f73b08f56"
+  },
+  {
+   "event": "inference",
+   "step": 11,
+   "stage": "resolve",
+   "task": "single.observe",
+   "purpose": "extract",
+   "model": "anthropic/claude-haiku-5.5",
+   "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+   "attempt": 1,
+   "status": null,
+   "outcome": "success",
+   "thinking_requested": false,
+   "bytes": 4630,
+   "requested_output_tokens": 2000,
+   "timeout": 40,
+   "elapsed_seconds": 0.00013197213411331177,
+   "prompt_tokens": 1000,
+   "completion_tokens": 200,
+   "cached_tokens": null,
+   "reasoning_tokens": 0,
+   "cost_usd": "0.0",
+   "specialist_attempts": 0,
+   "reported_cost": "0.0",
+   "successful_missing_cost": 0,
+   "rejected_missing_cost": 0,
+   "indeterminate_dispatches": 0
+  },
+  {
+   "event": "profile",
+   "step": 11,
+   "stage": "resolve",
+   "label_state": "observed",
+   "confidence": 1.0,
+   "observations": 7
+  },
+  {
+   "event": "compiled",
+   "step": 11,
+   "stage": "resolve",
+   "task": "single.relation",
+   "content_hash": "6abb63e82d1905003d4bfadb7c36a59d68f850a654493797007eaed08aa5754d"
+  },
+  {
+   "event": "inference",
+   "step": 11,
+   "stage": "resolve",
+   "task": "single.relation",
+   "purpose": "extract",
+   "model": "anthropic/claude-haiku-5.5",
+   "shape": "9a8f054bdf31eee126dd6db22703ea6e45aee0fb3c54f57c70bf5d7cfb1e6729",
+   "attempt": 1,
+   "status": null,
+   "outcome": "success",
+   "thinking_requested": false,
+   "bytes": 2416,
+   "requested_output_tokens": 2000,
+   "timeout": 40,
+   "elapsed_seconds": 0.00019524339586496353,
+   "prompt_tokens": 1000,
+   "completion_tokens": 200,
+   "cached_tokens": null,
+   "reasoning_tokens": 0,
+   "cost_usd": "0.0",
+   "specialist_attempts": 0,
+   "reported_cost": "0.0",
+   "successful_missing_cost": 0,
+   "rejected_missing_cost": 0,
+   "indeterminate_dispatches": 0
+  },
+  {
+   "event": "environment",
+   "step": 12,
+   "stage": "resolve",
+   "tool_role": "detail",
+   "action_hash": "e53c95b05c3babec1032c1b5b8645b7bbd420f93abd713b0e0f569a1746a4117",
+   "finished": false
+  },
+  {
+   "event": "action_outcome",
+   "step": 12,
+   "stage": "resolve",
+   "tool_role": "detail",
+   "outcome": "unknown",
+   "finished": false
+  },
+  {
+   "event": "compiled",
+   "step": 12,
+   "stage": "resolve",
+   "task": "single.observe",
+   "content_hash": "29d737b39110fd2c8b81da1f640fc869cbe7376dcfd54b25cd3bb11f73b08f56"
+  },
+  {
+   "event": "inference",
+   "step": 12,
+   "stage": "resolve",
+   "task": "single.observe",
+   "purpose": "extract",
+   "model": "anthropic/claude-haiku-5.5",
+   "shape": "4e7b43df164848607ebd79ad63ca2df68438164f85b97fecfe174cd10488931a",
+   "attempt": 1,
+   "status": null,
+   "outcome": "success",
+   "thinking_requested": false,
+   "bytes": 4630,
+   "requested_output_tokens": 2000,
+   "timeout": 40,
+   "elapsed_seconds": 0.00014117080718278885,
+   "prompt_tokens": 1000,
+   "completion_tokens": 200,
+   "cached_tokens": null,
+   "reasoning_tokens": 0,
+   "cost_usd": "0.0",
+   "specialist_attempts": 0,
+   "reported_cost": "0.0",
+   "successful_missing_cost": 0,
+   "rejected_missing_cost": 0,
+   "indeterminate_dispatches": 0
+  },
+  {
+   "event": "profile",
+   "step": 12,
+   "stage": "resolve",
+   "label_state": "observed",
+   "confidence": 1.0,
+   "observations": 8
+  },
+  {
+   "event": "compiled",
+   "step": 12,
+   "stage": "resolve",
+   "task": "single.relation",
+   "content_hash": "0d866a3ca82f87a2f6a0297d0ea569421f5f97407d16efa83b2739575fc1056b"
+  },
+  {
+   "event": "inference",
+   "step": 12,
+   "stage": "resolve",
+   "task": "single.relation",
+   "purpose": "extract",
+   "model": "anthropic/claude-haiku-5.5",
+   "shape": "9a8f054bdf31eee126dd6db22703ea6e45aee0fb3c54f57c70bf5d7cfb1e6729",
+   "attempt": 1,
+   "status": null,
+   "outcome": "success",
+   "thinking_requested": false,
+   "bytes": 2416,
+   "requested_output_tokens": 2000,
+   "timeout": 40,
+   "elapsed_seconds": 0.00012215599417686462,
+   "prompt_tokens": 1000,
+   "completion_tokens": 200,
+   "cached_tokens": null,
+   "reasoning_tokens": 0,
+   "cost_usd": "0.0",
+   "specialist_attempts": 0,
+   "reported_cost": "0.0",
+   "successful_missing_cost": 0,
+   "rejected_missing_cost": 0,
+   "indeterminate_dispatches": 0
+  },
+  {
+   "event": "compiled",
+   "step": 12,
+   "stage": "resolve",
+   "task": "single.search",
+   "content_hash": "4821dc10db8353986e88a8f31c6d7be57076719129dd66b85c136645701811f6"
+  },
+  {
+   "event": "inference",
+   "step": 12,
+   "stage": "resolve",
+   "task": "single.search",
+   "purpose": "extract",
+   "model": "anthropic/claude-haiku-5.5",
+   "shape": "1c807fa6d97142497f035ac2737119b8d191f910efe2af4cbcf798d84e05358f",
+   "attempt": 1,
+   "status": null,
+   "outcome": "success",
+   "thinking_requested": false,
+   "bytes": 6836,
+   "requested_output_tokens": 2000,
+   "timeout": 40,
+   "elapsed_seconds": 0.00016218330711126328,
+   "prompt_tokens": 1000,
+   "completion_tokens": 200,
+   "cached_tokens": null,
+   "reasoning_tokens": 0,
+   "cost_usd": "0.0",
+   "specialist_attempts": 0,
+   "reported_cost": "0.0",
+   "successful_missing_cost": 0,
+   "rejected_missing_cost": 0,
+   "indeterminate_dispatches": 0
+  },
+  {
+   "event": "episode",
+   "step": 12,
+   "stage": "resolve",
+   "outcome": "unresolved",
+   "calls": 22,
+   "request_revision": 0
+  }
+ ]
+}

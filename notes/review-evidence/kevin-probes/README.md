@@ -146,3 +146,27 @@ Before the reviews were written, the restored copies were checked byte for byte.
 - single: `r15_multiunit_regr`, `r15_quote_fee`;
 - multi: `tf6/guard_simple`, `own/q1_preposed_fresh --old` (identical apart from a trailing `rc=0` line the original wrapper appended);
 - mixed: `p_trig x0:v18`, `p_conflict` (four pairs).
+
+## Round 16: `r16-497a90f0/`
+
+These probes back `miners/*/REVIEW_Kevin_six_candidates_r16.md` and
+`notes/submissions/primary-v19-4520891/REVIEW_Kevin_zero_scores.md`.
+
+- **`rerun/`**
+  - Every round-11 to round-15 script was run unchanged on `497a90f0`: 376 runs, plus 13 argument runs for the round-15 mixed probes.
+  - The round-14 single drivers ran from `r15-62b7640/rerun/r14single_patched/`. The round-15 single drivers ran from `rerun/r15single_patched/`, where only `lib15.py`'s v18/v16 assertion is removed and its old copies are restored by the script below.
+  - The round-15 mixed probes take arguments: `s0_sweeps v18`, `s1_sweeps v16`, `p0_events_search v18`, `p_bool|p_appr <X0|X1> new`, `p_money|p_refuse new`, and `p_another|p_trig2|p_trig|p_conflict <x0:v18|x1:v16>`.
+- **`review-single/`, `review-multi/`, `review-mixed/`:** the new family probes.
+  - Each has a `live/` (or `live*.out`) part. It uses a world built from the released qualifying traces: randomised tool names, `listings_set`/`further`/`token_token` paging, unitless prices, and the real 30 goal texts. The add, checkout and decline tools and all tool descriptions are invented, and each script says so.
+- **`forensics/`:** the zero-score analysis of the submitted v19 bytes (`4520891`).
+  - `scripts/harness.py` is the live-shaped world.
+  - `out/` holds aggregates over the raw platform records.
+  - `single/`, `multi/` and `mixed/` hold the per-agent probes. `single/money_gate.py` writes a JSON file; pass an output path outside the repository as its second argument.
+- **`restore_old_agents.sh`** recreates all 19 earlier and submitted copies listed in `old_copies_map.json`, including the submitted bytes under `forensics/submitted/`.
+- **Not committed:** 21 stderr files that contain only agent telemetry.
+
+The restored copies were checked byte for byte. These probes were rerun from the repository copies, and each reproduced its saved output:
+
+- `review-multi/live/p1_dining`;
+- `review-mixed/fresh/f_conflict_read x0:new`;
+- `forensics/single/money_gate` (identical apart from its recorded artifact path).

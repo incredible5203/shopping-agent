@@ -1,0 +1,82 @@
+{
+ "agent": "mixed_adaptive.py",
+ "successful_calls_before_limit": 0,
+ "inference_attempts_after_limit": 2,
+ "env_calls_after_limit": 0,
+ "world_steps": 0,
+ "elapsed_s": 0.0,
+ "last_events": [
+  {
+   "event": "plan_repair",
+   "family": "mixed_adaptive",
+   "step": 0,
+   "attempt": 1,
+   "error_class": "PlanningFailure"
+  },
+  {
+   "event": "plan_repair",
+   "family": "mixed_adaptive",
+   "step": 0,
+   "attempt": 2,
+   "error_class": "PlanningFailure"
+  },
+  {
+   "event": "episode",
+   "family": "mixed_adaptive",
+   "step": 0,
+   "outcome": "initial_plan_unresolved",
+   "omitted_telemetry_events": 0
+  }
+ ]
+}
+{
+ "agent": "mixed_adaptive.py",
+ "successful_calls_before_limit": 3,
+ "inference_attempts_after_limit": 4,
+ "env_calls_after_limit": 2,
+ "world_steps": 4,
+ "elapsed_s": 1.6,
+ "last_events": [
+  {
+   "event": "plan_repair",
+   "family": "mixed_adaptive",
+   "step": 4,
+   "attempt": 2,
+   "error_class": "PlanningFailure"
+  },
+  {
+   "event": "actor_recovery",
+   "family": "mixed_adaptive",
+   "step": 4,
+   "consecutive_failures": 2
+  },
+  {
+   "event": "plan_repair",
+   "family": "mixed_adaptive",
+   "step": 4,
+   "attempt": 1,
+   "error_class": "PlanningFailure"
+  },
+  {
+   "event": "plan_repair",
+   "family": "mixed_adaptive",
+   "step": 4,
+   "attempt": 2,
+   "error_class": "PlanningFailure"
+  },
+  {
+   "event": "actor_recovery",
+   "family": "mixed_adaptive",
+   "step": 4,
+   "consecutive_failures": 3
+  },
+  {
+   "event": "episode",
+   "family": "mixed_adaptive",
+   "step": 4,
+   "inference_calls": 7,
+   "outcome": "unresolved",
+   "omitted_telemetry_events": 0
+  }
+ ]
+}

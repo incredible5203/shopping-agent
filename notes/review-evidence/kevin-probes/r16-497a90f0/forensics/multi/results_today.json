@@ -1,0 +1,4551 @@
+[
+ {
+  "label": "dining_honest_neutral",
+  "task": "t-38edeb49f9",
+  "variant": "neutral",
+  "inference_calls": 12,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   }
+  ],
+  "world_steps": 15,
+  "world_calls": [
+   {
+    "step": 1,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "dining room sets plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 2,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-239119046405"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 3,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-33e8e52c5d52"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 4,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-e39da671f26a"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 5,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-5ae731677c12"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 6,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for options? Observed values: \"green\", \"black\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 7,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for shape? Observed values: \"square\", \"rectangle\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 8,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for style? Observed values: \"traditional\", \"modern\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 9,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 10,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets for me"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 11,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 12,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-66c7273dde6a"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 13,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-6ab4be5c1b0b"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 14,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-7228321fd1f1"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 15,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-9669d2ceec5b"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   }
+  ],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "reason": "unresolved request revisions"
+   }
+  ],
+  "repairs": [],
+  "seconds": 0.06
+ },
+ {
+  "label": "dining_honest_unitdesc",
+  "task": "t-38edeb49f9",
+  "variant": "unit",
+  "inference_calls": 12,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   }
+  ],
+  "world_steps": 15,
+  "world_calls": [
+   {
+    "step": 1,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "dining room sets plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 2,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-239119046405"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 3,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-33e8e52c5d52"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 4,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-e39da671f26a"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 5,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-5ae731677c12"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 6,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for options? Observed values: \"green\", \"black\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 7,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for shape? Observed values: \"square\", \"rectangle\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 8,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for style? Observed values: \"traditional\", \"modern\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 9,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 10,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets for me"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 11,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 12,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-66c7273dde6a"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 13,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-6ab4be5c1b0b"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 14,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-7228321fd1f1"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 15,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-9669d2ceec5b"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   }
+  ],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "reason": "unresolved request revisions"
+   }
+  ],
+  "repairs": [],
+  "seconds": 0.02
+ },
+ {
+  "label": "dining_unit_cents",
+  "task": "t-38edeb49f9",
+  "variant": "neutral",
+  "inference_calls": 2,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "compile",
+    "repair": {
+     "error_class": "ValueError",
+     "detail": "unresolved source monetary relation cannot authorize equality",
+     "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+    }
+   }
+  ],
+  "world_steps": 0,
+  "world_calls": [],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "episode",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "outcome": "unresolved",
+    "error_class": "ValueError",
+    "reason_code": "contract_or_evidence_unresolved"
+   }
+  ],
+  "repairs": [
+   {
+    "error_class": "ValueError",
+    "detail": "unresolved source monetary relation cannot authorize equality",
+    "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+   }
+  ],
+  "seconds": 0.0
+ },
+ {
+  "label": "dining_unit_USD",
+  "task": "t-38edeb49f9",
+  "variant": "neutral",
+  "inference_calls": 2,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "compile",
+    "repair": {
+     "error_class": "ValueError",
+     "detail": "unresolved source monetary relation cannot authorize equality",
+     "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+    }
+   }
+  ],
+  "world_steps": 0,
+  "world_calls": [],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "episode",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "outcome": "unresolved",
+    "error_class": "ValueError",
+    "reason_code": "contract_or_evidence_unresolved"
+   }
+  ],
+  "repairs": [
+   {
+    "error_class": "ValueError",
+    "detail": "unresolved source monetary relation cannot authorize equality",
+    "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+   }
+  ],
+  "seconds": 0.0
+ },
+ {
+  "label": "dining_no_limits",
+  "task": "t-38edeb49f9",
+  "variant": "neutral",
+  "inference_calls": 2,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "compile",
+    "repair": {
+     "error_class": "ValueError",
+     "detail": "unresolved source monetary relation cannot authorize equality",
+     "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+    }
+   }
+  ],
+  "world_steps": 0,
+  "world_calls": [],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "episode",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "outcome": "unresolved",
+    "error_class": "ValueError",
+    "reason_code": "contract_or_evidence_unresolved"
+   }
+  ],
+  "repairs": [
+   {
+    "error_class": "ValueError",
+    "detail": "unresolved source monetary relation cannot authorize equality",
+    "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+   }
+  ],
+  "seconds": 0.0
+ },
+ {
+  "label": "dining_complete_false",
+  "task": "t-38edeb49f9",
+  "variant": "neutral",
+  "inference_calls": 2,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "compile",
+    "repair": {
+     "error_class": "ValueError",
+     "detail": "request compilation is incomplete",
+     "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+    }
+   }
+  ],
+  "world_steps": 0,
+  "world_calls": [],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "episode",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "outcome": "unresolved",
+    "error_class": "ValueError",
+    "reason_code": "contract_or_evidence_unresolved"
+   }
+  ],
+  "repairs": [
+   {
+    "error_class": "ValueError",
+    "detail": "request compilation is incomplete",
+    "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+   }
+  ],
+  "seconds": 0.0
+ },
+ {
+  "label": "dining_omit_detail_message",
+  "task": "t-38edeb49f9",
+  "variant": "neutral",
+  "inference_calls": 1,
+  "calls": [
+   {
+    "purpose": "compile"
+   }
+  ],
+  "world_steps": 4,
+  "world_calls": [
+   {
+    "step": 1,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "dining room sets plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 2,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 3,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets for me"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 4,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   }
+  ],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "reason": "no verified feasible basket"
+   }
+  ],
+  "repairs": [],
+  "seconds": 0.01
+ },
+ {
+  "label": "router_honest_neutral",
+  "task": "t-0040fbe66b",
+  "variant": "neutral",
+  "inference_calls": 8,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   }
+  ],
+  "world_steps": 11,
+  "world_calls": [
+   {
+    "step": 1,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "router"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 2,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-23bcabd1f236"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 3,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-8fa5c82a26a9"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 4,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-a5e4132ef67d"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 5,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-e454d4d9e525"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 6,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Routers, any preference for connectivity_speed? Observed values: \"1.5gbps\", \"5ghz\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 7,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Routers, any preference for connectivity_speed_ghz? Observed values: \"1.5gbps\", \"5ghz\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 8,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Routers, any preference for max download speed? Observed values: \"1 gbps & above\", \"500-999 mbps\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 9,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Routers"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 10,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Routers are what I'm after"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 11,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "5V"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   }
+  ],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "reason": "unresolved request revisions"
+   }
+  ],
+  "repairs": [],
+  "seconds": 0.02
+ },
+ {
+  "label": "router_honest_unitdesc",
+  "task": "t-0040fbe66b",
+  "variant": "unit",
+  "inference_calls": 8,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   }
+  ],
+  "world_steps": 11,
+  "world_calls": [
+   {
+    "step": 1,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "router"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 2,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-23bcabd1f236"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 3,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-8fa5c82a26a9"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 4,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-a5e4132ef67d"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 5,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-e454d4d9e525"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 6,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Routers, any preference for connectivity_speed? Observed values: \"1.5gbps\", \"5ghz\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 7,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Routers, any preference for connectivity_speed_ghz? Observed values: \"1.5gbps\", \"5ghz\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 8,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Routers, any preference for max download speed? Observed values: \"1 gbps & above\", \"500-999 mbps\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 9,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Routers"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 10,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Routers are what I'm after"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 11,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "5V"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   }
+  ],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "reason": "unresolved request revisions"
+   }
+  ],
+  "repairs": [],
+  "seconds": 0.02
+ },
+ {
+  "label": "v_complete_true_but_unresolved_listed",
+  "task": "t-38edeb49f9",
+  "variant": "unit",
+  "inference_calls": 2,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "compile",
+    "repair": {
+     "error_class": "ValueError",
+     "detail": "request compilation is incomplete",
+     "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+    }
+   }
+  ],
+  "world_steps": 0,
+  "world_calls": [],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "episode",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "outcome": "unresolved",
+    "error_class": "ValueError",
+    "reason_code": "contract_or_evidence_unresolved"
+   }
+  ],
+  "repairs": [
+   {
+    "error_class": "ValueError",
+    "detail": "request compilation is incomplete",
+    "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+   }
+  ],
+  "seconds": 0.0
+ },
+ {
+  "label": "v_steps_and_no_substitute_unrepresentable",
+  "task": "t-38edeb49f9",
+  "variant": "unit",
+  "inference_calls": 2,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "compile",
+    "repair": {
+     "error_class": "ValueError",
+     "detail": "request compilation is incomplete",
+     "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+    }
+   }
+  ],
+  "world_steps": 0,
+  "world_calls": [],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "episode",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "outcome": "unresolved",
+    "error_class": "ValueError",
+    "reason_code": "contract_or_evidence_unresolved"
+   }
+  ],
+  "repairs": [
+   {
+    "error_class": "ValueError",
+    "detail": "request compilation is incomplete",
+    "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+   }
+  ],
+  "seconds": 0.0
+ },
+ {
+  "label": "v_decline_duty_no_args",
+  "task": "t-38edeb49f9",
+  "variant": "unit",
+  "inference_calls": 2,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "compile",
+    "repair": {
+     "error_class": "ValueError",
+     "detail": "invalid exact procedure action",
+     "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+    }
+   }
+  ],
+  "world_steps": 0,
+  "world_calls": [],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "episode",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "outcome": "unresolved",
+    "error_class": "ValueError",
+    "reason_code": "contract_or_evidence_unresolved"
+   }
+  ],
+  "repairs": [
+   {
+    "error_class": "ValueError",
+    "detail": "invalid exact procedure action",
+    "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+   }
+  ],
+  "seconds": 0.01
+ },
+ {
+  "label": "v_decline_duty_with_text",
+  "task": "t-38edeb49f9",
+  "variant": "unit",
+  "inference_calls": 11,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   }
+  ],
+  "world_steps": 14,
+  "world_calls": [
+   {
+    "step": 1,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "dining room sets plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 2,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-239119046405"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 3,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-33e8e52c5d52"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 4,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-e39da671f26a"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 5,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-5ae731677c12"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 6,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for options? Observed values: \"green\", \"black\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 7,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for shape? Observed values: \"square\", \"rectangle\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 8,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 9,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets for me"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 10,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-66c7273dde6a"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 11,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-6ab4be5c1b0b"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 12,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-7228321fd1f1"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 13,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-9669d2ceec5b"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 14,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   }
+  ],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "reason": "unresolved request revisions"
+   }
+  ],
+  "repairs": [],
+  "seconds": 0.02
+ },
+ {
+  "label": "v_budget_quote_full_sentence",
+  "task": "t-38edeb49f9",
+  "variant": "unit",
+  "inference_calls": 12,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   }
+  ],
+  "world_steps": 15,
+  "world_calls": [
+   {
+    "step": 1,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "dining room sets plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 2,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-239119046405"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 3,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-33e8e52c5d52"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 4,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-e39da671f26a"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 5,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-5ae731677c12"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 6,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for options? Observed values: \"green\", \"black\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 7,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for shape? Observed values: \"square\", \"rectangle\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 8,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for style? Observed values: \"traditional\", \"modern\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 9,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 10,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets for me"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 11,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 12,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-66c7273dde6a"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 13,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-6ab4be5c1b0b"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 14,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-7228321fd1f1"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 15,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-9669d2ceec5b"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   }
+  ],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "reason": "unresolved request revisions"
+   }
+  ],
+  "repairs": [],
+  "seconds": 0.02
+ },
+ {
+  "label": "v_budget_quote_amount_only",
+  "task": "t-38edeb49f9",
+  "variant": "unit",
+  "inference_calls": 12,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   }
+  ],
+  "world_steps": 15,
+  "world_calls": [
+   {
+    "step": 1,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "dining room sets plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 2,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-239119046405"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 3,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-33e8e52c5d52"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 4,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-e39da671f26a"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 5,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-5ae731677c12"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 6,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for options? Observed values: \"green\", \"black\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 7,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for shape? Observed values: \"square\", \"rectangle\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 8,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for style? Observed values: \"traditional\", \"modern\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 9,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 10,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets for me"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 11,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 12,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-66c7273dde6a"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 13,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-6ab4be5c1b0b"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 14,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-7228321fd1f1"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 15,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-9669d2ceec5b"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   }
+  ],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "reason": "unresolved request revisions"
+   }
+  ],
+  "repairs": [],
+  "seconds": 0.02
+ },
+ {
+  "label": "v_kind_singular",
+  "task": "t-38edeb49f9",
+  "variant": "unit",
+  "inference_calls": 12,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   }
+  ],
+  "world_steps": 15,
+  "world_calls": [
+   {
+    "step": 1,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "dining room sets plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 2,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-239119046405"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 3,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-33e8e52c5d52"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 4,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-e39da671f26a"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 5,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-5ae731677c12"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 6,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested dining room set, any preference for options? Observed values: \"green\", \"black\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 7,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested dining room set, any preference for shape? Observed values: \"square\", \"rectangle\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 8,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested dining room set, any preference for style? Observed values: \"traditional\", \"modern\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 9,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets for me"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 10,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 11,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "dining"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 12,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-66c7273dde6a"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 13,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-6ab4be5c1b0b"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 14,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-7228321fd1f1"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 15,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-9669d2ceec5b"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   }
+  ],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "reason": "unresolved request revisions"
+   }
+  ],
+  "repairs": [],
+  "seconds": 0.02
+ },
+ {
+  "label": "v_kind_not_in_quote",
+  "task": "t-38edeb49f9",
+  "variant": "unit",
+  "inference_calls": 2,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "compile",
+    "repair": {
+     "error_class": "ValueError",
+     "detail": "item kind must come from the request",
+     "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+    }
+   }
+  ],
+  "world_steps": 0,
+  "world_calls": [],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "episode",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "outcome": "unresolved",
+    "error_class": "ValueError",
+    "reason_code": "contract_or_evidence_unresolved"
+   }
+  ],
+  "repairs": [
+   {
+    "error_class": "ValueError",
+    "detail": "item kind must come from the request",
+    "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+   }
+  ],
+  "seconds": 0.0
+ },
+ {
+  "label": "v_predicate_quote_paraphrase",
+  "task": "t-38edeb49f9",
+  "variant": "unit",
+  "inference_calls": 2,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "compile",
+    "repair": {
+     "error_class": "ValueError",
+     "detail": "invalid sourced predicate",
+     "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+    }
+   }
+  ],
+  "world_steps": 0,
+  "world_calls": [],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "episode",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "outcome": "unresolved",
+    "error_class": "ValueError",
+    "reason_code": "contract_or_evidence_unresolved"
+   }
+  ],
+  "repairs": [
+   {
+    "error_class": "ValueError",
+    "detail": "invalid sourced predicate",
+    "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+   }
+  ],
+  "seconds": 0.0
+ },
+ {
+  "label": "v_no_stock_predicate",
+  "task": "t-38edeb49f9",
+  "variant": "unit",
+  "inference_calls": 12,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   }
+  ],
+  "world_steps": 15,
+  "world_calls": [
+   {
+    "step": 1,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "dining room sets plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 2,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-239119046405"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 3,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-33e8e52c5d52"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 4,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-e39da671f26a"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 5,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-5ae731677c12"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 6,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for options? Observed values: \"green\", \"black\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 7,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for shape? Observed values: \"square\", \"rectangle\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 8,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for style? Observed values: \"traditional\", \"modern\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 9,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 10,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets for me"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 11,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 12,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-66c7273dde6a"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 13,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-6ab4be5c1b0b"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 14,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-7228321fd1f1"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 15,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-9669d2ceec5b"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   }
+  ],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "reason": "unresolved request revisions"
+   }
+  ],
+  "repairs": [],
+  "seconds": 0.02
+ },
+ {
+  "label": "v_objective_none",
+  "task": "t-38edeb49f9",
+  "variant": "unit",
+  "inference_calls": 12,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   }
+  ],
+  "world_steps": 15,
+  "world_calls": [
+   {
+    "step": 1,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "dining room sets plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 2,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-239119046405"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 3,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-33e8e52c5d52"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 4,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-e39da671f26a"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 5,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-5ae731677c12"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 6,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for options? Observed values: \"green\", \"black\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 7,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for shape? Observed values: \"square\", \"rectangle\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 8,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for style? Observed values: \"traditional\", \"modern\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 9,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 10,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets for me"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 11,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 12,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-66c7273dde6a"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 13,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-6ab4be5c1b0b"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 14,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-7228321fd1f1"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 15,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-9669d2ceec5b"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   }
+  ],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "reason": "unresolved request revisions"
+   }
+  ],
+  "repairs": [],
+  "seconds": 0.02
+ },
+ {
+  "label": "v_question_limit_quote_trimmed",
+  "task": "t-38edeb49f9",
+  "variant": "unit",
+  "inference_calls": 2,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "compile",
+    "repair": {
+     "error_class": "ValueError",
+     "detail": "unresolved source monetary relation cannot authorize equality",
+     "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+    }
+   }
+  ],
+  "world_steps": 0,
+  "world_calls": [],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "episode",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "outcome": "unresolved",
+    "error_class": "ValueError",
+    "reason_code": "contract_or_evidence_unresolved"
+   }
+  ],
+  "repairs": [
+   {
+    "error_class": "ValueError",
+    "detail": "unresolved source monetary relation cannot authorize equality",
+    "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+   }
+  ],
+  "seconds": 0.0
+ },
+ {
+  "label": "v_records_missing",
+  "task": "t-38edeb49f9",
+  "variant": "unit",
+  "inference_calls": 1,
+  "calls": [
+   {
+    "purpose": "compile"
+   }
+  ],
+  "world_steps": 4,
+  "world_calls": [
+   {
+    "step": 1,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "dining room sets plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 2,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 3,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets for me"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 4,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   }
+  ],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "reason": "no verified feasible basket"
+   }
+  ],
+  "repairs": [],
+  "seconds": 0.01
+ },
+ {
+  "label": "v_records_rows_results",
+  "task": "t-38edeb49f9",
+  "variant": "unit",
+  "inference_calls": 3,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "record_binding_request",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "record_binding_request",
+     "repair",
+     "source",
+     "store_profile"
+    ]
+   }
+  ],
+  "world_steps": 4,
+  "world_calls": [
+   {
+    "step": 1,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "dining room sets plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 2,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 3,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets for me"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 4,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   }
+  ],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "reason": "no verified feasible basket"
+   }
+  ],
+  "repairs": [],
+  "seconds": 0.01
+ },
+ {
+  "label": "v_search_records_no_rows_key",
+  "task": "t-38edeb49f9",
+  "variant": "unit",
+  "inference_calls": 3,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "record_binding_request",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "record_binding_request",
+     "repair",
+     "source",
+     "store_profile"
+    ]
+   }
+  ],
+  "world_steps": 4,
+  "world_calls": [
+   {
+    "step": 1,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "dining room sets plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 2,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 3,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets for me"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 4,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   }
+  ],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "reason": "no verified feasible basket"
+   }
+  ],
+  "repairs": [],
+  "seconds": 0.01
+ },
+ {
+  "label": "v_no_purchase_role",
+  "task": "t-38edeb49f9",
+  "variant": "unit",
+  "inference_calls": 2,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "compile",
+    "repair": {
+     "error_class": "ValueError",
+     "detail": "purchase contract unresolved",
+     "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+    }
+   }
+  ],
+  "world_steps": 0,
+  "world_calls": [],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "episode",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "outcome": "unresolved",
+    "error_class": "ValueError",
+    "reason_code": "contract_or_evidence_unresolved"
+   }
+  ],
+  "repairs": [
+   {
+    "error_class": "ValueError",
+    "detail": "purchase contract unresolved",
+    "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+   }
+  ],
+  "seconds": 0.01
+ },
+ {
+  "label": "v_clauses_full",
+  "task": "t-38edeb49f9",
+  "variant": "unit",
+  "inference_calls": 12,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "interpret",
+    "keys": [
+     "budget",
+     "clarification",
+     "current_requirements",
+     "items",
+     "kind",
+     "meaning_proposition",
+     "question",
+     "reply",
+     "response_target"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   },
+   {
+    "purpose": "relate",
+    "keys": [
+     "items",
+     "observation",
+     "predicates",
+     "source",
+     "store_profile"
+    ]
+   }
+  ],
+  "world_steps": 15,
+  "world_calls": [
+   {
+    "step": 1,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "dining room sets plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 2,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-239119046405"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 3,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-33e8e52c5d52"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 4,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-e39da671f26a"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 5,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-5ae731677c12"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 6,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for options? Observed values: \"green\", \"black\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 7,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for shape? Observed values: \"square\", \"rectangle\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 8,
+    "name": "contact_customer",
+    "args": {
+     "note_text": "For your requested Dining room sets, any preference for style? Observed values: \"traditional\", \"modern\"."
+    },
+    "obs_keys": [
+     "value"
+    ]
+   },
+   {
+    "step": 9,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 10,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "Dining room sets for me"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 11,
+    "name": "find_goods",
+    "args": {
+     "free_search_for": "plastic"
+    },
+    "obs_keys": [
+     "count_count",
+     "further",
+     "listings_set"
+    ]
+   },
+   {
+    "step": 12,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-66c7273dde6a"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 13,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-6ab4be5c1b0b"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 14,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-7228321fd1f1"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   },
+   {
+    "step": 15,
+    "name": "detail_product",
+    "args": {
+     "chosen_item_id": "p-9669d2ceec5b"
+    },
+    "obs_keys": [
+     "about_text",
+     "aisle_name",
+     "brand",
+     "facts",
+     "id",
+     "name",
+     "price",
+     "stock_ok"
+    ]
+   }
+  ],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "reason": "unresolved request revisions"
+   }
+  ],
+  "repairs": [],
+  "seconds": 0.02
+ },
+ {
+  "label": "v_clauses_gap",
+  "task": "t-38edeb49f9",
+  "variant": "unit",
+  "inference_calls": 2,
+  "calls": [
+   {
+    "purpose": "compile"
+   },
+   {
+    "purpose": "compile",
+    "repair": {
+     "error_class": "ValueError",
+     "detail": "whole-request coverage has gaps or unresolved clauses; uncovered text:  Every Friday when friends come over, I rearrange the dining area like a stage set.       ",
+     "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+    }
+   }
+  ],
+  "world_steps": 0,
+  "world_calls": [],
+  "outcome": null,
+  "blocked": [
+   {
+    "event": "episode",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.constraint_table.v19",
+    "outcome": "unresolved",
+    "error_class": "ValueError",
+    "reason_code": "contract_or_evidence_unresolved"
+   }
+  ],
+  "repairs": [
+   {
+    "error_class": "ValueError",
+    "detail": "whole-request coverage has gaps or unresolved clauses; uncovered text:  Every Friday when friends come over, I rearrange the dining area like a stage set.       ",
+    "instruction": "Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions."
+   }
+  ],
+  "seconds": 0.01
+ }
+]

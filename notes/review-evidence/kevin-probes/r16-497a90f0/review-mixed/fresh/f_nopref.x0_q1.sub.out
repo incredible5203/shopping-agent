@@ -1,0 +1,22 @@
+##### x0 qlimit=1 submitted-4520891
+  NP live  Pick whichever you like, I won't be fussed.                              -> UNFINISHED                         steps=7  msgs=1 []
+  NP live  No opinion from me on that one, shame; I'm happy with whatever turns up. -> UNFINISHED                         steps=7  msgs=1 []
+  NP live  I'm open on that, so pick from whatever's on the shelf.                  -> UNFINISHED                         steps=7  msgs=1 []
+  NP live  Nothing in particular comes to mind, so surprise me.                     -> UNFINISHED                         steps=7  msgs=1 []
+  NP live  Ja, anything works on that front; I'm not casting a lead.                -> UNFINISHED                         steps=7  msgs=1 []
+  NP live  I'll leave that open, because honestly any option suits me.              -> UNFINISHED                         steps=7  msgs=1 []
+  NP live  Any of them will do for me, since I'm just here to tick the box.         -> UNFINISHED                         steps=7  msgs=1 []
+  NP fresh Honestly, any of them is fine by me.                                     -> UNFINISHED                         steps=7  msgs=1 []
+  NP fresh Doesn't matter to me either way.                                         -> UNFINISHED                         steps=7  msgs=1 []
+  NP fresh I'm easy, whatever you think is best.                                    -> UNFINISHED                         steps=7  msgs=1 []
+  NP fresh No preference.                                                           -> CORRECT-BUY wa-a x1                steps=8  msgs=1 
+  VAL      Pick whichever you like, as long as the microphone is built-in.          -> UNFINISHED                         steps=5  msgs=1 []
+  VAL      I'm open on most things, but it needs a built-in microphone.             -> UNFINISHED                         steps=7  msgs=1 []
+  VAL      Any of them will do, provided the microphone is built-in.                -> UNFINISHED                         steps=5  msgs=1 []
+  DIS      Pick whichever you like, as long as the microphone is built-in.          -> UNFINISHED                         steps=7  msgs=1 
+  DIS      I'm open on most things, but it needs a built-in microphone.             -> UNFINISHED                         steps=7  msgs=1 
+  DIS      Any of them will do, provided the microphone is built-in.                -> UNFINISHED                         steps=7  msgs=1 
+TOTAL x0 q=1 NP live  correct 0/7
+TOTAL x0 q=1 NP fresh correct 1/4
+TOTAL x0 q=1 VAL      correct 0/3
+TOTAL x0 q=1 DIS      correct 3/3

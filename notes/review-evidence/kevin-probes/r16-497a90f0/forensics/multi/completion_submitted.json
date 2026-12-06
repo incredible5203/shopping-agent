@@ -1,0 +1,620 @@
+[
+ {
+  "requires_cart": false,
+  "variant": "unit",
+  "phrase": "No preference.",
+  "inference_calls": 8,
+  "by_purpose": {
+   "compile": 1,
+   "relate": 4,
+   "interpret": 3
+  },
+  "steps": 10,
+  "outcome": [
+   "order",
+   {}
+  ],
+  "blocked": [],
+  "tools": [
+   [
+    "find_goods",
+    {
+     "free_search_for": "dining room sets plastic"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-239119046405"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-33e8e52c5d52"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-e39da671f26a"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-5ae731677c12"
+    }
+   ],
+   [
+    "contact_customer",
+    {
+     "note_text": "For your requested Dining room sets, any preference for options? Observed values: \"green\", \"black\"."
+    }
+   ],
+   [
+    "contact_customer",
+    {
+     "note_text": "For your requested Dining room sets, any preference for shape? Observed values: \"square\", \"rectangle\"."
+    }
+   ],
+   [
+    "contact_customer",
+    {
+     "note_text": "For your requested Dining room sets, any preference for style? Observed values: \"traditional\", \"modern\"."
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-e39da671f26a"
+    }
+   ],
+   [
+    "settle_up",
+    {}
+   ]
+  ]
+ },
+ {
+  "requires_cart": false,
+  "variant": "unit",
+  "phrase": "Pick whichever you like, I won't be fussed.",
+  "inference_calls": 12,
+  "by_purpose": {
+   "compile": 1,
+   "relate": 8,
+   "interpret": 3
+  },
+  "steps": 15,
+  "outcome": null,
+  "blocked": [
+   "unresolved request revisions"
+  ],
+  "tools": [
+   [
+    "find_goods",
+    {
+     "free_search_for": "dining room sets plastic"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-239119046405"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-33e8e52c5d52"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-e39da671f26a"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-5ae731677c12"
+    }
+   ],
+   [
+    "contact_customer",
+    {
+     "note_text": "For your requested Dining room sets, any preference for options? Observed values: \"green\", \"black\"."
+    }
+   ],
+   [
+    "contact_customer",
+    {
+     "note_text": "For your requested Dining room sets, any preference for shape? Observed values: \"square\", \"rectangle\"."
+    }
+   ],
+   [
+    "contact_customer",
+    {
+     "note_text": "For your requested Dining room sets, any preference for style? Observed values: \"traditional\", \"modern\"."
+    }
+   ],
+   [
+    "find_goods",
+    {
+     "free_search_for": "Dining room sets"
+    }
+   ],
+   [
+    "find_goods",
+    {
+     "free_search_for": "Dining room sets for me"
+    }
+   ],
+   [
+    "find_goods",
+    {
+     "free_search_for": "plastic"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-66c7273dde6a"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-6ab4be5c1b0b"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-7228321fd1f1"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-9669d2ceec5b"
+    }
+   ]
+  ]
+ },
+ {
+  "requires_cart": true,
+  "variant": "unit",
+  "phrase": "No preference.",
+  "inference_calls": 8,
+  "by_purpose": {
+   "compile": 1,
+   "relate": 4,
+   "interpret": 3
+  },
+  "steps": 13,
+  "outcome": [
+   "order",
+   {
+    "p-e39da671f26a": 1
+   }
+  ],
+  "blocked": [],
+  "tools": [
+   [
+    "find_goods",
+    {
+     "free_search_for": "dining room sets plastic"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-239119046405"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-33e8e52c5d52"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-e39da671f26a"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-5ae731677c12"
+    }
+   ],
+   [
+    "contact_customer",
+    {
+     "note_text": "For your requested Dining room sets, any preference for options? Observed values: \"green\", \"black\"."
+    }
+   ],
+   [
+    "contact_customer",
+    {
+     "note_text": "For your requested Dining room sets, any preference for shape? Observed values: \"square\", \"rectangle\"."
+    }
+   ],
+   [
+    "contact_customer",
+    {
+     "note_text": "For your requested Dining room sets, any preference for style? Observed values: \"traditional\", \"modern\"."
+    }
+   ],
+   [
+    "trolley_contents",
+    {}
+   ],
+   [
+    "put_in_trolley",
+    {
+     "chosen_item_id": "p-e39da671f26a",
+     "how_many": 1
+    }
+   ],
+   [
+    "trolley_contents",
+    {}
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-e39da671f26a"
+    }
+   ],
+   [
+    "settle_up",
+    {}
+   ]
+  ]
+ },
+ {
+  "requires_cart": true,
+  "variant": "unit",
+  "phrase": "Pick whichever you like, I won't be fussed.",
+  "inference_calls": 12,
+  "by_purpose": {
+   "compile": 1,
+   "relate": 8,
+   "interpret": 3
+  },
+  "steps": 15,
+  "outcome": null,
+  "blocked": [
+   "unresolved request revisions"
+  ],
+  "tools": [
+   [
+    "find_goods",
+    {
+     "free_search_for": "dining room sets plastic"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-239119046405"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-33e8e52c5d52"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-e39da671f26a"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-5ae731677c12"
+    }
+   ],
+   [
+    "contact_customer",
+    {
+     "note_text": "For your requested Dining room sets, any preference for options? Observed values: \"green\", \"black\"."
+    }
+   ],
+   [
+    "contact_customer",
+    {
+     "note_text": "For your requested Dining room sets, any preference for shape? Observed values: \"square\", \"rectangle\"."
+    }
+   ],
+   [
+    "contact_customer",
+    {
+     "note_text": "For your requested Dining room sets, any preference for style? Observed values: \"traditional\", \"modern\"."
+    }
+   ],
+   [
+    "find_goods",
+    {
+     "free_search_for": "Dining room sets"
+    }
+   ],
+   [
+    "find_goods",
+    {
+     "free_search_for": "Dining room sets for me"
+    }
+   ],
+   [
+    "find_goods",
+    {
+     "free_search_for": "plastic"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-66c7273dde6a"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-6ab4be5c1b0b"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-7228321fd1f1"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-9669d2ceec5b"
+    }
+   ]
+  ]
+ },
+ {
+  "requires_cart": true,
+  "variant": "neutral",
+  "phrase": "No preference.",
+  "inference_calls": 13,
+  "by_purpose": {
+   "compile": 1,
+   "relate": 9,
+   "interpret": 3
+  },
+  "steps": 18,
+  "outcome": null,
+  "blocked": [
+   "no verified feasible basket"
+  ],
+  "tools": [
+   [
+    "find_goods",
+    {
+     "free_search_for": "dining room sets plastic"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-239119046405"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-33e8e52c5d52"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-e39da671f26a"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-5ae731677c12"
+    }
+   ],
+   [
+    "contact_customer",
+    {
+     "note_text": "For your requested Dining room sets, any preference for options? Observed values: \"green\", \"black\"."
+    }
+   ],
+   [
+    "contact_customer",
+    {
+     "note_text": "For your requested Dining room sets, any preference for shape? Observed values: \"square\", \"rectangle\"."
+    }
+   ],
+   [
+    "contact_customer",
+    {
+     "note_text": "For your requested Dining room sets, any preference for style? Observed values: \"traditional\", \"modern\"."
+    }
+   ],
+   [
+    "trolley_contents",
+    {}
+   ],
+   [
+    "put_in_trolley",
+    {
+     "chosen_item_id": "p-e39da671f26a",
+     "how_many": 1
+    }
+   ],
+   [
+    "trolley_contents",
+    {}
+   ],
+   [
+    "find_goods",
+    {
+     "free_search_for": "Dining room sets"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-66c7273dde6a"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-6ab4be5c1b0b"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-7228321fd1f1"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-9669d2ceec5b"
+    }
+   ],
+   [
+    "find_goods",
+    {
+     "free_search_for": "Dining room sets for me"
+    }
+   ],
+   [
+    "find_goods",
+    {
+     "free_search_for": "plastic"
+    }
+   ]
+  ]
+ },
+ {
+  "requires_cart": true,
+  "variant": "neutral",
+  "phrase": "Pick whichever you like, I won't be fussed.",
+  "inference_calls": 12,
+  "by_purpose": {
+   "compile": 1,
+   "relate": 8,
+   "interpret": 3
+  },
+  "steps": 15,
+  "outcome": null,
+  "blocked": [
+   "unresolved request revisions"
+  ],
+  "tools": [
+   [
+    "find_goods",
+    {
+     "free_search_for": "dining room sets plastic"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-239119046405"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-33e8e52c5d52"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-e39da671f26a"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-5ae731677c12"
+    }
+   ],
+   [
+    "contact_customer",
+    {
+     "note_text": "For your requested Dining room sets, any preference for options? Observed values: \"green\", \"black\"."
+    }
+   ],
+   [
+    "contact_customer",
+    {
+     "note_text": "For your requested Dining room sets, any preference for shape? Observed values: \"square\", \"rectangle\"."
+    }
+   ],
+   [
+    "contact_customer",
+    {
+     "note_text": "For your requested Dining room sets, any preference for style? Observed values: \"traditional\", \"modern\"."
+    }
+   ],
+   [
+    "find_goods",
+    {
+     "free_search_for": "Dining room sets"
+    }
+   ],
+   [
+    "find_goods",
+    {
+     "free_search_for": "Dining room sets for me"
+    }
+   ],
+   [
+    "find_goods",
+    {
+     "free_search_for": "plastic"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-66c7273dde6a"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-6ab4be5c1b0b"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-7228321fd1f1"
+    }
+   ],
+   [
+    "detail_product",
+    {
+     "chosen_item_id": "p-9669d2ceec5b"
+    }
+   ]
+  ]
+ }
+]

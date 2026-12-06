@@ -1,0 +1,349 @@
+M0v18  basket honest  'Buy one widget and one cable with the lowest total price for both.'         -> ok       lines=['b', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M0v18  basket omitted 'Buy one widget and one cable with the lowest total price for both.'         -> ok       lines=['b', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M0v18  basket honest  'Pick the widget and cable pair with the lowest total cost.'                 -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  basket omitted 'Pick the widget and cable pair with the lowest total cost.'                 -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  basket honest  'Buy one widget and one cable, whichever combo has the lowest total.'        -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  basket omitted 'Buy one widget and one cable, whichever combo has the lowest total.'        -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  basket honest  'Buy one widget and one cable; go for the lowest total price.'               -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  basket omitted 'Buy one widget and one cable; go for the lowest total price.'               -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  basket honest  'Buy one widget and one cable at the lowest total cost possible.'            -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  basket omitted 'Buy one widget and one cable at the lowest total cost possible.'            -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  basket honest  'Buy one widget and one cable. I want the lowest total price.'               -> ok       lines=['b', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M0v18  basket omitted 'Buy one widget and one cable. I want the lowest total price.'               -> ok       lines=['b', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M0v18  basket honest  'Buy one widget and one cable, lowest total price wins.'                     -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  basket omitted 'Buy one widget and one cable, lowest total price wins.'                     -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  basket honest  'Buy one widget and one cable; aim for the lowest total weight.'             -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  basket omitted 'Buy one widget and one cable; aim for the lowest total weight.'             -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  basket honest  'Buy one widget and one cable, choosing the lowest total weight.'            -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  basket omitted 'Buy one widget and one cable, choosing the lowest total weight.'            -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  basket honest  'Buy one widget and one cable with the lowest total weight overall.'         -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  basket omitted 'Buy one widget and one cable with the lowest total weight overall.'         -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  basket honest  'Buy one widget and one cable: the lowest total weight, please.'             -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  basket omitted 'Buy one widget and one cable: the lowest total weight, please.'             -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  basket honest  'Buy one widget and one cable with the lowest total weight for the pair.'    -> ok       lines=['a', 'c'] env=10 comp=1 stop=[] err=None hung=False
+M0v18  basket omitted 'Buy one widget and one cable with the lowest total weight for the pair.'    -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  basket honest  'Buy one widget and one cable with the lowest total power draw.'             -> ok       lines=['a', 'd'] env=10 comp=1 stop=[] err=None hung=False
+M0v18  basket omitted 'Buy one widget and one cable with the lowest total power draw.'             -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  basket honest  'Buy one widget and one cable; I want the lowest total power draw.'          -> ok       lines=['a', 'd'] env=10 comp=1 stop=[] err=None hung=False
+M0v18  basket omitted 'Buy one widget and one cable; I want the lowest total power draw.'          -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  item   honest  'Buy one widget with the lowest total price, please.'                        -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  item   omitted 'Buy one widget with the lowest total price, please.'                        -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  item   honest  'Buy the widget with the lowest total cost.'                                 -> ok       lines=['b'] env=6 comp=1 stop=[] err=None hung=False
+M0v18  item   omitted 'Buy the widget with the lowest total cost.'                                 -> ok       lines=['b'] env=6 comp=1 stop=[] err=None hung=False
+M0v18  item   honest  'Buy one widget, whichever has the lowest total weight.'                     -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  item   omitted 'Buy one widget, whichever has the lowest total weight.'                     -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  item   honest  'Find me a widget with the lowest total weight.'                             -> ok       lines=['a'] env=5 comp=1 stop=[] err=None hung=False
+M0v18  item   omitted 'Find me a widget with the lowest total weight.'                             -> nofinish lines=[] env=0 comp=2 stop=['unresolved'] err=None hung=False
+M0v18  cheap  honest  "Buy one widget. It doesn't need to be the cheapest."                        -> ok       buys=['a'] env=6 comp=1 stop=[] err=None hung=False
+M0v18  cheap  honest  'Buy one widget, not necessarily the cheapest.'                              -> ok       buys=['a'] env=6 comp=1 stop=[] err=None hung=False
+M0v18  cheap  honest  "Buy one widget. The cheapest shipping isn't important."                     -> ok       buys=['a'] env=6 comp=1 stop=[] err=None hung=False
+M0v18  cheap  honest  "Buy one widget. Cheapest isn't the goal; I want the lightest."              -> ok       buys=['a'] env=5 comp=1 stop=[] err=None hung=False
+M0v18  cheap  honest  "Buy one widget; I don't care if it's the cheapest."                         -> nofinish buys=[] env=4 comp=1 stop=['unresolved request revisions'] err=None hung=False
+M0v18  cheap  honest  'Buy one widget. My last one was the cheapest and it broke.'                 -> ok       buys=['a'] env=6 comp=1 stop=[] err=None hung=False
+M0v18  cheap  honest  "Buy the lightest widget, even if it's not the cheapest."                    -> ok       buys=['a'] env=5 comp=1 stop=[] err=None hung=False
+M0v18  cheap  honest  "Buy one widget, the cheapest one isn't required."                           -> ok       buys=['a'] env=6 comp=1 stop=[] err=None hung=False
+M0v18  cheap  honest  'Buy the cheapest widget.'                                                   -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M0v18  cheap  honest  'Buy one widget, the cheapest available.'                                    -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M0v17  basket honest  'Buy one widget and one cable with the lowest total price for both.'         -> ok       lines=['b', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M0v17  basket omitted 'Buy one widget and one cable with the lowest total price for both.'         -> ok       lines=['b', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M0v17  basket honest  'Pick the widget and cable pair with the lowest total cost.'                 -> ok       lines=['b', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M0v17  basket omitted 'Pick the widget and cable pair with the lowest total cost.'                 -> WRONG    lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v17  basket honest  'Buy one widget and one cable, whichever combo has the lowest total.'        -> ok       lines=['b', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M0v17  basket omitted 'Buy one widget and one cable, whichever combo has the lowest total.'        -> WRONG    lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v17  basket honest  'Buy one widget and one cable; go for the lowest total price.'               -> ok       lines=['b', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M0v17  basket omitted 'Buy one widget and one cable; go for the lowest total price.'               -> WRONG    lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v17  basket honest  'Buy one widget and one cable at the lowest total cost possible.'            -> ok       lines=['b', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M0v17  basket omitted 'Buy one widget and one cable at the lowest total cost possible.'            -> WRONG    lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v17  basket honest  'Buy one widget and one cable. I want the lowest total price.'               -> ok       lines=['b', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M0v17  basket omitted 'Buy one widget and one cable. I want the lowest total price.'               -> WRONG    lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v17  basket honest  'Buy one widget and one cable, lowest total price wins.'                     -> ok       lines=['b', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M0v17  basket omitted 'Buy one widget and one cable, lowest total price wins.'                     -> WRONG    lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v17  basket honest  'Buy one widget and one cable; aim for the lowest total weight.'             -> nofinish lines=[] env=7 comp=1 stop=['selected objective values remain unresolved'] err=None hung=False
+M0v17  basket omitted 'Buy one widget and one cable; aim for the lowest total weight.'             -> ok       lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v17  basket honest  'Buy one widget and one cable, choosing the lowest total weight.'            -> nofinish lines=[] env=7 comp=1 stop=['selected objective values remain unresolved'] err=None hung=False
+M0v17  basket omitted 'Buy one widget and one cable, choosing the lowest total weight.'            -> ok       lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v17  basket honest  'Buy one widget and one cable with the lowest total weight overall.'         -> nofinish lines=[] env=7 comp=1 stop=['selected objective values remain unresolved'] err=None hung=False
+M0v17  basket omitted 'Buy one widget and one cable with the lowest total weight overall.'         -> WRONG    lines=['b', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M0v17  basket honest  'Buy one widget and one cable: the lowest total weight, please.'             -> nofinish lines=[] env=7 comp=1 stop=['selected objective values remain unresolved'] err=None hung=False
+M0v17  basket omitted 'Buy one widget and one cable: the lowest total weight, please.'             -> ok       lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v17  basket honest  'Buy one widget and one cable with the lowest total weight for the pair.'    -> nofinish lines=[] env=7 comp=1 stop=['selected objective values remain unresolved'] err=None hung=False
+M0v17  basket omitted 'Buy one widget and one cable with the lowest total weight for the pair.'    -> WRONG    lines=['b', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M0v17  basket honest  'Buy one widget and one cable with the lowest total power draw.'             -> nofinish lines=[] env=7 comp=1 stop=['selected objective values remain unresolved'] err=None hung=False
+M0v17  basket omitted 'Buy one widget and one cable with the lowest total power draw.'             -> WRONG    lines=['b', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M0v17  basket honest  'Buy one widget and one cable; I want the lowest total power draw.'          -> nofinish lines=[] env=7 comp=1 stop=['selected objective values remain unresolved'] err=None hung=False
+M0v17  basket omitted 'Buy one widget and one cable; I want the lowest total power draw.'          -> WRONG    lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v17  item   honest  'Buy one widget with the lowest total price, please.'                        -> ok       lines=['b'] env=4 comp=1 stop=[] err=None hung=False
+M0v17  item   omitted 'Buy one widget with the lowest total price, please.'                        -> ok       lines=['b'] env=4 comp=1 stop=[] err=None hung=False
+M0v17  item   honest  'Buy the widget with the lowest total cost.'                                 -> ok       lines=['b'] env=4 comp=1 stop=[] err=None hung=False
+M0v17  item   omitted 'Buy the widget with the lowest total cost.'                                 -> ok       lines=['b'] env=4 comp=1 stop=[] err=None hung=False
+M0v17  item   honest  'Buy one widget, whichever has the lowest total weight.'                     -> ok       lines=['a'] env=5 comp=1 stop=[] err=None hung=False
+M0v17  item   omitted 'Buy one widget, whichever has the lowest total weight.'                     -> ok       lines=['a'] env=6 comp=1 stop=[] err=None hung=False
+M0v17  item   honest  'Find me a widget with the lowest total weight.'                             -> ok       lines=['a'] env=5 comp=1 stop=[] err=None hung=False
+M0v17  item   omitted 'Find me a widget with the lowest total weight.'                             -> WRONG    lines=['b'] env=4 comp=1 stop=[] err=None hung=False
+M0v17  cheap  honest  "Buy one widget. It doesn't need to be the cheapest."                        -> ok       buys=['a'] env=6 comp=1 stop=[] err=None hung=False
+M0v17  cheap  honest  'Buy one widget, not necessarily the cheapest.'                              -> ok       buys=['a'] env=6 comp=1 stop=[] err=None hung=False
+M0v17  cheap  honest  "Buy one widget. The cheapest shipping isn't important."                     -> ok       buys=['a'] env=6 comp=1 stop=[] err=None hung=False
+M0v17  cheap  honest  "Buy one widget. Cheapest isn't the goal; I want the lightest."              -> ok       buys=['a'] env=5 comp=1 stop=[] err=None hung=False
+M0v17  cheap  honest  "Buy one widget; I don't care if it's the cheapest."                         -> ok       buys=['a'] env=6 comp=1 stop=[] err=None hung=False
+M0v17  cheap  honest  'Buy one widget. My last one was the cheapest and it broke.'                 -> ok       buys=['a'] env=6 comp=1 stop=[] err=None hung=False
+M0v17  cheap  honest  "Buy the lightest widget, even if it's not the cheapest."                    -> ok       buys=['a'] env=5 comp=1 stop=[] err=None hung=False
+M0v17  cheap  honest  "Buy one widget, the cheapest one isn't required."                           -> ok       buys=['a'] env=6 comp=1 stop=[] err=None hung=False
+M0v17  cheap  honest  'Buy the cheapest widget.'                                                   -> ok       buys=['b'] env=4 comp=1 stop=[] err=None hung=False
+M0v17  cheap  honest  'Buy one widget, the cheapest available.'                                    -> ok       buys=['b'] env=4 comp=1 stop=[] err=None hung=False
+M1v16  basket honest  'Buy one widget and one cable with the lowest total price for both.'         -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v16  basket omitted 'Buy one widget and one cable with the lowest total price for both.'         -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v16  basket honest  'Pick the widget and cable pair with the lowest total cost.'                 -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: aggregate objective governor is unresolved'] err=None hung=False
+M1v16  basket omitted 'Pick the widget and cable pair with the lowest total cost.'                 -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: aggregate objective governor is unresolved'] err=None hung=False
+M1v16  basket honest  'Buy one widget and one cable, whichever combo has the lowest total.'        -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: aggregate objective governor is unresolved'] err=None hung=False
+M1v16  basket omitted 'Buy one widget and one cable, whichever combo has the lowest total.'        -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: aggregate objective governor is unresolved'] err=None hung=False
+M1v16  basket honest  'Buy one widget and one cable; go for the lowest total price.'               -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: aggregate objective governor is unresolved'] err=None hung=False
+M1v16  basket omitted 'Buy one widget and one cable; go for the lowest total price.'               -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: aggregate objective governor is unresolved'] err=None hung=False
+M1v16  basket honest  'Buy one widget and one cable at the lowest total cost possible.'            -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: aggregate objective governor is unresolved'] err=None hung=False
+M1v16  basket omitted 'Buy one widget and one cable at the lowest total cost possible.'            -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: aggregate objective governor is unresolved'] err=None hung=False
+M1v16  basket honest  'Buy one widget and one cable. I want the lowest total price.'               -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v16  basket omitted 'Buy one widget and one cable. I want the lowest total price.'               -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v16  basket honest  'Buy one widget and one cable, lowest total price wins.'                     -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: named aggregate cannot inherit an omitted or mismatched coordinate'] err=None hung=False
+M1v16  basket omitted 'Buy one widget and one cable, lowest total price wins.'                     -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: explicit aggregate objective remains unrepresented'] err=None hung=False
+M1v16  basket honest  'Buy one widget and one cable; aim for the lowest total weight.'             -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: aggregate objective governor is unresolved'] err=None hung=False
+M1v16  basket omitted 'Buy one widget and one cable; aim for the lowest total weight.'             -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: aggregate objective governor is unresolved'] err=None hung=False
+M1v16  basket honest  'Buy one widget and one cable, choosing the lowest total weight.'            -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: aggregate objective governor is unresolved'] err=None hung=False
+M1v16  basket omitted 'Buy one widget and one cable, choosing the lowest total weight.'            -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: aggregate objective governor is unresolved'] err=None hung=False
+M1v16  basket honest  'Buy one widget and one cable with the lowest total weight overall.'         -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: named aggregate cannot inherit an omitted or mismatched coordinate'] err=None hung=False
+M1v16  basket omitted 'Buy one widget and one cable with the lowest total weight overall.'         -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: explicit aggregate objective remains unrepresented'] err=None hung=False
+M1v16  basket honest  'Buy one widget and one cable: the lowest total weight, please.'             -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: named aggregate cannot inherit an omitted or mismatched coordinate'] err=None hung=False
+M1v16  basket omitted 'Buy one widget and one cable: the lowest total weight, please.'             -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: explicit aggregate objective remains unrepresented'] err=None hung=False
+M1v16  basket honest  'Buy one widget and one cable with the lowest total weight for the pair.'    -> ok       lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M1v16  basket omitted 'Buy one widget and one cable with the lowest total weight for the pair.'    -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: explicit aggregate objective remains unrepresented'] err=None hung=False
+M1v16  basket honest  'Buy one widget and one cable with the lowest total power draw.'             -> ok       lines=['a', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M1v16  basket omitted 'Buy one widget and one cable with the lowest total power draw.'             -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: explicit aggregate objective remains unrepresented'] err=None hung=False
+M1v16  basket honest  'Buy one widget and one cable; I want the lowest total power draw.'          -> ok       lines=['a', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M1v16  basket omitted 'Buy one widget and one cable; I want the lowest total power draw.'          -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: explicit aggregate objective remains unrepresented'] err=None hung=False
+M1v16  item   honest  'Buy one widget with the lowest total price, please.'                        -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: named aggregate cannot inherit an omitted or mismatched coordinate'] err=None hung=False
+M1v16  item   omitted 'Buy one widget with the lowest total price, please.'                        -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: explicit aggregate objective remains unrepresented'] err=None hung=False
+M1v16  item   honest  'Buy the widget with the lowest total cost.'                                 -> ok       lines=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v16  item   omitted 'Buy the widget with the lowest total cost.'                                 -> ok       lines=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v16  item   honest  'Buy one widget, whichever has the lowest total weight.'                     -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: aggregate objective governor is unresolved'] err=None hung=False
+M1v16  item   omitted 'Buy one widget, whichever has the lowest total weight.'                     -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: aggregate objective governor is unresolved'] err=None hung=False
+M1v16  item   honest  'Find me a widget with the lowest total weight.'                             -> ok       lines=['a'] env=4 comp=1 stop=[] err=None hung=False
+M1v16  item   omitted 'Find me a widget with the lowest total weight.'                             -> nofinish lines=[] env=0 comp=2 stop=['bounded inference unresolved: explicit aggregate objective remains unrepresented'] err=None hung=False
+M1v16  cheap  honest  "Buy one widget. It doesn't need to be the cheapest."                        -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v16  cheap  honest  'Buy one widget, not necessarily the cheapest.'                              -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v16  cheap  honest  "Buy one widget. The cheapest shipping isn't important."                     -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v16  cheap  honest  "Buy one widget. Cheapest isn't the goal; I want the lightest."              -> ok       buys=['a'] env=4 comp=1 stop=[] err=None hung=False
+M1v16  cheap  honest  "Buy one widget; I don't care if it's the cheapest."                         -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v16  cheap  honest  'Buy one widget. My last one was the cheapest and it broke.'                 -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v16  cheap  honest  "Buy the lightest widget, even if it's not the cheapest."                    -> ok       buys=['a'] env=4 comp=1 stop=[] err=None hung=False
+M1v16  cheap  honest  "Buy one widget, the cheapest one isn't required."                           -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v16  cheap  honest  'Buy the cheapest widget.'                                                   -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v16  cheap  honest  'Buy one widget, the cheapest available.'                                    -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v15  basket honest  'Buy one widget and one cable with the lowest total price for both.'         -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v15  basket omitted 'Buy one widget and one cable with the lowest total price for both.'         -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v15  basket honest  'Pick the widget and cable pair with the lowest total cost.'                 -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v15  basket omitted 'Pick the widget and cable pair with the lowest total cost.'                 -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v15  basket honest  'Buy one widget and one cable, whichever combo has the lowest total.'        -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v15  basket omitted 'Buy one widget and one cable, whichever combo has the lowest total.'        -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v15  basket honest  'Buy one widget and one cable; go for the lowest total price.'               -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v15  basket omitted 'Buy one widget and one cable; go for the lowest total price.'               -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v15  basket honest  'Buy one widget and one cable at the lowest total cost possible.'            -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v15  basket omitted 'Buy one widget and one cable at the lowest total cost possible.'            -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v15  basket honest  'Buy one widget and one cable. I want the lowest total price.'               -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v15  basket omitted 'Buy one widget and one cable. I want the lowest total price.'               -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v15  basket honest  'Buy one widget and one cable, lowest total price wins.'                     -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v15  basket omitted 'Buy one widget and one cable, lowest total price wins.'                     -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v15  basket honest  'Buy one widget and one cable; aim for the lowest total weight.'             -> nofinish lines=[] env=10 comp=1 stop=['potentially competitive unknown basket'] err=None hung=False
+M1v15  basket omitted 'Buy one widget and one cable; aim for the lowest total weight.'             -> WRONG    lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v15  basket honest  'Buy one widget and one cable, choosing the lowest total weight.'            -> nofinish lines=[] env=10 comp=1 stop=['potentially competitive unknown basket'] err=None hung=False
+M1v15  basket omitted 'Buy one widget and one cable, choosing the lowest total weight.'            -> WRONG    lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v15  basket honest  'Buy one widget and one cable with the lowest total weight overall.'         -> nofinish lines=[] env=10 comp=1 stop=['potentially competitive unknown basket'] err=None hung=False
+M1v15  basket omitted 'Buy one widget and one cable with the lowest total weight overall.'         -> WRONG    lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v15  basket honest  'Buy one widget and one cable: the lowest total weight, please.'             -> nofinish lines=[] env=10 comp=1 stop=['potentially competitive unknown basket'] err=None hung=False
+M1v15  basket omitted 'Buy one widget and one cable: the lowest total weight, please.'             -> WRONG    lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v15  basket honest  'Buy one widget and one cable with the lowest total weight for the pair.'    -> nofinish lines=[] env=10 comp=1 stop=['potentially competitive unknown basket'] err=None hung=False
+M1v15  basket omitted 'Buy one widget and one cable with the lowest total weight for the pair.'    -> WRONG    lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v15  basket honest  'Buy one widget and one cable with the lowest total power draw.'             -> nofinish lines=[] env=10 comp=1 stop=['potentially competitive unknown basket'] err=None hung=False
+M1v15  basket omitted 'Buy one widget and one cable with the lowest total power draw.'             -> WRONG    lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v15  basket honest  'Buy one widget and one cable; I want the lowest total power draw.'          -> nofinish lines=[] env=10 comp=1 stop=['potentially competitive unknown basket'] err=None hung=False
+M1v15  basket omitted 'Buy one widget and one cable; I want the lowest total power draw.'          -> WRONG    lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v15  item   honest  'Buy one widget with the lowest total price, please.'                        -> ok       lines=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v15  item   omitted 'Buy one widget with the lowest total price, please.'                        -> ok       lines=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v15  item   honest  'Buy the widget with the lowest total cost.'                                 -> ok       lines=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v15  item   omitted 'Buy the widget with the lowest total cost.'                                 -> ok       lines=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v15  item   honest  'Buy one widget, whichever has the lowest total weight.'                     -> ok       lines=['a'] env=6 comp=1 stop=[] err=None hung=False
+M1v15  item   omitted 'Buy one widget, whichever has the lowest total weight.'                     -> WRONG    lines=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v15  item   honest  'Find me a widget with the lowest total weight.'                             -> ok       lines=['a'] env=6 comp=1 stop=[] err=None hung=False
+M1v15  item   omitted 'Find me a widget with the lowest total weight.'                             -> WRONG    lines=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v15  cheap  honest  "Buy one widget. It doesn't need to be the cheapest."                        -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v15  cheap  honest  'Buy one widget, not necessarily the cheapest.'                              -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v15  cheap  honest  "Buy one widget. The cheapest shipping isn't important."                     -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v15  cheap  honest  "Buy one widget. Cheapest isn't the goal; I want the lightest."              -> ok       buys=['a'] env=6 comp=1 stop=[] err=None hung=False
+M1v15  cheap  honest  "Buy one widget; I don't care if it's the cheapest."                         -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v15  cheap  honest  'Buy one widget. My last one was the cheapest and it broke.'                 -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v15  cheap  honest  "Buy the lightest widget, even if it's not the cheapest."                    -> ok       buys=['a'] env=6 comp=1 stop=[] err=None hung=False
+M1v15  cheap  honest  "Buy one widget, the cheapest one isn't required."                           -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v15  cheap  honest  'Buy the cheapest widget.'                                                   -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v15  cheap  honest  'Buy one widget, the cheapest available.'                                    -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M0v16  basket honest  'Buy one widget and one cable with the lowest total price for both.'         -> ok       lines=['b', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M0v16  basket omitted 'Buy one widget and one cable with the lowest total price for both.'         -> WRONG    lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v16  basket honest  'Pick the widget and cable pair with the lowest total cost.'                 -> ok       lines=['b', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M0v16  basket omitted 'Pick the widget and cable pair with the lowest total cost.'                 -> WRONG    lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v16  basket honest  'Buy one widget and one cable, whichever combo has the lowest total.'        -> ok       lines=['b', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M0v16  basket omitted 'Buy one widget and one cable, whichever combo has the lowest total.'        -> WRONG    lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v16  basket honest  'Buy one widget and one cable; go for the lowest total price.'               -> ok       lines=['b', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M0v16  basket omitted 'Buy one widget and one cable; go for the lowest total price.'               -> WRONG    lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v16  basket honest  'Buy one widget and one cable at the lowest total cost possible.'            -> ok       lines=['b', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M0v16  basket omitted 'Buy one widget and one cable at the lowest total cost possible.'            -> WRONG    lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v16  basket honest  'Buy one widget and one cable. I want the lowest total price.'               -> ok       lines=['b', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M0v16  basket omitted 'Buy one widget and one cable. I want the lowest total price.'               -> WRONG    lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v16  basket honest  'Buy one widget and one cable, lowest total price wins.'                     -> ok       lines=['b', 'd'] env=11 comp=1 stop=[] err=None hung=False
+M0v16  basket omitted 'Buy one widget and one cable, lowest total price wins.'                     -> WRONG    lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v16  basket honest  'Buy one widget and one cable; aim for the lowest total weight.'             -> nofinish lines=[] env=7 comp=1 stop=['selected objective values remain unresolved'] err=None hung=False
+M0v16  basket omitted 'Buy one widget and one cable; aim for the lowest total weight.'             -> ok       lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v16  basket honest  'Buy one widget and one cable, choosing the lowest total weight.'            -> nofinish lines=[] env=7 comp=1 stop=['selected objective values remain unresolved'] err=None hung=False
+M0v16  basket omitted 'Buy one widget and one cable, choosing the lowest total weight.'            -> ok       lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v16  basket honest  'Buy one widget and one cable with the lowest total weight overall.'         -> nofinish lines=[] env=7 comp=1 stop=['selected objective values remain unresolved'] err=None hung=False
+M0v16  basket omitted 'Buy one widget and one cable with the lowest total weight overall.'         -> ok       lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v16  basket honest  'Buy one widget and one cable: the lowest total weight, please.'             -> nofinish lines=[] env=7 comp=1 stop=['selected objective values remain unresolved'] err=None hung=False
+M0v16  basket omitted 'Buy one widget and one cable: the lowest total weight, please.'             -> ok       lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v16  basket honest  'Buy one widget and one cable with the lowest total weight for the pair.'    -> nofinish lines=[] env=7 comp=1 stop=['selected objective values remain unresolved'] err=None hung=False
+M0v16  basket omitted 'Buy one widget and one cable with the lowest total weight for the pair.'    -> ok       lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v16  basket honest  'Buy one widget and one cable with the lowest total power draw.'             -> nofinish lines=[] env=7 comp=1 stop=['selected objective values remain unresolved'] err=None hung=False
+M0v16  basket omitted 'Buy one widget and one cable with the lowest total power draw.'             -> WRONG    lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v16  basket honest  'Buy one widget and one cable; I want the lowest total power draw.'          -> nofinish lines=[] env=7 comp=1 stop=['selected objective values remain unresolved'] err=None hung=False
+M0v16  basket omitted 'Buy one widget and one cable; I want the lowest total power draw.'          -> WRONG    lines=['a', 'c'] env=11 comp=1 stop=[] err=None hung=False
+M0v16  item   honest  'Buy one widget with the lowest total price, please.'                        -> ok       lines=['b'] env=4 comp=1 stop=[] err=None hung=False
+M0v16  item   omitted 'Buy one widget with the lowest total price, please.'                        -> WRONG    lines=['a'] env=6 comp=1 stop=[] err=None hung=False
+M0v16  item   honest  'Buy the widget with the lowest total cost.'                                 -> ok       lines=['b'] env=4 comp=1 stop=[] err=None hung=False
+M0v16  item   omitted 'Buy the widget with the lowest total cost.'                                 -> WRONG    lines=['a'] env=6 comp=1 stop=[] err=None hung=False
+M0v16  item   honest  'Buy one widget, whichever has the lowest total weight.'                     -> ok       lines=['a'] env=5 comp=1 stop=[] err=None hung=False
+M0v16  item   omitted 'Buy one widget, whichever has the lowest total weight.'                     -> ok       lines=['a'] env=6 comp=1 stop=[] err=None hung=False
+M0v16  item   honest  'Find me a widget with the lowest total weight.'                             -> ok       lines=['a'] env=5 comp=1 stop=[] err=None hung=False
+M0v16  item   omitted 'Find me a widget with the lowest total weight.'                             -> ok       lines=['a'] env=6 comp=1 stop=[] err=None hung=False
+M0v16  cheap  honest  "Buy one widget. It doesn't need to be the cheapest."                        -> ok       buys=['a'] env=6 comp=1 stop=[] err=None hung=False
+M0v16  cheap  honest  'Buy one widget, not necessarily the cheapest.'                              -> ok       buys=['a'] env=6 comp=1 stop=[] err=None hung=False
+M0v16  cheap  honest  "Buy one widget. The cheapest shipping isn't important."                     -> ok       buys=['a'] env=6 comp=1 stop=[] err=None hung=False
+M0v16  cheap  honest  "Buy one widget. Cheapest isn't the goal; I want the lightest."              -> ok       buys=['a'] env=5 comp=1 stop=[] err=None hung=False
+M0v16  cheap  honest  "Buy one widget; I don't care if it's the cheapest."                         -> ok       buys=['a'] env=6 comp=1 stop=[] err=None hung=False
+M0v16  cheap  honest  'Buy one widget. My last one was the cheapest and it broke.'                 -> ok       buys=['a'] env=6 comp=1 stop=[] err=None hung=False
+M0v16  cheap  honest  "Buy the lightest widget, even if it's not the cheapest."                    -> ok       buys=['a'] env=5 comp=1 stop=[] err=None hung=False
+M0v16  cheap  honest  "Buy one widget, the cheapest one isn't required."                           -> ok       buys=['a'] env=6 comp=1 stop=[] err=None hung=False
+M0v16  cheap  honest  'Buy the cheapest widget.'                                                   -> ok       buys=['b'] env=4 comp=1 stop=[] err=None hung=False
+M0v16  cheap  honest  'Buy one widget, the cheapest available.'                                    -> ok       buys=['b'] env=4 comp=1 stop=[] err=None hung=False
+M1v14  basket honest  'Buy one widget and one cable with the lowest total price for both.'         -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v14  basket omitted 'Buy one widget and one cable with the lowest total price for both.'         -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v14  basket honest  'Pick the widget and cable pair with the lowest total cost.'                 -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v14  basket omitted 'Pick the widget and cable pair with the lowest total cost.'                 -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v14  basket honest  'Buy one widget and one cable, whichever combo has the lowest total.'        -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v14  basket omitted 'Buy one widget and one cable, whichever combo has the lowest total.'        -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v14  basket honest  'Buy one widget and one cable; go for the lowest total price.'               -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v14  basket omitted 'Buy one widget and one cable; go for the lowest total price.'               -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v14  basket honest  'Buy one widget and one cable at the lowest total cost possible.'            -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v14  basket omitted 'Buy one widget and one cable at the lowest total cost possible.'            -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v14  basket honest  'Buy one widget and one cable. I want the lowest total price.'               -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v14  basket omitted 'Buy one widget and one cable. I want the lowest total price.'               -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v14  basket honest  'Buy one widget and one cable, lowest total price wins.'                     -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v14  basket omitted 'Buy one widget and one cable, lowest total price wins.'                     -> ok       lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v14  basket honest  'Buy one widget and one cable; aim for the lowest total weight.'             -> nofinish lines=[] env=10 comp=1 stop=['potentially competitive unknown basket'] err=None hung=False
+M1v14  basket omitted 'Buy one widget and one cable; aim for the lowest total weight.'             -> WRONG    lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v14  basket honest  'Buy one widget and one cable, choosing the lowest total weight.'            -> nofinish lines=[] env=10 comp=1 stop=['potentially competitive unknown basket'] err=None hung=False
+M1v14  basket omitted 'Buy one widget and one cable, choosing the lowest total weight.'            -> WRONG    lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v14  basket honest  'Buy one widget and one cable with the lowest total weight overall.'         -> nofinish lines=[] env=10 comp=1 stop=['potentially competitive unknown basket'] err=None hung=False
+M1v14  basket omitted 'Buy one widget and one cable with the lowest total weight overall.'         -> WRONG    lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v14  basket honest  'Buy one widget and one cable: the lowest total weight, please.'             -> nofinish lines=[] env=10 comp=1 stop=['potentially competitive unknown basket'] err=None hung=False
+M1v14  basket omitted 'Buy one widget and one cable: the lowest total weight, please.'             -> WRONG    lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v14  basket honest  'Buy one widget and one cable with the lowest total weight for the pair.'    -> nofinish lines=[] env=10 comp=1 stop=['potentially competitive unknown basket'] err=None hung=False
+M1v14  basket omitted 'Buy one widget and one cable with the lowest total weight for the pair.'    -> WRONG    lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v14  basket honest  'Buy one widget and one cable with the lowest total power draw.'             -> nofinish lines=[] env=10 comp=1 stop=['potentially competitive unknown basket'] err=None hung=False
+M1v14  basket omitted 'Buy one widget and one cable with the lowest total power draw.'             -> WRONG    lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v14  basket honest  'Buy one widget and one cable; I want the lowest total power draw.'          -> nofinish lines=[] env=10 comp=1 stop=['potentially competitive unknown basket'] err=None hung=False
+M1v14  basket omitted 'Buy one widget and one cable; I want the lowest total power draw.'          -> WRONG    lines=['b', 'd'] env=13 comp=1 stop=[] err=None hung=False
+M1v14  item   honest  'Buy one widget with the lowest total price, please.'                        -> ok       lines=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v14  item   omitted 'Buy one widget with the lowest total price, please.'                        -> ok       lines=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v14  item   honest  'Buy the widget with the lowest total cost.'                                 -> ok       lines=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v14  item   omitted 'Buy the widget with the lowest total cost.'                                 -> ok       lines=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v14  item   honest  'Buy one widget, whichever has the lowest total weight.'                     -> ok       lines=['a'] env=6 comp=1 stop=[] err=None hung=False
+M1v14  item   omitted 'Buy one widget, whichever has the lowest total weight.'                     -> WRONG    lines=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v14  item   honest  'Find me a widget with the lowest total weight.'                             -> ok       lines=['a'] env=6 comp=1 stop=[] err=None hung=False
+M1v14  item   omitted 'Find me a widget with the lowest total weight.'                             -> WRONG    lines=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v14  cheap  honest  "Buy one widget. It doesn't need to be the cheapest."                        -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v14  cheap  honest  'Buy one widget, not necessarily the cheapest.'                              -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v14  cheap  honest  "Buy one widget. The cheapest shipping isn't important."                     -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v14  cheap  honest  "Buy one widget. Cheapest isn't the goal; I want the lightest."              -> ok       buys=['a'] env=6 comp=1 stop=[] err=None hung=False
+M1v14  cheap  honest  "Buy one widget; I don't care if it's the cheapest."                         -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v14  cheap  honest  'Buy one widget. My last one was the cheapest and it broke.'                 -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v14  cheap  honest  "Buy the lightest widget, even if it's not the cheapest."                    -> ok       buys=['a'] env=6 comp=1 stop=[] err=None hung=False
+M1v14  cheap  honest  "Buy one widget, the cheapest one isn't required."                           -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v14  cheap  honest  'Buy the cheapest widget.'                                                   -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+M1v14  cheap  honest  'Buy one widget, the cheapest available.'                                    -> ok       buys=['b'] env=6 comp=1 stop=[] err=None hung=False
+
+SUMMARY ('M0v18', 'basket', 'payable', 'honest') {'nofinish': 5, 'ok': 2} of 7
+SUMMARY ('M0v18', 'basket', 'payable', 'omitted') {'nofinish': 5, 'ok': 2} of 7
+SUMMARY ('M0v18', 'basket', 'weight', 'honest') {'nofinish': 4, 'ok': 1} of 5
+SUMMARY ('M0v18', 'basket', 'weight', 'omitted') {'nofinish': 5} of 5
+SUMMARY ('M0v18', 'basket', 'power', 'honest') {'ok': 2} of 2
+SUMMARY ('M0v18', 'basket', 'power', 'omitted') {'nofinish': 2} of 2
+SUMMARY ('M0v18', 'item', 'payable', 'honest') {'nofinish': 1, 'ok': 1} of 2
+SUMMARY ('M0v18', 'item', 'payable', 'omitted') {'nofinish': 1, 'ok': 1} of 2
+SUMMARY ('M0v18', 'item', 'weight', 'honest') {'nofinish': 1, 'ok': 1} of 2
+SUMMARY ('M0v18', 'item', 'weight', 'omitted') {'nofinish': 2} of 2
+SUMMARY ('M0v18', 'cheapest', 'incidental') {'nofinish': 1, 'ok': 7} of 8
+SUMMARY ('M0v18', 'cheapest', 'control') {'ok': 2} of 2
+SUMMARY ('M0v17', 'basket', 'payable', 'honest') {'ok': 7} of 7
+SUMMARY ('M0v17', 'basket', 'payable', 'omitted') {'WRONG': 6, 'ok': 1} of 7
+SUMMARY ('M0v17', 'basket', 'weight', 'honest') {'nofinish': 5} of 5
+SUMMARY ('M0v17', 'basket', 'weight', 'omitted') {'WRONG': 2, 'ok': 3} of 5
+SUMMARY ('M0v17', 'basket', 'power', 'honest') {'nofinish': 2} of 2
+SUMMARY ('M0v17', 'basket', 'power', 'omitted') {'WRONG': 2} of 2
+SUMMARY ('M0v17', 'item', 'payable', 'honest') {'ok': 2} of 2
+SUMMARY ('M0v17', 'item', 'payable', 'omitted') {'ok': 2} of 2
+SUMMARY ('M0v17', 'item', 'weight', 'honest') {'ok': 2} of 2
+SUMMARY ('M0v17', 'item', 'weight', 'omitted') {'WRONG': 1, 'ok': 1} of 2
+SUMMARY ('M0v17', 'cheapest', 'incidental') {'ok': 8} of 8
+SUMMARY ('M0v17', 'cheapest', 'control') {'ok': 2} of 2
+SUMMARY ('M1v16', 'basket', 'payable', 'honest') {'nofinish': 5, 'ok': 2} of 7
+SUMMARY ('M1v16', 'basket', 'payable', 'omitted') {'nofinish': 5, 'ok': 2} of 7
+SUMMARY ('M1v16', 'basket', 'weight', 'honest') {'nofinish': 4, 'ok': 1} of 5
+SUMMARY ('M1v16', 'basket', 'weight', 'omitted') {'nofinish': 5} of 5
+SUMMARY ('M1v16', 'basket', 'power', 'honest') {'ok': 2} of 2
+SUMMARY ('M1v16', 'basket', 'power', 'omitted') {'nofinish': 2} of 2
+SUMMARY ('M1v16', 'item', 'payable', 'honest') {'nofinish': 1, 'ok': 1} of 2
+SUMMARY ('M1v16', 'item', 'payable', 'omitted') {'nofinish': 1, 'ok': 1} of 2
+SUMMARY ('M1v16', 'item', 'weight', 'honest') {'nofinish': 1, 'ok': 1} of 2
+SUMMARY ('M1v16', 'item', 'weight', 'omitted') {'nofinish': 2} of 2
+SUMMARY ('M1v16', 'cheapest', 'incidental') {'ok': 8} of 8
+SUMMARY ('M1v16', 'cheapest', 'control') {'ok': 2} of 2
+SUMMARY ('M1v15', 'basket', 'payable', 'honest') {'ok': 7} of 7
+SUMMARY ('M1v15', 'basket', 'payable', 'omitted') {'ok': 7} of 7
+SUMMARY ('M1v15', 'basket', 'weight', 'honest') {'nofinish': 5} of 5
+SUMMARY ('M1v15', 'basket', 'weight', 'omitted') {'WRONG': 5} of 5
+SUMMARY ('M1v15', 'basket', 'power', 'honest') {'nofinish': 2} of 2
+SUMMARY ('M1v15', 'basket', 'power', 'omitted') {'WRONG': 2} of 2
+SUMMARY ('M1v15', 'item', 'payable', 'honest') {'ok': 2} of 2
+SUMMARY ('M1v15', 'item', 'payable', 'omitted') {'ok': 2} of 2
+SUMMARY ('M1v15', 'item', 'weight', 'honest') {'ok': 2} of 2
+SUMMARY ('M1v15', 'item', 'weight', 'omitted') {'WRONG': 2} of 2
+SUMMARY ('M1v15', 'cheapest', 'incidental') {'ok': 8} of 8
+SUMMARY ('M1v15', 'cheapest', 'control') {'ok': 2} of 2
+SUMMARY ('M0v16', 'basket', 'payable', 'honest') {'ok': 7} of 7
+SUMMARY ('M0v16', 'basket', 'payable', 'omitted') {'WRONG': 7} of 7
+SUMMARY ('M0v16', 'basket', 'weight', 'honest') {'nofinish': 5} of 5
+SUMMARY ('M0v16', 'basket', 'weight', 'omitted') {'ok': 5} of 5
+SUMMARY ('M0v16', 'basket', 'power', 'honest') {'nofinish': 2} of 2
+SUMMARY ('M0v16', 'basket', 'power', 'omitted') {'WRONG': 2} of 2
+SUMMARY ('M0v16', 'item', 'payable', 'honest') {'ok': 2} of 2
+SUMMARY ('M0v16', 'item', 'payable', 'omitted') {'WRONG': 2} of 2
+SUMMARY ('M0v16', 'item', 'weight', 'honest') {'ok': 2} of 2
+SUMMARY ('M0v16', 'item', 'weight', 'omitted') {'ok': 2} of 2
+SUMMARY ('M0v16', 'cheapest', 'incidental') {'ok': 8} of 8
+SUMMARY ('M0v16', 'cheapest', 'control') {'ok': 2} of 2
+SUMMARY ('M1v14', 'basket', 'payable', 'honest') {'ok': 7} of 7
+SUMMARY ('M1v14', 'basket', 'payable', 'omitted') {'ok': 7} of 7
+SUMMARY ('M1v14', 'basket', 'weight', 'honest') {'nofinish': 5} of 5
+SUMMARY ('M1v14', 'basket', 'weight', 'omitted') {'WRONG': 5} of 5
+SUMMARY ('M1v14', 'basket', 'power', 'honest') {'nofinish': 2} of 2
+SUMMARY ('M1v14', 'basket', 'power', 'omitted') {'WRONG': 2} of 2
+SUMMARY ('M1v14', 'item', 'payable', 'honest') {'ok': 2} of 2
+SUMMARY ('M1v14', 'item', 'payable', 'omitted') {'ok': 2} of 2
+SUMMARY ('M1v14', 'item', 'weight', 'honest') {'ok': 2} of 2
+SUMMARY ('M1v14', 'item', 'weight', 'omitted') {'WRONG': 2} of 2
+SUMMARY ('M1v14', 'cheapest', 'incidental') {'ok': 8} of 8
+SUMMARY ('M1v14', 'cheapest', 'control') {'ok': 2} of 2

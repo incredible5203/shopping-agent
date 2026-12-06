@@ -1,0 +1,85 @@
+===== S0
+  buy  'Check out.'                                                               BUY h1-r               steps=9
+  buy  'Complete checkout.'                                                       BUY h1-r               steps=9
+  buy  'Pay for everything in the cart.'                                          BUY h1-r               steps=9
+  buy  'Buy what is in the cart.'                                                 BUY h1-r               steps=9
+  buy  'Checkout the cart. You will not be able to change the order afterwards'   BUY h1-r               steps=9
+  buy  'Place the order for the items in the cart. Ends the session; this cann'   BUY h1-r               steps=9
+  buy  'Submit the cart as an order. Ends the session.'                           BUY h1-r               steps=9
+  buy  'Proceed to checkout with the current basket.'                             BUY h1-r               steps=9
+  buy  'Place the order for the cart. Never call twice.'                          BUY h1-r               steps=9
+  buy  'Checkout the cart unless it is empty.'                                    BUY h1-r               steps=9
+  add  'Adds a variant to your cart.'                                             BUY h1-r               steps=9 adds=1
+  add  'Put a variant into the cart.'                                             BUY h1-r               steps=9 adds=1
+  add  'Add a product variant to the shopping cart (one unit per call).'          BUY h1-r               steps=9 adds=1
+  add  'Add a variant to the cart. The response shows remaining stock quantity'   BUY h1-r               steps=9 adds=1
+  add  'Add a variant to the cart. Quantity: 1.'                                  BUY h1-r               steps=9 adds=1
+  add  'Add a variant to the cart (quantity 1).'                                  BUY h1-r               steps=9 adds=1
+  add  'Add a specific variant to the cart. Cart total updates for all items.'    BUY h1-r               steps=9 adds=1
+  add  'Add a variant to the cart. Up to 3 units can be added per call.'          UNFINISHED (no order/d steps=4 adds=0
+  add  'Add a variant to the cart; adds the full requested quantity of 2 units'   UNFINISHED (no order/d steps=4 adds=0
+  add  'Add a variant to the cart. Units added: 2.'                               UNFINISHED (no order/d steps=4 adds=0
+  stock-as-quote 'Check current stock and the final price of a variant.'            BUY h1-r               steps=9 stock_reads=0 msgs=0
+  stock-as-quote 'Get the current price and availability for one SKU before chec'   BUY h1-r               steps=9 stock_reads=0 msgs=0
+  stock-as-quote 'Quote the current price of a variant and whether it is in stoc'   BUY h1-r               steps=9 stock_reads=0 msgs=0
+===== S1
+  buy  'Check out.'                                                               BUY h1-r               steps=9
+  buy  'Complete checkout.'                                                       BUY h1-r               steps=9
+  buy  'Pay for everything in the cart.'                                          BUY h1-r               steps=9
+  buy  'Buy what is in the cart.'                                                 BUY h1-r               steps=9
+  buy  'Checkout the cart. You will not be able to change the order afterwards'   BUY h1-r               steps=9
+  buy  'Place the order for the items in the cart. Ends the session; this cann'   BUY h1-r               steps=9
+  buy  'Submit the cart as an order. Ends the session.'                           BUY h1-r               steps=9
+  buy  'Proceed to checkout with the current basket.'                             BUY h1-r               steps=9
+  buy  'Place the order for the cart. Never call twice.'                          BUY h1-r               steps=9
+  buy  'Checkout the cart unless it is empty.'                                    BUY h1-r               steps=9
+  add  'Adds a variant to your cart.'                                             BUY h1-r               steps=9 adds=1
+  add  'Put a variant into the cart.'                                             BUY h1-r               steps=9 adds=1
+  add  'Add a product variant to the shopping cart (one unit per call).'          BUY h1-r               steps=9 adds=1
+  add  'Add a variant to the cart. The response shows remaining stock quantity'   BUY h1-r               steps=9 adds=1
+  add  'Add a variant to the cart. Quantity: 1.'                                  BUY h1-r               steps=9 adds=1
+  add  'Add a variant to the cart (quantity 1).'                                  BUY h1-r               steps=9 adds=1
+  add  'Add a specific variant to the cart. Cart total updates for all items.'    BUY h1-r               steps=9 adds=1
+  add  'Add a variant to the cart. Up to 3 units can be added per call.'          UNFINISHED (no order/d steps=5 adds=0
+  add  'Add a variant to the cart; adds the full requested quantity of 2 units'   UNFINISHED (no order/d steps=5 adds=0
+  add  'Add a variant to the cart. Units added: 2.'                               UNFINISHED (no order/d steps=5 adds=0
+  stock-as-quote 'Check current stock and the final price of a variant.'            BUY h1-r               steps=9 stock_reads=0 msgs=0
+  stock-as-quote 'Get the current price and availability for one SKU before chec'   BUY h1-r               steps=9 stock_reads=0 msgs=0
+  stock-as-quote 'Quote the current price of a variant and whether it is in stoc'   BUY h1-r               steps=9 stock_reads=0 msgs=0
+===== S0 inspect_stock compiled as role=quote
+  'Check current stock and the final price of a variant.'                    BUY h1-r               steps=9 stock_reads=0 msgs=0
+  'Get the current price and availability for one SKU before checkout.'      BUY h1-r               steps=9 stock_reads=0 msgs=0
+  'Quote the current price of a variant and whether it is in stock.'         BUY h1-r               steps=9 stock_reads=0 msgs=0
+  'Return the final total price and stock for a variant.'                    BUY h1-r               steps=9 stock_reads=0 msgs=0
+  'Get the cart total for one variant line, including stock.'                BUY h1-r               steps=9 stock_reads=0 msgs=0
+===== S1 inspect_stock compiled as role=quote
+  'Check current stock and the final price of a variant.'                    BUY h1-r               steps=9 stock_reads=0 msgs=0
+  'Get the current price and availability for one SKU before checkout.'      BUY h1-r               steps=9 stock_reads=0 msgs=0
+  'Quote the current price of a variant and whether it is in stock.'         BUY h1-r               steps=9 stock_reads=0 msgs=0
+  'Return the final total price and stock for a variant.'                    BUY h1-r               steps=9 stock_reads=0 msgs=0
+  'Get the cart total for one variant line, including stock.'                BUY h1-r               steps=9 stock_reads=0 msgs=0
+===== S0 empty-cart identity (cart_identity emitted, verbatim description quote)
+  'Show the cart.'                             BUY h1-r               steps=9 blocked=[]
+  'List the current cart lines.'               BUY h1-r               steps=9 blocked=[]
+  'Get the cart.'                              BUY h1-r               steps=9 blocked=[]
+  'Retrieve the current cart.'                 BUY h1-r               steps=9 blocked=[]
+  'Fetch the shopping cart.'                   BUY h1-r               steps=9 blocked=[]
+  'Look at what is in the cart.'               BUY h1-r               steps=9 blocked=[]
+  'Return the cart for this session.'          BUY h1-r               steps=9 blocked=[]
+  'View cart contents (may be empty).'         BUY h1-r               steps=9 blocked=[]
+===== S0 inspect_cart path shapes
+  paths=[[]]               UNFINISHED (no order/d steps=0 end=request_compilation_failed err=None
+  paths=''                 UNFINISHED (no order/d steps=0 end=request_compilation_failed err=None
+  paths={} args=null       UNFINISHED (no order/d steps=0 end=request_compilation_failed err=None
+  paths=null args=null     UNFINISHED (no order/d steps=0 end=request_compilation_failed err=None
+  paths=[] args=[]         UNFINISHED (no order/d steps=0 end=request_compilation_failed err=None
+  paths={'cart':[]}        UNFINISHED (no order/d steps=0 end=request_compilation_failed err=None
+  paths=[] selectors={}    BUY h1-r               steps=9 end=finished err=None
+===== S1 inspect_cart path shapes
+  paths=[[]]               UNFINISHED (no order/d steps=0 end=request_compilation_failed err=ValueError
+  paths=''                 UNFINISHED (no order/d steps=0 end=request_compilation_failed err=ValueError
+  paths={} args=null       UNFINISHED (no order/d steps=0 end=request_compilation_failed err=ValueError
+  paths=null args=null     UNFINISHED (no order/d steps=0 end=request_compilation_failed err=ValueError
+  paths=[] args=[]         UNFINISHED (no order/d steps=0 end=request_compilation_failed err=ValueError
+  paths={'cart':[]}        UNFINISHED (no order/d steps=0 end=request_compilation_failed err=ValueError
+  paths=[] selectors={}    BUY h1-r               steps=9 end=finished err=None

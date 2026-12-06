@@ -1,0 +1,36 @@
+##### x0 v18
+  C9  "...before changing the model."                  normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  C10 "stock requirements" (plural)                    normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  C11 "try other colors of the same model"             normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  C12 "; then try another..."                          normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  C13 "; please try another..."                        normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  C14 "another color from the same model"              normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  C15 "keep ... as they are;"                          normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  C16 "stick to the budget and stock requirement;"     normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  C17 "go with another color..."                       normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  C18 comma instead of semicolon                       normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  C19 "...before considering other models."            normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  C20 "budget and the stock requirement" (control-ish) normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  C21 "...before you change models."                   normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  C22 "same BL22B model" (r13 X1 probe form)           normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  A  "If that exact color/model is out of stock"       normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  A  "If that exact color/model is sold out"           normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  A  "If that particular color/model disappears"       normal: BUY h1-r@459/7 | stockout: UNFINISHED/10
+  A  "If that color/model disappears"                  normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  A  "If it goes out of stock"                         normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  A  "If it is gone"                                   normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  A  "Should it disappear"                             normal: BUY h1-r@459/7 | stockout: UNFINISHED/10
+  A  "If the red one disappears"                       normal: BUY h1-r@459/7 | stockout: UNFINISHED/10
+  A  "If that exact color/model can no longer be bought" normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  A  "When that exact color/model becomes unavailable" normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  B  "If possible, I would like fast shipping."        normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  B  "When you are done, just place the order."        normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  B  "Otherwise I am flexible."                        normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  B  "Should you have questions, message me."          normal: UNFINISHED/0 | stockout: UNFINISHED/0
+  B  "Thanks, I appreciate it."                        normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+TOTAL x0 v18 ante   normal   correct 7/10
+TOTAL x0 v18 ante   stockout correct 4/10
+TOTAL x0 v18 cons   normal   correct 1/14
+TOTAL x0 v18 cons   stockout correct 1/14
+TOTAL x0 v18 follow normal   correct 2/5
+TOTAL x0 v18 follow stockout correct 2/5

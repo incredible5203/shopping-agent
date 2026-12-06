@@ -1,0 +1,53 @@
+===== checkout n=16
+       S0old        S0     S1old        S1
+          -8        B9        -8        B9   Buy the cart.
+          -8        B9        -8        B9   Purchase the basket contents.
+          -8        -8        -8        -8   Check out now.
+          -8        -8        -8        -8   Proceed to checkout with the items in the cart.
+          -8        B9        -8        B9   Complete checkout for your basket.
+          -8        B9        -8        B9   Order all items currently in the basket.
+          B9        B9        B9        B9   Place the order for the cart.
+          -8        -8        -8        -8   Submit the cart for purchase.
+          -8        -8        -8        -8   Checks out the cart.
+          -8        B9        -8        B9   Pay for your cart.
+          B9        B9        B9        B9   Purchase what is in the cart. Ends the session.
+          -8        B9        -8        B9   Finalize the purchase of everything in the cart.
+          B9        B9        B9        B9   Check out.
+          -8        -8        -8        -8   Buy all items in the cart in one order.
+          B9        B9        B9        B9   Complete the order using the cart contents.
+          -8        -8        -8        -8   Check out the whole cart.
+===== empty-cart n=12
+       S0old        S0     S1old        S1
+          B9        B9        B9        B9   List the cart.
+          -6        -6        -6        -6   Fetch the current basket.
+          B9        B9        B9        B9   Look at the cart.
+          B9        B9        B9        B9   Show the cart (can be empty).
+          -6        -6        -6        -6   Retrieve your basket.
+          -6        -6        -6        -6   Get the current basket contents.
+          B9        B9        B9        B9   Show me the cart.
+          B9        B9        B9        B9   Inspect cart contents.
+          -6        -6        -6        -6   Peek at the cart.
+          -6        -6        -6        -6   Review the cart.
+          -6        -6        -6        -6   Returns the cart.
+          -6        -6        -6        -6   View the basket; it may be empty.
+===== add n=15
+       S0old        S0     S1old        S1
+          B9        B9        B9        B9   Adds a variant to the cart.
+          B9        B9        B9        B9   Put a variant in the cart.
+          -4        -4        -5        -5   Add the chosen variant to your cart.
+          -4        -4        -5        -5   Add this variant to the cart.
+          B9        B9        B9        B9   Insert a variant into the cart.
+          B9        B9        B9        B9   Add a product variant to the basket.
+          -4        -4        -5        -5   Add an SKU to the cart.
+          B9        B9        B9        B9   Add the variant to the cart.
+          B9        B9        B9        B9   Add one item to the cart.
+          -4        -4        -5        -5   Place a variant in the cart.
+          B9        B9        B9        B9   Add a variant to the cart. Added items show in the cart response.
+          -4        B9        -5        B9   Add a variant to the cart. Items added can be removed later.
+          B9        B9        B9        B9   Add a variant to the cart. The added variant appears with its price.
+          B9        B9        B9        B9   Add a variant to the cart. Adding is free.
+          B9        B9        B9        B9   Add a specific variant to the cart. Returns the cart.
+===== summary: BUY red counts (denominator = group size)
+  checkout   n=16 S0old=4  S0=10  S1old=4  S1=10
+  empty-cart n=12 S0old=5  S0=5  S1old=5  S1=5
+  add        n=15 S0old=10  S0=11  S1old=10  S1=11

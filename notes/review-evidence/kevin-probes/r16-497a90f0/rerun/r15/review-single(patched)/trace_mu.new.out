@@ -1,0 +1,16 @@
+S0 'Add a variant to the cart (2 units).'
+  calls: [('search', None), ('view', None), ('view', None), ('view', None)]
+  order: None
+  obs after add: []
+S0 'Add a variant to the cart. Adds the variant in pairs.'
+  calls: [('search', None), ('view', None), ('view', None), ('view', None)]
+  order: None
+  obs after add: []
+S1 'Add a variant to the cart (2 units).'
+  calls: [('search', None), ('view', None), ('view', None), ('view', None), ('inspect_cart', None)]
+  order: None
+  obs after add: []
+S1 'Add a variant to the cart. Adds the variant in pairs.'
+  calls: [('search', None), ('view', None), ('view', None), ('view', None), ('inspect_cart', None)]
+  order: None
+  obs after add: []

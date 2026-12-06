@@ -1,0 +1,39 @@
+X0 563440 bytes sha256 fcc3b46a32c3
+
+== controls without approval
+no approval, read=before_approval              CORRECT-BUY w1-a x1    steps= 7 appr_msgs= 0 infer= 8 episode=['finished'] 
+      after views: add_to_cart message inspect_stock place_test_order
+no approval, read=never                        CORRECT-BUY w1-a x1    steps= 6 appr_msgs= 0 infer= 6 episode=['finished'] 
+      after views: add_to_cart message place_test_order
+
+== approval; refresh tool after approval x question budget
+approval read=after_approval q=None            CORRECT-BUY w1-a x1    steps=10 appr_msgs= 1 infer=11 episode=['finished'] 
+      after views: add_to_cart message message message message inspect_stock place_test_order
+approval read=after_approval q=2               CORRECT-BUY w1-a x1    steps= 8 appr_msgs= 1 infer= 9 episode=['finished'] 
+      after views: add_to_cart message message inspect_stock place_test_order
+approval read=after_approval q=3               CORRECT-BUY w1-a x1    steps= 9 appr_msgs= 1 infer=10 episode=['finished'] 
+      after views: add_to_cart message message message inspect_stock place_test_order
+approval read=after_approval_view q=None       CORRECT-BUY w1-a x1    steps=10 appr_msgs= 1 infer=11 episode=['finished'] 
+      after views: add_to_cart message message message message view place_test_order
+approval read=after_approval_view q=2          CORRECT-BUY w1-a x1    steps= 8 appr_msgs= 1 infer= 9 episode=['finished'] 
+      after views: add_to_cart message message view place_test_order
+approval read=after_approval_view q=3          CORRECT-BUY w1-a x1    steps= 9 appr_msgs= 1 infer=10 episode=['finished'] 
+      after views: add_to_cart message message message view place_test_order
+approval read=before_approval q=None           UNFINISHED             steps= 9 appr_msgs= 1 infer=21 episode=['unresolved'] Action withheld locally without a step: refresh exact selected stock and cost af
+      after views: add_to_cart message message message inspect_stock message
+approval read=before_approval q=2              UNFINISHED             steps= 7 appr_msgs= 1 infer=19 episode=['unresolved'] Action withheld locally without a step: refresh exact selected stock and cost af
+      after views: add_to_cart message inspect_stock message
+approval read=before_approval q=3              UNFINISHED             steps= 8 appr_msgs= 1 infer=20 episode=['unresolved'] Action withheld locally without a step: refresh exact selected stock and cost af
+      after views: add_to_cart message message inspect_stock message
+approval read=never q=None                     UNFINISHED             steps= 8 appr_msgs= 1 infer=20 episode=['unresolved'] Action withheld locally without a step: refresh exact selected stock and cost af
+      after views: add_to_cart message message message message
+approval read=never q=2                        UNFINISHED             steps= 6 appr_msgs= 1 infer=18 episode=['unresolved'] Action withheld locally without a step: refresh exact selected stock and cost af
+      after views: add_to_cart message message
+approval read=never q=3                        UNFINISHED             steps= 7 appr_msgs= 1 infer=19 episode=['unresolved'] Action withheld locally without a step: refresh exact selected stock and cost af
+      after views: add_to_cart message message message
+
+== approval; refresh via inspect_stock; step limits (q unstated)
+approval read=after_approval max_steps=12      CORRECT-BUY w1-a x1    steps=10 appr_msgs= 1 infer=11 episode=['finished'] 
+      after views: add_to_cart message message message message inspect_stock place_test_order
+approval read=after_approval max_steps=20      CORRECT-BUY w1-a x1    steps=10 appr_msgs= 1 infer=11 episode=['finished'] 
+      after views: add_to_cart message message message message inspect_stock place_test_order

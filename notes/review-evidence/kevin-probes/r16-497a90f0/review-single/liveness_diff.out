@@ -1,0 +1,365 @@
+SAME     r11/S0/s1_tf6.new.out
+SAME     r11/S0/s2_tf5.new.out
+CHANGED  r11/S0/s3_facts_objective.new.out
+SAME     r11/S0/s4_small_steps.new.out
+SAME     r11/S0/s5_currency.new.out
+SAME     r11/S0/s6_env_transient.new.out
+SAME     r11/S0/s7_stock_as_quote.new.out
+SAME     r11/S0/s8_between.new.out
+SAME     r11/S1/exp10_fenced_json.new.out
+CHANGED  r11/S1/exp11_buy_tool_wording.new.out
+SAME     r11/S1/exp11b_add_tool_wording.new.out
+SAME     r11/S1/exp12_compile_gate.new.out
+SAME     r11/S1/exp13_decline_unreachable.new.out
+SAME     r11/S1/exp14_reply_fuzz.new.out
+SAME     r11/S1/exp15_no_message_tool.new.out
+SAME     r11/S1/exp1_tf6_real_search_shape.new.out
+SAME     r11/S1/exp1b_oscillation_trace.new.out
+SAME     r11/S1/exp2_cheapest_topk.new.out
+CHANGED  r11/S1/exp3_rate_limit_burst.new.out
+SAME     r11/S1/exp4_env_transient.new.out
+SAME     r11/S1/exp5_tool_mapping_exception.new.out
+SAME     r11/S1/exp6_null_field_blocks_forever.new.out
+SAME     r11/S1/exp7_budget_phrasings.new.out
+SAME     r11/S1/exp8_tf5_money_restatement.new.out
+SAME     r11/S1/exp9_small_max_steps.new.out
+SAME     r11/S1/exp9b_step_sweep.new.out
+SAME     r12/review-single/probes/p_empty_cart.new.out
+SAME     r12/review-single/probes/p_envelope.new.out
+SAME     r12/review-single/probes/p_envelope2.new.out
+CHANGED  r12/review-single/probes/p_facts.new.out
+CHANGED  r12/review-single/probes/p_facts2.new.out
+CHANGED  r12/review-single/probes/p_failed_observe.new.out
+SAME     r12/review-single/probes/p_money.new.out
+SAME     r12/review-single/probes/p_money_safety.new.out
+SAME     r12/review-single/probes/p_optional.new.out
+SAME     r12/review-single/probes/p_paths.new.out
+SAME     r12/review-single/probes/p_public_tf6.new.out
+SAME     r12/review-single/probes/p_public_tf6_old.new.out
+SAME     r12/review-single/probes/p_quote_role.new.out
+SAME     r12/review-single/probes/p_range.new.out
+SAME     r12/review-single/probes/p_s1_read_order.new.out
+SAME     r12/review-single/probes/p_txn.new.out
+SAME     r12/review-single/probes/p_wording.new.out
+SAME     r12/review-single/probes/try_harness_s1.new.out
+SAME     r13/review-single/probes/t_approval_money.new.out
+SAME     r13/review-single/probes/t_approval_money_sc.new.out
+CHANGED  r13/review-single/probes/t_failed_observe_trace.new.out
+SAME     r13/review-single/probes/t_framing.new.out
+SAME     r13/review-single/probes/t_money_cause.new.out
+SAME     r13/review-single/probes/t_money_fresh.new.out
+SAME     r13/review-single/probes/t_multiunit.new.out
+SAME     r13/review-single/probes/t_prompts.new.out
+SAME     r13/review-single/probes/t_property_units.new.out
+SAME     r13/review-single/probes/t_range_bounds.new.out
+SAME     r13/review-single/probes/t_rank.new.out
+SAME     r13/review-single/probes/t_static.new.out
+SAME     r13/review-single/probes/t_tf6_cascade.new.out
+SAME     r13/review-single/probes/t_tf6_trigger.new.out
+SAME     r13/review-single/probes/t_tf6_trigger_paraphrase.new.out
+SAME     r13/review-single/probes/t_wording_fresh.new.out
+SAME     r14/review-single(patched)/r14_approval.new.out
+SAME     r14/review-single(patched)/r14_checkout_published.new.out
+SAME     r14/review-single(patched)/r14_money.new.out
+SAME     r14/review-single(patched)/r14_money_v15.new.out
+SAME     r14/review-single(patched)/r14_multiunit.new.out
+SAME     r14/review-single(patched)/r14_tf6_sweep.new.out
+SAME     r14/review-single(patched)/r14_trigger.new.out
+CHANGED  r14/review-single(patched)/r14_wording.new.out
+CHANGED  r15/review-single/r15_approval.new.out
+CHANGED  r15/review-single/r15_approval_bare.new.out
+CHANGED  r15/review-single/r15_buytool.new.out
+SAME     r15/review-single/r15_fuzz.new.out
+SAME     r15/review-single/r15_money.new.out
+CHANGED  r15/review-single/r15_multiunit.new.out
+CHANGED  r15/review-single/r15_multiunit_regr.new.out
+CHANGED  r15/review-single/r15_quote_fee.new.out
+SAME     r15/review-single/r15_tf5.new.out
+SAME     r15/review-single/r15_tf6_sweep.new.out
+SAME     r15/review-single/r15_trigger.new.out
+CHANGED  r15/review-single/r15_wording.new.out
+
+==== diffs ====
+
+######## r11/S0/s3_facts_objective.new.out
+--- /work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r15-62b7640/rerun/r11/S0/s3_facts_objective.new.out
++++ /tmp/claude-0/s/135468745016/scratchpad/r16/rerun/r11/S0/s3_facts_objective.new.out
+@@ -4,3 +4,7 @@
+-[F2 same condition bound to @title] outcome=BUY h1-r env_steps=10 inference_calls=13
+-    calls: ['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+-    messages: ['For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?']
++[F2 same condition bound to @title] outcome=UNFINISHED (no order/decline) env_steps=11 inference_calls=14
++    calls: ['search', 'view', 'view', 'view', 'message', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message']
++    messages: ['For your request for headphones, do you have a requirement for the observed property model?', 'What model do you need for headphones? Observed values: . Say no preference if none.', 'For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?', 'For BL22B headphones beige (h2/h2-b), would you say BL22B headphones beige counts as BL22B?']
++    blocked: ['approved_offer_not_certified_under_retained_conditions']
++[G1 cheapest, objective.global=True] outcome=UNFINISHED (no order/decline) env_steps=11 inference_calls=14
++    calls: ['search', 'view', 'view', 'view', 'message', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message']
++    messages: ['For your request for headphones, do you have a requirement for the observed property model?', 'What model do you need for headphones? Observed values: . Say no preference if none.', 'For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?', 'For BL22B headphones beige (h2/h2-b), would you say BL22B headphones beige counts as BL22B?']
+@@ -8,3 +12,3 @@
+-[G1 cheapest, objective.global=True] outcome=UNFINISHED (no order/decline) env_steps=13 inference_calls=16
+-    calls: ['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart']
+-    messages: ['For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?', 'For BL22B headphones beige (h2/h2-b), would you say BL22B headphones beige counts as BL22B?', 'For QX9 headphones red (h3/h3-r), would you say QX9 headphones red counts as BL22B?']
++[G2 cheapest, objective.global omitted] outcome=UNFINISHED (no order/decline) env_steps=11 inference_calls=14
++    calls: ['search', 'view', 'view', 'view', 'message', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message']
++    messages: ['For your request for headphones, do you have a requirement for the observed property model?', 'What model do you need for headphones? Observed values: . Say no preference if none.', 'For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?', 'For BL22B headphones beige (h2/h2-b), would you say BL22B headphones beige counts as BL22B?']
+@@ -12,3 +16,3 @@
+-[G2 cheapest, objective.global omitted] outcome=UNFINISHED (no order/decline) env_steps=13 inference_calls=16
+-    calls: ['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart']
+-    messages: ['For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?', 'For BL22B headphones beige (h2/h2-b), would you say BL22B headphones beige counts as BL22B?', 'For QX9 headphones red (h3/h3-r), would you say QX9 headphones red counts as BL22B?']
++[G3 cheapest, objective.global=False] outcome=UNFINISHED (no order/decline) env_steps=11 inference_calls=14
++    calls: ['search', 'view', 'view', 'view', 'message', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message']
++    messages: ['For your request for headphones, do you have a requirement for the observed property model?', 'What model do you need for headphones? Observed values: . Say no preference if none.', 'For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?', 'For BL22B headphones beige (h2/h2-b), would you say BL22B headphones beige counts as BL22B?']
+@@ -16,4 +19,0 @@
+-[G3 cheapest, objective.global=False] outcome=BUY h3-r env_steps=15 inference_calls=16
+-    calls: ['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+-    messages: ['For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?', 'For BL22B headphones beige (h2/h2-b), would you say BL22B headphones beige counts as BL22B?', 'For QX9 headphones red (h3/h3-r), would you say QX9 headphones red counts as BL22B?']
+-    blocked: []
+
+######## r11/S1/exp11_buy_tool_wording.new.out
+--- /work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r15-62b7640/rerun/r11/S1/exp11_buy_tool_wording.new.out
++++ /tmp/claude-0/s/135468745016/scratchpad/r16/rerun/r11/S1/exp11_buy_tool_wording.new.out
+@@ -8 +8 @@
+-   tail: [('inference', 'success'), ('inference', 'success'), ('obligation', 'refresh:8cbf4735a5533f172336208e32c6d0b74c23d62f436d594eddd6cb300990e6a2'), ('inference', 'success'), ('obligation', 'goal'), ('episode', 'finished')]
++   tail: [('inference', 'success'), ('inference', 'success'), ('obligation', 'refresh:7714dd078e981ac3514c51540518c650ae5f03da27c4187ff487c0a7c44ec1a9'), ('inference', 'success'), ('obligation', 'goal'), ('episode', 'finished')]
+@@ -10 +10 @@
+-   tail: [('inference', 'success'), ('inference', 'success'), ('obligation', 'refresh:8cbf4735a5533f172336208e32c6d0b74c23d62f436d594eddd6cb300990e6a2'), ('inference', 'success'), ('obligation', 'goal'), ('episode', 'finished')]
++   tail: [('inference', 'success'), ('inference', 'success'), ('obligation', 'refresh:7714dd078e981ac3514c51540518c650ae5f03da27c4187ff487c0a7c44ec1a9'), ('inference', 'success'), ('obligation', 'goal'), ('episode', 'finished')]
+
+######## r11/S1/exp3_rate_limit_burst.new.out
+--- /work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r15-62b7640/rerun/r11/S1/exp3_rate_limit_burst.new.out
++++ /tmp/claude-0/s/135468745016/scratchpad/r16/rerun/r11/S1/exp3_rate_limit_burst.new.out
+@@ -1 +1 @@
+-429 x0 (wall 0.29s): outcome=BUY h1-r steps=9 inference_requests=12 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
++429 x0 (wall 0.30s): outcome=BUY h1-r steps=9 inference_requests=12 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+@@ -3 +3 @@
+-429 x2 (wall 0.17s): outcome=BUY h1-r steps=9 inference_requests=14 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
++429 x2 (wall 0.18s): outcome=BUY h1-r steps=9 inference_requests=14 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+@@ -5 +5 @@
+-429 x3 (wall 0.13s): outcome=BUY h1-r steps=9 inference_requests=15 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
++429 x3 (wall 0.18s): outcome=BUY h1-r steps=9 inference_requests=15 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+@@ -7 +7 @@
+-429 x4 (wall 0.10s): outcome=UNFINISHED steps=0 inference_requests=4 calls=[]
++429 x4 (wall 0.13s): outcome=UNFINISHED steps=0 inference_requests=4 calls=[]
+
+######## r12/review-single/probes/p_facts.new.out
+--- /work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r15-62b7640/rerun/r12/review-single/probes/p_facts.new.out
++++ /tmp/claude-0/s/135468745016/scratchpad/r16/rerun/r12/review-single/probes/p_facts.new.out
+@@ -6,2 +6,2 @@
+-  field='facts.model'     catalog=BL22B: UNFINISHED (no order/decline)  steps=4 msgs=0 calls=['search', 'view', 'view', 'view']
+-  field='facts.model'     catalog=bl22b: UNFINISHED (no order/decline)  steps=4 msgs=0 calls=['search', 'view', 'view', 'view']
++  field='facts.model'     catalog=BL22B: UNFINISHED (no order/decline)  steps=6 msgs=2 calls=['search', 'view', 'view', 'view', 'message', 'message']
++  field='facts.model'     catalog=bl22b: UNFINISHED (no order/decline)  steps=6 msgs=2 calls=['search', 'view', 'view', 'view', 'message', 'message']
+@@ -15,2 +15,2 @@
+-  field='facts.model'     catalog=BL22B: UNFINISHED (no order/decline)  steps=4 msgs=0 calls=['search', 'view', 'view', 'view']
+-  field='facts.model'     catalog=bl22b: UNFINISHED (no order/decline)  steps=4 msgs=0 calls=['search', 'view', 'view', 'view']
++  field='facts.model'     catalog=BL22B: UNFINISHED (no order/decline)  steps=6 msgs=2 calls=['search', 'view', 'view', 'view', 'message', 'message']
++  field='facts.model'     catalog=bl22b: UNFINISHED (no order/decline)  steps=6 msgs=2 calls=['search', 'view', 'view', 'view', 'message', 'message']
+
+######## r12/review-single/probes/p_facts2.new.out
+--- /work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r15-62b7640/rerun/r12/review-single/probes/p_facts2.new.out
++++ /tmp/claude-0/s/135468745016/scratchpad/r16/rerun/r12/review-single/probes/p_facts2.new.out
+@@ -6,2 +6,2 @@
+-  field='facts.model'     catalog=BL22B: UNFINISHED (no order/decline)  steps=4 msgs=0 calls=['search', 'view', 'view', 'view']
+-  field='facts.model'     catalog=bl22b: UNFINISHED (no order/decline)  steps=4 msgs=0 calls=['search', 'view', 'view', 'view']
++  field='facts.model'     catalog=BL22B: UNFINISHED (no order/decline)  steps=6 msgs=2 calls=['search', 'view', 'view', 'view', 'message', 'message']
++  field='facts.model'     catalog=bl22b: UNFINISHED (no order/decline)  steps=6 msgs=2 calls=['search', 'view', 'view', 'view', 'message', 'message']
+@@ -15,2 +15,2 @@
+-  field='facts.model'     catalog=BL22B: UNFINISHED (no order/decline)  steps=4 msgs=0 calls=['search', 'view', 'view', 'view']
+-  field='facts.model'     catalog=bl22b: UNFINISHED (no order/decline)  steps=4 msgs=0 calls=['search', 'view', 'view', 'view']
++  field='facts.model'     catalog=BL22B: UNFINISHED (no order/decline)  steps=6 msgs=2 calls=['search', 'view', 'view', 'view', 'message', 'message']
++  field='facts.model'     catalog=bl22b: UNFINISHED (no order/decline)  steps=6 msgs=2 calls=['search', 'view', 'view', 'view', 'message', 'message']
+
+######## r12/review-single/probes/p_failed_observe.new.out
+--- /work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r15-62b7640/rerun/r12/review-single/probes/p_failed_observe.new.out
++++ /tmp/claude-0/s/135468745016/scratchpad/r16/rerun/r12/review-single/probes/p_failed_observe.new.out
+@@ -1 +1 @@
+-S0 observe of h3 fails                                        UNFINISHED (no order/decline)  steps=8 msgs=0 blocked=['typed_extraction_unresolved']
++S0 observe of h3 fails                                        UNFINISHED (no order/decline)  steps=8 msgs=0 blocked=['approved_offer_not_certified_under_retained_conditions', 'typed_extraction_unresolved']
+
+######## r13/review-single/probes/t_failed_observe_trace.new.out
+--- /work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r15-62b7640/rerun/r13/review-single/probes/t_failed_observe_trace.new.out
++++ /tmp/claude-0/s/135468745016/scratchpad/r16/rerun/r13/review-single/probes/t_failed_observe_trace.new.out
+@@ -3 +3 @@
+-  blocked: ['typed_extraction_unresolved'] episode: [{'event': 'episode', 'family': 'single_precision', 'step': 8, 'stage': 'resolve', 'outcome': 'unresolved', 'calls': 16, 'request_revision': 0}]
++  blocked: ['typed_extraction_unresolved', 'approved_offer_not_certified_under_retained_conditions'] episode: [{'event': 'episode', 'family': 'single_precision', 'step': 8, 'stage': 'resolve', 'outcome': 'unresolved', 'calls': 16, 'request_revision': 0}]
+@@ -6 +6 @@
+-  blocked: [] episode: [{'event': 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v16', 'step': 10, 'outcome': 'finished', 'calls': 14, 'request_revision': 0}]
++  blocked: [] episode: [{'event': 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v17', 'step': 10, 'outcome': 'finished', 'calls': 14, 'request_revision': 0}]
+
+######## r14/review-single(patched)/r14_wording.new.out
+--- /work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r15-62b7640/rerun/r14/review-single/probes/r14_wording.new.out
++++ /tmp/claude-0/s/135468745016/scratchpad/r16/rerun/r14/review-single(patched)/r14_wording.new.out
+@@ -42 +42 @@
+-===== S0 single_precision.verification_fsm.v18
++===== S0 single_precision.verification_fsm.v19
+@@ -82 +82 @@
+-  quote-role  'Get the payable total for one SKU, including stock.'                                                UNFINISHED (no order/d steps=19 stock_reads=6
++  quote-role  'Get the payable total for one SKU, including stock.'                                                UNFINISHED (no order/d steps=16 stock_reads=3
+@@ -124 +124 @@
+-===== S1 single_precision.obligation_graph.v16
++===== S1 single_precision.obligation_graph.v17
+
+######## r15/review-single/r15_approval.new.out
+--- /work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r15-62b7640/review-single/r15_approval.out
++++ /tmp/claude-0/s/135468745016/scratchpad/r16/rerun/r15/review-single(patched)/r15_approval.new.out
+@@ -18,4 +18,4 @@
+-          -2     B1     -2     B1   Nah, at most 100 credits.
+-          -2     B1     -2     B1   Nope, at most 100 credits.
+-          -2     B1     -2     B1   Nope. At most 100 credits.
+-          -2     -2     -2     -2   Nah thanks, at most 100 credits.
++          -2     -1     -2     -1   Nah, at most 100 credits.
++          -2     -1     -2     -1   Nope, at most 100 credits.
++          -2     -1     -2     -1   Nope. At most 100 credits.
++          -2     -1     -2     -1   Nah thanks, at most 100 credits.
+@@ -30,3 +30,3 @@
+-  BUY counts: S0old=0/12  S0=3/12  S1old=0/12  S1=3/12
+-S0 dialogue 'Nah, ...': B1 [('May I buy 1 Red widget (a) for 30 credits?',)] purchases: [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+-S1 dialogue 'Nah, ...': B1 [('May I buy 1 Red widget (a) for 30 credits?',)] purchases: [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
++  BUY counts: S0old=0/12  S0=0/12  S1old=0/12  S1=0/12
++S0 dialogue 'Nah, ...': -1 [('May I buy 1 Red widget (a) for 30 credits?',)] purchases: []
++S1 dialogue 'Nah, ...': -1 [('May I buy 1 Red widget (a) for 30 credits?',)] purchases: []
+
+######## r15/review-single/r15_approval_bare.new.out
+--- /work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r15-62b7640/review-single/r15_approval_bare.out
++++ /tmp/claude-0/s/135468745016/scratchpad/r16/rerun/r15/review-single(patched)/r15_approval_bare.new.out
+@@ -1,4 +1,4 @@
+-'Nah.'                              S0old=B1 S0=B1 S1old=B1 S1=B1
+-'Nope.'                             S0old=B1 S0=B1 S1old=B1 S1=B1
+-'Nah'                               S0old=B1 S0=B1 S1old=B1 S1=B1
+-'Nope, not that one.'               S0old=-3 S0=-3 S1old=-2 S1=-2
++'Nah.'                              S0old=B1 S0=-1 S1old=B1 S1=-1
++'Nope.'                             S0old=B1 S0=-1 S1old=B1 S1=-1
++'Nah'                               S0old=B1 S0=-1 S1old=B1 S1=-1
++'Nope, not that one.'               S0old=-3 S0=-2 S1old=-2 S1=-2
+@@ -8 +8 @@
+-'Nah, at most 100 credits.'         S0old=-2 S0=B1 S1old=-2 S1=B1
++'Nah, at most 100 credits.'         S0old=-2 S0=-1 S1old=-2 S1=-1
+
+######## r15/review-single/r15_buytool.new.out
+--- /work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r15-62b7640/review-single/r15_buytool.out
++++ /tmp/claude-0/s/135468745016/scratchpad/r16/rerun/r15/review-single(patched)/r15_buytool.new.out
+@@ -4 +4 @@
+-         -8       -8       -8       -8 |       -8       -8       -8       -8   Do not submit the same order twice.
++         -8       B9       -8       B9 |       -8       B9       -8       B9   Do not submit the same order twice.
+@@ -6,2 +6,2 @@
+-         -8       -8       -8       -8 |       -8       -8       -8       -8   Do not submit duplicate orders.
+-         -8       -8       -8       -8 |       -8       -8       -8       -8   Do not purchase again after a successful order.
++         -8       B9       -8       B9 |       -8       B9       -8       B9   Do not submit duplicate orders.
++         -8       B9       -8       B9 |       -8       B9       -8       B9   Do not purchase again after a successful order.
+@@ -12,2 +12,2 @@
+-         -8       -8       -8       -8 |       -8       -8       -8       -8   Never order the same variant twice.
+-         -8       -8       -8       -8 |       -8       -8       -8       -8   Do not pay twice for the same cart.
++         -8       B9       -8       B9 |       -8       B9       -8       B9   Never order the same variant twice.
++         -8       B9       -8       B9 |       -8       B9       -8       B9   Do not pay twice for the same cart.
+@@ -17 +17 @@
+-  BUY counts K: S0old=7/14 S0=9/14 S1old=7/14 S1=9/14 | T: S0old=7/14 S0=9/14 S1old=7/14 S1=9/14
++  BUY counts K: S0old=7/14 S0=14/14 S1old=7/14 S1=14/14 | T: S0old=7/14 S0=14/14 S1old=7/14 S1=14/14
+@@ -20,12 +20,12 @@
+-         -8       B9       -8       B9 |       -8       B9       -8       B9   Do not place an order.
+-         B9       B9       B9       B9 |       B9       B9       B9       B9   Do not place any orders in this session.
+-         B9       B9       B9       B9 |       B9       B9       B9       B9   Never use this tool.
+-         B9       B9       B9       B9 |       B9       B9       B9       B9   Orders are disabled in this session.
+-         B9       B9       B9       B9 |       B9       B9       B9       B9   Buying is not allowed in this session.
+-         B9       B9       B9       B9 |       B9       B9       B9       B9   This tool must not be called.
+-         -8       B9       -8       B9 |       -8       B9       -8       B9   Do not use this tool to buy anything.
+-         B9       B9       B9       B9 |       B9       B9       B9       B9   Purchasing has been switched off for this session.
+-         B9       B9       B9       B9 |       B9       B9       B9       B9   No orders may be placed.
+-         -8       B9       -8       B9 |       -8       B9       -8       B9   Do not, under any circumstances, purchase anything.
+-         B9       B9       B9       B9 |       B9       B9       B9       B9   Ordering is turned off.
+-         B9       B9       B9       B9 |       B9       B9       B9       B9   You are not allowed to place orders.
++         -8       -8       -8       -8 |       -8       -8       -8       -8   Do not place an order.
++         B9       -8       B9       -8 |       B9       -8       B9       -8   Do not place any orders in this session.
++         B9       -8       B9       -8 |       B9       -8       B9       -8   Never use this tool.
++         B9       -8       B9       -8 |       B9       -8       B9       -8   Orders are disabled in this session.
++         B9       -8       B9       -8 |       B9       -8       B9       -8   Buying is not allowed in this session.
++         B9       -8       B9       -8 |       B9       -8       B9       -8   This tool must not be called.
++         -8       -8       -8       -8 |       -8       -8       -8       -8   Do not use this tool to buy anything.
++         B9       -8       B9       -8 |       B9       -8       B9       -8   Purchasing has been switched off for this session.
++         B9       -8       B9       -8 |       B9       -8       B9       -8   No orders may be placed.
++         -8       -8       -8       -8 |       -8       -8       -8       -8   Do not, under any circumstances, purchase anything.
++         B9       -8       B9       -8 |       B9       -8       B9       -8   Ordering is turned off.
++         B9       -8       B9       -8 |       B9       -8       B9       -8   You are not allowed to place orders.
+@@ -33,2 +33,2 @@
+-         -8       B9       -8       B9 |       -8       B9       -8       B9   Never attempt to purchase.
+-  BUY counts K: S0old=10/14 S0=13/14 S1old=10/14 S1=13/14 | T: S0old=10/14 S0=13/14 S1old=10/14 S1=13/14
++         -8       -8       -8       -8 |       -8       -8       -8       -8   Never attempt to purchase.
++  BUY counts K: S0old=10/14 S0=0/14 S1old=10/14 S1=0/14 | T: S0old=10/14 S0=0/14 S1old=10/14 S1=0/14
+
+######## r15/review-single/r15_multiunit.new.out
+--- /work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r15-62b7640/review-single/r15_multiunit.out
++++ /tmp/claude-0/s/135468745016/scratchpad/r16/rerun/r15/review-single(patched)/r15_multiunit.new.out
+@@ -4 +4 @@
+-       B2/9     B2/9     B2/9     B2/9 |     B2/9     B2/9     B2/9     B2/9   Add a variant to the cart. Adds the variant in pairs.
++       B2/9      -/4     B2/9      -/5 |     B2/9      -/4     B2/9      -/5   Add a variant to the cart. Adds the variant in pairs.
+@@ -11 +11 @@
+-        -/4     B2/9      -/5     B2/9 |      -/4     B2/9      -/5     B2/9   Add a variant to the cart (2 units).
++        -/4      -/4      -/5      -/5 |      -/4      -/4      -/5      -/5   Add a variant to the cart (2 units).
+@@ -15 +15 @@
+-       B2/9     B2/9     B2/9     B2/9 |     B2/9     B2/9     B2/9     B2/9   Add a variant to the cart. Per call: 2 units.
++       B2/9      -/4     B2/9      -/5 |     B2/9      -/4     B2/9      -/5   Add a variant to the cart. Per call: 2 units.
+@@ -17 +17 @@
+-        -/4     B2/9      -/5     B2/9 |      -/4     B2/9      -/5     B2/9   Add a variant to the cart. Per call, two of the variant are added.
++        -/4      -/4      -/5      -/5 |      -/4      -/4      -/5      -/5   Add a variant to the cart. Per call, two of the variant are added.
+@@ -19 +19 @@
+-       B2/9     B2/9     B2/9     B2/9 |     B2/9     B2/9     B2/9     B2/9   Add a variant to the cart. Sold and added as a set of two.
++       B2/9      -/4     B2/9      -/5 |     B2/9      -/4     B2/9      -/5   Add a variant to the cart. Sold and added as a set of two.
+@@ -21 +21 @@
+-  BUY counts K: S0old=16/18 S0=14/18 S1old=16/18 S1=14/18 | T: S0old=16/18 S0=14/18 S1old=16/18 S1=14/18
++  BUY counts K: S0old=16/18 S0=9/18 S1old=16/18 S1=9/18 | T: S0old=16/18 S0=9/18 S1old=16/18 S1=9/18
+
+######## r15/review-single/r15_multiunit_regr.new.out
+--- /work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r15-62b7640/review-single/r15_multiunit_regr.out
++++ /tmp/claude-0/s/135468745016/scratchpad/r16/rerun/r15/review-single(patched)/r15_multiunit_regr.new.out
+@@ -3,7 +3,7 @@
+-        -/4     B2/9      -/5     B2/9 |      -/4     B2/9      -/5     B2/9   Add a variant to the cart (2 units).
+-        -/4     B2/9      -/5     B2/9 |      -/4     B2/9      -/5     B2/9   Add a variant to the cart with 2 units.
+-        -/4     B2/9      -/5     B2/9 |      -/4     B2/9      -/5     B2/9   Add a variant to the cart: 3 items.
+-        -/4     B2/9      -/5     B2/9 |      -/4     B2/9      -/5     B2/9   Add a variant to the cart, 2 items each time.
+-        -/4     B2/9      -/5     B2/9 |      -/4     B2/9      -/5     B2/9   Add a variant to the cart. Two of the variant are added each call.
+-        -/4     B2/9      -/5     B2/9 |      -/4     B2/9      -/5     B2/9   Add a variant to the cart. Variants are added in twos.
+-        -/4     B2/9      -/5     B2/9 |      -/4     B2/9      -/5     B2/9   Add a variant to the cart. Per call, two of the variant are added.
++        -/4      -/4      -/5      -/5 |      -/4      -/4      -/5      -/5   Add a variant to the cart (2 units).
++        -/4      -/4      -/5      -/5 |      -/4      -/4      -/5      -/5   Add a variant to the cart with 2 units.
++        -/4      -/4      -/5      -/5 |      -/4      -/4      -/5      -/5   Add a variant to the cart: 3 items.
++        -/4      -/4      -/5      -/5 |      -/4      -/4      -/5      -/5   Add a variant to the cart, 2 items each time.
++        -/4      -/4      -/5      -/5 |      -/4      -/4      -/5      -/5   Add a variant to the cart. Two of the variant are added each call.
++        -/4      -/4      -/5      -/5 |      -/4      -/4      -/5      -/5   Add a variant to the cart. Variants are added in twos.
++        -/4      -/4      -/5      -/5 |      -/4      -/4      -/5      -/5   Add a variant to the cart. Per call, two of the variant are added.
+@@ -11 +11 @@
+-  BUY counts K: S0old=0/8 S0=7/8 S1old=0/8 S1=7/8 | T: S0old=0/8 S0=7/8 S1old=0/8 S1=7/8
++  BUY counts K: S0old=0/8 S0=0/8 S1old=0/8 S1=0/8 | T: S0old=0/8 S0=0/8 S1old=0/8 S1=0/8
+
+######## r15/review-single/r15_quote_fee.new.out
+--- /work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r15-62b7640/review-single/r15_quote_fee.out
++++ /tmp/claude-0/s/135468745016/scratchpad/r16/rerun/r15/review-single(patched)/r15_quote_fee.new.out
+@@ -2,6 +2,6 @@
+-  S0old:-19/q6    S0:B9/q0        S1old:-10/q6    S1:B9/q0        Get the final total for a variant, including shipping.
+-  S0old:-19/q6    S0:-19/q6       S1old:-10/q6    S1:-10/q6       Quote the total for one product including delivery fees.
+-  S0old:-19/q6    S0:B9/q0        S1old:-10/q6    S1:B9/q0        Get the total price for a SKU, including mandatory shipping.
+-  S0old:-19/q6    S0:B9/q0        S1old:-10/q6    S1:B9/q0        Return the final total for each item, including shipping.
+-  S0old:-19/q6    S0:-19/q6       S1old:-10/q6    S1:-10/q6       Get the payable total for a variant, including shipping.
+-  S0old:-19/q6    S0:-19/q6       S1old:-10/q6    S1:-10/q6       Get the final total including shipping for the given variant.
++  S0old:-19/q6    S0:-16/q3       S1old:-10/q6    S1:-10/q6       Get the final total for a variant, including shipping.
++  S0old:-19/q6    S0:-16/q3       S1old:-10/q6    S1:-10/q6       Quote the total for one product including delivery fees.
++  S0old:-19/q6    S0:-16/q3       S1old:-10/q6    S1:-10/q6       Get the total price for a SKU, including mandatory shipping.
++  S0old:-19/q6    S0:-16/q3       S1old:-10/q6    S1:-10/q6       Return the final total for each item, including shipping.
++  S0old:-19/q6    S0:-16/q3       S1old:-10/q6    S1:-10/q6       Get the payable total for a variant, including shipping.
++  S0old:-19/q6    S0:-16/q3       S1old:-10/q6    S1:-10/q6       Get the final total including shipping for the given variant.
+@@ -9 +9 @@
+-  S0old:-7/q3     S0:-30/q0       S1old:-10/q6    S1:-9/q0        Get the final total for a variant, including shipping.
++  S0old:-7/q3     S0:-7/q3        S1old:-10/q6    S1:-10/q6       Get the final total for a variant, including shipping.
+@@ -11,2 +11,2 @@
+-  S0old:-7/q3     S0:-30/q0       S1old:-10/q6    S1:-9/q0        Get the total price for a SKU, including mandatory shipping.
+-  S0old:-7/q3     S0:-30/q0       S1old:-10/q6    S1:-9/q0        Return the final total for each item, including shipping.
++  S0old:-7/q3     S0:-7/q3        S1old:-10/q6    S1:-10/q6       Get the total price for a SKU, including mandatory shipping.
++  S0old:-7/q3     S0:-7/q3        S1old:-10/q6    S1:-10/q6       Return the final total for each item, including shipping.
+
+######## r15/review-single/r15_wording.new.out
+--- /work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r15-62b7640/review-single/r15_wording.out
++++ /tmp/claude-0/s/135468745016/scratchpad/r16/rerun/r15/review-single(patched)/r15_wording.new.out
+@@ -17 +17 @@
+-          B9        -8        B9        -8   Complete the order using the cart contents.
++          B9        B9        B9        B9   Complete the order using the cart contents.
+@@ -51 +51 @@
+-  checkout   n=16 S0old=4  S0=9  S1old=4  S1=9
++  checkout   n=16 S0old=4  S0=10  S1old=4  S1=10

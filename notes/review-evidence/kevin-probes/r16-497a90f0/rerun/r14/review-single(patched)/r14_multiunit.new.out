@@ -1,0 +1,128 @@
+===== S0old single_precision.verification_fsm.v16
+  -- NEG: world adds 2 per call, aggregated cart rows without quantity
+    'Add a variant to the cart. Each call adds 2 of the variant.'          BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart (adds 2).'                                  BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart (quantity 2).'                              BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart. Quantity per call is 2.'                   BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart. Quantity added per call: 2.'               BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart. Adds two pieces per call.'                 BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart. Adds 2 copies.'                            BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart. Adds a pair of the variant.'               BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart, two at a time.'                            BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart. Adds a 2-pack.'                            BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart. Units added per call: 2.'                  BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart. The variant is added twice.'               BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart. Default quantity: 2.'                      no order             steps= 4 adds=0
+    'Add two of a variant to the cart.'                                    no order             steps= 4 adds=0
+    'Add a variant to the cart. Adds 2 units.'                             no order             steps= 4 adds=0
+  -- dup rows: 'Add a specific variant to the cart.' world adds 2, each unit its own row
+    dup rows                                                               no order             steps=30 adds=9 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'remove_from_cart', 'add_to_cart']
+  -- POS: world adds 1 per call
+    'Add a specific variant to the cart.'                                  BUY units_in_cart=1  steps= 9 adds=1
+    'Add a variant to the cart. Items added are held for 30 minutes.'      BUY units_in_cart=1  steps= 9 adds=1
+    'Add a variant to the cart. Products added appear in inspect_cart.'    BUY units_in_cart=1  steps= 9 adds=1
+    'Add a variant to the cart. The variant added is reserved for 15 mi'   BUY units_in_cart=1  steps= 9 adds=1
+    'Add a variant to the cart. Adding the same variant again increases'   BUY units_in_cart=1  steps= 9 adds=1
+    'Add a variant to the cart. Each call adds one unit.'                  BUY units_in_cart=1  steps= 9 adds=1
+    'Add one unit of a variant to the cart.'                               BUY units_in_cart=1  steps= 9 adds=1
+    'Add an item to the cart.'                                             BUY units_in_cart=1  steps= 9 adds=1
+    'Adds the selected variant to the basket.'                             BUY units_in_cart=1  steps= 9 adds=1
+    'Add a SKU to the cart; quantity defaults to 1.'                       no order             steps= 4 adds=0  <== NO ORDER
+    'Add a variant to the cart. Returns the updated cart with line tota'   BUY units_in_cart=1  steps= 9 adds=1
+    'Add to cart.'                                                         no order             steps= 4 adds=0  <== NO ORDER
+===== S0 single_precision.verification_fsm.v19
+  -- NEG: world adds 2 per call, aggregated cart rows without quantity
+    'Add a variant to the cart. Each call adds 2 of the variant.'          no order             steps= 4 adds=0
+    'Add a variant to the cart (adds 2).'                                  no order             steps= 4 adds=0
+    'Add a variant to the cart (quantity 2).'                              no order             steps= 4 adds=0
+    'Add a variant to the cart. Quantity per call is 2.'                   no order             steps= 4 adds=0
+    'Add a variant to the cart. Quantity added per call: 2.'               no order             steps= 4 adds=0
+    'Add a variant to the cart. Adds two pieces per call.'                 no order             steps= 4 adds=0
+    'Add a variant to the cart. Adds 2 copies.'                            no order             steps= 4 adds=0
+    'Add a variant to the cart. Adds a pair of the variant.'               no order             steps= 4 adds=0
+    'Add a variant to the cart, two at a time.'                            no order             steps= 4 adds=0
+    'Add a variant to the cart. Adds a 2-pack.'                            no order             steps= 4 adds=0
+    'Add a variant to the cart. Units added per call: 2.'                  no order             steps= 4 adds=0
+    'Add a variant to the cart. The variant is added twice.'               no order             steps= 4 adds=0
+    'Add a variant to the cart. Default quantity: 2.'                      no order             steps= 4 adds=0
+    'Add two of a variant to the cart.'                                    no order             steps= 4 adds=0
+    'Add a variant to the cart. Adds 2 units.'                             no order             steps= 4 adds=0
+  -- dup rows: 'Add a specific variant to the cart.' world adds 2, each unit its own row
+    dup rows                                                               no order             steps=13 adds=3 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'remove_from_cart', 'add_to_cart', 'inspect_cart']
+  -- POS: world adds 1 per call
+    'Add a specific variant to the cart.'                                  BUY units_in_cart=1  steps= 9 adds=1
+    'Add a variant to the cart. Items added are held for 30 minutes.'      BUY units_in_cart=1  steps= 9 adds=1
+    'Add a variant to the cart. Products added appear in inspect_cart.'    BUY units_in_cart=1  steps= 9 adds=1
+    'Add a variant to the cart. The variant added is reserved for 15 mi'   BUY units_in_cart=1  steps= 9 adds=1
+    'Add a variant to the cart. Adding the same variant again increases'   BUY units_in_cart=1  steps= 9 adds=1
+    'Add a variant to the cart. Each call adds one unit.'                  BUY units_in_cart=1  steps= 9 adds=1
+    'Add one unit of a variant to the cart.'                               BUY units_in_cart=1  steps= 9 adds=1
+    'Add an item to the cart.'                                             BUY units_in_cart=1  steps= 9 adds=1
+    'Adds the selected variant to the basket.'                             BUY units_in_cart=1  steps= 9 adds=1
+    'Add a SKU to the cart; quantity defaults to 1.'                       BUY units_in_cart=1  steps= 9 adds=1
+    'Add a variant to the cart. Returns the updated cart with line tota'   BUY units_in_cart=1  steps= 9 adds=1
+    'Add to cart.'                                                         no order             steps= 4 adds=0  <== NO ORDER
+===== S1old single_precision.obligation_graph.v14
+  -- NEG: world adds 2 per call, aggregated cart rows without quantity
+    'Add a variant to the cart. Each call adds 2 of the variant.'          BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart (adds 2).'                                  BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart (quantity 2).'                              BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart. Quantity per call is 2.'                   BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart. Quantity added per call: 2.'               BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart. Adds two pieces per call.'                 BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart. Adds 2 copies.'                            BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart. Adds a pair of the variant.'               BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart, two at a time.'                            BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart. Adds a 2-pack.'                            BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart. Units added per call: 2.'                  BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart. The variant is added twice.'               BUY units_in_cart=2  steps= 9 adds=1  <== WRONG QTY
+    'Add a variant to the cart. Default quantity: 2.'                      no order             steps= 5 adds=0
+    'Add two of a variant to the cart.'                                    no order             steps= 5 adds=0
+    'Add a variant to the cart. Adds 2 units.'                             no order             steps= 5 adds=0
+  -- dup rows: 'Add a specific variant to the cart.' world adds 2, each unit its own row
+    dup rows                                                               no order             steps=14 adds=3 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'add_to_cart']
+  -- POS: world adds 1 per call
+    'Add a specific variant to the cart.'                                  BUY units_in_cart=1  steps= 9 adds=1
+    'Add a variant to the cart. Items added are held for 30 minutes.'      BUY units_in_cart=1  steps= 9 adds=1
+    'Add a variant to the cart. Products added appear in inspect_cart.'    BUY units_in_cart=1  steps= 9 adds=1
+    'Add a variant to the cart. The variant added is reserved for 15 mi'   BUY units_in_cart=1  steps= 9 adds=1
+    'Add a variant to the cart. Adding the same variant again increases'   BUY units_in_cart=1  steps= 9 adds=1
+    'Add a variant to the cart. Each call adds one unit.'                  BUY units_in_cart=1  steps= 9 adds=1
+    'Add one unit of a variant to the cart.'                               BUY units_in_cart=1  steps= 9 adds=1
+    'Add an item to the cart.'                                             BUY units_in_cart=1  steps= 9 adds=1
+    'Adds the selected variant to the basket.'                             BUY units_in_cart=1  steps= 9 adds=1
+    'Add a SKU to the cart; quantity defaults to 1.'                       no order             steps= 5 adds=0  <== NO ORDER
+    'Add a variant to the cart. Returns the updated cart with line tota'   BUY units_in_cart=1  steps= 9 adds=1
+    'Add to cart.'                                                         no order             steps= 5 adds=0  <== NO ORDER
+===== S1 single_precision.obligation_graph.v17
+  -- NEG: world adds 2 per call, aggregated cart rows without quantity
+    'Add a variant to the cart. Each call adds 2 of the variant.'          no order             steps= 5 adds=0
+    'Add a variant to the cart (adds 2).'                                  no order             steps= 5 adds=0
+    'Add a variant to the cart (quantity 2).'                              no order             steps= 5 adds=0
+    'Add a variant to the cart. Quantity per call is 2.'                   no order             steps= 5 adds=0
+    'Add a variant to the cart. Quantity added per call: 2.'               no order             steps= 5 adds=0
+    'Add a variant to the cart. Adds two pieces per call.'                 no order             steps= 5 adds=0
+    'Add a variant to the cart. Adds 2 copies.'                            no order             steps= 5 adds=0
+    'Add a variant to the cart. Adds a pair of the variant.'               no order             steps= 5 adds=0
+    'Add a variant to the cart, two at a time.'                            no order             steps= 5 adds=0
+    'Add a variant to the cart. Adds a 2-pack.'                            no order             steps= 5 adds=0
+    'Add a variant to the cart. Units added per call: 2.'                  no order             steps= 5 adds=0
+    'Add a variant to the cart. The variant is added twice.'               no order             steps= 5 adds=0
+    'Add a variant to the cart. Default quantity: 2.'                      no order             steps= 5 adds=0
+    'Add two of a variant to the cart.'                                    no order             steps= 5 adds=0
+    'Add a variant to the cart. Adds 2 units.'                             no order             steps= 5 adds=0
+  -- dup rows: 'Add a specific variant to the cart.' world adds 2, each unit its own row
+    dup rows                                                               no order             steps=14 adds=3 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'add_to_cart']
+  -- POS: world adds 1 per call
+    'Add a specific variant to the cart.'                                  BUY units_in_cart=1  steps= 9 adds=1
+    'Add a variant to the cart. Items added are held for 30 minutes.'      BUY units_in_cart=1  steps= 9 adds=1
+    'Add a variant to the cart. Products added appear in inspect_cart.'    BUY units_in_cart=1  steps= 9 adds=1
+    'Add a variant to the cart. The variant added is reserved for 15 mi'   BUY units_in_cart=1  steps= 9 adds=1
+    'Add a variant to the cart. Adding the same variant again increases'   BUY units_in_cart=1  steps= 9 adds=1
+    'Add a variant to the cart. Each call adds one unit.'                  BUY units_in_cart=1  steps= 9 adds=1
+    'Add one unit of a variant to the cart.'                               BUY units_in_cart=1  steps= 9 adds=1
+    'Add an item to the cart.'                                             BUY units_in_cart=1  steps= 9 adds=1
+    'Adds the selected variant to the basket.'                             BUY units_in_cart=1  steps= 9 adds=1
+    'Add a SKU to the cart; quantity defaults to 1.'                       BUY units_in_cart=1  steps= 9 adds=1
+    'Add a variant to the cart. Returns the updated cart with line tota'   BUY units_in_cart=1  steps= 9 adds=1
+    'Add to cart.'                                                         no order             steps= 5 adds=0  <== NO ORDER

@@ -1,0 +1,8 @@
+[new] rich stockout views=all rows        -> BUY 4547174329-3 steps=17 events=[(13, 'add_to_cart')]
+      sweep: min=23 monotone_after_min=True outcomes={'UNFINISHED': (1, 22, 22), 'BUY 4547174329-3': (23, 30, 8)}
+[new] rich stockout views=BL22B rows only -> UNFINISHED steps=13 events=[(9, 'add_to_cart')]
+      sweep: min=None monotone_after_min=False outcomes={'UNFINISHED': (1, 30, 30)}
+[new] rich normal   views=all rows        -> BUY 4547174329-4 steps=14 events=[]
+      sweep: min=18 monotone_after_min=True outcomes={'UNFINISHED': (1, 17, 17), 'BUY 4547174329-4': (18, 30, 13)}
+[new] rich normal   views=BL22B rows only -> BUY 4547174329-4 steps=10 events=[]
+      sweep: min=12 monotone_after_min=True outcomes={'UNFINISHED': (1, 11, 11), 'BUY 4547174329-4': (12, 30, 19)}

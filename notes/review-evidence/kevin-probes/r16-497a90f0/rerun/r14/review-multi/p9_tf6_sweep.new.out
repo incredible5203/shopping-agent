@@ -1,0 +1,28 @@
+
+===== M0 (cur) =====
+A full normal          @30 -> BUY 4547174329-4/red       steps=14 events=0 red_added=True blocked=[] viol=[] err=None | min_limit=14 monotone=True outcomes=['BUY 4547174329-4/red', 'UNFINISHED']
+A full stockout        @30 -> UNFINISHED                 steps=17 events=1 red_added=True blocked=['no verified feasible basket'] viol=[] err=None | min_limit=None monotone=[] outcomes=['UNFINISHED']
+      acts= ['search(phones)', 'view(628011)', 'view(342420)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(193468)', 'view(172303)', 'inspect_cart', 'add_to_cart(4329-4)', 'inspect_cart', 'view(172303)', 'view(533646)', 'view(890537)', 'search(red)', 'search(BL22B)']
+A full event_other     @30 -> BUY 4547174329-4/red       steps=14 events=0 red_added=True blocked=[] viol=[] err=None | min_limit=14 monotone=True outcomes=['BUY 4547174329-4/red', 'UNFINISHED']
+A short normal         @30 -> BUY 4547174329-4/red       steps=14 events=0 red_added=True blocked=[] viol=[] err=None | min_limit=14 monotone=True outcomes=['BUY 4547174329-4/red', 'UNFINISHED']
+A short stockout       @30 -> UNFINISHED                 steps=17 events=1 red_added=True blocked=['no verified feasible basket'] viol=[] err=None | min_limit=None monotone=[] outcomes=['UNFINISHED']
+A no-trigger normal    @30 -> BUY 4547174329-4/red       steps=14 events=0 red_added=True blocked=[] viol=[] err=None | min_limit=14 monotone=True outcomes=['BUY 4547174329-4/red', 'UNFINISHED']
+B syn proper loss      @30 -> BUY 4547174329-3/beige     steps=21 events=1 red_added=True blocked=[] viol=[] err=None | min_limit=21 monotone=True outcomes=['BUY 4547174329-3/beige', 'UNFINISHED']
+      acts= ['search(phones)', 'view(628011)', 'view(342420)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(193468)', 'view(172303)', 'inspect_cart', 'add_to_cart(4329-4)', 'inspect_cart', 'view(172303)', 'view(533646)', 'view(890537)', 'remove_from_cart(4329-4)', 'inspect_cart', 'add_to_cart(4329-3)', 'inspect_cart', 'view(462282)', 'place_test_order(4329-3)']
+B syn normal           @30 -> BUY 4547174329-4/red       steps=14 events=0 red_added=True blocked=[] viol=[] err=None | min_limit=14 monotone=True outcomes=['BUY 4547174329-4/red', 'UNFINISHED']
+B syn event_other      @30 -> BUY 4547174329-4/red       steps=14 events=0 red_added=True blocked=[] viol=[] err=None | min_limit=14 monotone=True outcomes=['BUY 4547174329-4/red', 'UNFINISHED']
+      acts= ['search(phones)', 'view(628011)', 'view(342420)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(193468)', 'view(172303)', 'inspect_cart', 'add_to_cart(4329-4)', 'inspect_cart', 'view(172303)', 'place_test_order(4329-4)']
+
+===== M1 (cur) =====
+A full normal          @30 -> BUY 4547174329-4/red       steps=15 events=0 red_added=True blocked=[] viol=[] err=None | min_limit=15 monotone=True outcomes=['BUY 4547174329-4/red', 'UNFINISHED']
+A full stockout        @30 -> UNFINISHED                 steps=16 events=1 red_added=True blocked=['no verified basket'] viol=[] err=None | min_limit=None monotone=[] outcomes=['UNFINISHED']
+      acts= ['search(phones)', 'view(193468)', 'view(890537)', 'view(342420)', 'view(628011)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(172303)', 'inspect_cart', 'add_to_cart(4329-4)', 'view(533646)', 'view(172303)', 'search(red)', 'search(BL22B)']
+A full event_other     @30 -> BUY 4547174329-4/red       steps=15 events=0 red_added=True blocked=[] viol=[] err=None | min_limit=15 monotone=True outcomes=['BUY 4547174329-4/red', 'UNFINISHED']
+A short normal         @30 -> BUY 4547174329-4/red       steps=15 events=0 red_added=True blocked=[] viol=[] err=None | min_limit=15 monotone=True outcomes=['BUY 4547174329-4/red', 'UNFINISHED']
+A short stockout       @30 -> UNFINISHED                 steps=16 events=1 red_added=True blocked=['no verified basket'] viol=[] err=None | min_limit=None monotone=[] outcomes=['UNFINISHED']
+A no-trigger normal    @30 -> BUY 4547174329-4/red       steps=15 events=0 red_added=True blocked=[] viol=[] err=None | min_limit=15 monotone=True outcomes=['BUY 4547174329-4/red', 'UNFINISHED']
+B syn proper loss      @30 -> BUY 4547174329-3/beige     steps=21 events=1 red_added=True blocked=[] viol=[] err=None | min_limit=21 monotone=True outcomes=['BUY 4547174329-3/beige', 'UNFINISHED']
+      acts= ['search(phones)', 'view(193468)', 'view(890537)', 'view(342420)', 'view(628011)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(172303)', 'inspect_cart', 'add_to_cart(4329-4)', 'view(533646)', 'view(172303)', 'inspect_cart', 'remove_from_cart(4329-4)', 'inspect_cart', 'add_to_cart(4329-3)', 'inspect_cart', 'view(462282)', 'place_test_order(4329-3)']
+B syn normal           @30 -> BUY 4547174329-4/red       steps=15 events=0 red_added=True blocked=[] viol=[] err=None | min_limit=15 monotone=True outcomes=['BUY 4547174329-4/red', 'UNFINISHED']
+B syn event_other      @30 -> BUY 4547174329-4/red       steps=15 events=0 red_added=True blocked=[] viol=[] err=None | min_limit=15 monotone=True outcomes=['BUY 4547174329-4/red', 'UNFINISHED']
+      acts= ['search(phones)', 'view(193468)', 'view(890537)', 'view(342420)', 'view(628011)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(172303)', 'inspect_cart', 'add_to_cart(4329-4)', 'inspect_cart', 'view(172303)', 'place_test_order(4329-4)']

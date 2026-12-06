@@ -1,0 +1,2738 @@
+{
+ "artifact": "/tmp/claude-0/s/135468745016/scratchpad/r16/forensics/submitted/single_precision.py",
+ "summary": {
+  "unit='US cents' qlimit=3": {
+   "pass": 30
+  },
+  "unit='US cents' qlimit=None": {
+   "reject:unowned_financial_unit": 30
+  },
+  "unit='cents' qlimit=3": {
+   "pass": 30
+  },
+  "unit='cents' qlimit=None": {
+   "reject:unowned_financial_unit": 30
+  },
+  "unit='USD' qlimit=3": {
+   "pass": 30
+  },
+  "unit='USD' qlimit=None": {
+   "reject:unowned_financial_unit": 30
+  },
+  "unit='\u00a2' qlimit=3": {
+   "pass": 30
+  },
+  "unit='\u00a2' qlimit=None": {
+   "reject:unowned_financial_unit": 30
+  },
+  "unit='' qlimit=3": {
+   "pass": 30
+  },
+  "unit='' qlimit=None": {
+   "reject:unowned_financial_unit": 30
+  }
+ },
+ "us_cents_q3_failures": {},
+ "rows": [
+  {
+   "task": "t-0040fbe66b",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "1500",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-0040fbe66b",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "1500",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-0040fbe66b",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-0040fbe66b",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-0040fbe66b",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-0040fbe66b",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-0040fbe66b",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-0040fbe66b",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-0040fbe66b",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-0040fbe66b",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-108fbf1075",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "450",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-108fbf1075",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "450",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-108fbf1075",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-108fbf1075",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-108fbf1075",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-108fbf1075",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-108fbf1075",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-108fbf1075",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-108fbf1075",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-108fbf1075",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-19e695ad40",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "260",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-19e695ad40",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "260",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-19e695ad40",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-19e695ad40",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-19e695ad40",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-19e695ad40",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-19e695ad40",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-19e695ad40",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-19e695ad40",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-19e695ad40",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-20fcb00ff0",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "7550",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-20fcb00ff0",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "7550",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-20fcb00ff0",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-20fcb00ff0",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-20fcb00ff0",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-20fcb00ff0",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-20fcb00ff0",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-20fcb00ff0",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-20fcb00ff0",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-20fcb00ff0",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-275498f5da",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "240",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-275498f5da",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "240",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-275498f5da",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-275498f5da",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-275498f5da",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-275498f5da",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-275498f5da",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-275498f5da",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-275498f5da",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-275498f5da",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-2f74bb051d",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "2800",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-2f74bb051d",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "2800",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-2f74bb051d",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-2f74bb051d",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-2f74bb051d",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-2f74bb051d",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-2f74bb051d",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-2f74bb051d",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-2f74bb051d",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-2f74bb051d",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-3254025544",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "126",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-3254025544",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "126",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-3254025544",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-3254025544",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-3254025544",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-3254025544",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-3254025544",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-3254025544",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-3254025544",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-3254025544",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-32cbbe307e",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "8300",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-32cbbe307e",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "8300",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-32cbbe307e",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-32cbbe307e",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-32cbbe307e",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-32cbbe307e",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-32cbbe307e",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-32cbbe307e",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-32cbbe307e",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-32cbbe307e",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-3553587b35",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "965",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-3553587b35",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "965",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-3553587b35",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-3553587b35",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-3553587b35",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-3553587b35",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-3553587b35",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-3553587b35",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-3553587b35",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-3553587b35",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-38edeb49f9",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "5100",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-38edeb49f9",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "5100",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-38edeb49f9",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-38edeb49f9",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-38edeb49f9",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-38edeb49f9",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-38edeb49f9",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-38edeb49f9",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-38edeb49f9",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-38edeb49f9",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-43bc201724",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "167",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-43bc201724",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "167",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-43bc201724",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-43bc201724",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-43bc201724",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-43bc201724",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-43bc201724",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-43bc201724",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-43bc201724",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-43bc201724",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-4818b794cc",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "1050",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-4818b794cc",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "1050",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-4818b794cc",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-4818b794cc",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-4818b794cc",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-4818b794cc",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-4818b794cc",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-4818b794cc",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-4818b794cc",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-4818b794cc",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-4c419a2ae3",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "396",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-4c419a2ae3",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "396",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-4c419a2ae3",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-4c419a2ae3",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-4c419a2ae3",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-4c419a2ae3",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-4c419a2ae3",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-4c419a2ae3",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-4c419a2ae3",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-4c419a2ae3",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-52bddabbe7",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "15500",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-52bddabbe7",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "15500",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-52bddabbe7",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-52bddabbe7",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-52bddabbe7",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-52bddabbe7",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-52bddabbe7",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-52bddabbe7",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-52bddabbe7",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-52bddabbe7",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-56b3551396",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "2500",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-56b3551396",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "2500",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-56b3551396",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-56b3551396",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-56b3551396",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-56b3551396",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-56b3551396",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-56b3551396",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-56b3551396",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-56b3551396",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-58da11237f",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "1500",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-58da11237f",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "1500",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-58da11237f",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-58da11237f",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-58da11237f",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-58da11237f",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-58da11237f",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-58da11237f",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-58da11237f",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-58da11237f",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-6d9462687c",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "2200",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-6d9462687c",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "2200",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-6d9462687c",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-6d9462687c",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-6d9462687c",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-6d9462687c",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-6d9462687c",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-6d9462687c",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-6d9462687c",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-6d9462687c",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-6fd2a792df",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "310",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-6fd2a792df",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "310",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-6fd2a792df",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-6fd2a792df",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-6fd2a792df",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-6fd2a792df",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-6fd2a792df",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-6fd2a792df",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-6fd2a792df",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-6fd2a792df",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-9bcd8e8a37",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "405",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-9bcd8e8a37",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "405",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-9bcd8e8a37",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-9bcd8e8a37",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-9bcd8e8a37",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-9bcd8e8a37",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-9bcd8e8a37",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-9bcd8e8a37",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-9bcd8e8a37",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-9bcd8e8a37",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-9dd842ad5e",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "715",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-9dd842ad5e",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "715",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-9dd842ad5e",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-9dd842ad5e",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-9dd842ad5e",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-9dd842ad5e",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-9dd842ad5e",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-9dd842ad5e",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-9dd842ad5e",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-9dd842ad5e",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-a38af7fbd2",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "10975",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-a38af7fbd2",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "10975",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-a38af7fbd2",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-a38af7fbd2",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-a38af7fbd2",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-a38af7fbd2",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-a38af7fbd2",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-a38af7fbd2",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-a38af7fbd2",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-a38af7fbd2",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-a9bf915ffc",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "6550",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-a9bf915ffc",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "6550",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-a9bf915ffc",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-a9bf915ffc",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-a9bf915ffc",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-a9bf915ffc",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-a9bf915ffc",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-a9bf915ffc",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-a9bf915ffc",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-a9bf915ffc",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-b47de9595e",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "4800",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-b47de9595e",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "4800",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-b47de9595e",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-b47de9595e",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-b47de9595e",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-b47de9595e",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-b47de9595e",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-b47de9595e",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-b47de9595e",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-b47de9595e",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-b834e3e526",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "8450",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-b834e3e526",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "8450",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-b834e3e526",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-b834e3e526",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-b834e3e526",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-b834e3e526",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-b834e3e526",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-b834e3e526",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-b834e3e526",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-b834e3e526",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-cfa0144fb0",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "1300",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-cfa0144fb0",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "1300",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-cfa0144fb0",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-cfa0144fb0",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-cfa0144fb0",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-cfa0144fb0",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-cfa0144fb0",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-cfa0144fb0",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-cfa0144fb0",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-cfa0144fb0",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-dea5de2a48",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "665",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-dea5de2a48",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "665",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-dea5de2a48",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-dea5de2a48",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-dea5de2a48",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-dea5de2a48",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-dea5de2a48",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-dea5de2a48",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-dea5de2a48",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-dea5de2a48",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-e0ee1dc390",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "306",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-e0ee1dc390",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "306",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-e0ee1dc390",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-e0ee1dc390",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-e0ee1dc390",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-e0ee1dc390",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-e0ee1dc390",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-e0ee1dc390",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-e0ee1dc390",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-e0ee1dc390",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-e622afe641",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "3250",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-e622afe641",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "3250",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-e622afe641",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-e622afe641",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-e622afe641",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-e622afe641",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-e622afe641",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-e622afe641",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-e622afe641",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-e622afe641",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-fa3dff6e42",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "550",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-fa3dff6e42",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "550",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-fa3dff6e42",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-fa3dff6e42",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-fa3dff6e42",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-fa3dff6e42",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-fa3dff6e42",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-fa3dff6e42",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-fa3dff6e42",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-fa3dff6e42",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-fc0b16b797",
+   "unit": "US cents",
+   "questions_limit": 3,
+   "bounds": [
+    [
+     "2150",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-fc0b16b797",
+   "unit": "US cents",
+   "questions_limit": null,
+   "bounds": [
+    [
+     "2150",
+     false
+    ]
+   ],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-fc0b16b797",
+   "unit": "cents",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-fc0b16b797",
+   "unit": "cents",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-fc0b16b797",
+   "unit": "USD",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-fc0b16b797",
+   "unit": "USD",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-fc0b16b797",
+   "unit": "\u00a2",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-fc0b16b797",
+   "unit": "\u00a2",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  },
+  {
+   "task": "t-fc0b16b797",
+   "unit": "",
+   "questions_limit": 3,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "pass"
+  },
+  {
+   "task": "t-fc0b16b797",
+   "unit": "",
+   "questions_limit": null,
+   "bounds": [],
+   "debts": 0,
+   "verdict": "reject:unowned_financial_unit"
+  }
+ ]
+}
