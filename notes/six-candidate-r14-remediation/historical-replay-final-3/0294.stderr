@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r14-remediation/historical_child.py", line 155, in main
+    runpy.run_path(str(script), run_name="__main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-2026-12-03/runner_probes.py", line 95, in <module>
+    main()
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-2026-12-03/runner_probes.py", line 86, in main
+    state = module.LivePlan('Buy one item.', copy.deepcopy(TOOLS), family)
+            ^^^^^^^^^^^^^^^
+AttributeError: module '_wesley_01_single_precision' has no attribute 'LivePlan'

@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r14-remediation/historical_child.py", line 155, in main
+    runpy.run_path(str(script), run_name="__main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-reply-2026-12-04/independence/runner.py", line 171, in <module>
+    main()
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-reply-2026-12-04/independence/runner.py", line 116, in main
+    protected = {str(path): path.read_bytes() for path in [*tracked, *archives]}
+                            ^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.12.15/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.12.15/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r14-remediation/historical_child.py", line 81, in guarded_io_open
+    return original_io_open(remap(file), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r14-remediation/historical_child.py", line 107, in audit
+    raise PermissionError("R14_REPLAY_BLOCKED_WINNER_SOURCE")
+PermissionError: R14_REPLAY_BLOCKED_WINNER_SOURCE

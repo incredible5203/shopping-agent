@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r14-remediation/historical_child.py", line 155, in main
+    runpy.run_path(str(script), run_name="__main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-round2-2026-12-03/optimizer-probes.py", line 312, in <module>
+    main()
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-round2-2026-12-03/optimizer-probes.py", line 294, in main
+    mo2_probe(module, family),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-round2-2026-12-03/optimizer-probes.py", line 128, in mo2_probe
+    state = fresh(module, family, questions=questions)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-round2-2026-12-03/optimizer-probes.py", line 56, in fresh
+    state = module.LivePlan(query, copy.deepcopy(TOOLS), family)
+            ^^^^^^^^^^^^^^^
+AttributeError: module 'wesley_round2_optimizer_single_precision' has no attribute 'LivePlan'

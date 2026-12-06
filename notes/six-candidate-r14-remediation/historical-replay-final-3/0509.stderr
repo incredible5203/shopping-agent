@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r14-remediation/historical_child.py", line 155, in main
+    runpy.run_path(str(script), run_name="__main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round3-8fc9fca/probe_routing.py", line 90, in <module>
+    print('R1 local default SANDBOX_MODEL=deepseek-ai/DeepSeek-V3.2-TEE:', run(family, always_ok, {'SANDBOX_MODEL': 'deepseek-ai/DeepSeek-V3.2-TEE'}))
+                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round3-8fc9fca/probe_routing.py", line 79, in run
+    dialogue = B.run_episode(data, family, telemetry=events)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run_episode() takes 1 positional argument but 2 positional arguments (and 1 keyword-only argument) were given

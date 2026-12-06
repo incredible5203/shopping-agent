@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r14-remediation/historical_child.py", line 155, in main
+    runpy.run_path(str(script), run_name="__main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-round4-2026-12-03/mixed-probes.py", line 117, in <module>
+    main()
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-round4-2026-12-03/mixed-probes.py", line 78, in main
+    'control':identity(CONTROL),'review':identity(REVIEW),'routing':{},'plain':plain.probes(module)}
+                                                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-round2-2026-12-03/plain-probes.py", line 179, in probes
+    assert [row["member"] for row in rows["V1_replies"]] == ["member"] * 4 + ["unresolved"] * 4 + ["nonmember"] + ["unresolved"] * 3
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
