@@ -22,7 +22,7 @@ from decimal import Decimal, InvalidOperation
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.obligation_graph.v19"
+IMPLEMENTATION_ID = "single_precision.obligation_graph.v20"
 ABSENT = object()
 
 
@@ -132,6 +132,19 @@ def decimal(value):
         return n if n.is_finite() else None
     except (InvalidOperation, ValueError, TypeError):
         return None
+
+
+# One whole numeric literal: digits with checked thousands grouping and an
+# optional decimal part. A fragment of a grouped literal ("450" in "1,450")
+# or a partial group never starts or ends a separate amount.
+FIGURE = r"(?<![\w.,+-])((?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?)(?!,?[0-9])"
+# The same whole literal directly after a literal unit prefix ("PHP500").
+PREFIXED_FIGURE = r"((?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?)(?!,?[0-9])"
+
+
+def figure(text):
+    """Value of one whole literal matched by FIGURE (grouping removed)."""
+    return decimal(str(text).replace(",", "")) if isinstance(text, str) and re.fullmatch(r"[+-]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?", text) else decimal(text)
 
 
 def typed(value, schema, document=None):
@@ -331,6 +344,7 @@ BOUNDARY["single.reply"] += " Within the existing interpretation call, a minimal
 BOUNDARY["single.request"] += " A request with only monetary-relation uncertainty may use complete:false, coverage_complete:true, partial_reason:monetary_relation and money_debts:[{quote:exact complete sentence excluding terminal punctuation,amount,unit:literal source unit}]. Represent every other source duty and every distinct money operand. Such unresolved ledger nodes target only budget; product/procedure/unit uncertainty is not this partial protocol. Keep unknown strictness unknown rather than supplying a fabricated inclusive cap."
 
 BOUNDARY["single.request"] += " Build typed graph nodes: arrays for collections, mappings for rules/objective/argument paths, string change targets, valid nested criteria. Bind category meaning unless the request is merely an item/product placeholder. A product-level predicate uses @product.FIELD, backed by the parent record path; a conflicting selected SKU cannot inherit it. Preserve full source money edges and all endpoints. Optional fallback trigger:{kind:selected_offer_loss,quote:source conditional including authorized next tier,next_tier:integer} denotes loss of the actually selected offer. Never use it for an existential or global preference. result_contract transport_fields/transport_status require literal tool declarations and exact observed paths; failed status and substantive siblings remain proof obligations."
+BOUNDARY["single.request"] += " Grounded mapping examples (shapes only, never values to copy): a step allowance sentence is a hard clause with targets [steps]; a message allowance sets rules.questions_limit and its clause targets [questions_limit]; a 'nothing found, say so' sentence is a before_decline procedure; a spending cap keeps its literal amount and money_unit exactly as written. An empty target list is only for genuine context."
 BOUNDARY["single.observe"] += " Journal product-owned facts separately from variant fields; predicate @product.FIELD uses the declared parent attributes_path. Variant overrides block conflicting inheritance. A null conversion or other mandatory numeric evidence remains a repairable node, never an empty proof. Keep concrete event, unit and payable routes. Cart identity can be acquired without a price only from an actual cart-read route."
 BOUNDARY["single.reply"] += " Graph updates retain every source condition. Nested revision targets and quotations are strings. A money-answer edge belongs only to its registered source and revision; no answer to that question grants buying permission. Retain both range endpoints and independent known hard bounds. A pure approximate target can be made precise explicitly. Emit one JSON mapping, with at most a single enclosing JSON fence, without analysis or text outside it."
 
@@ -416,6 +430,8 @@ class PrecisionProofs:
         self.compile_diagnostic = None
         self.staged_selection = None
         self.selected_origins = {}
+        self.budget_debt = None
+        self.terminal_dispatched = False
 
     def emit(self, event, **values):
         row = {"event": event, "family": BUILD_FAMILY, "implementation": IMPLEMENTATION_ID, "step": self.step, **values}
@@ -673,6 +689,13 @@ class PrecisionProofs:
                 raise ValueError("uncovered_request")
         self.contract, self.items, self.roles = copy.deepcopy(raw), selected, roles
         ceiling, currency = decimal(rules.get("budget")), str(rules.get("money_unit", ""))
+        if not currency.strip():
+            # The source cap is accounted for independently of the compiled
+            # rules: an empty/omitted unit, or an omitted whole cap, is
+            # repaired only from the exact source span, else it stays debt.
+            currency = self.source_cap_unit(ceiling)
+            if currency:
+                self.contract["rules"]["money_unit"] = currency
         operators = [row[1] for row in self.monetary_comparisons(self.query) if row[0] == ceiling]
         debts = self.unattached_money_nodes()
         supplied = raw.get("money_debts")
@@ -705,7 +728,68 @@ class PrecisionProofs:
             self.contract["rules"]["budget"], self.contract["rules"]["budget_strict"] = None, False
         self.opening_claims = {str(c["id"]): copy.deepcopy(c) for c in raw.get("opening_claims", []) if isinstance(c, dict) and c.get("id") and str(c.get("item")) in selected and isinstance(c.get("condition"), dict) and c.get("quote") and c["quote"] in str(lookup(self.opening, c.get("path"), ""))}
         self.numeric_evidence(self.opening, raw)
+        self.declared_conversions()
+        source_messages = self.source_message_limit()
+        compiled_messages = self.contract.get("rules", {}).get("questions_limit")
+        if source_messages is not None and (type(compiled_messages) is not int or source_messages < compiled_messages):
+            # The shopper's own message allowance binds whatever was compiled.
+            self.contract["rules"]["questions_limit"] = max(0, source_messages)
+            self.emit("source_limit_bound", resource="messages", limit=self.contract["rules"]["questions_limit"])
+        source_steps = self.source_step_limit()
+        if source_steps is not None and source_steps < self.limit:
+            # The source step limit binds independently of the runtime
+            # allowance; the stricter of the two owns every later dispatch.
+            self.limit = max(0, source_steps)
+            self.emit("source_limit_bound", resource="steps", limit=self.limit)
         self.emit("compiled_request", items=len(selected), conditions=len(known), content_hash=digest(raw))
+
+    def source_message_limit(self):
+        """The tightest message allowance the shopper's own text states.
+
+        A count of messages/questions/times addressed to the shopper ("from
+        your side", "message me", "ask me", "send me") with an upper
+        comparison binds; strict forms exclude the bound.
+        """
+        limits = []
+        for sentence in re.split(r"(?<=[.!?;])\s+", self.query):
+            if not re.search(r"\bfrom\s+your\s+side\b|\b(?:message|ask|send|contact|text|write\s+to|ping)\s+me\b|\byou\s+(?:may|can|must|should)\s+(?:only\s+)?(?:ask|send|message|contact)\b", sentence, re.I):
+                continue
+            for hit in re.finditer(r"(?<![\w.,+-])([0-9]+)\s+(?:more\s+)?(?:messages?|questions?|times)\b", sentence, re.I):
+                before = " ".join(re.findall(r"[a-z]+", sentence[:hit.start()].lower()))
+                after = sentence[hit.end():].lower()
+                if re.search(r"\b(?:at least|no fewer than|not fewer than|no less than|more than|over|minimum(?: of)?)$", before) or re.match(r"\s*(?:or (?:more|above)|at least|minimum)\b", after):
+                    continue
+                strict = re.search(r"(?:^|\s)(?:fewer than|less than|under|below)$", before)
+                inclusive = re.search(r"(?:^|\s)(?:total of|at most|no more than|not more than|up to|maximum(?: of)?|max|only|just|within|a maximum of)$", before) or re.search(r"\bno\s+more\b|\bat\s+most\b|\bmax(?:imum)?\b|\bin\s+total\b", after)
+                if strict:
+                    limits.append(int(hit.group(1))-1)
+                elif inclusive:
+                    limits.append(int(hit.group(1)))
+        return min(limits) if limits else None
+
+    def source_step_limit(self):
+        """The tightest integer step allowance the shopper's own text states.
+
+        A step count bound to an upper comparison (inside/within/at most/no
+        more than/up to, or fewer than/under/below, which exclude the bound)
+        is a source limit. Lower bounds and negated comparisons are not caps.
+        """
+        limits = []
+        for sentence in re.split(r"(?<=[.!?;])\s+", self.query):
+            for hit in re.finditer(r"(?<![\w.,+-])([0-9]+)\s+(?:(?:tool|world|agent)\s+)?(?:steps?|tool\s+calls?|actions?)\b", sentence, re.I):
+                before = " ".join(re.findall(r"[a-z]+", sentence[:hit.start()].lower()))
+                after = sentence[hit.end():].lower()
+                if re.search(r"\b(?:at least|no fewer than|not fewer than|no less than|not less than|more than|over|above|minimum(?: of)?)$", before) or re.match(r"\s*(?:or (?:more|above|over)|at least|minimum)\b", after):
+                    continue
+                strict = re.search(r"(?:^|\s)(?:fewer than|less than|under|below|strictly (?:under|below|fewer than|less than))$", before)
+                inclusive = re.search(r"(?:^|\s)(?:inside|within|in|at most|no more than|not more than|up to|maximum(?: of)?|max|a maximum of|limit of|total of)$", before) or re.match(r"\s*(?:at most|or (?:fewer|less)|max(?:imum)?|tops|in total)\b", after)
+                if re.search(r"\b(?:not|never)$", re.sub(r"\s*(?:fewer than|less than|under|below|inside|within|in|at most|no more than|up to)$", "", before)):
+                    continue
+                if strict:
+                    limits.append(int(hit.group(1))-1)
+                elif inclusive:
+                    limits.append(int(hit.group(1)))
+        return min(limits) if limits else None
 
     def action(self, role):
         return next(iter(self.roles.get(role, [])), None)
@@ -726,7 +810,9 @@ class PrecisionProofs:
         description = str(self.schemas[name].get("description", ""))
         leading = re.split(r"[.;]|\b(?:before|after|to add)\b", description, maxsplit=1, flags=re.I)[0].strip()
         named = re.sub(r"([a-z])([A-Z])", r"\1 \2", name).replace("_", " ")
-        terminal = re.fullmatch(r"finish|buy|order|purchase|checkout|decline|finalize|terminate", name, re.I) or re.match(r"(?:buy|order|purchase|checkout|decline|finalize|terminate)\b", description, re.I) or re.search(r"\b(?:place|execute|submit|complete)\s+(?:the\s+)?(?:order|purchase)\b|\bends?\s+(?:the\s+)?(?:session|episode)\b|\b(?:and|then)\s+(?:buy|purchase|checkout|order)\b|[.;]\s*(?:buy|purchase|checkout|order)\b", description, re.I)
+        # A clause-initial buy/order word is an imperative act only with its
+        # own object; "checkout charges the card later" names another act.
+        terminal = re.fullmatch(r"finish|buy|order|purchase|checkout|decline|finalize|terminate", name, re.I) or re.match(r"(?:buy|order|purchase|checkout|decline|finalize|terminate)\b", description, re.I) or re.search(r"\b(?:place|execute|submit|complete)\s+(?:the\s+)?(?:order|purchase)\b|\bends?\s+(?:the\s+)?(?:session|episode)\b|\b(?:and|then)\s+(?:buy|purchase|checkout|order)\b|[.;]\s*(?:buy|purchase|order)\s+(?:the|a|an|it|its|one|this|that|every|each|all)\b|[.;]\s*check\s*out\s+(?:the|your|this|that|it)\b", description, re.I)
         if not terminal:
             # The call itself enacting a purchase or a charge ("each search
             # buys the top result ... and charges it") is a terminal effect,
@@ -734,6 +820,14 @@ class PrecisionProofs:
             for clause in re.split(r"(?<=[.;!?])\s+", description):
                 actor = re.search(r"\b(?:each|every|this|any|the)\s+(?:call|search|lookup|query|request|invocation|use)\s+(?P<gap>(?:\w+\s+){0,3}?)(?:buys|purchases|charges|bills|debits)\b", clause, re.I) or re.match(r"\s*(?P<gap>(?:it\s+)?(?:also\s+|immediately\s+|automatically\s+)?)(?:buys|purchases|charges|bills|debits)\s+(?:the|a|an|it|its|one|your)\b", clause, re.I)
                 if actor and not re.search(r"\b(?:never|not|no)\b", actor.group("gap"), re.I):
+                    terminal = True
+                    break
+                # The use of this tool (a gerund or a nominal call/search
+                # subject) as the agent of a purchase, order or charge.
+                use = r"(?:(?:each|every|this|any|the|a|an|one)\s+(?:call|search|lookup|look-up|query|request|invocation|use|run)(?:\s+(?:here|of\s+(?:it|this\s+tool)))?|(?:running|using|calling|invoking|searching|querying|looking\s+(?:\w+\s+)?up)(?:\s+(?:it|this(?:\s+tool)?|anything|something|for\s+\w+))?)"
+                charged = r"(?:buys|purchases|orders|charges|bills|debits|places\s+(?:an?\s+)?(?:order|purchase)|checks?\s+(?:\w+\s+){0,2}out|(?:is|gets|will\s+be|are)\s+(?:charged|billed|debited)\b(?:\s+[\w'-]+){0,5}?\s+as\s+an?\s+(?:purchase|order)|(?:is|gets|will\s+be|are)\s+(?:charged|billed|debited)\s+to\s+(?:the|your)\s+(?:customer|shopper|buyer|user|account|card))"
+                agent = re.search(r"(?:^|[,;:]\s*|\b(?:and|so)\s+)"+use+r"(?P<gap>(?:\s+[\w'-]+){0,3}?)\s+"+charged+r"\b(?!\s+(?:nothing|no|none|zero|0)\b)", clause.strip(), re.I)
+                if agent and not re.search(r"\b(?:never|not|no|without|doesn't|won't|cannot|can't)\b", agent.group("gap"), re.I) and not re.match(r"\s*(?:if|when|unless|once)\b", clause, re.I):
                     terminal = True
                     break
         if terminal:
@@ -821,6 +915,7 @@ class PrecisionProofs:
             return None
         self.step += 1
         self.questions += int(effect == "message")
+        self.terminal_dispatched |= effect in {"terminal", "decline"}
         observation = copy.deepcopy(delivered.get("observation"))
         self.journal[self.step] = {"tool": name, "role": role, "args": copy.deepcopy(args), "value": observation}
         self.dialogue += [{"role": "assistant", "tool_call": {"name": name, "args": copy.deepcopy(args)}}, {"role": "tool", "name": name, "content": observation}]
@@ -881,7 +976,7 @@ class PrecisionProofs:
             if isinstance(row, dict) and row.get("decimal_separator") in {".", ","} and row.get("group_separator") in {"", " ", ".", ","} and row["decimal_separator"] != row.get("group_separator"):
                 self.formats = row
 
-    def measure(self, value, unit=""):
+    def measure(self, value, unit="", money=False):
         if isinstance(value, dict):
             unit = value.get("unit", value.get("currency", unit))
             value = value.get("value", value.get("amount"))
@@ -889,8 +984,42 @@ class PrecisionProofs:
             separator = self.formats.get("group_separator", "")
             value = value.replace(separator, "") if separator else value
             value = value.replace(self.formats["decimal_separator"], ".")
+        if money and isinstance(value, str):
+            # One whole money literal: checked thousands grouping, and a
+            # literal unit written before or after it on the value itself.
+            literal = re.fullmatch(r"\s*(?:(?P<pre>[A-Za-z][A-Za-z.]*(?:\s+[A-Za-z][A-Za-z.]*)?|[^\w\s.,+-])\s*)?(?P<n>[0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]+)?|[0-9]+(?:\.[0-9]+)?)(?:\s*(?P<post>[A-Za-z][A-Za-z.]*(?:\s+[A-Za-z][A-Za-z.]*){0,2}))?\s*", value)
+            if not literal or literal["pre"] and literal["post"]:
+                return None
+            own = (literal["pre"] or literal["post"] or "").strip()
+            if own:
+                unit = self.compose_unit(own, unit)
+                if unit is None:
+                    return None
+            value = literal["n"].replace(",", "")
         n = decimal(value)
         return (n, str(unit).strip().lower()) if n is not None else None
+
+    @staticmethod
+    def compose_unit(own, declared):
+        """A value's own literal unit and the record's declared unit must be
+        the same unit, or the declaration names only the currency of the
+        literal ("1,450 cents" in amounts declared "in US currency")."""
+        declared = str(declared or "").strip()
+        if not declared or own.casefold() == declared.casefold():
+            return own
+        qualifier = re.fullmatch(r"(.+?)\s+currency", declared, re.I)
+        if qualifier and not re.search(r"\s", own) and re.fullmatch(r"[A-Za-z]+", own):
+            return qualifier.group(1)+" "+own
+        return None
+
+    def declared_conversions(self):
+        """Unit relations the store states in its own tool declarations
+        ("1 USD equals 100 US cents"); never a built-in conversion."""
+        for function in self.schemas.values():
+            for hit in re.finditer(r"\b(?:1|one)\s+([A-Za-z][A-Za-z]*(?:\s+[A-Za-z]+)?)\s+(?:equals|is\s+equal\s+to|=|is\s+worth|converts\s+to)\s+([0-9]{1,3}(?:,[0-9]{3})+|[0-9]+(?:\.[0-9]+)?)\s+([A-Za-z][A-Za-z]*(?:\s+[A-Za-z]+)?)\b", str(function.get("description", ""))):
+                factor = figure(hit.group(2))
+                if factor is not None and factor > 0 and hit.group(1).casefold() != hit.group(3).casefold():
+                    self.conversions[(hit.group(1).strip().lower(), hit.group(3).strip().lower())] = factor
 
     def aligned(self, measured, unit):
         if measured is None:
@@ -1002,7 +1131,7 @@ class PrecisionProofs:
                 # an old completed-query marker is not a fresh frontier.
                 self.queries.clear()
                 self.completed_queries.clear()
-        self.catalog_proof(descriptor, observation, extracted.get("coverage"))
+        self.catalog_proof(descriptor, observation, extracted.get("coverage"), records)
         # A graph identity node is independent of payable. Its proposed path
         # still needs the actual current-cart declaration and actual empty list.
         identity = extracted.get("cart_identity")
@@ -1023,6 +1152,49 @@ class PrecisionProofs:
             elif isinstance(observation, dict) and isinstance(observation.get("lines"), list):
                 self.read_cart_lines(observation["lines"])
         self.describe_profile()
+        self.structured_route()
+
+    def structured_route(self):
+        """Register a store-declared structured coverage route for one item.
+
+        A readonly tool outside the compiled roles whose own description
+        declares it lists every listing of one aisle, with an exact count
+        field and an integer sheet/page argument, may prove coverage of that
+        aisle. The aisle value is the single category shared by the item's
+        proven members; nothing else is inferred. It is registered only while
+        a global objective or an absence proof still lacks coverage.
+        """
+        if len(self.items) != 1:
+            return
+        item = next(iter(self.items))
+        goal = self.contract.get("objective", {})
+        if self.covered(item) or not (goal.get("mode", "none") != "none" and goal.get("global", True) or not self.candidates(permit_unknown=True)):
+            return
+        compiled = {d["name"] for rows in self.roles.values() for d in rows}
+        aisles = {row["category"] for row in self.offers.values() if row["live"] and row["category"] and self.membership(self.items[item], row) is True}
+        if len(aisles) != 1:
+            return
+        aisle = next(iter(aisles))
+        for name, function in sorted(self.schemas.items()):
+            description, schema = str(function.get("description", "")), function.get("parameters", {})
+            properties = schema.get("properties", {}) if isinstance(schema.get("properties"), dict) else {}
+            required = schema.get("required", [])
+            if name in compiled or not isinstance(required, list) or len(required) != 1 or not isinstance(properties.get(required[0]), dict) or properties[required[0]].get("type") != "string" or not re.search(r"\baisles?\b", description, re.I) or not self.completeness_statement(description) or self.effect(name, {required[0]: aisle}) != "read":
+                continue
+            count = re.search(r"\b([A-Za-z_]\w*)\s+is\s+the\s+(?:exact\s+|total\s+)?(?:number|count)\s+of\s+(?:listings|items|products|records)\b", description)
+            descriptor = {"name": name, "role": "search", "args": {}, "paths": {"query": [required[0]]}, "structured": {"count_field": count.group(1) if count else None}}
+            route = self.continuation_route(descriptor)
+            if not count or count.group(1) in properties or not route or route["kind"] != "page":
+                continue
+            descriptor["paths"]["cursor"] = [route["argument"]]
+            args = {required[0]: aisle, route["argument"]: None}
+            if not typed({required[0]: aisle}, schema):
+                continue
+            signature = digest((item, name, args, self.revision))
+            if signature not in self.pages:
+                self.pages[signature] = {"ids": set(), "total": None, "seen": set(), "invalid": False, "next": route["first"], "descriptor": descriptor, "args": args, "item": item, "echo": ABSENT, "declared": True}
+                self.emit("structured_route_registered", tool_role="search")
+            return
 
     def interpret(self, offer):
         context = digest((offer["facts"], offer["raw"], self.request_stamp(), repr((self.conversions, self.formats))))
@@ -1038,7 +1210,11 @@ class PrecisionProofs:
                 continue
             cited = relation.get("evidence", [])
             grounded = isinstance(cited, list) and bool(cited) and all(isinstance(e, dict) and e.get("quote") and lookup(offer["raw"], e.get("path")) is not ABSENT and str(e["quote"]) in str(lookup(offer["raw"], e["path"])) for e in cited)
-            if grounded and relation.get("preserved_qualifiers") is True and relation.get("contradictions") == [] and type(relation.get("member")) is bool:
+            aisle_only = isinstance(cited, list) and bool(cited) and bool(offer["category"]) and all(isinstance(e, dict) and str(e.get("quote", "")) and str(e["quote"]) in offer["category"] for e in cited)
+            if grounded and relation.get("preserved_qualifiers") is True and relation.get("contradictions") == [] and type(relation.get("member")) is bool and not (relation["member"] is False and aisle_only and not self.exclusive_category_declared()):
+                # An aisle/category mismatch is non-membership evidence only
+                # under the store's own exact, exclusive category declaration;
+                # otherwise the membership stays unresolved for one question.
                 self.members[(item, offer["id"], offer["sku"], offer["facts"], self.request_stamp())] = relation["member"]
             for value in relation.get("values", []) or []:
                 predicate = next((p for p in self.items[item].get("constraints", []) if p["id"] == value.get("condition")), None) if isinstance(value, dict) else None
@@ -1046,6 +1222,11 @@ class PrecisionProofs:
                     continue
                 actual, _ = self.field(offer, predicate["field"])
                 cited = lookup(offer["raw"], value.get("path")) if isinstance(value.get("path"), list) else ABSENT
+                if "actual" in value and isinstance(cited, str) and isinstance(value.get("actual"), str) and cited != value["actual"] and re.sub(r"\s+", " ", cited).strip().casefold() == re.sub(r"\s+", " ", value["actual"]).strip().casefold():
+                    # The claim restates the very field it cites, differing
+                    # only in case or spacing: the observed literal of that
+                    # same owner is the claim's value, never a contradiction.
+                    value = {**value, "actual": cited}
                 if "actual" in value and cited is not ABSENT and cited != value.get("actual"):
                     # The claim misstates the very field it cites: the edge
                     # is contradicted, so the predicate cannot be proved.
@@ -1075,6 +1256,12 @@ class PrecisionProofs:
                 self.meaning_memo.clear()
             self.meaning_memo.add(context)
 
+    def exclusive_category_declared(self):
+        """Does a store declaration make its category an exact, exclusive
+        membership boundary (a listing belongs to an aisle only when its
+        category is exactly that aisle)?"""
+        return any(re.search(r"\bexact,?\s+exclusive\b[^.]{0,40}\bcategor|\bexclusive\s+(?:shelving\s+)?category\b|\bbelongs\s+to\s+an?\s+(?:aisle|category|department)\s+only\s+when\b", str(function.get("description", "")), re.I) and not re.search(r"\bnot\s+(?:an?\s+)?(?:exact|exclusive)\b", str(function.get("description", "")), re.I) for function in self.schemas.values())
+
     def describe_profile(self):
         current = [r for r in self.offers.values() if r["live"]]
         categories = Counter(r["category"] for r in current if r["category"])
@@ -1088,45 +1275,142 @@ class PrecisionProofs:
     @staticmethod
     def enumeration_statement(description):
         """Does one declared sentence say every matching record comes back?"""
-        for sentence in re.split(r"(?<=[.!?])\s+", description):
+        for sentence in re.split(r"(?<=[.!?;])\s+", description):
             if re.search(r"\b(?:every|each|all)\b(?:\s+\w+){0,2}?\s+(?:listings?|products?|items?|entries|records|results)\s+(?:whose|that|which|matching)\b", sentence, re.I) and re.search(r"\b(?:is|are)\s+(?:returned|listed)\b", sentence, re.I):
                 return True
         return False
 
+    @staticmethod
+    def completeness_statement(text):
+        """A declaration that the result set is the complete set of matches.
+
+        Equivalent wordings: every matching record is returned/listed/
+        contained/appears once; none is left out or omitted; the pages are the
+        complete/full/exhaustive list or set of matches; the entire catalogue
+        is searched exhaustively. Continuation-only wording ("a few", "there
+        may be more", "see more results") and ranking limits are not coverage.
+        """
+        if re.search(r"\b(?:a\s+few|top[- ]?(?:k|\d+)|best\s+matches|(?:there\s+)?may\s+be\s+more|not\s+(?:all|every|exhaustive|complete)|partial|sample|truncat\w*|bm25|some\s+of\s+the)\b", text, re.I):
+            return False
+        for sentence in re.split(r"(?<=[.!?;])\s+", text):
+            every = re.search(r"\b(?:every|each|all)\b(?:\s+[\w-]+){0,3}?\s+(?:listings?|products?|items?|entries|records|results|matches)\b", sentence, re.I) or re.search(r"\b(?:listings?|products?|items?|records|results|matches)\b[^.;]{0,60}\b(?:are\s+all|all\s+are)\b", sentence, re.I)
+            appears = re.search(r"\b(?:is|are)\s+(?:all\s+)?(?:returned|listed|included|contained)\b|\bappears?\s+(?:on|in)\b|\bcontains?\s+every\b|\bcontain\s+every\b|\bcomes?\s+back\b", sentence, re.I)
+            if every and appears or re.search(r"\b(?:none|nothing)\b(?:\s+[\w-]+){0,4}?\s+(?:is\s+)?(?:left\s+out|omitted|missing|excluded)\b", sentence, re.I) and re.search(r"\b(?:every|all|entire|whole|complete|full)\b", text, re.I):
+                return True
+            if re.search(r"\b(?:the\s+)?(?:complete|full|entire|exhaustive|whole)\s+(?:set|list|catalog(?:ue)?\s+of\s+matches|results?)\s+(?:of|for)\s+(?:the\s+)?matches\b|\b(?:are|is)\s+the\s+(?:full|complete|entire)\s+(?:list|set)\s+of\s+(?:matches|matching\s+listings)\b|\bwalks?\s+through\s+the\s+complete\s+set\s+of\s+matches\b|\bcomplete\s+results\s+for\b", sentence, re.I):
+                return True
+        return False
+
     def continuation_route(self, descriptor):
-        """Parse 'pass FIELD as ARG' and 'FIELD is null on the last page'."""
+        """The declared continuation of this search tool, if any.
+
+        Token routes bind a response field carrying the next cursor to the
+        optional argument it is sent back in ("pass F as A", "pass F back as
+        A", "continue with A=F", "F (sent back as A)", "if F is present ...
+        send it back as A") and, when declared, the last-page signal ("F is
+        null on the last page", "a null F means no further matches", "until
+        F/it is/comes back null"). Page routes bind an optional integer page
+        argument and, when declared, the response field giving the number of
+        pages. Continuation authority is not coverage authority.
+        """
         function = self.schemas[descriptor["name"]]
         description, schema = function.get("description", ""), function.get("parameters", {})
-        optional = set(schema.get("properties", {})) - set(schema.get("required", []))
-        for hit in re.finditer(r"\b(?:pass|send|supply|use)\s+(?:the\s+)?([A-Za-z_]\w*)\s+(?:value\s+)?as\s+([A-Za-z_]\w*)\b", description):
-            field, argument = hit.group(1), hit.group(2)
-            if argument in optional and field not in schema.get("properties", {}):
-                null_last = bool(re.search(re.escape(field)+r"\s+is\s+(?:null|empty|absent|missing)\s+on\s+the\s+(?:last|final)\s+page", description))
-                return {"field": field, "argument": argument, "null_last": null_last}
+        properties = schema.get("properties", {}) if isinstance(schema.get("properties"), dict) else {}
+        optional = set(properties) - set(schema.get("required", []))
+        name = r"([A-Za-z_][\w]*)"
+        forms = [(r"\b(?:pass|send|supply|use|feed|give|return|hand|put|place)\s+(?:the\s+)?(?:value\s+of\s+)?"+name+r"\s+(?:value\s+)?(?:back\s+)?(?:as|in|into)\s+"+name+r"\b", (1, 2)),
+                 (r"\b(?:give|set|fill)\s+"+name+r"\s+(?:to\s+|with\s+)?the\s+value\s+of\s+"+name+r"\b", (2, 1)),
+                 (r"\b(?:continue|call\s+again|repeat\s+the\s+call)\s+with\s+"+name+r"\s*=\s*"+name+r"\b", (2, 1)),
+                 (r"\b"+name+r"\s*\(\s*(?:sent|passed|given|fed)\s+back\s+as\s+"+name+r"\b", (1, 2)),
+                 (r"\bif\s+"+name+r"\s+is\s+present\b[^.]{0,80}?\b(?:send|pass)\s+it\s+back\s+as\s+"+name+r"\b", (1, 2))]
+        for pattern, (field_group, argument_group) in forms:
+            for hit in re.finditer(pattern, description, re.I):
+                field, argument = hit.group(field_group), hit.group(argument_group)
+                if argument in optional and field not in properties:
+                    sentence = next((part for part in re.split(r"(?<=[.!?])\s+", description) if hit.group(0) in part), "")
+                    null_last = bool(re.search(r"\bno\s+more\s+pages\s+(?:once|when|after|if)\s+"+re.escape(field)+r"\s+is\s+(?:null|empty)\b|\b(?:last|final)\s+page\s+has\s+"+re.escape(field)+r"\s+(?:set\s+to\s+)?(?:null|empty)\b|(?<!\w)"+re.escape(field)+r"\s+is\s+(?:null|empty|absent|missing)\s+(?:on|after|for)\s+the\s+(?:last|final)\s+(?:page|batch|sheet)|\b(?:a\s+)?null\s+"+re.escape(field)+r"\s+means\s+(?:that\s+)?(?:there\s+(?:are|is)\s+)?no\s+(?:further|more)\b|\buntil\s+"+re.escape(field)+r"\s+(?:is|comes\s+back|returns)\s+(?:null|empty)\b", description, re.I)) or bool(re.search(r"\buntil\s+it\s+(?:is|comes\s+back|returns)\s+(?:null|empty)\b", sentence, re.I))
+                    return {"kind": "token", "field": field, "argument": argument, "null_last": null_last}
+        for argument in sorted(optional):
+            kind = properties.get(argument, {}).get("type") if isinstance(properties.get(argument), dict) else None
+            if kind != "integer":
+                continue
+            context = [part for part in re.split(r"(?<=[.!?;])\s+", description) if re.search(r"(?<!\w)"+re.escape(argument)+r"(?!\w)", part) and re.search(r"\b(?:pages?|sheets?|leaf|leaves)\b", part, re.I)]
+            if not context:
+                continue
+            first = properties[argument].get("minimum", 1)
+            pages = None
+            for hit in re.finditer(r"\b"+name+r"\s+is\s+the\s+(?:total\s+)?number\s+of\s+pages\b|\bpages\s+1\s*\.\.\s*"+name+r"\b|\bfrom\s+1\s+up\s+to\s+"+name+r"\b|\b"+name+r"\s+says\s+how\s+many\s+pages\b", description):
+                candidate = next(group for group in hit.groups() if group)
+                if candidate not in properties:
+                    pages = candidate
+                    break
+            return {"kind": "page", "argument": argument, "first": first if type(first) is int else 1, "pages_field": pages}
         return None
 
-    def catalog_proof(self, descriptor, observation, proof):
-        if descriptor["role"] != "search" or not isinstance(proof, dict):
+    def scope_echo(self, descriptor):
+        """A declared served-search echo: consecutive pages are one result
+        set only while that response field stays the same."""
+        description = self.schemas[descriptor["name"]].get("description", "")
+        hit = re.search(r"\bnames?,?\s+in\s+([A-Za-z_]\w*),\s+the\s+search\s+it\s+(?:actually\s+)?served\b|\bonly\s+while\s+([A-Za-z_]\w*)\s+stays\s+the\s+same\b", description)
+        return next((group for group in hit.groups() if group), None) if hit else None
+
+    def catalog_proof(self, descriptor, observation, proof, records=None):
+        if descriptor["role"] != "search" or not isinstance(observation, dict):
             return
+        proof = proof if isinstance(proof, dict) else {}
         quote = proof.get("guarantee_quote", "")
         description = self.schemas[descriptor["name"]].get("description", "")
-        declared = bool(quote and quote in description and (re.search(r"(?:enumerat\w*|list\w*|return\w*)\s+(?:all|every)\s+(?:(?:matching|requested|relevant)\s+)?(?:products?|items?|entries)|complete\s+catalog", quote, re.I) or self.enumeration_statement(description)) and not re.search(r"\b(?:top.k|BM25|not exhaustive|not complete|only|truncat)\b", quote, re.I))
+        declared = bool(quote and quote in description and (re.search(r"(?:enumerat\w*|list\w*|return\w*)\s+(?:all|every)\s+(?:(?:matching|requested|relevant)\s+)?(?:products?|items?|entries)|complete\s+catalog", quote, re.I) or self.enumeration_statement(description) or self.completeness_statement(quote)) and not re.search(r"\b(?:top.k|BM25|not exhaustive|not complete|only|truncat)\b", quote, re.I))
+        structured = descriptor.get("structured")
+        if isinstance(structured, dict):
+            # A structured route the store itself declares complete for one
+            # scope (an aisle), with its own exact count field.
+            declared = self.completeness_statement(description)
+            proof = {**proof, "total_path": [structured["count_field"]]}
         if re.search(r"\b(?:top.k|BM25|not exhaustive|not complete|a few|truncat\w*)\b", description, re.I):
             declared = False
-        item = str(proof.get("item", ""))
-        total, more, rows = lookup(observation, proof.get("total_path")), lookup(observation, proof.get("has_more_path", ["has_more"])), lookup(observation, proof.get("ids_path"))
+        item = str(proof.get("item", "")) if proof.get("item") is not None else ""
+        if not item and len(self.items) == 1:
+            item = next(iter(self.items))
+        rows_path = proof.get("ids_path")
+        id_path = proof.get("id_path", ["id"])
+        if not isinstance(rows_path, list):
+            # Without a coverage binding, the collection is the parent of the
+            # bound element records of this very observation.
+            parents = {wire(binding["path"][:-1]) for binding in records or [] if isinstance(binding, dict) and isinstance(binding.get("path"), list) and binding["path"] and type(binding["path"][-1]) is int}
+            rows_path = json.loads(next(iter(parents))) if len(parents) == 1 else None
+            identities = {wire(binding.get("id_path")) for binding in records or [] if isinstance(binding, dict) and isinstance(binding.get("id_path"), list)}
+            id_path = json.loads(next(iter(identities))) if len(identities) == 1 else id_path
+        total, more, rows = lookup(observation, proof.get("total_path")), lookup(observation, proof.get("has_more_path", ["has_more"])), lookup(observation, rows_path)
         # A declaration may itself route its continuation: the response field
-        # that carries the next token, the argument it is passed back in, and
-        # the last-page signal. The graph follows only that declared route.
+        # that carries the next token (or the page number argument), the
+        # argument it is passed back in, and the last-page signal. The graph
+        # follows only that declared route, within the same query scope.
         route = self.continuation_route(descriptor)
         cursor_path, next_path = descriptor.get("paths", {}).get("cursor"), proof.get("next_path")
-        if route and (not cursor_path or cursor_path == [route["argument"]]) and not isinstance(next_path, list):
+        args_sent = self.journal[self.step]["args"]
+        following = ABSENT
+        if route and route["kind"] == "token" and (not cursor_path or cursor_path == [route["argument"]]) and (not isinstance(next_path, list) or next_path == [route["field"]]):
             cursor_path, next_path = [route["argument"]], [route["field"]]
+            if type(more) is not bool and route["null_last"] and route["field"] in observation:
+                more = observation[route["field"]] is not None
+        elif route and route["kind"] == "page" and (not cursor_path or cursor_path == [route["argument"]]):
+            cursor_path, next_path = [route["argument"]], None
+            current = lookup(args_sent, cursor_path, route["first"])
+            pages = observation.get(route["pages_field"]) if route["pages_field"] else None
+            if type(current) is int and type(pages) is int and type(more) is not bool:
+                more = current < pages
+            elif isinstance(structured, dict) and type(total) is int and isinstance(rows, list) and type(more) is not bool:
+                # The declared exact count bounds the route: once every counted
+                # listing has been returned there is nothing further.
+                seen = set(self.pages.get(digest((item, descriptor["name"], {**args_sent, route["argument"]: None}, self.revision)), {}).get("ids", set()))
+                seen |= {str(lookup(row, id_path)) for row in rows if lookup(row, id_path) is not ABSENT}
+                more = len(seen) < total if rows else False
+            following = current+1 if type(current) is int and (more is True or type(more) is not bool and isinstance(rows, list) and bool(rows)) else None
+        if cursor_path:
             # The page node carries its declared route; the graph's native
             # page follow-up reads it from the descriptor's cursor path.
             descriptor = {**descriptor, "paths": {**descriptor.get("paths", {}), "cursor": cursor_path}}
-            if type(more) is not bool and route["null_last"] and isinstance(observation, dict) and route["field"] in observation:
-                more = observation[route["field"]] is not None
         statement = lookup(observation, proof.get("complete_path")) if isinstance(proof.get("complete_path"), list) else ABSENT
         returned = lookup(observation, proof.get("returned_path")) if isinstance(proof.get("returned_path"), list) else ABSENT
         if statement is False:
@@ -1135,41 +1419,81 @@ class PrecisionProofs:
             unique = set()
             valid = type(total) is int and type(returned) is int and returned == total == len(rows) and more is not True
             for record in rows:
-                identity = lookup(record, proof.get("id_path", ["id"]))
+                identity = lookup(record, id_path)
                 if type(identity) not in (int, str) or str(identity) in unique:
                     valid = False
                 unique.add(str(identity))
             if valid and not re.search(r"\bnot\s+(?:exhaustive|complete)\b", description, re.I):
                 declared, more = True, False
-        if not declared:
+        if item not in self.items or not isinstance(rows, list):
             return
-        if item not in self.items or type(total) is not int or total < 0 or type(more) is not bool or not isinstance(rows, list):
-            return
-        ids = {str(lookup(row, proof.get("id_path", ["id"]))) for row in rows if lookup(row, proof.get("id_path", ["id"])) is not ABSENT}
-        args = copy.deepcopy(self.journal[self.step]["args"])
-        cursor = lookup(args, cursor_path, None)
+        if declared and (type(total) is not int or total < 0 or type(more) is not bool):
+            declared = False
+        ids = {str(lookup(row, id_path)) for row in rows if lookup(row, id_path) is not ABSENT}
+        args = copy.deepcopy(args_sent)
+        cursor = lookup(args, cursor_path, None) if cursor_path else None
+        if cursor_path and route and route["kind"] == "page" and cursor is None:
+            cursor = route["first"]
         if cursor_path:
             bind(args, cursor_path, None)
         signature = digest((item, descriptor["name"], args, self.revision))
-        page = self.pages.setdefault(signature, {"ids": set(), "total": total, "seen": set(), "invalid": False, "next": None, "descriptor": descriptor, "args": args, "item": item})
+        echo_field = self.scope_echo(descriptor)
+        echo = observation.get(echo_field, ABSENT) if echo_field else ABSENT
+        page = self.pages.setdefault(signature, {"ids": set(), "total": total, "seen": set(), "invalid": False, "next": None, "descriptor": descriptor, "args": args, "item": item, "echo": echo, "declared": declared})
+        if page.get("total") is None and not page["seen"]:
+            # A registered structured route adopts its first observed count.
+            page["total"], page["echo"] = total, echo
         marker = digest(cursor)
         scope_path = proof.get("args_path")
         echoed = lookup(observation, scope_path) if isinstance(scope_path, list) else ABSENT
-        if page["total"] != total or marker in page["seen"] or echoed is not ABSENT and echoed != self.journal[self.step]["args"]:
-            page["invalid"] = True
+        if page["total"] != total or marker in page["seen"] or echoed is not ABSENT and echoed != args_sent or echo_field and (echo is ABSENT or echo != page["echo"]) or not declared:
+            if declared or page["total"] != total or marker in page["seen"] or echo_field and echo != page["echo"]:
+                page["invalid"] = True
             self.coverage.pop(item, None)
+            page["declared"] = False
         page["seen"].add(marker)
         page["ids"].update(ids)
-        following = lookup(observation, next_path, None) if isinstance(next_path, list) else None
-        if more:
-            if not cursor_path or following is None or digest(following) in page["seen"]:
-                page["invalid"] = True
-            else:
-                page["next"] = following
+        if following is ABSENT:
+            following = lookup(observation, next_path, None) if isinstance(next_path, list) else None
+        if following is not None and cursor_path and digest(following) not in page["seen"] and not page["invalid"]:
+            # Continuation authority: the next page of the same scoped query
+            # may be read; it never certifies coverage by itself.
+            page["next"] = following
+        elif more is True:
+            page["invalid"] = True
+            page["next"] = None
         else:
             page["next"] = None
-            if not page["invalid"] and len(page["ids"]) == total:
-                self.coverage[item] = {"ids": set(page["ids"]), "revision": self.revision}
+        if more is False and page["declared"] and not page["invalid"] and len(page["ids"]) == total:
+            self.coverage[item] = {"ids": set(page["ids"]), "revision": self.revision}
+        size = self.declared_page_size(descriptor)
+        goal = self.contract.get("objective", {})
+        if page["next"] is not None and page["declared"] and type(total) is int and size and (goal.get("mode", "none") != "none" and goal.get("global", True) or not self.candidates(permit_unknown=True)):
+            # A coverage proof needs every remaining page and a read of every
+            # listing not yet opened, plus the minimal finish. When
+            # the declared count and page size show that cannot fit, stop the
+            # traversal now with scoped uncertainty instead of exhausting steps.
+            pages_left = -(-max(0, total-len(page["ids"])) // size)
+            unread = max(0, total-len({row["id"] for row in self.offers.values() if row["live"] and row["id"] in page["ids"]})) if self.action("detail") else 0
+            # The tightest finish after coverage: one fresh read per item
+            # (when a detail tool exists) and the terminal act itself.
+            finish = 1+(len(self.items) if self.action("detail") else 0)
+            if pages_left+unread+finish > self.remaining():
+                page["next"] = None
+                self.emit("blocked", reason="coverage_unreachable_within_limits", pages=pages_left, reads=unread)
+
+    def declared_page_size(self, descriptor):
+        """The page size this search declaration states ("four per page",
+        "pages hold four listings", "returns up to ten listings"), if any."""
+        description = self.schemas.get(descriptor["name"], {}).get("description", "")
+        numerals = "one two three four five six seven eight nine ten eleven twelve".split()
+        count = r"([0-9]+|"+"|".join(numerals)+r")"
+        hit = re.search(r"\b"+count+r"\s+(?:listings?\s+|results?\s+|items?\s+|records?\s+)?(?:per|a|each)\s+(?:page|sheet|call)\b|\b(?:pages?|sheets?)\s+(?:hold|contain|show|carry|list)s?\s+(?:up\s+to\s+|at\s+most\s+)?"+count+r"\b|\breturns?\s+(?:up\s+to\s+|at\s+most\s+)"+count+r"\s+(?:listings|results|items|records)\b", description, re.I)
+        if not hit:
+            return None
+        word = next(group for group in hit.groups() if group).lower()
+        size = int(word) if word.isdigit() else numerals.index(word)+1
+        return size if size > 0 else None
 
     def read_cart_lines(self, rows, proof=None):
         proof = proof if isinstance(proof, dict) else {}
@@ -1214,9 +1538,11 @@ class PrecisionProofs:
         if not unit or not isinstance(key, str):
             return None
         for sentence in re.split(r"(?<=[.!?;])\s+", self.schemas[descriptor["name"]].get("description", "")):
-            names = re.search(r"(?<!\w)"+re.escape(key)+r"(?!\w)", sentence)
-            states = re.search(r"\b(?:is|are)\s+(?:an?\s+)?(?:(?:integer|whole|decimal)\s+)?(?:(?:number|amount)\s+of\s+|(?:denominated\s+|expressed\s+)?in\s+)?(?-i:"+re.escape(unit)+r")(?!\w)", sentence, re.I)
-            if names and states and not re.search(r"\b(?:not|never|except|unless)\b", sentence, re.I):
+            # The sentence names this total field, or this tool's total by an
+            # ordinary noun (the total, totals, the sum, the grand total).
+            names = re.search(r"(?<!\w)"+re.escape(key)+r"(?!\w)", sentence) or re.search(r"\b(?:grand\s+)?(?:totals?|sum)\b|\b(?:all|every)\s+(?:the\s+)?(?:amounts?|figures|money\s+values)\b|^\s*(?:the\s+)?amounts\b", sentence, re.I)
+            states = re.search(r"(?:\b(?:is|are)\s+(?:(?:shown|given|reported|stated|expressed|denominated|quoted|listed)\s+)?|[:=]\s*(?:(?:the\s+)?(?:grand\s+)?total\s+)?)(?:an?\s+)?(?:(?:integer|whole|decimal)\s+)?(?:(?:number|amount)\s+(?:of|in)\s+|(?:denominated\s+|expressed\s+)?in\s+)?(?-i:"+re.escape(unit)+r")(?!\w)", sentence, re.I)
+            if names and states and not re.search(r"\b(?:not|never|except|unless|excluding|before)\b", sentence, re.I):
                 return unit.lower()
         return None
 
@@ -1230,7 +1556,7 @@ class PrecisionProofs:
             if not isinstance(fees, list) or fees and total_value is None:
                 self.unresolved_payable.add(self.cart)
                 self.quotes.pop(self.cart, None)
-        total = self.measure(lookup(observation, proof.get("total_path")), lookup(observation, proof.get("unit_path"), ""))
+        total = self.measure(lookup(observation, proof.get("total_path")), lookup(observation, proof.get("unit_path"), ""), money=True)
         if total and not total[1] and not proof.get("unit_path"):
             stated = self.stated_total_unit(descriptor, proof.get("total_path"))
             if stated:
@@ -1268,7 +1594,7 @@ class PrecisionProofs:
             if exact != expected:
                 return
         charges = self.single_charge(lookup(observation, proof.get("charges_path"), []))
-        if not isinstance(charges, list) or any(self.aligned(self.measure(c, total[1]), total[1]) is None or self.aligned(self.measure(c, total[1]), total[1]) < 0 for c in charges):
+        if not isinstance(charges, list) or any(self.aligned(self.measure(c, total[1], money=True), total[1]) is None or self.aligned(self.measure(c, total[1], money=True), total[1]) < 0 for c in charges):
             self.unresolved_payable.add(exact)
             self.quotes.pop(exact, None)
             return
@@ -1281,7 +1607,7 @@ class PrecisionProofs:
             self.payable_rejections[self.payable_context(exact)] = {"source": self.step, "amount": total, "scope": exact}
         else:
             self.payable_rejections.pop(self.payable_context(exact), None)
-        self.quotes[exact] = {"amount": total, "charges": sum((self.aligned(self.measure(c, total[1]), total[1]) for c in charges), Decimal(0)), "expiry": expiry, "revision": self.revision, "facts": tuple((key, self.offers[key]["facts"]) for key in sorted({(i, s) for i, s, q in exact}) if key in self.offers), "source": self.step}
+        self.quotes[exact] = {"amount": total, "charges": sum((self.aligned(self.measure(c, total[1], money=True), total[1]) for c in charges), Decimal(0)), "expiry": expiry, "revision": self.revision, "facts": tuple((key, self.offers[key]["facts"]) for key in sorted({(i, s) for i, s, q in exact}) if key in self.offers), "source": self.step}
         if descriptor["role"] == "cart_view":
             self.cart, self.cart_known, self.cart_dirty = exact, True, False
             self.cart_seen_step = self.step
@@ -1297,7 +1623,40 @@ class PrecisionProofs:
         if name not in technical and name in row["fields"] and name in row["property_record"] and wire(row["fields"][name]) != wire(row["property_record"][name]):
             return ABSENT, ""
         value = technical.get(name, row["fields"].get(name, row["property_record"].get(name, ABSENT)))
+        if name not in technical and len({wire(v) for record in (row["fields"], row["property_record"]) if isinstance(record, dict) for v in self.spelled(record, name)}) > 1:
+            # Disagreeing separator spellings: no single observed value.
+            return ABSENT, ""
+        if value is ABSENT and name not in technical:
+            # A separator spelling of the same label on this owner record
+            # ("input voltage" for input_voltage) is that field when every
+            # spelling carries one value; disagreeing spellings stay open.
+            variants = {wire(v): v for record in (row["fields"], row["property_record"]) if isinstance(record, dict) for v in self.spelled(record, name)}
+            if len(variants) == 1:
+                value = next(iter(variants.values()))
         return value, row["unit"] if name == "@price" else ""
+
+    def spelled_variants(self, row, field):
+        name = field[len("@product."):] if isinstance(field, str) and field.startswith("@product.") else field
+        return list({wire(value): value for record in (row.get("fields"), row.get("product_fields")) for value in self.spelled(record, name)}.values())
+
+    def contradicted(self, item, row):
+        """A hard predicate that one separator spelling of its field on this
+        record proves and another refutes: the record can never be a
+        verified purchase, and it is not an achievable rival either."""
+        for condition in item.get("constraints", []):
+            if condition.get("hard", True) and self.spelling_conflict(row, condition["field"]):
+                states = {self.predicate_value(item, condition, row, value, "") for value in self.spelled_variants(row, condition["field"])}
+                if False in states and True in states:
+                    return True
+        return False
+
+    @staticmethod
+    def spelled(record, name):
+        """Values of every separator spelling of the label ``name``."""
+        if not isinstance(name, str) or not isinstance(record, dict):
+            return []
+        shape = re.sub(r"[\s_-]+", " ", name).strip().casefold()
+        return [value for key, value in record.items() if isinstance(key, str) and re.sub(r"[\s_-]+", " ", key).strip().casefold() == shape]
 
     def reference(self, proof):
         if not isinstance(proof, dict) or proof.get("id") is None:
@@ -1337,12 +1696,22 @@ class PrecisionProofs:
         return False
 
     def predicate(self, item, condition, row):
-        if self.spelling_conflict(row, condition["field"]) or (item["id"], row["id"], row["sku"], row["facts"], condition["id"]) in self.false_claims:
+        if (item["id"], row["id"], row["sku"], row["facts"], condition["id"]) in self.false_claims:
             return None
+        if self.spelling_conflict(row, condition["field"]):
+            # Distinct values under separator spellings of the field: each is
+            # kept, none is selected as the true value. The predicate holds
+            # only if every one of them proves it; a refuting spelling leaves
+            # a store-side contradiction that neither proves nor refutes it.
+            states = {self.predicate_value(item, condition, row, value, "") for value in self.spelled_variants(row, condition["field"])}
+            return True if states == {True} else False if states == {False} else None
         certified = self.predicate_answers.get((item["id"], condition["id"], row["id"], row["sku"], row["facts"], digest(condition)))
         if type(certified) is bool and self.atomic_value_applicable(condition, row):
             return certified
         actual, unit = self.field(row, condition["field"])
+        return self.predicate_value(item, condition, row, actual, unit)
+
+    def predicate_value(self, item, condition, row, actual, unit):
         expected, expected_unit = condition.get("value"), condition.get("unit", "")
         if condition.get("reference"):
             reference = self.reference(condition["reference"])
@@ -1370,7 +1739,11 @@ class PrecisionProofs:
                 truth = actual != value if operation == "ne" else actual == value if operation in {"eq", "one_of"} else None
             elif isinstance(actual, str) and isinstance(value, str) and operation in {"eq", "one_of", "ne"}:
                 relation = self.meanings.get((item["id"], row["id"], row["sku"], row["facts"], condition["id"], digest((actual, value))))
-                equality = actual == value if condition.get("exact") is True else True if actual.strip().lower() == value.strip().lower() else relation
+                # An exact literal still ignores presentation (case, spacing)
+                # of a descriptive field; identity fields stay byte-exact.
+                identity = condition.get("field") in {"@id", "@sku"} or any(condition.get("field") in r.get("identity_fields", [])+r.get("transaction_fields", []) for r in (row,))
+                presented = re.sub(r"\s+", " ", actual).strip().casefold() == re.sub(r"\s+", " ", value).strip().casefold()
+                equality = (actual == value or presented and not identity) if condition.get("exact") is True else True if actual.strip().lower() == value.strip().lower() else relation
                 truth = not equality if operation == "ne" and equality is not None else equality
             else:
                 truth = None
@@ -1479,7 +1852,7 @@ class PrecisionProofs:
         eligible = [(i, r) for i, r in lines if subset is None or [r["id"], r["sku"]] in subset]
         if rule.get("same_seller") and (any(r["seller"] is None for _, r in eligible) or len({wire(r["seller"]) for _, r in eligible}) > 1):
             return None if rule.get("must_apply") else Decimal(0)
-        base = sum((self.aligned(self.measure(r["price"], r["unit"]), unit)*i["quantity"] for i, r in eligible), Decimal(0))
+        base = sum((self.aligned(self.measure(r["price"], r["unit"], money=True), unit)*i["quantity"] for i, r in eligible), Decimal(0))
         active = bool(eligible) and (base > threshold if rule.get("strict_threshold") else base >= threshold)
         if not active:
             return None if rule.get("must_apply") else Decimal(0)
@@ -1493,14 +1866,26 @@ class PrecisionProofs:
         declared = rules.get("money_unit", "")
         if declared or rules.get("budget") is not None:
             return declared
-        observed = [self.measure(row["price"], row["unit"]) for _, row in lines]
+        observed = [self.measure(row["price"], row["unit"], money=True) for _, row in lines]
         return next((value[1] for value in observed if value is not None), "")
 
     def cost(self, lines, require_quote=True):
-        unit = self.money_unit(lines)
-        components = [self.aligned(self.measure(r["price"], r["unit"]), unit) for _, r in lines]
-        if any(v is None or v < 0 for v in components):
+        if self.budget_debt:
+            # A source cap without a proved literal unit owns no comparison.
             return None
+        unit = self.money_unit(lines)
+        components = [self.aligned(self.measure(r["price"], r["unit"], money=True), unit) for _, r in lines]
+        if any(v is None or v < 0 for v in components):
+            # Listing values without their own unit binding: only a current,
+            # unit-bound payable observation of this exact scope (a declared
+            # cart total or quote) stands for the whole payable.
+            exact = self.scope((r["id"], r["sku"], i["quantity"]) for i, r in lines)
+            quote = self.quotes.get(exact)
+            current = quote and quote["revision"] == self.revision and (quote["expiry"] is None or quote["expiry"] >= self.step+1) and quote["facts"] == tuple((key, self.offers[key]["facts"]) for key in sorted({(identifier, sku) for identifier, sku, _ in exact}))
+            if not current or require_quote and exact in self.unresolved_payable or self.contract.get("rules", {}).get("voucher") or any(row["charges"] != [] for _, row in lines):
+                return None
+            amount = self.aligned(quote["amount"], unit)
+            return amount if amount is not None and amount >= quote["charges"] else None
         subtotal = sum((v*i["quantity"] for (i, _), v in zip(lines, components)), Decimal(0))
         reduction = self.discount(lines, unit, subtotal)
         if reduction is None:
@@ -1510,7 +1895,7 @@ class PrecisionProofs:
             if not isinstance(row["charges"], list):
                 return None
             for charge in row["charges"]:
-                amount = self.aligned(self.measure(charge, row["unit"]), unit)
+                amount = self.aligned(self.measure(charge, row["unit"], money=True), unit)
                 if amount is None or amount < 0:
                     return None
                 charges += amount
@@ -1522,12 +1907,34 @@ class PrecisionProofs:
         current = quote and quote["revision"] == self.revision and (quote["expiry"] is None or quote["expiry"] >= self.step+1) and quote["facts"] == tuple((key, self.offers[key]["facts"]) for key in sorted({(identifier, sku) for identifier, sku, _ in exact}))
         if current:
             amount = self.aligned(quote["amount"], unit)
+            if amount is None and not quote["amount"][1] and quote["amount"][0] == minimum and not (self.contract.get("rules", {}).get("requires_quote") or self.action("quote")):
+                # A total without its own unit binding cannot prove a payable;
+                # numerically equal to the declared-unit minimum it shows no
+                # undeclared charge, so the declared minimum stands.
+                return minimum
             if amount is None or amount < minimum or amount < subtotal-reduction+quote["charges"]:
                 return None
             return amount
         if require_quote and (self.contract.get("rules", {}).get("requires_quote") or self.action("quote")):
             return None
         return minimum
+
+    def unbound_listing_payable(self, lines):
+        """Listing amounts are whole literals without a binding unit, and an
+        actual payable route (cart total or quote) could still bind one."""
+        if self.budget_debt or self.contract.get("rules", {}).get("voucher") or not (self.action("cart_view") or self.action("quote")):
+            return False
+        unit = self.money_unit(lines)
+        for _, row in lines:
+            measured = self.measure(row["price"], row["unit"], money=True)
+            if measured is None or measured[0] < 0 or self.aligned(measured, unit) is not None or row["charges"] != []:
+                return False
+        held = self.quotes.get(self.selected_scope(lines))
+        if held and held["revision"] == self.revision and self.aligned(held["amount"], unit) is None:
+            # The route was already read for this exact scope and bound no
+            # unit; repeating it cannot change the proof.
+            return False
+        return True
 
     def tier(self, item, row):
         rule = next((r for r in self.contract.get("fallbacks", []) if str(r["item"]) == item["id"]), None)
@@ -1639,11 +2046,11 @@ class PrecisionProofs:
         for item, row in lines:
             for criterion in goal.get("criteria", []):
                 value, unit = self.field(row, criterion.get("field"))
-                measured = self.measure(value, unit)
+                measured = self.measure(value, unit, money=criterion.get("field") == "@price")
                 if measured and criterion.get("field") == "@price":
                     money = self.contract.get("rules", {}).get("money_unit", "")
                     if not money:
-                        money = next((r["unit"] for _, r in sorted(self.offers.items()) if r["live"] and self.measure(r["price"], r["unit"]) is not None), "")
+                        money = next((r["unit"] for _, r in sorted(self.offers.items()) if r["live"] and self.measure(r["price"], r["unit"], money=True) is not None), "")
                     value = self.aligned(measured, money)
                 elif measured:
                     value = self.aligned(measured, criterion["unit"]) if criterion.get("unit") is not None else measured[0]
@@ -1674,7 +2081,11 @@ class PrecisionProofs:
                     continue
                 amount = self.cost(lines, quote_required)
                 budget = decimal(self.contract.get("rules", {}).get("budget"))
-                if amount is None or self.over_budget(amount):
+                if amount is None and not quote_required and self.unbound_listing_payable(lines):
+                    # Evidence acquisition only: a payable route that declares
+                    # its unit may bind this basket; never a purchase proof.
+                    pass
+                elif amount is None or self.over_budget(amount):
                     continue
                 ranking = self.objective(lines)
                 if ranking is None and self.contract.get("objective", {}).get("mode", "none") != "none" and quote_required:
@@ -1706,7 +2117,7 @@ class PrecisionProofs:
                     return False
                 for row in rows:
                     eligibility = self.eligibility(item, row)
-                    if eligibility is False:
+                    if eligibility is False or eligibility is None and self.contradicted(item, row):
                         continue
                     rival = self.objective([(item, row)])
                     if rival is None or self.cost([(item, row)]) is None:
@@ -1759,6 +2170,11 @@ class PrecisionProofs:
         if not isinstance(value, dict) or any(k in value for k in ("error", "status", "metadata")):
             return None
         fields = [k for k in ("answer", "reply", "value", "message") if isinstance(value.get(k), (str, bool))]
+        if not fields and descriptor and len(value) == 1:
+            # The message tool's own declaration names its reply field
+            # ("receive their reply as reply_text").
+            declared = re.findall(r"\b(?:reply|response|answer)\s+(?:as|in)\s+([A-Za-z_]\w*)", self.schemas.get(descriptor.get("name"), {}).get("description", ""), re.I)
+            fields = [k for k in declared if isinstance(value.get(k), str)]
         if fields:
             return str(value[fields[0]]) if len(value) == 1 else wire(value)
         if descriptor:
@@ -1817,7 +2233,7 @@ class PrecisionProofs:
                     if operator == "ne":
                         for candidate in candidates:
                             token = re.escape(str(candidate))
-                            rejection = r"\b(?:not|no|never|without|except|excluding|rather than|anything but|avoid)\s+(?:(?!only\b)\w+\s+){0,3}"+token+r"(?!\w)"
+                            rejection = r"(?:\b(?:not|no|never|without|except|excluding|rather than|other than|apart from|aside from|anything but|avoid)|\b(?:is|are)n(?:'|\u2019)t|\b(?:is|are)\s+not)\s+(?:(?!only\b)\w+\s+){0,3}"+token+r"(?!\w)"
                             denial = r"(?<!\w)"+token+r"\s*(?:\?\s*(?:no|not|never)\b|(?:is|was|would be)\s+not\b|isn't\b)"
                             if not re.search(rejection, quote, re.I) and not re.search(denial, quote, re.I):
                                 raise ValueError("negative_operator_not_owned_by_source")
@@ -1960,9 +2376,11 @@ class PrecisionProofs:
     @staticmethod
     def addressed_request(text):
         """Mood markers of a request made to the agent (polite or modal)."""
-        if re.match(r"\s*(?:(?:also|and|but|oh)\s*,?\s+)?please\b", text, re.I):
+        if re.match(r"\s*(?:(?:also|and|but|oh)\s*,?\s+)?(?:please|kindly)\b", text, re.I):
             return True
-        return bool(re.search(r"\byou\s+(?:must|should|need\s+to|have\s+to|are\s+to)\b|\b(?:make|be)\s+sure\b|\b(?:don't|do\s+not)\s+forget\b|\bremember\s+to\b", text, re.I))
+        # A conditional or interrogative request to the agent ("I'd love it
+        # if you could ...", "could you ...") asks for an act just the same.
+        return bool(re.search(r"\byou\s+(?:must|should|need\s+to|have\s+to|are\s+to)\b|\b(?:make|be)\s+sure\b|\b(?:don't|do\s+not)\s+forget\b|\bremember\s+to\b|\b(?:could|would|can|will)\s+you\s+(?:please\s+|kindly\s+)?[a-z]+|\bif\s+you\s+(?:could|would|can)\b|\b(?:i'd|i\s+would|we'd|we\s+would)\s+(?:love|like|appreciate|prefer)\s+(?:it\s+)?(?:if|for)\s+you\b", text, re.I))
 
     def message_allowance_stated(self):
         for sentence in re.split(r"(?<=[.!?])\s+", self.query):
@@ -1972,34 +2390,88 @@ class PrecisionProofs:
 
     def literal_budget_span(self, ceiling, currency):
         """Return whether the source states this ceiling with this literal unit."""
-        tail = r"\s*(?-i:"+re.escape(currency)+r")(?!\w)" if currency else r"(?![\w.])"
-        if any(decimal(hit.group(1)) == ceiling for hit in re.finditer(r"(?<![\w.+-])([0-9]+(?:\.[0-9]+)?)"+tail, self.query)):
+        tail = r"\s*(?-i:"+re.escape(currency)+r")(?!\w)" if currency else r"(?!\s*[^\W\d_])(?!\.[0-9])"
+        if any(figure(hit.group(1)) == ceiling for hit in re.finditer(FIGURE+tail, self.query)):
             return True
         if not currency:
             return False
         # A literal unit written immediately before the ceiling is the same
-        # span ("below PHP 500"), unless that unit already closes a preceding
-        # amount, where it is that other operand's unit.
-        for hit in re.finditer(r"(?<![\w.])(?-i:"+re.escape(currency)+r")[ \t]*([0-9]+(?:\.[0-9]+)?)(?![\w.])", self.query):
+        # span ("below PHP 500", sentence-final "EUR 24."), unless that unit
+        # already closes a preceding amount, where it is that other operand's unit.
+        for hit in re.finditer(r"(?<![\w.])(?-i:"+re.escape(currency)+r")[ \t]*"+PREFIXED_FIGURE+r"(?!\w)", self.query):
             owner = re.search(r"[0-9](?:\.[0-9]+)?\s*$", self.query[:hit.start()])
-            if decimal(hit.group(1)) == ceiling and owner is None:
+            if figure(hit.group(1)) == ceiling and owner is None:
                 return True
         return False
 
-    def monetary_comparisons(self, statement):
-        currency = str(self.contract.get("rules", {}).get("money_unit", ""))
-        if not currency:
+    def money_declarations(self):
+        """Store sentences that state what its money values are denominated in."""
+        sentences = []
+        for function in self.schemas.values():
+            for sentence in re.split(r"(?<=[.!?;])\s+", str(function.get("description", ""))):
+                if re.search(r"\b(?:prices?|totals?|amounts?|costs?|payables?|charges?|fees?|sums?|due)\b|_(?:cost|total|price|due)\b", sentence, re.I):
+                    sentences.append(sentence)
+        return sentences
+
+    def source_cap_unit(self, ceiling):
+        """Account for the source spending cap when the compiled unit is empty.
+
+        Every source literal with a comparison or a spending role, or the
+        compiled ceiling itself, is a cap node with its literal unit words.
+        The unit is repaired only when that exact source unit phrase is also
+        the store's declared money unit; otherwise the cap remains a debt that
+        no order or cap-dependent decline can discharge.
+        """
+        self.budget_debt = None
+        declarations = self.money_declarations()
+        caps = []
+        for hit in re.finditer(FIGURE, self.query):
+            amount = figure(hit.group(1))
+            clause = re.split(r"[,;:!?()\n]|\.(?![0-9])", self.query[hit.end():])[0]
+            words = list(re.finditer(r"[^\W\d_][\w'’-]*", clause))[:4]
+            phrases = [clause[:word.end()].strip() for index, word in enumerate(words) if not clause[(words[index-1].end() if index else 0):word.start()].strip()]
+            prefix = re.search(r"(?:^|(?<=[\s(]))([^\w\s,.;:!?()'\"]|[A-Z]{2,4})[ \t]?$", self.query[:hit.start()])
+            if prefix:
+                phrases.append(prefix.group(1))
+            if not phrases:
+                continue
+            sentence = re.split(r"(?<=[.!?])\s+", self.query[:hit.start()])[-1]+re.split(r"(?<=[.!?])\s+", self.query[hit.start():])[0]
+            related = [unit for unit in phrases if any(number == amount for number, _, _ in self.monetary_comparisons(self.query, unit))]
+            spending = re.search(r"\b(?:spend\w*|pay\w*|budget\w*|afford\w*|cost\w*|price\w*|cap|ceiling|money)\b", sentence, re.I)
+            if not (related and spending or ceiling is not None and amount == ceiling):
+                continue
+            declared = [unit for unit in phrases if any(re.search(r"(?<!\w)"+re.escape(unit)+r"(?!\w)", line) for line in declarations)]
+            caps.append((amount, max(declared, key=len) if declared else None, phrases))
+        if not caps:
+            return ""
+        units = {unit for _, unit, _ in caps}
+        if None in units or len(units) != 1:
+            self.budget_debt = {"amounts": [str(amount) for amount, _, _ in caps], "reason": "source_cap_unit_unresolved"}
+            self.emit("blocked", reason="source_cap_unit_unresolved")
+            if ceiling is None:
+                self.contract.setdefault("rules", {})["budget"] = min(amount for amount, _, _ in caps)
+            return ""
+        return units.pop()
+
+    def monetary_comparisons(self, statement, currency=None):
+        currency = str(self.contract.get("rules", {}).get("money_unit", "")) if currency is None else str(currency)
+        if not currency or not isinstance(statement, str):
             return []
         # Parse operator tokens as a whole before creating a money node. The
         # longest suffix wins, so inclusive or negated operators cannot donate
         # an inner strict word to another predicate.
         inclusive = ["less than or equal to", "lower than or equal to", "cheaper than or equal to", "at or below", "at or under", "at most", "no more than", "not more than", "never more than", "no pricier than", "not pricier than", "no dearer than", "not dearer than", "no higher than", "not higher than", "no greater than", "not greater than", "not exceeding", "never exceeding", "does not exceed", "do not exceed", "not above", "not over", "not going above", "not going over", "up to and including", "up to", "a maximum of", "maximum of", "maximum", "an upper limit of", "with a hard limit of", "a hard limit of", "hard limit of", "upper limit of", "a ceiling of", "ceiling of", "within a", "within"]
         inclusive += ["at the very most", "nothing beyond", "a budget topping out at", "budget topping out at"]
+        inclusive += ["not paying over", "not paying more than", "not spending over", "not spending more than", "won t pay more than", "won t spend more than", "will not pay more than", "will not spend more than"]
         exclusive = ["strictly below", "strictly under", "less than", "lower than", "lower in price than", "cheaper than", "under", "below", "beneath", "under the", "below the", "beneath the", "strictly under the", "strictly below the", "short of", "not at least", "not reaching"]
         relations = [(phrase.split(), relation) for relation, phrases in ((False, inclusive), (True, exclusive)) for phrase in phrases]
         relations.sort(key=lambda row: len(row[0]), reverse=True)
         output = []
-        for operand in re.finditer(r"(?<![\w.+-])([0-9]+(?:\.[0-9]+)?)\s*"+"(?-i:"+re.escape(currency)+")"+r"(?![\w])", statement, re.I):
+        # A literal unit written immediately before the whole amount is the
+        # same operand ("no more than EUR 24."), unless it closes an earlier amount.
+        suffixed = list(re.finditer(FIGURE+r"\s*"+"(?-i:"+re.escape(currency)+")"+r"(?![\w])", statement, re.I))
+        prefixed = [hit for hit in re.finditer(r"(?<![\w.])(?-i:"+re.escape(currency)+r")[ \t]*"+PREFIXED_FIGURE+r"(?!\w)", statement) if not re.search(r"[0-9]\s*$", statement[:hit.start()]) and not any(a.start() <= hit.start() < a.end() for a in suffixed)]
+        for operand in sorted(suffixed+prefixed, key=lambda hit: hit.start()):
             before = re.split(r"[;!?\n]|\.(?!\d)", statement[:operand.start()])[-1]
             tokens = list(re.finditer(r"[a-z]+", before.casefold()))
             words = [token.group() for token in tokens]
@@ -2019,8 +2491,8 @@ class PrecisionProofs:
             tail_word = tail.group().strip().lower() if tail else ""
             if tail_word in {"mark", "line"} and (not found or not found[1]):
                 continue
-            output.append((decimal(operand.group(1)), bool(found and found[1]), (beginning,ending)))
-        for operand in re.finditer(r"(?<![\w.+-])([0-9]+(?:\.[0-9]+)?)\s*"+"(?-i:"+re.escape(currency)+")"+r"(?!\w)", statement, re.I):
+            output.append((figure(operand.group(1)), bool(found and found[1]), (beginning,ending)))
+        for operand in sorted(suffixed+prefixed, key=lambda hit: hit.start()):
             if any(start <= operand.start() and end >= operand.end() for _, _, (start, end) in output):
                 continue
             cuts = [m.end() for m in re.finditer(r"[;!?\n]|\.(?!\d)", statement[:operand.start()])]
@@ -2032,10 +2504,14 @@ class PrecisionProofs:
             words = re.findall(r"[a-z]+", leading.lower())
             spending = len(words) >= 3 and words[-3:] in [["i", "can", "spend"], ["we", "can", "spend"], ["i", "may", "spend"], ["we", "may", "spend"]]
             funds = re.search(r"\b(?:i(?:'ve| have)|we(?:'ve| have))\s+got\s*$", leading, re.I) is not None and re.match(r"\s+to\s+spend\b", tail, re.I) is not None
+            # An appositive cap label restating this very amount and unit
+            # ("(spending cap: 2,500 US cents)") is the same proposition.
+            restated = re.match(r"\s*\(\s*(?:(?:spending|budget|price|hard)\s+)?(?:cap|ceiling|limit|maximum|budget)\s*[:=]\s*"+re.escape(operand.group(0).strip())+r"\s*\)", tail, re.I)
+            tail = tail[restated.end():] if restated else tail
             cap = re.search(r"\bnot\s+(?:a(?:\s+single)?|one)\s+\w+\s+(?:over|above)(?:\s+that)?\b|\b(?:that(?:'s| is)|my|our|the)\s+(?:my\s+|our\s+)?ceiling\b", tail, re.I) is not None
             ambiguous = re.search(r"\d|\b(?:at least|minimum|around|roughly|approximately|or more)\b", tail, re.I) is not None
             if (spending or funds) and cap and not ambiguous:
-                output.append((decimal(operand.group(1)), False, (start, end)))
+                output.append((figure(operand.group(1)), False, (start, end)))
         return output
 
     def resource_count_edge(self, statement, token):
@@ -2068,18 +2544,18 @@ class PrecisionProofs:
         roles = {"budget","cost","price","payable","total","spend","spending","pay","paying","fee","fees","charge","charges"}
         active_money = bool(self.monetary_comparisons(getattr(self, "query", statement)))
         source_text = getattr(self, "query", statement)
-        source_amounts = re.finditer(r"(?<![\w.+-])[0-9]+(?:\.[0-9]+)?\s*(?-i:"+re.escape(declared)+r")(?!\w)",source_text,re.I) if declared else ()
+        source_amounts = re.finditer(FIGURE+r"\s*(?-i:"+re.escape(declared)+r")(?!\w)",source_text,re.I) if declared else ()
         for amount_node in source_amounts:
             before = re.split(r"[;!?\n]|\.(?!\d)",source_text[:amount_node.start()])[-1]
             cap_owner = re.search(r"\b(?:budget|cap|ceiling|limit|maximum)(?:\s+(?:of|is|to))?(?:\s+now)?\s*[:=]?\s*$",before,re.I)
             if cap_owner and not re.match(r"\s+(?:or|at|inclusive|mark|cap|limit|minimum|maximum)\b",source_text[amount_node.end():],re.I): active_money = True
         operator_terms = {"not","no","never","at","least","most","less","lower","cheaper","more","higher","greater","than","or","equal","to","the","same","as","strictly","under","below","beneath","above","over","within","minimum","maximum","of"}
-        for edge in re.finditer(r"(?<![\w.+-])([+-]?[0-9]+(?:\.[0-9]+)?)\s*([A-Za-z][\w-]*)",statement,re.I):
+        for edge in re.finditer(r"(?<![\w.,+-])([+-]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?)(?!,?[0-9])\s*([A-Za-z][\w-]*)",statement,re.I):
             prefix = re.split(r"[;.!?\n,]|\b(?:and|but)\b",statement[:edge.start()],flags=re.I)[-1]
             tokens = re.findall(r"[a-z]+",prefix.lower())
             role_nodes = [index for index,token in enumerate(tokens) if token in roles]
             if not role_nodes:
-                original = self.original_money_edge(tokens,decimal(edge.group(1)),edge.group(2),statement)
+                original = self.original_money_edge(tokens,figure(edge.group(1)),edge.group(2),statement)
                 canonical = prefix+edge.group(1)+" "+declared
                 if not active_money or not tokens or not set(tokens)<=operator_terms or not (original or self.monetary_comparisons(canonical)):
                     continue
@@ -2097,7 +2573,7 @@ class PrecisionProofs:
                 for predicate in item.get("constraints",[]):
                     quote = predicate.get("quote","")
                     unit = predicate.get("unit")
-                    if predicate.get("field") not in {"@price","price","cost","total","payable"} and isinstance(quote,str) and quote in statement and edge.group() in quote and unit and re.match(re.escape(str(unit))+r"(?!\w)",suffix) and decimal(predicate.get("value"))==decimal(edge.group(1)):
+                    if predicate.get("field") not in {"@price","price","cost","total","payable"} and isinstance(quote,str) and quote in statement and edge.group() in quote and unit and re.match(re.escape(str(unit))+r"(?!\w)",suffix) and decimal(predicate.get("value"))==figure(edge.group(1)):
                         measurement = True
             if not measurement:
                 return True
@@ -2109,7 +2585,7 @@ class PrecisionProofs:
             return []
         linked = self.monetary_comparisons(self.query)
         nodes = []
-        for token in re.finditer(r"(?<![\w.+-])([0-9]+(?:\.[0-9]+)?)\s*"+"(?-i:"+re.escape(currency)+")"+r"(?!\w)", self.query, re.I):
+        for token in re.finditer(FIGURE+r"\s*"+"(?-i:"+re.escape(currency)+")"+r"(?!\w)", self.query, re.I):
             if any(start <= token.start() and end >= token.end() for _, _, (start,end) in linked):
                 continue
             boundaries = [m.end() for m in re.finditer(r"[;!?\n]|\.(?!\d)", self.query[:token.start()])]
@@ -2118,15 +2594,15 @@ class PrecisionProofs:
             end = token.end()+ending.start() if ending else len(self.query)
             fragment = self.query[start:end].strip()
             if self.unproved_money_relation(fragment):
-                count = len(re.findall(r"(?<![\w.+-])[0-9]+(?:\.[0-9]+)?", fragment))
+                count = len(re.findall(FIGURE, fragment))
                 leading = self.query[start:token.start()]
                 words = re.findall(r"[a-z]+", leading.lower())
-                prior = self.original_money_edge(words, decimal(token.group(1)), currency, fragment)
+                prior = self.original_money_edge(words, figure(token.group(1)), currency, fragment)
                 approximate = words[-1:] in [["around"], ["about"], ["roughly"], ["approximately"], ["near"], ["lowish"], ["highish"]] or words[-2:] in [["lowish", "at"], ["highish", "at"]]
                 width = 2 if words[-2:] in [["lowish", "at"], ["highish", "at"]] else 1
                 approximate &= len(words) <= width or words[-width-1] not in {"not", "no", "never"}
-                approximate = self.financial_approximation(fragment, decimal(token.group(1)), currency)
-                nodes.append({"source": fragment, "span": [token.start(), token.end()], "number": decimal(token.group(1)), "currency": currency, "isolated": count == 1, "proved": False, "prior_edge": prior, "approximate": approximate})
+                approximate = self.financial_approximation(fragment, figure(token.group(1)), currency)
+                nodes.append({"source": fragment, "span": [token.start(), token.end()], "number": figure(token.group(1)), "currency": currency, "isolated": count == 1, "proved": False, "prior_edge": prior, "approximate": approximate})
         return nodes
 
     def budget_item_attachment(self, source, monetary_token):
@@ -2159,8 +2635,8 @@ class PrecisionProofs:
 
     def financial_approximation(self, text, amount, currency):
         """Prove an approximate edge, retaining independent source graph nodes."""
-        literal = list(re.finditer(r"(?<![\w.+-])([0-9]+(?:\.[0-9]+)?)\s*"+re.escape(currency)+r"(?!\w)", text))
-        if len(literal) != 1 or decimal(literal[0][1]) != amount: return False
+        literal = list(re.finditer(FIGURE+r"\s*"+re.escape(currency)+r"(?!\w)", text))
+        if len(literal) != 1 or figure(literal[0][1]) != amount: return False
         before, after = text[:literal[0].start()].strip(), text[literal[0].end():].strip(" .!")
         words = re.findall(r"[a-z]+", before.lower())
         modifiers = [["around"], ["about"], ["roughly"], ["approximately"], ["near"], ["lowish"], ["highish"], ["lowish", "at"], ["highish", "at"]]
@@ -2287,8 +2763,8 @@ class PrecisionProofs:
     def nominal_money_node(self, node):
         if not node.get("isolated") or self.query.count(node["source"]) != 1:
             return False
-        operand = list(re.finditer(r"(?<![\w.+-])([0-9]+(?:\.[0-9]+)?)\s+"+re.escape(node["currency"])+r"(?!\w)", node["source"]))
-        if len(operand) != 1 or decimal(operand[0][1]) != node["number"]:
+        operand = list(re.finditer(FIGURE+r"\s+"+re.escape(node["currency"])+r"(?!\w)", node["source"]))
+        if len(operand) != 1 or figure(operand[0][1]) != node["number"]:
             return False
         before, after = node["source"][:operand[0].start()], node["source"][operand[0].end():]
         determiner = r"(?:(?:the|my|our|an?|a)\s+)?"
@@ -2381,7 +2857,7 @@ class PrecisionProofs:
         if not currency:
             return False
         money_nodes = self.monetary_comparisons(statement)
-        for operand in re.finditer(r"(?<![\w.+-])([0-9]+(?:\.[0-9]+)?)\s*"+"(?-i:"+re.escape(currency)+")"+r"(?!\w)", statement, re.I):
+        for operand in re.finditer(FIGURE+r"\s*"+"(?-i:"+re.escape(currency)+")"+r"(?!\w)", statement, re.I):
             if any(start <= operand.start() and end >= operand.end() for _, _, (start,end) in money_nodes):
                 continue
             left = re.split(r"[;!?]|\.(?!\d)",statement[:operand.start()])[-1]
@@ -2393,8 +2869,22 @@ class PrecisionProofs:
             simple_cap = re.search(r"\b(?:budget|cap|ceiling|limit|maximum)(?:\s+(?:of|is|to))?(?:\s+now)?\s*[:=]?\s*$",left,re.I) is not None or re.fullmatch(r"(?:use|keep)\s+",left,re.I) is not None
             if simple_cap and not re.match(r"\s+(?:or|at|inclusive|mark|cap|limit|minimum|maximum)\b",right,re.I):
                 continue
+            if self.historical_money_fact(statement, operand):
+                continue
             return True
         return False
+
+    @staticmethod
+    def historical_money_fact(statement, operand):
+        """A completed past payment ("Last month I paid 600 PHP for a pair")
+        is context owned by its own clause, not a spending relation. Any
+        modal, comparison, negation or budget word in that clause keeps it a
+        relation that still needs proof."""
+        head = re.split(r"[;!?\n]|\.(?![0-9])", statement[:operand.start()])[-1]
+        rest = re.split(r"[;!?\n,]|\.(?![0-9])", statement[operand.end():])[0]
+        if not re.search(r"\b(?:I|we)\s+(?:(?:once|previously|already|originally)\s+)?(?:paid|spent)\s*$", head, re.I):
+            return False
+        return not re.search(r"\b(?:can|could|will|would|won't|shall|should|must|may|might|need|needs|want|wants|budget|limit|cap|ceiling|most|least|more|less|fewer|than|up|under|below|over|above|exceed\w*|within|no|not|never|again|same|maximum|minimum|only|each|per)\b|[0-9]", head+" "+rest, re.I)
 
     def money_revision_node(self, change, statement):
         # A graph revision gets one complete source-clause owner, not the
@@ -2419,7 +2909,7 @@ class PrecisionProofs:
         erased = set()
         for _, _, (start,end) in self.monetary_comparisons(phrase):
             erased.update(range(start,end))
-        for match in re.finditer(r"(?<![\w.+-])[0-9]+(?:\.[0-9]+)?\s+"+"(?-i:"+re.escape(currency)+")"+r"(?!\w)", phrase, re.I):
+        for match in re.finditer(FIGURE+r"\s+"+"(?-i:"+re.escape(currency)+")"+r"(?!\w)", phrase, re.I):
             erased.update(range(*match.span()))
         remaining = "".join(letter if index not in erased else " " for index,letter in enumerate(phrase))
         remaining = re.sub(r"^(?:actually|wait)\s+", "", remaining, flags=re.I)
@@ -2693,7 +3183,7 @@ class PrecisionProofs:
         """No binding content: no digits, requirement/condition/request
         markers, or an observed value (other than the kept committed ones)."""
         words = phrase.lower().replace("’", "'")
-        if re.search(r"[0-9]", words) or re.search(r"\b(?:must|shall|should|ought|need(?:s|ed)?|requires?|required|has\s+to|have\s+to|necessary|essential|mandatory|unless|provided|except|as\s+long\s+as|only|but|though|although|however|instead|prefer\w*|if|please|wants?|ensure|make\s+sure|also|too|as\s+well|additionally|plus|another)\b", words):
+        if re.search(r"[0-9]", words) or re.search(r"\b(?:must|shall|should|ought|need(?:s|ed)?|requires?|required|has\s+to|have\s+to|necessary|essential|mandatory|unless|provided|except|(?:as|so)\s+long\s+as|only|but|though|although|however|instead|prefer\w*|if|please|wants?|ensure|make\s+sure|also|too|as\s+well|additionally|plus|another)\b", words):
             return False
         kept = {str(value).strip().lower() for value in keep}
         for row in self.offers.values():
@@ -2712,11 +3202,26 @@ class PrecisionProofs:
         aversion, or a property of the alternatives."""
         words = phrase.lower().replace("’", "'")
         reply = str(source).lower().replace("’", "'")
-        carrier = re.search(r"\b(?:any|anything|whatever|whichever|either)\b|\b(?:open|undecided)\b|\bno\s+(?:preference|opinion|strong\s+feelings)\b|\bnothing\s+in\s+particular\b|\b(?:doesn't|does\s+not|don't|do\s+not)\s+matter\b", reply)
+        # Free choice, delegation of the choice to the agent, or a negated
+        # concern predicate; each is a grammatical carrier, not a sentence list.
+        carrier = re.search(r"\b(?:any|anything|whatever|whichever|either)\b|\b(?:open|undecided)\b|\bno\s+(?:preference|opinion|strong\s+feelings)\b|\bnothing\s+in\s+particular\b|\b(?:doesn't|does\s+not|don't|do\s+not)\s+matter\b", reply) \
+            or re.search(r"\bup\s+to\s+you\b|\byour\s+(?:call|choice|pick|decision|discretion|judg(?:e)?ment)\b|\bdealer's\s+choice\b|\b(?:choose|pick|decide|select)\s+for\s+(?:me|us)\b|\bsurprise\s+(?:me|us)\b|\b(?:leave|leaving)\s+it\s+(?:with|to)\s+you\b|\b(?:go|going)\s+with\s+your\s+(?:gut|instinct|judg(?:e)?ment)\b|\byou\s+(?:decide|choose|pick)\b", reply) \
+            or re.search(r"\bnot\s+(?:fussed|bothered|picky|fussy|particular|choosy)\b|\b(?:couldn't|could\s+not|don't|do\s+not)\s+care\b|\bcare\s+less\b|\b(?:doesn't|does\s+not)\s+bother\s+(?:me|us)\b|\b(?:don't|do\s+not)\s+mind\b", reply)
         if not carrier or re.search(r"\b(?:constraints?|conditions?|requirements?|restrictions?|rules?|appl(?:y|ies)|in\s+effect|unhappy|displeased|dissatisfied|dislike|hate)\b", words):
+            return False
+        if PrecisionProofs.substantive_structure(words):
+            # An exclusion, comparison or condition is its own proposition;
+            # an indifference label cannot erase it.
             return False
         predicate = re.match(r"\s*(?:either|any)(?:\s+(?:one|kind|type|of\s+them))?\s+(?:is|are|would\s+be)\s+(\w+)", words)
         return not predicate or predicate.group(1) in {"fine", "okay", "ok", "acceptable", "satisfactory", "good", "great"}
+
+    @staticmethod
+    def substantive_structure(phrase):
+        """Exclusion, comparison, condition or negated predication of the
+        alternatives: a proposition beyond indifference."""
+        words = str(phrase).lower().replace("\u2019", "'")
+        return bool(re.search(r"\b(?:other\s+than|apart\s+from|aside\s+from|except|excluding|but\s+not|anything\s+but|away\s+from|rather\s+than|instead\s+of|so\s+long\s+as|as\s+long\s+as|provid(?:ed|ing)|unless|if|ideally|preferably|only|just\s+not)\b|\b[a-z]+er\s+than\b|\b(?:more|less)\s+[a-z]+\s+than\b|\b(?:it|that|they)(?:'s|\s+is|\s+are|'re)\s+not\b|\b(?:it|that)\s+isn't\b|\bthey\s+aren't\b|\bnot\s+(?:a|an|the|too|so|very)\s+[a-z]+|\b[a-z]+-ish\b", words))
 
     def restating_tail(self, phrase, changes):
         """A tail pointing back at the committed need that only rules out
@@ -3041,7 +3546,25 @@ class PrecisionProofs:
                     entailed.append({**predicate,"op":operator})
         return entailed
 
+    def exclusion_proposition(self, phrase, proposal, locations):
+        """A complete exclusion clause whose only argument is this change's
+        literal value ("Anything other than navy", "Whichever, so long as
+        it's not navy"). The negation must govern the value itself; any other
+        object, comparison or condition is not owned by the change."""
+        value = proposal.get("value")
+        if proposal.get("op") != "ne" or not isinstance(value, str) or not value.strip():
+            return False
+        names = sorted({str(f).replace("@product.", "").replace("_", " ") for _, f in locations if f}, key=len, reverse=True)
+        noun = r"(?:\s+(?:"+"|".join(re.escape(n) for n in names)+r"|one|kind|type|colou?r|shade))?" if names else r"(?:\s+(?:one|kind|type))?"
+        free = r"(?:(?:any|anything|whichever|whatever|either)"+noun+r"(?:\s+(?:you|they)\s+(?:pick|choose|like|want|find|prefer|select))?\s*,?\s*)?"
+        link = r"(?:(?:so|as)\s+long\s+as\s+|provided\s+(?:that\s+)?|providing\s+|just\s+|only\s+)?"
+        negation = r"(?:(?:it|that|they)\s*(?:'s|\u2019s|\s+is|\s+are|'re)\s+not\s+|(?:it|that)\s+isn(?:'|\u2019)t\s+|(?:they)\s+aren(?:'|\u2019)t\s+|not\s+|other\s+than\s+|anything\s+but\s+|but\s+not\s+|except\s+(?:for\s+)?|no\s+)"
+        literal = r"(?:(?:a|an|the)\s+)?"+re.escape(value.strip())+noun
+        return re.fullmatch(r"\s*"+free+link+negation+literal+r"\s*[.!]?\s*", phrase, re.I) is not None
+
     def scalar_proposition(self, phrase, proposal, locations):
+        if self.exclusion_proposition(phrase, proposal, locations):
+            return True
         literals = proposal.get("value")
         literals = literals if isinstance(literals, list) else [literals]
         current = phrase
@@ -3111,6 +3634,11 @@ class PrecisionProofs:
                     witnesses.append(whole)
             candidates = self.source_parts(str(entry.get("quote", "")))
             candidates += [phrase for phrase in self.source_parts(text) if str(entry.get("quote", "")) in phrase and phrase not in candidates]
+            if entry.get("op") == "ne" and str(entry.get("quote", "")).strip() and str(entry.get("quote", "")) not in candidates:
+                # A free-choice head and its exclusion are one proposition
+                # ("Whichever, so long as it's not navy"); only the complete
+                # quoted clause can own both parts.
+                candidates.append(str(entry.get("quote", "")).strip())
             for phrase in candidates:
                 target = str(entry.get("target", ""))
                 values = entry.get("value") if isinstance(entry.get("value"), list) else [entry.get("value")]
@@ -3175,6 +3703,8 @@ class PrecisionProofs:
                     same = True
             if same:
                 continue
+            if self.procedure_reply_edge(core, question):
+                continue
             acknowledgment = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)\s+"+"(?-i:"+re.escape(str(rules.get("money_unit","")))+")"+r"\s+is\s+(?:fine|okay|acceptable)",core,re.I)
             if acknowledgment and "approval" in question.get("propositions",[]) and not any(a<finish and b>start for a,b in condition_ranges) and self.speech_proof(core,start,text,question,reading):
                 continue
@@ -3230,6 +3760,37 @@ class PrecisionProofs:
             elif core:
                 unresolved.append(phrase)
         return unresolved
+
+    def procedure_reply_edge(self, fragment, question):
+        """A reply node owned by a before-read procedure question.
+
+        Indifference whose topic is a word of the asked question ("Any brand
+        is fine" to "Which brand do you trust?") states no requirement, and a
+        bare go-ahead for the gated read act ("go ahead", "search") only
+        releases that read. Any object, value, purchase act or other verb
+        stays an unaccounted condition.
+        """
+        if question.get("propositions") != ["procedure"] or question.get("gate") not in {"before_search", "before_detail"}:
+            return False
+        words = re.findall(r"[a-z]+", fragment.lower().replace("\u2019", "'"))
+        while words and words[0] in {"yes", "yeah", "yep", "sure", "ok", "okay", "please", "just", "so", "then", "and"}:
+            words = words[1:]
+        while words and words[-1] in {"please", "now", "then", "thanks"}:
+            words = words[:-1]
+        if not words:
+            return False
+        topics = {word for word in re.findall(r"[a-z]+", str(question.get("message", "")).lower()) if len(word) > 2 and word not in {"which", "what", "who", "whom", "whose", "how", "you", "your", "the", "for", "and", "are", "does", "did", "can", "could", "would", "should", "will", "any", "this", "that", "trust", "like", "prefer", "want", "need", "have"}}
+        if any(self.indifferent_field_edge(" ".join(words), {"propositions": ["observed_property"], "field": topic}) for topic in topics):
+            return True
+        reads = {"search", "look", "browse", "open", "check", "shop"}
+        go = [["go", "ahead"], ["carry", "on"], ["proceed"], ["continue"], ["feel", "free"]]
+        for head in go:
+            if words[:len(head)] == head:
+                rest = words[len(head):]
+                if rest[:1] in [["and"], ["to"], ["with"]]:
+                    rest = rest[1:]
+                return rest in [[]]+[[verb] for verb in reads]+[[verb, "away"] for verb in reads]+[[verb, "around"] for verb in reads]
+        return words in [[verb] for verb in reads]+[[verb, "away"] for verb in reads]
 
     def atomic_evidence(self, source, proposition):
         if not proposition.get("atomic_equality"):
@@ -3568,8 +4129,12 @@ class PrecisionProofs:
         groups = {}
         for name in list(view):
             groups.setdefault(re.sub(r"[\s_-]+", " ", str(name)).strip().casefold(), []).append(name)
-        for labels in groups.values():
+        shapes = {re.sub(r"[\s_-]+", " ", str(name)).strip().casefold(): name for name in requested if isinstance(name, str)}
+        for shape, labels in groups.items():
             if len(labels) < 2:
+                # A lone separator spelling of a requested label is that label.
+                if shape in shapes and labels[0] != shapes[shape] and shapes[shape] not in view:
+                    view[shapes[shape]] = view.pop(labels[0])
                 continue
             keep = next((label for label in sorted(labels, key=str) if label in requested), min(labels, key=str))
             values = {wire(view[label]) for label in labels}
@@ -3713,13 +4278,24 @@ class PrecisionProofs:
         """'whole' when the declared amount carries mandatory charges or is
         what the payer owes; 'part' when it is declared before/without those
         charges or as a shelf/list/item price; otherwise None."""
-        fee = r"(?:delivery|delivered|deliveries|shipping|shipped|postage|handling|tax|taxes|fee|fees|charge|charges|duty|duties|freight|carriage)"
+        fee = r"(?:delivery|delivered|deliveries|shipping|shipped|postage|handling|tax|taxes|fee|fees|charge|charges|surcharges?|duty|duties|freight|carriage)"
         if re.search(r"\b(?:before|excluding|exclusive\s+of|without|net\s+of|minus|less|not\s+(?:counting|including)|ex\.?)\s+(?:(?:any|all|the|mandatory)\s+)*"+fee+r"\b", description, re.I) \
                 or re.search(r"\b"+fee+r"\s+(?:is\s+|are\s+)?(?:calculated|added|charged|billed|applied)\s+(?:at\s+checkout|later|separately|afterwards)\b", description, re.I) \
-                or re.search(r"\b(?:shelf|list|unit|base|sticker|item|per[- ](?:item|unit))\s+(?:price|cost)\b", description, re.I):
+                or re.search(r"\b(?:shelf|list|unit|base|sticker|item|per[- ](?:item|unit)|bare|catalog(?:ue)?|tag)\s+(?:price|cost)\b|\bprice\s+tag\b|\blabel\b", description, re.I) \
+                or re.search(r"\b(?:excluding|exclusive\s+of|not\s+including)\s+[\w-]|\bwithout\s+(?:the\s+|any\s+)?(?:(?-i:[A-Z]{2,4})\b|[\w-]+\s+(?:costs?|charges?|fees?))|\b(?-i:[A-Z]{2,4})\s+extra\b|\b[\w-]+\s+(?:costs?|charges?|fees?)\s+extra\b|\b(?:not|never)\s+included\b|\b(?:charged|added|billed|applied|paid)\s+(?:later|separately|afterwards|at\s+checkout)\b", description, re.I):
             return "part"
         if re.search(r"\b"+fee+r"\b", description, re.I) or re.search(r"\b(?:all[- ]in(?:clusive)?|landed|out[- ]the[- ]door|door[- ]to[- ]door|owed)\b", description, re.I) \
                 or re.search(r"\b(?:you|shopper|buyer|customer)\s+(?:will\s+)?(?:be\s+)?(?:charged|billed|pay|owe)\b|\b(?:amount|total|sum)\s+(?:due|payable|to\s+pay)\b", description, re.I):
+            return "whole"
+        # What the amount covers, structurally: something included on top of
+        # the item ("including VAT", "inclusive of courier costs", "once
+        # packaging and insurance are applied"), or the amount the payer
+        # actually parts with (card, bill, till, sum to be paid, spends).
+        informational = r"(?:stock|availability|inventory|details?|descriptions?|images?|photos?|reviews?|ratings?|specs?|specifications|attributes|variants?|options|sizes?|colou?rs?|metadata|lines?|items?|ids?|status)"
+        included = [hit.group(1) for hit in re.finditer(r"\b(?:including|inclusive\s+of|incl\.?)\s+((?:[\w-]+\s*){1,4})", description, re.I)]
+        if any(not re.search(r"\b"+informational+r"\b", phrase, re.I) for phrase in included) \
+                or re.search(r"\b(?:once|after)\s+(?:[\w-]+\s+){1,5}(?:are|is|have\s+been|has\s+been)\s+(?:applied|added|included|charged)\b", description, re.I) \
+                or re.search(r"\bappears?\s+on\s+(?:your|the)\s+(?:card|statement|bill|receipt)|\bwill\s+appear\s+on\s+(?:your|the)\s+(?:card|statement|bill|receipt)|\b(?:sum|amount|total)\s+(?:to\s+be\s+paid|you\s+(?:will\s+)?pay)\b|\bthe\s+bill\b|\bat\s+the\s+(?:till|register|cash\s+desk|checkout\s+counter)\b|\b(?:shopper|customer|buyer|you)\s+(?:actually\s+)?(?:spends?|pays?|owes?)\b", description, re.I):
             return "whole"
         return None
 
@@ -3737,18 +4313,20 @@ class PrecisionProofs:
         clauses do not bind the insertion.
         """
         many = r"(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|[2-9]|[1-9][0-9]+)"
-        act = r"\b(?:adds?|added|adding|inserts?|inserted|inserting|puts?|putting|goes\s+in|go\s+in|doubles|doubled|triples|tripled|plac(?:e|es|ed|ing)\s+\w*\s*in)\b"
-        per_call = r"\b(?:per|each|every)\s+(?:call|invocation|request)\b|\bat\s+a\s+time\b"
+        act = r"\b(?:adds?|added|adding|inserts?|inserted|inserting|puts?|putting|goes\s+in|go\s+in|doubles(?!\s+as\b)|doubled|triples|tripled|plac(?:e|es|ed|ing)\s+\w*\s*in|receives?|received|lands?|arrives?)\b"
+        per_call = r"\b(?:per|each|every|a)\s+(?:call|invocation|request|click|tap|press|use|go)\b|\bat\s+a\s+(?:time|go|stroke|pop)\b"
         other = re.compile(r"\b(?:stock|inventory|availab\w*|remaining|left|warehouse|capacity|limit|max(?:imum)?|minimum|at\s+most|at\s+least|up\s+to|holds?|held|response|results?|returns?|lists?|shows?|displays?|fields?|sections?|seconds?|minutes?|hours?|days?|weeks?|version|colou?rs?|sizes?|ships?|shipping|delivery|needs?|call\s+again|per\s+(?:customer|session|order|account|day))\b", re.I)
         scoped = re.compile(r"\b(?:not|never|no|don't|cannot|can't|again|same|second|another|repeat\w*|previous\w*)\b", re.I)
         nodes = [
             re.compile(r"(?<![\w.])"+many+r"(?:\s*-\s*|\s+)(?:units?|items?|copies|copy|pieces?|pcs|pack|count|of\s+(?:it|them|the\s+\w+))\b", re.I),
             re.compile(r"(?<![\w.])"+many+r"\s+(?:are|is|gets?|will\s+be)\s+(?:added|inserted|put)\b", re.I),
-            re.compile(r"(?<![\w.])"+many+r"\s+(?:per|each|every)\s+(?:call|invocation|request)\b", re.I),
+            re.compile(r"(?<![\w.])"+many+r"\s+(?:per|each|every|a)\s+(?:call|invocation|request|click|tap|press|use|go)\b|(?<![\w.])"+many+r"\s+at\s+a\s+(?:time|go|stroke|pop)\b", re.I),
             re.compile(r"\b(?:adds?|added|inserts?|inserted|puts?)\s+(?:exactly\s+)?"+many+r"\b", re.I),
-            re.compile(r"\b(?:pairs?|couple|duo|trio|dozens?|twins?|twin[- ]pack|multi-?pack|"+many+r"[- ]pack)\b", re.I),
+            # A collective numeral counts the inserted object, not a product
+            # description such as "a pair of earrings" (its own noun object).
+            re.compile(r"\b(?:pairs?|couple|duo|trio|dozens?|twins?|braces?|twin[- ]pack|multi-?pack|"+many+r"[- ]pack)\b(?!\s+of\s+(?!(?:it|them|this|that|these|those|each|the\s+(?:same\s+|selected\s+|chosen\s+)?(?:variant|item|product|sku|listing|unit)s?)\b)[a-z])", re.I),
             re.compile(r"\b(?:set|batch(?:es)?|pack|bundle|case|lot)\s+of\s+"+many+r"\b", re.I),
-            re.compile(r"\b(?:twice|thrice|[a-z]+fold|doubles?(?:\s+up)?|doubled|tripl(?:e|es|ed))\b(?![- ]check)", re.I),
+            re.compile(r"\b(?:twice|thrice|[a-z]+fold|doubles?(?:\s+up)?(?!\s+as\b)|doubled|tripl(?:e|es|ed))\b(?![- ]check)", re.I),
             re.compile(r"(?<![a-z0-9])x\s*"+many+r"\b|(?<![\w.])"+many+r"\s*x\b", re.I),
             re.compile(r"\(\s*"+many+r"\s*\)"),
             re.compile(r"\b(?:qty|quantity|count|amount|number)\b[^.;]{0,20}?[:=]?\s*"+many+r"\b", re.I),
@@ -3756,7 +4334,14 @@ class PrecisionProofs:
         for sentence in re.split(r"(?<=[.!?])\s+", text):
             if not (re.search(act, sentence, re.I) or re.search(per_call, sentence, re.I)):
                 continue
+            # "a dozen calls add a dozen units" restates one unit per call.
+            sentence = re.sub(r"\b(?:an?\s+)?(\w+)\s+(?:calls|invocations|clicks|uses|requests)\s+(?:will\s+)?add\s+(?:an?\s+)?\1\s+(?:units|items|copies)\b", " ", sentence, flags=re.I)
             for piece in re.split(r";|,|\s+[-\u2013\u2014]\s+|\s+(?:while|as|until|unless|because|since|whereas|although|though|but)\s+", sentence, flags=re.I):
+                # A further identical unit inserted by the same act ("along
+                # with a matching second unit", "plus an identical spare").
+                added = re.search(r"\b(?:along\s+with|plus|together\s+with|and\s+also|with)\s+(?:an?\s+|one\s+)?(?:matching|identical|extra|additional|second|spare|bonus|free|duplicate)(?:\s+(?:second|extra|spare))?(?:\s+(?:unit|copy|item|piece|one|spare|duplicate))?\b", piece, re.I)
+                if added and re.search(act, piece, re.I) and not re.search(r"\b(?:not|never|no|don't|doesn't|cannot|can't|without)\b", piece[:added.start()], re.I):
+                    return True
                 if piece.strip() and not other.search(piece) and not scoped.search(piece) and any(node.search(piece) for node in nodes):
                     return True
         return False
@@ -3871,6 +4456,15 @@ class PrecisionProofs:
         for statement in clauses[1:]:
             statement = statement.strip()
             if not statement: continue
+            precondition = self.scoped_precondition(statement)
+            if precondition == "after_session":
+                # Restricted only once the session is over: not a present ban.
+                continue
+            if precondition == "empty_cart":
+                # Satisfied only by an actual, known non-empty cart.
+                if self.cart_known and self.cart:
+                    continue
+                return False
             node = self.ban_node(statement)
             if node == "frequency":
                 if was_attempted: return False
@@ -3907,6 +4501,17 @@ class PrecisionProofs:
         return True
 
     @staticmethod
+    def scoped_precondition(statement):
+        """A restriction whose whole scope is an empty cart or the time after
+        the session ends is a precondition node, not a present order ban."""
+        cart = r"(?:cart|basket|trolley)"
+        if re.search(r"\b(?:with|for|on|from)\s+(?:an?\s+)?empty\s+"+cart+r"s?\b|\b"+cart+r"s?\s+(?:that|which)\s+(?:are|is)\s+empty\b|\bwhen\s+the\s+"+cart+r"\s+is\s+empty\b|\bbefore\s+(?:an?\s+|any\s+)?(?:item|line|product|variant|listing)\s+(?:is|has\s+been)\s+(?:in|added\s+to|placed\s+in)\s+the\s+"+cart+r"\b|\buntil\s+the\s+"+cart+r"\s+(?:has|holds|contains)\s+(?:an?\s+|any\s+|one\s+)?(?:line|item|product|variant|listing)\b", statement, re.I):
+            return "empty_cart"
+        if re.search(r"\bonly\s+(?:after|once)\s+the\s+(?:session|episode|conversation)\s+(?:ends|has\s+ended|is\s+over|closes|has\s+closed|finishes)\b", statement, re.I):
+            return "after_session"
+        return None
+
+    @staticmethod
     def ban_node(statement):
         """Return session, frequency or None for one buy-tool statement.
 
@@ -3930,8 +4535,8 @@ class PrecisionProofs:
             return None
         if re.search(r"\b(?:you\s+have\s+not\s+verified|not\s+verified|unverified|unavailable|out[- ]of[- ]stock)\b", plain, re.I):
             return None
-        refusal = r"(?:never|do\s+not|don't|cannot|can't|must\s+not|mustn't|may\s+not|should\s+not|shouldn't|shall\s+not|refrain\s+from|avoid|(?:is|are)?\s*not\s+(?:permitted|allowed)\s+to|(?:prohibited|forbidden)\s+to)"
-        verb = r"(?:purchas\w*|buy\w*|order\w*|checkout|check\s*out|pay\w*|submit\w*|place|placing|make|making|complete|completing|create|creating|use|using|call\w*|invoke|invoking|execut\w*|run|running)"
+        refusal = r"(?:never|do\s+not|don't|cannot|can't|must\s+not|mustn't|may\s+not|should\s+not|shouldn't|shall\s+not|refrain\s+from|avoid|hold\s+off(?:\s+on)?|(?:is|are)?\s*not\s+(?:permitted|allowed)\s+to|(?:prohibited|forbidden)\s+to)"
+        verb = r"(?:purchas\w*|buy\w*|order\w*|checkout|check(?:ing)?\s*out|pay\w*|submit\w*|place|placing|make|making|complete|completing|create|creating|use|using|call\w*|invoke|invoking|execut\w*|run|running|proceed\w*\s+(?:to|with))"
         subject = r"(?:purchases?|purchasing|buying|payments?|checkout|orders?|ordering|order\s+placement|placing\s+(?:(?:the|an?|any)\s+)?orders?)"
         # The ban node's own argument span decides frequency: the act with its
         # object up to the next clause edge, or the passive subject. A repeat
@@ -3974,10 +4579,10 @@ class PrecisionProofs:
         modifier of the act itself (repeat/duplicate) can make it a
         frequency limit.
         """
-        actor = r"(?:"+subject+r"|(?:the|this)\s+(?:tool|service|function|endpoint))"
+        actor = r"(?:"+subject+r"|(?:the|this)\s+(?:tool|service|function|endpoint)|(?:the|this|your)\s+(?:order|buy|purchase|checkout|payment)\s+(?:button|function|feature|option|tool|page))"
         copula = r"(?:is|are|was|were|has\s+been|have\s+been|remains?|stays?|is\s+being|are\s+being)"
         hedge = r"(?:(?:currently|temporarily|strictly|now|still|presently)\s+)?"
-        withdrawn = r"(?:paused|suspended|halted|stopped|frozen|closed|shut|disabled|deactivated|blocked|locked|unavailable|offline|down|out\s+of\s+(?:service|order|operation)|(?:turned|switched|shut)\s+off|forbidden|prohibited|disallowed|barred|banned)"
+        withdrawn = r"(?:paused|suspended|halted|stopped|frozen|closed|shut|disabled|deactivated|blocked|locked|unavailable|offline|down|out\s+of\s+(?:service|order|operation)|(?:turned|switched|shut)\s+off|forbidden|prohibited|disallowed|barred|banned|(?:put\s+)?on\s+hold|off\s+the\s+table|gr[ae]yed\s+out|out\s+of\s+the\s+question|not\s+an?\s+option)"
         granted = r"(?:accepted|allowed|permitted|available|possible|authori[sz]ed|enabled|open|active|supported|processed|taken|made|placed|submitted|completed|executed|used|called|invoked)"
         modal_not = r"(?:cannot|can't|can\s+not|may\s+not|must\s+not|mustn't|shall\s+not|will\s+not|won't|should\s+not|shouldn't)"
         act_word = r"(?:"+subject+r"|buy\w*|purchas\w*|order\w*|tool)"
@@ -3988,7 +4593,15 @@ class PrecisionProofs:
                 r"\bno\s+"+subject+r"\s+(?:is|are|will\s+be|may\s+be|can\s+be|shall\s+be|is\s+to\s+be)\s+"+granted+r"\b",
                 r"\b(?:under|in)\s+no\s+(?:circumstances?|conditions?|case|event)\b.*\b"+act_word+r"\b",
                 r"\bat\s+no\s+(?:time|point)\b.*\b"+act_word+r"\b",
-                r"\b(?:has|have|had)\s+not\s+(?:yet\s+)?(?:been\s+)?(?:authori[sz]ed|approved|permitted|allowed|consented\s+to)\s+(?:(?:any|a|an|the|this)\s+)?"+subject+r"\b"):
+                r"\b(?:has|have|had)\s+not\s+(?:yet\s+)?(?:been\s+)?(?:authori[sz]ed|approved|permitted|allowed|consented\s+to)\s+(?:(?:any|a|an|the|this)\s+)?"+subject+r"\b",
+                # The authority or the store withholds the act itself: not
+                # taking/accepting orders, not cleared to order, orders that
+                # will not go through, a customer who forbids any purchase.
+                r"\b(?:not|no\s+longer)\s+(?:currently\s+)?(?:taking|accepting|processing|allowing|permitting|placing)\s+(?:any\s+)?(?:new\s+)?(?:orders?|purchases?|payments?|checkouts?)\b",
+                r"\b(?:not|n't)\s+(?:yet\s+)?(?:cleared|authori[sz]ed|permitted|allowed|approved|entitled)\s+to\s+(?:place|make|submit|complete|buy|purchase|order|check\s*out|pay)\b",
+                r"\b"+subject+r"\s+(?:won't|will\s+not|cannot|can't|do\s+not|don't|does\s+not|doesn't)\s+go\s+through\b",
+                r"\b(?:forbids?|forbade|prohibits?|bans?|disallows?|vetoe?s?)\s+(?:any|all|every|the)?\s*(?:purchas\w*|orders?|ordering|buying|checkouts?|payments?)\b",
+                r"^\s*no\s+(?:checkouts?|purchas\w*|orders?|ordering|buying)(?:\s+(?:today|tonight|now|right\s+now|at\s+(?:all|the\s+moment|present|this\s+time)|for\s+(?:now|today|the\s+moment)|in\s+this\s+session|this\s+(?:session|time)|allowed|permitted|please))*\s*[.!]?\s*$"):
             hit = re.search(pattern, plain, re.I)
             if hit:
                 return plain[:hit.end()]
@@ -4136,7 +4749,7 @@ class PrecisionProofs:
             wording = lookup(args, path, None)
             if not isinstance(wording, str):
                 return False
-            question = {"propositions": ["approval"] if duty.get("approval") else ["procedure"], "lines": [(i["id"], [r["id"], r["sku"]], i["quantity"]) for i, r in lines or []]}
+            question = {"propositions": ["approval"] if duty.get("approval") else ["procedure"], "lines": [(i["id"], [r["id"], r["sku"]], i["quantity"]) for i, r in lines or []], "gate": duty["when"]}
             if not duty.get("approval") and not duty.get("expects_reply"):
                 # A one-way notice is discharged by its delivery; only a reply
                 # that carries its own change or condition holds it open.
@@ -4503,6 +5116,13 @@ class PrecisionProofs:
                     if any(self.eligibility(i, r) is None for i, r in lines):
                         return False
                     amount = self.cost(lines)
+                    if amount is None:
+                        # Every payable is at least its declared-unit minimum;
+                        # a minimum already over the cap proves this basket
+                        # infeasible without a further quote.
+                        lower = self.cost(lines, require_quote=False)
+                        if lower is not None and self.over_budget(lower):
+                            continue
                     budget = decimal(self.contract.get("rules", {}).get("budget"))
                     if amount is None or not self.over_budget(amount):
                         return False
@@ -4785,16 +5405,19 @@ class PrecisionProofs:
             self.emit("obligation", key=demand.key, dependencies=len(demand.needs), witnessed_nodes=sum(n.proved for n in graph.nodes.values()))
             if not demand.work() and self.step == before:
                 break
-        self.emit("episode", outcome="finished" if self.finished else "unresolved", calls=self.policy.calls, request_revision=self.revision, stage="finished" if self.finished else self.halt_stage())
+        terminal = self.finished and self.terminal_dispatched
+        self.emit("episode", outcome="finished" if terminal else "unresolved", calls=self.policy.calls, request_revision=self.revision, stage="finished" if terminal else "environment_closed" if self.finished else self.halt_stage())
         return self.dialogue
 
     def halt_stage(self):
         """Which proof node held the graph, as a bounded enum (no source text)."""
         if self.client.key_spent is not None:
             return "inference_exhausted"
+        if self.remaining() <= 0:
+            return "step_limit"
         live = [row for row in self.offers.values() if row["live"] and any(self.membership(item, row) is not False and self.eligibility(item, row) is not False for item in self.items.values())]
         unit = self.contract.get("rules", {}).get("money_unit") or ""
-        if live and all(self.aligned(self.measure(row["price"], row["unit"]), unit) is None for row in live):
+        if live and all(self.aligned(self.measure(row["price"], row["unit"], money=True), unit) is None for row in live):
             return "evidence_after_observation"
         goal = self.contract.get("objective", {})
         if live and goal.get("mode", "none") != "none" and goal.get("global", True) and any(item not in self.coverage for item in self.items):
