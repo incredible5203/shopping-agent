@@ -1,0 +1,424 @@
+{
+ "M0:t-20fcb00ff0": [
+  [
+   "enter",
+   "validate_compilation",
+   5950,
+   ""
+  ],
+  [
+   "return False",
+   "quoted",
+   78,
+   "return isinstance(quote, str) and bool(quote.strip()) and quote in (source if isinstance(source, str) else canonical(source))"
+  ],
+  [
+   "raise",
+   "<genexpr>",
+   2332,
+   "GeneratorExit: "
+  ],
+  [
+   "raise",
+   "_validate_contract",
+   2333,
+   "ValueError: request compilation is incomplete"
+  ],
+  [
+   "raise",
+   "__init__",
+   2316,
+   "ValueError: request compilation is incomplete"
+  ],
+  [
+   "raise",
+   "validate_compilation",
+   5963,
+   "ValueError: request compilation is incomplete"
+  ],
+  [
+   "return False",
+   "quoted",
+   78,
+   "return isinstance(quote, str) and bool(quote.strip()) and quote in (source if isinstance(source, str) else canonical(source))"
+  ],
+  [
+   "raise",
+   "<genexpr>",
+   2332,
+   "GeneratorExit: "
+  ],
+  [
+   "raise",
+   "_validate_contract",
+   2333,
+   "ValueError: request compilation is incomplete"
+  ],
+  [
+   "raise",
+   "__init__",
+   2316,
+   "ValueError: request compilation is incomplete"
+  ],
+  [
+   "raise",
+   "validate_compilation",
+   5970,
+   "ValueError: request compilation is incomplete"
+  ],
+  [
+   "raise",
+   "validate_compilation",
+   5972,
+   "ValueError: request compilation is incomplete"
+  ],
+  [
+   "enter",
+   "validate_compilation",
+   5950,
+   ""
+  ],
+  [
+   "raise",
+   "verified_money_bounds",
+   347,
+   "ValueError: money interval is not a complete supported relation"
+  ],
+  [
+   "raise",
+   "_validate_contract",
+   2359,
+   "ValueError: money interval is not a complete supported relation"
+  ],
+  [
+   "raise",
+   "__init__",
+   2316,
+   "ValueError: money interval is not a complete supported relation"
+  ],
+  [
+   "raise",
+   "validate_compilation",
+   5963,
+   "ValueError: money interval is not a complete supported relation"
+  ],
+  [
+   "raise",
+   "verified_money_bounds",
+   347,
+   "ValueError: money interval is not a complete supported relation"
+  ],
+  [
+   "raise",
+   "_validate_contract",
+   2359,
+   "ValueError: money interval is not a complete supported relation"
+  ],
+  [
+   "raise",
+   "__init__",
+   2316,
+   "ValueError: money interval is not a complete supported relation"
+  ],
+  [
+   "raise",
+   "validate_compilation",
+   5970,
+   "ValueError: money interval is not a complete supported relation"
+  ],
+  [
+   "raise",
+   "validate_compilation",
+   5972,
+   "ValueError: money interval is not a complete supported relation"
+  ]
+ ],
+ "M0:t-fc0b16b797": [
+  [
+   "enter",
+   "validate_compilation",
+   5950,
+   ""
+  ],
+  [
+   "return False",
+   "quoted",
+   78,
+   "return isinstance(quote, str) and bool(quote.strip()) and quote in (source if isinstance(source, str) else canonical(source))"
+  ],
+  [
+   "raise",
+   "<genexpr>",
+   2332,
+   "GeneratorExit: "
+  ],
+  [
+   "raise",
+   "_validate_contract",
+   2333,
+   "ValueError: request compilation is incomplete"
+  ],
+  [
+   "raise",
+   "__init__",
+   2316,
+   "ValueError: request compilation is incomplete"
+  ],
+  [
+   "raise",
+   "validate_compilation",
+   5963,
+   "ValueError: request compilation is incomplete"
+  ],
+  [
+   "return False",
+   "quoted",
+   78,
+   "return isinstance(quote, str) and bool(quote.strip()) and quote in (source if isinstance(source, str) else canonical(source))"
+  ],
+  [
+   "raise",
+   "<genexpr>",
+   2332,
+   "GeneratorExit: "
+  ],
+  [
+   "raise",
+   "_validate_contract",
+   2333,
+   "ValueError: request compilation is incomplete"
+  ],
+  [
+   "raise",
+   "__init__",
+   2316,
+   "ValueError: request compilation is incomplete"
+  ],
+  [
+   "raise",
+   "validate_compilation",
+   5970,
+   "ValueError: request compilation is incomplete"
+  ],
+  [
+   "raise",
+   "validate_compilation",
+   5972,
+   "ValueError: request compilation is incomplete"
+  ],
+  [
+   "enter",
+   "validate_compilation",
+   5950,
+   ""
+  ],
+  [
+   "return False",
+   "encloses",
+   544,
+   "return normalized.count(quote)==1 and normalized.index(quote)<=operand.start() and operand.end()<=normalized.index(quote)+len(quote)"
+  ],
+  [
+   "return False",
+   "<genexpr>",
+   606,
+   "owned=any(row['count']==value and all(part in monetary_source_form(row['quote'],unit,True) for part in local) for row in source_count_limits(source))"
+  ],
+  [
+   "return False",
+   "<genexpr>",
+   606,
+   "owned=any(row['count']==value and all(part in monetary_source_form(row['quote'],unit,True) for part in local) for row in source_count_limits(source))"
+  ],
+  [
+   "raise",
+   "verify_money_coverage",
+   607,
+   "ValueError: an independent comparison has an unrepresented literal unit"
+  ],
+  [
+   "raise",
+   "_validate_contract",
+   2360,
+   "ValueError: an independent comparison has an unrepresented literal unit"
+  ],
+  [
+   "raise",
+   "__init__",
+   2316,
+   "ValueError: an independent comparison has an unrepresented literal unit"
+  ],
+  [
+   "raise",
+   "validate_compilation",
+   5963,
+   "ValueError: an independent comparison has an unrepresented literal unit"
+  ]
+ ],
+ "S0:t-20fcb00ff0": [
+  [
+   "enter",
+   "compile_checked",
+   704,
+   ""
+  ],
+  [
+   "return False",
+   "<genexpr>",
+   365,
+   "if any(number(value) is not None and number(value) > 0 for value in reasoning) or any(message.get(key) for key in (\"reasoning\", \"reasoning_content\", \"reasoning_details\")) or isinstance(content, str) and re.match(r\"\\s*<(?"
+  ],
+  [
+   "return False",
+   "<genexpr>",
+   365,
+   "if any(number(value) is not None and number(value) > 0 for value in reasoning) or any(message.get(key) for key in (\"reasoning\", \"reasoning_content\", \"reasoning_details\")) or isinstance(content, str) and re.match(r\"\\s*<(?"
+  ],
+  [
+   "return False",
+   "<genexpr>",
+   365,
+   "if any(number(value) is not None and number(value) > 0 for value in reasoning) or any(message.get(key) for key in (\"reasoning\", \"reasoning_content\", \"reasoning_details\")) or isinstance(content, str) and re.match(r\"\\s*<(?"
+  ],
+  [
+   "return False",
+   "<genexpr>",
+   747,
+   "if fixed is None or not isinstance(paths, dict) or any(not isinstance(path, list) or not path or any(type(part) not in {str, int} for part in path) for path in paths.values()) or tool[\"role\"] != \"procedure\" and any(field"
+  ],
+  [
+   "return False",
+   "<genexpr>",
+   747,
+   "if fixed is None or not isinstance(paths, dict) or any(not isinstance(path, list) or not path or any(type(part) not in {str, int} for part in path) for path in paths.values()) or tool[\"role\"] != \"procedure\" and any(field"
+  ],
+  [
+   "raise",
+   "<genexpr>",
+   747,
+   "GeneratorExit: "
+  ],
+  [
+   "return False",
+   "compile_checked",
+   756,
+   "return False"
+  ],
+  [
+   "enter",
+   "compile_checked",
+   704,
+   ""
+  ],
+  [
+   "return False",
+   "<genexpr>",
+   747,
+   "if fixed is None or not isinstance(paths, dict) or any(not isinstance(path, list) or not path or any(type(part) not in {str, int} for part in path) for path in paths.values()) or tool[\"role\"] != \"procedure\" and any(field"
+  ],
+  [
+   "return False",
+   "<genexpr>",
+   747,
+   "if fixed is None or not isinstance(paths, dict) or any(not isinstance(path, list) or not path or any(type(part) not in {str, int} for part in path) for path in paths.values()) or tool[\"role\"] != \"procedure\" and any(field"
+  ],
+  [
+   "raise",
+   "<genexpr>",
+   747,
+   "GeneratorExit: "
+  ],
+  [
+   "return False",
+   "compile_checked",
+   756,
+   "return False"
+  ]
+ ],
+ "S0:t-fc0b16b797": [
+  [
+   "enter",
+   "compile_checked",
+   704,
+   ""
+  ],
+  [
+   "return False",
+   "<genexpr>",
+   365,
+   "if any(number(value) is not None and number(value) > 0 for value in reasoning) or any(message.get(key) for key in (\"reasoning\", \"reasoning_content\", \"reasoning_details\")) or isinstance(content, str) and re.match(r\"\\s*<(?"
+  ],
+  [
+   "return False",
+   "<genexpr>",
+   365,
+   "if any(number(value) is not None and number(value) > 0 for value in reasoning) or any(message.get(key) for key in (\"reasoning\", \"reasoning_content\", \"reasoning_details\")) or isinstance(content, str) and re.match(r\"\\s*<(?"
+  ],
+  [
+   "return False",
+   "<genexpr>",
+   365,
+   "if any(number(value) is not None and number(value) > 0 for value in reasoning) or any(message.get(key) for key in (\"reasoning\", \"reasoning_content\", \"reasoning_details\")) or isinstance(content, str) and re.match(r\"\\s*<(?"
+  ],
+  [
+   "return False",
+   "<genexpr>",
+   592,
+   "if task == \"single.request\" and isinstance(objective, dict) and (not isinstance(objective.get(\"criteria\", []), list) or any(not isinstance(c, dict) or not isinstance(c.get(\"field\"), str) or c.get(\"direction\", \"min\") not "
+  ],
+  [
+   "return False",
+   "<genexpr>",
+   747,
+   "if fixed is None or not isinstance(paths, dict) or any(not isinstance(path, list) or not path or any(type(part) not in {str, int} for part in path) for path in paths.values()) or tool[\"role\"] != \"procedure\" and any(field"
+  ],
+  [
+   "return False",
+   "<genexpr>",
+   747,
+   "if fixed is None or not isinstance(paths, dict) or any(not isinstance(path, list) or not path or any(type(part) not in {str, int} for part in path) for path in paths.values()) or tool[\"role\"] != \"procedure\" and any(field"
+  ],
+  [
+   "raise",
+   "<genexpr>",
+   747,
+   "GeneratorExit: "
+  ],
+  [
+   "return False",
+   "compile_checked",
+   756,
+   "return False"
+  ],
+  [
+   "enter",
+   "compile_checked",
+   704,
+   ""
+  ],
+  [
+   "return False",
+   "<genexpr>",
+   747,
+   "if fixed is None or not isinstance(paths, dict) or any(not isinstance(path, list) or not path or any(type(part) not in {str, int} for part in path) for path in paths.values()) or tool[\"role\"] != \"procedure\" and any(field"
+  ],
+  [
+   "return False",
+   "<genexpr>",
+   747,
+   "if fixed is None or not isinstance(paths, dict) or any(not isinstance(path, list) or not path or any(type(part) not in {str, int} for part in path) for path in paths.values()) or tool[\"role\"] != \"procedure\" and any(field"
+  ],
+  [
+   "raise",
+   "<genexpr>",
+   747,
+   "GeneratorExit: "
+  ],
+  [
+   "return False",
+   "compile_checked",
+   756,
+   "return False"
+  ]
+ ]
+}
