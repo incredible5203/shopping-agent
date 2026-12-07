@@ -1,0 +1,22 @@
+{
+  "scope": "Acceptance cases added after the R17 freeze (f12b639b) at the request of a reviewer, each with its reason and evidence. Once committed, later changes to these files must be recorded in post-freeze-test-revisions.json against their first commit.",
+  "additions": [
+    {
+      "path": "tests/test_six_candidate_r17_reserve_requests.py",
+      "bytes": 10110,
+      "sha256": "6a92dec50d2e930f42e2e0bc3ddbe0f286331b44805da6d45d1635cae57c9ee3",
+      "request": "notes/r17-reserve-defect-verification-request.md (Kevin, 2026-12-07)",
+      "response": "notes/r17-reserve-defect-verification-response.md",
+      "evidence": "notes/review-evidence/anthony-probes/r17-reserve-verification/",
+      "reason": "Items 3 (M1: a reply-interpretation failure at approval ends the episode with a proven basket) and 4(b) (M0: an optional next page consumes the finish of a ready basket because minimum_finish() undercounts the offer_checks rereads) were confirmed by reproduction as local defects that lose a finish. Each defect node has positive twins in the same world.",
+      "collected_cases": 16,
+      "failing_on_control_4519e72f": [
+        "test_r17_m1_transient_reply_outage_at_approval_reasks_and_buys",
+        "test_r17_m0_optional_next_page_never_consumes_a_ready_basket_finish[2-9]",
+        "test_r17_m0_optional_next_page_never_consumes_a_ready_basket_finish[2-10]",
+        "test_r17_m0_optional_next_page_never_consumes_a_ready_basket_finish[1-6]"
+      ],
+      "not_adopted": "Candidate cases for items 1, 2 and 4(a) (partially supported, follow-on D.1) remain evidence only (candidate_tests_full.py)."
+    }
+  ]
+}

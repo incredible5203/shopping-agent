@@ -1,0 +1,148 @@
+..F..........FF...FF.F..F                                                [100%]
+=================================== FAILURES ===================================
+________ test_r17_m1_transient_reply_outage_at_approval_reasks_and_buys ________
+
+    def test_r17_m1_transient_reply_outage_at_approval_reasks_and_buys():
+        """Both bounded attempts fail once, then the model recovers. The duty stays pending, one
+        code-bounded re-ask is sent within the message limit, and the basket is bought.
+        R16: ValueError escapes ask/duty/run, blocked(contract_or_evidence_unresolved), no terminal."""
+        world = basket_world(30)
+        result = h7_run(M1, world, basket_contract(), reject=approval_outage(2))
+>       assert not blocked_with_exception(result), blocked_with_exception(result)
+E       AssertionError: [{'event': 'blocked', 'family': 'multi_optimizer', 'implementation': 'multi_optimizer.basket_frontier.v19', 'reason': 'contract_or_evidence_unresolved', ...}]
+E       assert not [{'event': 'blocked', 'family': 'multi_optimizer', 'implementation': 'multi_optimizer.basket_frontier.v19', 'reason': 'contract_or_evidence_unresolved', ...}]
+E        +  where [{'event': 'blocked', 'family': 'multi_optimizer', 'implementation': 'multi_optimizer.basket_frontier.v19', 'reason': 'contract_or_evidence_unresolved', ...}] = blocked_with_exception(namespace(agent=PosixPath('/tmp/claude-1000/s/299790369037/scratchpad/r17-reserve/current/implementations/multi_optimi...ject at 0x7e33acb5ccb0>, hung=False, cpu=0.012346210999999885, wall=0.10106755141168833, simulated=0.05499999999869942))
+
+test_six_candidate_r17_reserve_requests.py:120: AssertionError
+___ test_r17_m0_optional_next_page_never_consumes_a_ready_basket_finish[2-9] ___
+
+items = 2, max_steps = 9
+
+    @pytest.mark.parametrize('items,max_steps', [(2, 9), (2, 10), (1, 6)])
+    def test_r17_m0_optional_next_page_never_consumes_a_ready_basket_finish(items, max_steps):
+        """Defect: page 2 is optional (objective none, verified fit on page 1). Sending it when the
+        finish no longer fits afterwards loses an order the single-page twin places at the same limit.
+        R16 loses (2,9), (2,10) and (1,6); the current file loses (2,9) and (2,10): at 10 the page goes
+        at remaining 6 = 2 + minimum_finish() (4); at 9 it goes after the approval at remaining
+        3 = 2 + minimum_finish() (1), while the rereads and the buy need 3."""
+        world, contract = paged_case(items, True, max_steps)
+        h7_run(M0, world, contract)
+>       assert world.purchases == bought(items), [c['name'] + json.dumps(c['args'])[:40] for c in world.calls]
+E       AssertionError: ['search{"query": "widget"}', 'search{"query": "gizmo"}', 'view{"product_id": "g1"}', 'view{"product_id": "w1"}', 'view{"product_id": "g1"}', 'message{"content": "May I buy 1 x Widget A (ID ', ...]
+E       assert [] == [{'lines': [{...antity': 1}]}]
+E         
+E         Right contains one more item: {'lines': [{'product_id': 'w1', 'quantity': 1}, {'product_id': 'g1', 'quantity': 1}]}
+E         Use -v to get more diff
+
+test_six_candidate_r17_reserve_requests.py:204: AssertionError
+__ test_r17_m0_optional_next_page_never_consumes_a_ready_basket_finish[2-10] ___
+
+items = 2, max_steps = 10
+
+    @pytest.mark.parametrize('items,max_steps', [(2, 9), (2, 10), (1, 6)])
+    def test_r17_m0_optional_next_page_never_consumes_a_ready_basket_finish(items, max_steps):
+        """Defect: page 2 is optional (objective none, verified fit on page 1). Sending it when the
+        finish no longer fits afterwards loses an order the single-page twin places at the same limit.
+        R16 loses (2,9), (2,10) and (1,6); the current file loses (2,9) and (2,10): at 10 the page goes
+        at remaining 6 = 2 + minimum_finish() (4); at 9 it goes after the approval at remaining
+        3 = 2 + minimum_finish() (1), while the rereads and the buy need 3."""
+        world, contract = paged_case(items, True, max_steps)
+        h7_run(M0, world, contract)
+>       assert world.purchases == bought(items), [c['name'] + json.dumps(c['args'])[:40] for c in world.calls]
+E       AssertionError: ['search{"query": "widget"}', 'search{"query": "gizmo"}', 'view{"product_id": "g1"}', 'view{"product_id": "w1"}', 'search{"query": "widget", "cursor": "p2"}', 'view{"product_id": "w1"}', ...]
+E       assert [] == [{'lines': [{...antity': 1}]}]
+E         
+E         Right contains one more item: {'lines': [{'product_id': 'w1', 'quantity': 1}, {'product_id': 'g1', 'quantity': 1}]}
+E         Use -v to get more diff
+
+test_six_candidate_r17_reserve_requests.py:204: AssertionError
+_ test_d1_s1_cheapest_goal_stops_discovery_at_the_reserve_and_buys_a_verified_router[8] _
+
+max_steps = 8
+
+    @pytest.mark.parametrize('max_steps', [8, 10])
+    def test_d1_s1_cheapest_goal_stops_discovery_at_the_reserve_and_buys_a_verified_router(max_steps):
+        """Item 1 (D.1 shape): once a verified router exists, no inspect/page/remaining read is sent
+        at or below essential_reserve(), and the episode ends with an order of a verified router."""
+        world, rows = s1_run(max_steps)
+        late = [r for r in rows if r[3] in ('search', 'detail') and r[2] is not None and r[1] <= r[2] and r[5]
+                and str(r[4]).startswith(('inspect:', 'page:', 'remaining:'))]
+        assert not late, late
+>       assert world.orders, 'no terminal action'
+E       AssertionError: no terminal action
+E       assert []
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7e33aca46c90>.orders
+
+test_six_candidate_r17_reserve_requests.py:257: AssertionError
+_ test_d1_s1_cheapest_goal_stops_discovery_at_the_reserve_and_buys_a_verified_router[10] _
+
+max_steps = 10
+
+    @pytest.mark.parametrize('max_steps', [8, 10])
+    def test_d1_s1_cheapest_goal_stops_discovery_at_the_reserve_and_buys_a_verified_router(max_steps):
+        """Item 1 (D.1 shape): once a verified router exists, no inspect/page/remaining read is sent
+        at or below essential_reserve(), and the episode ends with an order of a verified router."""
+        world, rows = s1_run(max_steps)
+        late = [r for r in rows if r[3] in ('search', 'detail') and r[2] is not None and r[1] <= r[2] and r[5]
+                and str(r[4]).startswith(('inspect:', 'page:', 'remaining:'))]
+        assert not late, late
+>       assert world.orders, 'no terminal action'
+E       AssertionError: no terminal action
+E       assert []
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7e33aca47b90>.orders
+
+test_six_candidate_r17_reserve_requests.py:257: AssertionError
+_________ test_d1_m1_no_refinement_search_inside_the_finishing_reserve _________
+
+    def test_d1_m1_no_refinement_search_inside_the_finishing_reserve():
+        """Item 2: with 9 steps, refine() is reached at 6 remaining (= finishing_steps()) and still
+        searches. The request's assertion: no refinement is dispatched at 5 < remaining <= 6."""
+        world, contract = refine_case(9)
+        h7_run(M1, world, contract)
+        late = [i for i, c in enumerate(world.calls) if c['name'] == 'search' and i >= 2 and world.max_steps - i <= REFINE_FINISH]
+>       assert not late, [(i + 1, world.max_steps - i) for i in late]
+E       AssertionError: [(4, 6)]
+E       assert not [3]
+
+test_six_candidate_r17_reserve_requests.py:284: AssertionError
+_____ test_d1_m0_ordered_proof_sends_no_acquisition_below_the_finish_floor _____
+
+    def test_d1_m0_ordered_proof_sends_no_acquisition_below_the_finish_floor():
+        """Item 4(a): the ordered-proof path calls choose_acquisition() with no finish reserve.
+        A one-item approval finish needs at least 3 steps (approval, refresh, buy); no acquisition
+        read with an unready basket may be sent when fewer remain."""
+        world, contract = ordered_case(8)
+        rows = m0_unready_reads(world, contract)
+>       assert not [r for r in rows if r[3] == 'detail' and r[2] != 'ready' and r[1] < 3], rows
+E       AssertionError: [(1, 8, 'unknown', 'search'), (2, 7, 'unknown', 'detail'), (3, 6, 'unknown', 'detail'), (4, 5, 'unknown', 'detail'), (5, 4, 'unknown', 'detail'), (6, 3, 'unknown', 'detail'), ...]
+E       assert not [(7, 2, 'unknown', 'detail')]
+
+test_six_candidate_r17_reserve_requests.py:341: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_six_candidate_r17_reserve_requests.py::test_r17_m1_approval_reply_is_interpreted_within_the_bounded_attempts[0]
+PASSED test_six_candidate_r17_reserve_requests.py::test_r17_m1_approval_reply_is_interpreted_within_the_bounded_attempts[1]
+PASSED test_six_candidate_r17_reserve_requests.py::test_r17_m1_persistent_reply_outage_never_buys_without_interpreted_consent
+PASSED test_six_candidate_r17_reserve_requests.py::test_r17_m0_single_page_twin_buys_the_ready_basket[2-9]
+PASSED test_six_candidate_r17_reserve_requests.py::test_r17_m0_single_page_twin_buys_the_ready_basket[2-10]
+PASSED test_six_candidate_r17_reserve_requests.py::test_r17_m0_single_page_twin_buys_the_ready_basket[2-11]
+PASSED test_six_candidate_r17_reserve_requests.py::test_r17_m0_single_page_twin_buys_the_ready_basket[1-5]
+PASSED test_six_candidate_r17_reserve_requests.py::test_r17_m0_single_page_twin_buys_the_ready_basket[1-6]
+PASSED test_six_candidate_r17_reserve_requests.py::test_r17_m0_single_page_twin_buys_the_ready_basket[1-7]
+PASSED test_six_candidate_r17_reserve_requests.py::test_r17_m0_optional_next_page_with_room_still_buys[2-11]
+PASSED test_six_candidate_r17_reserve_requests.py::test_r17_m0_optional_next_page_with_room_still_buys[1-7]
+PASSED test_six_candidate_r17_reserve_requests.py::test_r17_m0_optional_next_page_with_room_still_buys[1-5]
+PASSED test_six_candidate_r17_reserve_requests.py::test_r17_m0_optional_next_page_never_consumes_a_ready_basket_finish[1-6]
+PASSED test_six_candidate_r17_reserve_requests.py::test_d1_s1_cheapest_goal_with_room_buys_the_certified_cheapest[11]
+PASSED test_six_candidate_r17_reserve_requests.py::test_d1_s1_cheapest_goal_with_room_buys_the_certified_cheapest[60]
+PASSED test_six_candidate_r17_reserve_requests.py::test_d1_m1_refinement_with_room_finds_the_gizmo_and_buys
+PASSED test_six_candidate_r17_reserve_requests.py::test_d1_m0_ordered_objective_with_room_buys_the_ordered_best
+PASSED test_six_candidate_r17_reserve_requests.py::test_d1_m0_single_criterion_twin_sends_no_acquisition_below_the_finish_floor
+FAILED test_six_candidate_r17_reserve_requests.py::test_r17_m1_transient_reply_outage_at_approval_reasks_and_buys
+FAILED test_six_candidate_r17_reserve_requests.py::test_r17_m0_optional_next_page_never_consumes_a_ready_basket_finish[2-9]
+FAILED test_six_candidate_r17_reserve_requests.py::test_r17_m0_optional_next_page_never_consumes_a_ready_basket_finish[2-10]
+FAILED test_six_candidate_r17_reserve_requests.py::test_d1_s1_cheapest_goal_stops_discovery_at_the_reserve_and_buys_a_verified_router[8]
+FAILED test_six_candidate_r17_reserve_requests.py::test_d1_s1_cheapest_goal_stops_discovery_at_the_reserve_and_buys_a_verified_router[10]
+FAILED test_six_candidate_r17_reserve_requests.py::test_d1_m1_no_refinement_search_inside_the_finishing_reserve
+FAILED test_six_candidate_r17_reserve_requests.py::test_d1_m0_ordered_proof_sends_no_acquisition_below_the_finish_floor
+7 failed, 18 passed in 28.21s
