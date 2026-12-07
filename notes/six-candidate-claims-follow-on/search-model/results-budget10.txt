@@ -1,0 +1,47 @@
+
+## engine AND/id  (success %, mean steps on success; budget 10, page 5, reach 50)
+strategy              T1          T2          T3          T4          T5          T6          mean
+N  current noun-first  81%/ 4.7    21%/ 8.3    17%/ 7.5    70%/ 5.0     0%/ 0.0    15%/ 3.9    34%
+F0 flat + NOT words   100%/ 2.0   100%/ 2.2    75%/ 4.5    33%/ 2.0    82%/ 3.9    86%/ 2.3    79%
+F1 flat positive      100%/ 2.0   100%/ 2.2    75%/ 4.5   100%/ 2.1    82%/ 3.9    86%/ 2.3    91%
+S  split ladder       100%/ 2.0    97%/ 4.6    84%/ 5.2   100%/ 2.1    89%/ 4.3    81%/ 5.1    92%
+P  conditional probe  100%/ 2.0    97%/ 4.6    84%/ 5.2   100%/ 2.1    89%/ 4.3    81%/ 5.1    92%
+C  active probe       100%/ 2.1    97%/ 4.6    81%/ 5.6   100%/ 2.1    89%/ 5.3    80%/ 5.2    91%
+R1 prior=AND, check   100%/ 2.0    97%/ 4.8    82%/ 5.2   100%/ 2.1    89%/ 4.3    78%/ 5.0    91%
+R2 prior=OR, check    100%/ 3.6    86%/ 7.1    39%/ 6.1   100%/ 3.9    89%/ 7.3    42%/ 5.5    76%
+D  declared mode      100%/ 2.0    97%/ 4.8    82%/ 5.2   100%/ 2.1    89%/ 4.3    78%/ 5.0    91%
+
+## engine OR-union/id  (success %, mean steps on success; budget 10, page 5, reach 50)
+strategy              T1          T2          T3          T4          T5          T6          mean
+N  current noun-first  81%/ 4.7    21%/ 8.3    17%/ 7.5    70%/ 5.0     0%/ 0.0    15%/ 3.9    34%
+F0 flat + NOT words    62%/ 4.2     8%/ 4.2    13%/ 4.1    43%/ 4.3     8%/ 4.4    11%/ 3.9    24%
+F1 flat positive       62%/ 4.2     8%/ 4.2    13%/ 4.1    49%/ 4.3     8%/ 4.4    11%/ 3.9    25%
+S  split ladder        62%/ 4.2     8%/ 5.1    11%/ 6.7    49%/ 4.3     0%/ 0.0    15%/ 7.1    24%
+P  conditional probe   97%/ 4.8    17%/ 6.4    17%/ 6.1    91%/ 5.1     0%/ 0.0    19%/ 5.4    40%
+C  active probe        97%/ 4.8    17%/ 6.4    16%/ 6.3    91%/ 5.1     0%/ 0.0    19%/ 5.4    40%
+R1 prior=AND, check    71%/ 5.1     5%/ 6.5     7%/ 4.8    67%/ 5.6     0%/ 0.0    15%/ 6.3    28%
+R2 prior=OR, check     97%/ 4.3    17%/ 6.0    17%/ 6.2    91%/ 4.6     0%/ 0.0    19%/ 5.0    40%
+D  declared mode       99%/ 4.1    17%/ 5.6    16%/ 5.8    94%/ 4.4     0%/ 0.0    20%/ 5.0    41%
+
+## engine ranked  (success %, mean steps on success; budget 10, page 5, reach 50)
+strategy              T1          T2          T3          T4          T5          T6          mean
+N  current noun-first  81%/ 4.7    21%/ 8.3    17%/ 7.5    70%/ 5.0     0%/ 0.0    15%/ 3.9    34%
+F0 flat + NOT words   100%/ 2.0    97%/ 3.3    96%/ 2.8    84%/ 3.8    82%/ 4.0    98%/ 3.2    93%
+F1 flat positive      100%/ 2.0    97%/ 3.3    96%/ 2.8   100%/ 2.1    82%/ 4.0    98%/ 3.2    95%
+S  split ladder       100%/ 2.0    96%/ 4.7    81%/ 5.6   100%/ 2.1     0%/ 0.0    73%/ 5.2    75%
+P  conditional probe  100%/ 2.1    95%/ 6.1    61%/ 5.2   100%/ 2.1    89%/ 6.0    56%/ 4.6    83%
+C  active probe       100%/ 2.1    97%/ 4.5    81%/ 5.7   100%/ 2.1    89%/ 6.0    81%/ 5.5    91%
+R1 prior=AND, check   100%/ 2.0    41%/ 2.7    59%/ 4.8   100%/ 2.1     0%/ 0.0    39%/ 2.6    56%
+R2 prior=OR, check    100%/ 3.6    75%/ 7.2    61%/ 7.3   100%/ 3.9    89%/ 8.0    56%/ 6.5    80%
+D  declared mode      100%/ 2.0    98%/ 3.9    83%/ 5.2   100%/ 2.1    89%/ 5.0    83%/ 5.1    92%
+
+Overall mean success across the three engines:
+  N  current noun-first   33.9%
+  F0 flat + NOT words     65.4%
+  F1 flat positive        70.4%
+  S  split ladder         63.7%
+  P  conditional probe    71.7%
+  C  active probe         74.1%
+  R1 prior=AND, check     58.3%
+  R2 prior=OR, check      65.4%
+  D  declared mode        74.7%

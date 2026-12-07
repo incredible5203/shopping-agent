@@ -74,7 +74,9 @@ rule or store-key table belongs in a generated miner.
    known read effects, all prior duties met and enough reserve for the legal
    ending. Start with at most one optional probe per episode across tasks, and
    measure whether it replaces more work than it costs. Preserve mixed and unknown
-   profiles. The profile prioritizes actions and candidate reads.
+   profiles. The profile prioritizes actions and candidate reads. The user's
+   decision for search semantics and query authoring is recorded in
+   [A.4 below](#a4-search-semantics-and-query-authoring).
 5. Keep page traversal and coverage as separate facts. Continue searching for a
    normal eligible candidate if continuation is valid; make a global cheapest,
    frontier or no-fit claim only with the relevant scoped certificate. Use a
@@ -90,6 +92,138 @@ exhaustive and non-exhaustive twins with equal apparent counts and a relevant
 second-page candidate. Check the first **legal** action, actual page calls and
 terminal result independently. Add strong, weak and contradictory search-mode
 observations and a matched no-probe case.
+
+### A.4 search semantics and query authoring
+
+**User decision, December 7, 2026.** Adopt query rules with one conditional
+search-mode probe. Code builds the search plan wherever a native code search path
+exists; queries written by a model pass a deterministic check. The work belongs to
+package A after the first R17 submission, as decided earlier; it is not added to
+the frozen R17 scope.
+
+Claims does not put AND, OR or NOT operators into queries. It compares result
+counts to measure whether a store's keyword search needs every word (`ladder`) or
+lists the rows of any word in id order (`single`), using at most two one-step
+probes. It then changes its query plan, and it checks exclusions on rows and pages.
+Our six candidates already keep the item kind separate from the condition values
+and evaluate their AND/OR/NOT trees only on opened records. However, most query
+text comes from an unchecked model call, and no candidate turns search evidence
+into a decision. The code fallbacks are the kind alone (S0), one request phrase
+replacing the whole query (M0/M1), the entire raw request (X0) and none (X1). The
+shared live-world harness implements only an all-words search
+(`tests/r16_live_worlds.py`, `matches`), so no candidate has been tested against
+an any-word or ranked store.
+
+**Query rules for every candidate.**
+
+1. Search literals come from the compiled eligibility tree. Each alternative
+   (same-field OR and grouped OR, expanded to at most four) gets its own literal
+   set: the item kind and its positive hard values. Excluded values, `ne` operands,
+   numeric limits and soft preferences never enter a query, unless the schema
+   declares a dedicated parameter for them. An ordered fallback searches its
+   preferred tier first.
+2. Start with the kind and the rarest positive value. While the result total
+   exceeds the reachable rows, add the next value. After an empty result, step back
+   to the last non-empty query. Never add words to a query that already returned
+   nothing in a store observed to need every word. Drop a word that is shown to
+   be unread, for example when the word alone returns nothing and only reorders
+   the rows.
+3. Words come from the request and from values the store itself shows on opened
+   records. No invented synonyms, operators or query parsers.
+
+**Search-mode evidence**, in this order:
+
+1. **Declared:** the tool description or schema states the matching (for
+   example a boolean all-terms argument or "contains all the words").
+2. **Observed:** a subset query pair with the same other arguments. Fewer rows
+   when a word is added means all words are required. More rows means either an
+   id-ordered union or a ranked any-word search. Distinguish these two by the id
+   order of the multi-word first page and a position-wise comparison of the two
+   first pages: a union lists lower ids first, while a ranked search lists the
+   rows holding both words first.
+3. **One conditional probe:** only when the first useful query cannot be covered
+   (its total exceeds the reachable rows) and the mode is still unknown, search the
+   rarest value alone once. It must fit within the existing reserve; it never
+   spends required messages, approvals or ending steps.
+
+Equal counts, different filters, later pages and conflicting pairs leave the mode
+unknown. Unknown uses the step 2 ladder of the query rules. Mode evidence
+orders queries only. It never certifies coverage, cheapest or absence; the
+coverage rules in A.5 and the R17 plan are unchanged.
+
+**Plans by mode.**
+
+- *All words required:* the ladder in step 2 of the query rules.
+- *Id-ordered union:* one rare value word alone, read to its end within reach,
+  then the next word. The item kind is checked on the rows.
+- *Ranked:* the kind plus the alternative's positive values, reading only the
+  top pages.
+
+**Query authoring by candidate.** Using two authoring styles keeps the
+specialists distinct.
+
+| Candidate | Authoring | Native place |
+|---|---|---|
+| S0 | Code plan; model-written request searches checked | Extend the kind fallback into the ladder and replace the model refinement proposals with code candidates in `search`. Match the rarest literal to the condition the state machine verifies first. |
+| S1 | Code plan; model-written request searches checked | Mode evidence as a prerequisite of the search nodes; `refine_search` candidates from the literal sets. |
+| M0 | Code plan; compiled searches checked | Order the existing `refine_search` candidates (phrase swaps, single words, larger `k`) by mode; preferred tiers first; use the declared `matching` field as a decision input. |
+| M1 | Code plan; compiled searches checked | Mode-aware candidates in `refine`; search first the item whose open domain most affects the frontier. |
+| X0 | Planner searches checked; code fallback | Promote `search_behavior` from advice to a decision input with the order checks above. Replace the raw whole-request fallback query with the kind-first ladder. |
+| X1 | Check only, plus one mode hint and the conditional probe offered as a menu candidate | Keep the one-call-per-step compact design. |
+
+The check on model-written queries removes excluded literals, splits OR
+alternatives, keeps at most three words and requires the kind or a grounded value.
+A model may still propose a replacement for an empty code query, grounded in a
+request phrase or an observed record.
+
+**Previous-race priors are not used.** Each race compiles a fresh world and its
+tools can differ, the sandbox isolates each task of a run, and policy branches
+must use current shopper and store evidence. A previous race's observed search
+behavior can set the priority of new test worlds, but no generated miner carries
+it as a default.
+
+**Evidence.** This decision rests on a synthetic model; it is not a live
+measurement. In that model, mean success over six request shapes at a 16-step
+budget (10 steps in parentheses) was:
+
+| Strategy | All-words store | Id-ordered union | Ranked | Mean |
+|---|---:|---:|---:|---:|
+| Current code fallback | 47 (34) | 47 (34) | 47 (34) | 47 (34) |
+| Flat model query with NOT words | 80 (79) | 24 (24) | 93 (93) | 66 (65) |
+| Flat query, NOT words removed (check only) | 91 (91) | 25 (25) | 95 (95) | 71 (70) |
+| Query rules only | 96 (92) | 29 (24) | 97 (75) | 74 (64) |
+| **Query rules + conditional probe (selected)** | 96 (92) | 51 (40) | 96 (83) | **81 (72)** |
+| Query rules + unconditional probe | 96 (91) | 51 (40) | 96 (91) | 81 (74) |
+| Previous-race prior, all words | 97 (91) | 38 (28) | 85 (56) | 74 (58) |
+| Previous-race prior, union | 91 (76) | 59 (40) | 94 (80) | 81 (65) |
+| Declared semantics (upper bound) | 97 (91) | 51 (41) | 97 (92) | 82 (75) |
+
+A NOT word in an all-words query cut the exclusion task from 100% to 33%. A
+same-field OR placed in one query gave 77%, against 94-96% with one query per
+alternative. An earlier model revision without the order checks misread ranked
+stores as unions and lost most two-value tasks; the saved model includes the
+checks. The conditional probe costs nothing in an
+all-words store, while an unconditional probe added a step to cheapest tasks. A
+wrong prior lost up to 36 points at the tighter budget. Multi-value tasks in a
+union store with a 50-row reach stay hard for every strategy.
+[Model, outputs and limits](six-candidate-claims-follow-on/search-model/README.md)
+
+**Acceptance.**
+
+- Run all-words, id-ordered union and ranked engines over the same catalogue,
+  plus a declared all-terms argument, and compare the actual query sequence,
+  page calls and terminal result per engine.
+- Cover a NOT literal written into a model query, same-field and grouped OR, an
+  empty-then-narrowed query, a total above reach, ranked ties in id order,
+  conflicting pairs that stay unknown, a probe denied by the reserve, and an
+  unread model code.
+- Keep matched no-probe controls and verify that no mode evidence certifies
+  coverage.
+
+The paired test worlds can be prepared during the R17 review without changing
+miner sources; the user assigns their owner.
+
+**Size.** Expect roughly 4-10 KiB net per candidate, within the allocations below.
 
 ## B. Read a better candidate with existing work
 
