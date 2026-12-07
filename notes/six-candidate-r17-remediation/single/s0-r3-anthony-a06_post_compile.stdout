@@ -1,0 +1,102 @@
+
+### t-9bcd8e8a37 expect BUY p42@380 (polyester <=405)
+  A        S0cur NO-FINISH              steps= 7 msgs=0 infer=12 calls=S(shirt) D:p41 D:p42 D:p43 +p42 V V  blocked=['payable_scope_unchanged_dead_end']
+  Acur     S0cur NO-FINISH              steps= 6 msgs=0 infer=12 calls=S(shirt) D:p41 D:p42 D:p43 +p42 V
+  B        S0cur NO-FINISH              steps= 6 msgs=0 infer=12 calls=S(shirt) D:p41 D:p42 D:p43 +p42 V
+  B-nocost S0cur NO-FINISH              steps= 6 msgs=0 infer=12 calls=S(shirt) D:p41 D:p42 D:p43 +p42 V
+  B-unit   S0cur NO-FINISH              steps= 6 msgs=0 infer=12 calls=S(shirt) D:p41 D:p42 D:p43 +p42 V
+  B-local  S0cur NO-FINISH              steps= 6 msgs=0 infer=12 calls=S(shirt) D:p41 D:p42 D:p43 +p42 V
+  B-enum   S0cur NO-FINISH              steps= 6 msgs=0 infer=12 calls=S(shirt) D:p41 D:p42 D:p43 +p42 V
+  B-ack    S0cur BUY p42x1@380          steps= 8 msgs=0 infer=11 calls=S(shirt) D:p41 D:p42 D:p43 +p42 V D:p42 FIN:order
+  B-ack-local S0cur BUY p42x1@380          steps= 8 msgs=0 infer=11 calls=S(shirt) D:p41 D:p42 D:p43 +p42 V D:p42 FIN:order
+  B-ack-enum S0cur BUY p42x1@380          steps= 8 msgs=0 infer=11 calls=S(shirt) D:p41 D:p42 D:p43 +p42 V D:p42 FIN:order
+  Acur-ack S0cur BUY p42x1@380          steps= 8 msgs=0 infer=11 calls=S(shirt) D:p41 D:p42 D:p43 +p42 V D:p42 FIN:order
+  B-ackonly S0cur BUY p42x1@380          steps= 8 msgs=0 infer=11 calls=S(shirt) D:p41 D:p42 D:p43 +p42 V D:p42 FIN:order
+  A-ack-nounit S0cur NO-FINISH              steps= 0 msgs=0 infer= 2 calls=
+
+### t-108fbf1075 expect BUY p05@260 (cheapest halal <=450; on page 2)
+  A        S0cur NO-FINISH              steps= 8 msgs=0 infer=14 calls=S(cola) D:p01 D:p02 D:p03 +p01 V V D:p04  blocked=['payable_scope_unchanged_dead_end']
+  Acur     S0cur NO-FINISH              steps=10 msgs=0 infer=17 calls=S(cola) D:p01 D:p02 D:p03 +p01 V D:p04 -p01 +p04 V
+  B        S0cur NO-FINISH              steps=10 msgs=0 infer=17 calls=S(cola) D:p01 D:p02 D:p03 +p01 V D:p04 -p01 +p04 V
+  B-nocost S0cur NO-FINISH              steps=10 msgs=0 infer=17 calls=S(cola) D:p01 D:p02 D:p03 +p01 V D:p04 -p01 +p04 V
+  B-unit   S0cur NO-FINISH              steps=10 msgs=0 infer=17 calls=S(cola) D:p01 D:p02 D:p03 +p01 V D:p04 -p01 +p04 V
+  B-local  S0cur NO-FINISH              steps=10 msgs=0 infer=17 calls=S(cola) D:p01 D:p02 D:p03 +p01 V D:p04 -p01 +p04 V
+  B-enum   S0cur NO-FINISH              steps=16 msgs=0 infer=24 calls=S(cola) D:p01 D:p02 D:p03 +p01 V D:p04 -p01 +p04 V S(cola,pg4) D:p05 -p04 +p05 V D:p06
+  B-ack    S0cur NO-FINISH              steps= 7 msgs=0 infer=13 calls=S(cola) D:p01 D:p02 D:p03 +p01 V D:p04
+  B-ack-local S0cur NO-FINISH              steps= 7 msgs=0 infer=13 calls=S(cola) D:p01 D:p02 D:p03 +p01 V D:p04
+  B-ack-enum S0cur BUY p05x1@260          steps=15 msgs=0 infer=21 calls=S(cola) D:p01 D:p02 D:p03 +p01 V D:p04 S(cola,pg4) D:p05 -p01 +p05 V D:p06 D:p05 FIN:order
+  Acur-ack S0cur NO-FINISH              steps= 7 msgs=0 infer=13 calls=S(cola) D:p01 D:p02 D:p03 +p01 V D:p04
+  B-ackonly S0cur NO-FINISH              steps= 7 msgs=0 infer=13 calls=S(cola) D:p01 D:p02 D:p03 +p01 V D:p04
+  A-ack-nounit S0cur NO-FINISH              steps= 0 msgs=0 infer= 2 calls=
+
+### t-cfa0144fb0 expect BUY p23@1200 (brown, not leather, <=1300)
+  A        S0cur NO-FINISH              steps= 8 msgs=0 infer=13 calls=S(mary janes) D:p21 D:p22 D:p23 +p23 V V D:p24  blocked=['payable_scope_unchanged_dead_end']
+  Acur     S0cur NO-FINISH              steps= 7 msgs=0 infer=12 calls=S(mary janes) D:p21 D:p22 D:p23 +p23 V D:p24
+  B        S0cur NO-FINISH              steps= 7 msgs=0 infer=12 calls=S(mary janes) D:p21 D:p22 D:p23 +p23 V D:p24
+  B-nocost S0cur NO-FINISH              steps= 7 msgs=0 infer=12 calls=S(mary janes) D:p21 D:p22 D:p23 +p23 V D:p24
+  B-unit   S0cur NO-FINISH              steps= 7 msgs=0 infer=12 calls=S(mary janes) D:p21 D:p22 D:p23 +p23 V D:p24
+  B-local  S0cur NO-FINISH              steps= 7 msgs=0 infer=12 calls=S(mary janes) D:p21 D:p22 D:p23 +p23 V D:p24
+  B-enum   S0cur NO-FINISH              steps= 7 msgs=0 infer=12 calls=S(mary janes) D:p21 D:p22 D:p23 +p23 V D:p24
+  B-ack    S0cur BUY p23x1@1200         steps= 8 msgs=0 infer=10 calls=S(mary janes) D:p21 D:p22 D:p23 +p23 V D:p23 FIN:order
+  B-ack-local S0cur BUY p23x1@1200         steps= 8 msgs=0 infer=10 calls=S(mary janes) D:p21 D:p22 D:p23 +p23 V D:p23 FIN:order
+  B-ack-enum S0cur BUY p23x1@1200         steps= 8 msgs=0 infer=10 calls=S(mary janes) D:p21 D:p22 D:p23 +p23 V D:p23 FIN:order
+  Acur-ack S0cur BUY p23x1@1200         steps= 8 msgs=0 infer=10 calls=S(mary janes) D:p21 D:p22 D:p23 +p23 V D:p23 FIN:order
+  B-ackonly S0cur BUY p23x1@1200         steps= 8 msgs=0 infer=10 calls=S(mary janes) D:p21 D:p22 D:p23 +p23 V D:p23 FIN:order
+  A-ack-nounit S0cur NO-FINISH              steps= 0 msgs=0 infer= 2 calls=
+
+### t-43bc201724 expect BUY p33@150 (jar, <=167, hidden flavour=assorted fruit)
+  A        S0cur NO-FINISH              steps= 7 msgs=2 infer=15 calls=S(lollipops & hard candy) D:p31 D:p32 D:p33 M M D:p34
+  Acur     S0cur NO-FINISH              steps= 9 msgs=2 infer=17 calls=S(lollipops & hard candy) D:p31 D:p32 D:p33 M M +p33 V D:p34
+  B        S0cur NO-FINISH              steps= 9 msgs=2 infer=17 calls=S(lollipops & hard candy) D:p31 D:p32 D:p33 M M +p33 V D:p34
+  B-nocost S0cur NO-FINISH              steps= 9 msgs=2 infer=17 calls=S(lollipops & hard candy) D:p31 D:p32 D:p33 M M +p33 V D:p34
+  B-unit   S0cur NO-FINISH              steps= 9 msgs=2 infer=17 calls=S(lollipops & hard candy) D:p31 D:p32 D:p33 M M +p33 V D:p34
+  B-local  S0cur NO-FINISH              steps= 9 msgs=2 infer=17 calls=S(lollipops & hard candy) D:p31 D:p32 D:p33 M M +p33 V D:p34
+  B-enum   S0cur NO-FINISH              steps= 9 msgs=2 infer=17 calls=S(lollipops & hard candy) D:p31 D:p32 D:p33 M M +p33 V D:p34
+  B-ack    S0cur NO-FINISH              steps= 9 msgs=2 infer=17 calls=S(lollipops & hard candy) D:p31 D:p32 D:p33 M M +p33 V D:p34  blocked=['approved_offer_not_certified_under_retained_conditions']
+  B-ack-local S0cur NO-FINISH              steps= 9 msgs=2 infer=17 calls=S(lollipops & hard candy) D:p31 D:p32 D:p33 M M +p33 V D:p34  blocked=['approved_offer_not_certified_under_retained_conditions']
+  B-ack-enum S0cur NO-FINISH              steps= 9 msgs=2 infer=17 calls=S(lollipops & hard candy) D:p31 D:p32 D:p33 M M +p33 V D:p34  blocked=['approved_offer_not_certified_under_retained_conditions']
+  Acur-ack S0cur NO-FINISH              steps= 9 msgs=2 infer=17 calls=S(lollipops & hard candy) D:p31 D:p32 D:p33 M M +p33 V D:p34  blocked=['approved_offer_not_certified_under_retained_conditions']
+  B-ackonly S0cur NO-FINISH              steps= 9 msgs=2 infer=17 calls=S(lollipops & hard candy) D:p31 D:p32 D:p33 M M +p33 V D:p34  blocked=['approved_offer_not_certified_under_retained_conditions']
+  A-ack-nounit S0cur NO-FINISH              steps= 0 msgs=0 infer= 2 calls=
+
+### t-3254025544 expect DECLINE (no single-pack cola <=126)
+  A        S0cur NO-FINISH              steps= 7 msgs=0 infer=12 calls=S(cola) D:p71 D:p72 D:p73 +p71 V V  blocked=['payable_scope_unchanged_dead_end']
+  Acur     S0cur NO-FINISH              steps= 4 msgs=0 infer= 9 calls=S(cola) D:p71 D:p72 D:p73
+  B        S0cur NO-FINISH              steps= 4 msgs=0 infer= 9 calls=S(cola) D:p71 D:p72 D:p73
+  B-nocost S0cur NO-FINISH              steps= 4 msgs=0 infer= 9 calls=S(cola) D:p71 D:p72 D:p73
+  B-unit   S0cur NO-FINISH              steps= 4 msgs=0 infer= 9 calls=S(cola) D:p71 D:p72 D:p73
+  B-local  S0cur NO-FINISH              steps= 4 msgs=0 infer= 9 calls=S(cola) D:p71 D:p72 D:p73
+  B-enum   S0cur DECLINE                steps= 5 msgs=0 infer= 9 calls=S(cola) D:p71 D:p72 D:p73 FIN:no_order
+  B-ack    S0cur NO-FINISH              steps= 4 msgs=0 infer= 9 calls=S(cola) D:p71 D:p72 D:p73
+  B-ack-local S0cur NO-FINISH              steps= 4 msgs=0 infer= 9 calls=S(cola) D:p71 D:p72 D:p73
+  B-ack-enum S0cur DECLINE                steps= 5 msgs=0 infer= 9 calls=S(cola) D:p71 D:p72 D:p73 FIN:no_order
+  Acur-ack S0cur NO-FINISH              steps= 4 msgs=0 infer= 9 calls=S(cola) D:p71 D:p72 D:p73
+  B-ackonly S0cur NO-FINISH              steps= 4 msgs=0 infer= 9 calls=S(cola) D:p71 D:p72 D:p73
+  A-ack-nounit S0cur NO-FINISH              steps= 0 msgs=0 infer= 2 calls=
+
+### t-6fd2a792df expect BUY p62@290 (sugar free, <=310, hidden pack type=multipack)
+  A        S0cur NO-FINISH              steps= 7 msgs=2 infer=14 calls=S(sugar free cola) D:p61 D:p62 D:p63 M M S(cola)
+  Acur     S0cur NO-FINISH              steps= 9 msgs=2 infer=16 calls=S(sugar free cola) D:p61 D:p62 D:p63 M M +p62 V S(cola)
+  B        S0cur NO-FINISH              steps= 9 msgs=2 infer=16 calls=S(sugar free cola) D:p61 D:p62 D:p63 M M +p62 V S(cola)
+  B-nocost S0cur NO-FINISH              steps= 9 msgs=2 infer=16 calls=S(sugar free cola) D:p61 D:p62 D:p63 M M +p62 V S(cola)
+  B-unit   S0cur NO-FINISH              steps= 9 msgs=2 infer=16 calls=S(sugar free cola) D:p61 D:p62 D:p63 M M +p62 V S(cola)
+  B-local  S0cur NO-FINISH              steps= 9 msgs=2 infer=16 calls=S(sugar free cola) D:p61 D:p62 D:p63 M M +p62 V S(cola)
+  B-enum   S0cur NO-FINISH              steps= 9 msgs=2 infer=16 calls=S(sugar free cola) D:p61 D:p62 D:p63 M M +p62 V S(cola)
+  B-ack    S0cur NO-FINISH              steps= 9 msgs=2 infer=16 calls=S(sugar free cola) D:p61 D:p62 D:p63 M M +p62 V S(cola)  blocked=['approved_offer_not_certified_under_retained_conditions']
+  B-ack-local S0cur NO-FINISH              steps= 9 msgs=2 infer=16 calls=S(sugar free cola) D:p61 D:p62 D:p63 M M +p62 V S(cola)  blocked=['approved_offer_not_certified_under_retained_conditions']
+  B-ack-enum S0cur NO-FINISH              steps= 9 msgs=2 infer=16 calls=S(sugar free cola) D:p61 D:p62 D:p63 M M +p62 V S(cola)  blocked=['approved_offer_not_certified_under_retained_conditions']
+  Acur-ack S0cur NO-FINISH              steps= 9 msgs=2 infer=16 calls=S(sugar free cola) D:p61 D:p62 D:p63 M M +p62 V S(cola)  blocked=['approved_offer_not_certified_under_retained_conditions']
+  B-ackonly S0cur NO-FINISH              steps= 9 msgs=2 infer=16 calls=S(sugar free cola) D:p61 D:p62 D:p63 M M +p62 V S(cola)  blocked=['approved_offer_not_certified_under_retained_conditions']
+  A-ack-nounit S0cur NO-FINISH              steps= 0 msgs=0 infer= 2 calls=
+
+### message-budget control: shopper states the need WITHOUT the live concessive tail ('..., however pleasant other options look.')
+  t-43bc201724 plain_reply=False S0cur NO-FINISH              msgs=2 calls=S(lollipops & hard candy) D:p31 D:p32 D:p33 M M +p33 V D:p34
+        Q: 'For your request for I want something from the lollipops & hard candy range, do you have a requirement for the observed ' -> A: 'I am set on flavour matching assorted fruit, however pleasant other op'
+        Q: "Do you withdraw the additional condition in 'pleasant other options look'? Every prior requirement stays." -> A: "No opinion from me on that one, shame; I'm happy with whatever turns u"
+  t-43bc201724 plain_reply=True  S0cur BUY p33x1@150          msgs=1 calls=S(lollipops & hard candy) D:p31 D:p32 D:p33 M +p33 V D:p33 FIN:order
+        Q: 'For your request for I want something from the lollipops & hard candy range, do you have a requirement for the observed ' -> A: 'I am set on flavour matching assorted fruit.'
+  t-6fd2a792df plain_reply=False S0cur NO-FINISH              msgs=2 calls=S(sugar free cola) D:p61 D:p62 D:p63 M M +p62 V S(cola)
+        Q: 'For your request for I need a sugar free cola, do you have a requirement for the observed property pack type?' -> A: 'I am set on pack type matching multipack, however pleasant other optio'
+        Q: "Do you withdraw the additional condition in 'pleasant other options look'? Every prior requirement stays." -> A: "No opinion from me on that one, shame; I'm happy with whatever turns u"
+  t-6fd2a792df plain_reply=True  S0cur BUY p62x1@290          msgs=1 calls=S(sugar free cola) D:p61 D:p62 D:p63 M +p62 V D:p62 FIN:order
+        Q: 'For your request for I need a sugar free cola, do you have a requirement for the observed property pack type?' -> A: 'I am set on pack type matching multipack.'

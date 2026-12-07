@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.verification_fsm.v23"
+IMPLEMENTATION_ID = "single_precision.verification_fsm.v24"
 MISSING = object()
 
 
@@ -897,6 +897,14 @@ class VerificationFSM:
             return False
         if objective.get("mode", "none") != "none" and (not objective.get("quote") or objective["quote"] not in self.query):
             return False
+        if objective.get("mode", "none") != "none" and objective.get("global", True) is False and not self.local_result_scope(objective["quote"]):
+            # An optimum (cheapest, best, frontier) ranges over every eligible
+            # listing unless the sentence carrying it grounds a local result
+            # set. A compiled local scope without that grounding is restored
+            # to global, so missing coverage stops instead of certifying an
+            # optimum over whatever page happened to be read.
+            objective["global"] = True
+            self.emit("objective_scope_restored", reason="ungrounded_local_scope")
         if not self.compile_semantics(raw):
             return False
         # Product-bearing debt gets local precision only after every sibling
@@ -1000,6 +1008,23 @@ class VerificationFSM:
                 return False
         self.emit("semantic_contract", trees=sum("requirement" in item for item in self.items.values()), choice_groups=len(groups), relations=len(self.relations), clause_coverage="spans" if clauses is not None else "legacy_flat")
         return True
+
+    def local_result_scope(self, quote):
+        """The source sentence carrying the objective grounds a local result
+        set: "from these results", "on the first page", "among the ones you
+        find", "in this search". Eligibility wording ("among those that fit")
+        names the candidates, not a local set, and grounds nothing."""
+        start = self.query.find(quote)
+        if start < 0:
+            return False
+        left = max([0]+[m.end() for m in re.finditer(r"[.!?;\n]", self.query[:start])])
+        tail = re.search(r"[.!?;\n]", self.query[start+len(quote):])
+        sentence = self.query[left:start+len(quote)+(tail.start() if tail else len(self.query))]
+        page = r"\b(?:on|from|in|of)\s+(?:the\s+)?(?:first|1st|current|this|that|opening)\s+(?:page|screen)(?:\s+of\s+results)?\b"
+        results = r"\b(?:from|among|in|of|within|out\s+of)\s+(?:these|those|the|this|your|my)\s+(?:(?:first|current|returned|search)\s+)*(?:results?|hits|search(?:\s+results?)?|page|listings?\s+(?:shown|returned|listed))\b"
+        found = r"\b(?:from|among|of|out\s+of)\s+(?:the\s+ones|whatever|what)\s+(?:you|that\s+you|the\s+search)\s+(?:find|finds|found|see|sees|get|gets|show|shows|return|returns|turn\s+up)\b"
+        search = r"\bin\s+(?:this|that|the\s+first|your)\s+search\b"
+        return any(re.search(form, sentence, re.I) for form in (page, results, found, search))
 
     @staticmethod
     def directive_clause(text):

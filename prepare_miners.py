@@ -18,7 +18,7 @@ APPROVED_MODEL_ROLES = {
     "FALLBACK": "openai/gpt-6-luna",
 }
 IMPLEMENTATIONS = {
-    "single_precision": {"id": "single_precision.verification_fsm.v23", "kind": "independent", "sources": ["implementations/single_precision/agent.py"]},
+    "single_precision": {"id": "single_precision.verification_fsm.v24", "kind": "independent", "sources": ["implementations/single_precision/agent.py"]},
     "multi_optimizer": {"id": "multi_optimizer.constraint_table.v21", "kind": "independent", "sources": ["implementations/multi_optimizer/agent.py"]},
     "mixed_adaptive": {"id": "mixed_adaptive.orchestrator.v21", "kind": "orchestration", "sources": ["implementations/mixed_adaptive/agent.py"], "manifest": "miners/refactor-control.json"},
 }

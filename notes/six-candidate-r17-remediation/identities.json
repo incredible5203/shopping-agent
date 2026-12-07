@@ -3,12 +3,12 @@
   "scope": "Plan-proposed R17 identities for changed bytes. If accepted bytes change after the freeze or after a committed build, advance again and record it here.",
   "final": {
     "single_precision": {
-      "primary": "v23",
+      "primary": "v24",
       "alternate": "v21"
     },
     "multi_optimizer": {
       "primary": "v21",
-      "alternate": "v20"
+      "alternate": "v21"
     },
     "mixed_adaptive": {
       "primary": "v21",
@@ -35,6 +35,28 @@
         "mixed_adaptive": {
           "primary": "v21",
           "alternate": "v19"
+        }
+      }
+    },
+    {
+      "reason": "The round-two release checkpoint (sources 4e2bfbc4, artifacts cf1bee0a) is preserved as a non-accepted checkpoint (f0141365). Its re-adjudication blocked acceptance on S0 (non-cheapest order under a forced false local scope) and M1 (lost completion on 'No plastic, please.'), so only S0 and M1 advance; S1 v21, M0 v21, X0 v21 and X1 v20 keep their bytes.",
+      "checkpoint": {
+        "source_commit": "4e2bfbc4",
+        "artifact_commit": "cf1bee0a",
+        "adjudication_commit": "f0141365"
+      },
+      "from": {
+        "single_precision": {
+          "primary": "v23",
+          "alternate": "v21"
+        },
+        "multi_optimizer": {
+          "primary": "v21",
+          "alternate": "v20"
+        },
+        "mixed_adaptive": {
+          "primary": "v21",
+          "alternate": "v20"
         }
       }
     }

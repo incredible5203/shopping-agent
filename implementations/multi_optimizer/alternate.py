@@ -20,7 +20,7 @@ import time
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = 'multi_optimizer'
-IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v20'
+IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v21'
 STOP_STAGES=('extraction','compile','coverage','selection','dispatch','post_observation')
 MISSING = object()
 
@@ -1452,10 +1452,11 @@ def negated_literals(text,values):
 
     "neither X nor Y" and "not X or Y" exclude both members; a negator or an
     exclusion head before a value in the same clause excludes it. A leading
-    answer particle ("No, it has to be steel") is the answer, not a scope.
+    answer particle standing alone ("No, it has to be steel", "No. Steel.",
+    "No - steel") is the answer, not a scope; a bare "No plastic" excludes it.
     """
     plain=' '.join(str(text or '').replace('’',"'").casefold().split())
-    plain=re.sub(r'^(?:no|nope|nah)\b[\s,.:;—–-]*','',plain)
+    plain=re.sub(r'^(?:no|nope|nah)\s*(?:[,.:;!—–]+|-+(?=\s|$)|$)\s*','',plain)
     found=set()
     for value in values:
         literal=str(value).casefold().strip()

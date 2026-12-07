@@ -1,0 +1,71 @@
+{
+ "run": "/tmp/claude-1000/s/299790369037/scratchpad/m1/paired-r3",
+ "command": "python3 notes/six-candidate-r17-remediation/paired/run_paired_historical.py /tmp/claude-1000/s/299790369037/scratchpad/m1/paired-r3 --workers 8 --select <select> --control-results notes/six-candidate-r17-remediation/paired/control-results-4519e72f (working-tree snapshot, no --current-commit)",
+ "select": "(?:(?:r17-e8bb2e5b|round2[01]-).*(?:multi|/M0/|/M1/)|r13-11fa34d/review-multi/(?:m1_money_fresh|n3_no_i_need)|r14-5963aa9/review-multi/p1_money_fresh|r15-62b7640/multi/p05_hidden_answers)",
+ "selected_invocations": 59,
+ "control_results": "notes/six-candidate-r17-remediation/paired/control-results-4519e72f",
+ "control_reuse": {
+  "enabled": true,
+  "ran_fresh": {
+   "env_changed": 2,
+   "input_changed": 2,
+   "null_run_nondeterministic_driver": 1
+  },
+  "reused": 54,
+  "sources": [
+   "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/control-results-4519e72f"
+  ]
+ },
+ "sources_stable": {
+  "control": true,
+  "current": true
+ },
+ "current_alternate": {
+  "bytes": 414921,
+  "sha256": "fb0009fda0509573ab678048241365ecf0bdc1287cf2b4d08db1bd9eedcdcd3d",
+  "identity": "multi_optimizer.basket_frontier.v21"
+ },
+ "summary": {
+  "categories": {
+   "changed": 28,
+   "console_only_same_process_outcome": 4,
+   "identical": 27
+  },
+  "console_changed": {
+   "console_only": 0,
+   "traced": 27
+  },
+  "episode_categories": {
+   "identical": 6138,
+   "lost_completion": 75,
+   "new_order_unverified": 193,
+   "resource_only_change": 150,
+   "target_quantity_payable_change": 1504
+  },
+  "process_outcome_pairs": {
+   "blocked_archive_or_external_effect -> blocked_archive_or_external_effect": 1,
+   "process_completed -> process_completed": 58
+  },
+  "process_outcomes": {
+   "control": {
+    "blocked_archive_or_external_effect": 1,
+    "process_completed": 58
+   },
+   "current": {
+    "blocked_archive_or_external_effect": 1,
+    "process_completed": 58
+   }
+  },
+  "trace": {
+   "console_only": 4,
+   "traced": 55
+  }
+ },
+ "invocation_0012": {
+  "script": "notes/review-evidence/anthony-probes/r15-62b7640/multi/p05_hidden_answers.py",
+  "release_v20_6104beaa": "changed: M1 lost_completion 3 (ne:No plastic, please. hidden q=None/1/2 NOFINISH, stop unresolved shopper update), M0 resource_only_change 15",
+  "v21": "changed only by M0 resource_only_change 15 (constraint_table.v20, unchanged from the release run); all M1 episodes identical to control; the three No plastic rows RIGHT BUY sbx1@400; M1 tally 48 RIGHT / 1 WRONG equals control (the WRONG row, B cheapest hidden q=1, is in control too)"
+ },
+ "round2_confirmation_set_vs_v20_run_paired_r2d": "58 common invocations: per-invocation category and episode categories identical; M1 console lines identical after normalising timings and tmp paths (0 invocations differ)",
+ "bad_verdict_scan": "m1-r3-paired-historical-bad-verdict-scan.txt: M1 bad-verdict lines control 99 -> current 65; equal to the round-2 confirmation scan (98 -> 64) plus the pre-existing 0012 row (1 -> 1)"
+}

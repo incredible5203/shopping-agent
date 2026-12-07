@@ -251,3 +251,39 @@ completeness: Wesley e2e7, r13/r19 `s3_heldout_property` and `s5_nopref_isolate`
 - 58 single-loading files: 8719 passed.
 - Historical recheck (SINGLE and RESERVE, 393 invocations): all 777 current S1 orders are
   eligible, and are the cheapest where the goal requires it.
+
+## Round three (S0 only)
+
+The round-two re-adjudication (`f0141365`) found that S0 buys a listing that is not the
+cheapest when a false local scope is forced (Anthony's a06 B-ack-local row, historical 0037).
+The control and the earlier rounds behave the same way. S0 advances to `v24`; S1 keeps `v21`.
+
+| Engine | Identity | Bytes | SHA-256 |
+|---|---|---:|---|
+| S0 | `single_precision.verification_fsm.v24` | 498044 | `5b9e9c5ac1a4d0fe6691dd1f091453dd4639f0af43bc424ad71084e8af4f21f3` |
+
+**Change.**
+- S0 keeps a compiled `global:false` on an optimizing objective only when the objective's
+  sentence names a local result set (`local_result_scope` :1012). Otherwise it restores global
+  scope (`objective_scope_restored`, :900/:907), so missing coverage leads to more pages or a
+  stop.
+- Wording about which items qualify ("among those that fit") is not a local set.
+
+| Case | Before | After |
+|---|---|---|
+| Historical 0037 (a06 B-ack-local) | buys p01 @300 (cheapest is p05 @260) | stops; no order |
+| Forced-local router world | buys the 1200 listing | reads page 2 and buys the cheapest, @750 |
+
+**Ruled lost completions.** S0 lost 66 orders, all in probe variants that force `global:false`
+onto "Among those that fit, the cheapest one…":
+- Wesley `e2e7` across 14 rounds: 56;
+- `r13_s5_nopref_isolate`: 6;
+- `r13`/`r19_s3_heldout_property`: 4.
+
+These are justified, the same as S1's (plan §4; finishing purchases are follow-on D.1).
+
+**Gates.**
+- 63 single-loading files, including every S0 frozen node and 18 new tests in
+  `tests/test_six_candidate_r17_single_s0_round3.py`: 8966 passed, inputs stable (`s0-r3-gate1`).
+- Historical recheck with control-side reuse: process outcomes unchanged, no new wrong order
+  (`s0-r3-historical/`).

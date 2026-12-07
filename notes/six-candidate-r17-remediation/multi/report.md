@@ -282,3 +282,35 @@ Mislabelled directions stay money-debt stops.
 - Pareto ownership needs explicit dominance wording.
 - The polarity reader is an English grammar and fails toward stopping.
 - A contradicted label stops without a re-ask; literal yes/no parsing is D.2.
+
+## Round three (M1 only)
+
+The round-two re-adjudication (`f0141365`) found a new M1 v20 regression. The shopper reply
+"No plastic, please." made M1 stop (Anthony's p05, historical 0012, 3 lost orders), because
+`negated_literals` stripped a leading "no" as if it were an answer particle. M1 advances to
+`v21`; M0 keeps `v21`.
+
+| Engine | Identity | Bytes | SHA-256 |
+|---|---|---:|---|
+| M1 | `multi_optimizer.basket_frontier.v21` | 414921 | `fb0009fda0509573ab678048241365ecf0bdc1287cf2b4d08db1bd9eedcdcd3d` |
+
+**Change.**
+- A leading "no", "nope" or "nah" is stripped only when it stands alone as the answer:
+  "No,", "No.", "No -", "No —", "No:" or a bare "No".
+- "No plastic, please." keeps "no" as the negator, so the honest `ne plastic` label is
+  consistent.
+- With a false positive label (`eq plastic`), v20 also bought the excluded plastic listing.
+  v21 does not.
+
+| Version | 0012 rows "No plastic, please." | M1 tally |
+|---|---|---|
+| Control | buy sb @400 | 48 RIGHT, 1 WRONG |
+| v20 | stop (3 lost) | 45 RIGHT, 3 NOFINISH, 1 WRONG |
+| v21 | buy sb @400 | 48 RIGHT, 1 WRONG (identical to control) |
+
+**Gates.**
+- 66 multi-loading files, including 34 new tests in
+  `tests/test_six_candidate_r17_multi_m1_round3.py`: 9917 passed, 0 failed (`m1-r3-multi-gate/`).
+- Historical recheck (59 invocations, control-side reuse): process outcomes equal the control.
+  The round-two confirmation set is unchanged, and M1 bad-verdict lines fall from 99 to 65
+  (`m1-r3-paired-historical-*`).

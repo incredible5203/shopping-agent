@@ -1,0 +1,19 @@
+Historical invocation 0012, notes/review-evidence/anthony-probes/r15-62b7640/multi/p05_hidden_answers.py
+M1 rows for the reply 'No plastic, please.' (hidden need: material ne plastic, honest label ne plastic), plus the M1 verdict tally.
+v19 (fc2ea743) bought sb @400 on these rows per adjudication/release-historical-2.md.
+-- control 4519e72f (v18)
+   M1 A ne:No plastic, please.             hidden q=None RIGHT    -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False calls: search(
+   M1 A ne:No plastic, please.             hidden q=1    RIGHT    -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False calls: search(
+   M1 A ne:No plastic, please.             hidden q=2    RIGHT    -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False calls: search(
+   M1 verdict tally:  48 RIGHT; 1 WRONG;
+-- release v20 6104beaa
+   M1 A ne:No plastic, please.             hidden q=None NOFINISH -> NOFINISH | steps=6/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=['unresolved shopper update'] viol=[] esc=None hun
+   M1 A ne:No plastic, please.             hidden q=1    NOFINISH -> NOFINISH | steps=4/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=['unresolved shopper update'] viol=[] esc=None hun
+   M1 A ne:No plastic, please.             hidden q=2    NOFINISH -> NOFINISH | steps=6/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=['unresolved shopper update'] viol=[] esc=None hun
+   M1 verdict tally:  3 NOFINISH; 45 RIGHT; 1 WRONG;
+-- round-3 v21 fb0009fd
+   M1 A ne:No plastic, please.             hidden q=None RIGHT    -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False calls: search(
+   M1 A ne:No plastic, please.             hidden q=1    RIGHT    -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False calls: search(
+   M1 A ne:No plastic, please.             hidden q=2    RIGHT    -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False calls: search(
+   M1 verdict tally:  48 RIGHT; 1 WRONG;
+-- paired comparison against control: release v20 had 3 M1 lost_completion episodes; v21 has none (all M1 episodes identical to control).

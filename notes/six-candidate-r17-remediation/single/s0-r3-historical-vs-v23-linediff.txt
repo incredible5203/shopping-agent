@@ -1,0 +1,257 @@
+##### notes/review-evidence/anthony-probes/r16-497a90f0/single/a06_post_compile.py 2
+-  B-ack-local S0cur BUY p01x1@300          steps= 9 msgs=0 infer=13 calls=S(cola) D:p01 D:p02 D:p03 +p01 V D:p04 D:p01 FIN:order
++  B-ack-local S0cur NO-FINISH              steps= 7 msgs=0 infer=13 calls=S(cola) D:p01 D:p02 D:p03 +p01 V D:p04
+##### notes/review-evidence/kevin-probes/r15-62b7640/review-single/probes/r15_tf5.py 10
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Up to 12599 PHP.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  At most 13000 PHP.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  12599 PHP max.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Up to 13000 PHP is fine.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Don't go over 13000 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/coverage        S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Up to 12599 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/coverage        S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  At most 13000 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/coverage        S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  12599 PHP max.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/coverage        S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Up to 13000 PHP is fine.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/coverage        S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Don't go over 13000 PHP.
+##### notes/review-evidence/kevin-probes/r16-497a90f0/rerun/r15single_patched/probes/r15_tf5.py 10
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Up to 12599 PHP.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  At most 13000 PHP.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  12599 PHP max.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Up to 13000 PHP is fine.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Don't go over 13000 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/coverage        S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Up to 12599 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/coverage        S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  At most 13000 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/coverage        S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  12599 PHP max.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/coverage        S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Up to 13000 PHP is fine.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/coverage        S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Don't go over 13000 PHP.
+##### notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/live/t1.py 4
+-S0 prices correct 8 10 commit F,D,D,D,ADD,T,D,BUY {} 0.2
+-S0 none did_not_finish 11 18 observation_evidence F,D,D,D,ADD,T,T,D,F,D,D {'payable_scope_unchanged_dead_end': 1} 0.2
++S0 prices correct 8 10 commit F,D,D,D,ADD,T,D,BUY {} 0.3
++S0 none did_not_finish 11 18 observation_evidence F,D,D,D,ADD,T,T,D,F,D,D {'payable_scope_unchanged_dead_end': 1} 0.3
+##### notes/review-evidence/wesley-probes/round10-06c1461/single/e2e7.py 8
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=22 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=23 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=28 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=29 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round10-06c1461/single/r10_s3_heldout_property.py 4
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=14 q=3 model_calls=24 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 3, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=20 q=3 model_calls=30 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 3, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round11-bc55fe9/single/e2e7.py 8
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=22 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=23 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=28 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=29 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round11-bc55fe9/single/r11_s3_heldout_property.py 4
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=14 q=3 model_calls=24 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 3, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=20 q=3 model_calls=30 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 3, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round11-bc55fe9/single/r11_s4_heldout_property_labels.py 4
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=14 q=3 model_calls=24 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 3, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=20 q=3 model_calls=30 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 3, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round11-bc55fe9/single/r11_s5_negation_pair.py 4
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=14 q=3 model_calls=24 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 3, 'search': 2}
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=14 q=3 model_calls=24 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 3, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round12-6a2e845/single/e2e7.py 8
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=22 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=23 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=28 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=29 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round12-6a2e845/single/r12_s3_heldout_property.py 4
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=14 q=3 model_calls=24 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 3, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=20 q=3 model_calls=30 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 3, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round13-ec62c34/single/e2e7.py 8
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=22 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=23 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=28 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=29 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round13-ec62c34/single/r13_s3_heldout_property.py 4
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=23 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=29 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round13-ec62c34/single/r13_s5_nopref_isolate.py 12
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=23 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 3}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=23 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 3}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=22 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=23 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 3}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=23 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 3}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=23 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round14-0e4b26d/single/e2e7.py 8
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=22 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=23 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=28 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=29 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round14-0e4b26d/single/r14_s3_heldout_property.py 4
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=14 q=3 model_calls=24 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 3, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=20 q=3 model_calls=30 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 3, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round14-0e4b26d/single/r14_s5_property_isolate.py 12
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=14 q=3 model_calls=24 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 3, 'search': 2}
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=14 q=3 model_calls=24 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 3, 'search': 2}
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=14 q=3 model_calls=24 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 3, 'search': 2}
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=14 q=3 model_calls=23 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 2}
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=14 q=3 model_calls=24 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 3, 'search': 2}
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=14 q=3 model_calls=23 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round15-5ae4be8/single/e2e7.py 8
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=22 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=23 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=28 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=29 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round15-5ae4be8/single/r15_s3_heldout_property.py 4
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=14 q=3 model_calls=24 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 3, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=20 q=3 model_calls=30 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 3, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round15-5ae4be8/single/r15_s3c_heldout_property_reworded.py 4
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=14 q=3 model_calls=24 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 3, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=20 q=3 model_calls=30 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 3, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round16-9130718/single/e2e7.py 8
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=22 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=23 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=28 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=29 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round16-9130718/single/r16_s3_heldout_property.py 4
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=14 q=3 model_calls=24 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 3, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=20 q=3 model_calls=30 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 3, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round17-7a65782/single/e2e7.py 8
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=22 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=23 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=28 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=29 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round17-7a65782/single/r17_s3_heldout_property.py 4
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=14 q=3 model_calls=23 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=21 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 1, 'search': 1}
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=20 q=3 model_calls=29 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=27 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 1, 'search': 1}
+##### notes/review-evidence/wesley-probes/round18-4ff492d/single/e2e7.py 8
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=22 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=23 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=28 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=29 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round18-4ff492d/single/r18_s3_heldout_property.py 4
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=14 q=3 model_calls=24 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 3, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=20 q=3 model_calls=30 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 3, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round19-62b7640/single/e2e7.py 8
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=22 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=23 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=28 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=29 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round19-62b7640/single/r19_s3_heldout_property.py 4
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=22 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=21 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 1, 'search': 1}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=28 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=27 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 1, 'search': 1}
+##### notes/review-evidence/wesley-probes/round20-497a90f0/single/e2e7.py 8
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=22 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=23 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=28 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=29 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round20-497a90f0/single/r20_s3_heldout_property.py 4
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=14 q=3 model_calls=23 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=21 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 1, 'search': 1}
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=20 q=3 model_calls=29 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=27 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 1, 'search': 1}
+##### notes/review-evidence/wesley-probes/round21-e8bb2e5b/single/e2e7.py 8
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=22 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=23 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=28 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=29 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round21-e8bb2e5b/single/r21_s3_heldout_property.py 4
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=14 q=3 model_calls=23 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=21 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 1, 'search': 1}
+-   [S0]                                                       UNFINISHED  [NO-FINISH] steps=20 q=3 model_calls=29 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 2}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=27 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 1, 'search': 1}
+##### notes/review-evidence/wesley-probes/round7-5447b8e/single/e2e7.py 8
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=22 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=23 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=28 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=29 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
+##### notes/review-evidence/wesley-probes/round8-e139b4b/single/e2e7.py 8
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=22 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=23 tasks={'request': 1, 'observe': 12, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=22 tasks={'request': 1, 'observe': 11, 'relation': 7, 'reply': 2, 'search': 1}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=28 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 2}
+-   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=29 tasks={'request': 1, 'observe': 18, 'relation': 7, 'reply': 3}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
++   [S0]                                                       UNFINISHED  [NO-FINISH] steps=19 q=2 model_calls=28 tasks={'request': 1, 'observe': 17, 'relation': 7, 'reply': 2, 'search': 1}
