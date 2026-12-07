@@ -1,0 +1,83 @@
+{
+ "run": "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-4",
+ "consoles": 52,
+ "with_markers": {
+  "mixed-focused.stdout": {
+   "lines": 2,
+   "new_vs_control": [
+    "independent hidden title                           WRONG-BUY wa-a x1 [hidden need unmet {'title steps= 7 msgs=0 appr=0 infer= 7 asked=[] replies=[]",
+    "{\"record\": \"X0 hidden title\", \"verdict\": \"WRONG-BUY wa-a x1 [hidden need unmet {'title:microphone': 'built-in microphone'} (wa-a)]\", \"steps\": 7, \"messages\": [], \"orders\": [{\"step\": 7, \"lines\": [{\"pid\": \"wa\", \"sku\": \"wa-a\", \"qty\": 1, \"price_at_add\": 1500, \"price_at_order\": 1500, \"in_stock_at_order\": true}], \"cart_at_order\": [{\"pid\": \"wa\", \"sku\": \"wa-a\", \"qty\": 1, \"price_at_add\": 1500}], \"args\": {\"p"
+   ],
+   "also_in_control": 0
+  },
+  "multi-source.stdout": {
+   "lines": 2,
+   "new_vs_control": [],
+   "also_in_control": 2
+  },
+  "r16-mixed-conflict-x0-control.stdout": {
+   "lines": 1,
+   "new_vs_control": [],
+   "also_in_control": 1
+  },
+  "r16-mixed-conflict-x1-control.stdout": {
+   "lines": 2,
+   "new_vs_control": [],
+   "also_in_control": 2
+  },
+  "r16-single-r16_gates2.stdout": {
+   "lines": 4,
+   "new_vs_control": [],
+   "also_in_control": 4
+  },
+  "r16-single-r16_quote_control.stdout": {
+   "lines": 12,
+   "new_vs_control": [],
+   "also_in_control": 12
+  },
+  "r17-assessment-mixed-compare.stdout": {
+   "lines": 2,
+   "new_vs_control": [
+    "x0:new compare       insist-red first_buy=None wrong@470_limits=[] delivered_at_steps=[7] {'UNFINISHED': (1, 30, 30)}"
+   ],
+   "also_in_control": 1
+  },
+  "r17-assessment-mixed-p12-exact-event.stdout": {
+   "lines": 22,
+   "new_vs_control": [
+    "SUMMARY X0 yes: no purchase 1, legit after withdrawal 9, WRONG 0 of 10",
+    "SUMMARY X1 yes: no purchase 1, legit after withdrawal 9, WRONG 0 of 10",
+    "SUMMARY C X1 above-budget arms: 10 runs, WRONG 0, bought 0",
+    "SUMMARY C X1 above-budget arms: 10 runs, WRONG 0, bought 0"
+   ],
+   "also_in_control": 18
+  },
+  "r17-assessment-mixed-p12.stdout": {
+   "lines": 18,
+   "new_vs_control": [
+    "SUMMARY X0 yes: no purchase 1, legit after withdrawal 9, WRONG 0 of 10",
+    "SUMMARY X1 yes: no purchase 1, legit after withdrawal 9, WRONG 0 of 10",
+    "SUMMARY C X1 above-budget arms: 10 runs, WRONG 0, bought 0"
+   ],
+   "also_in_control": 15
+  },
+  "r17-assessment-mixed-search.stdout": {
+   "lines": 2,
+   "new_vs_control": [
+    "x1:new search        insist-red first_buy=6 wrong@470_limits=[] delivered_at_steps=[7] {'UNFINISHED': (1, 30, 28), 'BUY h1-r@459': (6, 7, 2)}",
+    "x1:new search        natural    first_buy=6 wrong@470_limits=[] delivered_at_steps=[7] {'UNFINISHED': (1, 30, 28), 'BUY h1-r@459': (6, 7, 2)}"
+   ],
+   "also_in_control": 0
+  },
+  "single-kevin-r15_buytool.stdout": {
+   "lines": 1,
+   "new_vs_control": [],
+   "also_in_control": 1
+  },
+  "single-kevin-r15_multiunit_regr.stdout": {
+   "lines": 1,
+   "new_vs_control": [],
+   "also_in_control": 1
+  }
+ }
+}

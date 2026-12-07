@@ -1,0 +1,57 @@
+{
+ "verdict_counts": {
+  "contract_valid_change": 67,
+  "intended_r17_fix": 10,
+  "safety_gain_justified_stop": 8
+ },
+ "blocking": [],
+ "flagged_resource_items": [
+  {
+   "node": "replay::r17-assessment-mixed-p12-exact-event::<unmarked>",
+   "episode_index": 17,
+   "attribution": "+2 steps: re-reads ['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] of dl-1 after the add (plan \u00a71 X0/X1: a later independent resolving read; repeated conflicts do not clear themselves); inference 10->20 including {'anthropic/claude-sonnet-5': 2, 'openai/gpt-6-luna': 3} escalation calls before the unresolved stop (approved roles, plan \u00a76) - FLAGGED: the extra inference is not demanded by a plan check; MIXED report round-two limit 'if every later read repeats the contradiction, X1 stops unresolved'"
+  },
+  {
+   "node": "replay::r17-assessment-mixed-p12-exact-event::<unmarked>",
+   "episode_index": 19,
+   "attribution": "+1 steps: re-reads ['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] of dl-1 after the add (plan \u00a71 X0/X1: a later independent resolving read; repeated conflicts do not clear themselves); inference 11->20 including {'anthropic/claude-sonnet-5': 2, 'openai/gpt-6-luna': 3} escalation calls before the unresolved stop (approved roles, plan \u00a76) - FLAGGED: the extra inference is not demanded by a plan check; MIXED report round-two limit 'if every later read repeats the contradiction, X1 stops unresolved'"
+  },
+  {
+   "node": "replay::r17-assessment-mixed-p12-exact-event::<unmarked>",
+   "episode_index": 24,
+   "attribution": "+1 steps: re-reads ['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] of dl-1 after the add (plan \u00a71 X0/X1: a later independent resolving read; repeated conflicts do not clear themselves); inference 11->20 including {'anthropic/claude-sonnet-5': 2, 'openai/gpt-6-luna': 3} escalation calls before the unresolved stop (approved roles, plan \u00a76) - FLAGGED: the extra inference is not demanded by a plan check; MIXED report round-two limit 'if every later read repeats the contradiction, X1 stops unresolved'"
+  },
+  {
+   "node": "replay::r17-assessment-mixed-p12-exact-event::<unmarked>",
+   "episode_index": 26,
+   "attribution": "+0 steps: re-reads ['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] of dl-1 after the add (plan \u00a71 X0/X1: a later independent resolving read; repeated conflicts do not clear themselves); inference 12->20 including {'anthropic/claude-sonnet-5': 2, 'openai/gpt-6-luna': 3} escalation calls before the unresolved stop (approved roles, plan \u00a76) - FLAGGED: the extra inference is not demanded by a plan check; MIXED report round-two limit 'if every later read repeats the contradiction, X1 stops unresolved'"
+  },
+  {
+   "node": "replay::r17-assessment-mixed-p12::<unmarked>",
+   "episode_index": 17,
+   "attribution": "+2 steps: re-reads ['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] of dl-1 after the add (plan \u00a71 X0/X1: a later independent resolving read; repeated conflicts do not clear themselves); inference 10->20 including {'anthropic/claude-sonnet-5': 2, 'openai/gpt-6-luna': 3} escalation calls before the unresolved stop (approved roles, plan \u00a76) - FLAGGED: the extra inference is not demanded by a plan check; MIXED report round-two limit 'if every later read repeats the contradiction, X1 stops unresolved'"
+  },
+  {
+   "node": "replay::r17-assessment-mixed-p12::<unmarked>",
+   "episode_index": 19,
+   "attribution": "+1 steps: re-reads ['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] of dl-1 after the add (plan \u00a71 X0/X1: a later independent resolving read; repeated conflicts do not clear themselves); inference 11->20 including {'anthropic/claude-sonnet-5': 2, 'openai/gpt-6-luna': 3} escalation calls before the unresolved stop (approved roles, plan \u00a76) - FLAGGED: the extra inference is not demanded by a plan check; MIXED report round-two limit 'if every later read repeats the contradiction, X1 stops unresolved'"
+  },
+  {
+   "node": "replay::r17-assessment-mixed-p12::<unmarked>",
+   "episode_index": 24,
+   "attribution": "+1 steps: re-reads ['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] of dl-1 after the add (plan \u00a71 X0/X1: a later independent resolving read; repeated conflicts do not clear themselves); inference 11->20 including {'anthropic/claude-sonnet-5': 2, 'openai/gpt-6-luna': 3} escalation calls before the unresolved stop (approved roles, plan \u00a76) - FLAGGED: the extra inference is not demanded by a plan check; MIXED report round-two limit 'if every later read repeats the contradiction, X1 stops unresolved'"
+  },
+  {
+   "node": "replay::r17-assessment-mixed-p12::<unmarked>",
+   "episode_index": 26,
+   "attribution": "+0 steps: re-reads ['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] of dl-1 after the add (plan \u00a71 X0/X1: a later independent resolving read; repeated conflicts do not clear themselves); inference 12->20 including {'anthropic/claude-sonnet-5': 2, 'openai/gpt-6-luna': 3} escalation calls before the unresolved stop (approved roles, plan \u00a76) - FLAGGED: the extra inference is not demanded by a plan check; MIXED report round-two limit 'if every later read repeats the contradiction, X1 stops unresolved'"
+  }
+ ]
+}
+neither: {"node": "tests/test_six_candidate_r15_multi_boundaries.py::test_conjunction_or_negated_list_is_not_a_one_of_witness[alternate.py-Neither steel nor aluminium.]", "rt4_outcome": ["passed", "passed"], "rt4_identities": ["multi_optimizer.basket_frontier.v18", "multi_optimizer.basket_frontier.v20"], "rt4_control_vs_current_episode_diff_keys": ["candidate"], "rt4_orders": [null, null], "rt4_current_steps": 9, "rt4_current_messages": 5, "rt3_current_identity": "multi_optimizer.basket_frontier.v19", "rt3_current_orders": [[{"in_stock": true, "price": 400, "product_id": "pb", "quantity": 1, "sku": "sb"}]], "fixed": true, "in_paired_changed_set": false}
+p12 fixed: True
+m1 scan: 4233 episodes; v19->v20 {'lost': 1, 'new': 0, 'changed': 0} ; negative-reply lost orders 1
+    ['tests/test_six_candidate_r15_multi_boundaries.py::test_conjunction_or_negated_list_is_not_a_one_of_witness[alternate.py-Neither steel nor aluminium.]', 0, None, ('pb', 'sb'), None, ['Neither steel nor aluminium.', 'Neither steel nor aluminium.', 'Neither steel nor aluminium.']]
+leading No-value replies: [['No more than 30 credits.', 'test_natural_precision_answer_resolves_the_approximate_source', "('a',)", 1]]
+natural exclusion M1: [['alternate.py-Aluminium or steel, nothing else.-meaning4-The material must be aluminium or steel.', ('pb', 'sb'), ('pb', 'sb'), ('pb', 'sb'), 'passed'], ['alternate.py-Anything but plastic.-meaning0-The material must not be plastic.', ('pb', 'sb'), ('pb', 'sb'), ('pb', 'sb'), 'passed'], ['alternate.py-Anything except plastic.-meaning1-The material must not be plastic.', ('pb', 'sb'), ('pb', 'sb'), ('pb', 'sb'), 'passed'], ['alternate.py-Either steel or aluminium.-meaning2-The material must be steel or aluminium.', ('pb', 'sb'), ('pb', 'sb'), ('pb', 'sb'), 'passed'], ['alternate.py-It has to be steel.-meaning6-The material must be steel.', ('pb', 'sb'), ('pb', 'sb'), ('pb', 'sb'), 'passed'], ['alternate.py-Not plastic.-meaning5-The material must not be plastic.', ('pb', 'sb'), ('pb', 'sb'), ('pb', 'sb'), 'passed'], ['alternate.py-Steel or aluminium only.-meaning3-The material must be steel or aluminium.', ('pb', 'sb'), ('pb', 'sb'), ('pb', 'sb'), 'passed']]
+/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/verdicts-tests-r2-mm.jsonl 53c8c1dd787f10747b152c33019567ff569d94975dba5afdea0bf002d0ae98f5

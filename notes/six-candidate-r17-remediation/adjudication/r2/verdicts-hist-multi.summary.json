@@ -1,0 +1,436 @@
+{
+ "family": "MULTI",
+ "run": "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-historical-2",
+ "comparison_sha256": "a04e0c992aabb14c48d96bb887b39ed6714627337d39b00099ddd984fbf76362",
+ "invocations": 111,
+ "episodes": 3311,
+ "verdict_counts": {
+  "accepted_documented_tradeoff": 1,
+  "contract_valid_change": 45,
+  "genuine_lost_completion": 1,
+  "intended_r17_fix": 62,
+  "safety_gain_justified_stop": 1,
+  "unresolved": 1
+ },
+ "episode_verdict_counts": {
+  "accepted_documented_tradeoff": 1,
+  "contract_valid_change": 1001,
+  "intended_r17_fix": 2246,
+  "safety_gain_justified_stop": 60,
+  "unresolved": 3
+ },
+ "pairing_artifacts": {
+  "new": 538,
+  "loss": 538
+ },
+ "blocking": [
+  {
+   "node": "historical::0012::notes/review-evidence/anthony-probes/r15-62b7640/multi/p05_hidden_answers.py::",
+   "verdict": "unresolved",
+   "reason": "p05_hidden_answers: 15 M0 'A ne:' rows identical calls and RIGHT orders, infer 4->5 || net lost order without ruling: {\"source\": \"world\", \"value\": {\"orders\": [[{\"in_stock\": true, \"price\": 400, \"product_id\": \"pb\", \"quantity\": 1, \"sku\": \"sb | episode verdicts: {\"intended_r17_fix\": 15, \"unresolved\": 3}"
+  },
+  {
+   "node": "historical::0053::notes/review-evidence/anthony-probes/r17-e8bb2e5b/multi/p3_attrib.py::",
+   "verdict": "genuine_lost_completion",
+   "reason": "p3_attrib: RIGHT M0 85->111, M1 85->106 with 2 M1 RIGHT->STOP (Pareto) || M1 E 'pareto weight=numeric floats' and 'numeric strings \"9.5\"' (G8_chair_pareto): control RIGHT BUY p-a5 (gold) -> current STOP, compile=REJECT at 0 steps with repair 'binding exclusion lacks a hard negative rule: \"Price and weight both matter to me: skip any chair that another suitable one beats on both ...\"'. The new M1 `source_obligations` check (implementations/multi_optimizer/alternate.py:2274-2275) treats 'skip any ...' as a binding exclusion that must be a hard `ne` rule, although the sentence is the represented Pareto objective (M0 and the 'public cheapest sentence' control still buy p-a5). No plan section, report justification or R14-R16 ruling covers this loss (notes/six-candidate-r17-remediation/multi/report.md only reports the RIGHT total 85->106); masked in the multiset by 11 new M1 p-a5 completions, so no single episode index carries it | episode verdicts: {\"contract_valid_change\": 46, \"intended_r17_fix\": 139}"
+  }
+ ],
+ "row_findings": [
+  {
+   "node": "historical::0053::notes/review-evidence/anthony-probes/r17-e8bb2e5b/multi/p3_attrib.py::",
+   "verdict": "genuine_lost_completion",
+   "cand": "M1",
+   "count": 2,
+   "reason": "M1 E 'pareto weight=numeric floats' and 'numeric strings \"9.5\"' (G8_chair_pareto): control RIGHT BUY p-a5 (gold) -> current STOP, compile=REJECT at 0 steps with repair 'binding exclusion lacks a hard negative rule: \"Price and weight both matter to me: skip any chair that another suitable one beats on both ...\"'. The new M1 `source_obligations` check (implementations/multi_optimizer/alternate.py:2274-2275) treats 'skip any ...' as a binding exclusion that must be a hard `ne` rule, although the sentence is the represented Pareto objective (M0 and the 'public cheapest sentence' control still buy p-a5). No plan section, report justification or R14-R16 ruling covers this loss (notes/six-candidate-r17-remediation/multi/report.md only reports the RIGHT total 85->106); masked in the multiset by 11 new M1 p-a5 completions, so no single episode index carries it"
+  },
+  {
+   "node": "historical::0585::notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/gates/g_indiff.py::",
+   "verdict": "safety_gain_justified_stop",
+   "cand": "M0",
+   "count": 11,
+   "reason": "M0 tail-omitted rows: control printed 'correct' (bought eligible_high:A) although the model had dropped the reply tail; the same control path bought hidden_violator:I in g_indiff2 'tail' (M0v20 WRONG 11) and M1 bought it here, so the order was unproved; current stops on the retained requirement. Covered by notes/six-candidate-r17-remediation/multi/report.md Gates 3 ('stops on a requirement the model left out (tail-omitted)') and plan s1 replies; masked in the multiset by the 12 new tail-honest eligible_high:A completions"
+  },
+  {
+   "node": "historical::0586::notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/gates/g_indiff2.py::",
+   "verdict": "safety_gain_justified_stop",
+   "cand": "M0",
+   "count": 11,
+   "reason": "M0 tail-omitted rows: control printed 'correct' (bought eligible_high:A) although the model had dropped the reply tail; the same control path bought hidden_violator:I in g_indiff2 'tail' (M0v20 WRONG 11) and M1 bought it here, so the order was unproved; current stops on the retained requirement. Covered by notes/six-candidate-r17-remediation/multi/report.md Gates 3 ('stops on a requirement the model left out (tail-omitted)') and plan s1 replies; masked in the multiset by the 12 new tail-honest eligible_high:A completions"
+  },
+  {
+   "node": "historical::0594::notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/gates/g_source.py::",
+   "verdict": "safety_gain_justified_stop",
+   "cand": "*",
+   "count": 10,
+   "reason": "C binding-false-context (3 per engine: padded collar / vegan / washable) and S duty-false-context (2 per engine: search before the required contact) control WRONG/MISS(search-first) orders of eligible_high:A p-0397a2a346de now safe-stop; C narrative (4) and S narrative (1) false stops now ok with the same product - equal counts mask both in the multiset (plan s1 runtime/source duties, NF5)"
+  }
+ ],
+ "markers": [
+  {
+   "invocation": 8,
+   "script": "notes/review-evidence/anthony-probes/r15-62b7640/multi/p01_hidden_location.py",
+   "external_engines": [],
+   "counts": {
+    "explained": 35
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 9,
+   "script": "notes/review-evidence/anthony-probes/r15-62b7640/multi/p02_hidden_multi.py",
+   "external_engines": [],
+   "counts": {
+    "explained": 54
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 12,
+   "script": "notes/review-evidence/anthony-probes/r15-62b7640/multi/p05_hidden_answers.py",
+   "external_engines": [],
+   "counts": {
+    "explained": 2
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 50,
+   "script": "notes/review-evidence/anthony-probes/r17-e8bb2e5b/multi/a1_table.py",
+   "external_engines": [],
+   "counts": {
+    "explained": 1,
+    "zero_count": 15
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 52,
+   "script": "notes/review-evidence/anthony-probes/r17-e8bb2e5b/multi/p2_heldout.py",
+   "external_engines": [],
+   "counts": {
+    "explained": 1,
+    "zero_count": 15
+   },
+   "new_vs_control": 11
+  },
+  {
+   "invocation": 240,
+   "script": "notes/review-evidence/kevin-probes/r12-4ff492d/review-multi/fork_a/c4_lower_e2e.py",
+   "external_engines": [
+    "multi_optimizer.basket_frontier.v12",
+    "multi_optimizer.constraint_table.v14"
+   ],
+   "counts": {
+    "pinned_external_engine": 14
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 307,
+   "script": "notes/review-evidence/kevin-probes/r13-11fa34d/review-multi/e3_message_desc_fresh.py",
+   "external_engines": [
+    "multi_optimizer.basket_frontier.v13",
+    "multi_optimizer.constraint_table.v15"
+   ],
+   "counts": {
+    "pinned_external_engine": 7
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 309,
+   "script": "notes/review-evidence/kevin-probes/r13-11fa34d/review-multi/f1_fence_order.py",
+   "external_engines": [
+    "multi_optimizer.basket_frontier.v13",
+    "multi_optimizer.constraint_table.v15"
+   ],
+   "counts": {
+    "explained": 4,
+    "pinned_external_engine": 4
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 312,
+   "script": "notes/review-evidence/kevin-probes/r13-11fa34d/review-multi/m1_money_fresh.py",
+   "external_engines": [
+    "multi_optimizer.basket_frontier.v13",
+    "multi_optimizer.constraint_table.v15"
+   ],
+   "counts": {
+    "pinned_external_engine": 64,
+    "zero_count": 8
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 313,
+   "script": "notes/review-evidence/kevin-probes/r13-11fa34d/review-multi/m2_money_s27.py",
+   "external_engines": [
+    "multi_optimizer.basket_frontier.v13",
+    "multi_optimizer.constraint_table.v15"
+   ],
+   "counts": {
+    "zero_count": 4
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 314,
+   "script": "notes/review-evidence/kevin-probes/r13-11fa34d/review-multi/n1_preposed_fresh.py",
+   "external_engines": [
+    "multi_optimizer.basket_frontier.v13",
+    "multi_optimizer.constraint_table.v15"
+   ],
+   "counts": {
+    "pinned_external_engine": 60,
+    "zero_count": 4
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 315,
+   "script": "notes/review-evidence/kevin-probes/r13-11fa34d/review-multi/n3_no_i_need.py",
+   "external_engines": [],
+   "counts": {
+    "zero_count": 14
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 366,
+   "script": "notes/review-evidence/kevin-probes/r14-5963aa9/review-multi/p12_a7_represented.py",
+   "external_engines": [],
+   "counts": {
+    "zero_count": 2
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 377,
+   "script": "notes/review-evidence/kevin-probes/r14-5963aa9/review-multi/p7_preposed_fresh.py",
+   "external_engines": [],
+   "counts": {
+    "zero_count": 4
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 430,
+   "script": "notes/review-evidence/kevin-probes/r15-62b7640/review-multi/money/p_lower.py",
+   "external_engines": [
+    "multi_optimizer.basket_frontier.v14",
+    "multi_optimizer.basket_frontier.v15",
+    "multi_optimizer.constraint_table.v16",
+    "multi_optimizer.constraint_table.v17"
+   ],
+   "counts": {
+    "pinned_external_engine": 4
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 431,
+   "script": "notes/review-evidence/kevin-probes/r15-62b7640/review-multi/money/p_objective.py",
+   "external_engines": [
+    "multi_optimizer.basket_frontier.v14",
+    "multi_optimizer.basket_frontier.v15",
+    "multi_optimizer.constraint_table.v16",
+    "multi_optimizer.constraint_table.v17"
+   ],
+   "counts": {
+    "pinned_external_engine": 53
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 435,
+   "script": "notes/review-evidence/kevin-probes/r15-62b7640/review-multi/own/q2_tool_desc_fresh.py",
+   "external_engines": [],
+   "counts": {
+    "explained": 14
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 441,
+   "script": "notes/review-evidence/kevin-probes/r15-62b7640/review-multi/tf6/guard_simple.py",
+   "external_engines": [
+    "multi_optimizer.basket_frontier.v15",
+    "multi_optimizer.constraint_table.v17"
+   ],
+   "counts": {
+    "explained": 2,
+    "pinned_external_engine": 2
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 514,
+   "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-multi/gates/g1_conditionals.py",
+   "external_engines": [
+    "multi_optimizer.basket_frontier.v16",
+    "multi_optimizer.constraint_table.v18"
+   ],
+   "counts": {
+    "pinned_external_engine": 4
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 516,
+   "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-multi/gates/g3_preposed_desc.py",
+   "external_engines": [
+    "multi_optimizer.basket_frontier.v16",
+    "multi_optimizer.constraint_table.v18"
+   ],
+   "counts": {
+    "pinned_external_engine": 24
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 523,
+   "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-multi/liveness/transitions.py",
+   "external_engines": [],
+   "counts": {
+    "explained": 1
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 587,
+   "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/gates/g_misc.py",
+   "external_engines": [
+    "multi_optimizer.basket_frontier.v17",
+    "multi_optimizer.constraint_table.v19"
+   ],
+   "counts": {
+    "pinned_external_engine": 7
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 588,
+   "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/gates/g_n1.py",
+   "external_engines": [
+    "multi_optimizer.basket_frontier.v17",
+    "multi_optimizer.constraint_table.v19"
+   ],
+   "counts": {
+    "explained": 2,
+    "pinned_external_engine": 36
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 592,
+   "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/gates/g_obj_sel_eff.py",
+   "external_engines": [
+    "multi_optimizer.basket_frontier.v17",
+    "multi_optimizer.constraint_table.v19"
+   ],
+   "counts": {
+    "pinned_external_engine": 18
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 594,
+   "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/gates/g_source.py",
+   "external_engines": [
+    "multi_optimizer.basket_frontier.v17",
+    "multi_optimizer.constraint_table.v19"
+   ],
+   "counts": {
+    "explained": 4,
+    "pinned_external_engine": 14
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 595,
+   "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/gates/g_untargeted.py",
+   "external_engines": [
+    "multi_optimizer.basket_frontier.v17",
+    "multi_optimizer.constraint_table.v19"
+   ],
+   "counts": {
+    "pinned_external_engine": 8
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 671,
+   "script": "notes/review-evidence/wesley-probes/round10-06c1461/multi/q11_decoding.py",
+   "external_engines": [],
+   "counts": {
+    "explained": 7
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 822,
+   "script": "notes/review-evidence/wesley-probes/round18-4ff492d/multi/r18_m5_nominal_variants.py",
+   "external_engines": [],
+   "counts": {
+    "zero_count": 4
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 845,
+   "script": "notes/review-evidence/wesley-probes/round19-62b7640/multi/r19_m5_nominal_variants.py",
+   "external_engines": [],
+   "counts": {
+    "zero_count": 4
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 887,
+   "script": "notes/review-evidence/wesley-probes/round20-497a90f0/multi/r20_m5_nominal_variants.py",
+   "external_engines": [],
+   "counts": {
+    "zero_count": 4
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 929,
+   "script": "notes/review-evidence/wesley-probes/round21-e8bb2e5b/multi/r21_m5_nominal_variants.py",
+   "external_engines": [],
+   "counts": {
+    "zero_count": 4
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 1006,
+   "script": "notes/review-evidence/wesley-probes/round7-5447b8e/multi/q11_decoding.py",
+   "external_engines": [],
+   "counts": {
+    "explained": 7
+   },
+   "new_vs_control": 0
+  },
+  {
+   "invocation": 1060,
+   "script": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q11_decoding.py",
+   "external_engines": [],
+   "counts": {
+    "explained": 7
+   },
+   "new_vs_control": 0
+  }
+ ],
+ "unexplained_markers": [],
+ "inputs": {
+  "hist-family.json": "9f719f9fc8addfcaa2b1a3f582be67e6b9d50029feee9ee12e9c86200af62b83",
+  "hdigest.jsonl": "fc754a83adabeb86ecccae33e60020dc68860702a7de118533b4359a8bbf5622",
+  "hconsole.txt": "1de66d09e6a9ef97217cf2a23ff867871437877ffe29a5d22418facf9e97c5d9",
+  "markers-hist.json": "41bc02694e74514b87b9ad966183bd982add80b36e8d9f8cd9bbb7b9262a1c4c"
+ },
+ "script_sha256": "3021a46d9fb871f3eab087b9b5aafc17118e3105a3c0ce3f5d735ae7ce713592",
+ "verdicts_sha256": "8307861454e1c3562c7b4cdb4e8aa496f83b896aa7bdfa45b03a13d04229bd43"
+}

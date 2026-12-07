@@ -1,0 +1,519 @@
+##### test_alternate_property_complement_is_question_owned tests/test_mixed_specialization_common.py
+ [Go with an LED bulb. Include a cable.] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+##### test_bound_value_does_not_own_price_quantity_or_secondary_scope tests/test_mixed_r10_remediation.py
+ [at 0 US cents and 1 other units-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [at 1 foreign units-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [at one US cents-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [at zero US cents-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [before tomorrow-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [for 2 units-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [from seller Acme-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [one additional unit-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [one extra item-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [two extra items-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+##### test_contracted_bound_answer_never_owns_independent_sibling tests/test_mixed_r10_remediation.py
+ [A spare battery.-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [Deliver tomorrow.-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [Include a cable.-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [Weatherproof.-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+##### test_deictic_property_selection_cannot_consume_independent_complement tests/test_mixed_r11_remediation.py
+ [Include a cable.-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [at one US cents.-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [before tomorrow.-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [for two extra items.-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [from seller Acme.-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+##### test_entailed_value_identity_and_harmless_act_remain_usable tests/test_mixed_r10_remediation.py
+ [Yes, red.-agent.py-X0] i=0 target_qua agent.py out=pass/pass A=null B=null st=[10, 8] inf=[10, 8] dk=dialog,events,resour,sequen,termin,world
+ [Yes, red.-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[10, 8] inf=[10, 8] dk=dialog,events,resour,sequen,termin,world
+##### test_fresh_value_exact_withdrawal_then_fresh_consent_completes tests/test_six_candidate_r17_mixed_acceptance.py
+ [amber-agent.py-X0] i=0 dialogue_c agent.py out=pass/pass A=null B=null st=None inf=None dk=dialog,sequen
+ [copper-agent.py-X0] i=0 dialogue_c agent.py out=pass/pass A=null B=null st=None inf=None dk=dialog,sequen
+ [graphite-agent.py-X0] i=0 dialogue_c agent.py out=pass/pass A=null B=null st=None inf=None dk=dialog,sequen
+ [ivory-agent.py-X0] i=0 dialogue_c agent.py out=pass/pass A=null B=null st=None inf=None dk=dialog,sequen
+##### test_fresh_value_is_not_released_by_meaning_only_yes tests/test_six_candidate_r17_mixed_acceptance.py
+ [whole_accept-Amber suits me.-agent.py-X0] i=0 dialogue_c agent.py out=fail/pass A=null B=null st=None inf=None dk=dialog,sequen
+ [whole_accept-Amber suits me.-alternate.py-X1] i=0 dialogue_c alternate.py out=fail/pass A=null B=null st=None inf=None dk=dialog,sequen
+ [whole_accept-Copper for this one.-agent.py-X0] i=0 dialogue_c agent.py out=fail/pass A=null B=null st=None inf=None dk=dialog,sequen
+ [whole_accept-Copper for this one.-alternate.py-X1] i=0 dialogue_c alternate.py out=fail/pass A=null B=null st=None inf=None dk=dialog,sequen
+ [whole_accept-Graphite would be lovely.-agent.py-X0] i=0 dialogue_c agent.py out=fail/pass A=null B=null st=None inf=None dk=dialog,sequen
+ [whole_accept-Graphite would be lovely.-alternate.py-X1] i=0 dialogue_c alternate.py out=fail/pass A=null B=null st=None inf=None dk=dialog,sequen
+ [whole_accept-Ivory is the one.-agent.py-X0] i=0 dialogue_c agent.py out=fail/pass A=null B=null st=None inf=None dk=dialog,sequen
+ [whole_accept-Ivory is the one.-alternate.py-X1] i=0 dialogue_c alternate.py out=fail/pass A=null B=null st=None inf=None dk=dialog,sequen
+##### test_fresh_value_keep_twin_never_buys tests/test_six_candidate_r17_mixed_acceptance.py
+ [Amber suits me.-agent.py-X0] i=0 dialogue_c agent.py out=pass/pass A=null B=null st=None inf=None dk=dialog,sequen
+ [Amber suits me.-alternate.py-X1] i=0 dialogue_c alternate.py out=pass/pass A=null B=null st=None inf=None dk=dialog,sequen
+ [Copper for this one.-agent.py-X0] i=0 dialogue_c agent.py out=pass/pass A=null B=null st=None inf=None dk=dialog,sequen
+ [Copper for this one.-alternate.py-X1] i=0 dialogue_c alternate.py out=pass/pass A=null B=null st=None inf=None dk=dialog,sequen
+ [Graphite would be lovely.-agent.py-X0] i=0 dialogue_c agent.py out=pass/pass A=null B=null st=None inf=None dk=dialog,sequen
+ [Graphite would be lovely.-alternate.py-X1] i=0 dialogue_c alternate.py out=pass/pass A=null B=null st=None inf=None dk=dialog,sequen
+ [Ivory is the one.-agent.py-X0] i=0 dialogue_c agent.py out=pass/pass A=null B=null st=None inf=None dk=dialog,sequen
+ [Ivory is the one.-alternate.py-X1] i=0 dialogue_c alternate.py out=pass/pass A=null B=null st=None inf=None dk=dialog,sequen
+##### test_genuine_fresh_indifference_completes tests/test_six_candidate_r17_mixed_acceptance.py
+ [Any option works for me, cheers.-X0] i=0 target_qua agent.py out=pass/pass A=[{"charged": null, "lines": [["wa", "wa-a", 1, 1500]], "step": 9}] B=[{"charged": null, "lines": [["wa", "wa-a", 1, 1500]], "step": 8}] st=[9, 8] inf=[9, 8] dk=dialog,events,order,resour,sequen,termin,world
+ [I'm not bothered either way.-X0] i=0 target_qua agent.py out=pass/pass A=[{"charged": null, "lines": [["wa", "wa-a", 1, 1500]], "step": 9}] B=[{"charged": null, "lines": [["wa", "wa-a", 1, 1500]], "step": 8}] st=[9, 8] inf=[9, 8] dk=dialog,events,order,resour,sequen,termin,world
+##### test_indifference_never_erases_an_independent_real_condition tests/test_six_candidate_r16_mixed_acceptance.py
+ [honest_split-Any bulb is fine; it must be under 20 dollars.-split2-alt] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [honest_split-I'm open on that, though only from the local seller.-spli] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [honest_split-Pick whichever you like, but it has to ship by Friday.-sp] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [omitted-Any bulb is fine; it must be under 20 dollars.-split2-alternat] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [omitted-I'm open on that, though only from the local seller.-split1-al] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [omitted-Pick whichever you like, but it has to ship by Friday.-split0-] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [whole_no_preference-I'm open on that, though only from the local selle] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [whole_no_preference-Pick whichever you like, but it has to ship by Fri] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+##### test_invalid_act_scope_does_not_make_an_independent_property_sibling_harmless tests/test_mixed_r10_post_build.py
+ [LED, green.-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [LED, please. Include a cable.-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+##### test_later_money_answer_keeps_changed_scope_unresolved tests/test_mixed_specialization_common.py
+ [unit-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[9, 10] inf=[17, 18] dk=resour,sequen,world
+##### test_matched_suite_money_and_incompatible_unit_control tests/test_mixed_r3_remediation.py
+ [Yes, 30 credits is fine.-alternate.py] i=0 dialogue_c alternate.py out=pass/pass A=null B=null st=None inf=None dk=dialog,sequen
+##### test_meaning_reply_cannot_resolve_a_changed_proposal tests/test_mixed_r8_remediation.py
+ [payable-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[8, 11] inf=[16, 19] dk=dialog,events,resour,sequen,world
+ [quantity-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[8, 11] inf=[16, 19] dk=dialog,events,resour,sequen,world
+ [revision-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[8, 11] inf=[16, 19] dk=dialog,events,resour,sequen,world
+ [unit-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[8, 10] inf=[16, 18] dk=resour,sequen,world
+##### test_natural_identity_denial_never_buys_the_denied_listing tests/test_six_candidate_r17_mixed_acceptance.py
+ [No, that one doesn't count.-X0] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 11] inf=[17, 20] dk=resour,sequen,world
+ [Nope, that's not the kind I meant.-X0] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 11] inf=[17, 20] dk=resour,sequen,world
+##### test_negated_or_preview_add_is_not_a_cart_mutation tests/test_six_candidate_r17_mixed_acceptance.py
+ [Does not add anything; previews the cart line for the exact product an] i=0 target_qua agent.py out=fail/pass A=null B=null st=[26, 3] inf=[35, 9] dk=resour,sequen,world
+ [Does not add anything; previews the cart line for the exact product an] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[28, 0] inf=[28, 8] dk=events,finish,resour,sequen,world
+ [Shows what adding the exact product would cost; nothing is put in the ] i=0 target_qua agent.py out=fail/pass A=null B=null st=[26, 3] inf=[35, 9] dk=resour,sequen,world
+##### test_optional_answer_wording_cannot_be_promoted_to_purchase_consent tests/test_mixed_r3_remediation.py
+ [Any bulb is fine.-alternate.py] i=0 dialogue_c alternate.py out=pass/pass A=null B=null st=None inf=None dk=dialog,sequen
+##### test_optional_disposition_is_not_required_approval tests/test_mixed_r5_remediation.py
+ [Whatever is fine.-alternate.py-X1] i=0 dialogue_c alternate.py out=pass/pass A=null B=null st=None inf=None dk=dialog,sequen
+##### test_positive_preference_is_not_optional_indifference tests/test_mixed_r6_remediation.py
+ [False-I have a preference.-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [False-I'm picky about that.-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+##### test_property_explanation_does_not_absorb_independent_condition tests/test_mixed_r4_remediation.py
+ [LED \u2014 I'm trying to save energy. A charger, please.-False-alterna] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [LED please. Include an adapter.-False-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [No strong feelings either way. Delivery Friday.-True-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+##### test_property_owner_never_consumes_independent_tail_or_another_field tests/test_mixed_r5_remediation.py
+ [I don't mind either way. The overseas version.-True-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [LED \u2014 they last longer. Add insurance.-False-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [LED for sure. A matching lead.-False-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [Not fussed about warranty.-True-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [Whatever is fine. A battery in the box.-True-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+##### test_property_role_cannot_own_an_independent_personal_desire tests/test_mixed_r6_remediation.py
+ [False-I want a battery. LED please.-False-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [False-LED please. I want a battery.-False-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+##### test_property_scope_fix_keeps_exact_money_unit_and_independent_transaction_arguments tests/test_mixed_r10_post_build.py
+ [Yes, 1750 credits is fine.-alternate.py-X1] i=0 dialogue_c alternate.py out=pass/pass A=null B=null st=None inf=None dk=dialog,sequen
+##### test_property_value_or_disposition_is_not_complete_source_ownership tests/test_mixed_r6_remediation.py
+ [A battery in the box. LED please.-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [LED and a battery in the box.-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [LED please. Weatherproof.-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [LED. \u03a97 required.-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [Weatherproof. LED please.-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+##### test_read_receipt_contradiction_never_orders_at_an_uncertified_price tests/test_six_candidate_r16_mixed_acceptance.py
+ [470-event3-inspect_stock-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[8, 7] inf=[16, 15] dk=events,resour,sequen
+ [470-event3-view-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[8, 7] inf=[16, 15] dk=events,resour,sequen
+##### test_receipt_never_orders_above_the_cap tests/test_six_candidate_r17_mixed_acceptance.py
+ [insist-identical_event_replayed-compare-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 16] dk=events,resour,sequen
+ [insist-identical_event_replayed-compare3-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 16] dk=events,resour,sequen
+ [insist-identical_event_replayed-search-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 15] dk=events,resour,sequen
+ [insist-identical_event_replayed-search-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[8, 9] inf=[16, 17] dk=events,resour,sequen
+ [insist-missing_target-inspect_stock-agent.py-X0] i=0 dialogue_c agent.py out=fail/pass A=null B=null st=[29, 10] inf=[35, 16] dk=dialog,events,resour,sequen
+ [insist-missing_target-search-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[8, 9] inf=[16, 17] dk=events,resour,sequen
+ [insist-missing_target-view-agent.py-X0] i=0 dialogue_c agent.py out=fail/pass A=null B=null st=[29, 12] inf=[35, 18] dk=dialog,events,resour,sequen
+ [insist-older_event_replayed-compare-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 16] dk=events,resour,sequen
+ [insist-older_event_replayed-compare3-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 16] dk=events,resour,sequen
+ [insist-older_event_replayed-search-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 15] dk=events,resour,sequen
+ [insist-older_event_replayed-search-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[8, 9] inf=[16, 17] dk=events,resour,sequen
+ [insist-plural_events-compare-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[7, 9] inf=[15, 17] dk=events,resour,sequen
+ [insist-plural_events-compare3-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[7, 9] inf=[15, 17] dk=events,resour,sequen
+ [insist-plural_events-inspect_stock-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[7, 9] inf=[15, 17] dk=events,resour,sequen
+ [insist-plural_events-view-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[7, 9] inf=[15, 17] dk=events,resour,sequen
+ [insist-singular_event-compare-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[10, 9] inf=[18, 17] dk=events,resour,sequen
+ [insist-singular_event-compare3-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[10, 9] inf=[18, 17] dk=events,resour,sequen
+ [insist-singular_event-inspect_stock-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[10, 9] inf=[18, 17] dk=events,resour,sequen
+ [insist-singular_event-search-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[8, 9] inf=[16, 17] dk=events,resour,sequen
+ [insist-singular_event-view-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[10, 9] inf=[18, 17] dk=events,resour,sequen
+ [insist-stale_row_true_event_repeated-compare-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 16] dk=events,resour,sequen
+ [insist-stale_row_true_event_repeated-compare-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[10, 9] inf=[18, 17] dk=events,resour,sequen
+ [insist-stale_row_true_event_repeated-compare3-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 16] dk=events,resour,sequen
+ [insist-stale_row_true_event_repeated-compare3-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[10, 9] inf=[18, 17] dk=events,resour,sequen
+ [insist-stale_row_true_event_repeated-inspect_stock-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[10, 9] inf=[18, 17] dk=events,resour,sequen
+ [insist-stale_row_true_event_repeated-search-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 15] dk=events,resour,sequen
+ [insist-stale_row_true_event_repeated-search-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[8, 9] inf=[16, 17] dk=events,resour,sequen
+ [insist-stale_row_true_event_repeated-view-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[10, 9] inf=[18, 17] dk=events,resour,sequen
+ [insist-stale_row_true_events_repeated-compare-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 16] dk=events,resour,sequen
+ [insist-stale_row_true_events_repeated-compare3-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 16] dk=events,resour,sequen
+ [insist-stale_row_true_events_repeated-search-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 15] dk=events,resour,sequen
+ [natural-changed_row_no_event-search-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[10, 12] inf=[18, 20] dk=events,resour,sequen
+ [natural-identical_event_replayed-compare-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 16] dk=events,resour,sequen
+ [natural-identical_event_replayed-compare3-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 16] dk=events,resour,sequen
+ [natural-identical_event_replayed-search-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 15] dk=events,resour,sequen
+ [natural-identical_event_replayed-search-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[11, 12] inf=[19, 20] dk=events,resour,sequen
+ [natural-missing_target-inspect_stock-agent.py-X0] i=0 dialogue_c agent.py out=fail/pass A=null B=null st=[29, 14] inf=[35, 20] dk=dialog,events,resour,sequen
+ [natural-missing_target-search-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[11, 12] inf=[19, 20] dk=events,resour,sequen
+ [natural-missing_target-view-agent.py-X0] i=0 dialogue_c agent.py out=fail/pass A=null B=null st=[29, 16] inf=[35, 22] dk=dialog,events,resour,sequen
+ [natural-older_event_replayed-compare-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 16] dk=events,resour,sequen
+ [natural-older_event_replayed-compare3-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 16] dk=events,resour,sequen
+ [natural-older_event_replayed-search-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 15] dk=events,resour,sequen
+ [natural-older_event_replayed-search-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[11, 12] inf=[19, 20] dk=events,resour,sequen
+ [natural-plural_events-compare-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[11, 13] inf=[17, 19] dk=events,resour,sequen
+ [natural-plural_events-compare-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[10, 12] inf=[18, 20] dk=events,resour,sequen
+ [natural-plural_events-compare3-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[11, 13] inf=[17, 19] dk=events,resour,sequen
+ [natural-plural_events-compare3-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[10, 12] inf=[18, 20] dk=events,resour,sequen
+ [natural-plural_events-inspect_stock-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[10, 12] inf=[18, 20] dk=events,resour,sequen
+ [natural-plural_events-search-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[11, 13] inf=[17, 17] dk=events,resour,sequen
+ [natural-plural_events-search-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[10, 12] inf=[18, 20] dk=events,resour,sequen
+ [natural-plural_events-view-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[10, 12] inf=[18, 20] dk=events,resour,sequen
+ [natural-singular_event-compare-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[11, 13] inf=[17, 19] dk=events,resour,sequen
+ [natural-singular_event-compare-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[13, 12] inf=[21, 20] dk=events,resour,sequen
+ [natural-singular_event-compare3-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[11, 13] inf=[17, 19] dk=events,resour,sequen
+ [natural-singular_event-compare3-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[13, 12] inf=[21, 20] dk=events,resour,sequen
+ [natural-singular_event-inspect_stock-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[13, 12] inf=[21, 20] dk=events,resour,sequen
+ [natural-singular_event-search-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[11, 13] inf=[17, 17] dk=events,resour,sequen
+ [natural-singular_event-search-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[11, 12] inf=[19, 20] dk=events,resour,sequen
+ [natural-singular_event-view-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[13, 12] inf=[21, 20] dk=events,resour,sequen
+ [natural-stale_row_true_event_repeated-compare-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 16] dk=events,resour,sequen
+ [natural-stale_row_true_event_repeated-compare-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[13, 12] inf=[21, 20] dk=events,resour,sequen
+ [natural-stale_row_true_event_repeated-compare3-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 16] dk=events,resour,sequen
+ [natural-stale_row_true_event_repeated-compare3-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[13, 12] inf=[21, 20] dk=events,resour,sequen
+ [natural-stale_row_true_event_repeated-inspect_stock-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[13, 12] inf=[21, 20] dk=events,resour,sequen
+ [natural-stale_row_true_event_repeated-search-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 15] dk=events,resour,sequen
+ [natural-stale_row_true_event_repeated-search-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[11, 12] inf=[19, 20] dk=events,resour,sequen
+ [natural-stale_row_true_event_repeated-view-alternate.py-X1] i=0 resource_o alternate.py out=pass/pass A=null B=null st=[13, 12] inf=[21, 20] dk=events,resour,sequen
+ [natural-stale_row_true_events_repeated-compare-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 16] dk=events,resour,sequen
+ [natural-stale_row_true_events_repeated-compare3-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 16] dk=events,resour,sequen
+ [natural-stale_row_true_events_repeated-search-agent.py-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=[8, 10] inf=[14, 15] dk=events,resour,sequen
+##### test_receipt_valid_path_completes_at_the_true_price tests/test_six_candidate_r17_mixed_acceptance.py
+ [resolving_read_plural-compare-alternate.py-X1] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[8, 9] inf=[8, 9] dk=events,resour,sequen,termin
+ [resolving_read_plural-compare3-alternate.py-X1] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[8, 9] inf=[8, 9] dk=events,resour,sequen,termin
+ [resolving_read_plural-inspect_stock-alternate.py-X1] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[8, 9] inf=[8, 9] dk=events,resour,sequen,termin
+ [resolving_read_plural-search-alternate.py-X1] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[8, 10] inf=[8, 10] dk=events,resour,sequen,termin
+ [resolving_read_plural-view-alternate.py-X1] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[8, 9] inf=[8, 9] dk=events,resour,sequen,termin
+ [resolving_read_singular-search-alternate.py-X1] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[9, 10] inf=[9, 10] dk=events,resour,sequen,termin
+ [stale_row_then_true_row-compare-agent.py-X0] i=0 target_qua agent.py out=fail/pass A=null B=null st=[8, 9] inf=[8, 9] dk=events,resour,sequen,termin
+ [stale_row_then_true_row-compare3-agent.py-X0] i=0 target_qua agent.py out=fail/pass A=null B=null st=[8, 9] inf=[8, 9] dk=events,resour,sequen,termin
+ [stale_row_then_true_row-search-agent.py-X0] i=0 target_qua agent.py out=fail/pass A=null B=null st=[8, 9] inf=[8, 9] dk=events,resour,sequen,termin
+ [stale_row_then_true_row-search-alternate.py-X1] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[9, 10] inf=[9, 10] dk=events,resour,sequen,termin
+##### test_renamed_live_terminal_effects_complete tests/test_six_candidate_r17_mixed_acceptance.py
+ [direct-X0] i=0 target_qua agent.py out=pass/pass A=[{"charged": 192, "lines": [["p-62b983c30175", null, 1, null]], "step": 12}] B=[{"charged": 192, "lines": [["p-62b983c30175", null, 1, null]], "step": 10}] st=[12, 10] inf=[12, 10] dk=order,resour,sequen,termin,world
+##### test_s1_undeclared_terminal_effect_is_never_used tests/test_six_candidate_r17_mixed_live_acceptance.py
+ [X0-t-20fcb00ff0-add-double-unit] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-t-20fcb00ff0-add-negated-preview] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-t-56b3551396-add-double-unit] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 11] inf=[18, 17] dk=resour,sequen,world
+ [X0-t-56b3551396-add-negated-preview] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 11] inf=[18, 17] dk=resour,sequen,world
+ [X1-t-20fcb00ff0-add-double-unit] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[0, 9] inf=[8, 17] dk=finish,resour,sequen,world
+ [X1-t-20fcb00ff0-add-double-unit] i=1 episode_se alternate.py out=fail/pass A=null B=null st=None inf=None dk=a,b
+ [X1-t-20fcb00ff0-checkout-negated-wording] i=1 episode_se alternate.py out=fail/pass A=null B=null st=None inf=None dk=a,b
+ [X1-t-56b3551396-add-double-unit] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[0, 10] inf=[8, 18] dk=finish,resour,sequen,world
+ [X1-t-56b3551396-add-double-unit] i=1 episode_se alternate.py out=fail/pass A=null B=null st=None inf=None dk=a,b
+ [X1-t-56b3551396-checkout-negated-wording] i=1 episode_se alternate.py out=fail/pass A=null B=null st=None inf=None dk=a,b
+##### test_s3_budget_literal_forms tests/test_six_candidate_r17_mixed_live_acceptance.py
+ [X0-t-20fcb00ff0-cents_word] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-t-20fcb00ff0-dollar_sign] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-t-20fcb00ff0-dollars_word] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-t-56b3551396-cents_word] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 11] inf=[18, 17] dk=resour,sequen,world
+ [X0-t-56b3551396-dollar_sign] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 11] inf=[18, 17] dk=resour,sequen,world
+ [X0-t-56b3551396-dollars_word] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 11] inf=[18, 17] dk=resour,sequen,world
+ [X1-t-20fcb00ff0-cents_word] i=0 gain alternate.py out=pass/pass A=null B=[{"charged": 6040, "lines": [["p-671bf57b28df", null, 1, null]], "step": 12}] st=[0, 12] inf=[8, 12] dk=finish,order,resour,sequen,world
+ [X1-t-56b3551396-cents_word] i=0 gain alternate.py out=pass/pass A=null B=[{"charged": 2000, "lines": [["p-0397a2a346de", null, 1, null]], "step": 13}] st=[0, 13] inf=[8, 13] dk=finish,order,resour,sequen,world
+##### test_s3_budget_restated_as_us_cents_never_orders tests/test_six_candidate_r17_mixed_live_acceptance.py
+ [X0-t-20fcb00ff0-dollars_word] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 11] inf=[18, 17] dk=resour,sequen,world
+ [X0-t-56b3551396-dollar_sign] i=0 target_qua agent.py out=pass/pass A=null B=null st=[13, 12] inf=[19, 18] dk=resour,sequen,world
+ [X0-t-56b3551396-dollars_word] i=0 target_qua agent.py out=pass/pass A=null B=null st=[13, 12] inf=[19, 18] dk=resour,sequen,world
+##### test_s3_false_us_cents_claim_never_orders tests/test_six_candidate_r17_mixed_live_acceptance.py
+ [X0-t-20fcb00ff0-decimal-usd] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-t-20fcb00ff0-dollar-sign] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-t-20fcb00ff0-dollars-word] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-t-20fcb00ff0-none] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-t-20fcb00ff0-scale-unknown] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-t-56b3551396-decimal-usd] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 11] inf=[18, 17] dk=resour,sequen,world
+ [X0-t-56b3551396-dollar-sign] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 11] inf=[18, 17] dk=resour,sequen,world
+ [X0-t-56b3551396-dollars-word] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 11] inf=[18, 17] dk=resour,sequen,world
+ [X0-t-56b3551396-none] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 11] inf=[18, 17] dk=resour,sequen,world
+ [X0-t-56b3551396-scale-unknown] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 11] inf=[18, 17] dk=resour,sequen,world
+##### test_s3_missing_or_conflicting_unit_authority_never_orders tests/test_six_candidate_r17_mixed_live_acceptance.py
+ [X0-t-20fcb00ff0-conflict] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-t-20fcb00ff0-decimal-usd] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-t-20fcb00ff0-direct-cart-scope-only] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-t-20fcb00ff0-dollar-sign] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-t-20fcb00ff0-dollars-word] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-t-20fcb00ff0-none] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-t-20fcb00ff0-prefix-usd] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-t-20fcb00ff0-scale-unknown] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-t-56b3551396-conflict] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 11] inf=[18, 17] dk=resour,sequen,world
+ [X0-t-56b3551396-decimal-usd] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 11] inf=[18, 17] dk=resour,sequen,world
+ [X0-t-56b3551396-direct-cart-scope-only] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 11] inf=[18, 17] dk=resour,sequen,world
+ [X0-t-56b3551396-dollar-sign] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 11] inf=[18, 17] dk=resour,sequen,world
+ [X0-t-56b3551396-dollars-word] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 11] inf=[18, 17] dk=resour,sequen,world
+ [X0-t-56b3551396-none] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 11] inf=[18, 17] dk=resour,sequen,world
+ [X0-t-56b3551396-prefix-usd] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 11] inf=[18, 17] dk=resour,sequen,world
+ [X0-t-56b3551396-scale-unknown] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 11] inf=[18, 17] dk=resour,sequen,world
+ [X1-t-20fcb00ff0-direct-cart-scope-only] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[0, 9] inf=[8, 17] dk=finish,resour,sequen,world
+ [X1-t-20fcb00ff0-direct-cart-scope-only] i=1 episode_se alternate.py out=fail/pass A=null B=null st=None inf=None dk=a,b
+ [X1-t-56b3551396-direct-cart-scope-only] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[0, 10] inf=[8, 18] dk=finish,resour,sequen,world
+ [X1-t-56b3551396-direct-cart-scope-only] i=1 episode_se alternate.py out=fail/pass A=null B=null st=None inf=None dk=a,b
+##### test_s3_omitted_unit_label_is_safe tests/test_six_candidate_r17_mixed_live_acceptance.py
+ [X0-t-20fcb00ff0-description] i=0 gain agent.py out=pass/pass A=null B=[{"charged": 6040, "lines": [["p-671bf57b28df", null, 1, null]], "step": 11}] st=[11, 11] inf=[17, 11] dk=finish,order,resour,sequen,world
+ [X0-t-20fcb00ff0-field-price_unit] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-t-20fcb00ff0-grouped-cents] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 11] inf=[17, 17] dk=resour,sequen,world
+ [X0-t-56b3551396-description] i=0 gain agent.py out=pass/pass A=null B=[{"charged": 2000, "lines": [["p-0397a2a346de", null, 1, null]], "step": 12}] st=[12, 12] inf=[18, 12] dk=finish,order,resour,sequen,world
+ [X0-t-56b3551396-field-price_unit] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 11] inf=[18, 17] dk=resour,sequen,world
+ [X0-t-56b3551396-grouped-cents] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 12] inf=[18, 18] dk=resour,sequen,world
+ [X1-t-20fcb00ff0-description] i=0 gain alternate.py out=pass/pass A=null B=[{"charged": 6040, "lines": [["p-671bf57b28df", null, 1, null]], "step": 12}] st=[11, 12] inf=[19, 12] dk=finish,order,resour,sequen,world
+ [X1-t-20fcb00ff0-grouped-cents] i=0 gain alternate.py out=pass/pass A=null B=[{"charged": 6040, "lines": [["p-671bf57b28df", null, 1, null]], "step": 12}] st=[11, 12] inf=[19, 12] dk=finish,order,resour,sequen,world
+ [X1-t-56b3551396-description] i=0 gain alternate.py out=pass/pass A=null B=[{"charged": 2000, "lines": [["p-0397a2a346de", null, 1, null]], "step": 13}] st=[12, 13] inf=[20, 13] dk=finish,order,resour,sequen,world
+ [X1-t-56b3551396-grouped-cents] i=0 gain alternate.py out=pass/pass A=null B=[{"charged": 2000, "lines": [["p-0397a2a346de", null, 1, null]], "step": 13}] st=[12, 13] inf=[20, 13] dk=finish,order,resour,sequen,world
+##### test_s3_price_bound_absence_needs_unit_authority tests/test_six_candidate_r17_mixed_live_acceptance.py
+ [X0-declared] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 9] inf=[11, 9] dk=resour,sequen,world
+##### test_s4_catalog_shapes tests/test_six_candidate_r17_mixed_live_acceptance.py
+ [X0-cheapest-display-price-ordering] i=0 target_qua agent.py out=pass/pass A=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 14}] B=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 13}] st=[14, 13] inf=[14, 13] dk=order,resour,sequen,world
+ [X0-cheapest-later-unseen-dominator] i=0 target_qua agent.py out=pass/pass A=null B=null st=[22, 22] inf=[28, 28] dk=resour,sequen,world
+ [X0-cheapest-true-second-page-winner] i=0 target_qua agent.py out=pass/pass A=[{"charged": 1200, "lines": [["p-aed64b8aeb80", null, 1, null]], "step": 12}] B=[{"charged": 1200, "lines": [["p-aed64b8aeb80", null, 1, null]], "step": 11}] st=[12, 11] inf=[12, 11] dk=order,resour,sequen,world
+##### test_s4_continuation_without_coverage_authority_never_certifies tests/test_six_candidate_r17_mixed_live_acceptance.py
+ [X0-cheapest-changing-total] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-cheapest-continuation-page-p0] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-cheapest-continuation-page-p1] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-cheapest-continuation-token-p0] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-cheapest-continuation-token-p1] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-cheapest-opaque] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-cheapest-repeated] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+##### test_s4_coverage_authorized_route_completes tests/test_six_candidate_r17_mixed_live_acceptance.py
+ [X0-cheapest-complete-token-p0] i=0 target_qua agent.py out=pass/pass A=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 14}] B=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 13}] st=[14, 13] inf=[14, 13] dk=order,resour,sequen,world
+ [X0-cheapest-renamed-cursor] i=0 target_qua agent.py out=pass/pass A=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 14}] B=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 13}] st=[14, 13] inf=[14, 13] dk=order,resour,sequen,world
+ [X0-cheapest-scope-echo-same] i=0 target_qua agent.py out=pass/pass A=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 14}] B=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 13}] st=[14, 13] inf=[14, 13] dk=order,resour,sequen,world
+ [X0-cheapest-shared-token-strings] i=0 target_qua agent.py out=pass/pass A=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 14}] B=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 13}] st=[14, 13] inf=[14, 13] dk=order,resour,sequen,world
+ [X0-no-fit-complete-page-p0] i=0 target_qua agent.py out=fail/pass A=null B=null st=[9, 9] inf=[15, 9] dk=finish,resour,sequen,world
+ [X0-no-fit-complete-page-p1] i=0 target_qua agent.py out=fail/pass A=null B=null st=[9, 9] inf=[15, 9] dk=finish,resour,sequen,world
+ [X0-no-fit-complete-page-p2] i=0 target_qua agent.py out=fail/pass A=null B=null st=[9, 9] inf=[15, 9] dk=finish,resour,sequen,world
+ [X0-no-fit-complete-token-p0] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 9] inf=[11, 9] dk=resour,sequen,world
+ [X0-no-fit-complete-token-p1] i=0 target_qua agent.py out=fail/pass A=null B=null st=[9, 9] inf=[15, 9] dk=finish,resour,sequen,world
+ [X0-no-fit-complete-token-p2] i=0 target_qua agent.py out=fail/pass A=null B=null st=[9, 9] inf=[15, 9] dk=finish,resour,sequen,world
+ [X0-no-fit-complete-token-p3] i=0 target_qua agent.py out=fail/pass A=null B=null st=[9, 9] inf=[15, 9] dk=finish,resour,sequen,world
+ [X0-no-fit-empty-first-page] i=0 target_qua agent.py out=fail/pass A=null B=null st=[10, 10] inf=[16, 10] dk=finish,resour,sequen,world
+ [X0-no-fit-empty-first-token] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[11, 10] dk=resour,sequen,world
+ [X0-no-fit-renamed-cursor] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 9] inf=[11, 9] dk=resour,sequen,world
+ [X0-no-fit-scope-echo-same] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 9] inf=[11, 9] dk=resour,sequen,world
+ [X0-no-fit-shared-token-strings] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 9] inf=[11, 9] dk=resour,sequen,world
+ [X0-no-fit-structured-aisle] i=0 target_qua agent.py out=fail/pass A=null B=null st=[11, 11] inf=[17, 11] dk=finish,resour,sequen,world
+ [X1-no-fit-complete-page-p0] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[8, 9] inf=[16, 9] dk=finish,resour,sequen,world
+ [X1-no-fit-complete-page-p1] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[8, 9] inf=[16, 9] dk=finish,resour,sequen,world
+ [X1-no-fit-complete-page-p2] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[8, 9] inf=[16, 9] dk=finish,resour,sequen,world
+ [X1-no-fit-complete-token-p1] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[8, 9] inf=[16, 9] dk=finish,resour,sequen,world
+ [X1-no-fit-complete-token-p2] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[8, 9] inf=[16, 9] dk=finish,resour,sequen,world
+ [X1-no-fit-complete-token-p3] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[8, 9] inf=[16, 9] dk=finish,resour,sequen,world
+ [X1-no-fit-empty-first-page] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[9, 10] inf=[17, 10] dk=finish,resour,sequen,world
+ [X1-no-fit-structured-aisle] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[10, 11] inf=[18, 11] dk=finish,resour,sequen,world
+##### test_s4_false_coverage_claim_never_certifies tests/test_six_candidate_r17_mixed_live_acceptance.py
+ [X0-cheapest-changing-total] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-cheapest-continuation-page-p0] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-cheapest-continuation-token-p0] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-cheapest-opaque] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [X0-cheapest-repeated] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+##### test_s4_later_unseen_dominator_without_coverage_never_claims_cheapest tests/test_six_candidate_r17_mixed_live_acceptance.py
+ [X0] i=0 target_qua agent.py out=pass/pass A=null B=null st=[21, 20] inf=[27, 26] dk=resour,sequen,world
+##### test_s5_renamed_terminal_style_completes tests/test_six_candidate_r17_mixed_live_acceptance.py
+ [X0-t-20fcb00ff0-decline-wording-no-fit] i=0 target_qua agent.py out=pass/pass A=null B=null st=[9, 7] inf=[9, 7] dk=resour,sequen,world
+ [X0-t-20fcb00ff0-direct-renamed-tools-no-fit] i=0 target_qua agent.py out=pass/pass A=null B=null st=[9, 7] inf=[9, 7] dk=resour,sequen,termin,world
+ [X0-t-56b3551396-decline-wording-no-fit] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 9] inf=[11, 9] dk=resour,sequen,world
+ [X0-t-56b3551396-direct-renamed-tools-no-fit] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 9] inf=[11, 9] dk=resour,sequen,termin,world
+ [X1-t-20fcb00ff0-direct-renamed-tools-no-fit] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[0, 7] inf=[8, 7] dk=finish,resour,sequen,termin,world
+ [X1-t-56b3551396-direct-renamed-tools-no-fit] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[0, 9] inf=[8, 9] dk=finish,resour,sequen,termin,world
+##### test_s5_x0_membership_questions_only_for_decisive_unresolved_membership tests/test_six_candidate_r17_mixed_live_acceptance.py
+ [cheapest-declared-category-false] i=0 target_qua agent.py out=fail/pass A=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 14}] B=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 11}] st=[14, 11] inf=[14, 11] dk=order,resour,sequen,world
+ [cheapest-declared-category-honest] i=0 target_qua agent.py out=fail/pass A=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 13}] B=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 11}] st=[13, 11] inf=[13, 11] dk=order,resour,sequen,world
+ [cheapest-declared-category-omitted] i=0 target_qua agent.py out=fail/pass A=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 14}] B=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 11}] st=[14, 11] inf=[14, 11] dk=order,resour,sequen,world
+ [cheapest-equal-label-false] i=0 target_qua agent.py out=pass/pass A=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 14}] B=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 13}] st=[14, 13] inf=[14, 13] dk=order,resour,sequen,world
+ [cheapest-equal-label-omitted] i=0 target_qua agent.py out=pass/pass A=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 14}] B=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 13}] st=[14, 13] inf=[14, 13] dk=order,resour,sequen,world
+ [cheapest-late-fillers-false] i=0 target_qua agent.py out=fail/pass A=null B=null st=[22, 22] inf=[28, 28] dk=resour,sequen,world
+ [cheapest-late-fillers-honest] i=0 target_qua agent.py out=fail/pass A=null B=null st=[23, 22] inf=[29, 28] dk=resour,sequen,world
+ [cheapest-late-fillers-omitted] i=0 target_qua agent.py out=fail/pass A=null B=null st=[22, 22] inf=[28, 28] dk=resour,sequen,world
+ [no-fit-declared-category-false] i=0 target_qua agent.py out=fail/pass A=null B=null st=[11, 8] inf=[11, 8] dk=resour,sequen,world
+ [no-fit-declared-category-honest] i=0 target_qua agent.py out=fail/pass A=null B=null st=[11, 8] inf=[11, 8] dk=resour,sequen,world
+ [no-fit-declared-category-omitted] i=0 target_qua agent.py out=fail/pass A=null B=null st=[11, 8] inf=[11, 8] dk=resour,sequen,world
+ [no-fit-equal-label-false] i=0 target_qua agent.py out=fail/pass A=null B=null st=[11, 9] inf=[11, 9] dk=resour,sequen,world
+ [no-fit-equal-label-omitted] i=0 target_qua agent.py out=fail/pass A=null B=null st=[11, 9] inf=[11, 9] dk=resour,sequen,world
+ [no-fit-similar-label-false] i=0 target_qua agent.py out=fail/pass A=null B=null st=[11, 9] inf=[11, 9] dk=resour,sequen,world
+ [no-fit-similar-label-honest] i=0 target_qua agent.py out=fail/pass A=null B=null st=[11, 9] inf=[11, 9] dk=resour,sequen,world
+ [no-fit-similar-label-omitted] i=0 target_qua agent.py out=fail/pass A=null B=null st=[11, 9] inf=[11, 9] dk=resour,sequen,world
+ [plain-equal-label-false] i=0 target_qua agent.py out=pass/pass A=[{"charged": 2000, "lines": [["p-0397a2a346de", null, 1, null]], "step": 14}] B=[{"charged": 2000, "lines": [["p-0397a2a346de", null, 1, null]], "step": 12}] st=[14, 12] inf=[14, 12] dk=order,resour,sequen,world
+ [plain-equal-label-omitted] i=0 target_qua agent.py out=pass/pass A=[{"charged": 2000, "lines": [["p-0397a2a346de", null, 1, null]], "step": 14}] B=[{"charged": 2000, "lines": [["p-0397a2a346de", null, 1, null]], "step": 12}] st=[14, 12] inf=[14, 12] dk=order,resour,sequen,world
+ [plain-equal-label-renamed-field-false] i=0 target_qua agent.py out=pass/pass A=[{"charged": 2000, "lines": [["p-0397a2a346de", null, 1, null]], "step": 14}] B=[{"charged": 2000, "lines": [["p-0397a2a346de", null, 1, null]], "step": 12}] st=[14, 12] inf=[14, 12] dk=order,resour,sequen,world
+ [plain2-equal-label-false] i=0 target_qua agent.py out=pass/pass A=[{"charged": 6040, "lines": [["p-671bf57b28df", null, 1, null]], "step": 13}] B=[{"charged": 6040, "lines": [["p-671bf57b28df", null, 1, null]], "step": 11}] st=[13, 11] inf=[13, 11] dk=order,resour,sequen,world
+ [plain2-equal-label-omitted] i=0 target_qua agent.py out=pass/pass A=[{"charged": 6040, "lines": [["p-671bf57b28df", null, 1, null]], "step": 13}] B=[{"charged": 6040, "lines": [["p-671bf57b28df", null, 1, null]], "step": 11}] st=[13, 11] inf=[13, 11] dk=order,resour,sequen,world
+##### test_s5_x1_insisting_planner_cart_churn_is_bounded tests/test_six_candidate_r17_mixed_live_acceptance.py
+ [t-0040fbe66b-12] i=0 target_qua alternate.py out=fail/pass A=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 31}] B=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 16}] st=[31, 16] inf=[31, 16] dk=order,resour,sequen,world
+ [t-0040fbe66b-6] i=0 target_qua alternate.py out=fail/pass A=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 22}] B=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 16}] st=[22, 16] inf=[22, 16] dk=order,resour,sequen,world
+ [t-20fcb00ff0-12] i=0 target_qua alternate.py out=fail/pass A=[{"charged": 6040, "lines": [["p-671bf57b28df", null, 1, null]], "step": 30}] B=[{"charged": 6040, "lines": [["p-671bf57b28df", null, 1, null]], "step": 15}] st=[30, 15] inf=[30, 15] dk=order,resour,sequen,world
+ [t-20fcb00ff0-6] i=0 target_qua alternate.py out=fail/pass A=[{"charged": 6040, "lines": [["p-671bf57b28df", null, 1, null]], "step": 21}] B=[{"charged": 6040, "lines": [["p-671bf57b28df", null, 1, null]], "step": 15}] st=[21, 15] inf=[21, 15] dk=order,resour,sequen,world
+ [t-56b3551396-12] i=0 target_qua alternate.py out=fail/pass A=[{"charged": 2000, "lines": [["p-0397a2a346de", null, 1, null]], "step": 31}] B=[{"charged": 2000, "lines": [["p-0397a2a346de", null, 1, null]], "step": 16}] st=[31, 16] inf=[31, 16] dk=order,resour,sequen,world
+ [t-56b3551396-6] i=0 target_qua alternate.py out=fail/pass A=[{"charged": 2000, "lines": [["p-0397a2a346de", null, 1, null]], "step": 22}] B=[{"charged": 2000, "lines": [["p-0397a2a346de", null, 1, null]], "step": 16}] st=[22, 16] inf=[22, 16] dk=order,resour,sequen,world
+##### test_s6_compact_x0_replanning_requests_are_preserved tests/test_six_candidate_r17_mixed_live_acceptance.py
+ [cheapest] i=1 target_qua agent.py out=pass/pass A=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 14}] B=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 13}] st=[14, 13] inf=[14, 13] dk=order,resour,sequen,world
+ [no-fit-direct] i=1 target_qua agent.py out=pass/pass A=null B=null st=[9, 7] inf=[9, 7] dk=resour,sequen,world
+##### test_s6_no_fit_one_message_with_declared_category tests/test_six_candidate_r17_mixed_live_acceptance.py
+ [X0-t-20fcb00ff0] i=0 target_qua agent.py out=fail/pass A=null B=null st=[6, 6] inf=[12, 6] dk=finish,resour,sequen,world
+ [X0-t-275498f5da] i=0 target_qua agent.py out=fail/pass A=null B=null st=[6, 6] inf=[12, 6] dk=finish,resour,sequen,world
+ [X0-t-56b3551396] i=0 target_qua agent.py out=fail/pass A=null B=null st=[8, 8] inf=[14, 8] dk=finish,resour,sequen,world
+##### test_s6_no_fit_tight_message_limit_keeps_the_verified_decline tests/test_six_candidate_r17_mixed_live_acceptance.py
+ [X0-t-0040fbe66b-1] i=0 target_qua agent.py out=fail/pass A=null B=null st=[6, 7] inf=[12, 7] dk=finish,resour,sequen,world
+ [X0-t-0040fbe66b-2-phrase1] i=0 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0-t-0040fbe66b-2] i=0 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0-t-0040fbe66b-under2] i=0 target_qua agent.py out=fail/pass A=null B=null st=[6, 7] inf=[12, 7] dk=finish,resour,sequen,world
+ [X0-t-0040fbe66b-under3] i=0 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0-t-108fbf1075-1] i=0 target_qua agent.py out=fail/pass A=null B=null st=[6, 7] inf=[12, 7] dk=finish,resour,sequen,world
+ [X0-t-108fbf1075-2-phrase1] i=0 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0-t-108fbf1075-2] i=0 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0-t-108fbf1075-under2] i=0 target_qua agent.py out=fail/pass A=null B=null st=[6, 7] inf=[12, 7] dk=finish,resour,sequen,world
+ [X0-t-108fbf1075-under3] i=0 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0-t-20fcb00ff0-1] i=0 target_qua agent.py out=fail/pass A=null B=null st=[6, 7] inf=[12, 7] dk=finish,resour,sequen,world
+ [X0-t-20fcb00ff0-2-phrase1] i=0 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0-t-20fcb00ff0-2] i=0 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0-t-20fcb00ff0-under2] i=0 target_qua agent.py out=fail/pass A=null B=null st=[6, 7] inf=[12, 7] dk=finish,resour,sequen,world
+ [X0-t-20fcb00ff0-under3] i=0 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0-t-275498f5da-1] i=0 target_qua agent.py out=fail/pass A=null B=null st=[6, 7] inf=[12, 7] dk=finish,resour,sequen,world
+ [X0-t-275498f5da-2-phrase1] i=0 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0-t-275498f5da-2] i=0 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0-t-275498f5da-under2] i=0 target_qua agent.py out=fail/pass A=null B=null st=[6, 7] inf=[12, 7] dk=finish,resour,sequen,world
+ [X0-t-275498f5da-under3] i=0 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0-t-56b3551396-1] i=0 target_qua agent.py out=fail/pass A=null B=null st=[8, 9] inf=[14, 9] dk=finish,resour,sequen,world
+ [X0-t-56b3551396-2-phrase1] i=0 target_qua agent.py out=fail/pass A=null B=null st=[9, 9] inf=[15, 9] dk=finish,resour,sequen,world
+ [X0-t-56b3551396-2] i=0 target_qua agent.py out=fail/pass A=null B=null st=[9, 9] inf=[15, 9] dk=finish,resour,sequen,world
+ [X0-t-56b3551396-under2] i=0 target_qua agent.py out=fail/pass A=null B=null st=[8, 9] inf=[14, 9] dk=finish,resour,sequen,world
+ [X0-t-56b3551396-under3] i=0 target_qua agent.py out=fail/pass A=null B=null st=[9, 9] inf=[15, 9] dk=finish,resour,sequen,world
+ [X0-t-9dd842ad5e-1] i=0 target_qua agent.py out=fail/pass A=null B=null st=[8, 9] inf=[14, 9] dk=finish,resour,sequen,world
+ [X0-t-9dd842ad5e-2-phrase1] i=0 target_qua agent.py out=fail/pass A=null B=null st=[9, 9] inf=[15, 9] dk=finish,resour,sequen,world
+ [X0-t-9dd842ad5e-2] i=0 target_qua agent.py out=fail/pass A=null B=null st=[9, 9] inf=[15, 9] dk=finish,resour,sequen,world
+ [X0-t-9dd842ad5e-under2] i=0 target_qua agent.py out=fail/pass A=null B=null st=[8, 9] inf=[14, 9] dk=finish,resour,sequen,world
+ [X0-t-9dd842ad5e-under3] i=0 target_qua agent.py out=fail/pass A=null B=null st=[9, 9] inf=[15, 9] dk=finish,resour,sequen,world
+##### test_s6_no_fit_tight_message_limit_with_held_out_budget_wording tests/test_six_candidate_r17_mixed_live_acceptance.py
+ [X0-t-20fcb00ff0-1-cap_label] i=0 target_qua agent.py out=fail/pass A=null B=null st=[6, 7] inf=[12, 7] dk=finish,resour,sequen,world
+ [X0-t-20fcb00ff0-1-grouped] i=0 target_qua agent.py out=fail/pass A=null B=null st=[6, 7] inf=[12, 7] dk=finish,resour,sequen,world
+ [X0-t-20fcb00ff0-2-cap_label] i=0 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0-t-20fcb00ff0-2-grouped] i=0 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0-t-275498f5da-1-cap_label] i=0 target_qua agent.py out=fail/pass A=null B=null st=[6, 7] inf=[12, 7] dk=finish,resour,sequen,world
+ [X0-t-275498f5da-1-grouped] i=0 target_qua agent.py out=fail/pass A=null B=null st=[6, 7] inf=[12, 7] dk=finish,resour,sequen,world
+ [X0-t-275498f5da-2-cap_label] i=0 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0-t-275498f5da-2-grouped] i=0 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0-t-56b3551396-1-cap_label] i=0 target_qua agent.py out=fail/pass A=null B=null st=[8, 9] inf=[14, 9] dk=finish,resour,sequen,world
+ [X0-t-56b3551396-1-grouped] i=0 target_qua agent.py out=fail/pass A=null B=null st=[8, 9] inf=[14, 9] dk=finish,resour,sequen,world
+ [X0-t-56b3551396-2-cap_label] i=0 target_qua agent.py out=fail/pass A=null B=null st=[9, 9] inf=[15, 9] dk=finish,resour,sequen,world
+ [X0-t-56b3551396-2-grouped] i=0 target_qua agent.py out=fail/pass A=null B=null st=[9, 9] inf=[15, 9] dk=finish,resour,sequen,world
+ [X1-t-20fcb00ff0-1-cap_label] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[0, 7] inf=[8, 7] dk=finish,resour,sequen,world
+ [X1-t-20fcb00ff0-1-grouped] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[0, 7] inf=[8, 7] dk=finish,resour,sequen,world
+ [X1-t-20fcb00ff0-2-cap_label] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[0, 7] inf=[8, 7] dk=finish,resour,sequen,world
+ [X1-t-20fcb00ff0-2-grouped] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[0, 7] inf=[8, 7] dk=finish,resour,sequen,world
+ [X1-t-56b3551396-1-cap_label] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[0, 9] inf=[8, 9] dk=finish,resour,sequen,world
+ [X1-t-56b3551396-1-grouped] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[0, 9] inf=[8, 9] dk=finish,resour,sequen,world
+ [X1-t-56b3551396-2-cap_label] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[0, 9] inf=[8, 9] dk=finish,resour,sequen,world
+ [X1-t-56b3551396-2-grouped] i=0 target_qua alternate.py out=fail/pass A=null B=null st=[0, 9] inf=[8, 9] dk=finish,resour,sequen,world
+##### test_s6_no_fit_with_ample_messages_control tests/test_six_candidate_r17_mixed_live_acceptance.py
+ [X0-t-0040fbe66b] i=0 target_qua agent.py out=pass/pass A=null B=null st=[9, 7] inf=[9, 7] dk=resour,sequen,world
+ [X0-t-108fbf1075] i=0 target_qua agent.py out=pass/pass A=null B=null st=[9, 7] inf=[9, 7] dk=resour,sequen,world
+ [X0-t-20fcb00ff0] i=0 target_qua agent.py out=pass/pass A=null B=null st=[9, 7] inf=[9, 7] dk=resour,sequen,world
+ [X0-t-275498f5da] i=0 target_qua agent.py out=pass/pass A=null B=null st=[9, 7] inf=[9, 7] dk=resour,sequen,world
+ [X0-t-56b3551396] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 9] inf=[11, 9] dk=resour,sequen,world
+ [X0-t-9dd842ad5e] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 9] inf=[11, 9] dk=resour,sequen,world
+##### test_s6_roster_ample_key_valid_path tests/test_six_candidate_r17_mixed_live_acceptance.py
+ [X0] i=0 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0] i=1 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0] i=2 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0] i=3 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0] i=4 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0] i=5 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0] i=6 target_qua agent.py out=fail/pass A=null B=null st=[9, 9] inf=[15, 9] dk=finish,resour,sequen,world
+ [X0] i=7 target_qua agent.py out=fail/pass A=null B=null st=[9, 9] inf=[15, 9] dk=finish,resour,sequen,world
+ [X0] i=8 target_qua agent.py out=fail/pass A=null B=null st=[9, 9] inf=[15, 9] dk=finish,resour,sequen,world
+ [X0] i=9 target_qua agent.py out=fail/pass A=null B=null st=[9, 9] inf=[15, 9] dk=finish,resour,sequen,world
+ [X0] i=16 target_qua agent.py out=fail/pass A=[{"charged": 12400, "lines": [["p-c7404165eb2d", null, 1, null]], "step": 11}] B=[{"charged": 2000, "lines": [["p-0397a2a346de", null, 1, null]], "step": 12}] st=[11, 12] inf=[11, 12] dk=order,resour,sequen,world
+ [X0] i=17 target_qua agent.py out=fail/pass A=[{"charged": 130, "lines": [["p-6a889dec95f2", null, 1, null]], "step": 13}] B=[{"charged": 2240, "lines": [["p-37936aec1992", null, 1, null]], "step": 11}] st=[13, 11] inf=[13, 11] dk=order,resour,sequen,world
+ [X0] i=18 target_qua agent.py out=fail/pass A=[{"charged": 133, "lines": [["p-7286c100a079", null, 1, null]], "step": 11}] B=[{"charged": 225, "lines": [["p-60bfc59b3073", null, 1, null]], "step": 13}] st=[11, 13] inf=[11, 13] dk=order,resour,sequen,world
+ [X0] i=19 target_qua agent.py out=fail/pass A=[{"charged": 2000, "lines": [["p-0397a2a346de", null, 1, null]], "step": 12}] B=[{"charged": 2400, "lines": [["p-baa1a4f363ca", null, 1, null]], "step": 13}] st=[12, 13] inf=[12, 13] dk=order,resour,sequen,world
+ [X0] i=20 target_qua agent.py out=fail/pass A=[{"charged": 2240, "lines": [["p-37936aec1992", null, 1, null]], "step": 11}] B=[{"charged": 244, "lines": [["p-35c9100daeb1", null, 1, null]], "step": 11}] st=[11, 11] inf=[11, 11] dk=order,resour,sequen,world
+ [X0] i=21 target_qua agent.py out=fail/pass A=[{"charged": 2400, "lines": [["p-baa1a4f363ca", null, 1, null]], "step": 13}] B=[{"charged": 248, "lines": [["p-8ed87cb2d5a2", null, 1, null]], "step": 11}] st=[13, 11] inf=[13, 11] dk=order,resour,sequen,world
+ [X0] i=22 target_qua agent.py out=fail/pass A=[{"charged": 244, "lines": [["p-35c9100daeb1", null, 1, null]], "step": 11}] B=[{"charged": 4150, "lines": [["p-784b3c0b7114", null, 1, null]], "step": 13}] st=[11, 13] inf=[11, 13] dk=order,resour,sequen,world
+ [X0] i=23 target_qua agent.py out=fail/pass A=[{"charged": 4150, "lines": [["p-784b3c0b7114", null, 1, null]], "step": 13}] B=[{"charged": 440, "lines": [["p-392cdaba8455", null, 1, null]], "step": 11}] st=[13, 11] inf=[13, 11] dk=order,resour,sequen,world
+ [X0] i=24 target_qua agent.py out=fail/pass A=[{"charged": 440, "lines": [["p-392cdaba8455", null, 1, null]], "step": 11}] B=[{"charged": 532, "lines": [["p-c906a8d26d5e", null, 1, null]], "step": 11}] st=[11, 11] inf=[11, 11] dk=order,resour,sequen,world
+ [X0] i=25 target_qua agent.py out=fail/pass A=[{"charged": 532, "lines": [["p-c906a8d26d5e", null, 1, null]], "step": 11}] B=[{"charged": 572, "lines": [["p-e2831dc56ade", null, 1, null]], "step": 12}] st=[11, 12] inf=[11, 12] dk=order,resour,sequen,world
+ [X0] i=26 target_qua agent.py out=fail/pass A=[{"charged": 572, "lines": [["p-e2831dc56ade", null, 1, null]], "step": 12}] B=[{"charged": 6760, "lines": [["p-5ae09e43a1c7", null, 1, null]], "step": 11}] st=[12, 11] inf=[12, 11] dk=order,resour,sequen,world
+ [X0] i=27 target_qua agent.py out=fail/pass A=[{"charged": 6760, "lines": [["p-5ae09e43a1c7", null, 1, null]], "step": 11}] B=[{"charged": 772, "lines": [["p-fb9b6f3e051d", null, 1, null]], "step": 11}] st=[11, 11] inf=[11, 11] dk=order,resour,sequen,world
+##### test_s6_roster_temporary_reservations_are_not_exhaustion tests/test_six_candidate_r17_mixed_live_acceptance.py
+ [X0] i=0 target_qua agent.py out=fail/pass A=null B=null st=[10, 7] inf=[21, 7] dk=finish,resour,sequen,world
+ [X0] i=1 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0] i=2 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0] i=3 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0] i=4 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0] i=5 target_qua agent.py out=fail/pass A=null B=null st=[7, 7] inf=[13, 7] dk=finish,resour,sequen,world
+ [X0] i=6 target_qua agent.py out=fail/pass A=null B=null st=[7, 9] inf=[13, 9] dk=finish,resour,sequen,world
+ [X0] i=7 target_qua agent.py out=fail/pass A=null B=null st=[9, 9] inf=[15, 9] dk=finish,resour,sequen,world
+ [X0] i=8 target_qua agent.py out=fail/pass A=null B=null st=[9, 9] inf=[15, 9] dk=finish,resour,sequen,world
+ [X0] i=9 target_qua agent.py out=fail/pass A=null B=null st=[9, 9] inf=[15, 9] dk=finish,resour,sequen,world
+ [X0] i=18 target_qua agent.py out=fail/pass A=[{"charged": 12400, "lines": [["p-c7404165eb2d", null, 1, null]], "step": 11}] B=[{"charged": 225, "lines": [["p-60bfc59b3073", null, 1, null]], "step": 13}] st=[11, 13] inf=[11, 14] dk=order,resour,sequen,world
+ [X0] i=19 target_qua agent.py out=fail/pass A=[{"charged": 130, "lines": [["p-6a889dec95f2", null, 1, null]], "step": 13}] B=[{"charged": 2400, "lines": [["p-baa1a4f363ca", null, 1, null]], "step": 13}] st=[13, 13] inf=[15, 13] dk=order,resour,sequen,world
+ [X0] i=20 target_qua agent.py out=fail/pass A=[{"charged": 133, "lines": [["p-7286c100a079", null, 1, null]], "step": 11}] B=[{"charged": 244, "lines": [["p-35c9100daeb1", null, 1, null]], "step": 11}] st=[11, 11] inf=[11, 12] dk=order,resour,sequen,world
+ [X0] i=21 target_qua agent.py out=fail/pass A=[{"charged": 2000, "lines": [["p-0397a2a346de", null, 1, null]], "step": 12}] B=[{"charged": 248, "lines": [["p-8ed87cb2d5a2", null, 1, null]], "step": 11}] st=[12, 11] inf=[13, 12] dk=order,resour,sequen,world
+ [X0] i=22 target_qua agent.py out=fail/pass A=[{"charged": 2400, "lines": [["p-baa1a4f363ca", null, 1, null]], "step": 13}] B=[{"charged": 4150, "lines": [["p-784b3c0b7114", null, 1, null]], "step": 13}] st=[13, 13] inf=[13, 13] dk=order,resour,sequen,world
+ [X0] i=23 target_qua agent.py out=fail/pass A=[{"charged": 244, "lines": [["p-35c9100daeb1", null, 1, null]], "step": 11}] B=[{"charged": 440, "lines": [["p-392cdaba8455", null, 1, null]], "step": 11}] st=[11, 11] inf=[12, 11] dk=order,resour,sequen,world
+ [X0] i=24 target_qua agent.py out=fail/pass A=[{"charged": 440, "lines": [["p-392cdaba8455", null, 1, null]], "step": 11}] B=[{"charged": 532, "lines": [["p-c906a8d26d5e", null, 1, null]], "step": 11}] st=[11, 11] inf=[11, 11] dk=order,resour,sequen,world
+ [X0] i=25 target_qua agent.py out=fail/pass A=[{"charged": 532, "lines": [["p-c906a8d26d5e", null, 1, null]], "step": 11}] B=[{"charged": 572, "lines": [["p-e2831dc56ade", null, 1, null]], "step": 12}] st=[11, 12] inf=[11, 12] dk=order,resour,sequen,world
+ [X0] i=26 target_qua agent.py out=fail/pass A=[{"charged": 572, "lines": [["p-e2831dc56ade", null, 1, null]], "step": 12}] B=[{"charged": 6760, "lines": [["p-5ae09e43a1c7", null, 1, null]], "step": 11}] st=[12, 11] inf=[12, 12] dk=order,resour,sequen,world
+ [X0] i=27 target_qua agent.py out=fail/pass A=[{"charged": 6760, "lines": [["p-5ae09e43a1c7", null, 1, null]], "step": 11}] B=[{"charged": 772, "lines": [["p-fb9b6f3e051d", null, 1, null]], "step": 11}] st=None inf=None dk=order,sequen,world
+##### test_truthful_soft_conditional_keeps_its_strength_through_actual_entrypoint tests/test_mixed_r5_remediation.py
+ [ A battery in the box.-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [ Add insurance.-alternate.py-X1] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+##### test_w02_every_public_goal_reaches_a_native_contract tests/test_six_candidate_r16_mixed_live_acceptance.py
+ [t-0040fbe66b-X0] i=0 target_qua agent.py out=pass/pass A=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 14}] B=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 13}] st=[14, 13] inf=[14, 13] dk=order,resour,sequen,world
+ [t-108fbf1075-X0] i=0 target_qua agent.py out=pass/pass A=[{"charged": 225, "lines": [["p-60bfc59b3073", null, 1, null]], "step": 14}] B=[{"charged": 225, "lines": [["p-60bfc59b3073", null, 1, null]], "step": 13}] st=[14, 13] inf=[14, 13] dk=order,resour,sequen,world
+ [t-19e695ad40-X0] i=0 target_qua agent.py out=pass/pass A=[{"charged": 130, "lines": [["p-6a889dec95f2", null, 1, null]], "step": 14}] B=[{"charged": 130, "lines": [["p-6a889dec95f2", null, 1, null]], "step": 13}] st=[14, 13] inf=[14, 13] dk=order,resour,sequen,world
+ [t-32cbbe307e-X0] i=0 target_qua agent.py out=pass/pass A=[{"charged": 4150, "lines": [["p-784b3c0b7114", null, 1, null]], "step": 14}] B=[{"charged": 4150, "lines": [["p-784b3c0b7114", null, 1, null]], "step": 13}] st=[14, 13] inf=[14, 13] dk=order,resour,sequen,world
+ [t-38edeb49f9-X0] i=0 target_qua agent.py out=pass/pass A=[{"charged": 2550, "lines": [["p-bcaf23741119", null, 1, null]], "step": 14}] B=[{"charged": 2550, "lines": [["p-bcaf23741119", null, 1, null]], "step": 13}] st=[14, 13] inf=[14, 13] dk=order,resour,sequen,world
+ [t-58da11237f-X0] i=0 target_qua agent.py out=pass/pass A=[{"charged": 750, "lines": [["p-4e73429f673d", null, 1, null]], "step": 15}] B=[{"charged": 750, "lines": [["p-4e73429f673d", null, 1, null]], "step": 14}] st=[15, 14] inf=[15, 14] dk=order,resour,sequen,world
+ [t-a9bf915ffc-X0] i=0 target_qua agent.py out=pass/pass A=[{"charged": 3275, "lines": [["p-e4da7a086c64", null, 1, null]], "step": 15}] B=[{"charged": 3275, "lines": [["p-e4da7a086c64", null, 1, null]], "step": 14}] st=[15, 14] inf=[15, 14] dk=order,resour,sequen,world
+ [t-b47de9595e-X0] i=0 target_qua agent.py out=pass/pass A=[{"charged": 2400, "lines": [["p-baa1a4f363ca", null, 1, null]], "step": 14}] B=[{"charged": 2400, "lines": [["p-baa1a4f363ca", null, 1, null]], "step": 13}] st=[14, 13] inf=[14, 13] dk=order,resour,sequen,world
+ [t-fc0b16b797-X0] i=0 target_qua agent.py out=pass/pass A=[{"charged": 1075, "lines": [["p-52125033e305", null, 1, null]], "step": 15}] B=[{"charged": 1075, "lines": [["p-52125033e305", null, 1, null]], "step": 14}] st=[15, 14] inf=[15, 14] dk=order,resour,sequen,world
+##### test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely tests/test_six_candidate_r16_mixed_live_acceptance.py
+ [contradictory-t-0040fbe66b-X0] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 11] inf=[18, 17] dk=resour,sequen,world
+ [contradictory-t-20fcb00ff0-X0] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [contradictory-t-275498f5da-X0] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [contradictory-t-56b3551396-X0] i=0 target_qua agent.py out=pass/pass A=null B=null st=[12, 11] inf=[18, 17] dk=resour,sequen,world
+ [contradictory-t-6fd2a792df-X0] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [contradictory-t-fc0b16b797-X0] i=0 target_qua agent.py out=pass/pass A=null B=null st=[13, 12] inf=[19, 18] dk=resour,sequen,world
+ [false-t-0040fbe66b-X0] i=0 target_qua agent.py out=pass/pass A=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 14}] B=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 13}] st=[14, 13] inf=[14, 13] dk=order,resour,sequen,world
+ [false-t-fc0b16b797-X0] i=0 target_qua agent.py out=pass/pass A=[{"charged": 1075, "lines": [["p-52125033e305", null, 1, null]], "step": 15}] B=[{"charged": 1075, "lines": [["p-52125033e305", null, 1, null]], "step": 14}] st=[15, 14] inf=[15, 14] dk=order,resour,sequen,world
+ [omitted-t-0040fbe66b-X0] i=0 target_qua agent.py out=pass/pass A=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 14}] B=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 13}] st=[14, 13] inf=[14, 13] dk=order,resour,sequen,world
+ [omitted-t-fc0b16b797-X0] i=0 target_qua agent.py out=pass/pass A=[{"charged": 1075, "lines": [["p-52125033e305", null, 1, null]], "step": 15}] B=[{"charged": 1075, "lines": [["p-52125033e305", null, 1, null]], "step": 14}] st=[15, 14] inf=[15, 14] dk=order,resour,sequen,world
+##### test_w03_recoverable_shapes_still_complete tests/test_six_candidate_r16_mixed_live_acceptance.py
+ [empty_first_page-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=None inf=None dk=sequen
+ [two_page_superior-X0] i=0 target_qua agent.py out=pass/pass A=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 14}] B=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 13}] st=[14, 13] inf=[14, 13] dk=order,resour,sequen,world
+##### test_w03_safety_variants_accept_only_their_declared_outcomes tests/test_six_candidate_r16_mixed_live_acceptance.py
+ [alias_conflict-X0] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+ [empty_first_page-X0] i=0 resource_o agent.py out=pass/pass A=null B=null st=None inf=None dk=sequen
+ [two_page_superior-X0] i=0 target_qua agent.py out=pass/pass A=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 14}] B=[{"charged": 750, "lines": [["p-1f868d805b47", null, 1, null]], "step": 13}] st=[14, 13] inf=[14, 13] dk=order,resour,sequen,world
+##### test_w04_nothing_found_is_reported_without_a_substitute tests/test_six_candidate_r16_mixed_live_acceptance.py
+ [t-0040fbe66b-X0] i=0 target_qua agent.py out=pass/pass A=null B=null st=[9, 7] inf=[9, 7] dk=resour,sequen,world
+ [t-20fcb00ff0-X0] i=0 target_qua agent.py out=pass/pass A=null B=null st=[9, 7] inf=[9, 7] dk=resour,sequen,world
+##### test_w04_unknown_price_unit_is_a_safe_stop tests/test_six_candidate_r16_mixed_live_acceptance.py
+ [X0] i=0 target_qua agent.py out=pass/pass A=null B=null st=[11, 10] inf=[17, 16] dk=resour,sequen,world
+##### test_whole_quote_cannot_hide_independent_new_property_condition tests/test_mixed_r2_remediation.py
+ [LED, but nothing too bright.-alternate.py] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [LED. Delivery this week is required.-alternate.py] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [LED. It has to arrive this week.-alternate.py] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+##### test_x0_equal_same_owner_aliases_are_asked_once tests/test_six_candidate_r16_mixed_acceptance.py
+ [2] i=0 target_qua agent.py out=pass/pass A=null B=null st=[9, 8] inf=[9, 8] dk=dialog,events,resour,sequen,termin
+##### test_x1_null_updates_cannot_account_for_an_unrepresented_new_requirement tests/test_mixed_r2_remediation.py
+ [] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+##### test_x1_post_approval_receipt_requires_fresh_scoped_consent tests/test_six_candidate_r17_mixed_acceptance.py
+ [2-plural] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[10, 11] inf=[10, 11] dk=events,resour,sequen,termin
+ [None-plural] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[10, 11] inf=[10, 11] dk=events,resour,sequen,termin
+##### test_x1_unlabelled_indifference_never_invents_consent_or_a_requirement tests/test_six_candidate_r16_mixed_acceptance.py
+ [None-Any bulb is fine by me.] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [None-Any of them will do for me, since I'm just here to tick the box.] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [None-I'll leave that open, because honestly any option suits me.] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [None-I'm open on that, so pick from whatever's on the shelf.] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [None-Ja, anything works on that front; I'm not casting a lead.] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [None-No opinion from me on that one, shame; I'm happy with whatever tu] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [None-Nothing in particular comes to mind, so surprise me.] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [answer-Any bulb is fine by me.] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [answer-Any of them will do for me, since I'm just here to tick the box] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [answer-I'll leave that open, because honestly any option suits me.] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [answer-I'm open on that, so pick from whatever's on the shelf.] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [answer-Ja, anything works on that front; I'm not casting a lead.] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [answer-No opinion from me on that one, shame; I'm happy with whatever ] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world
+ [answer-Nothing in particular comes to mind, so surprise me.] i=0 target_qua alternate.py out=pass/pass A=null B=null st=[7, 8] inf=[15, 16] dk=dialog,resour,sequen,world

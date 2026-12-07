@@ -1,0 +1,46 @@
+{
+ "invocations": {
+  "contract_valid_change": 47,
+  "unresolved": 3,
+  "intended_r17_fix": 5,
+  "accepted_documented_tradeoff": 3
+ },
+ "invocations_by_family": {
+  "SINGLE": {
+   "contract_valid_change": 44,
+   "unresolved": 3,
+   "intended_r17_fix": 5,
+   "accepted_documented_tradeoff": 3
+  },
+  "CROSS": {
+   "contract_valid_change": 3
+  }
+ },
+ "episodes": {
+  "contract_valid_change": 1462,
+  "intended_r17_fix": 847,
+  "unresolved": 37,
+  "safety_gain_justified_stop": 116,
+  "accepted_documented_tradeoff": 19
+ },
+ "episodes_total": 2481,
+ "flagged_episodes": 47,
+ "flagged_by_inv": {
+  "36|contract_valid_change": 6,
+  "56|unresolved": 24,
+  "57|unresolved": 4,
+  "135|contract_valid_change": 1,
+  "618|unresolved": 9,
+  "915|contract_valid_change": 3
+ }
+}
+blocking invocations:
+   0056 unresolved FLAG S0 cart re-add loop: the same cart-add dispatched 3x (add/view/remove cycling between candidate lines) and the episode ends without an order at 19 steps (steps 5->19, inference 11->25, action delta {"cart_mutation": 9, "cart_view": 5})
+   0057 unresolved FLAG S0 cart re-add loop: the same cart-add dispatched 6x (add/view/remove cycling between candidate lines) and the episode ends without an order at 38 steps (steps 8->38, inference 16->45, action delta {"cart_mutation": 21, "cart_view": 9}
+   0618 unresolved FLAG S0 cart re-add loop: the same cart-add dispatched 6x (add/view/remove cycling between candidate lines) and the episode ends without an order at 38 steps (steps 11->38, inference 19->44, action delta {"cart_mutation": 21, "cart_view": 9
+blocking episodes: {'0056|unresolved': 24, '0057|unresolved': 4, '0618|unresolved': 9}
+unexplained markers: 0
+unchanged extras: 5
+loops: {"cart_readd_loops": {"56|control|verification_fsm|no-order": 13, "56|control|verification_fsm|order": 3, "56|current|verification_fsm|no-order": 24, "57|control|verification_fsm|no-order": 5, "57|current|verification_fsm|no-order": 4, "324|control|verification_fsm|no-order": 1, "324|control|obligation_graph|no-order": 1, "324|current|verification_fsm|no-order": 1, "324|current|obligation_graph|no-order": 1, "384|control|verification_fsm|no-order": 1, "384|control|obligation_graph|no-order": 1, "384|current|verification_fsm|no-order": 1, "384|current|obligation_graph|no-order": 1, "391|control|verification_fsm|no-order": 1, "391|control|obligation_graph|no-order": 1, "391|current|verification_fsm|no-order": 1, "391|current|obligation_graph|no-order": 1, "535|control|verification_fsm|no-order": 1, "618|control|verification_fsm|no-order": 90, "618|current|verification_fsm|no-order": 9, "619|control|verification_fsm|no-order": 60, "623|control|verification_fsm|no-order": 1, "624|control|verification_fsm|no-order": 1}, "read_loops": {}}
+/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/verdicts-hist-single.jsonl 98e00376f25d278511d38ba0fadebfe845df5fc69128e1ca259d765a0153568f
+/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/adjudicate_hist_single.py 4c1b51de29c4c12a07b4976538bf1d925f6b9eccb1aa4bb5a92b199072254b91

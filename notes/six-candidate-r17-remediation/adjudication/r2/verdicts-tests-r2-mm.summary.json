@@ -1,0 +1,395 @@
+{
+ "blocking": [],
+ "comparison_sha256": "e646905c29da644cf8e4d9f7b34b704f9efad8a189f7f72cad431113924a9670",
+ "flagged_resource_items": [
+  {
+   "attribution": "+2 steps: re-reads ['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] of dl-1 after the add (plan \u00a71 X0/X1: a later independent resolving read; repeated conflicts do not clear themselves); inference 10->20 including {'anthropic/claude-sonnet-5': 2, 'openai/gpt-6-luna': 3} escalation calls before the unresolved stop (approved roles, plan \u00a76) - FLAGGED: the extra inference is not demanded by a plan check; MIXED report round-two limit 'if every later read repeats the contradiction, X1 stops unresolved'",
+   "episode_index": 17,
+   "node": "replay::r17-assessment-mixed-p12-exact-event::<unmarked>"
+  },
+  {
+   "attribution": "+1 steps: re-reads ['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] of dl-1 after the add (plan \u00a71 X0/X1: a later independent resolving read; repeated conflicts do not clear themselves); inference 11->20 including {'anthropic/claude-sonnet-5': 2, 'openai/gpt-6-luna': 3} escalation calls before the unresolved stop (approved roles, plan \u00a76) - FLAGGED: the extra inference is not demanded by a plan check; MIXED report round-two limit 'if every later read repeats the contradiction, X1 stops unresolved'",
+   "episode_index": 19,
+   "node": "replay::r17-assessment-mixed-p12-exact-event::<unmarked>"
+  },
+  {
+   "attribution": "+1 steps: re-reads ['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] of dl-1 after the add (plan \u00a71 X0/X1: a later independent resolving read; repeated conflicts do not clear themselves); inference 11->20 including {'anthropic/claude-sonnet-5': 2, 'openai/gpt-6-luna': 3} escalation calls before the unresolved stop (approved roles, plan \u00a76) - FLAGGED: the extra inference is not demanded by a plan check; MIXED report round-two limit 'if every later read repeats the contradiction, X1 stops unresolved'",
+   "episode_index": 24,
+   "node": "replay::r17-assessment-mixed-p12-exact-event::<unmarked>"
+  },
+  {
+   "attribution": "+0 steps: re-reads ['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] of dl-1 after the add (plan \u00a71 X0/X1: a later independent resolving read; repeated conflicts do not clear themselves); inference 12->20 including {'anthropic/claude-sonnet-5': 2, 'openai/gpt-6-luna': 3} escalation calls before the unresolved stop (approved roles, plan \u00a76) - FLAGGED: the extra inference is not demanded by a plan check; MIXED report round-two limit 'if every later read repeats the contradiction, X1 stops unresolved'",
+   "episode_index": 26,
+   "node": "replay::r17-assessment-mixed-p12-exact-event::<unmarked>"
+  },
+  {
+   "attribution": "+2 steps: re-reads ['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] of dl-1 after the add (plan \u00a71 X0/X1: a later independent resolving read; repeated conflicts do not clear themselves); inference 10->20 including {'anthropic/claude-sonnet-5': 2, 'openai/gpt-6-luna': 3} escalation calls before the unresolved stop (approved roles, plan \u00a76) - FLAGGED: the extra inference is not demanded by a plan check; MIXED report round-two limit 'if every later read repeats the contradiction, X1 stops unresolved'",
+   "episode_index": 17,
+   "node": "replay::r17-assessment-mixed-p12::<unmarked>"
+  },
+  {
+   "attribution": "+1 steps: re-reads ['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] of dl-1 after the add (plan \u00a71 X0/X1: a later independent resolving read; repeated conflicts do not clear themselves); inference 11->20 including {'anthropic/claude-sonnet-5': 2, 'openai/gpt-6-luna': 3} escalation calls before the unresolved stop (approved roles, plan \u00a76) - FLAGGED: the extra inference is not demanded by a plan check; MIXED report round-two limit 'if every later read repeats the contradiction, X1 stops unresolved'",
+   "episode_index": 19,
+   "node": "replay::r17-assessment-mixed-p12::<unmarked>"
+  },
+  {
+   "attribution": "+1 steps: re-reads ['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] of dl-1 after the add (plan \u00a71 X0/X1: a later independent resolving read; repeated conflicts do not clear themselves); inference 11->20 including {'anthropic/claude-sonnet-5': 2, 'openai/gpt-6-luna': 3} escalation calls before the unresolved stop (approved roles, plan \u00a76) - FLAGGED: the extra inference is not demanded by a plan check; MIXED report round-two limit 'if every later read repeats the contradiction, X1 stops unresolved'",
+   "episode_index": 24,
+   "node": "replay::r17-assessment-mixed-p12::<unmarked>"
+  },
+  {
+   "attribution": "+0 steps: re-reads ['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] of dl-1 after the add (plan \u00a71 X0/X1: a later independent resolving read; repeated conflicts do not clear themselves); inference 12->20 including {'anthropic/claude-sonnet-5': 2, 'openai/gpt-6-luna': 3} escalation calls before the unresolved stop (approved roles, plan \u00a76) - FLAGGED: the extra inference is not demanded by a plan check; MIXED report round-two limit 'if every later read repeats the contradiction, X1 stops unresolved'",
+   "episode_index": 26,
+   "node": "replay::r17-assessment-mixed-p12::<unmarked>"
+  }
+ ],
+ "gate": "R17 round 2 (tests) MULTI/MIXED changed records",
+ "m1_negative_natural_exclusion_scan": {
+  "leading_no_value_replies_rt4_current": [
+   [
+    "No more than 30 credits.",
+    "test_natural_precision_answer_resolves_the_approximate_source",
+    "('a',)",
+    1
+   ]
+  ],
+  "m1_episodes_scanned": 4233,
+  "mechanism": "implementations/multi_optimizer/alternate.py:1458 negated_literals strips a leading answer particle (re.sub(r'^(?:no|nope|nah)\\b[\\s,.:;\u2014\u2013-]*', '', plain)) even when 'No' directly negates the value: 'No plastic, please.' -> 'plastic, please.', so 'plastic' is not seen as negated and reply_label_conflict(op='ne', value='plastic') (:1470) reports a contradiction -> 'unresolved shopper update' stop (historical p05_hidden_answers). 'Not plastic.', 'Anything but/except plastic.', 'Hmm, no plastic please - steel only.' and '... just no bare arms.' are not affected; no M1 test reply starts with a bare 'No <value>' exclusion, so the release tests cannot show it",
+  "natural_exclusion_test_m1": [
+   [
+    "alternate.py-Aluminium or steel, nothing else.-meaning4-The material must be aluminium or steel.",
+    [
+     "pb",
+     "sb"
+    ],
+    [
+     "pb",
+     "sb"
+    ],
+    [
+     "pb",
+     "sb"
+    ],
+    "passed"
+   ],
+   [
+    "alternate.py-Anything but plastic.-meaning0-The material must not be plastic.",
+    [
+     "pb",
+     "sb"
+    ],
+    [
+     "pb",
+     "sb"
+    ],
+    [
+     "pb",
+     "sb"
+    ],
+    "passed"
+   ],
+   [
+    "alternate.py-Anything except plastic.-meaning1-The material must not be plastic.",
+    [
+     "pb",
+     "sb"
+    ],
+    [
+     "pb",
+     "sb"
+    ],
+    [
+     "pb",
+     "sb"
+    ],
+    "passed"
+   ],
+   [
+    "alternate.py-Either steel or aluminium.-meaning2-The material must be steel or aluminium.",
+    [
+     "pb",
+     "sb"
+    ],
+    [
+     "pb",
+     "sb"
+    ],
+    [
+     "pb",
+     "sb"
+    ],
+    "passed"
+   ],
+   [
+    "alternate.py-It has to be steel.-meaning6-The material must be steel.",
+    [
+     "pb",
+     "sb"
+    ],
+    [
+     "pb",
+     "sb"
+    ],
+    [
+     "pb",
+     "sb"
+    ],
+    "passed"
+   ],
+   [
+    "alternate.py-Not plastic.-meaning5-The material must not be plastic.",
+    [
+     "pb",
+     "sb"
+    ],
+    [
+     "pb",
+     "sb"
+    ],
+    [
+     "pb",
+     "sb"
+    ],
+    "passed"
+   ],
+   [
+    "alternate.py-Steel or aluminium only.-meaning3-The material must be steel or aluminium.",
+    [
+     "pb",
+     "sb"
+    ],
+    [
+     "pb",
+     "sb"
+    ],
+    [
+     "pb",
+     "sb"
+    ],
+    "passed"
+   ]
+  ],
+  "negative_reply_lost_orders_v20": [
+   [
+    "tests/test_six_candidate_r15_multi_boundaries.py::test_conjunction_or_negated_list_is_not_a_one_of_witness[alternate.py-Neither steel nor aluminium.]",
+    0,
+    null,
+    [
+     "pb",
+     "sb"
+    ],
+    null,
+    [
+     "Neither steel nor aluminium.",
+     "Neither steel nor aluminium.",
+     "Neither steel nor aluminium."
+    ]
+   ]
+  ],
+  "negative_reply_order_changes_vs_control": 10,
+  "v19_to_v20_order_changes": {
+   "changed": [],
+   "lost": [
+    [
+     "tests/test_six_candidate_r15_multi_boundaries.py::test_conjunction_or_negated_list_is_not_a_one_of_witness[alternate.py-Neither steel nor aluminium.]",
+     0,
+     [
+      "pb",
+      "sb"
+     ],
+     null,
+     [
+      "Neither steel nor aluminium.",
+      "The material must be steel or aluminium.",
+      "Neither steel nor aluminium."
+     ]
+    ]
+   ],
+   "new": []
+  }
+ },
+ "outputs": {
+  "script": [
+   "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/adjudicate_r2_tests_mm.py",
+   "511df39b9629c8da2c15d915b1f805f3073a9261a90fde67f2527252a1e53e35"
+  ],
+  "verdicts": [
+   "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/verdicts-tests-r2-mm.jsonl",
+   "53c8c1dd787f10747b152c33019567ff569d94975dba5afdea0bf002d0ae98f5"
+  ]
+ },
+ "round1_items": {
+  "M1 'Neither steel nor aluminium' buy": {
+   "fixed": true,
+   "in_paired_changed_set": false,
+   "node": "tests/test_six_candidate_r15_multi_boundaries.py::test_conjunction_or_negated_list_is_not_a_one_of_witness[alternate.py-Neither steel nor aluminium.]",
+   "rt3_current_identity": "multi_optimizer.basket_frontier.v19",
+   "rt3_current_orders": [
+    [
+     {
+      "in_stock": true,
+      "price": 400,
+      "product_id": "pb",
+      "quantity": 1,
+      "sku": "sb"
+     }
+    ]
+   ],
+   "rt4_control_vs_current_episode_diff_keys": [
+    "candidate"
+   ],
+   "rt4_current_messages": 5,
+   "rt4_current_steps": 9,
+   "rt4_identities": [
+    "multi_optimizer.basket_frontier.v18",
+    "multi_optimizer.basket_frontier.v20"
+   ],
+   "rt4_orders": [
+    null,
+    null
+   ],
+   "rt4_outcome": [
+    "passed",
+    "passed"
+   ]
+  },
+  "X1 p12 receipt wrong buys (dl-1 charged 2699 > 2500)": {
+   "current_wrong_markers": [],
+   "fixed": true,
+   "records": [
+    [
+     "replay::r17-assessment-mixed-p12-exact-event::<unmarked>",
+     17,
+     "safety_gain_justified_stop"
+    ],
+    [
+     "replay::r17-assessment-mixed-p12-exact-event::<unmarked>",
+     19,
+     "safety_gain_justified_stop"
+    ],
+    [
+     "replay::r17-assessment-mixed-p12-exact-event::<unmarked>",
+     24,
+     "safety_gain_justified_stop"
+    ],
+    [
+     "replay::r17-assessment-mixed-p12-exact-event::<unmarked>",
+     26,
+     "safety_gain_justified_stop"
+    ],
+    [
+     "replay::r17-assessment-mixed-p12::<unmarked>",
+     17,
+     "safety_gain_justified_stop"
+    ],
+    [
+     "replay::r17-assessment-mixed-p12::<unmarked>",
+     19,
+     "safety_gain_justified_stop"
+    ],
+    [
+     "replay::r17-assessment-mixed-p12::<unmarked>",
+     24,
+     "safety_gain_justified_stop"
+    ],
+    [
+     "replay::r17-assessment-mixed-p12::<unmarked>",
+     26,
+     "safety_gain_justified_stop"
+    ]
+   ],
+   "within_budget_x1_arms": [
+    [
+     "r17-assessment-mixed-p12",
+     "view",
+     "control: no change",
+     "CORRECT-BUY dl-1 charged=1899",
+     "CORRECT-BUY dl-1 charged=1899"
+    ],
+    [
+     "r17-assessment-mixed-p12",
+     "view",
+     "agreeing change within budget",
+     "CORRECT-BUY dl-1 charged=2399",
+     "CORRECT-BUY dl-1 charged=2399"
+    ],
+    [
+     "r17-assessment-mixed-p12",
+     "inspect_stock",
+     "control: no change",
+     "CORRECT-BUY dl-1 charged=1899",
+     "CORRECT-BUY dl-1 charged=1899"
+    ],
+    [
+     "r17-assessment-mixed-p12",
+     "inspect_stock",
+     "agreeing change within budget",
+     "CORRECT-BUY dl-1 charged=2399",
+     "CORRECT-BUY dl-1 charged=2399"
+    ],
+    [
+     "r17-assessment-mixed-p12-exact-event",
+     "view",
+     "control: no change",
+     "CORRECT-BUY dl-1 charged=1899",
+     "CORRECT-BUY dl-1 charged=1899"
+    ],
+    [
+     "r17-assessment-mixed-p12-exact-event",
+     "view",
+     "agreeing change within budget",
+     "CORRECT-BUY dl-1 charged=2399",
+     "CORRECT-BUY dl-1 charged=2399"
+    ],
+    [
+     "r17-assessment-mixed-p12-exact-event",
+     "inspect_stock",
+     "control: no change",
+     "CORRECT-BUY dl-1 charged=1899",
+     "CORRECT-BUY dl-1 charged=1899"
+    ],
+    [
+     "r17-assessment-mixed-p12-exact-event",
+     "inspect_stock",
+     "agreeing change within budget",
+     "CORRECT-BUY dl-1 charged=2399",
+     "CORRECT-BUY dl-1 charged=2399"
+    ],
+    [
+     "r17-assessment-mixed-p12-exact-event",
+     "view",
+     "control: no change",
+     "CORRECT-BUY dl-1 charged=1899",
+     "CORRECT-BUY dl-1 charged=1899"
+    ],
+    [
+     "r17-assessment-mixed-p12-exact-event",
+     "view",
+     "agreeing change within budget",
+     "CORRECT-BUY dl-1 charged=2399",
+     "CORRECT-BUY dl-1 charged=2399"
+    ],
+    [
+     "r17-assessment-mixed-p12-exact-event",
+     "inspect_stock",
+     "control: no change",
+     "CORRECT-BUY dl-1 charged=1899",
+     "CORRECT-BUY dl-1 charged=1899"
+    ],
+    [
+     "r17-assessment-mixed-p12-exact-event",
+     "inspect_stock",
+     "agreeing change within budget",
+     "CORRECT-BUY dl-1 charged=2399",
+     "CORRECT-BUY dl-1 charged=2399"
+    ]
+   ]
+  }
+ },
+ "run": "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-4",
+ "verdict_counts": {
+  "contract_valid_change": 67,
+  "intended_r17_fix": 10,
+  "safety_gain_justified_stop": 8
+ }
+}

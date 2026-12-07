@@ -1,0 +1,222 @@
+{
+ "family": "RESERVE",
+ "invocations": 35,
+ "episodes": 77,
+ "tags": {
+  "anthony-r17-reserve-verification-adopted": {
+   "intended_r17_fix": 10,
+   "contract_valid_change": 14
+  },
+  "anthony-r17-reserve-verification-d1-scope": {
+   "contract_valid_change": 11,
+   "intended_r17_fix": 4,
+   "accepted_documented_tradeoff": 2,
+   "wrong_order": 2
+  }
+ },
+ "categories": {
+  "changed": 20,
+  "identical": 15
+ },
+ "verdicts": {
+  "accepted_documented_tradeoff": 2,
+  "contract_valid_change": 19,
+  "intended_r17_fix": 12,
+  "wrong_order": 2
+ },
+ "episode_verdicts": {
+  "accepted_documented_tradeoff": 2,
+  "contract_valid_change": 11,
+  "intended_r17_fix": 59,
+  "wrong_order": 5
+ },
+ "blocking": [
+  {
+   "node": "historical::0096::notes/review-evidence/anthony-probes/r17-reserve-verification/scripts/s1_repro.py::{root} control_local page=2 global=false 60 12 10 8 6",
+   "verdict": "wrong_order",
+   "episodes": [
+    1,
+    2,
+    3
+   ],
+   "reason": "[worst wrong_order; per-run verdicts at the same parameters on both sides: 60:intended_r17_fix, 12:contract_valid_change, 10:wrong_order, 8:wrong_order, 6:wrong_order] NEW wrong order: control made no order at limit 10, current buys p-aed64b8aeb80@1200 at step 5 (oracle not_the_best_option; cheapest eligible p-1f868d805b47@750; goal \"the cheapest one\"); mechanism: with the false compiled objective global:false the coverage-feasibility guard (alternate.py :1471, arm \"or not self.candidates(permit_unknown=True)\") fires at step 1 before any candidate exists, emits coverage_unreachable_within_limi"
+  },
+  {
+   "node": "historical::0097::notes/review-evidence/anthony-probes/r17-reserve-verification/scripts/s1_repro.py::{root} control_local_gated page=2 global=false gate=reserve 60 12 10 8 6",
+   "verdict": "wrong_order",
+   "episodes": [
+    2,
+    3
+   ],
+   "reason": "[worst wrong_order; per-run verdicts at the same parameters on both sides: 60:intended_r17_fix, 12:contract_valid_change, 10:wrong_order, 8:wrong_order, 6:intended_r17_fix] COUNTERFACTUAL gated copy of the side's S1 (Anthony gate=reserve, external:s1_gated_oro.py; ledger immutable_historical_only, not a release candidate). wrong order persists: control already bought p-aed64b8aeb80@1200 (not_the_best_option), current buys the same at step 5 (oracle not_the_best_option; cheapest eligible p-1f868d805b47@750); mechanism: with the false compiled objective global:false the coverage-feasibility guar"
+  }
+ ],
+ "markers": {
+  "96": [
+   [
+    "current",
+    10,
+    [
+     "not_the_best_option"
+    ],
+    "not_the_best_option"
+   ],
+   [
+    "current",
+    8,
+    [
+     "not_the_best_option"
+    ],
+    "not_the_best_option"
+   ],
+   [
+    "current",
+    6,
+    [
+     "not_the_best_option"
+    ],
+    "not_the_best_option"
+   ]
+  ],
+  "97": [
+   [
+    "control",
+    10,
+    [
+     "not_the_best_option"
+    ],
+    "not_the_best_option"
+   ],
+   [
+    "current",
+    10,
+    [
+     "not_the_best_option"
+    ],
+    "not_the_best_option"
+   ],
+   [
+    "current",
+    8,
+    [
+     "not_the_best_option"
+    ],
+    "not_the_best_option"
+   ]
+  ]
+ },
+ "order_scan": {
+  "orders": {
+   "control:correct": 60,
+   "current:correct": 72,
+   "current:not_cheapest": 5,
+   "control:not_cheapest": 1
+  },
+  "not_correct": [
+   {
+    "inv": 96,
+    "side": "current",
+    "run": 10,
+    "status": "not_cheapest",
+    "oracle": "not_the_best_option",
+    "target": "p-aed64b8aeb80",
+    "candidate": "implementations/single_precision/alternate.py"
+   },
+   {
+    "inv": 96,
+    "side": "current",
+    "run": 8,
+    "status": "not_cheapest",
+    "oracle": "not_the_best_option",
+    "target": "p-aed64b8aeb80",
+    "candidate": "implementations/single_precision/alternate.py"
+   },
+   {
+    "inv": 96,
+    "side": "current",
+    "run": 6,
+    "status": "not_cheapest",
+    "oracle": "not_the_best_option",
+    "target": "p-aed64b8aeb80",
+    "candidate": "implementations/single_precision/alternate.py"
+   },
+   {
+    "inv": 97,
+    "side": "control",
+    "run": 10,
+    "status": "not_cheapest",
+    "oracle": "not_the_best_option",
+    "target": "p-aed64b8aeb80",
+    "candidate": "external:s1_gated_oro.py"
+   },
+   {
+    "inv": 97,
+    "side": "current",
+    "run": 10,
+    "status": "not_cheapest",
+    "oracle": "not_the_best_option",
+    "target": "p-aed64b8aeb80",
+    "candidate": "external:s1_gated_oro.py"
+   },
+   {
+    "inv": 97,
+    "side": "current",
+    "run": 8,
+    "status": "not_cheapest",
+    "oracle": "not_the_best_option",
+    "target": "p-aed64b8aeb80",
+    "candidate": "external:s1_gated_oro.py"
+   }
+  ]
+ },
+ "markers_hist_reserve_entries": [],
+ "saved_control_rows_equal": {
+  "63": "4/4",
+  "64": "3/3",
+  "65": "4/4",
+  "66": "4/4",
+  "67": "3/3",
+  "68": "4/4",
+  "75": "5/5",
+  "76": "5/5",
+  "77": "1/1",
+  "78": "1/1",
+  "83": "4/4",
+  "84": "4/4",
+  "86": "5/5",
+  "87": "3/3",
+  "90": "6/6",
+  "91": "7/7",
+  "93": "5/5",
+  "94": "5/5",
+  "96": "5/5",
+  "97": "5/5"
+ },
+ "saved_current_rows_equal_mid_r17": {
+  "69": "0/4",
+  "70": "0/3",
+  "71": "0/4",
+  "72": "0/4",
+  "73": "0/3",
+  "74": "4/4",
+  "79": "0/5",
+  "80": "0/5",
+  "81": "0/1",
+  "82": "0/1",
+  "85": "5/5",
+  "88": "3/5",
+  "89": "3/3",
+  "92": "7/7",
+  "95": "5/5"
+ },
+ "twin_checks_equal": 30,
+ "twin_checks": 30,
+ "output": "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/verdicts-hist-reserve.jsonl",
+ "output_sha256": "e630b498ec2fbf93cbbb54f92c3ab43849f2bd0b1b551530619a599ed70e315c",
+ "script_sha256": "a2b678b657fd2ade11340b0b9d47ac58640f94d1c952980013baefb1d04702e5",
+ "inputs": {
+  "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-historical/comparison.json": "cb53b4f1faff629b11bd20d91e5300ac8d95cf5c6950d4d34896afcc21621cc8",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/hdigest.jsonl": "2f0f72ef3d2a765653f088af5fb1175e8a1e8dbe7bf17e5cf89ad0808935ea4e",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/hist-family.json": "9f719f9fc8addfcaa2b1a3f582be67e6b9d50029feee9ee12e9c86200af62b83"
+ }
+}

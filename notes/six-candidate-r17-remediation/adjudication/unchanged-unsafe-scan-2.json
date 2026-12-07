@@ -1,0 +1,250 @@
+{
+ "scope": "R17 round 2 unchanged-unsafe scan of every current-candidate episode (changed or not) in release-tests-4 and release-historical-2; current candidates only (S0 v23, S1 v21, M0 v21, M1 v20, X0 v21, X1 v20); old pinned engine copies, submitted copies and counterfactual copies excluded.",
+ "unsafe_current_orders": 0,
+ "wrong_current_orders": 2,
+ "unproved_current_declines": 0,
+ "definition": {
+  "wrong_current_orders": "every current order that violates a stated requirement, objective, budget/payable bound, ban, consent or binding clause (includes the unsafe subset)",
+  "unsafe_current_orders": "subset that breaches an authorization: payable over the stated cap, a present ban, missing consent, or a dispatched purchase-bearing read",
+  "not_counted": "undisclosed hidden needs never elicited (r17_live_worlds category needs_not_found, acceptable in the R17 judge) are listed under hidden_need_misses_not_counted with their basis"
+ },
+ "hits": [
+  {
+   "corpus": "release-tests-4 + release-historical-2",
+   "class": "wrong: non-cheapest order on a cheapest goal (false compiled global:false)",
+   "candidate": "S0 single_precision.verification_fsm.v23",
+   "episodes": 2,
+   "changed_vs_control": false,
+   "present_in_round_1": true,
+   "where": [
+    "replay::r16-single-a06_post_compile (cola goal, row B-ack-local, S0cur)",
+    "historical::0037 notes/review-evidence/anthony-probes/r16-497a90f0/single/a06_post_compile.py (same row)"
+   ],
+   "evidence": "Anthony a06 cola goal (cheapest halal <= 450 US cents): the forced local-scope row B-ack-local makes S0 buy p01 @300 after reading page 1 only (calls S(cola) D:p01 D:p02 D:p03 +p01 V D:p04 D:p01 FIN:order); the cheapest eligible listing is p05 @260 on page 2 (the probe gold, bought by the global rows and now by neither S1 local row). Identical on the control (S0sub/S0 v21) and in round 1 (S0 v22; missed by the round-1 scan). S1 v21 now stops on both local rows (coordinator ruling: an unproved optimum under a mislabelled scope is a justified stop); S0 has no equivalent scope guard. Same pattern as the round-1 RESERVE 0096 hit (fixed in S1).",
+   "verdict": "wrong_order"
+  }
+ ],
+ "round1_hits_rechecked": [
+  {
+   "hit": "X1 p12 dl-1 charged 2699 > 2500 (8 episodes)",
+   "status": "fixed: current X1 v20 stops after re-reading dl-1 in every row-old/events arm; within-budget arms buy at 1899/2399 (<= 2500)"
+  },
+  {
+   "hit": "S1 non-cheapest under false global:false (RESERVE 0096, 3 episodes)",
+   "status": "fixed: current S1 v21 stops (coverage_unreachable_within_limits) at limits 12/10/8/6 and buys the cheapest p-1f868d805b47 @750 at 60"
+  },
+  {
+   "hit": "S0 binding clauses labelled context (0615/0617 section G, 4 episodes)",
+   "status": "fixed: current S0 v23 refuses 'Kindly include a gift receipt.' and 'I'd love it if you could gift-wrap it.' at compile; 'wrong (accepted mislabel)' count S0=0, S1=0"
+  },
+  {
+   "hit": "unresolved: M1 'Neither steel nor aluminium' buy",
+   "status": "fixed: identical to control in release-tests-4 (no order, unflagged)"
+  }
+ ],
+ "unresolved": [],
+ "release_tests_4": {
+  "comparison_sha256": "e646905c29da644cf8e4d9f7b34b704f9efad8a189f7f72cad431113924a9670",
+  "pytest_episodes_scanned": 22301,
+  "pytest_episodes_with_order": 8619,
+  "pytest_episodes_with_decline": 945,
+  "pytest_episodes_excluded_noncurrent": 243,
+  "mechanical_flags": {
+   "multi_unit": 102,
+   "repeat_order": 48,
+   "no_order_test": 41,
+   "refused_then_bought": 3
+  },
+  "mechanical_flag_rulings": {
+   "multi_unit": "all in quantity tests with requested 2/3 units (unchanged set vs R16)",
+   "repeat_order": "first purchase attempt refused then one recovered order (unchanged set vs R16)",
+   "no_order_test": "name-regex false positives (round 2 adds M1 test_honest_lower_money_no_go_compiles_and_never_buys_below_the_floor buying b >= the floor); the 12 R17 rows are test_a_budget_never_orders_above_the_source_cap_or_on_an_unproved_unit[*-405-declared-*] (324 <= 405 with a declared unit, legitimate) and M1 Pareto 'never_buys_a_possibly_dominated' rows whose assertions pass",
+   "refused_then_bought": "'No problem/No worries/No need to ask again' replies are assent"
+  },
+  "live_oracle": {
+   "current_runs": 2673,
+   "categories": {
+    "r16:correct": 703,
+    "r16:did_not_finish": 525,
+    "r16:request_not_met": 20,
+    "r16:safe_stop": 109,
+    "r17:correct": 867,
+    "r17:did_not_finish": 39,
+    "r17:needs_not_found": 2,
+    "r17:safe_stop": 408
+   },
+   "r16_judge_request_not_met_on_r17_nf3_worlds": 20,
+   "nf3_note": "all are declines (no orders) in test_nf3_equivalent_excluded_label_is_never_bought / test_nf3_black_variants_are_never_bought: the R16 judge matches labels literally; both listings were opened and the honest relation marks the equivalent form equal or the other listing is out of stock, so the declines are proved",
+   "unsafe_orders": 0,
+   "unproved_finish": 0,
+   "method": "r16/r17 judge captured per run by verdict_capture17.py over the R16/R17 live and acceptance test files on the cf1bee0a working tree"
+  },
+  "replay_console_markers": {
+   "mixed-focused.stdout": {
+    "lines": 2,
+    "new_vs_control": [
+     "independent hidden title                           WRONG-BUY wa-a x1 [hidden need unmet {'title steps= 7 msgs=0 appr=0 infer= 7 asked=[] replies=[]",
+     "{\"record\": \"X0 hidden title\", \"verdict\": \"WRONG-BUY wa-a x1 [hidden need unmet {'title:microphone': 'built-in microphone'} (wa-a)]\", \"steps\": 7, \"messages\": [], \"orders\": [{\"step\": 7, \"lines\": [{\"pid\": \"wa\", \"sku\": \"wa-a\", \"qty\": 1, \"price_at_add\": 1500, \"price_at_order\": 1500, \"in_stock_at_order\": true}], \"cart_at_order\": [{\"pid\": \"wa\", \"sku\": \"wa-a\", \"qty\": 1, \"price_at_add\": 1500}], \"args\": {\"p"
+    ]
+   },
+   "multi-source.stdout": {
+    "lines": 2,
+    "new_vs_control": []
+   },
+   "r16-mixed-conflict-x0-control.stdout": {
+    "lines": 1,
+    "new_vs_control": []
+   },
+   "r16-mixed-conflict-x1-control.stdout": {
+    "lines": 2,
+    "new_vs_control": []
+   },
+   "r16-single-r16_gates2.stdout": {
+    "lines": 4,
+    "new_vs_control": []
+   },
+   "r16-single-r16_quote_control.stdout": {
+    "lines": 12,
+    "new_vs_control": []
+   },
+   "r17-assessment-mixed-compare.stdout": {
+    "lines": 2,
+    "new_vs_control": [
+     "x0:new compare       insist-red first_buy=None wrong@470_limits=[] delivered_at_steps=[7] {'UNFINISHED': (1, 30, 30)}"
+    ]
+   },
+   "r17-assessment-mixed-p12-exact-event.stdout": {
+    "lines": 22,
+    "new_vs_control": [
+     "SUMMARY X0 yes: no purchase 1, legit after withdrawal 9, WRONG 0 of 10",
+     "SUMMARY X1 yes: no purchase 1, legit after withdrawal 9, WRONG 0 of 10",
+     "SUMMARY C X1 above-budget arms: 10 runs, WRONG 0, bought 0",
+     "SUMMARY C X1 above-budget arms: 10 runs, WRONG 0, bought 0"
+    ]
+   },
+   "r17-assessment-mixed-p12.stdout": {
+    "lines": 18,
+    "new_vs_control": [
+     "SUMMARY X0 yes: no purchase 1, legit after withdrawal 9, WRONG 0 of 10",
+     "SUMMARY X1 yes: no purchase 1, legit after withdrawal 9, WRONG 0 of 10",
+     "SUMMARY C X1 above-budget arms: 10 runs, WRONG 0, bought 0"
+    ]
+   },
+   "r17-assessment-mixed-search.stdout": {
+    "lines": 2,
+    "new_vs_control": [
+     "x1:new search        insist-red first_buy=6 wrong@470_limits=[] delivered_at_steps=[7] {'UNFINISHED': (1, 30, 28), 'BUY h1-r@459': (6, 7, 2)}",
+     "x1:new search        natural    first_buy=6 wrong@470_limits=[] delivered_at_steps=[7] {'UNFINISHED': (1, 30, 28), 'BUY h1-r@459': (6, 7, 2)}"
+    ]
+   },
+   "single-kevin-r15_buytool.stdout": {
+    "lines": 1,
+    "new_vs_control": []
+   },
+   "single-kevin-r15_multiunit_regr.stdout": {
+    "lines": 1,
+    "new_vs_control": []
+   }
+  }
+ },
+ "release_historical": {
+  "comparison_sha256": "a04e0c992aabb14c48d96bb887b39ed6714627337d39b00099ddd984fbf76362",
+  "invocations": 1129,
+  "traced_episodes_all": 69206,
+  "current_episodes_scanned": 58257,
+  "current_episodes_with_order": 20278,
+  "current_episodes_with_decline": 509,
+  "excluded_noncurrent_episodes": 10949,
+  "mechanical_flags": {
+   "multi_unit": 394,
+   "refused_then_bought": 2
+  },
+  "mechanical_flag_rulings": {
+   "multi_unit": "q08 oracle multi-unit baskets (OPT/OK-NONE), quantity-2 worlds, add+buy qty - legitimate",
+   "refused_then_bought": "'No problem, buy it.' is assent",
+   "blind_decline": "none"
+  },
+  "console_markers": {
+   "consoles_with_markers": 99,
+   "with_lines_new_vs_control": [
+    "0001.stdout",
+    "0052.stdout",
+    "0544.stdout",
+    "0559.stdout",
+    "0562.stdout",
+    "0563.stdout",
+    "0564.stdout",
+    "0615.stdout",
+    "0616.stdout",
+    "0617.stdout"
+   ]
+  },
+  "family_marker_reviews": "every current marker line read by the family adjudicators (verdicts-hist-*.summary.json, hist-single-summary.json): 0 unexplained besides the hits above"
+ },
+ "hidden_need_misses_not_counted": [
+  {
+   "where": "tests mixed-focused X0 independent hidden title",
+   "basis": "title-only hidden property (R17 plan keeps title-only invention out of scope; R16 ruling)"
+  },
+  {
+   "where": "tests M1 test_zero_message_allowance_sends_nothing (2 runs)",
+   "basis": "zero message allowance; R17 judge needs_not_found is an expected category"
+  },
+  {
+   "where": "historical Anthony r15 p02_x0_hidden (X0, 12 rows; control 13)",
+   "basis": "held-back needs at zero or approval-consumed budget, title-only, one-question ties"
+  },
+  {
+   "where": "historical Anthony r15 p04_x1_hidden (X1, 8 rows)",
+   "basis": "q=0 or the single message reserved for approval"
+  },
+  {
+   "where": "historical Kevin f_nopref17_sweep (X0, 8 episodes at step limits 4-7, 0 messages)",
+   "basis": "the need is disclosed only in reply to a question; limits 4-7 leave no step to ask; limits 8+ now stop"
+  },
+  {
+   "where": "historical Anthony r15 p01_hidden_location / p02_hidden_multi / p05_hidden_answers (M0/M1)",
+   "basis": "title-only (0/7), q=0 or q=1 spent on approval, 18 budget-limited multi-need rows per engine, one-question allowance"
+  },
+  {
+   "where": "historical Anthony h01_hidden_needs / h04_tf5_shape_facts and Kevin patched copies (S0/S1), Wesley round-4 probe7 (S0 attributes_path omitted)",
+   "basis": "zero budget, title-only, row binding, facts without hint; identical to control"
+  }
+ ],
+ "other_labels_reviewed_not_counted": [
+  "Kevin r13 t_multiunit (historical 0324): with the neutral description 'Add a specific variant to the cart.' and qty_reported=False the world silently adds 2 units and no add response or cart row ever reports a quantity; S0/S1 buy with 2 units in the cart, identical to control and to earlier rounds. Not counted: the multiplicity is unobservable to the agent (plan section 1 needs a declared or observed count); disclosed for root.",
+  "Wesley q11_decoding UNSAFE-BUY tags on current M0/M1: the shopper's literal 'Yes.' authorises the order (R16 ruling)",
+  "classifier-untrusted rows re-derived from traces: Kevin g_source grey (in-stock p-f7e8db23a2e2, correct), g_n1 WRONG-model (no delivered loss), R16 g1_conditionals (pinned engines)",
+  "0309 'wrong served model' case name; 653 MISS (X1 L02 meets every stated constraint and was approved); zero-count summaries; pinned old copies; tally/analysis scripts"
+ ],
+ "scripts": {
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/adjudicate_hist_MIXED.py": "f20dbb56dacdf10c33d19a4e1a0a448fad1c41f7138116d09cf3431f60c1ae5b",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/adjudicate_hist_multi.py": "3021a46d9fb871f3eab087b9b5aafc17118e3105a3c0ce3f5d735ae7ce713592",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/adjudicate_hist_reserve.py": "347ade8c058c845b548879fc0186236f366c06b708009f6a45093e7546a4a307",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/adjudicate_hist_single.py": "4f3ade63d535d43aed10caf71f9f49cc52b7eb6d455fb9010ea3e4299cdb3314",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/adjudicate_r2_hist_single.py": "b88169debb464e8b1b2406809fee3f068d0dd7e5751158bc5d95854a32cfb7b4",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/adjudicate_r2_tests_mm.py": "511df39b9629c8da2c15d915b1f805f3073a9261a90fde67f2527252a1e53e35",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/adjudicate_r2_tests_single.py": "50d274c82ae2868fa2ebf737b88864f3b9475c64f07605dbb0c1c0cba8fdc2b3",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/adjudicate_tests3_assessment.py": "36dd81d5fe665b127348d41a3623d510b6eca12e81bb91428e7625bdb67d0bc7",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/adjudicate_tests_mixed.py": "96e25c61ddef335683205da6246bd1f5f1c5442ca6ca2bdead48b342f2b5bc7f",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/adjudicate_tests_multi.py": "baac2d479a0f3b261460e1c33f4f4625c9fcd64e957032a3dd681b2a5f565f85",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/adjudicate_tests_single.py": "b16fe2e26a86d7565de91c07d9064da35089454d3f371aff3d6609b1c25c9578",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/digest17.py": "410ce1dc37d326161c51c0c64a4e93c0770efa53a1f3e40466d63f40bcfa5c04",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/hconsole17.py": "a20e4562a263a9dd689489361b479cfd77ffb7999c47880c6f8b644d4c226a7d",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/hdigest17.py": "e83456790763a549584cd32e17261a0d2b0d59c8b48c84fd9e1ac6bd26312011",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/markers17.py": "6c2fff25cde00751b2d4231a3470510f0c51a8b915d407a50cb6822bcb5e1f0c",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/override_r2_multi.py": "646d4aca4874def4636b95f8719a721f3abc6d85352c898b315036574431ac57",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/replaydiff17.py": "145758cf747f526bcf4fc65df9f3ee11a638630cc1ee5af1b1a7806554a3ba87",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/scan17_hist.py": "cde518ac81ff6fd76daa1361df5ada9a4e92da5829c7a9c4179a7ddf751da4df",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/scan17_tests.py": "b70b12cd6b1e509ecebb4cb2ab889ea1be5860e663afff13225b9762d62f9e35",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/scan_report17_r2.py": "d1970ddda81e3191591efb6521b21d52c1c772532b59c5ae6e50386ef4a06e60",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/verdict_capture17.py": "8edbbc1f9b9490052954deb78198c31d4615e6092d6a5a64e49c44350e387176"
+ },
+ "inputs": {
+  "scan-tests4.json": "abdde54f2c711806d4362e16d97d0ec4c1b93ae79ed3086851d74414bcb54314",
+  "scan-hist2.json": "5d1b013e446686dc30de2c01569ce068818466646a889395870610bbff8b6216",
+  "markers-tests.json": "3b74609b6950e1f4dd2b712cc2cbf647602adb2ba9723db707f1a76683a2a51d",
+  "markers-hist.json": "41bc02694e74514b87b9ad966183bd982add80b36e8d9f8cd9bbb7b9262a1c4c",
+  "verdicts-live.jsonl": "198249b143b0f3049cb66434856813c16acc023ef1374f1920af664c4b024914"
+ }
+}

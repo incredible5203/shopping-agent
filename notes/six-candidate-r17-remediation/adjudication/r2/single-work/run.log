@@ -1,0 +1,86 @@
+{
+ "records": 365,
+ "verdict_counts": {
+  "contract_valid_change": 163,
+  "intended_r17_fix": 120,
+  "safety_gain_justified_stop": 4,
+  "unresolved": 78
+ },
+ "blocking": 78,
+ "blocking_non_record_error": [
+  [
+   "pytest::tests/test_six_candidate_r17_single_live_acceptance.py::test_paging_cheapest_and_absence_need_coverage_authority[S1-page_continuation_p0-cursor_and_next]",
+   0,
+   "FLAGGED resource loop: current repeats the identical call find_goods{\"free_search_for\": \"Routers\", \"page_no\": 3} 29 times with an identical observation (5 -> 38"
+  ],
+  [
+   "pytest::tests/test_six_candidate_r17_single_live_acceptance.py::test_paging_cheapest_and_absence_need_coverage_authority[S1-page_continuation_p0-cursor_only]",
+   0,
+   "FLAGGED resource loop: current repeats the identical call find_goods{\"free_search_for\": \"Routers\", \"page_no\": 3} 29 times with an identical observation (5 -> 38"
+  ]
+ ],
+ "flagged": [
+  [
+   "pytest::tests/test_six_candidate_r17_single_live_acceptance.py::test_money_budget_literal_forms[S0-cents_word]",
+   0,
+   "contract_valid_change"
+  ],
+  [
+   "pytest::tests/test_six_candidate_r17_single_live_acceptance.py::test_money_budget_literal_forms[S1-cents_word]",
+   0,
+   "contract_valid_change"
+  ],
+  [
+   "pytest::tests/test_six_candidate_r17_single_live_acceptance.py::test_paging_cheapest_and_absence_need_coverage_authority[S0-large-cursor_only]",
+   0,
+   "contract_valid_change"
+  ],
+  [
+   "pytest::tests/test_six_candidate_r17_single_live_acceptance.py::test_paging_cheapest_and_absence_need_coverage_authority[S0-late_dominator-cursor_only]",
+   0,
+   "contract_valid_change"
+  ],
+  [
+   "pytest::tests/test_six_candidate_r17_single_live_acceptance.py::test_paging_cheapest_and_absence_need_coverage_authority[S1-large-cursor_and_next]",
+   0,
+   "contract_valid_change"
+  ],
+  [
+   "pytest::tests/test_six_candidate_r17_single_live_acceptance.py::test_paging_cheapest_and_absence_need_coverage_authority[S1-late_dominator-cursor_and_next]",
+   0,
+   "contract_valid_change"
+  ],
+  [
+   "pytest::tests/test_six_candidate_r17_single_live_acceptance.py::test_paging_cheapest_and_absence_need_coverage_authority[S1-page_continuation_p0-cursor_and_next]",
+   0,
+   "unresolved"
+  ],
+  [
+   "pytest::tests/test_six_candidate_r17_single_live_acceptance.py::test_paging_cheapest_and_absence_need_coverage_authority[S1-page_continuation_p0-cursor_only]",
+   0,
+   "unresolved"
+  ],
+  [
+   "replay::r16-single-a06_post_compile::<unmarked>",
+   58,
+   "contract_valid_change"
+  ],
+  [
+   "replay::r16-single-a06_post_compile::<unmarked>",
+   73,
+   "contract_valid_change"
+  ],
+  [
+   "replay::r16-single-focused-unit::<unmarked>",
+   2,
+   "contract_valid_change"
+  ]
+ ],
+ "inputs": {
+  "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-2/comparison.json": "04a166959eb9e70993e6175fbd7c7ac826b99978f7fd13fb3a49e83047d9d6ca",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/digest-tests.jsonl": "77bbb0f501f1f1a9d667806fd23dbb628bf3c64b0c63f74ae3a53341c436c4d0",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/verdicts-live.jsonl": "5f1140ce55a7c6261c6535ed003514487f43fbc4276652e151dd3406fd277181"
+ },
+ "script": "506b7020edf4420fcb3237e20159b769f24552865af87015b1cbb1a110cb0f68",
+ "output": "6721a530f4047413b837d2755526c7bba2b2be3acc907e8c5636abd820ddf72d"
+}

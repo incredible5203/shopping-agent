@@ -1,0 +1,81 @@
+{
+ "records": 63,
+ "verdict_counts": {
+  "contract_valid_change": 40,
+  "intended_r17_fix": 11,
+  "safety_gain_justified_stop": 12
+ },
+ "by_group": {
+  "assessment": {
+   "contract_valid_change": 22,
+   "safety_gain_justified_stop": 10,
+   "intended_r17_fix": 6
+  },
+  "pytest": {
+   "intended_r17_fix": 4,
+   "contract_valid_change": 16
+  },
+  "a06_episodes": {
+   "safety_gain_justified_stop": 2
+  },
+  "consoles": {
+   "intended_r17_fix": 1,
+   "contract_valid_change": 2
+  }
+ },
+ "blocking": [],
+ "flagged": [
+  [
+   "pytest::tests/test_six_candidate_r17_single_live_acceptance.py::test_paging_cheapest_and_absence_need_coverage_authority[S1-page_continuation_p0-cursor_and_next]",
+   0
+  ],
+  [
+   "pytest::tests/test_six_candidate_r17_single_live_acceptance.py::test_paging_cheapest_and_absence_need_coverage_authority[S1-page_continuation_p0-cursor_only]",
+   0
+  ],
+  [
+   "pytest::tests/test_six_candidate_r17_single_s1_round2.py::test_empty_or_repeated_continuation_pages_are_not_requested_again[normal-cursor_and_next]",
+   0
+  ],
+  [
+   "pytest::tests/test_six_candidate_r17_single_s1_round2.py::test_empty_or_repeated_continuation_pages_are_not_requested_again[normal-cursor_only]",
+   0
+  ],
+  [
+   "replay::r17-assessment-single::<unmarked>",
+   57
+  ],
+  [
+   "replay::r17-assessment-single::<unmarked>",
+   58
+  ],
+  [
+   "replay::r17-assessment-single::<unmarked>",
+   59
+  ],
+  [
+   "replay::r17-assessment-single::<unmarked>",
+   60
+  ]
+ ],
+ "assessment_case_verdicts_differing_from_round_1": [],
+ "inputs": {
+  "notes/six-candidate-r17-remediation/paired/release-tests-4/comparison.json": "e646905c29da644cf8e4d9f7b34b704f9efad8a189f7f72cad431113924a9670",
+  "notes/six-candidate-r17-remediation/paired/release-tests-4/manifest.json": "ffada3a9ffc845e8749bc823fdb969f0c527bd5c4b3330af5f58ec549a16770d",
+  "notes/six-candidate-r17-remediation/adjudication/release-tests-3.json": "3ef5343fbf21a48d13299ee02eaf6a68dcfda0b0dd683c25b70f65df9126fddd",
+  "notes/six-candidate-r17-remediation/paired/replays/r17_single_assessment_replay.py": "ddcb84e8323cb0e86f09537fcdb5251dee47b7f5cdec2c176ae95a6138813cb4",
+  "notes/six-candidate-r17-assessment/single/results.json": "c6770223cb95ffe68ecdc7d16d267dea35b0c2a2ba59a4002b8316d08bc19dec",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/verdicts-live.jsonl": "198249b143b0f3049cb66434856813c16acc023ef1374f1920af664c4b024914",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/digest-tests.jsonl": "adc44412b7f746af01c1fcb98ef30cf93763d770dbb0a4a578286d9abb2dd166",
+  "/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r2/todo-tests-single.json": "19fc1e69cea0463b7c2d5df2c36b18dfe82e736df40063a71b00579267ef8991",
+  "notes/six-candidate-r17-update-plan.md": "a538a33a242eb48e5ee117d29161000599db27b3484b8db6808e1f9e2a412b2a",
+  "notes/six-candidate-r17-remediation/single/report.md": "de68544fea8ab87658fcd5995a29cc4b8391a96cdcb93e5e078766184a1869e2",
+  "notes/six-candidate-r17-remediation.md": "507ba7a441cf3e7d1193ee53685d7855fd0537b00ed971bad2feb3ac25b280a2",
+  "tests/test_six_candidate_r17_single_acceptance.py": "ecb1c573c2d8eb45cf7f5cf446d81b34afb5579d768673b4dfe4e3ad3d006a71",
+  "tests/test_six_candidate_r17_single_s1_round2.py": "db0dd414a520e2b50f48695ad4aa07eadcb49263ca6fa04891ccba421c49e396",
+  "tests/test_six_candidate_r17_single_live_acceptance.py": "1f57b8af9da09420994c2f0342c4b718a8bd7956b8f22e98dc2d3028db7e4394",
+  "implementations/single_precision/alternate.py": "c188340e3ead3235cf45da2d8eb57e3ed75885a38a2c4a558470a9da1b431130"
+ },
+ "script": "50d274c82ae2868fa2ebf737b88864f3b9475c64f07605dbb0c1c0cba8fdc2b3",
+ "output": "7e364b783a58882ca61177a099e954580f8894b1f3f4d26c61b952f2681df721"
+}
