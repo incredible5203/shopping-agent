@@ -1,12 +1,14 @@
 # Claims-informed follow-on plan for the six ORO candidates
 
-Status: proposed for the user's finalization. Anthony begins this work after the
-current R17 delivery is built and its acceptance evidence is sealed. Use the
-final R17 source commit and its six generated SHA-256 values as the controls. At
-planning time the last verified delivery is `e8bb2e5b` and R17 work is visible in
-the test and replay workspace. R17's actual final sizes, fixes and outcome
-deltas are inputs to this plan. Use a fresh implementation identity for each
-changed accepted artifact under the existing family names.
+Status: proposed follow-on work, deferred to the post-submission stage at the
+user's instruction. Anthony completes the current R17 build and acceptance for
+the approaching submission cutoff. Kevin, Wesley and Anthony review that
+delivery. If no material issue remains, the user submits one reviewed R17 file
+for qualifying. The Claims-informed implementation starts after this first
+R17 submission is accepted and its version UUID is recorded. Keep the final
+R17 source commit and six generated SHA-256 values as the controls. Use the
+actual R17 sizes, fixes and outcome deltas to scope the follow-on work. Use a
+fresh implementation identity for each changed accepted artifact.
 [Current R17 plan](six-candidate-r17-update-plan.md) · [Operator workflow](submission-review-workflow.md)
 
 The objective is to complete more supported shopping tasks with the existing
@@ -220,9 +222,52 @@ The official current caps of $2 and $5 are per run. Simulated spend is an estima
 there is no assumed equal episode allocation or platform-wide ledger.
 [ORO inference budget](https://oroagents.com/docs/miners/inference-providers)
 
-## Build, review and one qualifying submission
+## Current R17 submission
 
-1. **Start from Anthony's accepted R17 bytes.** Freeze all six, their native
+1. **Finish and review the current build.** Anthony seals the completed R17
+   sources, generated files and acceptance evidence. Kevin, Wesley and Anthony
+   review those exact bytes. Resolve any material issue before selecting a
+   candidate. The submission decision uses the R17 artifacts available for the
+   current cutoff. The Claims-informed changes are scheduled beyond that upload.
+2. **Select and submit just one for qualifying.** Compare one eligible reviewed
+   representative per family on a frozen common cohort with a consistent scorer
+   and native checks. Order the evidence by lack of known critical defects,
+   correct qualifying-shaped outcomes across ordinary and changed interfaces,
+   then reliable starting/finishing, resource margin and diagnostic clarity.
+   Use SINGLE as the provisional first family, primary S0 under the existing
+   deployment mapping if evidence is close. An independently reviewed alternate
+   or another family is preferred if it clearly wins those checks. R16/R17
+   offline counts and the prior 0-score spend are context for that decision.
+   Preserve the user's `ridge` mapping, SINGLE/hot1, MULTI/hot2, MIXED/hot3,
+   unless the user changes it. The user submits the chosen exact reviewed R17
+   file. Record file hash, bytes, commit, hotkey, returned UUID, suite/race
+   references, reported cutoff and next allowed submission. Verify the current
+   official threshold and cooldown at that time.
+3. **Wait for qualifying evidence before the other two.** Track the exact UUID
+   until required included qualifying runs have completed. Save the aggregate,
+   task/action outcomes, reported costs and any exhaustion or environment issue.
+   If the score meets the applicable official qualifying threshold and no
+   material procedure, safety or resource regression appears, the user submits
+   the chosen file from each remaining family using the reviewed R17 build.
+   Keep each on its own hotkey. Upload acceptance and `ELIGIBLE` alone do not
+   establish a passing score. Pinning, when used, is a separate operator selection.
+4. **Hold the other two if the pilot fails or remains inconclusive.** Diagnose
+   the blocker from released results for the exact submitted version. Separate
+   admission, infrastructure/credentials, compile or observation, unproved
+   price/coverage, missed procedure, resource exhaustion and wrong selection.
+   Review material repairs and rebuild before another user submission. Preserve
+   official cooldowns. A similarity rejection calls for a provenance and
+   reachable behavior review of the architecture.
+
+## Post-submission Claims-informed build and review
+
+The recorded first R17 submission opens the follow-on work. Anthony can start
+from the sealed R17 control while the first qualifying result is pending. Keep
+the remaining R17 candidates bound to their reviewed bytes. When released
+feedback arrives, compare it with the proposed work and incorporate relevant
+findings before freezing the follow-on artifacts.
+
+1. **Start from Anthony's accepted R17 bytes.** Bind all six, their native
    behaviors, manifests, tests and provenance. Run identical-data controls for
    each proposed addition and retain R17 fixes. Prioritize A and the finishing
    parts of C, then B or extra dialogue work only where matched evidence supports
@@ -247,41 +292,6 @@ there is no assumed equal episode allocation or platform-wide ledger.
    independent findings and explicit adjudications. A material correctness,
    resource, originality or build issue blocks the affected release. Repairs
    require new build evidence and review of the affected bytes. The user decides
-   whether the frozen set can go forward.
-4. **Select and submit just one for qualifying.** Compare one eligible reviewed
-   representative per family on a frozen common cohort with a consistent scorer
-   and native checks. Order the evidence by lack of known critical defects,
-   correct qualifying-shaped outcomes across ordinary and changed interfaces,
-   then reliable starting/finishing, resource margin and diagnostic clarity.
-   Use SINGLE as the provisional first family, primary S0 under the existing
-   deployment mapping if evidence is close. An independently reviewed alternate
-   or another family is preferred if it clearly wins those checks. R16/R17
-   offline counts and the prior 0-score spend are context, not a prediction.
-   Preserve the user's `ridge` mapping, SINGLE/hot1, MULTI/hot2, MIXED/hot3,
-   unless the user changes it. The user submits the chosen exact reviewed file.
-   Record file hash, bytes, commit, hotkey, returned UUID, suite/race references,
-   reported cutoff and next allowed submission. Verify current official threshold
-   and cooldown at that time.
-5. **Wait for qualifying evidence before the other two.** Track the exact UUID
-   until required included qualifying runs have completed. Save the aggregate,
-   task/action outcomes, reported costs and any exhaustion or environment issue.
-   Use the applicable official qualifying threshold and effective availability.
-   An accepted upload or an `ELIGIBLE` state by itself does not establish a passing
-   score. If qualifying succeeds and no material procedure, safety or resource
-   regression appears, the user submits the chosen reviewed file from each
-   remaining family. Keep each family on its own hotkey. A first pass validates
-   that artifact and provides shared-pipeline evidence. The other files still
-   have their own results. Pinning, when used, is a separate operator selection.
-6. **If the pilot fails or remains inconclusive, hold the other two.** Determine
-   whether the blocker is admission, infrastructure/credentials, compile or
-   observation, unproved price/coverage, missed procedure, resource exhaustion or
-   wrong selection. Use the released outputs and version binding. Keep different
-   suites/rosters and failure denominators visible. Review any material repair
-   and rebuild before another user submission. Preserve official cooldowns and
-   scope. A similarity rejection calls for a provenance and reachable behavior
-   review of the architecture, not cosmetic resubmission.
+   whether and when to submit a follow-on artifact in its own release.
 
-This plan prepares the next work after R17. Anthony owns the future implementation
-and build, the three reviewers assess the frozen bytes, and the user makes the
-live submission decisions. No live operations are included in this planning task.
 [Lifecycle and threshold](https://oroagents.com/docs/miners/evaluation-lifecycle) · [Submission and cooldown](https://oroagents.com/docs/miners/submitting) · [Monitoring](https://oroagents.com/docs/miners/monitoring)
