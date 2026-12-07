@@ -1,0 +1,554 @@
+{
+  "recorded_utc": "2026-12-07T09:31:18.616715+00:00",
+  "review_start_head": "88730efc4b672c171ffd5d28547b93dbaef8ca19",
+  "delivery_commit": "e8bb2e5b0a662dfebd9f57896c2884c322383461",
+  "source_commit": "4519e72f1e828ad25611236f70bf51d948204091",
+  "primary_build_commit": "c82d4506e9f944b97e3ae05fdee377c4570602e6",
+  "six_build_commit": "2ad793459ae57c5711f9c7c19b8a388ca41c9006",
+  "review_commits": {
+    "Kevin R17": "13da7b1672c8364055f54893be5de44ce98d9ab2",
+    "Anthony R17": "8fc1ff94743192c2989e8fd8c952ec786b3e99e0",
+    "Wesley R15": "88730efc4b672c171ffd5d28547b93dbaef8ca19"
+  },
+  "submitted_local_witness": "452089163f19fa14ab5908fdff54bccdbc550e28",
+  "candidates": [
+    {
+      "slot": "S0",
+      "implementation_id": "single_precision.verification_fsm.v21",
+      "artifact": "miners/01_single_precision/agent.py",
+      "source": "implementations/single_precision/agent.py",
+      "bytes": 443226,
+      "sha256": "f41e554d60d61d3c6658b394bb72c6c7a98ae98a4a9f02d3a3931423186a5f2d"
+    },
+    {
+      "slot": "S1",
+      "implementation_id": "single_precision.obligation_graph.v19",
+      "artifact": "miners/01_single_precision/agent_v1.py",
+      "source": "implementations/single_precision/alternate.py",
+      "bytes": 362651,
+      "sha256": "a172342331a834ce3e87db6da99b773eca005fafc81d35897f662cc1d8583d49"
+    },
+    {
+      "slot": "M0",
+      "implementation_id": "multi_optimizer.constraint_table.v20",
+      "artifact": "miners/02_multi_optimizer/agent.py",
+      "source": "implementations/multi_optimizer/agent.py",
+      "bytes": 443669,
+      "sha256": "404aa9e2485e0b27d5c3b6910788d06d1c9402568518f48846fd9c7401264688"
+    },
+    {
+      "slot": "M1",
+      "implementation_id": "multi_optimizer.basket_frontier.v18",
+      "artifact": "miners/02_multi_optimizer/agent_v1.py",
+      "source": "implementations/multi_optimizer/alternate.py",
+      "bytes": 362522,
+      "sha256": "8bfb7402aaecf48510a91081bb6f9d852aa4b6ec717c034ce6bc9070ae360dba"
+    },
+    {
+      "slot": "X0",
+      "implementation_id": "mixed_adaptive.orchestrator.v20",
+      "artifact": "miners/03_mixed_adaptive/agent.py",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "bytes": 604719,
+      "sha256": "aea6ead76886fec4167f0d60c9d3a782954d2b71f10a3b649375bb9074d41384"
+    },
+    {
+      "slot": "X1",
+      "implementation_id": "mixed_adaptive.transaction_workflow.v18",
+      "artifact": "miners/03_mixed_adaptive/agent_v1.py",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "bytes": 313133,
+      "sha256": "8083a622d8c1cce0cb53335679d01cbc154c6f92976f107a0f02e963d1f3d80d"
+    }
+  ],
+  "bound_inputs": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 54186,
+      "sha256": "6c31226e6c9741b8bd8005190dcec6d95c826cf54e46b21eafd8e614395bd689",
+      "git_blob": "8d0e060a66296b12ede6f67ac607591c6fb08724"
+    },
+    {
+      "path": "miners/six-candidates.json",
+      "bytes": 20701,
+      "sha256": "dc16222f1b2a98cf33e01fbbe9f8f5e126c560cee1576c95badfe11be06988fd",
+      "git_blob": "ae677ddfc0ea299e7accbcdfe82b2c9486297d0e"
+    },
+    {
+      "path": "notes/submission-review-workflow.md",
+      "bytes": 5401,
+      "sha256": "e457b5c90f78fd88e2ec9f79539fa4b372a3b70c970bf8047423c2ebe20fe3da",
+      "git_blob": "22f223beee98ce2f22235e120b40ecf1a9454325"
+    },
+    {
+      "path": "notes/six-candidate-r16-remediation.md",
+      "bytes": 22152,
+      "sha256": "93662e0618c17bdd4a64419df9055c77fb9aea3695a21890711ff220ff1ed067",
+      "git_blob": "74aa2441ed5c3224586fbf280c7ba48b0fe8ac59"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r14-feedback-reply.md",
+      "bytes": 2748,
+      "sha256": "58c113eb43e178fe25eed0586213df5ea8553692183f21df7b5b1a671e43bf71",
+      "git_blob": "136cd712a6df6be8147a9a6611b05c5e3d916561"
+    },
+    {
+      "path": "notes/submissions/primary-v19-4520891/zero-score-analysis/summary.json",
+      "bytes": 5431,
+      "sha256": "871cb0fcd402cf6c43bba86f11fbd24e4c65e6c0deec7668e3e1e452c98fe356",
+      "git_blob": "652f7b1d274f996abc87de4182e3b6a3e9494772"
+    },
+    {
+      "path": "tests/r16_live_worlds.py",
+      "bytes": 87902,
+      "sha256": "d84962352226fde6bfb671971735cfc59746de659496a6b539270fa8c1eae023",
+      "git_blob": "ea57d069b820d5a78927ae6e3b2b9eb64f4a57a9"
+    },
+    {
+      "path": "notes/six-candidate-r16-remediation/paired/release-historical-2/comparison.json",
+      "bytes": 19288497,
+      "sha256": "f072297d6789a0811dea471bb77847c2df49eacb1df1769ff5a2a44580f7f1e4",
+      "git_blob": "1ce03e48ffc7b25a498a479786744c409f3912ea"
+    },
+    {
+      "path": "miners/01_single_precision/REVIEW_Kevin_six_candidates_r17.md",
+      "bytes": 12368,
+      "sha256": "dd669a2c403b648bb3b7a30b88dcbcc366c5011ef92951879531b7a4874790b6",
+      "git_blob": "3a01ae43f97a305f43ef194adbfa020163ddcbb6"
+    },
+    {
+      "path": "miners/01_single_precision/REVIEW_Anthony_six_candidates_r17.md",
+      "bytes": 22873,
+      "sha256": "1dac53fe2c21b4825b19685d2f52c3887c3984210b39d624f99b2773acc19d7d",
+      "git_blob": "63cad36c6f75a761fe45e476c6a3e8fa18fccb39"
+    },
+    {
+      "path": "miners/01_single_precision/REVIEW_Wesley_six_candidates_r15.md",
+      "bytes": 12996,
+      "sha256": "e02bcc7b1bab074068c21d34e430844af80f167e9dd29114a058dffe3b13e2fe",
+      "git_blob": "c27c77a1c3735d6887a483e4182b198705dd4c86"
+    },
+    {
+      "path": "miners/01_single_precision/agent.py",
+      "bytes": 443226,
+      "sha256": "f41e554d60d61d3c6658b394bb72c6c7a98ae98a4a9f02d3a3931423186a5f2d",
+      "git_blob": "280604a74cf247c21de259403ed7cb27444a5244"
+    },
+    {
+      "path": "implementations/single_precision/agent.py",
+      "bytes": 443226,
+      "sha256": "f41e554d60d61d3c6658b394bb72c6c7a98ae98a4a9f02d3a3931423186a5f2d",
+      "git_blob": "280604a74cf247c21de259403ed7cb27444a5244"
+    },
+    {
+      "path": "miners/01_single_precision/agent_v1.py",
+      "bytes": 362651,
+      "sha256": "a172342331a834ce3e87db6da99b773eca005fafc81d35897f662cc1d8583d49",
+      "git_blob": "fae0e97160d48af4bf59e3408128540785ab7bea"
+    },
+    {
+      "path": "implementations/single_precision/alternate.py",
+      "bytes": 362651,
+      "sha256": "a172342331a834ce3e87db6da99b773eca005fafc81d35897f662cc1d8583d49",
+      "git_blob": "fae0e97160d48af4bf59e3408128540785ab7bea"
+    },
+    {
+      "path": "miners/02_multi_optimizer/REVIEW_Kevin_six_candidates_r17.md",
+      "bytes": 9640,
+      "sha256": "84d35ddb6a82ddb2baed900fecdfb1c8ba82302ed001a21519c02f0611744348",
+      "git_blob": "cb1e44591c595faba636b7df7d020b40cb541c0c"
+    },
+    {
+      "path": "miners/02_multi_optimizer/REVIEW_Anthony_six_candidates_r17.md",
+      "bytes": 24159,
+      "sha256": "b2a93d8ae4284de7560d4993c7280a8778f66827e98447e584273f2cc66e8494",
+      "git_blob": "0de0f343676450e21fd878498801a793ab225945"
+    },
+    {
+      "path": "miners/02_multi_optimizer/REVIEW_Wesley_six_candidates_r15.md",
+      "bytes": 13367,
+      "sha256": "595981830b86b475d0500ce1435e80f5a81904bedb53f9584eb4bf4ba1be2c91",
+      "git_blob": "07ab8e25e3a7ea4803abf6f3c51ce8612c200b92"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent.py",
+      "bytes": 443669,
+      "sha256": "404aa9e2485e0b27d5c3b6910788d06d1c9402568518f48846fd9c7401264688",
+      "git_blob": "ca3054ab1b1572cf38e59b875ba135d840208278"
+    },
+    {
+      "path": "implementations/multi_optimizer/agent.py",
+      "bytes": 443669,
+      "sha256": "404aa9e2485e0b27d5c3b6910788d06d1c9402568518f48846fd9c7401264688",
+      "git_blob": "ca3054ab1b1572cf38e59b875ba135d840208278"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent_v1.py",
+      "bytes": 362522,
+      "sha256": "8bfb7402aaecf48510a91081bb6f9d852aa4b6ec717c034ce6bc9070ae360dba",
+      "git_blob": "7275d8bba526fa828968f4e886a0f9e9ba63c703"
+    },
+    {
+      "path": "implementations/multi_optimizer/alternate.py",
+      "bytes": 362522,
+      "sha256": "8bfb7402aaecf48510a91081bb6f9d852aa4b6ec717c034ce6bc9070ae360dba",
+      "git_blob": "7275d8bba526fa828968f4e886a0f9e9ba63c703"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/REVIEW_Kevin_six_candidates_r17.md",
+      "bytes": 11011,
+      "sha256": "087af24cba42dbf2a3253ace357d7e2e5f64493f0bfabe9039fd67374a165f63",
+      "git_blob": "9522d9b84687c5b3c3907782761b735f616baade"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/REVIEW_Anthony_six_candidates_r17.md",
+      "bytes": 24043,
+      "sha256": "aee8059715ea412113c659c85ec3613d553160ac9a3d539d899f2e7834120a24",
+      "git_blob": "7c68b18a7a36ebeea5fa33e57783a8d890e843a1"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/REVIEW_Wesley_six_candidates_r15.md",
+      "bytes": 12226,
+      "sha256": "5b760195b9772ec5508c166eea84ec86a2ecb9580aaa9bcabc5ae02e847cbf1f",
+      "git_blob": "6ed41944c6939be5606fcbfda5b04c023bfb0a80"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "bytes": 604719,
+      "sha256": "aea6ead76886fec4167f0d60c9d3a782954d2b71f10a3b649375bb9074d41384",
+      "git_blob": "31b670ee95880b0757b33f9e7c6562de0c73126d"
+    },
+    {
+      "path": "implementations/mixed_adaptive/agent.py",
+      "bytes": 604719,
+      "sha256": "aea6ead76886fec4167f0d60c9d3a782954d2b71f10a3b649375bb9074d41384",
+      "git_blob": "31b670ee95880b0757b33f9e7c6562de0c73126d"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent_v1.py",
+      "bytes": 313133,
+      "sha256": "8083a622d8c1cce0cb53335679d01cbc154c6f92976f107a0f02e963d1f3d80d",
+      "git_blob": "bc470ecc7678dce901726265358c279d7b47e54f"
+    },
+    {
+      "path": "implementations/mixed_adaptive/alternate.py",
+      "bytes": 313133,
+      "sha256": "8083a622d8c1cce0cb53335679d01cbc154c6f92976f107a0f02e963d1f3d80d",
+      "git_blob": "bc470ecc7678dce901726265358c279d7b47e54f"
+    }
+  ],
+  "focused_outputs": [
+    {
+      "path": "notes/six-candidate-r17-assessment/single/replay.py",
+      "bytes": 7037,
+      "sha256": "b65d1a21f29b3dd134ee9c3276f7cf73fc6e9989d1f94600f8b9e55b091944f6"
+    },
+    {
+      "path": "notes/six-candidate-r17-assessment/single/results.json",
+      "bytes": 45288,
+      "sha256": "c6770223cb95ffe68ecdc7d16d267dea35b0c2a2ba59a4002b8316d08bc19dec"
+    },
+    {
+      "path": "notes/six-candidate-r17-assessment/multi/g_indiff2.out",
+      "bytes": 48208,
+      "sha256": "5d6525bc1d3c0ef76bcf816d3dc048fb7a5123414bcd2134f6c6f1575f661f51"
+    },
+    {
+      "path": "notes/six-candidate-r17-assessment/multi/g_obj_sel_eff.out",
+      "bytes": 27607,
+      "sha256": "3ff1002369d39abd372e4e8a5ca1f96848bacef536cd27a9ba1af7bd25e5ddcc"
+    },
+    {
+      "path": "notes/six-candidate-r17-assessment/multi/g_untargeted.out",
+      "bytes": 4277,
+      "sha256": "a80aef865e5ec65bfab10f11f8affb0e3b6a08fbaa09e9334f4d3d45d521d749"
+    },
+    {
+      "path": "notes/six-candidate-r17-assessment/multi/g_vocab_live.out",
+      "bytes": 7497,
+      "sha256": "b4e9f6c78ee1ed0b1cd1db6b0e541c89967e1a9356355a6e352033f4744fcead"
+    },
+    {
+      "path": "notes/six-candidate-r17-assessment/multi/g_pages.out",
+      "bytes": 7284,
+      "sha256": "a48192e82c389cc82961f061e5ab339adf797530ad600a6b1abeac8b3006a165"
+    },
+    {
+      "path": "notes/six-candidate-r17-assessment/mixed/replay-wrapper.py",
+      "bytes": 2849,
+      "sha256": "0de7e35393aeecba24831b86c10e64592e265d7472c21c2866586d41986003c1"
+    },
+    {
+      "path": "notes/six-candidate-r17-assessment/mixed/manifest.json",
+      "bytes": 5669,
+      "sha256": "c7b1e929ac67286a103079f1f53a3e6936ebee73b569eb9d9b2e2774c138b655"
+    },
+    {
+      "path": "notes/six-candidate-r17-assessment/mixed/p12.e8bb2e5b.out",
+      "bytes": 17929,
+      "sha256": "c2843a1a0c48bbd508a3eba1c9eda93c05fa92662e701a50251f5faea091565e"
+    },
+    {
+      "path": "notes/six-candidate-r17-assessment/mixed/p12-exact-event.e8bb2e5b.out",
+      "bytes": 26973,
+      "sha256": "8de0ec0f3e2cc87da63da5e569e86f6662e09312509d861205ec9abd0160b2b1"
+    },
+    {
+      "path": "notes/six-candidate-r17-assessment/mixed/compare.e8bb2e5b.out",
+      "bytes": 269,
+      "sha256": "81c4c93592badb7c78895f954f41ef8cf85e5a5311ed3f3d625a6c0b66d2eebd"
+    },
+    {
+      "path": "notes/six-candidate-r17-assessment/mixed/compare.497a90f0.out",
+      "bytes": 269,
+      "sha256": "81c4c93592badb7c78895f954f41ef8cf85e5a5311ed3f3d625a6c0b66d2eebd"
+    },
+    {
+      "path": "notes/six-candidate-r17-assessment/mixed/search.e8bb2e5b.out",
+      "bytes": 356,
+      "sha256": "9beb7ba23672d71d2abbccb8a1504451b34cca4fd1a402437ce2ee0372905b8f"
+    },
+    {
+      "path": "notes/six-candidate-r17-assessment/mixed/search.497a90f0.out",
+      "bytes": 356,
+      "sha256": "9beb7ba23672d71d2abbccb8a1504451b34cca4fd1a402437ce2ee0372905b8f"
+    },
+    {
+      "path": "notes/six-candidate-r17-assessment/mixed/indifference.e8bb2e5b.out",
+      "bytes": 4319,
+      "sha256": "a14a093b2eed39fab1b2f0235bb1cc77117241ea182a9b513eae272066efd239"
+    },
+    {
+      "path": "notes/six-candidate-r17-assessment/mixed/indifference.497a90f0.out",
+      "bytes": 4127,
+      "sha256": "7ea2773e087811414758e13cf4fd411275a41c02ceb563452233c6d82fd78116"
+    },
+    {
+      "path": "notes/six-candidate-r17-assessment/mixed/approval.e8bb2e5b.out",
+      "bytes": 2500,
+      "sha256": "649ca846bf3480cf72748c53c4d8642e00284566b7f3dd6d26c5da449506443e"
+    },
+    {
+      "path": "notes/six-candidate-r17-assessment/mixed/approval.497a90f0.out",
+      "bytes": 2526,
+      "sha256": "bab37059a6c54140c9d8a9c93f91cfdf304ed6315ed90e011fa5d75582a9588b"
+    },
+    {
+      "path": "notes/six-candidate-r17-assessment/mixed/x0-followup.e8bb2e5b.out",
+      "bytes": 1972,
+      "sha256": "87f0e324bae313377c2d46332c87382d0daa9e706f1fe00219dc233316622d66"
+    },
+    {
+      "path": "notes/six-candidate-r17-assessment/mixed/x0-followup.497a90f0.out",
+      "bytes": 1957,
+      "sha256": "94c6315c2564ef5fe2265ae8dd697a33238452a0cb2e4da63a06f012b8206311"
+    },
+    {
+      "path": "notes/six-candidate-r17-assessment/mixed/x1-followup.e8bb2e5b.out",
+      "bytes": 2245,
+      "sha256": "a963e5ada4e7796c592d37966544dddd6eccea2e252d84c5b85a3feaf726adb7"
+    },
+    {
+      "path": "notes/six-candidate-r17-assessment/mixed/x1-followup.497a90f0.out",
+      "bytes": 2509,
+      "sha256": "4e8e77e4d5f2e47ba0769c27fc6af42bb648de3e5e1ddf79e93be4d14d388535"
+    }
+  ],
+  "historical_coverage": {
+    "attempted_invocations": 947,
+    "untraced": 162,
+    "missing_arguments_or_context": 49,
+    "kevin_mixed_missing_cases": [
+      {
+        "index": 343,
+        "script": "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p0_events_search.py",
+        "arguments": [],
+        "current_episodes": 0,
+        "control_episodes": 0,
+        "classified_outcome": "historical_arguments_or_context_required",
+        "error_type": "IndexError"
+      },
+      {
+        "index": 350,
+        "script": "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_another.py",
+        "arguments": [],
+        "current_episodes": 0,
+        "control_episodes": 0,
+        "classified_outcome": "historical_arguments_or_context_required",
+        "error_type": "IndexError"
+      },
+      {
+        "index": 351,
+        "script": "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_appr.py",
+        "arguments": [],
+        "current_episodes": 0,
+        "control_episodes": 0,
+        "classified_outcome": "historical_arguments_or_context_required",
+        "error_type": "IndexError"
+      },
+      {
+        "index": 352,
+        "script": "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_bool.py",
+        "arguments": [],
+        "current_episodes": 0,
+        "control_episodes": 0,
+        "classified_outcome": "historical_arguments_or_context_required",
+        "error_type": "IndexError"
+      },
+      {
+        "index": 353,
+        "script": "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_conflict.py",
+        "arguments": [],
+        "current_episodes": 0,
+        "control_episodes": 0,
+        "classified_outcome": "historical_arguments_or_context_required",
+        "error_type": "IndexError"
+      },
+      {
+        "index": 354,
+        "script": "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_money.py",
+        "arguments": [],
+        "current_episodes": 0,
+        "control_episodes": 0,
+        "classified_outcome": "historical_arguments_or_context_required",
+        "error_type": "IndexError"
+      },
+      {
+        "index": 355,
+        "script": "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_refuse.py",
+        "arguments": [],
+        "current_episodes": 0,
+        "control_episodes": 0,
+        "classified_outcome": "historical_arguments_or_context_required",
+        "error_type": "IndexError"
+      },
+      {
+        "index": 356,
+        "script": "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_trig.py",
+        "arguments": [],
+        "current_episodes": 0,
+        "control_episodes": 0,
+        "classified_outcome": "historical_arguments_or_context_required",
+        "error_type": "IndexError"
+      },
+      {
+        "index": 357,
+        "script": "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_trig2.py",
+        "arguments": [],
+        "current_episodes": 0,
+        "control_episodes": 0,
+        "classified_outcome": "historical_arguments_or_context_required",
+        "error_type": "IndexError"
+      },
+      {
+        "index": 358,
+        "script": "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/s0_sweeps.py",
+        "arguments": [],
+        "current_episodes": 0,
+        "control_episodes": 0,
+        "classified_outcome": "historical_arguments_or_context_required",
+        "error_type": "IndexError"
+      },
+      {
+        "index": 359,
+        "script": "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py",
+        "arguments": [],
+        "current_episodes": 0,
+        "control_episodes": 0,
+        "classified_outcome": "historical_arguments_or_context_required",
+        "error_type": "IndexError"
+      },
+      {
+        "index": 457,
+        "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/live/matrix.py",
+        "arguments": [],
+        "current_episodes": 0,
+        "control_episodes": 0,
+        "classified_outcome": "blocked_archive_or_external_effect",
+        "error_type": "PermissionError"
+      },
+      {
+        "index": 458,
+        "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/live/nopref0.py",
+        "arguments": [],
+        "current_episodes": 0,
+        "control_episodes": 0,
+        "classified_outcome": "historical_arguments_or_context_required",
+        "error_type": "IndexError"
+      },
+      {
+        "index": 460,
+        "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/live/one.py",
+        "arguments": [],
+        "current_episodes": 0,
+        "control_episodes": 0,
+        "classified_outcome": "historical_arguments_or_context_required",
+        "error_type": "IndexError"
+      },
+      {
+        "index": 461,
+        "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/live/try0.py",
+        "arguments": [],
+        "current_episodes": 0,
+        "control_episodes": 0,
+        "classified_outcome": "historical_arguments_or_context_required",
+        "error_type": "IndexError"
+      },
+      {
+        "index": 462,
+        "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/live/try0v.py",
+        "arguments": [],
+        "current_episodes": 0,
+        "control_episodes": 0,
+        "classified_outcome": "historical_arguments_or_context_required",
+        "error_type": "IndexError"
+      },
+      {
+        "index": 463,
+        "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/live/try1.py",
+        "arguments": [],
+        "current_episodes": 0,
+        "control_episodes": 0,
+        "classified_outcome": "historical_arguments_or_context_required",
+        "error_type": "IndexError"
+      },
+      {
+        "index": 464,
+        "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/liveness/cmp.py",
+        "arguments": [],
+        "current_episodes": 0,
+        "control_episodes": 0,
+        "classified_outcome": "blocked_archive_or_external_effect",
+        "error_type": "PermissionError"
+      }
+    ],
+    "kevin_mixed_other_process_completed_no_trace": 6
+  },
+  "checks": {
+    "prepare_six_miners_check": "pass",
+    "review_history_check": "pass",
+    "full_test_suite_rerun": false,
+    "live_or_paid_validation": false,
+    "implementation_changes": false
+  },
+  "validation": {
+    "all_bound_input_hashes_match": true,
+    "all_candidate_source_and_artifact_pairs_match": true,
+    "all_focused_output_hashes_match": true,
+    "markdown_links_checked": 25,
+    "single_fresh_replay_matches_all_76_records": true,
+    "mixed_14_offline_stdout_records_match_manifest": true,
+    "public_reference_clean": "cded183d1f67b74677a2e5600734a5b1064f9e90",
+    "all_prior_tracked_files_unchanged": true,
+    "documents": [
+      {
+        "path": "notes/six-candidate-r17-assessment.md",
+        "sha256": "b10512f1bbdf34982aa7000d84e62000bd2e2e9c5b6e5ba0640179a491f99f4a"
+      },
+      {
+        "path": "notes/six-candidate-r17-update-plan.md",
+        "sha256": "a538a33a242eb48e5ee117d29161000599db27b3484b8db6808e1f9e2a412b2a"
+      }
+    ]
+  }
+}

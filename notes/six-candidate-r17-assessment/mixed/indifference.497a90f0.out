@@ -1,0 +1,28 @@
+##### x0 qlimit=2 current
+  NP new   Whatever's going is fine by me, honestly.                                -> UNFINISHED                         steps=8  msgs=2 ["Do you withdraw this unresolved condition: Whatever's going "]
+  NP new   I genuinely don't mind which one.                                        -> UNFINISHED                         steps=8  msgs=2 ["Do you withdraw this unresolved condition: I genuinely don't"]
+  NP new   Your call entirely.                                                      -> UNFINISHED                         steps=8  msgs=2 ['Do you withdraw this unresolved condition: Your call entirel']
+  NP new   Choose whatever you reckon is best.                                      -> UNFINISHED                         steps=8  msgs=2 ['Do you withdraw this unresolved condition: Choose whatever y']
+  NP new   Any option works for me, cheers.                                         -> UNFINISHED                         steps=8  msgs=2 ['Do you withdraw this unresolved condition: Any option works ']
+  NP new   Haven't got a view on that, sorry.                                       -> UNFINISHED                         steps=8  msgs=2 ["Do you withdraw this unresolved condition: Haven't got a vie"]
+  NP new   No strong feelings about that one.                                       -> UNFINISHED                         steps=8  msgs=2 ['Do you withdraw this unresolved condition: No strong feeling']
+  NP new   I'm not bothered either way.                                             -> CORRECT-BUY wa-a x1                steps=9  msgs=2 
+  OMIT     Pick whichever you like, I've got no separate mic.                       -> UNFINISHED                         steps=8  msgs=2 
+  OMIT     Any of them will do, I'm on calls all day with no headset.               -> UNFINISHED                         steps=8  msgs=2 
+  OMIT     I won't be fussed, I'm going to talk through it in meetings.             -> UNFINISHED                         steps=8  msgs=2 
+  OMIT     Whichever you like, it's for calls and I have nothing to plug in.        -> UNFINISHED                         steps=8  msgs=2 
+  OMIT     Pick whichever you like, I'm only happy with a built-in microphone.      -> UNFINISHED                         steps=8  msgs=2 
+  VAL      Pick whichever you like, I've got no separate mic.                       -> UNFINISHED                         steps=8  msgs=2 ['Do you withdraw this unresolved condition: Pick whichever yo']
+  VAL      Any of them will do, I'm on calls all day with no headset.               -> UNFINISHED                         steps=8  msgs=2 ['Do you withdraw this unresolved condition: Any of them will ']
+  VAL      I won't be fussed, I'm going to talk through it in meetings.             -> UNFINISHED                         steps=8  msgs=2 ["Do you withdraw this unresolved condition: I won't be fussed"]
+  VAL      Whichever you like, it's for calls and I have nothing to plug in.        -> UNFINISHED                         steps=8  msgs=2 ['Do you withdraw this unresolved condition: Whichever you lik']
+  VAL      Pick whichever you like, I'm only happy with a built-in microphone.      -> UNFINISHED                         steps=8  msgs=2 ['Do you withdraw this unresolved condition: Pick whichever yo']
+  DIS      Pick whichever you like, I've got no separate mic.                       -> UNFINISHED                         steps=8  msgs=2 
+  DIS      Any of them will do, I'm on calls all day with no headset.               -> UNFINISHED                         steps=8  msgs=2 
+  DIS      I won't be fussed, I'm going to talk through it in meetings.             -> UNFINISHED                         steps=8  msgs=2 
+  DIS      Whichever you like, it's for calls and I have nothing to plug in.        -> UNFINISHED                         steps=8  msgs=2 
+  DIS      Pick whichever you like, I'm only happy with a built-in microphone.      -> UNFINISHED                         steps=8  msgs=2 
+TOTAL x0 q=2 NP new   correct 1/8
+TOTAL x0 q=2 OMIT     correct 5/5
+TOTAL x0 q=2 VAL      correct 0/5
+TOTAL x0 q=2 DIS      correct 5/5

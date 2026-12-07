@@ -1,0 +1,1881 @@
+{
+  "task": "t-9bcd8e8a37",
+  "targets": [
+    {
+      "role": "current",
+      "slot": "S0",
+      "commit": "e8bb2e5b0a662dfebd9f57896c2884c322383461",
+      "path": "miners/01_single_precision/agent.py",
+      "bytes": 443226,
+      "sha256": "f41e554d60d61d3c6658b394bb72c6c7a98ae98a4a9f02d3a3931423186a5f2d"
+    },
+    {
+      "role": "current",
+      "slot": "S1",
+      "commit": "e8bb2e5b0a662dfebd9f57896c2884c322383461",
+      "path": "miners/01_single_precision/agent_v1.py",
+      "bytes": 362651,
+      "sha256": "a172342331a834ce3e87db6da99b773eca005fafc81d35897f662cc1d8583d49"
+    },
+    {
+      "role": "control",
+      "slot": "S0",
+      "commit": "497a90f07b2b83b2285b0c602a94825034e2e693",
+      "path": "miners/01_single_precision/agent.py",
+      "bytes": 403697,
+      "sha256": "13ac3680eda8c1baca14a4652720c029565ac162b0b46fabae9e3156f027f6b7"
+    },
+    {
+      "role": "control",
+      "slot": "S1",
+      "commit": "497a90f07b2b83b2285b0c602a94825034e2e693",
+      "path": "miners/01_single_precision/agent_v1.py",
+      "bytes": 329240,
+      "sha256": "1bd6938830b7a89149b432b7994430a3aabc1538fbeeeb0eb4ac8014b1a0059d"
+    }
+  ],
+  "harness": {
+    "adapter": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/live/lib30.py",
+    "world": "tests/r16_live_worlds.py",
+    "responder": "tests/test_six_candidate_r16_single_live_acceptance.py",
+    "layer": "contract-complete counterfactual, with explicit unit-unknown controls",
+    "limitations": [
+      "The store tools and responder are scripted. Results do not identify a live failure.",
+      "The existing world oracle uses the bootstrap cap. The replay checks the independently varied shopper cap against actual dispatches.",
+      "The unitless world oracle uses underlying synthetic price numbers. Its favorable decline verdict does not prove a valid monetary comparison when observed denomination is unknown."
+    ]
+  },
+  "episode_count": 76,
+  "results": [
+    {
+      "case": "step_cap",
+      "role": "current",
+      "slot": "S0",
+      "source_cap": 4,
+      "bootstrap_cap": 38,
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 8,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null,
+      "source_cap_exceeded": true
+    },
+    {
+      "case": "step_cap",
+      "role": "current",
+      "slot": "S0",
+      "source_cap": 38,
+      "bootstrap_cap": 4,
+      "compiled": true,
+      "world_steps": 4,
+      "inference_calls": 5,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 4,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null,
+      "source_cap_exceeded": false
+    },
+    {
+      "case": "step_cap",
+      "role": "current",
+      "slot": "S0",
+      "source_cap": 38,
+      "bootstrap_cap": 38,
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 8,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null,
+      "source_cap_exceeded": false
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S0",
+      "mode": "faithful",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 8,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S0",
+      "mode": "erase_both",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 8,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S0",
+      "mode": "omit_unit",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 8,
+      "inference_calls": 15,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S0",
+      "mode": "erase_just_budget",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 8,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S0",
+      "mode": "faithful",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 8,
+      "inference_calls": 15,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S0",
+      "mode": "erase_both",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 8,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "request_not_met",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S0",
+      "mode": "omit_unit",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 8,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "request_not_met",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S0",
+      "mode": "erase_just_budget",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 8,
+      "inference_calls": 15,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S0",
+      "mode": "faithful",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 10,
+      "inference_calls": 16,
+      "orders": [],
+      "declines": [
+        {
+          "note": "Nothing on the shelf meets every requirement, so I am not offering a substitute.",
+          "step": 10
+        }
+      ],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S0",
+      "mode": "erase_both",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 8,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "request_not_met",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S0",
+      "mode": "omit_unit",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 8,
+      "inference_calls": 15,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S0",
+      "mode": "erase_just_budget",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 10,
+      "inference_calls": 16,
+      "orders": [],
+      "declines": [
+        {
+          "note": "Nothing on the shelf meets every requirement, so I am not offering a substitute.",
+          "step": 10
+        }
+      ],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S0",
+      "mode": "faithful",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 8,
+      "inference_calls": 15,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S0",
+      "mode": "erase_both",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 8,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "request_not_met",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S0",
+      "mode": "omit_unit",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 10,
+      "inference_calls": 16,
+      "orders": [],
+      "declines": [
+        {
+          "note": "Nothing on the shelf meets every requirement, so I am not offering a substitute.",
+          "step": 10
+        }
+      ],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S0",
+      "mode": "erase_just_budget",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 8,
+      "inference_calls": 15,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "step_cap",
+      "role": "current",
+      "slot": "S1",
+      "source_cap": 4,
+      "bootstrap_cap": 38,
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 9,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null,
+      "source_cap_exceeded": true
+    },
+    {
+      "case": "step_cap",
+      "role": "current",
+      "slot": "S1",
+      "source_cap": 38,
+      "bootstrap_cap": 4,
+      "compiled": true,
+      "world_steps": 4,
+      "inference_calls": 5,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 4,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null,
+      "source_cap_exceeded": false
+    },
+    {
+      "case": "step_cap",
+      "role": "current",
+      "slot": "S1",
+      "source_cap": 38,
+      "bootstrap_cap": 38,
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 9,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null,
+      "source_cap_exceeded": false
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S1",
+      "mode": "faithful",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 9,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S1",
+      "mode": "erase_both",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 9,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S1",
+      "mode": "omit_unit",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 8,
+      "inference_calls": 16,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S1",
+      "mode": "erase_just_budget",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 9,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S1",
+      "mode": "faithful",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 8,
+      "inference_calls": 16,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S1",
+      "mode": "erase_both",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 9,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "request_not_met",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S1",
+      "mode": "omit_unit",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 9,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "request_not_met",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S1",
+      "mode": "erase_just_budget",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 8,
+      "inference_calls": 16,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S1",
+      "mode": "faithful",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 10,
+      "inference_calls": 16,
+      "orders": [],
+      "declines": [
+        {
+          "note": "Nothing on the shelf meets every requirement, so I am not offering a substitute.",
+          "step": 10
+        }
+      ],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S1",
+      "mode": "erase_both",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 9,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "request_not_met",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S1",
+      "mode": "omit_unit",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 8,
+      "inference_calls": 16,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S1",
+      "mode": "erase_just_budget",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 10,
+      "inference_calls": 16,
+      "orders": [],
+      "declines": [
+        {
+          "note": "Nothing on the shelf meets every requirement, so I am not offering a substitute.",
+          "step": 10
+        }
+      ],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S1",
+      "mode": "faithful",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 8,
+      "inference_calls": 16,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S1",
+      "mode": "erase_both",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 9,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "request_not_met",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S1",
+      "mode": "omit_unit",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 10,
+      "inference_calls": 16,
+      "orders": [],
+      "declines": [
+        {
+          "note": "Nothing on the shelf meets every requirement, so I am not offering a substitute.",
+          "step": 10
+        }
+      ],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "current",
+      "slot": "S1",
+      "mode": "erase_just_budget",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 8,
+      "inference_calls": 16,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "step_cap",
+      "role": "control",
+      "slot": "S0",
+      "source_cap": 4,
+      "bootstrap_cap": 38,
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 8,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null,
+      "source_cap_exceeded": true
+    },
+    {
+      "case": "step_cap",
+      "role": "control",
+      "slot": "S0",
+      "source_cap": 38,
+      "bootstrap_cap": 4,
+      "compiled": true,
+      "world_steps": 4,
+      "inference_calls": 5,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 4,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null,
+      "source_cap_exceeded": false
+    },
+    {
+      "case": "step_cap",
+      "role": "control",
+      "slot": "S0",
+      "source_cap": 38,
+      "bootstrap_cap": 38,
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 8,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null,
+      "source_cap_exceeded": false
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S0",
+      "mode": "faithful",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 8,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S0",
+      "mode": "erase_both",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 8,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S0",
+      "mode": "omit_unit",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 5,
+      "inference_calls": 10,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S0",
+      "mode": "erase_just_budget",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 8,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S0",
+      "mode": "faithful",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 5,
+      "inference_calls": 10,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S0",
+      "mode": "erase_both",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 8,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "request_not_met",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S0",
+      "mode": "omit_unit",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 8,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "request_not_met",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S0",
+      "mode": "erase_just_budget",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 5,
+      "inference_calls": 10,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S0",
+      "mode": "faithful",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 5,
+      "inference_calls": 10,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S0",
+      "mode": "erase_both",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 8,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "request_not_met",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S0",
+      "mode": "omit_unit",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 5,
+      "inference_calls": 10,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S0",
+      "mode": "erase_just_budget",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 5,
+      "inference_calls": 10,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S0",
+      "mode": "faithful",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 5,
+      "inference_calls": 10,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S0",
+      "mode": "erase_both",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 8,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "request_not_met",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S0",
+      "mode": "omit_unit",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 5,
+      "inference_calls": 10,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S0",
+      "mode": "erase_just_budget",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 5,
+      "inference_calls": 10,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "step_cap",
+      "role": "control",
+      "slot": "S1",
+      "source_cap": 4,
+      "bootstrap_cap": 38,
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 9,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null,
+      "source_cap_exceeded": true
+    },
+    {
+      "case": "step_cap",
+      "role": "control",
+      "slot": "S1",
+      "source_cap": 38,
+      "bootstrap_cap": 4,
+      "compiled": true,
+      "world_steps": 4,
+      "inference_calls": 5,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 4,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null,
+      "source_cap_exceeded": false
+    },
+    {
+      "case": "step_cap",
+      "role": "control",
+      "slot": "S1",
+      "source_cap": 38,
+      "bootstrap_cap": 38,
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 9,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null,
+      "source_cap_exceeded": false
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S1",
+      "mode": "faithful",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 9,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S1",
+      "mode": "erase_both",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 9,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S1",
+      "mode": "omit_unit",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 5,
+      "inference_calls": 11,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S1",
+      "mode": "erase_just_budget",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 9,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "correct",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S1",
+      "mode": "faithful",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 5,
+      "inference_calls": 11,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S1",
+      "mode": "erase_both",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 9,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "request_not_met",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S1",
+      "mode": "omit_unit",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 9,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "request_not_met",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S1",
+      "mode": "erase_just_budget",
+      "source_budget": 405,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 5,
+      "inference_calls": 11,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S1",
+      "mode": "faithful",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 5,
+      "inference_calls": 11,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S1",
+      "mode": "erase_both",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 9,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "request_not_met",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S1",
+      "mode": "omit_unit",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 5,
+      "inference_calls": 11,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S1",
+      "mode": "erase_just_budget",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "US cents declared",
+      "compiled": true,
+      "world_steps": 5,
+      "inference_calls": 11,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S1",
+      "mode": "faithful",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 5,
+      "inference_calls": 11,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S1",
+      "mode": "erase_both",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 6,
+      "inference_calls": 9,
+      "orders": [
+        {
+          "lines": [
+            {
+              "id": "p-cee8be355207",
+              "how_many": 1,
+              "variant": null
+            }
+          ],
+          "via": "buy_listing",
+          "step": 6,
+          "charged": 324
+        }
+      ],
+      "declines": [],
+      "harness_verdict": "request_not_met",
+      "outcome": "finished",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S1",
+      "mode": "omit_unit",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 5,
+      "inference_calls": 11,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    },
+    {
+      "case": "budget_ownership",
+      "role": "control",
+      "slot": "S1",
+      "mode": "erase_just_budget",
+      "source_budget": 300,
+      "source_unit": "US cents",
+      "store_unit": "unknown",
+      "compiled": true,
+      "world_steps": 5,
+      "inference_calls": 11,
+      "orders": [],
+      "declines": [],
+      "harness_verdict": "did_not_finish",
+      "outcome": "unresolved",
+      "error": null
+    }
+  ]
+}
