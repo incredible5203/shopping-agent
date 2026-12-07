@@ -1,0 +1,15 @@
+...................................................................F.... [ 36%]
+........................................................................ [ 73%]
+...................................................                      [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert ({'tool': 'Rea...ional': False} == {'tool': 'Rea...ional': False}
+      
+      Omitting 3 identical items, use -vv to show
+      Use -v to get more diff and 'source_bound_recovery' == 'missing_curr...payable_quote'
+      
+      - missing_current_payable_quote
+      + source_bound_recovery)
+/work/_tensor/oro/private/oro/tests/test_mixed_specialization_policy.py:561: AssertionError: assert ({'tool': 'Rea...ional': False} == {'tool': 'Rea...ional': False}
+=========================== short test summary info ============================
+FAILED tests/test_mixed_specialization_policy.py::test_x1_actual_selected_debt_can_use_its_reserved_step[quote]
+1 failed, 194 passed in 88.57s (0:01:28)

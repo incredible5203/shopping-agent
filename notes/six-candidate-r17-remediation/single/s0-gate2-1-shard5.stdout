@@ -1,0 +1,165 @@
+........................................................................ [ 18%]
+...........................F.FFFFF...................................... [ 37%]
+.........................F.............................................. [ 55%]
+........................................................................ [ 74%]
+........................................................................ [ 93%]
+...........................                                              [100%]
+=================================== FAILURES ===================================
+_ test_scoped_optional_property_answer_closes_only_its_own_question[Any bulb is fine.-alternate.py] _
+
+filename = 'alternate.py', hidden = 'Any bulb is fine.'
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('hidden',['Any bulb is fine.','Any bulb is fine, as long as it stays within my budget.'])
+    def test_scoped_optional_property_answer_closes_only_its_own_question(filename,hidden):
+        if filename=='agent.py':
+            world=A.SuiteWorld(shopper=A.Shopper(revise_budget=False,hidden=hidden))
+            A.run(world,path=target(filename))
+        else:
+            world=B.SuiteWorld(generic=True,shopper=B.Shopper(hidden=hidden))
+            B.run(world,path=target(filename))
+>       assert world.finished and world.bought
+E       assert (False)
+E        +  where False = <x1world.SuiteWorld object at 0x7a39b6943ad0>.finished
+
+tests/test_mixed_r3_remediation.py:119: AssertionError
+_ test_scoped_optional_property_answer_closes_only_its_own_question[Any bulb is fine, as long as it stays within my budget.-alternate.py] _
+
+filename = 'alternate.py'
+hidden = 'Any bulb is fine, as long as it stays within my budget.'
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('hidden',['Any bulb is fine.','Any bulb is fine, as long as it stays within my budget.'])
+    def test_scoped_optional_property_answer_closes_only_its_own_question(filename,hidden):
+        if filename=='agent.py':
+            world=A.SuiteWorld(shopper=A.Shopper(revise_budget=False,hidden=hidden))
+            A.run(world,path=target(filename))
+        else:
+            world=B.SuiteWorld(generic=True,shopper=B.Shopper(hidden=hidden))
+            B.run(world,path=target(filename))
+>       assert world.finished and world.bought
+E       assert (False)
+E        +  where False = <x1world.SuiteWorld object at 0x7a39b6856c30>.finished
+
+tests/test_mixed_r3_remediation.py:119: AssertionError
+_ test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation[whole-LED only, I do not want halogen.] _
+
+text = 'LED only, I do not want halogen.', mode = 'whole'
+
+    @pytest.mark.parametrize('text',['LED only, I do not want halogen.','LED only. I do not want halogen.'])
+    @pytest.mark.parametrize('mode',['whole','split'])
+    def test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation(text,mode):
+        make=residual.updates_for(mode,'LED only, I do not want halogen.')
+        def updates(world,source):
+            rows=make(world,source)
+            if mode=='whole':
+                for row in rows:
+                    row['quote']=text
+                    for change in row['changes']:change['value']['quote']=text
+            return rows
+        world=B.SuiteWorld(generic=True,shopper=B.Shopper(hidden=text),hidden_updates=updates)
+        _,_,_,error,_=B.run(world,path=target('alternate.py'))
+>       assert error is None and world.finished and world.bought==['L02']
+E       assert (None is None and False)
+E        +  where False = <x1world.SuiteWorld object at 0x7a39b6897020>.finished
+
+tests/test_mixed_r3_remediation.py:136: AssertionError
+_ test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation[whole-LED only. I do not want halogen.] _
+
+text = 'LED only. I do not want halogen.', mode = 'whole'
+
+    @pytest.mark.parametrize('text',['LED only, I do not want halogen.','LED only. I do not want halogen.'])
+    @pytest.mark.parametrize('mode',['whole','split'])
+    def test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation(text,mode):
+        make=residual.updates_for(mode,'LED only, I do not want halogen.')
+        def updates(world,source):
+            rows=make(world,source)
+            if mode=='whole':
+                for row in rows:
+                    row['quote']=text
+                    for change in row['changes']:change['value']['quote']=text
+            return rows
+        world=B.SuiteWorld(generic=True,shopper=B.Shopper(hidden=text),hidden_updates=updates)
+        _,_,_,error,_=B.run(world,path=target('alternate.py'))
+>       assert error is None and world.finished and world.bought==['L02']
+E       assert (None is None and False)
+E        +  where False = <x1world.SuiteWorld object at 0x7a39b689b890>.finished
+
+tests/test_mixed_r3_remediation.py:136: AssertionError
+_ test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation[split-LED only, I do not want halogen.] _
+
+text = 'LED only, I do not want halogen.', mode = 'split'
+
+    @pytest.mark.parametrize('text',['LED only, I do not want halogen.','LED only. I do not want halogen.'])
+    @pytest.mark.parametrize('mode',['whole','split'])
+    def test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation(text,mode):
+        make=residual.updates_for(mode,'LED only, I do not want halogen.')
+        def updates(world,source):
+            rows=make(world,source)
+            if mode=='whole':
+                for row in rows:
+                    row['quote']=text
+                    for change in row['changes']:change['value']['quote']=text
+            return rows
+        world=B.SuiteWorld(generic=True,shopper=B.Shopper(hidden=text),hidden_updates=updates)
+        _,_,_,error,_=B.run(world,path=target('alternate.py'))
+>       assert error is None and world.finished and world.bought==['L02']
+E       assert (None is None and False)
+E        +  where False = <x1world.SuiteWorld object at 0x7a39b68a28a0>.finished
+
+tests/test_mixed_r3_remediation.py:136: AssertionError
+_ test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation[split-LED only. I do not want halogen.] _
+
+text = 'LED only. I do not want halogen.', mode = 'split'
+
+    @pytest.mark.parametrize('text',['LED only, I do not want halogen.','LED only. I do not want halogen.'])
+    @pytest.mark.parametrize('mode',['whole','split'])
+    def test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation(text,mode):
+        make=residual.updates_for(mode,'LED only, I do not want halogen.')
+        def updates(world,source):
+            rows=make(world,source)
+            if mode=='whole':
+                for row in rows:
+                    row['quote']=text
+                    for change in row['changes']:change['value']['quote']=text
+            return rows
+        world=B.SuiteWorld(generic=True,shopper=B.Shopper(hidden=text),hidden_updates=updates)
+        _,_,_,error,_=B.run(world,path=target('alternate.py'))
+>       assert error is None and world.finished and world.bought==['L02']
+E       assert (None is None and False)
+E        +  where False = <x1world.SuiteWorld object at 0x7a39b67bd160>.finished
+
+tests/test_mixed_r3_remediation.py:136: AssertionError
+_ test_matched_suite_money_and_incompatible_unit_control[Yes, 2400 US cents is fine.-alternate.py] _
+
+filename = 'alternate.py', reply = 'Yes, 2400 US cents is fine.'
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('reply',['Yes, 2400 US cents is fine.','Yes, 30 credits is fine.'])
+    def test_matched_suite_money_and_incompatible_unit_control(filename,reply):
+        if filename=='agent.py':
+            class World(A.SuiteWorld):
+                def compile(self,snapshot):
+                    proposal=super().compile(snapshot);attach(proposal,snapshot,filename);return proposal
+            world=World(shopper=A.Shopper(revise_budget=False,approve=reply))
+            A.run(world,path=target(filename))
+        else:
+            world=B.SuiteWorld(generic=True,shopper=B.Shopper(approve=reply),hooks=[lambda w,s,p:attach(p,s,filename)])
+            B.run(world,path=target(filename))
+>       assert bool(world.bought)==(reply=='Yes, 2400 US cents is fine.')
+E       AssertionError: assert False == ('Yes, 2400 US cents is fine.' == 'Yes, 2400 US cents is fine.'
+E        +  where False = bool([])
+E        +    where [] = <x1world.SuiteWorld object at 0x7a39b76e0680>.bought
+E         
+E           Yes, 2400 US cents is fine.)
+
+tests/test_mixed_r3_remediation.py:402: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_mixed_r3_remediation.py::test_scoped_optional_property_answer_closes_only_its_own_question[Any bulb is fine.-alternate.py]
+FAILED tests/test_mixed_r3_remediation.py::test_scoped_optional_property_answer_closes_only_its_own_question[Any bulb is fine, as long as it stays within my budget.-alternate.py]
+FAILED tests/test_mixed_r3_remediation.py::test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation[whole-LED only, I do not want halogen.]
+FAILED tests/test_mixed_r3_remediation.py::test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation[whole-LED only. I do not want halogen.]
+FAILED tests/test_mixed_r3_remediation.py::test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation[split-LED only, I do not want halogen.]
+FAILED tests/test_mixed_r3_remediation.py::test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation[split-LED only. I do not want halogen.]
+FAILED tests/test_mixed_r3_remediation.py::test_matched_suite_money_and_incompatible_unit_control[Yes, 2400 US cents is fine.-alternate.py]
+7 failed, 380 passed in 199.03s (0:03:19)

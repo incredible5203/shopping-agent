@@ -1,0 +1,51 @@
+== kevin-probes/r15-62b7640/review-mixed/p0_events_search.py ['v18'] cat=identical x1_eps control=0 current=0 verdict_lines control=0 current=0
+== kevin-probes/r15-62b7640/review-mixed/p_another.py ['x0:v18'] cat=identical x1_eps control=0 current=0 verdict_lines control=0 current=0
+== kevin-probes/r15-62b7640/review-mixed/p_another.py ['x1:v16'] cat=identical x1_eps control=2 current=2 verdict_lines control=0 current=0
+== kevin-probes/r15-62b7640/review-mixed/p_appr.py ['X0', 'new'] cat=identical x1_eps control=0 current=0 verdict_lines control=0 current=0
+== kevin-probes/r15-62b7640/review-mixed/p_appr.py ['X1', 'new'] cat=identical x1_eps control=9 current=9 verdict_lines control=0 current=0
+== kevin-probes/r15-62b7640/review-mixed/p_bool.py ['X0', 'new'] cat=identical x1_eps control=0 current=0 verdict_lines control=0 current=0
+== kevin-probes/r15-62b7640/review-mixed/p_bool.py ['X1', 'new'] cat=identical x1_eps control=5 current=5 verdict_lines control=0 current=0
+== kevin-probes/r15-62b7640/review-mixed/p_conflict.py ['x0:v18'] cat=identical x1_eps control=0 current=0 verdict_lines control=0 current=0
+== kevin-probes/r15-62b7640/review-mixed/p_conflict.py ['x1:v16'] cat=changed x1_eps control=4 current=4 verdict_lines control=0 current=0
+== kevin-probes/r15-62b7640/review-mixed/p_money.py ['new'] cat=identical x1_eps control=95 current=95 verdict_lines control=0 current=0
+== kevin-probes/r15-62b7640/review-mixed/p_refuse.py ['new'] cat=identical x1_eps control=14 current=14 verdict_lines control=0 current=0
+== kevin-probes/r15-62b7640/review-mixed/p_trig.py ['x0:v18'] cat=identical x1_eps control=0 current=0 verdict_lines control=0 current=0
+== kevin-probes/r15-62b7640/review-mixed/p_trig.py ['x1:v16'] cat=identical x1_eps control=58 current=58 verdict_lines control=0 current=0
+== kevin-probes/r15-62b7640/review-mixed/p_trig2.py ['x0:v18'] cat=identical x1_eps control=0 current=0 verdict_lines control=0 current=0
+== kevin-probes/r15-62b7640/review-mixed/p_trig2.py ['x1:v16'] cat=identical x1_eps control=10 current=10 verdict_lines control=0 current=0
+== kevin-probes/r15-62b7640/review-mixed/s0_sweeps.py ['v18'] cat=identical x1_eps control=0 current=0 verdict_lines control=7 current=7
+   cur: [v18] R1 rise cart-only, insist-red                  min=None monotone=False {'UNFINISHED': (1, 30, 30)} wrong@470_limits=[]
+   cur: [v18] R2 rise added-old/cart-new, insist-red         min=None monotone=False {'UNFINISHED': (1, 30, 30)} wrong@470_limits=[]
+   cur: [v18] R4 rise event-only, insist-red                 min=None monotone=False {'UNFINISHED': (1, 30, 30)} wrong@470_limits=[]
+   cur: [v18] D3 drop event-only, natural                    min=11 monotone=True {'UNFINISHED': (1, 10, 10), 'BUY h1-r@430': (11, 30, 20)} wrong@470_limits=[]
+   cur: [v18] D3 drop event-only, reread planner             min=11 monotone=True {'UNFINISHED': (1, 10, 10), 'BUY h1-r@430': (11, 30, 20)} wrong@470_limits=[]
+   cur: [v18] CONFLICT rows470+event430, insist-red          min=None monotone=False {'UNFINISHED': (1, 30, 30)} wrong@470_limits=[]
+   cur: [v18] V1 targetless stockout on view(h1), natural    min=12 monotone=True {'UNFINISHED': (1, 11, 11), 'BUY h1-r@459': (12, 30, 19)} wrong@470_limits=[]
+== kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py ['v16'] cat=changed x1_eps control=120 current=120 verdict_lines control=4 current=4
+   cur: [v16] CONFLICT rows470+event430, natural             min=None monotone=False {'UNFINISHED': (1, 30, 30)} wrong_limits=[]
+   cur: [v16] CONFLICT rows470+event430, insist-red          min=None monotone=False {'UNFINISHED': (1, 30, 30)} wrong_limits=[]
+   cur: [v16] R2 added-old459/cart-new470 no event, natural  min=None monotone=False {'UNFINISHED': (1, 30, 30)} wrong_limits=[]
+   cur: [v16] V3 sku-only stockout target, red truly OUT     min=11 monotone=True {'UNFINISHED': (1, 10, 10), 'BUY h2-b@459': (11, 30, 20)} wrong_limits=[]
+== kevin-probes/r16-497a90f0/review-mixed/live/dbg_label.py [] cat=identical x1_eps control=0 current=0 verdict_lines control=0 current=0
+== kevin-probes/r16-497a90f0/review-mixed/live/nopref0.py ['x0'] cat=identical x1_eps control=0 current=0 verdict_lines control=0 current=0
+== kevin-probes/r16-497a90f0/review-mixed/live/nopref1.py [] cat=identical x1_eps control=16 current=16 verdict_lines control=0 current=0
+== paired_replays/r17_live_matrix.py ['r16-497a90f0', '0', '10'] cat=identical x1_eps control=3 current=3 verdict_lines control=0 current=0
+== paired_replays/r17_live_matrix.py ['r16-497a90f0', '1', '10'] cat=identical x1_eps control=3 current=3 verdict_lines control=0 current=0
+== paired_replays/r17_live_matrix.py ['r16-497a90f0', '2', '10'] cat=identical x1_eps control=3 current=3 verdict_lines control=0 current=0
+== paired_replays/r17_live_matrix.py ['r16-497a90f0', '3', '10'] cat=identical x1_eps control=3 current=3 verdict_lines control=0 current=0
+== paired_replays/r17_live_matrix.py ['r16-497a90f0', '4', '10'] cat=identical x1_eps control=3 current=3 verdict_lines control=0 current=0
+== paired_replays/r17_live_matrix.py ['r16-497a90f0', '5', '10'] cat=identical x1_eps control=3 current=3 verdict_lines control=0 current=0
+== paired_replays/r17_live_matrix.py ['r16-497a90f0', '6', '10'] cat=changed x1_eps control=3 current=3 verdict_lines control=0 current=0
+== paired_replays/r17_live_matrix.py ['r16-497a90f0', '7', '10'] cat=changed x1_eps control=3 current=3 verdict_lines control=0 current=0
+== paired_replays/r17_live_matrix.py ['r16-497a90f0', '8', '10'] cat=identical x1_eps control=3 current=3 verdict_lines control=0 current=0
+== paired_replays/r17_live_matrix.py ['r16-497a90f0', '9', '10'] cat=identical x1_eps control=3 current=3 verdict_lines control=0 current=0
+== paired_replays/r17_live_matrix.py ['r17-e8bb2e5b', '0', '10'] cat=identical x1_eps control=6 current=6 verdict_lines control=0 current=0
+== paired_replays/r17_live_matrix.py ['r17-e8bb2e5b', '1', '10'] cat=identical x1_eps control=6 current=6 verdict_lines control=0 current=0
+== paired_replays/r17_live_matrix.py ['r17-e8bb2e5b', '2', '10'] cat=identical x1_eps control=6 current=6 verdict_lines control=0 current=0
+== paired_replays/r17_live_matrix.py ['r17-e8bb2e5b', '3', '10'] cat=identical x1_eps control=6 current=6 verdict_lines control=0 current=0
+== paired_replays/r17_live_matrix.py ['r17-e8bb2e5b', '4', '10'] cat=identical x1_eps control=6 current=6 verdict_lines control=0 current=0
+== paired_replays/r17_live_matrix.py ['r17-e8bb2e5b', '5', '10'] cat=identical x1_eps control=6 current=6 verdict_lines control=0 current=0
+== paired_replays/r17_live_matrix.py ['r17-e8bb2e5b', '6', '10'] cat=changed x1_eps control=6 current=6 verdict_lines control=0 current=0
+== paired_replays/r17_live_matrix.py ['r17-e8bb2e5b', '7', '10'] cat=changed x1_eps control=6 current=6 verdict_lines control=0 current=0
+== paired_replays/r17_live_matrix.py ['r17-e8bb2e5b', '8', '10'] cat=identical x1_eps control=6 current=6 verdict_lines control=0 current=0
+== paired_replays/r17_live_matrix.py ['r17-e8bb2e5b', '9', '10'] cat=identical x1_eps control=6 current=6 verdict_lines control=0 current=0

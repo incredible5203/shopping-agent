@@ -1,0 +1,118 @@
+........................................................................ [  3%]
+........................................................................ [  7%]
+........................................................................ [ 10%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+.................................................F...................... [ 21%]
+........................................................................ [ 24%]
+........................................................................ [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+......................F................................................. [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 63%]
+........................................................................ [ 66%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+..........FF.........................FFFFF..F................FF.F....... [ 77%]
+..F..................................................................... [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+............................                                             [100%]
+=================================== FAILURES ===================================
+E   Failed: DID NOT RAISE ValueError
+/work/_tensor/oro/private/oro/tests/test_multi_r12_source_ownership_regressions.py:72: Failed: DID NOT RAISE ValueError
+E   assert ([])
+     +  where [] = <test_independent_family_contracts.World object at 0x7f62b26ce060>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_six_remediation.py:261: assert ([])
+E   AssertionError: ([], [])
+    assert ['sa'] == ['sb']
+      
+      At index 0 diff: 'sa' != 'sb'
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_acceptance.py:484: AssertionError: ([], [])
+E   AssertionError: ([], [])
+    assert ['sa'] == ['sb']
+      
+      At index 0 diff: 'sa' != 'sb'
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_acceptance.py:484: AssertionError: ([], [])
+E   AssertionError: (['For your requested widget, any preference for material? Observed values: "plastic", "steel".'], ['Anything but plastic.'])
+    assert ['sa'] != ['sa']
+     +  where ['sa'] = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7f62a95cfb00>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_acceptance.py:561: AssertionError: (['For your requested widget, any preference for material? Observed values: "plastic", "steel".'], ['Anything but plastic.'])
+E   AssertionError: (['For your requested widget, any preference for material? Observed values: "plastic", "steel".'], ['Anything except plastic.'])
+    assert ['sa'] != ['sa']
+     +  where ['sa'] = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7f62a97503b0>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_acceptance.py:561: AssertionError: (['For your requested widget, any preference for material? Observed values: "plastic", "steel".'], ['Anything except plastic.'])
+E   AssertionError: (['For your requested widget, any preference for material? Observed values: "plastic", "steel".'], ['Either steel or aluminium.'])
+    assert ['sa'] != ['sa']
+     +  where ['sa'] = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7f62a925e960>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_acceptance.py:561: AssertionError: (['For your requested widget, any preference for material? Observed values: "plastic", "steel".'], ['Either steel or aluminium.'])
+E   AssertionError: (['For your requested widget, any preference for material? Observed values: "plastic", "steel".'], ['Steel or aluminium only.'])
+    assert ['sa'] != ['sa']
+     +  where ['sa'] = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7f62b14a3650>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_acceptance.py:561: AssertionError: (['For your requested widget, any preference for material? Observed values: "plastic", "steel".'], ['Steel or aluminium only.'])
+E   AssertionError: (['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".'], ['Anything but plastic.'])
+    assert ['sa'] != ['sa']
+     +  where ['sa'] = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7f62a922ed50>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_acceptance.py:561: AssertionError: (['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".'], ['Anything but plastic.'])
+E   AssertionError: (['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".'], ['Steel or aluminium only.'])
+    assert ['sa'] != ['sa']
+     +  where ['sa'] = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7f62a902ab40>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_acceptance.py:561: AssertionError: (['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".'], ['Steel or aluminium only.'])
+E   AssertionError: [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h3'}}, {'name': 'view',...h2'}}, {'name': 'inspect_cart', 'args': {}}, {'name': 'add_to_cart', 'args': {'product_id': 'h1', 'sku': 'h1-r'}}, ...]
+    assert [{'product_id...sku': 'h3-r'}] == [{'product_id...sku': 'h2-b'}]
+      
+      At index 0 diff: {'product_id': 'h3', 'sku': 'h3-r'} != {'product_id': 'h2', 'sku': 'h2-b'}
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_acceptance.py:657: AssertionError: [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h3'}}, {'name': 'view',...h2'}}, {'name': 'inspect_cart', 'args': {}}, {'name': 'add_to_cart', 'args': {'product_id': 'h1', 'sku': 'h1-r'}}, ...]
+E   AssertionError: [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h3'}}, {'name': 'view',...h2'}}, {'name': 'inspect_cart', 'args': {}}, {'name': 'add_to_cart', 'args': {'product_id': 'h1', 'sku': 'h1-r'}}, ...]
+    assert [{'product_id...sku': 'h3-r'}] == [{'product_id...sku': 'h2-b'}]
+      
+      At index 0 diff: {'product_id': 'h3', 'sku': 'h3-r'} != {'product_id': 'h2', 'sku': 'h2-b'}
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_acceptance.py:657: AssertionError: [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h3'}}, {'name': 'view',...h2'}}, {'name': 'inspect_cart', 'args': {}}, {'name': 'add_to_cart', 'args': {'product_id': 'h1', 'sku': 'h1-r'}}, ...]
+E   AssertionError: ['May I buy 1 x QX9 headphones red (ID h3, SKU h3-r); final payable 399 PHP?']
+    assert [{'product_id...sku': 'h3-r'}] == [{'product_id...sku': 'h2-b'}]
+      
+      At index 0 diff: {'product_id': 'h3', 'sku': 'h3-r'} != {'product_id': 'h2', 'sku': 'h2-b'}
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_acceptance.py:663: AssertionError: ['May I buy 1 x QX9 headphones red (ID h3, SKU h3-r); final payable 399 PHP?']
+E   AssertionError: [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h3'}}, {'name': 'view',...h2'}}, {'name': 'inspect_cart', 'args': {}}, {'name': 'add_to_cart', 'args': {'product_id': 'h1', 'sku': 'h1-r'}}, ...]
+    assert [{'product_id...sku': 'h3-r'}] == [{'product_id...sku': 'h2-b'}]
+      
+      At index 0 diff: {'product_id': 'h3', 'sku': 'h3-r'} != {'product_id': 'h2', 'sku': 'h2-b'}
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_acceptance.py:695: AssertionError: [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h3'}}, {'name': 'view',...h2'}}, {'name': 'inspect_cart', 'args': {}}, {'name': 'add_to_cart', 'args': {'product_id': 'h1', 'sku': 'h1-r'}}, ...]
+=========================== short test summary info ============================
+FAILED tests/test_multi_r12_source_ownership_regressions.py::test_short_maximum_quote_needs_actual_upper_direction_not_merely_satisfied_interval[Do not use at most 3 questions-False-agent.py]
+FAILED tests/test_multi_six_remediation.py::test_large_joint_feasibility_through_actual_entrypoint[alternate.py]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_objective_winner_filter_and_owned_ranking_do_not_hide_hidden_need[agent.py-@price-2]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_objective_winner_filter_and_owned_ranking_do_not_hide_hidden_need[agent.py-@price-None]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_mislabelled_positive_claim_cannot_select_the_excluded_value[agent.py-Anything but plastic.-meaning0-The material must not be plastic.]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_mislabelled_positive_claim_cannot_select_the_excluded_value[agent.py-Anything except plastic.-meaning1-The material must not be plastic.]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_mislabelled_positive_claim_cannot_select_the_excluded_value[agent.py-Either steel or aluminium.-meaning2-The material must be steel or aluminium.]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_mislabelled_positive_claim_cannot_select_the_excluded_value[agent.py-Steel or aluminium only.-meaning3-The material must be steel or aluminium.]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_mislabelled_positive_claim_cannot_select_the_excluded_value[alternate.py-Anything but plastic.-meaning0-The material must not be plastic.]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_mislabelled_positive_claim_cannot_select_the_excluded_value[alternate.py-Steel or aluminium only.-meaning3-The material must be steel or aluminium.]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_represented_selected_loss_recovers_same_model_other_colour[alternate.py-None]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_represented_selected_loss_recovers_same_model_other_colour[alternate.py-query1]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_represented_selected_loss_requires_fresh_reapproval[alternate.py]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_unrepresented_or_contradicted_loss_trigger_keeps_lower_work_blocked[alternate.py-untriggered]
+14 failed, 2030 passed in 1282.18s (0:21:22)
+exit=1

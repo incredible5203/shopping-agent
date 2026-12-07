@@ -1,0 +1,13 @@
+........................................................................ [ 36%]
+........................................................................ [ 73%]
+..............................................F....                      [100%]
+=================================== FAILURES ===================================
+E   AssertionError: [{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args':...gs': {'id': 'a', 'quantity': 1}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}]
+    assert [] == ['a']
+      
+      Right contains one more item: 'a'
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r14_mixed_protocol.py:213: AssertionError: [{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args':...gs': {'id': 'a', 'quantity': 1}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}]
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r14_mixed_protocol.py::test_identified_unknown_replay_does_not_renew_debt_but_a_new_receipt_does[False-alternate.py-X1]
+1 failed, 194 passed in 98.31s (0:01:38)

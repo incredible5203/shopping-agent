@@ -1,0 +1,59 @@
+..........F............................................................. [  6%]
+........................................................................ [ 12%]
+........................................................................ [ 18%]
+........................................................................ [ 24%]
+........................................................................ [ 30%]
+........................................................................ [ 36%]
+........................................................................ [ 42%]
+........................................................................ [ 48%]
+........................................................................ [ 55%]
+........................................................................ [ 61%]
+........................................................................ [ 67%]
+........................................................................ [ 73%]
+........................................................................ [ 79%]
+........................................................................ [ 85%]
+........................................................................ [ 91%]
+........................................................................ [ 97%]
+........................                                                 [100%]
+=================================== FAILURES ===================================
+_ test_full_recorded_request_with_exact_boundary_and_ordered_recovery[stockout-alternate.py-multi_optimizer] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x739c128592b0>
+family = 'multi_optimizer', filename = 'alternate.py', mode = 'stockout'
+
+    @pytest.mark.parametrize("family", list(DIRECTORIES))
+    @pytest.mark.parametrize("filename", ["agent.py", "alternate.py"])
+    @pytest.mark.parametrize("mode", ["normal", "stockout", "different_model"])
+    def test_full_recorded_request_with_exact_boundary_and_ordered_recovery(monkeypatch, family, filename, mode):
+        monkeypatch.syspath_prepend(str((ROOT / "../../public/oro").resolve()))
+        for key in ("INFERENCE_PROVIDER", "SANDBOX_MODEL", "ORO_MINER_MODEL_PIN"):
+            monkeypatch.delenv(key, raising=False)
+        source = ROOT / "implementations" / family / filename
+        if os.environ.get("ORO_PARITY_ARTIFACTS") == "1":
+            source = ROOT / "miners" / DIRECTORIES[family] / ("agent.py" if filename == "agent.py" else "agent_v1.py")
+        spec = importlib.util.spec_from_file_location("r3_tf6_" + family + "_" + filename.replace(".", "_"), source)
+        agent = importlib.util.module_from_spec(spec)
+        monkeypatch.setitem(sys.modules, spec.name, agent)
+        spec.loader.exec_module(agent)
+        world = RecordedTF6World(mode)
+        adapter = importlib.import_module(TEST_MODULES[family]).run_recorded_tf6
+        adapter(agent, monkeypatch, world)
+>       assert_recorded_tf6_result(world)
+
+tests/test_r3_recorded_tf6.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+world = <r3_tf6_world.RecordedTF6World object at 0x739c12858140>
+
+    def assert_recorded_tf6_result(world):
+        expected = {"normal": "h1-r", "stockout": "h2-b", "different_model": "h3-r"}[world.mode]
+        assert world.query == QUERY and "at or below 459 PHP" in world.query
+        assert world.finished and len(world.orders) == 1, (world.calls, world.observations)
+>       assert world.orders[0]["sku"] == expected, world.orders
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: [{'product_id': 'h3', 'sku': 'h3-r', 'price': 399, 'currency': 'PHP'}]
+
+tests/r3_tf6_world.py:137: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[stockout-alternate.py-multi_optimizer]
+1 failed, 1175 passed in 350.02s (0:05:50)

@@ -1,0 +1,200 @@
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 14%]
+........................................................................ [ 19%]
+........................................................................ [ 24%]
+........................................................................ [ 29%]
+........................................................................ [ 34%]
+........................................................................ [ 39%]
+........................................................................ [ 43%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 58%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+............F...F...................................F................... [ 73%]
+F...F........................................................F.......... [ 78%]
+..F............F........................................................ [ 82%]
+...................................FFFF.FFFF.FFFF.FF...FF...FF.......... [ 87%]
+............................F.F.F...F................................... [ 92%]
+........................................................................ [ 97%]
+...................................                                      [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert [{'product_id...sku': 'h3-r'}] == [{'product_id...sku': 'h2-b'}]
+      
+      At index 0 diff: {'product_id': 'h3', 'sku': 'h3-r'} != {'product_id': 'h2', 'sku': 'h2-b'}
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r14_multi_source_debt.py:75: AssertionError: assert [{'product_id...sku': 'h3-r'}] == [{'product_id...sku': 'h2-b'}]
+E   AssertionError: assert [{'product_id...sku': 'h3-r'}] == [{'product_id...sku': 'h2-b'}]
+      
+      At index 0 diff: {'product_id': 'h3', 'sku': 'h3-r'} != {'product_id': 'h2', 'sku': 'h2-b'}
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r14_multi_source_debt.py:75: AssertionError: assert [{'product_id...sku': 'h3-r'}] == [{'product_id...sku': 'h2-b'}]
+E   AssertionError: assert ['h3-r'] == ['h2-b']
+      
+      At index 0 diff: 'h3-r' != 'h2-b'
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:84: AssertionError: assert ['h3-r'] == ['h2-b']
+E   AssertionError: assert ['h3-r'] == ['h2-b']
+      
+      At index 0 diff: 'h3-r' != 'h2-b'
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:129: AssertionError: assert ['h3-r'] == ['h2-b']
+E   AssertionError: assert ['h3-r'] != ['h3-r']
+     +  where ['h3-r'] = bought()
+     +    where bought = <r16_multi_worlds.LossWorld object at 0x7226f9f05970>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:138: AssertionError: assert ['h3-r'] != ['h3-r']
+E   AssertionError: (['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Teal is perfect for me" mean only your acceptance...e an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'], ['Teal is perfect for me.', 'Yes.', 'Yes.'])
+    assert not [{'product_id': 'a', 'quantity': 1}]
+     +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7226f7911700>.purchases
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:209: AssertionError: (['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Teal is perfect for me" mean only your acceptance...e an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'], ['Teal is perfect for me.', 'Yes.', 'Yes.'])
+E   AssertionError: (['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Teal is perfect for me" mean only your acceptance...e an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'], ['Teal is perfect for me.', 'Yes.', 'Yes.'])
+    assert not [{'product_id': 'a', 'quantity': 1}]
+     +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7226f561d4f0>.purchases
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:209: AssertionError: (['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Teal is perfect for me" mean only your acceptance...e an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'], ['Teal is perfect for me.', 'Yes.', 'Yes.'])
+E   AssertionError: (['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Teal is perfect for me" mean only your acceptance...e an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'], ['Teal is perfect for me.', 'Yes.', 'Yes.'])
+    assert not [{'product_id': 'a', 'quantity': 1}]
+     +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7226f1a06240>.purchases
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:209: AssertionError: (['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Teal is perfect for me" mean only your acceptance...e an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'], ['Teal is perfect for me.', 'Yes.', 'Yes.'])
+E   AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...rns up.", 'It has to be steel, actually.', "No opinion from me on that one, shame; I'm happy with whatever turns up."])
+    assert None == ['sb']
+     +  where None = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7226ee9478f0>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...rns up.", 'It has to be steel, actually.', "No opinion from me on that one, shame; I'm happy with whatever turns up."])
+E   AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...ichever you like, I won't be fussed.", 'It has to be steel, actually.', "Pick whichever you like, I won't be fussed."])
+    assert None == ['sb']
+     +  where None = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7226ee99e090>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...ichever you like, I won't be fussed.", 'It has to be steel, actually.', "Pick whichever you like, I won't be fussed."])
+E   AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...fine by me.', 'Whatever turns up is fine by me.', 'It has to be steel, actually.', 'Whatever turns up is fine by me.'])
+    assert None == ['sb']
+     +  where None = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7226f22fc3b0>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...fine by me.', 'Whatever turns up is fine by me.', 'It has to be steel, actually.', 'Whatever turns up is fine by me.'])
+E   AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...'], ["I don't mind which one.", "I don't mind which one.", 'It has to be steel, actually.', "I don't mind which one."])
+    assert None == ['sb']
+     +  where None = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7226ee4a5df0>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...'], ["I don't mind which one.", "I don't mind which one.", 'It has to be steel, actually.', "I don't mind which one."])
+E   AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...rns up.", 'It has to be steel, actually.', "No opinion from me on that one, shame; I'm happy with whatever turns up."])
+    assert None == ['sb']
+     +  where None = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7226ee5196d0>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...rns up.", 'It has to be steel, actually.', "No opinion from me on that one, shame; I'm happy with whatever turns up."])
+E   AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...ichever you like, I won't be fussed.", 'It has to be steel, actually.', "Pick whichever you like, I won't be fussed."])
+    assert None == ['sb']
+     +  where None = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7226ee394e60>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...ichever you like, I won't be fussed.", 'It has to be steel, actually.', "Pick whichever you like, I won't be fussed."])
+E   AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...fine by me.', 'Whatever turns up is fine by me.', 'It has to be steel, actually.', 'Whatever turns up is fine by me.'])
+    assert None == ['sb']
+     +  where None = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7226ee1a84a0>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...fine by me.', 'Whatever turns up is fine by me.', 'It has to be steel, actually.', 'Whatever turns up is fine by me.'])
+E   AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...'], ["I don't mind which one.", "I don't mind which one.", 'It has to be steel, actually.', "I don't mind which one."])
+    assert None == ['sb']
+     +  where None = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7226ee0b78f0>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...'], ["I don't mind which one.", "I don't mind which one.", 'It has to be steel, actually.', "I don't mind which one."])
+E   AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...rns up.", 'It has to be steel, actually.', "No opinion from me on that one, shame; I'm happy with whatever turns up."])
+    assert None == ['sb']
+     +  where None = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7226ede8cef0>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...rns up.", 'It has to be steel, actually.', "No opinion from me on that one, shame; I'm happy with whatever turns up."])
+E   AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...ichever you like, I won't be fussed.", 'It has to be steel, actually.', "Pick whichever you like, I won't be fussed."])
+    assert None == ['sb']
+     +  where None = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7226edd0bcb0>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...ichever you like, I won't be fussed.", 'It has to be steel, actually.', "Pick whichever you like, I won't be fussed."])
+E   AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...fine by me.', 'Whatever turns up is fine by me.', 'It has to be steel, actually.', 'Whatever turns up is fine by me.'])
+    assert None == ['sb']
+     +  where None = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7226edd351f0>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...fine by me.', 'Whatever turns up is fine by me.', 'It has to be steel, actually.', 'Whatever turns up is fine by me.'])
+E   AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...'], ["I don't mind which one.", "I don't mind which one.", 'It has to be steel, actually.', "I don't mind which one."])
+    assert None == ['sb']
+     +  where None = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7226edba77d0>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...'], ["I don't mind which one.", "I don't mind which one.", 'It has to be steel, actually.', "I don't mind which one."])
+E   AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ...shame; I'm happy with whatever turns up.", "No opinion from me on that one, shame; I'm happy with whatever turns up."])
+    assert None == ['sb']
+     +  where None = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7226edf07440>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ...shame; I'm happy with whatever turns up.", "No opinion from me on that one, shame; I'm happy with whatever turns up."])
+E   AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ... no is insufficient.'], ["Pick whichever you like, I won't be fussed.", "Pick whichever you like, I won't be fussed."])
+    assert None == ['sb']
+     +  where None = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7226edf01c40>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ... no is insufficient.'], ["Pick whichever you like, I won't be fussed.", "Pick whichever you like, I won't be fussed."])
+E   AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ...shame; I'm happy with whatever turns up.", "No opinion from me on that one, shame; I'm happy with whatever turns up."])
+    assert None == ['sb']
+     +  where None = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7226edf90290>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ...shame; I'm happy with whatever turns up.", "No opinion from me on that one, shame; I'm happy with whatever turns up."])
+E   AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ... no is insufficient.'], ["Pick whichever you like, I won't be fussed.", "Pick whichever you like, I won't be fussed."])
+    assert None == ['sb']
+     +  where None = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7226ed93a600>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ... no is insufficient.'], ["Pick whichever you like, I won't be fussed.", "Pick whichever you like, I won't be fussed."])
+E   AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ...shame; I'm happy with whatever turns up.", "No opinion from me on that one, shame; I'm happy with whatever turns up."])
+    assert None == ['sb']
+     +  where None = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7226edaa7f50>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ...shame; I'm happy with whatever turns up.", "No opinion from me on that one, shame; I'm happy with whatever turns up."])
+E   AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ... no is insufficient.'], ["Pick whichever you like, I won't be fussed.", "Pick whichever you like, I won't be fussed."])
+    assert None == ['sb']
+     +  where None = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7226ed932d50>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ... no is insufficient.'], ["Pick whichever you like, I won't be fussed.", "Pick whichever you like, I won't be fussed."])
+E   AssertionError: ['search{"query": "headphones"}', 'view{"product_id": "h3"}', 'view{"product_id": "h1"}', 'view{"product_id": "h2"}', ...ones, any preference for observed property options? Observed values: \\"red\\", \\"beige\\"."}', 'inspect_cart{}', ...]
+    assert ['h3-r'] in [['h2-b']]
+     +  where ['h3-r'] = bought()
+     +    where bought = <r16_multi_worlds.LossWorld object at 0x7226ebd24980>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:414: AssertionError: ['search{"query": "headphones"}', 'view{"product_id": "h3"}', 'view{"product_id": "h1"}', 'view{"product_id": "h2"}', ...ones, any preference for observed property options? Observed values: \\"red\\", \\"beige\\"."}', 'inspect_cart{}', ...]
+E   AssertionError: ['search{"query": "headphones"}', 'view{"product_id": "h3"}', 'view{"product_id": "h1"}', 'view{"product_id": "h2"}', ...ones, any preference for observed property options? Observed values: \\"red\\", \\"beige\\"."}', 'inspect_cart{}', ...]
+    assert ['h3-r'] in [['h2-b'], None]
+     +  where ['h3-r'] = bought()
+     +    where bought = <r16_multi_worlds.LossWorld object at 0x7226ed4ba300>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:414: AssertionError: ['search{"query": "headphones"}', 'view{"product_id": "h3"}', 'view{"product_id": "h1"}', 'view{"product_id": "h2"}', ...ones, any preference for observed property options? Observed values: \\"red\\", \\"beige\\"."}', 'inspect_cart{}', ...]
+E   AssertionError: ['search{"query": "headphones"}', 'view{"product_id": "h3"}', 'view{"product_id": "h1"}', 'view{"product_id": "h2"}', ...ones, any preference for observed property options? Observed values: \\"red\\", \\"beige\\"."}', 'inspect_cart{}', ...]
+    assert ['h3-r'] in [['h2-b'], None]
+     +  where ['h3-r'] = bought()
+     +    where bought = <r16_multi_worlds.LossWorld object at 0x7226ebc297f0>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:414: AssertionError: ['search{"query": "headphones"}', 'view{"product_id": "h3"}', 'view{"product_id": "h1"}', 'view{"product_id": "h2"}', ...ones, any preference for observed property options? Observed values: \\"red\\", \\"beige\\"."}', 'inspect_cart{}', ...]
+E   AssertionError: assert ['h3-r'] in (['h1-r'], ['h2-b'])
+     +  where ['h3-r'] = bought()
+     +    where bought = <r16_multi_worlds.LossWorld object at 0x7226eba342f0>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:430: AssertionError: assert ['h3-r'] in (['h1-r'], ['h2-b'])
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-False-True-True]
+FAILED tests/test_six_candidate_r14_multi_source_debt.py::test_omitted_same_model_before_model_change_keeps_actual_branch_order[alternate.py-True-True-True]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_honest_represented_branch_keeps_model_and_recovers_other_colour[alternate.py-loss]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_real_selected_offer_loss_opens_only_the_next_tier[alternate.py]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_initial_preferred_absence_is_not_a_selected_loss[alternate.py-True]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-whole-Teal is perfect for me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-split-Teal is perfect for me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-omitted-Teal is perfect for me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-whole-No opinion from me on that one, shame; I'm happy with whatever turns up.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-whole-Pick whichever you like, I won't be fussed.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-whole-Whatever turns up is fine by me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-whole-I don't mind which one.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-none-No opinion from me on that one, shame; I'm happy with whatever turns up.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-none-Pick whichever you like, I won't be fussed.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-none-Whatever turns up is fine by me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-none-I don't mind which one.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-pieces-No opinion from me on that one, shame; I'm happy with whatever turns up.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-pieces-Pick whichever you like, I won't be fussed.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-pieces-Whatever turns up is fine by me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-pieces-I don't mind which one.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[alternate.py-whole-No opinion from me on that one, shame; I'm happy with whatever turns up.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[alternate.py-whole-Pick whichever you like, I won't be fussed.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[alternate.py-none-No opinion from me on that one, shame; I'm happy with whatever turns up.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[alternate.py-none-Pick whichever you like, I won't be fussed.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[alternate.py-pieces-No opinion from me on that one, shame; I'm happy with whatever turns up.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[alternate.py-pieces-Pick whichever you like, I won't be fussed.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_recovery_follows_the_actual_target_not_an_event_label[alternate.py-exact-expected0]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_recovery_follows_the_actual_target_not_an_event_label[alternate.py-targetless_actual_loss-expected2]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_recovery_follows_the_actual_target_not_an_event_label[alternate.py-silent_loss-expected4]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_restored_stock_never_licenses_a_skipped_tier[alternate.py]
+30 failed, 1445 passed in 1003.36s (0:16:43)
+exit=1

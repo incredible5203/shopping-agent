@@ -1,0 +1,106 @@
+........................................................................ [  3%]
+........................................................................ [  6%]
+...........................FF...FF...................................... [  9%]
+...........FF...................................F.F..................... [ 12%]
+......F.F.......F....F.................................................. [ 15%]
+........................................................................ [ 18%]
+........................................................................ [ 21%]
+........................................................................ [ 25%]
+........................................................................ [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 50%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+........................................................................ [ 65%]
+........................................................F............... [ 68%]
+........................................................................ [ 72%]
+................................................................F....... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 97%]
+..................................................................       [100%]
+=================================== FAILURES ===================================
+E   assert 0 == 1
+     +  where 0 = len([])
+     +    where [] = <h7.World object at 0x755ede487020>.messages
+/work/_tensor/oro/private/oro/tests/test_multi_r11_remediation_interfaces.py:107: assert 0 == 1
+E   AssertionError: assert True == ('Yes.' != 'Yes.')
+     +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+     +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x755ede481fa0>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r11_remediation_interfaces.py:106: AssertionError: assert True == ('Yes.' != 'Yes.')
+E   assert 0 == 1
+     +  where 0 = len([])
+     +    where [] = <h7.World object at 0x755ede4547a0>.messages
+/work/_tensor/oro/private/oro/tests/test_multi_r11_remediation_interfaces.py:107: assert 0 == 1
+E   AssertionError: assert True == ('Yes.' != 'Yes.')
+     +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+     +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x755ede4128a0>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r11_remediation_interfaces.py:106: AssertionError: assert True == ('Yes.' != 'Yes.')
+E   AssertionError: assert True is not '. Delivery this week is required.'
+     +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+     +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x755edba9bb30>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r2_remediation.py:83: AssertionError: assert True is not '. Delivery this week is required.'
+E   AssertionError: assert True is not ' and it must arrive this week.'
+     +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+     +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x755edba801a0>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r2_remediation.py:83: AssertionError: assert True is not ' and it must arrive this week.'
+E   AssertionError: assert (not [] and 35 < 30)
+     +  where [] = <q04_before_cart.CartWorld object at 0x755edbdb3830>.purchases
+     +  and   35 = len([{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}, {'name': 'view', 'arg...your requested widget, any preference for shipping? Observed values: 25, 0.'}}, {'name': 'read_cart', 'args': {}}, ...])
+     +    where [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}, {'name': 'view', 'arg...your requested widget, any preference for shipping? Observed values: 25, 0.'}}, {'name': 'read_cart', 'args': {}}, ...] = <q04_before_cart.CartWorld object at 0x755edbdb3830>.calls
+/work/_tensor/oro/private/oro/tests/test_multi_r2_remediation.py:174: AssertionError: assert (not [] and 35 < 30)
+E   AssertionError: assert (not [] and 35 < 30)
+     +  where [] = <q04_before_cart.CartWorld object at 0x755edd2453a0>.purchases
+     +  and   35 = len([{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}, {'name': 'view', 'arg...your requested widget, any preference for shipping? Observed values: 25, 0.'}}, {'name': 'read_cart', 'args': {}}, ...])
+     +    where [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}, {'name': 'view', 'arg...your requested widget, any preference for shipping? Observed values: 25, 0.'}}, {'name': 'read_cart', 'args': {}}, ...] = <q04_before_cart.CartWorld object at 0x755edd2453a0>.calls
+/work/_tensor/oro/private/oro/tests/test_multi_r2_remediation.py:186: AssertionError: assert (not [] and 35 < 30)
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+     +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x755edd103350>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r2_remediation.py:310: AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+     +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x755edb923b00>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r2_remediation.py:310: AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E   AssertionError: assert True is False
+     +  where True = bool([{'product_id': 'b', 'quantity': 1}])
+     +    where [{'product_id': 'b', 'quantity': 1}] = <h7.World object at 0x755edd022270>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r2_remediation.py:356: AssertionError: assert True is False
+E   AssertionError: assert True is False
+     +  where True = bool([{'product_id': 'b', 'quantity': 1}])
+     +    where [{'product_id': 'b', 'quantity': 1}] = <h7.World object at 0x755eddbbf2c0>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r2_remediation.py:356: AssertionError: assert True is False
+E   AssertionError: [{'product_id': 'h3', 'sku': 'h3-r', 'price': 399, 'currency': 'PHP'}]
+/work/_tensor/oro/private/oro/tests/r3_tf6_world.py:137: AssertionError: [{'product_id': 'h3', 'sku': 'h3-r', 'price': 399, 'currency': 'PHP'}]
+E   AssertionError: [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h3'}}, {'name': 'view',...h2'}}, {'name': 'inspect_cart', 'args': {}}, {'name': 'add_to_cart', 'args': {'product_id': 'h1', 'sku': 'h1-r'}}, ...]
+    assert ['h3-r'] == ['h2-b']
+      
+      At index 0 diff: 'h3-r' != 'h2-b'
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_boundaries.py:47: AssertionError: [{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h3'}}, {'name': 'view',...h2'}}, {'name': 'inspect_cart', 'args': {}}, {'name': 'add_to_cart', 'args': {'product_id': 'h1', 'sku': 'h1-r'}}, ...]
+=========================== short test summary info ============================
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_literal_operand_spellings_preserve_unit_and_ambiguity[agent.py-less than 1,299 PHP-1299-PHP-999-Under 1299 PHP.]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_literal_operand_spellings_preserve_unit_and_ambiguity[agent.py-less than 1,299 PHP-1299-PHP-999-Yes.]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_literal_operand_spellings_preserve_unit_and_ambiguity[alternate.py-less than 1,299 PHP-1299-PHP-999-Under 1299 PHP.]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_literal_operand_spellings_preserve_unit_and_ambiguity[alternate.py-less than 1,299 PHP-1299-PHP-999-Yes.]
+FAILED tests/test_multi_r2_remediation.py::test_property_whole_quote_only_covers_its_committed_value[agent.py-. Delivery this week is required.]
+FAILED tests/test_multi_r2_remediation.py::test_property_whole_quote_only_covers_its_committed_value[agent.py- and it must arrive this week.]
+FAILED tests/test_multi_r2_remediation.py::test_no_cross_cart_validity_stops_without_a_measurement_cycle[agent.py]
+FAILED tests/test_multi_r2_remediation.py::test_cart_change_qualification_prevents_historical_quote_reuse[agent.py]
+FAILED tests/test_multi_r2_remediation.py::test_positive_property_source_cannot_cover_a_negated_decoded_requirement[agent.py-clarification]
+FAILED tests/test_multi_r2_remediation.py::test_positive_property_source_cannot_cover_a_negated_decoded_requirement[alternate.py-clarification]
+FAILED tests/test_multi_r2_remediation.py::test_scoped_preference_accounts_for_the_actual_field_operator_and_tail[agent.py-Capacity must be at least 16. Delivery Friday is required.-answered-False]
+FAILED tests/test_multi_r2_remediation.py::test_scoped_preference_accounts_for_the_actual_field_operator_and_tail[alternate.py-Capacity must be at most 16.-answered-False]
+FAILED tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[stockout-alternate.py-multi_optimizer]
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_correctly_sourced_alternative_loss_wording[alternate.py-True-h2-b]
+14 failed, 2284 passed in 1193.76s (0:19:53)
+exit=1

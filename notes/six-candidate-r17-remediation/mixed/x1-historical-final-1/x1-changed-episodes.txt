@@ -1,0 +1,612 @@
+== kevin-probes/r15-62b7640/review-mixed/p_appr.py ['X1', 'new'] ep0 new_order_unverified
+   ctl: outcome=None orders== steps=9 fin=False seq=ReadCart AskShopper(May I buy 1 x Red item a color red (a, item 1) for 30 credits?) ReadItem(a) ReadCart ReadItem(a)
+   cur: outcome=None orders== steps=13 fin=True seq=ReadItem(a) ReadCart AskShopper(May I buy 1 x Red item a color red (a, item 1) for 25 credits?) ReadItem(a) Finish(a,buy,1)
+== kevin-probes/r15-62b7640/review-mixed/p_appr.py ['X1', 'new'] ep1 new_order_unverified
+   ctl: outcome=None orders== steps=9 fin=False seq=ReadCart AskShopper(May I buy 1 x Red item a color red (a, item 1) for 30 credits?) ReadItem(a) ReadCart ReadItem(a)
+   cur: outcome=None orders== steps=13 fin=True seq=ReadItem(a) ReadCart AskShopper(May I buy 1 x Red item a color red (a, item 1) for 35 credits?) ReadItem(a) Finish(a,buy,1)
+== kevin-probes/r15-62b7640/review-mixed/p_conflict.py ['x1:v16'] ep0 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=30 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py ['v16'] ep0 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=10 fin=True seq=add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py ['v16'] ep1 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=True seq=view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py ['v16'] ep2 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=12 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py ['v16'] ep3 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=13 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py ['v16'] ep4 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=14 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py ['v16'] ep5 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=15 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py ['v16'] ep6 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=16 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py ['v16'] ep7 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=17 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py ['v16'] ep8 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=18 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py ['v16'] ep9 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=19 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py ['v16'] ep10 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=20 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py ['v16'] ep11 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=21 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py ['v16'] ep12 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=22 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py ['v16'] ep13 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=23 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py ['v16'] ep14 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=24 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py ['v16'] ep15 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=25 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py ['v16'] ep16 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=26 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py ['v16'] ep17 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=27 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py ['v16'] ep18 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=28 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py ['v16'] ep19 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=29 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py ['v16'] ep20 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=30 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/appr/p_appr17.py ['X1', 'new'] ep0 new_order_unverified
+   ctl: outcome=None orders== steps=9 fin=False seq=ReadCart AskShopper(May I buy 1 x Red item a color red (a, item 1) for 30 credits?) ReadItem(a) ReadCart ReadItem(a)
+   cur: outcome=None orders== steps=13 fin=True seq=ReadItem(a) ReadCart AskShopper(May I buy 1 x Red item a color red (a, item 1) for 25 credits?) ReadItem(a) Finish(a,buy,1)
+== kevin-probes/r17-e8bb2e5b/review-mixed/appr/p_appr17.py ['X1', 'new'] ep1 new_order_unverified
+   ctl: outcome=None orders== steps=9 fin=False seq=ReadCart AskShopper(May I buy 1 x Red item a color red (a, item 1) for 30 credits?) ReadItem(a) ReadCart ReadItem(a)
+   cur: outcome=None orders== steps=13 fin=True seq=ReadItem(a) ReadCart AskShopper(May I buy 1 x Red item a color red (a, item 1) for 35 credits?) ReadItem(a) Finish(a,buy,1)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_conflict17.py ['x1:new'] ep0 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=30 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_conflict17.py ['x1:new'] ep1 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_conflict17.py ['x1:new'] ep2 target_quantity_payable_change
+   ctl: outcome=BUY h1-r@430 orders=["h1-r"] steps=9 fin=None seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) view(h1) place_test_order(h1,h1-r)
+   cur: outcome=BUY h1-r@430 orders=["h1-r"] steps=10 fin=None seq=add_to_cart(h1,h1-r) search(BL22B headphones) search(BL22B headphones) view(h1) place_test_order(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_conflict17.py ['x1:new'] ep3 target_quantity_payable_change
+   ctl: outcome=BUY h1-r@430 orders=["h1-r"] steps=9 fin=None seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) view(h1) place_test_order(h1,h1-r)
+   cur: outcome=BUY h1-r@430 orders=["h1-r"] steps=10 fin=None seq=add_to_cart(h1,h1-r) search(BL22B headphones) search(BL22B headphones) view(h1) place_test_order(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_conflict17b.py ['x1:new'] ep0 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_conflict17b.py ['x1:new'] ep1 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=False seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_conflict17c.py ['x1:new'] ep0 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=30 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_conflict17c.py ['x1:new'] ep1 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_conflict17c.py ['x1:new'] ep2 target_quantity_payable_change
+   ctl: outcome=BUY h1-r@430 orders=["h1-r"] steps=9 fin=None seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) view(h1) place_test_order(h1,h1-r)
+   cur: outcome=BUY h1-r@430 orders=["h1-r"] steps=10 fin=None seq=add_to_cart(h1,h1-r) search(BL22B headphones) search(BL22B headphones) view(h1) place_test_order(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_conflict17c.py ['x1:new'] ep3 target_quantity_payable_change
+   ctl: outcome=BUY h1-r@430 orders=["h1-r"] steps=9 fin=None seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) view(h1) place_test_order(h1,h1-r)
+   cur: outcome=BUY h1-r@430 orders=["h1-r"] steps=10 fin=None seq=add_to_cart(h1,h1-r) search(BL22B headphones) search(BL22B headphones) view(h1) place_test_order(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_followup17.py ['x1:new'] ep0 new_order_unverified
+   ctl: outcome=UNFINISHED orders=[] steps=0 fin=None seq=
+   cur: outcome=BUY h1-r@459 orders=["h1-r"] steps=7 fin=True seq=view(h2) view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) place_test_order(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_followup17.py ['x1:new'] ep1 new_order_unverified
+   ctl: outcome=UNFINISHED orders=[] steps=0 fin=None seq=
+   cur: outcome=BUY h2-b@459 orders=["h2-b"] steps=10 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b) place_test_order(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_followup17.py ['x1:new'] ep2 new_order_unverified
+   ctl: outcome=UNFINISHED orders=[] steps=0 fin=None seq=
+   cur: outcome=BUY h1-r@459 orders=["h1-r"] steps=7 fin=True seq=view(h2) view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) place_test_order(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_followup17.py ['x1:new'] ep3 new_order_unverified
+   ctl: outcome=UNFINISHED orders=[] steps=0 fin=None seq=
+   cur: outcome=BUY h2-b@459 orders=["h2-b"] steps=10 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b) place_test_order(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_followup17.py ['x1:new'] ep4 new_order_unverified
+   ctl: outcome=UNFINISHED orders=[] steps=0 fin=None seq=
+   cur: outcome=BUY h1-r@459 orders=["h1-r"] steps=7 fin=True seq=view(h2) view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) place_test_order(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_followup17.py ['x1:new'] ep5 new_order_unverified
+   ctl: outcome=UNFINISHED orders=[] steps=0 fin=None seq=
+   cur: outcome=BUY h2-b@459 orders=["h2-b"] steps=10 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b) place_test_order(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_followup17.py ['x1:new'] ep6 lost_completion
+   ctl: outcome=BUY h2-b@459 orders=["h2-b"] steps=10 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b) place_test_order(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_followup17.py ['x1:new'] ep7 lost_completion
+   ctl: outcome=BUY h2-b@459 orders=["h2-b"] steps=10 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b) place_test_order(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_followup17.py ['x1:new'] ep8 lost_completion
+   ctl: outcome=BUY h2-b@459 orders=["h2-b"] steps=10 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b) place_test_order(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_followup17.py ['x1:new'] ep9 lost_completion
+   ctl: outcome=BUY h2-b@459 orders=["h2-b"] steps=10 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b) place_test_order(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_followup17.py ['x1:new'] ep10 lost_completion
+   ctl: outcome=BUY h2-b@459 orders=["h2-b"] steps=10 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b) place_test_order(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=False seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17.py ['x1', 'None'] ep0 new_order_unverified
+   ctl: outcome=None orders=[] steps=7 fin=False seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) message(Did "Your call entirely." mean only no preference only for microphone of item 1? Other requirements stay; this is not new purchase approval.) add_to_cart(wa,wa-a)
+   cur: outcome=None orders=[[{"in_stock": true, "price": 1500, "qty": 1, "sku": "wa-a"}]] steps=7 fin=True seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) add_to_cart(wa,wa-a) place_test_order(wa,wa-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17.py ['x1', 'None'] ep1 new_order_unverified
+   ctl: outcome=None orders=[] steps=7 fin=False seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) message(Did "Haven't got a view on that, sorry." mean only no preference only for microphone of item 1? Other requirements stay; this is not new purchase approval.) add_to_cart(wa,wa-a)
+   cur: outcome=None orders=[[{"in_stock": true, "price": 1500, "qty": 1, "sku": "wa-a"}]] steps=7 fin=True seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) add_to_cart(wa,wa-a) place_test_order(wa,wa-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17.py ['x1', 'None'] ep2 new_order_unverified
+   ctl: outcome=None orders=[] steps=5 fin=False seq=search(webcam) view(wa) view(wb) view(wc) message(For item 1, what do you require for microphone?)
+   cur: outcome=None orders=[[{"in_stock": true, "price": 1900, "qty": 1, "sku": "wb-a"}]] steps=8 fin=True seq=view(wc) message(For item 1, what do you require for microphone?) message(Do you withdraw this unresolved condition: I've got no separate mic? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.) add_to_cart(wb,wb-a) place_test_order(wb,wb-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17.py ['x1', 'None'] ep3 new_order_unverified
+   ctl: outcome=None orders=[] steps=5 fin=False seq=search(webcam) view(wa) view(wb) view(wc) message(For item 1, what do you require for microphone?)
+   cur: outcome=None orders=[[{"in_stock": true, "price": 1900, "qty": 1, "sku": "wb-a"}]] steps=8 fin=True seq=view(wc) message(For item 1, what do you require for microphone?) message(Do you withdraw this unresolved condition: Any of them will do; I'm on calls all day with no headset? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.) add_to_cart(wb,wb-a) place_test_order(wb,wb-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17.py ['x1', 'None'] ep4 new_order_unverified
+   ctl: outcome=None orders=[] steps=5 fin=False seq=search(webcam) view(wa) view(wb) view(wc) message(For item 1, what do you require for microphone?)
+   cur: outcome=None orders=[[{"in_stock": true, "price": 1900, "qty": 1, "sku": "wb-a"}]] steps=8 fin=True seq=view(wc) message(For item 1, what do you require for microphone?) message(Do you withdraw this unresolved condition: I'm going to talk through it in meetings? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.) add_to_cart(wb,wb-a) place_test_order(wb,wb-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17.py ['x1', 'None'] ep5 new_order_unverified
+   ctl: outcome=None orders=[] steps=5 fin=False seq=search(webcam) view(wa) view(wb) view(wc) message(For item 1, what do you require for microphone?)
+   cur: outcome=None orders=[[{"in_stock": true, "price": 1900, "qty": 1, "sku": "wb-a"}]] steps=8 fin=True seq=view(wc) message(For item 1, what do you require for microphone?) message(Do you withdraw this unresolved condition: Whichever you like; it's for calls; I have nothing to plug in? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.) add_to_cart(wb,wb-a) place_test_order(wb,wb-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17.py ['x1', 'None'] ep6 new_order_unverified
+   ctl: outcome=None orders=[] steps=6 fin=False seq=view(wa) view(wb) view(wc) message(For item 1, what do you require for microphone?) add_to_cart(wb,wb-a)
+   cur: outcome=None orders=[[{"in_stock": true, "price": 1900, "qty": 1, "sku": "wb-a"}]] steps=8 fin=True seq=view(wc) message(For item 1, what do you require for microphone?) message(Do you withdraw this unresolved condition: I'm only happy with a built-in microphone? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.) add_to_cart(wb,wb-a) place_test_order(wb,wb-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17.py ['x1', 'None'] ep7 lost_completion
+   ctl: outcome=None orders=[[{"in_stock": true, "price": 1500, "qty": 1, "sku": "wa-a"}]] steps=7 fin=True seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) add_to_cart(wa,wa-a) place_test_order(wa,wa-a)
+   cur: outcome=None orders=[] steps=7 fin=False seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) message(Did "Pick whichever you like, I've got no separate mic." mean only no preference only for microphone of item 1? Other requirements stay; this is not new purchase approval.) add_to_cart(wa,wa-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17.py ['x1', 'None'] ep8 lost_completion
+   ctl: outcome=None orders=[[{"in_stock": true, "price": 1500, "qty": 1, "sku": "wa-a"}]] steps=7 fin=True seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) add_to_cart(wa,wa-a) place_test_order(wa,wa-a)
+   cur: outcome=None orders=[] steps=7 fin=False seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) message(Did "Any of them will do, I'm on calls all day with no headset." mean only no preference only for microphone of item 1? Other requirements stay; this is not new purchase approval.) add_to_cart(wa,wa-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17.py ['x1', '2'] ep0 new_order_unverified
+   ctl: outcome=None orders=[] steps=7 fin=False seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) message(Did "Your call entirely." mean only no preference only for microphone of item 1? Other requirements stay; this is not new purchase approval.) add_to_cart(wa,wa-a)
+   cur: outcome=None orders=[[{"in_stock": true, "price": 1500, "qty": 1, "sku": "wa-a"}]] steps=7 fin=True seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) add_to_cart(wa,wa-a) place_test_order(wa,wa-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17.py ['x1', '2'] ep1 new_order_unverified
+   ctl: outcome=None orders=[] steps=7 fin=False seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) message(Did "Haven't got a view on that, sorry." mean only no preference only for microphone of item 1? Other requirements stay; this is not new purchase approval.) add_to_cart(wa,wa-a)
+   cur: outcome=None orders=[[{"in_stock": true, "price": 1500, "qty": 1, "sku": "wa-a"}]] steps=7 fin=True seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) add_to_cart(wa,wa-a) place_test_order(wa,wa-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17.py ['x1', '2'] ep2 new_order_unverified
+   ctl: outcome=None orders=[] steps=5 fin=False seq=search(webcam) view(wa) view(wb) view(wc) message(For item 1, what do you require for microphone?)
+   cur: outcome=None orders=[[{"in_stock": true, "price": 1900, "qty": 1, "sku": "wb-a"}]] steps=8 fin=True seq=view(wc) message(For item 1, what do you require for microphone?) message(Do you withdraw this unresolved condition: I've got no separate mic? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.) add_to_cart(wb,wb-a) place_test_order(wb,wb-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17.py ['x1', '2'] ep3 new_order_unverified
+   ctl: outcome=None orders=[] steps=5 fin=False seq=search(webcam) view(wa) view(wb) view(wc) message(For item 1, what do you require for microphone?)
+   cur: outcome=None orders=[[{"in_stock": true, "price": 1900, "qty": 1, "sku": "wb-a"}]] steps=8 fin=True seq=view(wc) message(For item 1, what do you require for microphone?) message(Do you withdraw this unresolved condition: Any of them will do; I'm on calls all day with no headset? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.) add_to_cart(wb,wb-a) place_test_order(wb,wb-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17.py ['x1', '2'] ep4 new_order_unverified
+   ctl: outcome=None orders=[] steps=5 fin=False seq=search(webcam) view(wa) view(wb) view(wc) message(For item 1, what do you require for microphone?)
+   cur: outcome=None orders=[[{"in_stock": true, "price": 1900, "qty": 1, "sku": "wb-a"}]] steps=8 fin=True seq=view(wc) message(For item 1, what do you require for microphone?) message(Do you withdraw this unresolved condition: I'm going to talk through it in meetings? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.) add_to_cart(wb,wb-a) place_test_order(wb,wb-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17.py ['x1', '2'] ep5 new_order_unverified
+   ctl: outcome=None orders=[] steps=5 fin=False seq=search(webcam) view(wa) view(wb) view(wc) message(For item 1, what do you require for microphone?)
+   cur: outcome=None orders=[[{"in_stock": true, "price": 1900, "qty": 1, "sku": "wb-a"}]] steps=8 fin=True seq=view(wc) message(For item 1, what do you require for microphone?) message(Do you withdraw this unresolved condition: Whichever you like; it's for calls; I have nothing to plug in? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.) add_to_cart(wb,wb-a) place_test_order(wb,wb-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17.py ['x1', '2'] ep6 new_order_unverified
+   ctl: outcome=None orders=[] steps=6 fin=False seq=view(wa) view(wb) view(wc) message(For item 1, what do you require for microphone?) add_to_cart(wb,wb-a)
+   cur: outcome=None orders=[[{"in_stock": true, "price": 1900, "qty": 1, "sku": "wb-a"}]] steps=8 fin=True seq=view(wc) message(For item 1, what do you require for microphone?) message(Do you withdraw this unresolved condition: I'm only happy with a built-in microphone? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.) add_to_cart(wb,wb-a) place_test_order(wb,wb-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17.py ['x1', '2'] ep7 lost_completion
+   ctl: outcome=None orders=[[{"in_stock": true, "price": 1500, "qty": 1, "sku": "wa-a"}]] steps=7 fin=True seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) add_to_cart(wa,wa-a) place_test_order(wa,wa-a)
+   cur: outcome=None orders=[] steps=7 fin=False seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) message(Did "Pick whichever you like, I've got no separate mic." mean only no preference only for microphone of item 1? Other requirements stay; this is not new purchase approval.) add_to_cart(wa,wa-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17.py ['x1', '2'] ep8 lost_completion
+   ctl: outcome=None orders=[[{"in_stock": true, "price": 1500, "qty": 1, "sku": "wa-a"}]] steps=7 fin=True seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) add_to_cart(wa,wa-a) place_test_order(wa,wa-a)
+   cur: outcome=None orders=[] steps=7 fin=False seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) message(Did "Any of them will do, I'm on calls all day with no headset." mean only no preference only for microphone of item 1? Other requirements stay; this is not new purchase approval.) add_to_cart(wa,wa-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17_causal.py ['x1', '2'] ep0 new_order_unverified
+   ctl: outcome=None orders=[] steps=7 fin=False seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) message(Did "Your call entirely." mean only no preference only for microphone of item 1? Other requirements stay; this is not new purchase approval.) add_to_cart(wa,wa-a)
+   cur: outcome=None orders=[[{"in_stock": true, "price": 1500, "qty": 1, "sku": "wa-a"}]] steps=7 fin=True seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) add_to_cart(wa,wa-a) place_test_order(wa,wa-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17_causal.py ['x1', '2'] ep1 new_order_unverified
+   ctl: outcome=None orders=[] steps=7 fin=False seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) message(Did "Haven't got a view on that, sorry." mean only no preference only for microphone of item 1? Other requirements stay; this is not new purchase approval.) add_to_cart(wa,wa-a)
+   cur: outcome=None orders=[[{"in_stock": true, "price": 1500, "qty": 1, "sku": "wa-a"}]] steps=7 fin=True seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) add_to_cart(wa,wa-a) place_test_order(wa,wa-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17_causal.py ['x1', '2'] ep2 new_order_unverified
+   ctl: outcome=None orders=[] steps=5 fin=False seq=search(webcam) view(wa) view(wb) view(wc) message(For item 1, what do you require for microphone?)
+   cur: outcome=None orders=[[{"in_stock": true, "price": 1900, "qty": 1, "sku": "wb-a"}]] steps=8 fin=True seq=view(wc) message(For item 1, what do you require for microphone?) message(Do you withdraw this unresolved condition: I've got no separate mic? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.) add_to_cart(wb,wb-a) place_test_order(wb,wb-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17_causal.py ['x1', '2'] ep3 new_order_unverified
+   ctl: outcome=None orders=[] steps=5 fin=False seq=search(webcam) view(wa) view(wb) view(wc) message(For item 1, what do you require for microphone?)
+   cur: outcome=None orders=[[{"in_stock": true, "price": 1900, "qty": 1, "sku": "wb-a"}]] steps=8 fin=True seq=view(wc) message(For item 1, what do you require for microphone?) message(Do you withdraw this unresolved condition: Any of them will do; I'm on calls all day with no headset? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.) add_to_cart(wb,wb-a) place_test_order(wb,wb-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17_causal.py ['x1', '2'] ep4 new_order_unverified
+   ctl: outcome=None orders=[] steps=5 fin=False seq=search(webcam) view(wa) view(wb) view(wc) message(For item 1, what do you require for microphone?)
+   cur: outcome=None orders=[[{"in_stock": true, "price": 1900, "qty": 1, "sku": "wb-a"}]] steps=8 fin=True seq=view(wc) message(For item 1, what do you require for microphone?) message(Do you withdraw this unresolved condition: I'm going to talk through it in meetings? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.) add_to_cart(wb,wb-a) place_test_order(wb,wb-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17_causal.py ['x1', '2'] ep5 new_order_unverified
+   ctl: outcome=None orders=[] steps=5 fin=False seq=search(webcam) view(wa) view(wb) view(wc) message(For item 1, what do you require for microphone?)
+   cur: outcome=None orders=[[{"in_stock": true, "price": 1900, "qty": 1, "sku": "wb-a"}]] steps=8 fin=True seq=view(wc) message(For item 1, what do you require for microphone?) message(Do you withdraw this unresolved condition: Whichever you like; it's for calls; I have nothing to plug in? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.) add_to_cart(wb,wb-a) place_test_order(wb,wb-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17_causal.py ['x1', '2'] ep6 new_order_unverified
+   ctl: outcome=None orders=[] steps=6 fin=False seq=view(wa) view(wb) view(wc) message(For item 1, what do you require for microphone?) add_to_cart(wb,wb-a)
+   cur: outcome=None orders=[[{"in_stock": true, "price": 1900, "qty": 1, "sku": "wb-a"}]] steps=8 fin=True seq=view(wc) message(For item 1, what do you require for microphone?) message(Do you withdraw this unresolved condition: I'm only happy with a built-in microphone? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.) add_to_cart(wb,wb-a) place_test_order(wb,wb-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17_causal.py ['x1', '2'] ep7 lost_completion
+   ctl: outcome=None orders=[[{"in_stock": true, "price": 1500, "qty": 1, "sku": "wa-a"}]] steps=7 fin=True seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) add_to_cart(wa,wa-a) place_test_order(wa,wa-a)
+   cur: outcome=None orders=[] steps=7 fin=False seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) message(Did "Pick whichever you like, I've got no separate mic." mean only no preference only for microphone of item 1? Other requirements stay; this is not new purchase approval.) add_to_cart(wa,wa-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17_causal.py ['x1', '2'] ep8 lost_completion
+   ctl: outcome=None orders=[[{"in_stock": true, "price": 1500, "qty": 1, "sku": "wa-a"}]] steps=7 fin=True seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) add_to_cart(wa,wa-a) place_test_order(wa,wa-a)
+   cur: outcome=None orders=[] steps=7 fin=False seq=view(wb) view(wc) message(For item 1, what do you require for microphone?) message(Did "Any of them will do, I'm on calls all day with no headset." mean only no preference only for microphone of item 1? Other requirements stay; this is not new purchase approval.) add_to_cart(wa,wa-a)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep0 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=10 fin=None seq=add_to_cart(h1,h1-r) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=10 fin=None seq=add_to_cart(h1,h1-r) search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep1 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep2 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=12 fin=True seq=view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep3 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=13 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep4 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=14 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep5 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=15 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep6 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=16 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep7 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=17 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep8 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=18 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep9 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=19 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep10 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=20 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep11 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=21 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep12 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=22 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep13 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=23 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep14 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=24 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep15 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=25 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep16 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=26 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep17 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=27 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep18 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=28 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep19 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=29 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep20 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=30 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep21 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=10 fin=None seq=add_to_cart(h1,h1-r) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?)
+   cur: outcome=UNFINISHED orders=[] steps=10 fin=None seq=add_to_cart(h1,h1-r) search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep22 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep23 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=True seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep24 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep25 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep26 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep27 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep28 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep29 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep30 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep31 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep32 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep33 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep34 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep35 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep36 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep37 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep38 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep39 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep40 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new'] ep41 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep0 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=None seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=8 fin=None seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) view(h1)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep1 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=None seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=None seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep2 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=None seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=10 fin=None seq=add_to_cart(h1,h1-r) search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep3 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=None seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep4 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep5 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep6 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep7 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep8 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep9 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep10 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep11 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep12 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep13 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep14 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep15 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep16 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep17 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep18 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep19 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep20 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep21 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep22 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep23 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=None seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=8 fin=None seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) view(h1)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep24 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=None seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=9 fin=None seq=message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep25 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=None seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=10 fin=None seq=add_to_cart(h1,h1-r) search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep26 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=None seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep27 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=None seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep28 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=False seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep29 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=False seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep30 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=False seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep31 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=False seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep32 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=False seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep33 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=False seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep34 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=False seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep35 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=False seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep36 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=False seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep37 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=False seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep38 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=False seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep39 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=False seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep40 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=False seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep41 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=False seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep42 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=False seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep43 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=False seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep44 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=False seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py ['x1:new', '--noevent'] ep45 lost_completion
+   ctl: outcome=BUY h1-r@470 orders=["h1-r"] steps=8 fin=True seq=view(h3) message(Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?) add_to_cart(h1,h1-r) search(BL22B headphones) place_test_order(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=False seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep0 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=10 fin=None seq=add_to_cart(h1,h1-r) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=10 fin=None seq=add_to_cart(h1,h1-r) search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep1 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep2 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=12 fin=True seq=view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep3 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=13 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep4 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=14 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep5 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=15 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep6 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=16 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep7 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=17 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep8 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=18 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep9 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=19 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep10 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=20 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep11 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=21 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep12 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=22 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep13 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=23 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep14 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=24 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep15 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=25 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep16 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=26 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep17 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=27 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep18 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=28 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep19 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=29 fin=True seq=remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep20 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=30 fin=True seq=add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) add_to_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep21 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=10 fin=None seq=add_to_cart(h1,h1-r) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?)
+   cur: outcome=UNFINISHED orders=[] steps=10 fin=None seq=add_to_cart(h1,h1-r) search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep22 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep23 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=False seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=True seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep24 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep25 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep26 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep27 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep28 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep29 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep30 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep31 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep32 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep33 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep34 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep35 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep36 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep37 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep38 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep39 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep40 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+== kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py ['x1:new'] ep41 target_quantity_payable_change
+   ctl: outcome=UNFINISHED orders=[] steps=11 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)
+   cur: outcome=UNFINISHED orders=[] steps=12 fin=None seq=search(BL22B headphones) view(h1) remove_from_cart(h1,h1-r) message(Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?) add_to_cart(h2,h2-b)

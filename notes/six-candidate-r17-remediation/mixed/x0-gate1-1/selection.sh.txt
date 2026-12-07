@@ -1,0 +1,18 @@
+#!/bin/bash
+# usage: x0gate.sh OUTDIR  -- X0 nodes of both frozen MIXED R17 files, in parallel shards
+out=$1; mkdir -p $out
+cd /work/_tensor/oro/private/oro
+export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0
+L=tests/test_six_candidate_r17_mixed_live_acceptance.py
+P=tests/test_six_candidate_r17_mixed_acceptance.py
+run() { name=$1; shift; timeout 1500 python3 -m pytest -p no:cacheprovider -q -rf --tb=line "$@" > $out/$name.log 2>&1; }
+run p1a $P -k "X0 and (fresh or value or cooccurring or indifference or consent or denial)" &
+run p1b $P -k "X0 and receipt" &
+run p1c $P -k "X0 and not (fresh or value or cooccurring or indifference or consent or denial or receipt)" &
+run l1 $L -k "X0 and (s6_no_fit or s6_eligible or s6_cheapest or s5_renamed or s1_ or s2_)" &
+run l2 $L -k "X0 and s4_" &
+run l3 $L -k "X0 and s3_" &
+run l4 $L -k "(X0 and s6_roster) or (X0 and s6_definitive) or (X0 and s6_temporary) or s6_compact" &
+run l5 $L -k "x0_membership" &
+wait
+for f in $out/*.log; do echo "$(basename $f): $(grep -E '[0-9]+ (passed|failed|deselected)' $f | tail -1)"; done

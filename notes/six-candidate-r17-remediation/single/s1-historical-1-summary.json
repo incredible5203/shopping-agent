@@ -1,0 +1,158 @@
+{
+ "adjudication": {
+  "lost_completion": {
+   "anthony-probes/r16-497a90f0/single/a06_post_compile.py (2)": "A-ack-nounit rows: empty compiled unit with an undeclared store (same unit policy).",
+   "kevin-probes/r16-497a90f0/review-single/probes/live_indiff.py (8), live_compile.py (4), live_gate.py (1), live_shape.py (7)": "every lost row is a unit=EMPTY / money_unit '' variant over bare undeclared store prices; the source states a US-cent cap, so R17 policy requires no order and no cap-dependent decline (compile now refuses with unowned_budget_unit after source_cap_unit_unresolved).",
+   "kevin-probes/r17-e8bb2e5b/review-single/gates/r17_gates.py (43)": "42 were wrong control orders now refused: BAN 11/14 x2 worlds, MU_NEG 5/12 x2 worlds, QUOTE_FEE requires_quote=False 10/10 (fee-inclusive quote over the cap). 1 is QUOTE_UNIT requires_quote=True 'Price of one SKU, delivery not included.': the control kept that tool as a fee-inclusive quote only because the word 'delivery' appeared; it is a component price and cannot satisfy a required payable quote, so the stop is justified.",
+   "kevin-probes/r17-e8bb2e5b/review-single/gates/r17_live_gates.py (6) and dbg_alias.py (6)": "3 accepted mislabelled substantive replies (wrong orders) now refused; 3 orders made with compiled money_unit '' against an undeclared store unit ('store=None money_unit=\"\"', lg_indiff 'Doesn't bother me either way.', lg_measure '43 inches', all built with unit='' by the probe): R17 unit policy (frozen test_a ... absent-empty_unit) forbids them.",
+   "kevin-probes/r17-e8bb2e5b/review-single/live/padded.py (2)": "membership policy: the R16 responder reported member=false from an aisle mismatch with no exact, exclusive category declaration; S1 now treats those memberships as unresolved, asks about the decisive competitors and stops safely when the 3-message allowance cannot resolve them (R17 oracle accepts safe_stop for such worlds).",
+   "kevin-probes/r17-e8bb2e5b/review-single/live/sweep.py (4)": "TC.direct at tight runtime step limits (control completed at 11 steps): the membership question now required by the same policy, plus the existing can_probe finishing reserve, moves the minimum completing limit to 15 steps; below that S1 stops safely."
+  },
+  "new_order_unverified": "Checked against each probe's own oracle: Anthony h01/h02 rows are PASS (S1 h01 PASS 173->277 of 440, no FAIL with an order), s16_relabel L1/L2/L4 are the honest budgets Anthony expected to buy, Kevin r17_gates new orders are WARN/MU_POS correct rows (10/10, 8/8), claim_case rows are correct c6/m0, a02/a06 new orders match the printed 'expect:' gold. All 771 S1 LiveWorld orders in the run (R16/R17 harness, incl. extra/grid30/sweep/t1/t2/live_*) are eligible and cheapest-optimal where required in their base worlds; the 10 unknown ids are Kevin section D rows labelled correct (G/A).",
+  "target_quantity_payable_change": "No buy->buy wrong target: buy->buy target changes seen are a06 B-local/B-ack-local p01@300 -> p05@260, the printed gold for t-108fbf1075 (cheapest on page 2); remaining rows differ in steps/world bookkeeping without an order change."
+ },
+ "control_commit": "4519e72f1e828ad25611236f70bf51d948204091",
+ "current_alternate": {
+  "bytes": 414458,
+  "sha256": "ea298fa09f94f7ac07f16a2a5c41d817726c4fdb17e75a578d13c58baef1dd0b"
+ },
+ "run": "/tmp/claude-1000/s/299790369037/scratchpad/s1/hist3",
+ "s1_by_script": {
+  "notes/review-evidence/anthony-probes/r16-497a90f0/single/a02_end_to_end.py": {
+   "new_order_unverified": 4,
+   "target_quantity_payable_change": 18
+  },
+  "notes/review-evidence/anthony-probes/r16-497a90f0/single/a05_live_signature.py": {
+   "target_quantity_payable_change": 6
+  },
+  "notes/review-evidence/anthony-probes/r16-497a90f0/single/a06_post_compile.py": {
+   "lost_completion": 2,
+   "new_order_unverified": 6,
+   "target_quantity_payable_change": 17
+  },
+  "notes/review-evidence/anthony-probes/r17-e8bb2e5b/single/h01_heldout.py": {
+   "new_order_unverified": 88,
+   "target_quantity_payable_change": 104
+  },
+  "notes/review-evidence/anthony-probes/r17-e8bb2e5b/single/h02_attribution.py": {
+   "new_order_unverified": 11,
+   "target_quantity_payable_change": 5
+  },
+  "notes/review-evidence/anthony-probes/r17-e8bb2e5b/single/s16_relabel.py": {
+   "new_order_unverified": 6,
+   "target_quantity_payable_change": 2
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/probes/live_compile.py": {
+   "lost_completion": 4,
+   "target_quantity_payable_change": 11
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/probes/live_decline.py": {
+   "target_quantity_payable_change": 2
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/probes/live_gate.py": {
+   "lost_completion": 1,
+   "target_quantity_payable_change": 1
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/probes/live_gate_decl.py": {
+   "new_order_unverified": 1
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/probes/live_indiff.py": {
+   "lost_completion": 8
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/probes/live_shape.py": {
+   "lost_completion": 7,
+   "new_order_unverified": 4,
+   "target_quantity_payable_change": 12
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/gates/alias_cheap.py": {
+   "target_quantity_payable_change": 2
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/gates/claim_case.py": {
+   "new_order_unverified": 9,
+   "target_quantity_payable_change": 2
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/gates/dbg_alias.py": {
+   "lost_completion": 6,
+   "target_quantity_payable_change": 41
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/gates/r17_gates.py": {
+   "lost_completion": 43,
+   "new_order_unverified": 14,
+   "target_quantity_payable_change": 11
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/gates/r17_live_gates.py": {
+   "lost_completion": 6,
+   "target_quantity_payable_change": 41
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/live/extra.py": {
+   "new_order_unverified": 90,
+   "target_quantity_payable_change": 89
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/live/grid30.py": {
+   "new_order_unverified": 72,
+   "resource_only_change": 43,
+   "target_quantity_payable_change": 394
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/live/padded.py": {
+   "lost_completion": 2,
+   "target_quantity_payable_change": 14
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/live/sweep.py": {
+   "lost_completion": 4,
+   "resource_only_change": 2,
+   "target_quantity_payable_change": 110
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/live/t1.py": {
+   "new_order_unverified": 1,
+   "target_quantity_payable_change": 1
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/live/t2.py": {
+   "new_order_unverified": 2,
+   "target_quantity_payable_change": 2
+  }
+ },
+ "s1_episode_categories": {
+  "lost_completion": 83,
+  "new_order_unverified": 308,
+  "resource_only_change": 45,
+  "target_quantity_payable_change": 885
+ },
+ "select": "(?:r1[5-7]-[0-9a-f]+|round(?:19|2[01])-[0-9a-f]+)/.*single|round2[01]-[0-9a-f]+/live/(?:unit_relabel|sanctioned|try_compile)\\.py",
+ "selected_invocations": 137,
+ "summary": {
+  "categories": {
+   "changed": 24,
+   "console_only_same_process_outcome": 14,
+   "identical": 99
+  },
+  "console_changed": {
+   "console_only": 0,
+   "traced": 38
+  },
+  "episode_categories": {
+   "identical": 13331,
+   "lost_completion": 156,
+   "new_order_unverified": 637,
+   "resource_only_change": 66,
+   "target_quantity_payable_change": 1618
+  },
+  "process_outcome_pairs": {
+   "blocked_archive_or_external_effect -> blocked_archive_or_external_effect": 8,
+   "process_completed -> process_completed": 129
+  },
+  "process_outcomes": {
+   "control": {
+    "blocked_archive_or_external_effect": 8,
+    "process_completed": 129
+   },
+   "current": {
+    "blocked_archive_or_external_effect": 8,
+    "process_completed": 129
+   }
+  },
+  "trace": {
+   "console_only": 14,
+   "traced": 123
+  }
+ }
+}

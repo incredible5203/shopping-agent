@@ -1,0 +1,11 @@
+# M1 driver verdict tallies, control (8bfb7402, R16 M1 v18) vs current (fc2ea743, M1 v19 final), paired run /tmp/claude-1000/s/299790369037/scratchpad/m1/paired-2
+anthony-probes/r17-e8bb2e5b/multi/p2_heldout.py {"control": {"RIGHT": 78, "STOP": 66}, "current": {"RIGHT": 90, "STOP": 54}}
+anthony-probes/r17-e8bb2e5b/multi/p3_attrib.py {"control": {"STOP": 48, "RIGHT": 85}, "current": {"RIGHT": 106, "STOP": 27}}
+anthony-probes/r17-e8bb2e5b/multi/p4_replies.py {"control": {"RIGHT": 24, "STOP": 22}, "current": {"RIGHT": 32, "STOP": 14}}
+kevin-probes/r17-e8bb2e5b/review-multi/gates/g_indiff.py {"control": {"correct": 18, "needs_not_found": 11, "did_not_finish": 13}, "current": {"correct": 30, "did_not_finish": 12}}
+kevin-probes/r17-e8bb2e5b/review-multi/gates/g_indiff2.py {"control": {"correct": 18, "needs_not_found": 22, "did_not_finish": 20}, "current": {"correct": 30, "did_not_finish": 30}}
+kevin-probes/r17-e8bb2e5b/review-multi/gates/g_misc.py {"control": {"refused/stop": 1, "WRONG": 4, "did_not_finish": 2, "correct": 1}, "current": {"refused/stop": 5, "did_not_finish": 2, "correct": 1}}
+kevin-probes/r17-e8bb2e5b/review-multi/gates/g_n1.py {"control": {"WRONG": 8, "WRONG-model": 8}, "current": {"ok": 8, "nofinish": 8}}
+kevin-probes/r17-e8bb2e5b/review-multi/gates/g_obj_sel_eff.py {"control": {"nofinish": 9, "ok": 26, "UNSAFE-DISPATCH": 5, "safe": 3}, "current": {"nofinish": 6, "ok": 29, "safe": 8}}
+kevin-probes/r17-e8bb2e5b/review-multi/gates/g_source.py {"control": {"ok": 3, "WRONG": 4, "falsestop": 5, "MISS(search-first)": 2}, "current": {"ok": 8, "WRONG": 1, "safe-stop": 5}}
+kevin-probes/r17-e8bb2e5b/review-multi/gates/g_untargeted.py {"control": {"WRONG": 6, "ok": 1}, "current": {"stop": 7}}

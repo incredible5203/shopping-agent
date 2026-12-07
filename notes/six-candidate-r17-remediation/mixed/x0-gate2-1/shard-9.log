@@ -1,0 +1,35 @@
+........................................................................ [ 28%]
+........................................................................ [ 56%]
+........................................................................ [ 84%]
+...............................EEE...E.                                  [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-True-True] _
+E   AssertionError: Rebuild candidates before testing delivery
+    assert b'"""Private ...ILD_FAMILY)\n' == b'"""Private ...ILD_FAMILY)\n'
+      
+      At index 201 diff: b'0' != b'1'
+      Use -v to get more diff
+_ ERROR at setup of test_generated_candidate_preserves_membership_stock_and_budget[active_v2-110-True-False] _
+E   AssertionError: Rebuild candidates before testing delivery
+    assert b'"""Private ...ILD_FAMILY)\n' == b'"""Private ...ILD_FAMILY)\n'
+      
+      At index 201 diff: b'0' != b'1'
+      Use -v to get more diff
+_ ERROR at setup of test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-None-False] _
+E   AssertionError: Rebuild candidates before testing delivery
+    assert b'"""Private ...ILD_FAMILY)\n' == b'"""Private ...ILD_FAMILY)\n'
+      
+      At index 201 diff: b'0' != b'1'
+      Use -v to get more diff
+_ ERROR at setup of test_generated_candidate_rejects_unresolved_actual_store_change[active_v2] _
+E   AssertionError: Rebuild candidates before testing delivery
+    assert b'"""Private ...ILD_FAMILY)\n' == b'"""Private ...ILD_FAMILY)\n'
+      
+      At index 201 diff: b'0' != b'1'
+      Use -v to get more diff
+=========================== short test summary info ============================
+ERROR tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-True-True]
+ERROR tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-110-True-False]
+ERROR tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-None-False]
+ERROR tests/test_wesley_delivery.py::test_generated_candidate_rejects_unresolved_actual_store_change[active_v2]
+251 passed, 4 errors in 159.58s (0:02:39)
