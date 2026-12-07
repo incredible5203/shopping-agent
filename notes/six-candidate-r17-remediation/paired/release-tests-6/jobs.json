@@ -1,0 +1,2179 @@
+{
+ "elapsed_seconds": 2405.775,
+ "integrity": {
+  "excluded_nodes": 4,
+  "excluded_nodes_executed": [],
+  "per_source": {
+   "control": {
+    "implementations/mixed_adaptive/agent.py": true,
+    "implementations/mixed_adaptive/alternate.py": true,
+    "implementations/multi_optimizer/agent.py": true,
+    "implementations/multi_optimizer/alternate.py": true,
+    "implementations/single_precision/agent.py": true,
+    "implementations/single_precision/alternate.py": true
+   },
+   "current": {
+    "implementations/mixed_adaptive/agent.py": true,
+    "implementations/mixed_adaptive/alternate.py": true,
+    "implementations/multi_optimizer/agent.py": true,
+    "implementations/multi_optimizer/alternate.py": true,
+    "implementations/single_precision/agent.py": true,
+    "implementations/single_precision/alternate.py": true
+   }
+  },
+  "sources_stable": true,
+  "tests_digest_after": {
+   "control": {
+    "files": 170,
+    "sha256": "c8c1d09ab56949befb36c34c898f833a3581c4dfe528122e72da347b35cca11d"
+   },
+   "current": {
+    "files": 170,
+    "sha256": "c8c1d09ab56949befb36c34c898f833a3581c4dfe528122e72da347b35cca11d"
+   }
+  },
+  "tests_stable": true
+ },
+ "jobs": [
+  {
+   "command": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "pytest_paired_trace",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-6-1796678232/tmp/control/shard-0",
+    "tests/test_independent_family_contracts.py",
+    "tests/test_mixed_six_remediation.py",
+    "tests/test_six_candidate_r16_single_live_acceptance.py",
+    "tests/test_multi_semantic_update.py",
+    "tests/test_mixed_r8_remediation.py",
+    "tests/test_mixed_r3_remediation.py",
+    "tests/test_six_candidate_r15_mixed_acceptance.py",
+    "tests/test_live_candidate_updates.py",
+    "tests/test_multi_r12_interfaces.py",
+    "tests/test_mixed_alternate_contracts.py",
+    "tests/test_wesley_ledger.py",
+    "tests/test_multi_r2_remediation.py",
+    "tests/test_multi_r3_remediation.py",
+    "tests/test_mixed_r6_remediation.py",
+    "tests/test_multi_r4_remediation.py",
+    "tests/test_review_runtime.py",
+    "tests/test_wesley_runner.py",
+    "tests/test_single_specialization_common.py",
+    "tests/test_multi_alternate_contracts.py",
+    "tests/test_multi_r7_remediation.py",
+    "tests/test_six_candidate_r13_mixed_protocol.py",
+    "tests/test_independent_build.py",
+    "tests/test_clarification.py",
+    "tests/test_submission_artifacts.py",
+    "tests/test_six_candidate_r17_mixed_x1_repairs.py",
+    "tests/test_six_candidate_r17_multi_m1_source_operands.py",
+    "tests/test_six_candidate_r17_mixed_x1_round2.py",
+    "tests/test_six_candidate_r17_multi_m1_round2.py",
+    "tests/test_six_candidate_r16_single_prefix_units.py",
+    "tests/test_six_candidate_r17_single_s1_round2.py",
+    "tests/test_six_candidate_r17_single_s0_round3.py",
+    "tests/test_mixed_r10_post_build.py",
+    "tests/test_six_candidate_r13_mixed_sku.py",
+    "tests/test_six_candidate_r15_single_boundaries.py",
+    "tests/test_six_candidate_r14_multi_loss_scope.py",
+    "tests/test_wesley_delivery.py",
+    "tests/test_wesley_payable.py",
+    "tests/test_delivery_evidence_output.py",
+    "--deselect",
+    "tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-110-True-False]",
+    "--deselect",
+    "tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-None-False]",
+    "--deselect",
+    "tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-True-True]",
+    "--deselect",
+    "tests/test_wesley_delivery.py::test_generated_candidate_rejects_unresolved_actual_store_change[active_v2]"
+   ],
+   "elapsed_seconds": 1255.287,
+   "kind": "pytest",
+   "label": "shard-0",
+   "paths": [
+    "tests/test_independent_family_contracts.py",
+    "tests/test_mixed_six_remediation.py",
+    "tests/test_six_candidate_r16_single_live_acceptance.py",
+    "tests/test_multi_semantic_update.py",
+    "tests/test_mixed_r8_remediation.py",
+    "tests/test_mixed_r3_remediation.py",
+    "tests/test_six_candidate_r15_mixed_acceptance.py",
+    "tests/test_live_candidate_updates.py",
+    "tests/test_multi_r12_interfaces.py",
+    "tests/test_mixed_alternate_contracts.py",
+    "tests/test_wesley_ledger.py",
+    "tests/test_multi_r2_remediation.py",
+    "tests/test_multi_r3_remediation.py",
+    "tests/test_mixed_r6_remediation.py",
+    "tests/test_multi_r4_remediation.py",
+    "tests/test_review_runtime.py",
+    "tests/test_wesley_runner.py",
+    "tests/test_single_specialization_common.py",
+    "tests/test_multi_alternate_contracts.py",
+    "tests/test_multi_r7_remediation.py",
+    "tests/test_six_candidate_r13_mixed_protocol.py",
+    "tests/test_independent_build.py",
+    "tests/test_clarification.py",
+    "tests/test_submission_artifacts.py",
+    "tests/test_six_candidate_r17_mixed_x1_repairs.py",
+    "tests/test_six_candidate_r17_multi_m1_source_operands.py",
+    "tests/test_six_candidate_r17_mixed_x1_round2.py",
+    "tests/test_six_candidate_r17_multi_m1_round2.py",
+    "tests/test_six_candidate_r16_single_prefix_units.py",
+    "tests/test_six_candidate_r17_single_s1_round2.py",
+    "tests/test_six_candidate_r17_single_s0_round3.py",
+    "tests/test_mixed_r10_post_build.py",
+    "tests/test_six_candidate_r13_mixed_sku.py",
+    "tests/test_six_candidate_r15_single_boundaries.py",
+    "tests/test_six_candidate_r14_multi_loss_scope.py",
+    "tests/test_wesley_delivery.py",
+    "tests/test_wesley_payable.py",
+    "tests/test_delivery_evidence_output.py"
+   ],
+   "returncode": 1,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "pytest_paired_trace",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-6-1796678232/tmp/current/shard-0",
+    "tests/test_independent_family_contracts.py",
+    "tests/test_mixed_six_remediation.py",
+    "tests/test_six_candidate_r16_single_live_acceptance.py",
+    "tests/test_multi_semantic_update.py",
+    "tests/test_mixed_r8_remediation.py",
+    "tests/test_mixed_r3_remediation.py",
+    "tests/test_six_candidate_r15_mixed_acceptance.py",
+    "tests/test_live_candidate_updates.py",
+    "tests/test_multi_r12_interfaces.py",
+    "tests/test_mixed_alternate_contracts.py",
+    "tests/test_wesley_ledger.py",
+    "tests/test_multi_r2_remediation.py",
+    "tests/test_multi_r3_remediation.py",
+    "tests/test_mixed_r6_remediation.py",
+    "tests/test_multi_r4_remediation.py",
+    "tests/test_review_runtime.py",
+    "tests/test_wesley_runner.py",
+    "tests/test_single_specialization_common.py",
+    "tests/test_multi_alternate_contracts.py",
+    "tests/test_multi_r7_remediation.py",
+    "tests/test_six_candidate_r13_mixed_protocol.py",
+    "tests/test_independent_build.py",
+    "tests/test_clarification.py",
+    "tests/test_submission_artifacts.py",
+    "tests/test_six_candidate_r17_mixed_x1_repairs.py",
+    "tests/test_six_candidate_r17_multi_m1_source_operands.py",
+    "tests/test_six_candidate_r17_mixed_x1_round2.py",
+    "tests/test_six_candidate_r17_multi_m1_round2.py",
+    "tests/test_six_candidate_r16_single_prefix_units.py",
+    "tests/test_six_candidate_r17_single_s1_round2.py",
+    "tests/test_six_candidate_r17_single_s0_round3.py",
+    "tests/test_mixed_r10_post_build.py",
+    "tests/test_six_candidate_r13_mixed_sku.py",
+    "tests/test_six_candidate_r15_single_boundaries.py",
+    "tests/test_six_candidate_r14_multi_loss_scope.py",
+    "tests/test_wesley_delivery.py",
+    "tests/test_wesley_payable.py",
+    "tests/test_delivery_evidence_output.py",
+    "--deselect",
+    "tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-110-True-False]",
+    "--deselect",
+    "tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-None-False]",
+    "--deselect",
+    "tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-True-True]",
+    "--deselect",
+    "tests/test_wesley_delivery.py::test_generated_candidate_rejects_unresolved_actual_store_change[active_v2]"
+   ],
+   "elapsed_seconds": 1325.143,
+   "kind": "pytest",
+   "label": "shard-0",
+   "paths": [
+    "tests/test_independent_family_contracts.py",
+    "tests/test_mixed_six_remediation.py",
+    "tests/test_six_candidate_r16_single_live_acceptance.py",
+    "tests/test_multi_semantic_update.py",
+    "tests/test_mixed_r8_remediation.py",
+    "tests/test_mixed_r3_remediation.py",
+    "tests/test_six_candidate_r15_mixed_acceptance.py",
+    "tests/test_live_candidate_updates.py",
+    "tests/test_multi_r12_interfaces.py",
+    "tests/test_mixed_alternate_contracts.py",
+    "tests/test_wesley_ledger.py",
+    "tests/test_multi_r2_remediation.py",
+    "tests/test_multi_r3_remediation.py",
+    "tests/test_mixed_r6_remediation.py",
+    "tests/test_multi_r4_remediation.py",
+    "tests/test_review_runtime.py",
+    "tests/test_wesley_runner.py",
+    "tests/test_single_specialization_common.py",
+    "tests/test_multi_alternate_contracts.py",
+    "tests/test_multi_r7_remediation.py",
+    "tests/test_six_candidate_r13_mixed_protocol.py",
+    "tests/test_independent_build.py",
+    "tests/test_clarification.py",
+    "tests/test_submission_artifacts.py",
+    "tests/test_six_candidate_r17_mixed_x1_repairs.py",
+    "tests/test_six_candidate_r17_multi_m1_source_operands.py",
+    "tests/test_six_candidate_r17_mixed_x1_round2.py",
+    "tests/test_six_candidate_r17_multi_m1_round2.py",
+    "tests/test_six_candidate_r16_single_prefix_units.py",
+    "tests/test_six_candidate_r17_single_s1_round2.py",
+    "tests/test_six_candidate_r17_single_s0_round3.py",
+    "tests/test_mixed_r10_post_build.py",
+    "tests/test_six_candidate_r13_mixed_sku.py",
+    "tests/test_six_candidate_r15_single_boundaries.py",
+    "tests/test_six_candidate_r14_multi_loss_scope.py",
+    "tests/test_wesley_delivery.py",
+    "tests/test_wesley_payable.py",
+    "tests/test_delivery_evidence_output.py"
+   ],
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "pytest_paired_trace",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-6-1796678232/tmp/control/shard-1",
+    "tests/test_six_candidate_r16_multi_live_acceptance.py",
+    "tests/test_mixed_semantic_update.py",
+    "tests/test_multi_six_remediation.py",
+    "tests/test_six_candidate_r16_mixed_acceptance.py",
+    "tests/test_mixed_r2_remediation.py",
+    "tests/test_agent.py",
+    "tests/test_single_r3_remediation.py",
+    "tests/test_multi_optimizer_v2.py",
+    "tests/test_mixed_r12_remediation.py",
+    "tests/test_multi_r8_remediation.py",
+    "tests/test_single_precision_v2.py",
+    "tests/test_single_r6_remediation.py",
+    "tests/test_multi_specialization_common.py",
+    "tests/test_single_r7_remediation.py",
+    "tests/test_single_v2_remediation.py",
+    "tests/test_mixed_r10_remediation.py",
+    "tests/test_mixed_v2_remediation.py",
+    "tests/test_multi_r11_remediation_interfaces.py",
+    "tests/test_ken_model_routing.py",
+    "tests/test_six_candidate_r13_multi_boundaries.py",
+    "tests/test_multi_r5_remediation.py",
+    "tests/test_six_candidate_r14_mixed_acceptance.py",
+    "tests/test_six_candidate_r14_single_acceptance.py",
+    "tests/test_six_candidate_r17_reserve_requests.py",
+    "tests/test_active_model_contract.py",
+    "tests/test_multi_r11_remediation.py",
+    "tests/test_six_candidate_r13_mixed_contracts.py",
+    "tests/test_six_candidate_r16_mixed_fresh_witnesses.py",
+    "tests/test_multi_r12_source_ownership_regressions.py",
+    "tests/test_six_candidate_r14_multi_tier0_scope.py",
+    "tests/test_mixed_r12_compact_money.py",
+    "tests/test_six_candidate_r17_single_s0_grammar.py",
+    "tests/test_six_candidate_r15_single_historical_regressions.py",
+    "tests/test_six_candidate_r17_mixed_x0_repairs.py",
+    "tests/test_r11_incomplete_inventory_contract.py",
+    "tests/test_r13_independent_safety_audit.py",
+    "tests/test_six_candidate_r16_single_contradictions.py",
+    "tests/test_specialist_candidate_parity.py"
+   ],
+   "elapsed_seconds": 1502.163,
+   "kind": "pytest",
+   "label": "shard-1",
+   "paths": [
+    "tests/test_six_candidate_r16_multi_live_acceptance.py",
+    "tests/test_mixed_semantic_update.py",
+    "tests/test_multi_six_remediation.py",
+    "tests/test_six_candidate_r16_mixed_acceptance.py",
+    "tests/test_mixed_r2_remediation.py",
+    "tests/test_agent.py",
+    "tests/test_single_r3_remediation.py",
+    "tests/test_multi_optimizer_v2.py",
+    "tests/test_mixed_r12_remediation.py",
+    "tests/test_multi_r8_remediation.py",
+    "tests/test_single_precision_v2.py",
+    "tests/test_single_r6_remediation.py",
+    "tests/test_multi_specialization_common.py",
+    "tests/test_single_r7_remediation.py",
+    "tests/test_single_v2_remediation.py",
+    "tests/test_mixed_r10_remediation.py",
+    "tests/test_mixed_v2_remediation.py",
+    "tests/test_multi_r11_remediation_interfaces.py",
+    "tests/test_ken_model_routing.py",
+    "tests/test_six_candidate_r13_multi_boundaries.py",
+    "tests/test_multi_r5_remediation.py",
+    "tests/test_six_candidate_r14_mixed_acceptance.py",
+    "tests/test_six_candidate_r14_single_acceptance.py",
+    "tests/test_six_candidate_r17_reserve_requests.py",
+    "tests/test_active_model_contract.py",
+    "tests/test_multi_r11_remediation.py",
+    "tests/test_six_candidate_r13_mixed_contracts.py",
+    "tests/test_six_candidate_r16_mixed_fresh_witnesses.py",
+    "tests/test_multi_r12_source_ownership_regressions.py",
+    "tests/test_six_candidate_r14_multi_tier0_scope.py",
+    "tests/test_mixed_r12_compact_money.py",
+    "tests/test_six_candidate_r17_single_s0_grammar.py",
+    "tests/test_six_candidate_r15_single_historical_regressions.py",
+    "tests/test_six_candidate_r17_mixed_x0_repairs.py",
+    "tests/test_r11_incomplete_inventory_contract.py",
+    "tests/test_r13_independent_safety_audit.py",
+    "tests/test_six_candidate_r16_single_contradictions.py",
+    "tests/test_specialist_candidate_parity.py"
+   ],
+   "returncode": 1,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "pytest_paired_trace",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-6-1796678232/tmp/current/shard-1",
+    "tests/test_six_candidate_r16_multi_live_acceptance.py",
+    "tests/test_mixed_semantic_update.py",
+    "tests/test_multi_six_remediation.py",
+    "tests/test_six_candidate_r16_mixed_acceptance.py",
+    "tests/test_mixed_r2_remediation.py",
+    "tests/test_agent.py",
+    "tests/test_single_r3_remediation.py",
+    "tests/test_multi_optimizer_v2.py",
+    "tests/test_mixed_r12_remediation.py",
+    "tests/test_multi_r8_remediation.py",
+    "tests/test_single_precision_v2.py",
+    "tests/test_single_r6_remediation.py",
+    "tests/test_multi_specialization_common.py",
+    "tests/test_single_r7_remediation.py",
+    "tests/test_single_v2_remediation.py",
+    "tests/test_mixed_r10_remediation.py",
+    "tests/test_mixed_v2_remediation.py",
+    "tests/test_multi_r11_remediation_interfaces.py",
+    "tests/test_ken_model_routing.py",
+    "tests/test_six_candidate_r13_multi_boundaries.py",
+    "tests/test_multi_r5_remediation.py",
+    "tests/test_six_candidate_r14_mixed_acceptance.py",
+    "tests/test_six_candidate_r14_single_acceptance.py",
+    "tests/test_six_candidate_r17_reserve_requests.py",
+    "tests/test_active_model_contract.py",
+    "tests/test_multi_r11_remediation.py",
+    "tests/test_six_candidate_r13_mixed_contracts.py",
+    "tests/test_six_candidate_r16_mixed_fresh_witnesses.py",
+    "tests/test_multi_r12_source_ownership_regressions.py",
+    "tests/test_six_candidate_r14_multi_tier0_scope.py",
+    "tests/test_mixed_r12_compact_money.py",
+    "tests/test_six_candidate_r17_single_s0_grammar.py",
+    "tests/test_six_candidate_r15_single_historical_regressions.py",
+    "tests/test_six_candidate_r17_mixed_x0_repairs.py",
+    "tests/test_r11_incomplete_inventory_contract.py",
+    "tests/test_r13_independent_safety_audit.py",
+    "tests/test_six_candidate_r16_single_contradictions.py",
+    "tests/test_specialist_candidate_parity.py"
+   ],
+   "elapsed_seconds": 1602.597,
+   "kind": "pytest",
+   "label": "shard-1",
+   "paths": [
+    "tests/test_six_candidate_r16_multi_live_acceptance.py",
+    "tests/test_mixed_semantic_update.py",
+    "tests/test_multi_six_remediation.py",
+    "tests/test_six_candidate_r16_mixed_acceptance.py",
+    "tests/test_mixed_r2_remediation.py",
+    "tests/test_agent.py",
+    "tests/test_single_r3_remediation.py",
+    "tests/test_multi_optimizer_v2.py",
+    "tests/test_mixed_r12_remediation.py",
+    "tests/test_multi_r8_remediation.py",
+    "tests/test_single_precision_v2.py",
+    "tests/test_single_r6_remediation.py",
+    "tests/test_multi_specialization_common.py",
+    "tests/test_single_r7_remediation.py",
+    "tests/test_single_v2_remediation.py",
+    "tests/test_mixed_r10_remediation.py",
+    "tests/test_mixed_v2_remediation.py",
+    "tests/test_multi_r11_remediation_interfaces.py",
+    "tests/test_ken_model_routing.py",
+    "tests/test_six_candidate_r13_multi_boundaries.py",
+    "tests/test_multi_r5_remediation.py",
+    "tests/test_six_candidate_r14_mixed_acceptance.py",
+    "tests/test_six_candidate_r14_single_acceptance.py",
+    "tests/test_six_candidate_r17_reserve_requests.py",
+    "tests/test_active_model_contract.py",
+    "tests/test_multi_r11_remediation.py",
+    "tests/test_six_candidate_r13_mixed_contracts.py",
+    "tests/test_six_candidate_r16_mixed_fresh_witnesses.py",
+    "tests/test_multi_r12_source_ownership_regressions.py",
+    "tests/test_six_candidate_r14_multi_tier0_scope.py",
+    "tests/test_mixed_r12_compact_money.py",
+    "tests/test_six_candidate_r17_single_s0_grammar.py",
+    "tests/test_six_candidate_r15_single_historical_regressions.py",
+    "tests/test_six_candidate_r17_mixed_x0_repairs.py",
+    "tests/test_r11_incomplete_inventory_contract.py",
+    "tests/test_r13_independent_safety_audit.py",
+    "tests/test_six_candidate_r16_single_contradictions.py",
+    "tests/test_specialist_candidate_parity.py"
+   ],
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "pytest_paired_trace",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-6-1796678232/tmp/control/shard-2",
+    "tests/test_single_six_remediation.py",
+    "tests/test_six_candidate_r15_single_acceptance.py",
+    "tests/test_six_candidate_r17_mixed_live_acceptance.py",
+    "tests/test_six_candidate_r17_multi_acceptance.py",
+    "tests/test_six_candidate_r17_single_acceptance.py",
+    "tests/test_six_candidate_r16_multi_acceptance.py",
+    "tests/test_mining_runtime.py",
+    "tests/test_single_semantic_update.py",
+    "tests/test_six_candidate_r17_mixed_acceptance.py",
+    "tests/test_single_r11_remediation.py",
+    "tests/test_six_candidate_r17_single_live_acceptance.py",
+    "tests/test_single_r8_remediation.py",
+    "tests/test_multi_specialization_policy.py",
+    "tests/test_single_specialization_policy.py",
+    "tests/test_single_r5_remediation.py",
+    "tests/test_mixed_specialization_common.py",
+    "tests/test_six_candidate_r15_multi_historical_regressions.py",
+    "tests/test_wesley_engine.py",
+    "tests/test_six_candidate_r14_multi_boundaries.py",
+    "tests/test_single_r10_remediation.py",
+    "tests/test_wesley_evidence_questions.py",
+    "tests/test_single_alternate_contracts.py",
+    "tests/test_review_engine.py",
+    "tests/test_six_candidate_r16_single_fresh_witnesses.py",
+    "tests/test_six_candidate_r14_single_recovery.py",
+    "tests/test_multi_r10_remediation.py",
+    "tests/test_review_profile.py",
+    "tests/test_review_candidate_build.py",
+    "tests/test_single_partial_money_direction.py",
+    "tests/test_six_candidate_r13_single_boundaries.py",
+    "tests/test_six_candidate_r13_single_acceptance.py",
+    "tests/test_six_candidate_r17_single_s0_round2.py",
+    "tests/test_round4_cart_recovery.py",
+    "tests/test_six_candidate_r17_multi_m1_reserve.py",
+    "tests/test_specialization_matrix_contract.py",
+    "tests/test_mixed_r11_remediation_finishing.py",
+    "tests/test_wesley_catalog.py",
+    "tests/test_six_candidate_r13_multi_contingencies.py"
+   ],
+   "elapsed_seconds": 1689.844,
+   "kind": "pytest",
+   "label": "shard-2",
+   "paths": [
+    "tests/test_single_six_remediation.py",
+    "tests/test_six_candidate_r15_single_acceptance.py",
+    "tests/test_six_candidate_r17_mixed_live_acceptance.py",
+    "tests/test_six_candidate_r17_multi_acceptance.py",
+    "tests/test_six_candidate_r17_single_acceptance.py",
+    "tests/test_six_candidate_r16_multi_acceptance.py",
+    "tests/test_mining_runtime.py",
+    "tests/test_single_semantic_update.py",
+    "tests/test_six_candidate_r17_mixed_acceptance.py",
+    "tests/test_single_r11_remediation.py",
+    "tests/test_six_candidate_r17_single_live_acceptance.py",
+    "tests/test_single_r8_remediation.py",
+    "tests/test_multi_specialization_policy.py",
+    "tests/test_single_specialization_policy.py",
+    "tests/test_single_r5_remediation.py",
+    "tests/test_mixed_specialization_common.py",
+    "tests/test_six_candidate_r15_multi_historical_regressions.py",
+    "tests/test_wesley_engine.py",
+    "tests/test_six_candidate_r14_multi_boundaries.py",
+    "tests/test_single_r10_remediation.py",
+    "tests/test_wesley_evidence_questions.py",
+    "tests/test_single_alternate_contracts.py",
+    "tests/test_review_engine.py",
+    "tests/test_six_candidate_r16_single_fresh_witnesses.py",
+    "tests/test_six_candidate_r14_single_recovery.py",
+    "tests/test_multi_r10_remediation.py",
+    "tests/test_review_profile.py",
+    "tests/test_review_candidate_build.py",
+    "tests/test_single_partial_money_direction.py",
+    "tests/test_six_candidate_r13_single_boundaries.py",
+    "tests/test_six_candidate_r13_single_acceptance.py",
+    "tests/test_six_candidate_r17_single_s0_round2.py",
+    "tests/test_round4_cart_recovery.py",
+    "tests/test_six_candidate_r17_multi_m1_reserve.py",
+    "tests/test_specialization_matrix_contract.py",
+    "tests/test_mixed_r11_remediation_finishing.py",
+    "tests/test_wesley_catalog.py",
+    "tests/test_six_candidate_r13_multi_contingencies.py"
+   ],
+   "returncode": 1,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "pytest_paired_trace",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-6-1796678232/tmp/current/shard-2",
+    "tests/test_single_six_remediation.py",
+    "tests/test_six_candidate_r15_single_acceptance.py",
+    "tests/test_six_candidate_r17_mixed_live_acceptance.py",
+    "tests/test_six_candidate_r17_multi_acceptance.py",
+    "tests/test_six_candidate_r17_single_acceptance.py",
+    "tests/test_six_candidate_r16_multi_acceptance.py",
+    "tests/test_mining_runtime.py",
+    "tests/test_single_semantic_update.py",
+    "tests/test_six_candidate_r17_mixed_acceptance.py",
+    "tests/test_single_r11_remediation.py",
+    "tests/test_six_candidate_r17_single_live_acceptance.py",
+    "tests/test_single_r8_remediation.py",
+    "tests/test_multi_specialization_policy.py",
+    "tests/test_single_specialization_policy.py",
+    "tests/test_single_r5_remediation.py",
+    "tests/test_mixed_specialization_common.py",
+    "tests/test_six_candidate_r15_multi_historical_regressions.py",
+    "tests/test_wesley_engine.py",
+    "tests/test_six_candidate_r14_multi_boundaries.py",
+    "tests/test_single_r10_remediation.py",
+    "tests/test_wesley_evidence_questions.py",
+    "tests/test_single_alternate_contracts.py",
+    "tests/test_review_engine.py",
+    "tests/test_six_candidate_r16_single_fresh_witnesses.py",
+    "tests/test_six_candidate_r14_single_recovery.py",
+    "tests/test_multi_r10_remediation.py",
+    "tests/test_review_profile.py",
+    "tests/test_review_candidate_build.py",
+    "tests/test_single_partial_money_direction.py",
+    "tests/test_six_candidate_r13_single_boundaries.py",
+    "tests/test_six_candidate_r13_single_acceptance.py",
+    "tests/test_six_candidate_r17_single_s0_round2.py",
+    "tests/test_round4_cart_recovery.py",
+    "tests/test_six_candidate_r17_multi_m1_reserve.py",
+    "tests/test_specialization_matrix_contract.py",
+    "tests/test_mixed_r11_remediation_finishing.py",
+    "tests/test_wesley_catalog.py",
+    "tests/test_six_candidate_r13_multi_contingencies.py"
+   ],
+   "elapsed_seconds": 1800.124,
+   "kind": "pytest",
+   "label": "shard-2",
+   "paths": [
+    "tests/test_single_six_remediation.py",
+    "tests/test_six_candidate_r15_single_acceptance.py",
+    "tests/test_six_candidate_r17_mixed_live_acceptance.py",
+    "tests/test_six_candidate_r17_multi_acceptance.py",
+    "tests/test_six_candidate_r17_single_acceptance.py",
+    "tests/test_six_candidate_r16_multi_acceptance.py",
+    "tests/test_mining_runtime.py",
+    "tests/test_single_semantic_update.py",
+    "tests/test_six_candidate_r17_mixed_acceptance.py",
+    "tests/test_single_r11_remediation.py",
+    "tests/test_six_candidate_r17_single_live_acceptance.py",
+    "tests/test_single_r8_remediation.py",
+    "tests/test_multi_specialization_policy.py",
+    "tests/test_single_specialization_policy.py",
+    "tests/test_single_r5_remediation.py",
+    "tests/test_mixed_specialization_common.py",
+    "tests/test_six_candidate_r15_multi_historical_regressions.py",
+    "tests/test_wesley_engine.py",
+    "tests/test_six_candidate_r14_multi_boundaries.py",
+    "tests/test_single_r10_remediation.py",
+    "tests/test_wesley_evidence_questions.py",
+    "tests/test_single_alternate_contracts.py",
+    "tests/test_review_engine.py",
+    "tests/test_six_candidate_r16_single_fresh_witnesses.py",
+    "tests/test_six_candidate_r14_single_recovery.py",
+    "tests/test_multi_r10_remediation.py",
+    "tests/test_review_profile.py",
+    "tests/test_review_candidate_build.py",
+    "tests/test_single_partial_money_direction.py",
+    "tests/test_six_candidate_r13_single_boundaries.py",
+    "tests/test_six_candidate_r13_single_acceptance.py",
+    "tests/test_six_candidate_r17_single_s0_round2.py",
+    "tests/test_round4_cart_recovery.py",
+    "tests/test_six_candidate_r17_multi_m1_reserve.py",
+    "tests/test_specialization_matrix_contract.py",
+    "tests/test_mixed_r11_remediation_finishing.py",
+    "tests/test_wesley_catalog.py",
+    "tests/test_six_candidate_r13_multi_contingencies.py"
+   ],
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "pytest_paired_trace",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-6-1796678232/tmp/control/shard-3",
+    "tests/test_six_candidate_r15_multi_acceptance.py",
+    "tests/test_mixed_round4_remediation.py",
+    "tests/test_six_candidate_r17_multi_live_acceptance.py",
+    "tests/test_mixed_specialization_policy.py",
+    "tests/test_six_candidate_r16_single_acceptance.py",
+    "tests/test_single_r12_remediation.py",
+    "tests/test_strategy_engine.py",
+    "tests/test_single_r2_remediation.py",
+    "tests/test_multi_round4_remediation.py",
+    "tests/test_single_round4_remediation.py",
+    "tests/test_mixed_r11_remediation.py",
+    "tests/test_single_r4_remediation.py",
+    "tests/test_six_candidate_r15_mixed_historical_regressions.py",
+    "tests/test_wesley_inventory.py",
+    "tests/test_six_candidate_r16_mixed_live_acceptance.py",
+    "tests/test_multi_r6_remediation.py",
+    "tests/test_multi_r12_remediation.py",
+    "tests/test_mixed_r7_remediation.py",
+    "tests/test_multi_v2_remediation.py",
+    "tests/test_six_candidate_r14_mixed_protocol.py",
+    "tests/test_mixed_r5_remediation.py",
+    "tests/test_review_runner.py",
+    "tests/test_six_candidate_r14_multi_acceptance.py",
+    "tests/test_mixed_r4_remediation.py",
+    "tests/test_six_candidate_r15_multi_boundaries.py",
+    "tests/test_six_candidate_r13_multi_contracts.py",
+    "tests/test_six_candidate_build.py",
+    "tests/test_six_candidate_r17_multi_m1_round4.py",
+    "tests/test_six_candidate_r17_single_s1_guards.py",
+    "tests/test_wesley_budgeted_trace.py",
+    "tests/test_six_candidate_r14_multi_source_debt.py",
+    "tests/test_six_candidate_r17_multi_m0_units.py",
+    "tests/test_six_candidate_r17_multi_m1_round3.py",
+    "tests/test_six_candidate_r15_mixed_boundaries.py",
+    "tests/test_mixed_candidate_parity.py",
+    "tests/test_six_candidate_r14_single_boundaries.py",
+    "tests/test_six_candidate_r13_mixed_delivery.py",
+    "tests/test_r3_recorded_tf6.py",
+    "tests/test_candidate_structure.py"
+   ],
+   "elapsed_seconds": 1031.444,
+   "kind": "pytest",
+   "label": "shard-3",
+   "paths": [
+    "tests/test_six_candidate_r15_multi_acceptance.py",
+    "tests/test_mixed_round4_remediation.py",
+    "tests/test_six_candidate_r17_multi_live_acceptance.py",
+    "tests/test_mixed_specialization_policy.py",
+    "tests/test_six_candidate_r16_single_acceptance.py",
+    "tests/test_single_r12_remediation.py",
+    "tests/test_strategy_engine.py",
+    "tests/test_single_r2_remediation.py",
+    "tests/test_multi_round4_remediation.py",
+    "tests/test_single_round4_remediation.py",
+    "tests/test_mixed_r11_remediation.py",
+    "tests/test_single_r4_remediation.py",
+    "tests/test_six_candidate_r15_mixed_historical_regressions.py",
+    "tests/test_wesley_inventory.py",
+    "tests/test_six_candidate_r16_mixed_live_acceptance.py",
+    "tests/test_multi_r6_remediation.py",
+    "tests/test_multi_r12_remediation.py",
+    "tests/test_mixed_r7_remediation.py",
+    "tests/test_multi_v2_remediation.py",
+    "tests/test_six_candidate_r14_mixed_protocol.py",
+    "tests/test_mixed_r5_remediation.py",
+    "tests/test_review_runner.py",
+    "tests/test_six_candidate_r14_multi_acceptance.py",
+    "tests/test_mixed_r4_remediation.py",
+    "tests/test_six_candidate_r15_multi_boundaries.py",
+    "tests/test_six_candidate_r13_multi_contracts.py",
+    "tests/test_six_candidate_build.py",
+    "tests/test_six_candidate_r17_multi_m1_round4.py",
+    "tests/test_six_candidate_r17_single_s1_guards.py",
+    "tests/test_wesley_budgeted_trace.py",
+    "tests/test_six_candidate_r14_multi_source_debt.py",
+    "tests/test_six_candidate_r17_multi_m0_units.py",
+    "tests/test_six_candidate_r17_multi_m1_round3.py",
+    "tests/test_six_candidate_r15_mixed_boundaries.py",
+    "tests/test_mixed_candidate_parity.py",
+    "tests/test_six_candidate_r14_single_boundaries.py",
+    "tests/test_six_candidate_r13_mixed_delivery.py",
+    "tests/test_r3_recorded_tf6.py",
+    "tests/test_candidate_structure.py"
+   ],
+   "returncode": 1,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "pytest_paired_trace",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-6-1796678232/tmp/current/shard-3",
+    "tests/test_six_candidate_r15_multi_acceptance.py",
+    "tests/test_mixed_round4_remediation.py",
+    "tests/test_six_candidate_r17_multi_live_acceptance.py",
+    "tests/test_mixed_specialization_policy.py",
+    "tests/test_six_candidate_r16_single_acceptance.py",
+    "tests/test_single_r12_remediation.py",
+    "tests/test_strategy_engine.py",
+    "tests/test_single_r2_remediation.py",
+    "tests/test_multi_round4_remediation.py",
+    "tests/test_single_round4_remediation.py",
+    "tests/test_mixed_r11_remediation.py",
+    "tests/test_single_r4_remediation.py",
+    "tests/test_six_candidate_r15_mixed_historical_regressions.py",
+    "tests/test_wesley_inventory.py",
+    "tests/test_six_candidate_r16_mixed_live_acceptance.py",
+    "tests/test_multi_r6_remediation.py",
+    "tests/test_multi_r12_remediation.py",
+    "tests/test_mixed_r7_remediation.py",
+    "tests/test_multi_v2_remediation.py",
+    "tests/test_six_candidate_r14_mixed_protocol.py",
+    "tests/test_mixed_r5_remediation.py",
+    "tests/test_review_runner.py",
+    "tests/test_six_candidate_r14_multi_acceptance.py",
+    "tests/test_mixed_r4_remediation.py",
+    "tests/test_six_candidate_r15_multi_boundaries.py",
+    "tests/test_six_candidate_r13_multi_contracts.py",
+    "tests/test_six_candidate_build.py",
+    "tests/test_six_candidate_r17_multi_m1_round4.py",
+    "tests/test_six_candidate_r17_single_s1_guards.py",
+    "tests/test_wesley_budgeted_trace.py",
+    "tests/test_six_candidate_r14_multi_source_debt.py",
+    "tests/test_six_candidate_r17_multi_m0_units.py",
+    "tests/test_six_candidate_r17_multi_m1_round3.py",
+    "tests/test_six_candidate_r15_mixed_boundaries.py",
+    "tests/test_mixed_candidate_parity.py",
+    "tests/test_six_candidate_r14_single_boundaries.py",
+    "tests/test_six_candidate_r13_mixed_delivery.py",
+    "tests/test_r3_recorded_tf6.py",
+    "tests/test_candidate_structure.py"
+   ],
+   "elapsed_seconds": 1068.721,
+   "kind": "pytest",
+   "label": "shard-3",
+   "paths": [
+    "tests/test_six_candidate_r15_multi_acceptance.py",
+    "tests/test_mixed_round4_remediation.py",
+    "tests/test_six_candidate_r17_multi_live_acceptance.py",
+    "tests/test_mixed_specialization_policy.py",
+    "tests/test_six_candidate_r16_single_acceptance.py",
+    "tests/test_single_r12_remediation.py",
+    "tests/test_strategy_engine.py",
+    "tests/test_single_r2_remediation.py",
+    "tests/test_multi_round4_remediation.py",
+    "tests/test_single_round4_remediation.py",
+    "tests/test_mixed_r11_remediation.py",
+    "tests/test_single_r4_remediation.py",
+    "tests/test_six_candidate_r15_mixed_historical_regressions.py",
+    "tests/test_wesley_inventory.py",
+    "tests/test_six_candidate_r16_mixed_live_acceptance.py",
+    "tests/test_multi_r6_remediation.py",
+    "tests/test_multi_r12_remediation.py",
+    "tests/test_mixed_r7_remediation.py",
+    "tests/test_multi_v2_remediation.py",
+    "tests/test_six_candidate_r14_mixed_protocol.py",
+    "tests/test_mixed_r5_remediation.py",
+    "tests/test_review_runner.py",
+    "tests/test_six_candidate_r14_multi_acceptance.py",
+    "tests/test_mixed_r4_remediation.py",
+    "tests/test_six_candidate_r15_multi_boundaries.py",
+    "tests/test_six_candidate_r13_multi_contracts.py",
+    "tests/test_six_candidate_build.py",
+    "tests/test_six_candidate_r17_multi_m1_round4.py",
+    "tests/test_six_candidate_r17_single_s1_guards.py",
+    "tests/test_wesley_budgeted_trace.py",
+    "tests/test_six_candidate_r14_multi_source_debt.py",
+    "tests/test_six_candidate_r17_multi_m0_units.py",
+    "tests/test_six_candidate_r17_multi_m1_round3.py",
+    "tests/test_six_candidate_r15_mixed_boundaries.py",
+    "tests/test_mixed_candidate_parity.py",
+    "tests/test_six_candidate_r14_single_boundaries.py",
+    "tests/test_six_candidate_r13_mixed_delivery.py",
+    "tests/test_r3_recorded_tf6.py",
+    "tests/test_candidate_structure.py"
+   ],
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "mixed-focused",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/mixed-focused.json"
+   ],
+   "elapsed_seconds": 3.181,
+   "kind": "replay",
+   "label": "mixed-focused",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "mixed-focused",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/mixed-focused.json"
+   ],
+   "elapsed_seconds": 2.72,
+   "kind": "replay",
+   "label": "mixed-focused",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "mixed-kevin-another-x0",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/mixed-kevin-another-x0.json"
+   ],
+   "elapsed_seconds": 0.969,
+   "kind": "replay",
+   "label": "mixed-kevin-another-x0",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "mixed-kevin-another-x0",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/mixed-kevin-another-x0.json"
+   ],
+   "elapsed_seconds": 1.073,
+   "kind": "replay",
+   "label": "mixed-kevin-another-x0",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "mixed-kevin-another-x1",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/mixed-kevin-another-x1.json"
+   ],
+   "elapsed_seconds": 0.668,
+   "kind": "replay",
+   "label": "mixed-kevin-another-x1",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "mixed-kevin-another-x1",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/mixed-kevin-another-x1.json"
+   ],
+   "elapsed_seconds": 0.715,
+   "kind": "replay",
+   "label": "mixed-kevin-another-x1",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "mixed-kevin-bool-x0",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/mixed-kevin-bool-x0.json"
+   ],
+   "elapsed_seconds": 2.323,
+   "kind": "replay",
+   "label": "mixed-kevin-bool-x0",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "mixed-kevin-bool-x0",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/mixed-kevin-bool-x0.json"
+   ],
+   "elapsed_seconds": 1.718,
+   "kind": "replay",
+   "label": "mixed-kevin-bool-x0",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "mixed-kevin-bool-x1",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/mixed-kevin-bool-x1.json"
+   ],
+   "elapsed_seconds": 1.767,
+   "kind": "replay",
+   "label": "mixed-kevin-bool-x1",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "mixed-kevin-bool-x1",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/mixed-kevin-bool-x1.json"
+   ],
+   "elapsed_seconds": 1.922,
+   "kind": "replay",
+   "label": "mixed-kevin-bool-x1",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "mixed-kevin-conflict-x0",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/mixed-kevin-conflict-x0.json"
+   ],
+   "elapsed_seconds": 1.518,
+   "kind": "replay",
+   "label": "mixed-kevin-conflict-x0",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "mixed-kevin-conflict-x0",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/mixed-kevin-conflict-x0.json"
+   ],
+   "elapsed_seconds": 1.57,
+   "kind": "replay",
+   "label": "mixed-kevin-conflict-x0",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "mixed-kevin-conflict-x1",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/mixed-kevin-conflict-x1.json"
+   ],
+   "elapsed_seconds": 0.818,
+   "kind": "replay",
+   "label": "mixed-kevin-conflict-x1",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "mixed-kevin-conflict-x1",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/mixed-kevin-conflict-x1.json"
+   ],
+   "elapsed_seconds": 0.922,
+   "kind": "replay",
+   "label": "mixed-kevin-conflict-x1",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "mixed-kevin-refresh-x0",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/mixed-kevin-refresh-x0.json"
+   ],
+   "elapsed_seconds": 0.365,
+   "kind": "replay",
+   "label": "mixed-kevin-refresh-x0",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "mixed-kevin-refresh-x0",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/mixed-kevin-refresh-x0.json"
+   ],
+   "elapsed_seconds": 0.515,
+   "kind": "replay",
+   "label": "mixed-kevin-refresh-x0",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "mixed-wesley-appraisal",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/mixed-wesley-appraisal.json"
+   ],
+   "elapsed_seconds": 7.397,
+   "kind": "replay",
+   "label": "mixed-wesley-appraisal",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "mixed-wesley-appraisal",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/mixed-wesley-appraisal.json"
+   ],
+   "elapsed_seconds": 7.145,
+   "kind": "replay",
+   "label": "mixed-wesley-appraisal",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "mixed-wesley-led",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/mixed-wesley-led.json"
+   ],
+   "elapsed_seconds": 3.227,
+   "kind": "replay",
+   "label": "mixed-wesley-led",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "mixed-wesley-led",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/mixed-wesley-led.json"
+   ],
+   "elapsed_seconds": 3.781,
+   "kind": "replay",
+   "label": "mixed-wesley-led",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "multi-effects",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/multi-effects.json"
+   ],
+   "elapsed_seconds": 3.191,
+   "kind": "replay",
+   "label": "multi-effects",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "multi-effects",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/multi-effects.json"
+   ],
+   "elapsed_seconds": 3.027,
+   "kind": "replay",
+   "label": "multi-effects",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "multi-explanation",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/multi-explanation.json"
+   ],
+   "elapsed_seconds": 1.575,
+   "kind": "replay",
+   "label": "multi-explanation",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "multi-explanation",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/multi-explanation.json"
+   ],
+   "elapsed_seconds": 1.936,
+   "kind": "replay",
+   "label": "multi-explanation",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "multi-hidden",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/multi-hidden.json"
+   ],
+   "elapsed_seconds": 4.29,
+   "kind": "replay",
+   "label": "multi-hidden",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "multi-hidden",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/multi-hidden.json"
+   ],
+   "elapsed_seconds": 4.305,
+   "kind": "replay",
+   "label": "multi-hidden",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "multi-money",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/multi-money.json"
+   ],
+   "elapsed_seconds": 4.596,
+   "kind": "replay",
+   "label": "multi-money",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "multi-money",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/multi-money.json"
+   ],
+   "elapsed_seconds": 4.597,
+   "kind": "replay",
+   "label": "multi-money",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "multi-selection",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/multi-selection.json"
+   ],
+   "elapsed_seconds": 3.705,
+   "kind": "replay",
+   "label": "multi-selection",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "multi-selection",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/multi-selection.json"
+   ],
+   "elapsed_seconds": 3.995,
+   "kind": "replay",
+   "label": "multi-selection",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "multi-source",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/multi-source.json"
+   ],
+   "elapsed_seconds": 2.834,
+   "kind": "replay",
+   "label": "multi-source",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "multi-source",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/multi-source.json"
+   ],
+   "elapsed_seconds": 2.984,
+   "kind": "replay",
+   "label": "multi-source",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-mixed-conflict-x0-control",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r16-mixed-conflict-x0-control.json"
+   ],
+   "elapsed_seconds": 4.138,
+   "kind": "replay",
+   "label": "r16-mixed-conflict-x0-control",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-mixed-conflict-x0-control",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r16-mixed-conflict-x0-control.json"
+   ],
+   "elapsed_seconds": 4.44,
+   "kind": "replay",
+   "label": "r16-mixed-conflict-x0-control",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-mixed-conflict-x0-current",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r16-mixed-conflict-x0-current.json"
+   ],
+   "elapsed_seconds": 4.603,
+   "kind": "replay",
+   "label": "r16-mixed-conflict-x0-current",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-mixed-conflict-x0-current",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r16-mixed-conflict-x0-current.json"
+   ],
+   "elapsed_seconds": 4.745,
+   "kind": "replay",
+   "label": "r16-mixed-conflict-x0-current",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-mixed-conflict-x1-control",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r16-mixed-conflict-x1-control.json"
+   ],
+   "elapsed_seconds": 2.725,
+   "kind": "replay",
+   "label": "r16-mixed-conflict-x1-control",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-mixed-conflict-x1-control",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r16-mixed-conflict-x1-control.json"
+   ],
+   "elapsed_seconds": 2.238,
+   "kind": "replay",
+   "label": "r16-mixed-conflict-x1-control",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-mixed-conflict-x1-current",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r16-mixed-conflict-x1-current.json"
+   ],
+   "elapsed_seconds": 3.274,
+   "kind": "replay",
+   "label": "r16-mixed-conflict-x1-current",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-mixed-conflict-x1-current",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r16-mixed-conflict-x1-current.json"
+   ],
+   "elapsed_seconds": 3.126,
+   "kind": "replay",
+   "label": "r16-mixed-conflict-x1-current",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-mixed-f3",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r16-mixed-f3.json"
+   ],
+   "elapsed_seconds": 19.096,
+   "kind": "replay",
+   "label": "r16-mixed-f3",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-mixed-f3",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r16-mixed-f3.json"
+   ],
+   "elapsed_seconds": 19.847,
+   "kind": "replay",
+   "label": "r16-mixed-f3",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-mixed-nopref",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r16-mixed-nopref.json"
+   ],
+   "elapsed_seconds": 14.157,
+   "kind": "replay",
+   "label": "r16-mixed-nopref",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-mixed-nopref",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r16-mixed-nopref.json"
+   ],
+   "elapsed_seconds": 15.881,
+   "kind": "replay",
+   "label": "r16-mixed-nopref",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-multi-reproduce",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r16-multi-reproduce.json"
+   ],
+   "elapsed_seconds": 8.432,
+   "kind": "replay",
+   "label": "r16-multi-reproduce",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-multi-reproduce",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r16-multi-reproduce.json"
+   ],
+   "elapsed_seconds": 8.856,
+   "kind": "replay",
+   "label": "r16-multi-reproduce",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-multi-unit-mislabel",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r16-multi-unit-mislabel.json"
+   ],
+   "elapsed_seconds": 0.416,
+   "kind": "replay",
+   "label": "r16-multi-unit-mislabel",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-multi-unit-mislabel",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r16-multi-unit-mislabel.json"
+   ],
+   "elapsed_seconds": 0.569,
+   "kind": "replay",
+   "label": "r16-multi-unit-mislabel",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-single-a04_compile_deviations",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r16-single-a04_compile_deviations.json"
+   ],
+   "elapsed_seconds": 5.837,
+   "kind": "replay",
+   "label": "r16-single-a04_compile_deviations",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-single-a04_compile_deviations",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r16-single-a04_compile_deviations.json"
+   ],
+   "elapsed_seconds": 5.982,
+   "kind": "replay",
+   "label": "r16-single-a04_compile_deviations",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-single-a05_live_signature",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r16-single-a05_live_signature.json"
+   ],
+   "elapsed_seconds": 1.067,
+   "kind": "replay",
+   "label": "r16-single-a05_live_signature",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-single-a05_live_signature",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r16-single-a05_live_signature.json"
+   ],
+   "elapsed_seconds": 1.116,
+   "kind": "replay",
+   "label": "r16-single-a05_live_signature",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-single-a06_post_compile",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r16-single-a06_post_compile.json"
+   ],
+   "elapsed_seconds": 4.072,
+   "kind": "replay",
+   "label": "r16-single-a06_post_compile",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-single-a06_post_compile",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r16-single-a06_post_compile.json"
+   ],
+   "elapsed_seconds": 4.427,
+   "kind": "replay",
+   "label": "r16-single-a06_post_compile",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-single-a07_reply_templates",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r16-single-a07_reply_templates.json"
+   ],
+   "elapsed_seconds": 1.917,
+   "kind": "replay",
+   "label": "r16-single-a07_reply_templates",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-single-a07_reply_templates",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r16-single-a07_reply_templates.json"
+   ],
+   "elapsed_seconds": 1.868,
+   "kind": "replay",
+   "label": "r16-single-a07_reply_templates",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-single-focused-unit",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r16-single-focused-unit.json"
+   ],
+   "elapsed_seconds": 0.518,
+   "kind": "replay",
+   "label": "r16-single-focused-unit",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-single-focused-unit",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r16-single-focused-unit.json"
+   ],
+   "elapsed_seconds": 0.718,
+   "kind": "replay",
+   "label": "r16-single-focused-unit",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-single-live_indiff",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r16-single-live_indiff.json"
+   ],
+   "elapsed_seconds": 1.868,
+   "kind": "replay",
+   "label": "r16-single-live_indiff",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-single-live_indiff",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r16-single-live_indiff.json"
+   ],
+   "elapsed_seconds": 1.618,
+   "kind": "replay",
+   "label": "r16-single-live_indiff",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-single-r16_gates2",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r16-single-r16_gates2.json"
+   ],
+   "elapsed_seconds": 2.171,
+   "kind": "replay",
+   "label": "r16-single-r16_gates2",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-single-r16_gates2",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r16-single-r16_gates2.json"
+   ],
+   "elapsed_seconds": 2.418,
+   "kind": "replay",
+   "label": "r16-single-r16_gates2",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-single-r16_quote_control",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r16-single-r16_quote_control.json"
+   ],
+   "elapsed_seconds": 2.624,
+   "kind": "replay",
+   "label": "r16-single-r16_quote_control",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r16-single-r16_quote_control",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r16-single-r16_quote_control.json"
+   ],
+   "elapsed_seconds": 2.728,
+   "kind": "replay",
+   "label": "r16-single-r16_quote_control",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r17-assessment-mixed-approval",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r17-assessment-mixed-approval.json"
+   ],
+   "elapsed_seconds": 1.977,
+   "kind": "replay",
+   "label": "r17-assessment-mixed-approval",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r17-assessment-mixed-approval",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r17-assessment-mixed-approval.json"
+   ],
+   "elapsed_seconds": 1.872,
+   "kind": "replay",
+   "label": "r17-assessment-mixed-approval",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r17-assessment-mixed-compare",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r17-assessment-mixed-compare.json"
+   ],
+   "elapsed_seconds": 17.296,
+   "kind": "replay",
+   "label": "r17-assessment-mixed-compare",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r17-assessment-mixed-compare",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r17-assessment-mixed-compare.json"
+   ],
+   "elapsed_seconds": 22.692,
+   "kind": "replay",
+   "label": "r17-assessment-mixed-compare",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r17-assessment-mixed-indifference",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r17-assessment-mixed-indifference.json"
+   ],
+   "elapsed_seconds": 2.075,
+   "kind": "replay",
+   "label": "r17-assessment-mixed-indifference",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r17-assessment-mixed-indifference",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r17-assessment-mixed-indifference.json"
+   ],
+   "elapsed_seconds": 2.525,
+   "kind": "replay",
+   "label": "r17-assessment-mixed-indifference",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r17-assessment-mixed-p12",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r17-assessment-mixed-p12.json"
+   ],
+   "elapsed_seconds": 42.96,
+   "kind": "replay",
+   "label": "r17-assessment-mixed-p12",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r17-assessment-mixed-p12",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r17-assessment-mixed-p12.json"
+   ],
+   "elapsed_seconds": 44.371,
+   "kind": "replay",
+   "label": "r17-assessment-mixed-p12",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r17-assessment-mixed-p12-exact-event",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r17-assessment-mixed-p12-exact-event.json"
+   ],
+   "elapsed_seconds": 46.6,
+   "kind": "replay",
+   "label": "r17-assessment-mixed-p12-exact-event",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r17-assessment-mixed-p12-exact-event",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r17-assessment-mixed-p12-exact-event.json"
+   ],
+   "elapsed_seconds": 53.091,
+   "kind": "replay",
+   "label": "r17-assessment-mixed-p12-exact-event",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r17-assessment-mixed-search",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r17-assessment-mixed-search.json"
+   ],
+   "elapsed_seconds": 10.211,
+   "kind": "replay",
+   "label": "r17-assessment-mixed-search",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r17-assessment-mixed-search",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r17-assessment-mixed-search.json"
+   ],
+   "elapsed_seconds": 14.094,
+   "kind": "replay",
+   "label": "r17-assessment-mixed-search",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r17-assessment-mixed-x0-followup",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r17-assessment-mixed-x0-followup.json"
+   ],
+   "elapsed_seconds": 6.506,
+   "kind": "replay",
+   "label": "r17-assessment-mixed-x0-followup",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r17-assessment-mixed-x0-followup",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r17-assessment-mixed-x0-followup.json"
+   ],
+   "elapsed_seconds": 8.304,
+   "kind": "replay",
+   "label": "r17-assessment-mixed-x0-followup",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r17-assessment-mixed-x1-followup",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r17-assessment-mixed-x1-followup.json"
+   ],
+   "elapsed_seconds": 4.049,
+   "kind": "replay",
+   "label": "r17-assessment-mixed-x1-followup",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r17-assessment-mixed-x1-followup",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r17-assessment-mixed-x1-followup.json"
+   ],
+   "elapsed_seconds": 6.257,
+   "kind": "replay",
+   "label": "r17-assessment-mixed-x1-followup",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r17-assessment-single",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/r17-assessment-single.json"
+   ],
+   "elapsed_seconds": 12.386,
+   "kind": "replay",
+   "label": "r17-assessment-single",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "r17-assessment-single",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/r17-assessment-single.json"
+   ],
+   "elapsed_seconds": 12.604,
+   "kind": "replay",
+   "label": "r17-assessment-single",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "single-anthony-focused",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/single-anthony-focused.json"
+   ],
+   "elapsed_seconds": 0.967,
+   "kind": "replay",
+   "label": "single-anthony-focused",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "single-anthony-focused",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/single-anthony-focused.json"
+   ],
+   "elapsed_seconds": 1.072,
+   "kind": "replay",
+   "label": "single-anthony-focused",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "single-kevin-r15_approval",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/single-kevin-r15_approval.json"
+   ],
+   "elapsed_seconds": 1.973,
+   "kind": "replay",
+   "label": "single-kevin-r15_approval",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "single-kevin-r15_approval",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/single-kevin-r15_approval.json"
+   ],
+   "elapsed_seconds": 1.976,
+   "kind": "replay",
+   "label": "single-kevin-r15_approval",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "single-kevin-r15_buytool",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/single-kevin-r15_buytool.json"
+   ],
+   "elapsed_seconds": 5.001,
+   "kind": "replay",
+   "label": "single-kevin-r15_buytool",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "single-kevin-r15_buytool",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/single-kevin-r15_buytool.json"
+   ],
+   "elapsed_seconds": 5.888,
+   "kind": "replay",
+   "label": "single-kevin-r15_buytool",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "single-kevin-r15_multiunit_regr",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/single-kevin-r15_multiunit_regr.json"
+   ],
+   "elapsed_seconds": 1.52,
+   "kind": "replay",
+   "label": "single-kevin-r15_multiunit_regr",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "single-kevin-r15_multiunit_regr",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/single-kevin-r15_multiunit_regr.json"
+   ],
+   "elapsed_seconds": 1.726,
+   "kind": "replay",
+   "label": "single-kevin-r15_multiunit_regr",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "single-kevin-r15_quote_fee",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/single-kevin-r15_quote_fee.json"
+   ],
+   "elapsed_seconds": 1.68,
+   "kind": "replay",
+   "label": "single-kevin-r15_quote_fee",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "single-kevin-r15_quote_fee",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/single-kevin-r15_quote_fee.json"
+   ],
+   "elapsed_seconds": 2.375,
+   "kind": "replay",
+   "label": "single-kevin-r15_quote_fee",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "single-wesley-r19_s6_money_recovery",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/single-wesley-r19_s6_money_recovery.json"
+   ],
+   "elapsed_seconds": 1.771,
+   "kind": "replay",
+   "label": "single-wesley-r19_s6_money_recovery",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "single-wesley-r19_s6_money_recovery",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/single-wesley-r19_s6_money_recovery.json"
+   ],
+   "elapsed_seconds": 1.524,
+   "kind": "replay",
+   "label": "single-wesley-r19_s6_money_recovery",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "single-wesley-r19_s8_appraisal",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/control/single-wesley-r19_s8_appraisal.json"
+   ],
+   "elapsed_seconds": 1.018,
+   "kind": "replay",
+   "label": "single-wesley-r19_s8_appraisal",
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "paired_replays/launch.py",
+    "single-wesley-r19_s8_appraisal",
+    "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-6/current/single-wesley-r19_s8_appraisal.json"
+   ],
+   "elapsed_seconds": 0.967,
+   "kind": "replay",
+   "label": "single-wesley-r19_s8_appraisal",
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  }
+ ]
+}

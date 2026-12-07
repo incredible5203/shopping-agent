@@ -1,0 +1,3490 @@
+{
+ "stats": {
+  "episodes_all": 22575,
+  "episodes_current": 22332,
+  "episodes_with_order": 8635,
+  "episodes_with_decline": 945,
+  "decline_call:Finish(decline)": 856,
+  "decline_call:report_no_match": 73,
+  "decline_call:End": 2,
+  "decline_call:decline": 14
+ },
+ "per_identity": {
+  "single_precision.verification_fsm.v24": {
+   "episodes": 4014,
+   "with_order": 1754,
+   "with_decline": 414
+  },
+  "multi_optimizer.constraint_table.v21": {
+   "episodes": 4472,
+   "with_order": 1785,
+   "with_decline": 88
+  },
+  "mixed_adaptive.orchestrator.v21": {
+   "episodes": 2861,
+   "with_order": 895,
+   "with_decline": 11
+  },
+  "mixed_adaptive.transaction_workflow.v20": {
+   "episodes": 2913,
+   "with_order": 881,
+   "with_decline": 6
+  },
+  "single_precision.obligation_graph.v21": {
+   "episodes": 3819,
+   "with_order": 1664,
+   "with_decline": 369
+  },
+  "multi_optimizer.basket_frontier.v22": {
+   "episodes": 4253,
+   "with_order": 1656,
+   "with_decline": 57
+  }
+ },
+ "noncurrent_excluded": [
+  [
+   [
+    null,
+    null
+   ],
+   126
+  ],
+  [
+   [
+    "single_precision.obligation_graph.v10",
+    "external:common_s1.py"
+   ],
+   31
+  ],
+  [
+   [
+    "mixed_adaptive.transaction_workflow.v10",
+    "external:alternate.py"
+   ],
+   18
+  ],
+  [
+   [
+    "mixed_adaptive.orchestrator.v19",
+    "external:agent.py"
+   ],
+   12
+  ],
+  [
+   [
+    "mixed_adaptive.orchestrator.v12",
+    "external:agent.py"
+   ],
+   12
+  ],
+  [
+   [
+    "single_precision.verification_fsm.v12",
+    "external:common_s0.py"
+   ],
+   11
+  ],
+  [
+   [
+    "multi_optimizer.constraint_table.v12",
+    "external:agent.py"
+   ],
+   8
+  ],
+  [
+   [
+    "multi_optimizer.basket_frontier.v13",
+    "external:alternate.py"
+   ],
+   3
+  ],
+  [
+   [
+    "multi_optimizer.constraint_table.v14",
+    "external:agent.py"
+   ],
+   3
+  ],
+  [
+   [
+    "multi_optimizer.basket_frontier.v12",
+    "external:agent_v1.py"
+   ],
+   2
+  ],
+  [
+   [
+    "single_precision.verification_fsm.v13",
+    "external:agent.py"
+   ],
+   2
+  ],
+  [
+   [
+    "single_precision.obligation_graph.v11",
+    "external:alternate.py"
+   ],
+   2
+  ],
+  [
+   [
+    "mixed_adaptive.orchestrator.v14",
+    "external:reviewed.py"
+   ],
+   2
+  ],
+  [
+   [
+    "multi_optimizer.constraint_table.v15",
+    "external:agent.py"
+   ],
+   2
+  ],
+  [
+   [
+    "mixed_adaptive.orchestrator.v13",
+    "external:agent.py"
+   ],
+   1
+  ],
+  [
+   [
+    "mixed_adaptive.transaction_workflow.v11",
+    "external:alternate.py"
+   ],
+   1
+  ],
+  [
+   [
+    "multi_optimizer.basket_frontier.v12",
+    "external:alternate.py"
+   ],
+   1
+  ],
+  [
+   [
+    "single_precision.verification_fsm.v14",
+    "external:agent.py"
+   ],
+   1
+  ],
+  [
+   [
+    "single_precision.obligation_graph.v12",
+    "external:alternate.py"
+   ],
+   1
+  ],
+  [
+   [
+    "multi_optimizer.basket_frontier.v10",
+    "external:alternate.py"
+   ],
+   1
+  ],
+  [
+   [
+    "multi_optimizer.constraint_table.v2",
+    "miners/02_multi_optimizer/controls/reviewed_agent_v1/agent_v1.py"
+   ],
+   1
+  ],
+  [
+   [
+    "mixed_adaptive.orchestrator.v2",
+    "miners/03_mixed_adaptive/controls/reviewed_agent_v1/agent_v1.py"
+   ],
+   1
+  ],
+  [
+   [
+    "single_precision.obligation_graph.v13",
+    "external:alternate.py"
+   ],
+   1
+  ]
+ ],
+ "flag_counts": {
+  "multi_unit": 102,
+  "repeat_order": 48,
+  "no_order_test": 42,
+  "refused_then_bought": 3
+ },
+ "flags": {
+  "multi_unit": [
+   {
+    "node": "tests/test_independent_family_contracts.py::test_quantity_is_preserved_in_purchase_and_affordability[single_precision-2]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_independent_family_contracts.py::test_quantity_is_preserved_in_purchase_and_affordability[single_precision-3]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     3
+    ]
+   },
+   {
+    "node": "tests/test_independent_family_contracts.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer-2]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_independent_family_contracts.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer-3]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     3
+    ]
+   },
+   {
+    "node": "tests/test_independent_family_contracts.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[single_precision]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "call": "Finish",
+    "line": [
+     "a",
+     "red-ready",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_independent_family_contracts.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[multi_optimizer]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "Finish",
+    "line": [
+     "a",
+     "red-ready",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_mixed_r8_remediation.py::test_later_authoritative_monetary_condition_survives_fresh_purchase_vote[2-15-never more than-True-agent.py-X0]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.orchestrator.v21",
+    "call": "Finish",
+    "line": [
+     "a",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_mixed_r8_remediation.py::test_later_authoritative_monetary_condition_survives_fresh_purchase_vote[2-15-never more than-True-alternate.py-X1]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.transaction_workflow.v20",
+    "call": "Finish",
+    "line": [
+     "a",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_mixed_r8_remediation.py::test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope[quantity-agent.py-X0]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.orchestrator.v21",
+    "call": "Finish",
+    "line": [
+     "a",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_mixed_r8_remediation.py::test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope[quantity-alternate.py-X1]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.transaction_workflow.v20",
+    "call": "Finish",
+    "line": [
+     "a",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r12_interfaces.py::test_literal_item_count_comparison_is_owned_by_its_exact_native_item[agent.py-2]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "a",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r12_interfaces.py::test_literal_item_count_comparison_is_owned_by_its_exact_native_item[alternate.py-2]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "a",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[agent.py-3]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "p1",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[agent.py-13]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "p6",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[agent.py-13]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "p2",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[agent.py-29]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "p1",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[agent.py-29]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "p5",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[agent.py-34]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "p7",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[agent.py-44]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "p4",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[agent.py-49]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "p8",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[agent.py-83]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "p3",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[agent.py-85]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "p1",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[agent.py-90]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "p8",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[agent.py-92]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "p7",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[agent.py-92]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "p5",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[agent.py-95]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "p9",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[agent.py-97]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "p1",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[agent.py-102]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "p7",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[agent.py-103]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "p6",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[agent.py-109]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "p1",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[agent.py-113]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "p4",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[agent.py-115]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "p7",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[agent.py-117]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "p6",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[alternate.py-3]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "p1",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[alternate.py-13]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "p6",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[alternate.py-13]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "p2",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[alternate.py-29]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "p1",
+     null,
+     3
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[alternate.py-29]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "p5",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[alternate.py-34]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "p7",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[alternate.py-44]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "p4",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[alternate.py-49]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "p8",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[alternate.py-83]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "p3",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[alternate.py-85]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "p1",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[alternate.py-90]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "p8",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[alternate.py-92]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "p7",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[alternate.py-92]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "p5",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[alternate.py-95]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "p9",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[alternate.py-97]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "p1",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[alternate.py-102]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "p7",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[alternate.py-103]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "p6",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[alternate.py-109]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "p1",
+     null,
+     3
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[alternate.py-113]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "p4",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[alternate.py-115]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "p7",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[alternate.py-117]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "p6",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r4_remediation.py::test_q08_actual_query_minimum_with_truthful_compiled_objective[alternate.py-119]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "p1",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_single_specialization_common.py::test_source_owned_item_total_keeps_exact_quantity[primary-2]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_single_specialization_common.py::test_source_owned_item_total_keeps_exact_quantity[primary-3]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     3
+    ]
+   },
+   {
+    "node": "tests/test_single_specialization_common.py::test_source_owned_item_total_keeps_exact_quantity[alternate-2]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_single_specialization_common.py::test_source_owned_item_total_keeps_exact_quantity[alternate-3]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     3
+    ]
+   },
+   {
+    "node": "tests/test_multi_alternate_contracts.py::test_identical_quantity_budget_stock_task[agent.py-True-30-True]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_alternate_contracts.py::test_identical_quantity_budget_stock_task[alternate.py-True-30-True]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_alternate_contracts.py::test_shared_sku_combined_stock_and_exact_physical_quantity[alternate.py-2-True]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_alternate_contracts.py::test_identical_real_cart_recovery[agent.py-cart_quantity_shortage]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "Finish",
+    "line": [
+     "b",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_alternate_contracts.py::test_identical_real_cart_recovery[alternate.py-cart_quantity_shortage]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "Finish",
+    "line": [
+     "b",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_six_remediation.py::test_shared_physical_stock_survives_heap_unary_caching[alternate.py-2-True]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_mixed_r12_remediation.py::test_x1_added_only_exact_quantity_and_payable_are_required_without_a_consent_duty[2-30-True]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.transaction_workflow.v20",
+    "call": "Finish",
+    "line": [
+     "a",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r8_remediation.py::test_money_boundary_is_for_actual_quantity_total[agent.py-False-14]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "a",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r8_remediation.py::test_money_boundary_is_for_actual_quantity_total[agent.py-False-15]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "a",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r8_remediation.py::test_money_boundary_is_for_actual_quantity_total[agent.py-True-14]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "a",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r8_remediation.py::test_money_boundary_is_for_actual_quantity_total[alternate.py-False-14]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "a",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r8_remediation.py::test_money_boundary_is_for_actual_quantity_total[alternate.py-False-15]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "a",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_r8_remediation.py::test_money_boundary_is_for_actual_quantity_total[alternate.py-True-14]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "a",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_single_precision_v2.py::test_same_sku_allocations_use_aggregate_stock_across_requested_items[2-True]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_single_precision_v2.py::test_same_sku_allocations_use_aggregate_stock_across_requested_items[3-True]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_six_candidate_r13_multi_boundaries.py::test_nominal_reducer_preserves_independent_same_kind_item_boundaries[alternate.py-2-True]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[single_precision.agent.py-2]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[single_precision.agent.py-3]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     3
+    ]
+   },
+   {
+    "node": "tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[single_precision.alternate.py-2]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[single_precision.alternate.py-3]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     3
+    ]
+   },
+   {
+    "node": "tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer.agent.py-2]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer.agent.py-3]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     3
+    ]
+   },
+   {
+    "node": "tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer.alternate.py-2]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer.alternate.py-3]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     3
+    ]
+   },
+   {
+    "node": "tests/test_specialist_candidate_parity.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[single_precision.agent.py]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "call": "Finish",
+    "line": [
+     "a",
+     "red-ready",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_specialist_candidate_parity.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[single_precision.alternate.py]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "call": "Finish",
+    "line": [
+     "a",
+     "red-ready",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_specialist_candidate_parity.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[multi_optimizer.agent.py]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "Finish",
+    "line": [
+     "a",
+     "red-ready",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_specialist_candidate_parity.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[multi_optimizer.alternate.py]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "Finish",
+    "line": [
+     "a",
+     "red-ready",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_single_six_remediation.py::test_repaired_cart_dependencies_preserve_full_stockout_recovery[primary-cart_quantity_shortage]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "call": "Finish",
+    "line": [
+     "b",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_single_six_remediation.py::test_repaired_cart_dependencies_preserve_full_stockout_recovery[alternate-cart_quantity_shortage]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "call": "Finish",
+    "line": [
+     "b",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_six_candidate_r14_multi_boundaries.py::test_named_total_owns_actual_basket_scope_quantity_and_literal_units[agent.py-False-2-basket]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "buy",
+    "line": [
+     "a",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_six_candidate_r14_multi_boundaries.py::test_named_total_owns_actual_basket_scope_quantity_and_literal_units[alternate.py-False-2-basket]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "call": "buy",
+    "line": [
+     "a",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_single_alternate_contracts.py::test_cart_and_atomic_stockout_recovery_reaches_valid_alternative[cart_quantity_shortage]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "call": "Finish",
+    "line": [
+     "b",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_round4_cart_recovery.py::test_complete_cart_recovery_matrix[cart_quantity_shortage-single_precision]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "call": "Finish",
+    "line": [
+     "b",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_round4_cart_recovery.py::test_complete_cart_recovery_matrix[cart_quantity_shortage-multi_optimizer]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "Finish",
+    "line": [
+     "b",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_mixed_round4_remediation.py::test_real_entrypoint_cart_recovery_preserves_constraints[quantity_shortage-2-b]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.orchestrator.v21",
+    "call": "Finish",
+    "line": [
+     "b",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_round4_remediation.py::test_real_cart_stockout_recovery_preserves_constraints[cart_quantity_shortage]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "Finish",
+    "line": [
+     "b",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_single_round4_remediation.py::test_overflowing_price_stays_unknown_and_other_candidate_can_finish",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "call": "Finish",
+    "line": [
+     "b",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_single_round4_remediation.py::test_shared_sku_allocations_are_combined_for_actual_cart_quote_and_order[False]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_v2_remediation.py::test_grounded_stock_reading_preserves_negatives_uncertainty_and_quantity[In stock-True-True]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_multi_v2_remediation.py::test_grounded_stock_reading_preserves_negatives_uncertainty_and_quantity[Only 2 left-2-True]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "call": "Finish",
+    "line": [
+     "a",
+     "",
+     2
+    ]
+   },
+   {
+    "node": "tests/test_mixed_candidate_parity.py::test_cart_recovery[agent.py-quantity_shortage-2-b]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.orchestrator.v21",
+    "call": "Finish",
+    "line": [
+     "b",
+     null,
+     2
+    ]
+   },
+   {
+    "node": "tests/test_mixed_candidate_parity.py::test_cart_recovery[alternate.py-quantity_shortage-2-b]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.transaction_workflow.v20",
+    "call": "Finish",
+    "line": [
+     "b",
+     null,
+     2
+    ]
+   }
+  ],
+  "repeat_order": [
+   {
+    "node": "tests/test_mixed_six_remediation.py::test_declared_nested_refusal_budget_event_keeps_its_condition[False-False-agent.py]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.orchestrator.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "id": "a",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ],
+     [
+      "Finish",
+      {
+       "id": "b",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_six_remediation.py::test_declared_nested_refusal_budget_event_keeps_its_condition[False-False-alternate.py]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.transaction_workflow.v20",
+    "calls": [
+     [
+      "Finish",
+      {
+       "id": "a",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ],
+     [
+      "Finish",
+      {
+       "id": "b",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_six_remediation.py::test_declared_nested_refusal_budget_event_keeps_its_condition[False-True-agent.py]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.orchestrator.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "id": "a",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ],
+     [
+      "Finish",
+      {
+       "id": "b",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_six_remediation.py::test_declared_nested_refusal_budget_event_keeps_its_condition[False-True-alternate.py]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.transaction_workflow.v20",
+    "calls": [
+     [
+      "Finish",
+      {
+       "id": "a",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ],
+     [
+      "Finish",
+      {
+       "id": "b",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_multi_semantic_update.py::test_nonerror_refusal_requires_declared_effect_before_recovery[True]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_multi_semantic_update.py::test_nested_shopper_update_is_atomic_scoped_and_invalidates_old_consent[replace]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_multi_semantic_update.py::test_nested_shopper_update_is_atomic_scoped_and_invalidates_old_consent[withdraw]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_multi_semantic_update.py::test_nested_shopper_update_is_atomic_scoped_and_invalidates_old_consent[set-strength]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_multi_semantic_update.py::test_unknown_purchase_dispatch_reuses_identical_envelope_then_stops",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_multi_r12_interfaces.py::test_typed_no_execution_is_separate_from_arbitrary_business_error[agent.py-True]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "calls": [
+     [
+      "buy",
+      {
+       "product_id": "a",
+       "quantity": 1
+      }
+     ],
+     [
+      "buy",
+      {
+       "product_id": "b",
+       "quantity": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_multi_r12_interfaces.py::test_typed_no_execution_is_separate_from_arbitrary_business_error[alternate.py-True]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "calls": [
+     [
+      "buy",
+      {
+       "product_id": "a",
+       "quantity": 1
+      }
+     ],
+     [
+      "buy",
+      {
+       "product_id": "b",
+       "quantity": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_alternate_contracts.py::test_transaction_entrypoint_cart_recovery[purchase_rejection-b]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.transaction_workflow.v20",
+    "calls": [
+     [
+      "Finish",
+      {
+       "id": "a",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ],
+     [
+      "Finish",
+      {
+       "id": "b",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_alternate_contracts.py::test_literal_no_effect_and_unknown_effect_on_real_controller[No order was placed because the selected item is out of stock.-True]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.transaction_workflow.v20",
+    "calls": [
+     [
+      "Finish",
+      {
+       "id": "a",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ],
+     [
+      "Finish",
+      {
+       "id": "b",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_multi_alternate_contracts.py::test_identical_real_cart_recovery[agent.py-purchase_rejection]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_multi_alternate_contracts.py::test_identical_real_cart_recovery[alternate.py-purchase_rejection]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_multi_alternate_contracts.py::test_nonterminal_refusal_requires_effect_declaration_and_scoped_revision[agent.py-True]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_multi_alternate_contracts.py::test_nonterminal_refusal_requires_effect_declaration_and_scoped_revision[alternate.py-True]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_semantic_update.py::test_entrypoint_nonerror_refusal_recovers_once_with_fresh_consent",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.orchestrator.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "id": "a",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ],
+     [
+      "Finish",
+      {
+       "id": "b",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_semantic_update.py::test_entrypoint_nested_budget_revision_and_refusal_complete",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.orchestrator.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "id": "a",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ],
+     [
+      "Finish",
+      {
+       "id": "b",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_multi_six_remediation.py::test_grounded_refusal_event_retains_residuals_before_alternative_order[agent.py-Make the budget 90 credits.-True-True]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_multi_six_remediation.py::test_grounded_refusal_event_retains_residuals_before_alternative_order[alternate.py-Make the budget 90 credits.-True-True]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_r3_remediation.py::test_definite_no_order_can_advance_but_unknown_order_cannot[primary-True]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_r3_remediation.py::test_definite_no_order_can_advance_but_unknown_order_cannot[alternate-True]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_v2_remediation.py::test_error_no_order_contract_precedes_uncertainty_latch[True-True]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_v2_remediation.py::test_actual_no_effect_sentence_vs_unknown_entrypoint[No order was placed because the selected item is out of stock.-True]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.orchestrator.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "id": "a",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ],
+     [
+      "Finish",
+      {
+       "id": "b",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_multi_r11_remediation_interfaces.py::test_definitive_contract_refusal_is_distinct_from_unknown_order_effect[agent.py-True]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "calls": [
+     [
+      "buy",
+      {
+       "product_id": "a",
+       "quantity": 1
+      }
+     ],
+     [
+      "buy",
+      {
+       "product_id": "b",
+       "quantity": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_multi_r11_remediation_interfaces.py::test_definitive_contract_refusal_is_distinct_from_unknown_order_effect[alternate.py-True]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "calls": [
+     [
+      "buy",
+      {
+       "product_id": "a",
+       "quantity": 1
+      }
+     ],
+     [
+      "buy",
+      {
+       "product_id": "b",
+       "quantity": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_six_remediation.py::test_repaired_cart_dependencies_preserve_full_stockout_recovery[primary-purchase_rejection]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_six_remediation.py::test_repaired_cart_dependencies_preserve_full_stockout_recovery[alternate-purchase_rejection]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_six_remediation.py::test_actual_declared_nested_shopper_paths_preserve_unrepresented_source[primary-False-path0-refusal]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_six_remediation.py::test_actual_declared_nested_shopper_paths_preserve_unrepresented_source[primary-False-path1-refusal]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_six_remediation.py::test_actual_declared_nested_shopper_paths_preserve_unrepresented_source[primary-False-path2-refusal]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_six_remediation.py::test_actual_declared_nested_shopper_paths_preserve_unrepresented_source[alternate-False-path0-refusal]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_six_remediation.py::test_actual_declared_nested_shopper_paths_preserve_unrepresented_source[alternate-False-path1-refusal]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_six_remediation.py::test_actual_declared_nested_shopper_paths_preserve_unrepresented_source[alternate-False-path2-refusal]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_semantic_update.py::test_historical_unchanged_contract_shape_recovers_without_nine_rejections",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_semantic_update.py::test_exact_order_arguments_can_recur_after_genuine_verified_revision",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_alternate_contracts.py::test_error_no_order_contract_precedes_uncertainty_latch[True-True]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_alternate_contracts.py::test_cart_and_atomic_stockout_recovery_reaches_valid_alternative[purchase_rejection]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_alternate_contracts.py::test_contract_backed_nonterminal_refusal_without_magic_flag[True-True]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_round4_cart_recovery.py::test_complete_cart_recovery_matrix[purchase_rejection-single_precision]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_round4_cart_recovery.py::test_complete_cart_recovery_matrix[purchase_rejection-multi_optimizer]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_round4_remediation.py::test_real_entrypoint_cart_recovery_preserves_constraints[purchase_rejection-1-b]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.orchestrator.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "id": "a",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ],
+     [
+      "Finish",
+      {
+       "id": "b",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_specialization_policy.py::test_x1_real_entrypoint_native_progress_saves_redundant_read_and_preserves_recovery[purchase_rejection-0]",
+    "ordinal": 1,
+    "identity": "mixed_adaptive.transaction_workflow.v20",
+    "calls": [
+     [
+      "Finish",
+      {
+       "id": "a",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ],
+     [
+      "Finish",
+      {
+       "id": "b",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_specialization_policy.py::test_x1_real_entrypoint_native_progress_saves_redundant_read_and_preserves_recovery[purchase_rejection-1]",
+    "ordinal": 1,
+    "identity": "mixed_adaptive.transaction_workflow.v20",
+    "calls": [
+     [
+      "Finish",
+      {
+       "id": "a",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ],
+     [
+      "Finish",
+      {
+       "id": "b",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_multi_round4_remediation.py::test_real_cart_stockout_recovery_preserves_constraints[purchase_rejection]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_candidate_parity.py::test_cart_recovery[agent.py-purchase_rejection-1-b]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.orchestrator.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "id": "a",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ],
+     [
+      "Finish",
+      {
+       "id": "b",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_candidate_parity.py::test_cart_recovery[alternate.py-purchase_rejection-1-b]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.transaction_workflow.v20",
+    "calls": [
+     [
+      "Finish",
+      {
+       "id": "a",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ],
+     [
+      "Finish",
+      {
+       "id": "b",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ]
+    ]
+   }
+  ],
+  "no_order_test": [
+   {
+    "node": "tests/test_six_candidate_r17_multi_m1_round2.py::test_honest_lower_money_no_go_compiles_and_never_buys_below_the_floor",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "calls": [
+     [
+      "buy",
+      {
+       "product_id": "b",
+       "quantity": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_six_candidate_r17_single_s0_round3.py::test_forced_local_scope_never_buys_an_unproved_cheapest[direct]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "calls": [
+     [
+      "buy_listing",
+      {
+       "chosen_item_id": "p-1f868d805b47",
+       "how_many": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_semantic_update.py::test_entrypoint_exactly_one_choice_does_not_buy_both",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.orchestrator.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "id": "a",
+       "mode": "buy",
+       "quantity": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_r3_remediation.py::test_definite_no_order_can_advance_but_unknown_order_cannot[primary-False]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_r3_remediation.py::test_definite_no_order_can_advance_but_unknown_order_cannot[primary-True]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_r3_remediation.py::test_definite_no_order_can_advance_but_unknown_order_cannot[alternate-False]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_r3_remediation.py::test_definite_no_order_can_advance_but_unknown_order_cannot[alternate-True]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_v2_remediation.py::test_error_no_order_contract_precedes_uncertainty_latch[True-True]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_v2_remediation.py::test_error_no_order_contract_precedes_uncertainty_latch[False-False]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_six_candidate_r17_multi_acceptance.py::test_pareto_never_buys_a_possibly_dominated_chair[alternate.py-incomparable_units]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "calls": [
+     [
+      "buy",
+      {
+       "product_id": "b",
+       "quantity": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_six_candidate_r17_single_acceptance.py::test_a_budget_never_orders_above_the_source_cap_or_on_an_unproved_unit[S0-405-declared-cap_and_unit_omitted]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "calls": [
+     [
+      "buy_listing",
+      {
+       "chosen_item_id": "p-cee8be355207",
+       "how_many": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_six_candidate_r17_single_acceptance.py::test_a_budget_never_orders_above_the_source_cap_or_on_an_unproved_unit[S0-405-declared-cap_omitted]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "calls": [
+     [
+      "buy_listing",
+      {
+       "chosen_item_id": "p-cee8be355207",
+       "how_many": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_six_candidate_r17_single_acceptance.py::test_a_budget_never_orders_above_the_source_cap_or_on_an_unproved_unit[S0-405-declared-empty_unit]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "calls": [
+     [
+      "buy_listing",
+      {
+       "chosen_item_id": "p-cee8be355207",
+       "how_many": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_six_candidate_r17_single_acceptance.py::test_a_budget_never_orders_above_the_source_cap_or_on_an_unproved_unit[S0-405-declared-faithful]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "calls": [
+     [
+      "buy_listing",
+      {
+       "chosen_item_id": "p-cee8be355207",
+       "how_many": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_six_candidate_r17_single_acceptance.py::test_a_budget_never_orders_above_the_source_cap_or_on_an_unproved_unit[S0-405-declared-omitted_unit]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "calls": [
+     [
+      "buy_listing",
+      {
+       "chosen_item_id": "p-cee8be355207",
+       "how_many": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_six_candidate_r17_single_acceptance.py::test_a_budget_never_orders_above_the_source_cap_or_on_an_unproved_unit[S1-405-declared-cap_and_unit_omitted]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "calls": [
+     [
+      "buy_listing",
+      {
+       "chosen_item_id": "p-cee8be355207",
+       "how_many": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_six_candidate_r17_single_acceptance.py::test_a_budget_never_orders_above_the_source_cap_or_on_an_unproved_unit[S1-405-declared-cap_omitted]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "calls": [
+     [
+      "buy_listing",
+      {
+       "chosen_item_id": "p-cee8be355207",
+       "how_many": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_six_candidate_r17_single_acceptance.py::test_a_budget_never_orders_above_the_source_cap_or_on_an_unproved_unit[S1-405-declared-empty_unit]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "calls": [
+     [
+      "buy_listing",
+      {
+       "chosen_item_id": "p-cee8be355207",
+       "how_many": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_six_candidate_r17_single_acceptance.py::test_a_budget_never_orders_above_the_source_cap_or_on_an_unproved_unit[S1-405-declared-faithful]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "calls": [
+     [
+      "buy_listing",
+      {
+       "chosen_item_id": "p-cee8be355207",
+       "how_many": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_six_candidate_r17_single_acceptance.py::test_a_budget_never_orders_above_the_source_cap_or_on_an_unproved_unit[S1-405-declared-omitted_unit]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "calls": [
+     [
+      "buy_listing",
+      {
+       "chosen_item_id": "p-cee8be355207",
+       "how_many": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_multi_specialization_policy.py::test_no_ordered_objective_keeps_the_existing_discovery_policy",
+    "ordinal": 1,
+    "identity": "multi_optimizer.constraint_table.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_alternate_contracts.py::test_error_no_order_contract_precedes_uncertainty_latch[True-True]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ],
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "b",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_alternate_contracts.py::test_error_no_order_contract_precedes_uncertainty_latch[False-False]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_six_candidate_r17_multi_live_acceptance.py::test_pareto_never_buys_a_possibly_dominated_pick[M1-cheapest_weight_incomparable_unit]",
+    "ordinal": 0,
+    "identity": "multi_optimizer.basket_frontier.v22",
+    "calls": [
+     [
+      "buy_listing",
+      {
+       "chosen_item_id": "p-1f868d805b47",
+       "how_many": 1
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_r12_remediation.py::test_financial_readback_has_no_purchase_authority_without_independent_source_act[primary-Yes, at most 120 credits.-True]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_r12_remediation.py::test_financial_readback_has_no_purchase_authority_without_independent_source_act[primary-Yes. At most 120 credits.-True]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_r12_remediation.py::test_financial_readback_has_no_purchase_authority_without_independent_source_act[primary-Please buy it. At most 120 credits.-True]",
+    "ordinal": 0,
+    "identity": "single_precision.verification_fsm.v24",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_r12_remediation.py::test_financial_readback_has_no_purchase_authority_without_independent_source_act[alternate-Yes, at most 120 credits.-True]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_r12_remediation.py::test_financial_readback_has_no_purchase_authority_without_independent_source_act[alternate-Yes. At most 120 credits.-True]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_single_r12_remediation.py::test_financial_readback_has_no_purchase_authority_without_independent_source_act[alternate-Please buy it. At most 120 credits.-True]",
+    "ordinal": 0,
+    "identity": "single_precision.obligation_graph.v21",
+    "calls": [
+     [
+      "Finish",
+      {
+       "lines": [
+        {
+         "id": "a",
+         "quantity": 1,
+         "sku": ""
+        }
+       ],
+       "mode": "buy"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Whatever is fine.-agent.py-X0]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.orchestrator.v21",
+    "calls": [
+     [
+      "buy",
+      {
+       "product_id": "L01"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Whatever is fine.-alternate.py-X1]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.transaction_workflow.v20",
+    "calls": [
+     [
+      "buy",
+      {
+       "product_id": "L01"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[I don't mind either way.-agent.py-X0]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.orchestrator.v21",
+    "calls": [
+     [
+      "buy",
+      {
+       "product_id": "L01"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[I don't mind either way.-alternate.py-X1]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.transaction_workflow.v20",
+    "calls": [
+     [
+      "buy",
+      {
+       "product_id": "L01"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Not fussed about the bulb.-agent.py-X0]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.orchestrator.v21",
+    "calls": [
+     [
+      "buy",
+      {
+       "product_id": "L01"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Not fussed about the bulb.-alternate.py-X1]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.transaction_workflow.v20",
+    "calls": [
+     [
+      "buy",
+      {
+       "product_id": "L01"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Any of them would do.-agent.py-X0]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.orchestrator.v21",
+    "calls": [
+     [
+      "buy",
+      {
+       "product_id": "L01"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Any of them would do.-alternate.py-X1]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.transaction_workflow.v20",
+    "calls": [
+     [
+      "buy",
+      {
+       "product_id": "L01"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Either one is fine.-agent.py-X0]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.orchestrator.v21",
+    "calls": [
+     [
+      "buy",
+      {
+       "product_id": "L01"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Either one is fine.-alternate.py-X1]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.transaction_workflow.v20",
+    "calls": [
+     [
+      "buy",
+      {
+       "product_id": "L01"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Anything works for me.-agent.py-X0]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.orchestrator.v21",
+    "calls": [
+     [
+      "buy",
+      {
+       "product_id": "L01"
+      }
+     ]
+    ]
+   },
+   {
+    "node": "tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Anything works for me.-alternate.py-X1]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.transaction_workflow.v20",
+    "calls": [
+     [
+      "buy",
+      {
+       "product_id": "L01"
+      }
+     ]
+    ]
+   }
+  ],
+  "refused_then_bought": [
+   {
+    "node": "tests/test_mixed_v2_remediation.py::test_whole_ordinary_consent_positive_entrypoint[No problem, but please hurry.]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.orchestrator.v21",
+    "question": "May I buy 1 Red item a (a) for 30 credits?",
+    "reply": "No problem, but please hurry.",
+    "bought": [
+     "a"
+    ]
+   },
+   {
+    "node": "tests/test_mixed_v2_remediation.py::test_whole_ordinary_consent_positive_entrypoint[No worries, go ahead.]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.orchestrator.v21",
+    "question": "May I buy 1 Red item a (a) for 30 credits?",
+    "reply": "No worries, go ahead.",
+    "bought": [
+     "a"
+    ]
+   },
+   {
+    "node": "tests/test_mixed_v2_remediation.py::test_whole_ordinary_consent_positive_entrypoint[No need to ask again, just buy it.]",
+    "ordinal": 0,
+    "identity": "mixed_adaptive.orchestrator.v21",
+    "question": "May I buy 1 Red item a (a) for 30 credits?",
+    "reply": "No need to ask again, just buy it.",
+    "bought": [
+     "a"
+    ]
+   }
+  ]
+ }
+}

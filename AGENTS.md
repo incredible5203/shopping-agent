@@ -861,3 +861,59 @@ completion. Paired trees must be independent copies, never hard links into the
 checkout. Frozen-fixture corrections need the freeze witness and an independent
 adjudication; post-freeze test revisions are recorded separately. No paid call,
 practice, submission, pin, push or external message is authorized by an update.
+
+## Seventeenth-review implementation
+
+The user authorized Kevin's `notes/six-candidate-r17-update-plan.md` (planning
+commit `dd33ababdfcf11f4ca8da1a7f104acbe7865da93`). Implementation and evidence
+belong in `notes/six-candidate-r17-remediation.md` and its directory. The
+immutable inventory binds 75185 files. 2604 prospective acceptance cases and the
+shared live-world harness extension `tests/r17_live_worlds.py` were frozen in two
+commits before the affected sources changed: `dd18a844` (SINGLE, MULTI and the
+harness) and `f12b639b` (MIXED and the prospective record). Each family's
+acceptance was committed before any edit to that family's sources. The frozen R16
+harness and data stay byte-identical.
+
+The delivered identities are S0 v24, S1 v21, M0 v21, M1 v22, X0 v21 and X1 v20,
+with exactly `agent.py` and `agent_v1.py` per family. Three release checkpoints
+passed every mechanical gate, but their adjudications blocked acceptance. All
+three are preserved, not accepted:
+- the first, at `7feb322e`: artifacts `b393eeb4`, with SINGLE v22/v20, MULTI
+  v21/v19 and MIXED v21/v19;
+- the second, at `f0141365`: artifacts `cf1bee0a`, with S0 v23 and M1 v20;
+- the third, at `bbd7a3bd`: artifacts `b77471f0`, with M1 v21.
+
+Every engine whose bytes changed after a checkpoint advanced its identity. M0 v21 is also the hot2 submitted payload.
+The controls are the reviewed `e8bb2e5b` artifacts, built from sources
+`4519e72f`. Retain everything the R16 section
+requires, unchanged: model-policy and native-method ASTs, OpenRouter-only
+non-thinking roles, caps, pins, accounting, deadlines, M1's 20000-work bound and
+X1's four checked choices. R17 needed no protected native-method change.
+
+**Category membership.** An aisle or category mismatch is evidence of
+non-membership only when the store declares that category as its exact,
+exclusive shelving category. Similar aisle wording never proves membership. When
+membership is unresolved and decisive, spend one affordable identity question.
+Stop with scoped uncertainty only when the proof cannot fit the remaining
+resources.
+
+**Budget units and limits.**
+- An empty, omitted, relabelled or unaliased budget unit stays a debt until the
+  exact source and a supplied store contract ground it. "dollars" is not "USD",
+  and ungrounded "cents" is not "US cents".
+- Source step and message limits bind independently of the runtime limits.
+- Continuation authority is never coverage authority.
+
+**Gate procedure.**
+- Paired release gates may reuse control-side results only through the
+  per-invocation read bindings recorded in `paired/README.md`.
+- Every gate binds all `*.py` under the remediation directory. Never edit those
+  files while gates run. A post-gate replay adaptation must be recorded, with the
+  affected gate rerun.
+
+Reviewer-raised defect claims are reproduced before they are routed: a
+confirmed local repair enters the round with a post-freeze acceptance addition,
+and a design change goes to the follow-on plan.
+
+No paid call, practice, submission, pin, push or external message is authorized
+by an update.
