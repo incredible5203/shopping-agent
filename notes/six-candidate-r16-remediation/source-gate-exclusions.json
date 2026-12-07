@@ -1,0 +1,54 @@
+{
+  "scope": "The only nodes excluded from the R16 source-mode gate. They fail in source mode solely because their fixture asserts that the generated miners/03_mixed_adaptive/agent.py equals a fresh bundle of the current source ('Rebuild candidates before testing delivery'), which holds only after the committed-input build. They run in the post-build whole-artifact gate. Evidence: an isolated scratch copy of starting commit with only the R16 identity bump (sources, builders, MIXED identity test) and a trivial source change, with its own git repository reading the real object store through alternates, ran the entire tests directory in source mode: 17905 collected, 17901 passed, these 4 errors. A first probe without git access failed 230 nodes for missing git objects and is not evidence of artifact binding.",
+  "starting_commit": "08d5702eb12b85d1a0f2f3c8d0696c1800d77ceb",
+  "probe_logs": [
+    {
+      "shard": "shard-aa.log",
+      "sha256": "bbe67085672f873ce8bc87da3d83f03cf6d52998ce9c0d104afdc450bffd9958",
+      "summary": "2931 passed in 914.35s (0:15:14)"
+    },
+    {
+      "shard": "shard-ab.log",
+      "sha256": "71d545cd45704a45c2700859625292a8a18f166d97a5778c6059299c01bc6850",
+      "summary": "3675 passed, 4 errors in 966.65s (0:16:06)"
+    },
+    {
+      "shard": "shard-ac.log",
+      "sha256": "3c71d7d5645034e136046cdc880eea61f23997937a5f732d26126406910a2659",
+      "summary": "2304 passed in 590.59s (0:09:50)"
+    },
+    {
+      "shard": "shard-ad.log",
+      "sha256": "e01d0ded8b3b1b1ff90477df8a4c223924f32abf98ebbb3be05bada5b12de82a",
+      "summary": "3659 passed in 928.37s (0:15:28)"
+    },
+    {
+      "shard": "shard-ae.log",
+      "sha256": "a5071bb5c101eebd9b9d25a571b8f355bf4f2c064cedfd6ee6880659a419a4cc",
+      "summary": "2474 passed in 672.17s (0:11:12)"
+    },
+    {
+      "shard": "shard-af.log",
+      "sha256": "cb05a48d8730c34d3f28407eb50244d86888167628ff05a40d9131f47531f5dc",
+      "summary": "2858 passed in 791.03s (0:13:11)"
+    }
+  ],
+  "nodes": [
+    {
+      "node": "tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-110-True-False]",
+      "reason": "fixture asserts generated artifact == fresh bundle of source (Rebuild candidates before testing delivery)"
+    },
+    {
+      "node": "tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-None-False]",
+      "reason": "fixture asserts generated artifact == fresh bundle of source (Rebuild candidates before testing delivery)"
+    },
+    {
+      "node": "tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-True-True]",
+      "reason": "fixture asserts generated artifact == fresh bundle of source (Rebuild candidates before testing delivery)"
+    },
+    {
+      "node": "tests/test_wesley_delivery.py::test_generated_candidate_rejects_unresolved_actual_store_change[active_v2]",
+      "reason": "fixture asserts generated artifact == fresh bundle of source (Rebuild candidates before testing delivery)"
+    }
+  ]
+}

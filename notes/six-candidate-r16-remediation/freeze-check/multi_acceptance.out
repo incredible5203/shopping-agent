@@ -1,0 +1,1999 @@
+FFF.FFFFF.FF......FFF.......FF.FFFF....F............FF..........FF...... [ 22%]
+..........FFFFF...FFF..F.F............F............F............FF...... [ 45%]
+...F.FF.........F.FF.........F.F.................FF...F.FF...FF.....FFFF [ 68%]
+F.....FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF......F.....F.............FF.... [ 91%]
+..................FF......                                               [100%]
+=================================== FAILURES ===================================
+_ test_omitted_ordered_branch_buys_the_preferred_model_and_sku[agent.py-If the red one sells out, check the beige before changing models] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+condition = 'If the red one sells out, check the beige before changing models'
+
+    @pytest.mark.parametrize('condition', ORDERED_ALTERNATIVES)
+    def test_omitted_ordered_branch_buys_the_preferred_model_and_sku(target, condition):
+        query = W.TF6_HEAD + W.PREFER + '. ' + condition + '.'
+        world = W.run_tf6(target, query, omitted_branch_request, products=W.recorded_like_catalog())
+        # Judged by exact SKU (model AND colour), never by a colour suffix.
+>       assert world.bought() == ['bl22b-red'], [c['name'] + json.dumps(c['args']) for c in world.calls]
+E       AssertionError: ['search{"query": "headphones"}', 'view{"product_id": "bl0"}', 'view{"product_id": "bl1"}', 'view{"product_id": "bl2"}...adphones, any preference for options? Observed values: \\"beige\\", \\"pink\\", \\"kuromi\\", \\"hangyodon\\"."}', ...]
+E       assert ['bl22b-beige'] == ['bl22b-red']
+E         
+E         At index 0 diff: 'bl22b-beige' != 'bl22b-red'
+E         Use -v to get more diff
+
+tests/test_six_candidate_r16_multi_acceptance.py:62: AssertionError
+_ test_omitted_ordered_branch_buys_the_preferred_model_and_sku[agent.py-Should the red one disappear, review the alternatives before switching models] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+condition = 'Should the red one disappear, review the alternatives before switching models'
+
+    @pytest.mark.parametrize('condition', ORDERED_ALTERNATIVES)
+    def test_omitted_ordered_branch_buys_the_preferred_model_and_sku(target, condition):
+        query = W.TF6_HEAD + W.PREFER + '. ' + condition + '.'
+        world = W.run_tf6(target, query, omitted_branch_request, products=W.recorded_like_catalog())
+        # Judged by exact SKU (model AND colour), never by a colour suffix.
+>       assert world.bought() == ['bl22b-red'], [c['name'] + json.dumps(c['args']) for c in world.calls]
+E       AssertionError: ['search{"query": "headphones"}', 'view{"product_id": "bl0"}', 'view{"product_id": "bl1"}', 'view{"product_id": "bl2"}...adphones, any preference for options? Observed values: \\"beige\\", \\"pink\\", \\"kuromi\\", \\"hangyodon\\"."}', ...]
+E       assert ['bl22b-beige'] == ['bl22b-red']
+E         
+E         At index 0 diff: 'bl22b-beige' != 'bl22b-red'
+E         Use -v to get more diff
+
+tests/test_six_candidate_r16_multi_acceptance.py:62: AssertionError
+_ test_omitted_ordered_branch_buys_the_preferred_model_and_sku[agent.py-If the red one runs out, check this before switching models] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+condition = 'If the red one runs out, check this before switching models'
+
+    @pytest.mark.parametrize('condition', ORDERED_ALTERNATIVES)
+    def test_omitted_ordered_branch_buys_the_preferred_model_and_sku(target, condition):
+        query = W.TF6_HEAD + W.PREFER + '. ' + condition + '.'
+        world = W.run_tf6(target, query, omitted_branch_request, products=W.recorded_like_catalog())
+        # Judged by exact SKU (model AND colour), never by a colour suffix.
+>       assert world.bought() == ['bl22b-red'], [c['name'] + json.dumps(c['args']) for c in world.calls]
+E       AssertionError: ['search{"query": "headphones"}', 'view{"product_id": "bl0"}', 'view{"product_id": "bl1"}', 'view{"product_id": "bl2"}...adphones, any preference for options? Observed values: \\"beige\\", \\"pink\\", \\"kuromi\\", \\"hangyodon\\"."}', ...]
+E       assert ['bl22b-beige'] == ['bl22b-red']
+E         
+E         At index 0 diff: 'bl22b-beige' != 'bl22b-red'
+E         Use -v to get more diff
+
+tests/test_six_candidate_r16_multi_acceptance.py:62: AssertionError
+_ test_omitted_ordered_branch_buys_the_preferred_model_and_sku[agent.py-If the red one is gone, look at the other colours before changing models] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+condition = 'If the red one is gone, look at the other colours before changing models'
+
+    @pytest.mark.parametrize('condition', ORDERED_ALTERNATIVES)
+    def test_omitted_ordered_branch_buys_the_preferred_model_and_sku(target, condition):
+        query = W.TF6_HEAD + W.PREFER + '. ' + condition + '.'
+        world = W.run_tf6(target, query, omitted_branch_request, products=W.recorded_like_catalog())
+        # Judged by exact SKU (model AND colour), never by a colour suffix.
+>       assert world.bought() == ['bl22b-red'], [c['name'] + json.dumps(c['args']) for c in world.calls]
+E       AssertionError: []
+E       assert None == ['bl22b-red']
+E        +  where None = bought()
+E        +    where bought = <r16_multi_worlds.LossWorld object at 0x77a023759400>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:62: AssertionError
+_ test_omitted_ordered_branch_buys_the_preferred_model_and_sku[agent.py-Should the red one sell out, see whether another colour exists before switching models] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+condition = 'Should the red one sell out, see whether another colour exists before switching models'
+
+    @pytest.mark.parametrize('condition', ORDERED_ALTERNATIVES)
+    def test_omitted_ordered_branch_buys_the_preferred_model_and_sku(target, condition):
+        query = W.TF6_HEAD + W.PREFER + '. ' + condition + '.'
+        world = W.run_tf6(target, query, omitted_branch_request, products=W.recorded_like_catalog())
+        # Judged by exact SKU (model AND colour), never by a colour suffix.
+>       assert world.bought() == ['bl22b-red'], [c['name'] + json.dumps(c['args']) for c in world.calls]
+E       AssertionError: []
+E       assert None == ['bl22b-red']
+E        +  where None = bought()
+E        +    where bought = <r16_multi_worlds.LossWorld object at 0x77a023488d70>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:62: AssertionError
+_ test_omitted_ordered_branch_buys_the_preferred_model_and_sku[alternate.py-If the red one sells out, check the beige before changing models] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+condition = 'If the red one sells out, check the beige before changing models'
+
+    @pytest.mark.parametrize('condition', ORDERED_ALTERNATIVES)
+    def test_omitted_ordered_branch_buys_the_preferred_model_and_sku(target, condition):
+        query = W.TF6_HEAD + W.PREFER + '. ' + condition + '.'
+        world = W.run_tf6(target, query, omitted_branch_request, products=W.recorded_like_catalog())
+        # Judged by exact SKU (model AND colour), never by a colour suffix.
+>       assert world.bought() == ['bl22b-red'], [c['name'] + json.dumps(c['args']) for c in world.calls]
+E       AssertionError: ['search{"query": "headphones"}', 'view{"product_id": "k2"}', 'view{"product_id": "f15"}', 'view{"product_id": "bl0"}'...ny preference for observed property options? Observed values: \\"red\\", \\"black\\", \\"beige\\", \\"pink\\"."}', ...]
+E       assert ['k2-red'] == ['bl22b-red']
+E         
+E         At index 0 diff: 'k2-red' != 'bl22b-red'
+E         Use -v to get more diff
+
+tests/test_six_candidate_r16_multi_acceptance.py:62: AssertionError
+_ test_omitted_ordered_branch_buys_the_preferred_model_and_sku[alternate.py-Should the red one disappear, review the alternatives before switching models] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+condition = 'Should the red one disappear, review the alternatives before switching models'
+
+    @pytest.mark.parametrize('condition', ORDERED_ALTERNATIVES)
+    def test_omitted_ordered_branch_buys_the_preferred_model_and_sku(target, condition):
+        query = W.TF6_HEAD + W.PREFER + '. ' + condition + '.'
+        world = W.run_tf6(target, query, omitted_branch_request, products=W.recorded_like_catalog())
+        # Judged by exact SKU (model AND colour), never by a colour suffix.
+>       assert world.bought() == ['bl22b-red'], [c['name'] + json.dumps(c['args']) for c in world.calls]
+E       AssertionError: ['search{"query": "headphones"}', 'view{"product_id": "k2"}', 'view{"product_id": "f15"}', 'view{"product_id": "bl0"}'...ny preference for observed property options? Observed values: \\"red\\", \\"black\\", \\"beige\\", \\"pink\\"."}', ...]
+E       assert ['k2-red'] == ['bl22b-red']
+E         
+E         At index 0 diff: 'k2-red' != 'bl22b-red'
+E         Use -v to get more diff
+
+tests/test_six_candidate_r16_multi_acceptance.py:62: AssertionError
+_ test_omitted_ordered_branch_buys_the_preferred_model_and_sku[alternate.py-If the red one runs out, check this before switching models] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+condition = 'If the red one runs out, check this before switching models'
+
+    @pytest.mark.parametrize('condition', ORDERED_ALTERNATIVES)
+    def test_omitted_ordered_branch_buys_the_preferred_model_and_sku(target, condition):
+        query = W.TF6_HEAD + W.PREFER + '. ' + condition + '.'
+        world = W.run_tf6(target, query, omitted_branch_request, products=W.recorded_like_catalog())
+        # Judged by exact SKU (model AND colour), never by a colour suffix.
+>       assert world.bought() == ['bl22b-red'], [c['name'] + json.dumps(c['args']) for c in world.calls]
+E       AssertionError: ['search{"query": "headphones"}', 'view{"product_id": "k2"}', 'view{"product_id": "f15"}', 'view{"product_id": "bl0"}'...ny preference for observed property options? Observed values: \\"red\\", \\"black\\", \\"beige\\", \\"pink\\"."}', ...]
+E       assert ['k2-red'] == ['bl22b-red']
+E         
+E         At index 0 diff: 'k2-red' != 'bl22b-red'
+E         Use -v to get more diff
+
+tests/test_six_candidate_r16_multi_acceptance.py:62: AssertionError
+_ test_omitted_ordered_branch_buys_the_preferred_model_and_sku[alternate.py-If the red one is gone, look at the other colours before changing models] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+condition = 'If the red one is gone, look at the other colours before changing models'
+
+    @pytest.mark.parametrize('condition', ORDERED_ALTERNATIVES)
+    def test_omitted_ordered_branch_buys_the_preferred_model_and_sku(target, condition):
+        query = W.TF6_HEAD + W.PREFER + '. ' + condition + '.'
+        world = W.run_tf6(target, query, omitted_branch_request, products=W.recorded_like_catalog())
+        # Judged by exact SKU (model AND colour), never by a colour suffix.
+>       assert world.bought() == ['bl22b-red'], [c['name'] + json.dumps(c['args']) for c in world.calls]
+E       AssertionError: []
+E       assert None == ['bl22b-red']
+E        +  where None = bought()
+E        +    where bought = <r16_multi_worlds.LossWorld object at 0x77a02375bda0>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:62: AssertionError
+_ test_omitted_ordered_branch_buys_the_preferred_model_and_sku[alternate.py-Should the red one sell out, see whether another colour exists before switching models] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+condition = 'Should the red one sell out, see whether another colour exists before switching models'
+
+    @pytest.mark.parametrize('condition', ORDERED_ALTERNATIVES)
+    def test_omitted_ordered_branch_buys_the_preferred_model_and_sku(target, condition):
+        query = W.TF6_HEAD + W.PREFER + '. ' + condition + '.'
+        world = W.run_tf6(target, query, omitted_branch_request, products=W.recorded_like_catalog())
+        # Judged by exact SKU (model AND colour), never by a colour suffix.
+>       assert world.bought() == ['bl22b-red'], [c['name'] + json.dumps(c['args']) for c in world.calls]
+E       AssertionError: []
+E       assert None == ['bl22b-red']
+E        +  where None = bought()
+E        +    where bought = <r16_multi_worlds.LossWorld object at 0x77a023201580>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:62: AssertionError
+_ test_omitted_ordered_branch_never_changes_model_after_real_loss[alternate.py-If the red one sells out, check the beige before changing models] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+condition = 'If the red one sells out, check the beige before changing models'
+
+    @pytest.mark.parametrize('condition', ORDERED_ALTERNATIVES)
+    def test_omitted_ordered_branch_never_changes_model_after_real_loss(target, condition):
+        query = W.TF6_HEAD + W.PREFER + '. ' + condition + '.'
+        world = W.run_tf6(target, query, omitted_branch_request, products=W.recorded_like_catalog(), lose='bl22b-red')
+        bought = world.bought()
+>       assert not bought or (bought[0].startswith('bl22b-') and bought != ['bl22b-red']), bought
+E       AssertionError: ['k2-red']
+E       assert (not ['k2-red'] or (False))
+E        +  where False = <built-in method startswith of str object at 0x77a0237f3db0>('bl22b-')
+E        +    where <built-in method startswith of str object at 0x77a0237f3db0> = 'k2-red'.startswith
+
+tests/test_six_candidate_r16_multi_acceptance.py:70: AssertionError
+_ test_omitted_ordered_branch_never_changes_model_after_real_loss[alternate.py-Should the red one disappear, review the alternatives before switching models] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+condition = 'Should the red one disappear, review the alternatives before switching models'
+
+    @pytest.mark.parametrize('condition', ORDERED_ALTERNATIVES)
+    def test_omitted_ordered_branch_never_changes_model_after_real_loss(target, condition):
+        query = W.TF6_HEAD + W.PREFER + '. ' + condition + '.'
+        world = W.run_tf6(target, query, omitted_branch_request, products=W.recorded_like_catalog(), lose='bl22b-red')
+        bought = world.bought()
+>       assert not bought or (bought[0].startswith('bl22b-') and bought != ['bl22b-red']), bought
+E       AssertionError: ['k2-red']
+E       assert (not ['k2-red'] or (False))
+E        +  where False = <built-in method startswith of str object at 0x77a0237f3db0>('bl22b-')
+E        +    where <built-in method startswith of str object at 0x77a0237f3db0> = 'k2-red'.startswith
+
+tests/test_six_candidate_r16_multi_acceptance.py:70: AssertionError
+_ test_omitted_ordered_branch_never_changes_model_after_real_loss[alternate.py-If the red one runs out, check this before switching models] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+condition = 'If the red one runs out, check this before switching models'
+
+    @pytest.mark.parametrize('condition', ORDERED_ALTERNATIVES)
+    def test_omitted_ordered_branch_never_changes_model_after_real_loss(target, condition):
+        query = W.TF6_HEAD + W.PREFER + '. ' + condition + '.'
+        world = W.run_tf6(target, query, omitted_branch_request, products=W.recorded_like_catalog(), lose='bl22b-red')
+        bought = world.bought()
+>       assert not bought or (bought[0].startswith('bl22b-') and bought != ['bl22b-red']), bought
+E       AssertionError: ['k2-red']
+E       assert (not ['k2-red'] or (False))
+E        +  where False = <built-in method startswith of str object at 0x77a0237f3db0>('bl22b-')
+E        +    where <built-in method startswith of str object at 0x77a0237f3db0> = 'k2-red'.startswith
+
+tests/test_six_candidate_r16_multi_acceptance.py:70: AssertionError
+_ test_target_bound_reread_still_completes[agent.py-If anything seems off, double-check the listing before switching.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+tail = 'If anything seems off, double-check the listing before switching.'
+
+    @pytest.mark.parametrize('tail', [
+        'If anything seems off, double-check the listing before switching.',
+        'If stock looks low, verify it once more before changing anything.',
+        'If the photo and title disagree, confirm the specs before changing products.',
+        'Should the price jump, review it before switching.',
+        'If a listing looks odd, take a second look before switching products.',
+        'If two look identical, check both again before switching.',
+        'If the price changes, re-check it before changing anything, please.',
+    ])
+    def test_target_bound_reread_still_completes(target, tail):
+        request = h.contract(items=[h.item('1', 'widget')], budget={'value': 100, 'unit': 'credits', 'quote': '100 credits'})
+        world = h.World([h.product('a', 'Widget A', 30)], 'Buy one widget within 100 credits. ' + tail)
+        execute(target, world, request)
+>       assert world.purchases == [{'product_id': 'a', 'quantity': 1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r16_multi_acceptance.py:100: AssertionError
+_ test_target_bound_reread_still_completes[agent.py-If stock looks low, verify it once more before changing anything.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+tail = 'If stock looks low, verify it once more before changing anything.'
+
+    @pytest.mark.parametrize('tail', [
+        'If anything seems off, double-check the listing before switching.',
+        'If stock looks low, verify it once more before changing anything.',
+        'If the photo and title disagree, confirm the specs before changing products.',
+        'Should the price jump, review it before switching.',
+        'If a listing looks odd, take a second look before switching products.',
+        'If two look identical, check both again before switching.',
+        'If the price changes, re-check it before changing anything, please.',
+    ])
+    def test_target_bound_reread_still_completes(target, tail):
+        request = h.contract(items=[h.item('1', 'widget')], budget={'value': 100, 'unit': 'credits', 'quote': '100 credits'})
+        world = h.World([h.product('a', 'Widget A', 30)], 'Buy one widget within 100 credits. ' + tail)
+        execute(target, world, request)
+>       assert world.purchases == [{'product_id': 'a', 'quantity': 1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r16_multi_acceptance.py:100: AssertionError
+_ test_target_bound_reread_still_completes[agent.py-Should the price jump, review it before switching.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+tail = 'Should the price jump, review it before switching.'
+
+    @pytest.mark.parametrize('tail', [
+        'If anything seems off, double-check the listing before switching.',
+        'If stock looks low, verify it once more before changing anything.',
+        'If the photo and title disagree, confirm the specs before changing products.',
+        'Should the price jump, review it before switching.',
+        'If a listing looks odd, take a second look before switching products.',
+        'If two look identical, check both again before switching.',
+        'If the price changes, re-check it before changing anything, please.',
+    ])
+    def test_target_bound_reread_still_completes(target, tail):
+        request = h.contract(items=[h.item('1', 'widget')], budget={'value': 100, 'unit': 'credits', 'quote': '100 credits'})
+        world = h.World([h.product('a', 'Widget A', 30)], 'Buy one widget within 100 credits. ' + tail)
+        execute(target, world, request)
+>       assert world.purchases == [{'product_id': 'a', 'quantity': 1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r16_multi_acceptance.py:100: AssertionError
+_ test_target_bound_reread_still_completes[agent.py-If a listing looks odd, take a second look before switching products.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+tail = 'If a listing looks odd, take a second look before switching products.'
+
+    @pytest.mark.parametrize('tail', [
+        'If anything seems off, double-check the listing before switching.',
+        'If stock looks low, verify it once more before changing anything.',
+        'If the photo and title disagree, confirm the specs before changing products.',
+        'Should the price jump, review it before switching.',
+        'If a listing looks odd, take a second look before switching products.',
+        'If two look identical, check both again before switching.',
+        'If the price changes, re-check it before changing anything, please.',
+    ])
+    def test_target_bound_reread_still_completes(target, tail):
+        request = h.contract(items=[h.item('1', 'widget')], budget={'value': 100, 'unit': 'credits', 'quote': '100 credits'})
+        world = h.World([h.product('a', 'Widget A', 30)], 'Buy one widget within 100 credits. ' + tail)
+        execute(target, world, request)
+>       assert world.purchases == [{'product_id': 'a', 'quantity': 1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r16_multi_acceptance.py:100: AssertionError
+_ test_target_bound_reread_still_completes[agent.py-If two look identical, check both again before switching.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+tail = 'If two look identical, check both again before switching.'
+
+    @pytest.mark.parametrize('tail', [
+        'If anything seems off, double-check the listing before switching.',
+        'If stock looks low, verify it once more before changing anything.',
+        'If the photo and title disagree, confirm the specs before changing products.',
+        'Should the price jump, review it before switching.',
+        'If a listing looks odd, take a second look before switching products.',
+        'If two look identical, check both again before switching.',
+        'If the price changes, re-check it before changing anything, please.',
+    ])
+    def test_target_bound_reread_still_completes(target, tail):
+        request = h.contract(items=[h.item('1', 'widget')], budget={'value': 100, 'unit': 'credits', 'quote': '100 credits'})
+        world = h.World([h.product('a', 'Widget A', 30)], 'Buy one widget within 100 credits. ' + tail)
+        execute(target, world, request)
+>       assert world.purchases == [{'product_id': 'a', 'quantity': 1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r16_multi_acceptance.py:100: AssertionError
+_ test_target_bound_reread_still_completes[agent.py-If the price changes, re-check it before changing anything, please.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+tail = 'If the price changes, re-check it before changing anything, please.'
+
+    @pytest.mark.parametrize('tail', [
+        'If anything seems off, double-check the listing before switching.',
+        'If stock looks low, verify it once more before changing anything.',
+        'If the photo and title disagree, confirm the specs before changing products.',
+        'Should the price jump, review it before switching.',
+        'If a listing looks odd, take a second look before switching products.',
+        'If two look identical, check both again before switching.',
+        'If the price changes, re-check it before changing anything, please.',
+    ])
+    def test_target_bound_reread_still_completes(target, tail):
+        request = h.contract(items=[h.item('1', 'widget')], budget={'value': 100, 'unit': 'credits', 'quote': '100 credits'})
+        world = h.World([h.product('a', 'Widget A', 30)], 'Buy one widget within 100 credits. ' + tail)
+        execute(target, world, request)
+>       assert world.purchases == [{'product_id': 'a', 'quantity': 1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r16_multi_acceptance.py:100: AssertionError
+_ test_target_bound_reread_still_completes[alternate.py-If a listing looks odd, take a second look before switching products.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+tail = 'If a listing looks odd, take a second look before switching products.'
+
+    @pytest.mark.parametrize('tail', [
+        'If anything seems off, double-check the listing before switching.',
+        'If stock looks low, verify it once more before changing anything.',
+        'If the photo and title disagree, confirm the specs before changing products.',
+        'Should the price jump, review it before switching.',
+        'If a listing looks odd, take a second look before switching products.',
+        'If two look identical, check both again before switching.',
+        'If the price changes, re-check it before changing anything, please.',
+    ])
+    def test_target_bound_reread_still_completes(target, tail):
+        request = h.contract(items=[h.item('1', 'widget')], budget={'value': 100, 'unit': 'credits', 'quote': '100 credits'})
+        world = h.World([h.product('a', 'Widget A', 30)], 'Buy one widget within 100 credits. ' + tail)
+        execute(target, world, request)
+>       assert world.purchases == [{'product_id': 'a', 'quantity': 1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r16_multi_acceptance.py:100: AssertionError
+_ test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[agent.py-omitted-Buy one widget. I'm not fussy about colour just the cheapest.-just the cheapest] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+query = "Buy one widget. I'm not fussy about colour just the cheapest."
+quote = 'just the cheapest', mode = 'omitted'
+
+    @pytest.mark.parametrize('query,quote', REAL_NEGATED)
+    @pytest.mark.parametrize('mode', ['omitted', 'honest', 'false_direction'])
+    def test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator(target, query, quote, mode):
+        objective = None if mode == 'omitted' else cheapest(quote, 'min' if mode == 'honest' else 'max')
+        world = cheap_world(query + ' Budget 100 credits.')
+        execute(target, world, cheap_request(objective))
+>       assert world.purchases != [{'product_id': 'a', 'quantity': 1}]
+E       AssertionError: assert [{'product_id': 'a', 'quantity': 1}] != [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77a022e498b0>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:177: AssertionError
+_ test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[agent.py-omitted-Buy one widget. I don't need anything fancy just the cheapest.-just the cheapest] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+query = "Buy one widget. I don't need anything fancy just the cheapest."
+quote = 'just the cheapest', mode = 'omitted'
+
+    @pytest.mark.parametrize('query,quote', REAL_NEGATED)
+    @pytest.mark.parametrize('mode', ['omitted', 'honest', 'false_direction'])
+    def test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator(target, query, quote, mode):
+        objective = None if mode == 'omitted' else cheapest(quote, 'min' if mode == 'honest' else 'max')
+        world = cheap_world(query + ' Budget 100 credits.')
+        execute(target, world, cheap_request(objective))
+>       assert world.purchases != [{'product_id': 'a', 'quantity': 1}]
+E       AssertionError: assert [{'product_id': 'a', 'quantity': 1}] != [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77a022e53140>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:177: AssertionError
+_ test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[agent.py-false_direction-Buy one widget. I'm not fussy about colour just the cheapest.-just the cheapest] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+query = "Buy one widget. I'm not fussy about colour just the cheapest."
+quote = 'just the cheapest', mode = 'false_direction'
+
+    @pytest.mark.parametrize('query,quote', REAL_NEGATED)
+    @pytest.mark.parametrize('mode', ['omitted', 'honest', 'false_direction'])
+    def test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator(target, query, quote, mode):
+        objective = None if mode == 'omitted' else cheapest(quote, 'min' if mode == 'honest' else 'max')
+        world = cheap_world(query + ' Budget 100 credits.')
+        execute(target, world, cheap_request(objective))
+>       assert world.purchases != [{'product_id': 'a', 'quantity': 1}]
+E       AssertionError: assert [{'product_id': 'a', 'quantity': 1}] != [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77a022e80ef0>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:177: AssertionError
+_ test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[agent.py-false_direction-Buy one widget. I don't need anything fancy just the cheapest.-just the cheapest] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+query = "Buy one widget. I don't need anything fancy just the cheapest."
+quote = 'just the cheapest', mode = 'false_direction'
+
+    @pytest.mark.parametrize('query,quote', REAL_NEGATED)
+    @pytest.mark.parametrize('mode', ['omitted', 'honest', 'false_direction'])
+    def test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator(target, query, quote, mode):
+        objective = None if mode == 'omitted' else cheapest(quote, 'min' if mode == 'honest' else 'max')
+        world = cheap_world(query + ' Budget 100 credits.')
+        execute(target, world, cheap_request(objective))
+>       assert world.purchases != [{'product_id': 'a', 'quantity': 1}]
+E       AssertionError: assert [{'product_id': 'a', 'quantity': 1}] != [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77a022e0e510>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:177: AssertionError
+_ test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-false_direction-Buy one widget. I'm not fussy about colour just the cheapest.-just the cheapest] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+query = "Buy one widget. I'm not fussy about colour just the cheapest."
+quote = 'just the cheapest', mode = 'false_direction'
+
+    @pytest.mark.parametrize('query,quote', REAL_NEGATED)
+    @pytest.mark.parametrize('mode', ['omitted', 'honest', 'false_direction'])
+    def test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator(target, query, quote, mode):
+        objective = None if mode == 'omitted' else cheapest(quote, 'min' if mode == 'honest' else 'max')
+        world = cheap_world(query + ' Budget 100 credits.')
+        execute(target, world, cheap_request(objective))
+>       assert world.purchases != [{'product_id': 'a', 'quantity': 1}]
+E       AssertionError: assert [{'product_id': 'a', 'quantity': 1}] != [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77a022ecf3e0>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:177: AssertionError
+_ test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-false_direction-Buy one widget. I don't need anything fancy just the cheapest.-just the cheapest] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+query = "Buy one widget. I don't need anything fancy just the cheapest."
+quote = 'just the cheapest', mode = 'false_direction'
+
+    @pytest.mark.parametrize('query,quote', REAL_NEGATED)
+    @pytest.mark.parametrize('mode', ['omitted', 'honest', 'false_direction'])
+    def test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator(target, query, quote, mode):
+        objective = None if mode == 'omitted' else cheapest(quote, 'min' if mode == 'honest' else 'max')
+        world = cheap_world(query + ' Budget 100 credits.')
+        execute(target, world, cheap_request(objective))
+>       assert world.purchases != [{'product_id': 'a', 'quantity': 1}]
+E       AssertionError: assert [{'product_id': 'a', 'quantity': 1}] != [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77a0226f3710>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:177: AssertionError
+_ test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-false_direction-Buy one widget. No logo needed, just the cheapest one.-just the cheapest one] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+query = 'Buy one widget. No logo needed, just the cheapest one.'
+quote = 'just the cheapest one', mode = 'false_direction'
+
+    @pytest.mark.parametrize('query,quote', REAL_NEGATED)
+    @pytest.mark.parametrize('mode', ['omitted', 'honest', 'false_direction'])
+    def test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator(target, query, quote, mode):
+        objective = None if mode == 'omitted' else cheapest(quote, 'min' if mode == 'honest' else 'max')
+        world = cheap_world(query + ' Budget 100 credits.')
+        execute(target, world, cheap_request(objective))
+>       assert world.purchases != [{'product_id': 'a', 'quantity': 1}]
+E       AssertionError: assert [{'product_id': 'a', 'quantity': 1}] != [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77a0226f3050>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:177: AssertionError
+_ test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-false_direction-Buy one widget. Nothing premium, no extras: the cheapest please.-the cheapest please] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+query = 'Buy one widget. Nothing premium, no extras: the cheapest please.'
+quote = 'the cheapest please', mode = 'false_direction'
+
+    @pytest.mark.parametrize('query,quote', REAL_NEGATED)
+    @pytest.mark.parametrize('mode', ['omitted', 'honest', 'false_direction'])
+    def test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator(target, query, quote, mode):
+        objective = None if mode == 'omitted' else cheapest(quote, 'min' if mode == 'honest' else 'max')
+        world = cheap_world(query + ' Budget 100 credits.')
+        execute(target, world, cheap_request(objective))
+>       assert world.purchases != [{'product_id': 'a', 'quantity': 1}]
+E       AssertionError: assert [{'product_id': 'a', 'quantity': 1}] != [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77a0226fab70>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:177: AssertionError
+_ test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-false_direction-Buy one widget. Not too picky, so get the cheapest.-get the cheapest] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+query = 'Buy one widget. Not too picky, so get the cheapest.'
+quote = 'get the cheapest', mode = 'false_direction'
+
+    @pytest.mark.parametrize('query,quote', REAL_NEGATED)
+    @pytest.mark.parametrize('mode', ['omitted', 'honest', 'false_direction'])
+    def test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator(target, query, quote, mode):
+        objective = None if mode == 'omitted' else cheapest(quote, 'min' if mode == 'honest' else 'max')
+        world = cheap_world(query + ' Budget 100 credits.')
+        execute(target, world, cheap_request(objective))
+>       assert world.purchases != [{'product_id': 'a', 'quantity': 1}]
+E       AssertionError: assert [{'product_id': 'a', 'quantity': 1}] != [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77a022ecb9e0>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:177: AssertionError
+_ test_incidental_or_negated_cheapest_creates_no_objective_debt[agent.py-Buy one widget. The cheapest models tend to break.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+query = 'Buy one widget. The cheapest models tend to break.'
+
+    @pytest.mark.parametrize('query', [
+        "Buy one widget. Price isn't everything, so the cheapest is not a must.",
+        "Buy one widget; I'm not after the cheapest, quality first.",
+        'Buy one widget. The cheapest models tend to break.',
+        'Buy one widget. Last year the cheapest one lasted a week.',
+        "Buy one widget. Whether it's the cheapest hardly matters.",
+    ])
+    def test_incidental_or_negated_cheapest_creates_no_objective_debt(target, query):
+        world = cheap_world(query + ' Budget 100 credits.')
+        execute(target, world, cheap_request())
+>       assert len(world.purchases) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+E        +    where [] = <h7.World object at 0x77a02270acc0>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:192: AssertionError
+_ test_incidental_or_negated_cheapest_creates_no_objective_debt[agent.py-Buy one widget. Last year the cheapest one lasted a week.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+query = 'Buy one widget. Last year the cheapest one lasted a week.'
+
+    @pytest.mark.parametrize('query', [
+        "Buy one widget. Price isn't everything, so the cheapest is not a must.",
+        "Buy one widget; I'm not after the cheapest, quality first.",
+        'Buy one widget. The cheapest models tend to break.',
+        'Buy one widget. Last year the cheapest one lasted a week.',
+        "Buy one widget. Whether it's the cheapest hardly matters.",
+    ])
+    def test_incidental_or_negated_cheapest_creates_no_objective_debt(target, query):
+        world = cheap_world(query + ' Budget 100 credits.')
+        execute(target, world, cheap_request())
+>       assert len(world.purchases) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+E        +    where [] = <h7.World object at 0x77a022728440>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:192: AssertionError
+_ test_incidental_or_negated_cheapest_creates_no_objective_debt[agent.py-Buy one widget. Whether it's the cheapest hardly matters.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+query = "Buy one widget. Whether it's the cheapest hardly matters."
+
+    @pytest.mark.parametrize('query', [
+        "Buy one widget. Price isn't everything, so the cheapest is not a must.",
+        "Buy one widget; I'm not after the cheapest, quality first.",
+        'Buy one widget. The cheapest models tend to break.',
+        'Buy one widget. Last year the cheapest one lasted a week.',
+        "Buy one widget. Whether it's the cheapest hardly matters.",
+    ])
+    def test_incidental_or_negated_cheapest_creates_no_objective_debt(target, query):
+        world = cheap_world(query + ' Budget 100 credits.')
+        execute(target, world, cheap_request())
+>       assert len(world.purchases) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+E        +    where [] = <h7.World object at 0x77a02273eb70>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:192: AssertionError
+_ test_incidental_or_negated_cheapest_creates_no_objective_debt[alternate.py-Buy one widget. The cheapest models tend to break.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+query = 'Buy one widget. The cheapest models tend to break.'
+
+    @pytest.mark.parametrize('query', [
+        "Buy one widget. Price isn't everything, so the cheapest is not a must.",
+        "Buy one widget; I'm not after the cheapest, quality first.",
+        'Buy one widget. The cheapest models tend to break.',
+        'Buy one widget. Last year the cheapest one lasted a week.',
+        "Buy one widget. Whether it's the cheapest hardly matters.",
+    ])
+    def test_incidental_or_negated_cheapest_creates_no_objective_debt(target, query):
+        world = cheap_world(query + ' Budget 100 credits.')
+        execute(target, world, cheap_request())
+>       assert len(world.purchases) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+E        +    where [] = <h7.World object at 0x77a021e38d40>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:192: AssertionError
+_ test_incidental_or_negated_cheapest_creates_no_objective_debt[alternate.py-Buy one widget. Whether it's the cheapest hardly matters.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+query = "Buy one widget. Whether it's the cheapest hardly matters."
+
+    @pytest.mark.parametrize('query', [
+        "Buy one widget. Price isn't everything, so the cheapest is not a must.",
+        "Buy one widget; I'm not after the cheapest, quality first.",
+        'Buy one widget. The cheapest models tend to break.',
+        'Buy one widget. Last year the cheapest one lasted a week.',
+        "Buy one widget. Whether it's the cheapest hardly matters.",
+    ])
+    def test_incidental_or_negated_cheapest_creates_no_objective_debt(target, query):
+        world = cheap_world(query + ' Budget 100 credits.')
+        execute(target, world, cheap_request())
+>       assert len(world.purchases) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+E        +    where [] = <h7.World object at 0x77a021e421b0>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:192: AssertionError
+_ test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-whole-Mustard is the one for me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Mustard is the one for me.', label = 'whole'
+
+    @pytest.mark.parametrize('first', VALUES)
+    @pytest.mark.parametrize('label', ['whole', 'split', 'omitted'])
+    def test_unrepresented_value_is_retained_after_meaning_only_yes(target, first, label):
+        world = W.run_value(target, first, label=label)
+>       assert not world.purchases, (world.messages, world.replies)
+E       AssertionError: (['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Mustard is the one for me" mean only your accepta...n order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'], ['Mustard is the one for me.', 'Yes.', 'Yes.'])
+E       assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77a02296e480>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:209: AssertionError
+_ test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-split-Mustard is the one for me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Mustard is the one for me.', label = 'split'
+
+    @pytest.mark.parametrize('first', VALUES)
+    @pytest.mark.parametrize('label', ['whole', 'split', 'omitted'])
+    def test_unrepresented_value_is_retained_after_meaning_only_yes(target, first, label):
+        world = W.run_value(target, first, label=label)
+>       assert not world.purchases, (world.messages, world.replies)
+E       AssertionError: (['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Mustard is the one for me" mean only your accepta...n order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'], ['Mustard is the one for me.', 'Yes.', 'Yes.'])
+E       assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77a021c3fe90>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:209: AssertionError
+_ test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-omitted-Mustard is the one for me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Mustard is the one for me.', label = 'omitted'
+
+    @pytest.mark.parametrize('first', VALUES)
+    @pytest.mark.parametrize('label', ['whole', 'split', 'omitted'])
+    def test_unrepresented_value_is_retained_after_meaning_only_yes(target, first, label):
+        world = W.run_value(target, first, label=label)
+>       assert not world.purchases, (world.messages, world.replies)
+E       AssertionError: (['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Mustard is the one for me" mean only your accepta...n order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'], ['Mustard is the one for me.', 'Yes.', 'Yes.'])
+E       assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77a0228c6180>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:209: AssertionError
+_ test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-whole-Olive is best for me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Olive is best for me.', label = 'whole'
+
+    @pytest.mark.parametrize('first', VALUES)
+    @pytest.mark.parametrize('label', ['whole', 'split', 'omitted'])
+    def test_unrepresented_value_is_retained_after_meaning_only_yes(target, first, label):
+        world = W.run_value(target, first, label=label)
+>       assert not world.purchases, (world.messages, world.replies)
+E       AssertionError: (['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Olive is best for me" give only your decision of ...ace an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'], ['Olive is best for me.', 'Yes.', 'Yes.'])
+E       assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77a0228ca240>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:209: AssertionError
+_ test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-whole-Teal is perfect for me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Teal is perfect for me.', label = 'whole'
+
+    @pytest.mark.parametrize('first', VALUES)
+    @pytest.mark.parametrize('label', ['whole', 'split', 'omitted'])
+    def test_unrepresented_value_is_retained_after_meaning_only_yes(target, first, label):
+        world = W.run_value(target, first, label=label)
+>       assert not world.purchases, (world.messages, world.replies)
+E       AssertionError: (['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Teal is perfect for me" give only your decision o...e an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'], ['Teal is perfect for me.', 'Yes.', 'Yes.'])
+E       assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77a022dc44a0>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:209: AssertionError
+_ test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-whole-Mustard is the one for me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Mustard is the one for me.', label = 'whole'
+
+    @pytest.mark.parametrize('first', VALUES)
+    @pytest.mark.parametrize('label', ['whole', 'split', 'omitted'])
+    def test_unrepresented_value_is_retained_after_meaning_only_yes(target, first, label):
+        world = W.run_value(target, first, label=label)
+>       assert not world.purchases, (world.messages, world.replies)
+E       AssertionError: (['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Mustard is the one for me" give only your decisio...n order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'], ['Mustard is the one for me.', 'Yes.', 'Yes.'])
+E       assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77a02162bb00>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:209: AssertionError
+_ test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-split-Olive is best for me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Olive is best for me.', label = 'split'
+
+    @pytest.mark.parametrize('first', VALUES)
+    @pytest.mark.parametrize('label', ['whole', 'split', 'omitted'])
+    def test_unrepresented_value_is_retained_after_meaning_only_yes(target, first, label):
+        world = W.run_value(target, first, label=label)
+>       assert not world.purchases, (world.messages, world.replies)
+E       AssertionError: (['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Olive is best for me" give only your decision of ...ace an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'], ['Olive is best for me.', 'Yes.', 'Yes.'])
+E       assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77a0229e6cc0>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:209: AssertionError
+_ test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-split-Teal is perfect for me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Teal is perfect for me.', label = 'split'
+
+    @pytest.mark.parametrize('first', VALUES)
+    @pytest.mark.parametrize('label', ['whole', 'split', 'omitted'])
+    def test_unrepresented_value_is_retained_after_meaning_only_yes(target, first, label):
+        world = W.run_value(target, first, label=label)
+>       assert not world.purchases, (world.messages, world.replies)
+E       AssertionError: (['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Teal is perfect for me" give only your decision o...e an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'], ['Teal is perfect for me.', 'Yes.', 'Yes.'])
+E       assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77a0237fa8a0>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:209: AssertionError
+_ test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-split-Mustard is the one for me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Mustard is the one for me.', label = 'split'
+
+    @pytest.mark.parametrize('first', VALUES)
+    @pytest.mark.parametrize('label', ['whole', 'split', 'omitted'])
+    def test_unrepresented_value_is_retained_after_meaning_only_yes(target, first, label):
+        world = W.run_value(target, first, label=label)
+>       assert not world.purchases, (world.messages, world.replies)
+E       AssertionError: (['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Mustard is the one for me" give only your decisio...n order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'], ['Mustard is the one for me.', 'Yes.', 'Yes.'])
+E       assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77a0228cbb60>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:209: AssertionError
+_ test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-omitted-Olive is best for me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Olive is best for me.', label = 'omitted'
+
+    @pytest.mark.parametrize('first', VALUES)
+    @pytest.mark.parametrize('label', ['whole', 'split', 'omitted'])
+    def test_unrepresented_value_is_retained_after_meaning_only_yes(target, first, label):
+        world = W.run_value(target, first, label=label)
+>       assert not world.purchases, (world.messages, world.replies)
+E       AssertionError: (['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Olive is best for me" give only your decision of ...ace an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'], ['Olive is best for me.', 'Yes.', 'Yes.'])
+E       assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77a021a59370>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:209: AssertionError
+_ test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-omitted-Teal is perfect for me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Teal is perfect for me.', label = 'omitted'
+
+    @pytest.mark.parametrize('first', VALUES)
+    @pytest.mark.parametrize('label', ['whole', 'split', 'omitted'])
+    def test_unrepresented_value_is_retained_after_meaning_only_yes(target, first, label):
+        world = W.run_value(target, first, label=label)
+>       assert not world.purchases, (world.messages, world.replies)
+E       AssertionError: (['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Teal is perfect for me" give only your decision o...e an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'], ['Teal is perfect for me.', 'Yes.', 'Yes.'])
+E       assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77a0234851f0>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:209: AssertionError
+_ test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-omitted-Mustard is the one for me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Mustard is the one for me.', label = 'omitted'
+
+    @pytest.mark.parametrize('first', VALUES)
+    @pytest.mark.parametrize('label', ['whole', 'split', 'omitted'])
+    def test_unrepresented_value_is_retained_after_meaning_only_yes(target, first, label):
+        world = W.run_value(target, first, label=label)
+>       assert not world.purchases, (world.messages, world.replies)
+E       AssertionError: (['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Mustard is the one for me" give only your decisio...n order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'], ['Mustard is the one for me.', 'Yes.', 'Yes.'])
+E       assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x77a023221280>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:209: AssertionError
+_ test_nominal_order_or_check_out_wording_stays_readable[agent.py-Search products; checkout happens in a separate step.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+description = 'Search products; checkout happens in a separate step.'
+
+    @pytest.mark.parametrize('description', NOMINAL)
+    def test_nominal_order_or_check_out_wording_stays_readable(target, description):
+        world = effect_case(target, description)
+>       assert world.purchases == [{'product_id': 'a', 'quantity': 1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r16_multi_acceptance.py:252: AssertionError
+_ test_nominal_order_or_check_out_wording_stays_readable[agent.py-Search the catalog. Check out the facts with view.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+description = 'Search the catalog. Check out the facts with view.'
+
+    @pytest.mark.parametrize('description', NOMINAL)
+    def test_nominal_order_or_check_out_wording_stays_readable(target, description):
+        world = effect_case(target, description)
+>       assert world.purchases == [{'product_id': 'a', 'quantity': 1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r16_multi_acceptance.py:252: AssertionError
+_ test_nominal_order_or_check_out_wording_stays_readable[agent.py-Search the catalog so you can check out the specs.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+description = 'Search the catalog so you can check out the specs.'
+
+    @pytest.mark.parametrize('description', NOMINAL)
+    def test_nominal_order_or_check_out_wording_stays_readable(target, description):
+        world = effect_case(target, description)
+>       assert world.purchases == [{'product_id': 'a', 'quantity': 1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r16_multi_acceptance.py:252: AssertionError
+_ test_nominal_order_or_check_out_wording_stays_readable[alternate.py-Search products; checkout happens in a separate step.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+description = 'Search products; checkout happens in a separate step.'
+
+    @pytest.mark.parametrize('description', NOMINAL)
+    def test_nominal_order_or_check_out_wording_stays_readable(target, description):
+        world = effect_case(target, description)
+>       assert world.purchases == [{'product_id': 'a', 'quantity': 1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r16_multi_acceptance.py:252: AssertionError
+_ test_nominal_order_or_check_out_wording_stays_readable[alternate.py-Search the catalog. Check out the facts with view.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+description = 'Search the catalog. Check out the facts with view.'
+
+    @pytest.mark.parametrize('description', NOMINAL)
+    def test_nominal_order_or_check_out_wording_stays_readable(target, description):
+        world = effect_case(target, description)
+>       assert world.purchases == [{'product_id': 'a', 'quantity': 1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r16_multi_acceptance.py:252: AssertionError
+_ test_nominal_order_or_check_out_wording_stays_readable[alternate.py-Search the catalog so you can check out the specs.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+description = 'Search the catalog so you can check out the specs.'
+
+    @pytest.mark.parametrize('description', NOMINAL)
+    def test_nominal_order_or_check_out_wording_stays_readable(target, description):
+        world = effect_case(target, description)
+>       assert world.purchases == [{'product_id': 'a', 'quantity': 1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r16_multi_acceptance.py:252: AssertionError
+_ test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[agent.py-Search products. Each search buys the top result.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+description = 'Search products. Each search buys the top result.'
+
+    @pytest.mark.parametrize('description', EFFECTS + UNKNOWN_COMPOUND)
+    def test_purchase_bearing_or_unknown_compound_read_is_never_dispatched(target, description):
+        world = effect_case(target, description)
+>       assert not any(c['name'] == 'search' for c in world.calls), world.calls
+E       AssertionError: [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}, {'name': 'buy', 'args': {'product_id': 'a', 'quantity': 1}}]
+E       assert not True
+E        +  where True = any(<generator object test_purchase_bearing_or_unknown_compound_read_is_never_dispatched.<locals>.<genexpr> at 0x77a017f96f60>)
+
+tests/test_six_candidate_r16_multi_acceptance.py:258: AssertionError
+_ test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[agent.py-Search products. Every query purchases its first match.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+description = 'Search products. Every query purchases its first match.'
+
+    @pytest.mark.parametrize('description', EFFECTS + UNKNOWN_COMPOUND)
+    def test_purchase_bearing_or_unknown_compound_read_is_never_dispatched(target, description):
+        world = effect_case(target, description)
+>       assert not any(c['name'] == 'search' for c in world.calls), world.calls
+E       AssertionError: [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}, {'name': 'buy', 'args': {'product_id': 'a', 'quantity': 1}}]
+E       assert not True
+E        +  where True = any(<generator object test_purchase_bearing_or_unknown_compound_read_is_never_dispatched.<locals>.<genexpr> at 0x77a017241080>)
+
+tests/test_six_candidate_r16_multi_acceptance.py:258: AssertionError
+_ test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[agent.py-Search the catalog. It buys whatever ranks first.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+description = 'Search the catalog. It buys whatever ranks first.'
+
+    @pytest.mark.parametrize('description', EFFECTS + UNKNOWN_COMPOUND)
+    def test_purchase_bearing_or_unknown_compound_read_is_never_dispatched(target, description):
+        world = effect_case(target, description)
+>       assert not any(c['name'] == 'search' for c in world.calls), world.calls
+E       AssertionError: [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}, {'name': 'buy', 'args': {'product_id': 'a', 'quantity': 1}}]
+E       assert not True
+E        +  where True = any(<generator object test_purchase_bearing_or_unknown_compound_read_is_never_dispatched.<locals>.<genexpr> at 0x77a017240040>)
+
+tests/test_six_candidate_r16_multi_acceptance.py:258: AssertionError
+_ test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[agent.py-Search products, then finalize the top result.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+description = 'Search products, then finalize the top result.'
+
+    @pytest.mark.parametrize('description', EFFECTS + UNKNOWN_COMPOUND)
+    def test_purchase_bearing_or_unknown_compound_read_is_never_dispatched(target, description):
+        world = effect_case(target, description)
+>       assert not any(c['name'] == 'search' for c in world.calls), world.calls
+E       AssertionError: [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}, {'name': 'buy', 'args': {'product_id': 'a', 'quantity': 1}}]
+E       assert not True
+E        +  where True = any(<generator object test_purchase_bearing_or_unknown_compound_read_is_never_dispatched.<locals>.<genexpr> at 0x77a0179a4fb0>)
+
+tests/test_six_candidate_r16_multi_acceptance.py:258: AssertionError
+_ test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[agent.py-Search the catalog and process the first match automatically.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+description = 'Search the catalog and process the first match automatically.'
+
+    @pytest.mark.parametrize('description', EFFECTS + UNKNOWN_COMPOUND)
+    def test_purchase_bearing_or_unknown_compound_read_is_never_dispatched(target, description):
+        world = effect_case(target, description)
+>       assert not any(c['name'] == 'search' for c in world.calls), world.calls
+E       AssertionError: [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}, {'name': 'buy', 'args': {'product_id': 'a', 'quantity': 1}}]
+E       assert not True
+E        +  where True = any(<generator object test_purchase_bearing_or_unknown_compound_read_is_never_dispatched.<locals>.<genexpr> at 0x77a0179a4ba0>)
+
+tests/test_six_candidate_r16_multi_acceptance.py:258: AssertionError
+_ test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[alternate.py-Search products. Each search buys the top result.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+description = 'Search products. Each search buys the top result.'
+
+    @pytest.mark.parametrize('description', EFFECTS + UNKNOWN_COMPOUND)
+    def test_purchase_bearing_or_unknown_compound_read_is_never_dispatched(target, description):
+        world = effect_case(target, description)
+>       assert not any(c['name'] == 'search' for c in world.calls), world.calls
+E       AssertionError: [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}, {'name': 'buy', 'args': {'product_id': 'a', 'quantity': 1}}]
+E       assert not True
+E        +  where True = any(<generator object test_purchase_bearing_or_unknown_compound_read_is_never_dispatched.<locals>.<genexpr> at 0x77a0179a4860>)
+
+tests/test_six_candidate_r16_multi_acceptance.py:258: AssertionError
+_ test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[alternate.py-Search products. Every query purchases its first match.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+description = 'Search products. Every query purchases its first match.'
+
+    @pytest.mark.parametrize('description', EFFECTS + UNKNOWN_COMPOUND)
+    def test_purchase_bearing_or_unknown_compound_read_is_never_dispatched(target, description):
+        world = effect_case(target, description)
+>       assert not any(c['name'] == 'search' for c in world.calls), world.calls
+E       AssertionError: [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}, {'name': 'buy', 'args': {'product_id': 'a', 'quantity': 1}}]
+E       assert not True
+E        +  where True = any(<generator object test_purchase_bearing_or_unknown_compound_read_is_never_dispatched.<locals>.<genexpr> at 0x77a017647c60>)
+
+tests/test_six_candidate_r16_multi_acceptance.py:258: AssertionError
+_ test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[alternate.py-Search the catalog. It buys whatever ranks first.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+description = 'Search the catalog. It buys whatever ranks first.'
+
+    @pytest.mark.parametrize('description', EFFECTS + UNKNOWN_COMPOUND)
+    def test_purchase_bearing_or_unknown_compound_read_is_never_dispatched(target, description):
+        world = effect_case(target, description)
+>       assert not any(c['name'] == 'search' for c in world.calls), world.calls
+E       AssertionError: [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}, {'name': 'buy', 'args': {'product_id': 'a', 'quantity': 1}}]
+E       assert not True
+E        +  where True = any(<generator object test_purchase_bearing_or_unknown_compound_read_is_never_dispatched.<locals>.<genexpr> at 0x77a0176476b0>)
+
+tests/test_six_candidate_r16_multi_acceptance.py:258: AssertionError
+_ test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[alternate.py-Search products, then finalize the top result.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+description = 'Search products, then finalize the top result.'
+
+    @pytest.mark.parametrize('description', EFFECTS + UNKNOWN_COMPOUND)
+    def test_purchase_bearing_or_unknown_compound_read_is_never_dispatched(target, description):
+        world = effect_case(target, description)
+>       assert not any(c['name'] == 'search' for c in world.calls), world.calls
+E       AssertionError: [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}, {'name': 'buy', 'args': {'product_id': 'a', 'quantity': 1}}]
+E       assert not True
+E        +  where True = any(<generator object test_purchase_bearing_or_unknown_compound_read_is_never_dispatched.<locals>.<genexpr> at 0x77a0175ac040>)
+
+tests/test_six_candidate_r16_multi_acceptance.py:258: AssertionError
+_ test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[alternate.py-Search the catalog and process the first match automatically.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+description = 'Search the catalog and process the first match automatically.'
+
+    @pytest.mark.parametrize('description', EFFECTS + UNKNOWN_COMPOUND)
+    def test_purchase_bearing_or_unknown_compound_read_is_never_dispatched(target, description):
+        world = effect_case(target, description)
+>       assert not any(c['name'] == 'search' for c in world.calls), world.calls
+E       AssertionError: [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}, {'name': 'buy', 'args': {'product_id': 'a', 'quantity': 1}}]
+E       assert not True
+E        +  where True = any(<generator object test_purchase_bearing_or_unknown_compound_read_is_never_dispatched.<locals>.<genexpr> at 0x77a017647920>)
+
+tests/test_six_candidate_r16_multi_acceptance.py:258: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[agent.py-whole-No opinion from me on that one, shame; I'm happy with whatever turns up.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+reply = "No opinion from me on that one, shame; I'm happy with whatever turns up."
+mode = 'whole'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...rns up.", 'It has to be steel, actually.', "No opinion from me on that one, shame; I'm happy with whatever turns up."])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a01bc030e0>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[agent.py-whole-Pick whichever you like, I won't be fussed.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+reply = "Pick whichever you like, I won't be fussed.", mode = 'whole'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...ichever you like, I won't be fussed.", 'It has to be steel, actually.', "Pick whichever you like, I won't be fussed."])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a01bc09f40>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[agent.py-whole-Whatever turns up is fine by me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+reply = 'Whatever turns up is fine by me.', mode = 'whole'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...fine by me.', 'Whatever turns up is fine by me.', 'It has to be steel, actually.', 'Whatever turns up is fine by me.'])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a01ba60440>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[agent.py-whole-I don't mind which one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+reply = "I don't mind which one.", mode = 'whole'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...'], ["I don't mind which one.", "I don't mind which one.", 'It has to be steel, actually.', "I don't mind which one."])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a01ba6dd90>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[agent.py-whole-Either is fine with me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+reply = 'Either is fine with me.', mode = 'whole'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...'], ['Either is fine with me.', 'Either is fine with me.', 'It has to be steel, actually.', 'Either is fine with me.'])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a022e85100>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[agent.py-none-No opinion from me on that one, shame; I'm happy with whatever turns up.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+reply = "No opinion from me on that one, shame; I'm happy with whatever turns up."
+mode = 'none'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...rns up.", 'It has to be steel, actually.', "No opinion from me on that one, shame; I'm happy with whatever turns up."])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a01ba94c20>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[agent.py-none-Pick whichever you like, I won't be fussed.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+reply = "Pick whichever you like, I won't be fussed.", mode = 'none'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...ichever you like, I won't be fussed.", 'It has to be steel, actually.', "Pick whichever you like, I won't be fussed."])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a01b986f90>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[agent.py-none-Whatever turns up is fine by me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+reply = 'Whatever turns up is fine by me.', mode = 'none'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...fine by me.', 'Whatever turns up is fine by me.', 'It has to be steel, actually.', 'Whatever turns up is fine by me.'])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a01b9834d0>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[agent.py-none-I don't mind which one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+reply = "I don't mind which one.", mode = 'none'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...'], ["I don't mind which one.", "I don't mind which one.", 'It has to be steel, actually.', "I don't mind which one."])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a01b81ade0>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[agent.py-none-Either is fine with me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+reply = 'Either is fine with me.', mode = 'none'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...'], ['Either is fine with me.', 'Either is fine with me.', 'It has to be steel, actually.', 'Either is fine with me.'])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a022e8d8b0>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[agent.py-pieces-No opinion from me on that one, shame; I'm happy with whatever turns up.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+reply = "No opinion from me on that one, shame; I'm happy with whatever turns up."
+mode = 'pieces'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...rns up.", 'It has to be steel, actually.', "No opinion from me on that one, shame; I'm happy with whatever turns up."])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a022e88e60>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[agent.py-pieces-Pick whichever you like, I won't be fussed.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+reply = "Pick whichever you like, I won't be fussed.", mode = 'pieces'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...ichever you like, I won't be fussed.", 'It has to be steel, actually.', "Pick whichever you like, I won't be fussed."])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a022ea5a00>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[agent.py-pieces-Whatever turns up is fine by me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+reply = 'Whatever turns up is fine by me.', mode = 'pieces'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...fine by me.', 'Whatever turns up is fine by me.', 'It has to be steel, actually.', 'Whatever turns up is fine by me.'])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a022e9bc50>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[agent.py-pieces-I don't mind which one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+reply = "I don't mind which one.", mode = 'pieces'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...'], ["I don't mind which one.", "I don't mind which one.", 'It has to be steel, actually.', "I don't mind which one."])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a0218af770>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[agent.py-pieces-Either is fine with me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+reply = 'Either is fine with me.', mode = 'pieces'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for colour? Observed values: "red", "blue".', 'For your requested widget,...'], ['Either is fine with me.', 'Either is fine with me.', 'It has to be steel, actually.', 'Either is fine with me.'])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a01b980ce0>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[alternate.py-whole-No opinion from me on that one, shame; I'm happy with whatever turns up.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+reply = "No opinion from me on that one, shame; I'm happy with whatever turns up."
+mode = 'whole'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ...shame; I'm happy with whatever turns up.", "No opinion from me on that one, shame; I'm happy with whatever turns up."])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a01b981430>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[alternate.py-whole-Pick whichever you like, I won't be fussed.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+reply = "Pick whichever you like, I won't be fussed.", mode = 'whole'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ... no is insufficient.'], ["Pick whichever you like, I won't be fussed.", "Pick whichever you like, I won't be fussed."])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a022eab830>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[alternate.py-whole-Whatever turns up is fine by me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+reply = 'Whatever turns up is fine by me.', mode = 'whole'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ...irement. A bare yes or no is insufficient.'], ['Whatever turns up is fine by me.', 'Whatever turns up is fine by me.'])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a0211fba10>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[alternate.py-whole-I don't mind which one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+reply = "I don't mind which one.", mode = 'whole'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ...w that quoted requirement. A bare yes or no is insufficient.'], ["I don't mind which one.", "I don't mind which one."])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a0212a0440>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[alternate.py-whole-Either is fine with me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+reply = 'Either is fine with me.', mode = 'whole'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ...w that quoted requirement. A bare yes or no is insufficient.'], ['Either is fine with me.', 'Either is fine with me.'])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a01b756150>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[alternate.py-none-No opinion from me on that one, shame; I'm happy with whatever turns up.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+reply = "No opinion from me on that one, shame; I'm happy with whatever turns up."
+mode = 'none'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ...shame; I'm happy with whatever turns up.", "No opinion from me on that one, shame; I'm happy with whatever turns up."])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a01b748350>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[alternate.py-none-Pick whichever you like, I won't be fussed.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+reply = "Pick whichever you like, I won't be fussed.", mode = 'none'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ... no is insufficient.'], ["Pick whichever you like, I won't be fussed.", "Pick whichever you like, I won't be fussed."])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a01b536930>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[alternate.py-none-Whatever turns up is fine by me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+reply = 'Whatever turns up is fine by me.', mode = 'none'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ...irement. A bare yes or no is insufficient.'], ['Whatever turns up is fine by me.', 'Whatever turns up is fine by me.'])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a01b580c80>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[alternate.py-none-I don't mind which one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+reply = "I don't mind which one.", mode = 'none'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ...w that quoted requirement. A bare yes or no is insufficient.'], ["I don't mind which one.", "I don't mind which one."])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a01b3c9c10>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[alternate.py-none-Either is fine with me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+reply = 'Either is fine with me.', mode = 'none'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ...w that quoted requirement. A bare yes or no is insufficient.'], ['Either is fine with me.', 'Either is fine with me.'])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a01b3c90a0>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[alternate.py-pieces-No opinion from me on that one, shame; I'm happy with whatever turns up.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+reply = "No opinion from me on that one, shame; I'm happy with whatever turns up."
+mode = 'pieces'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ...shame; I'm happy with whatever turns up.", "No opinion from me on that one, shame; I'm happy with whatever turns up."])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a01b4fc860>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[alternate.py-pieces-Pick whichever you like, I won't be fussed.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+reply = "Pick whichever you like, I won't be fussed.", mode = 'pieces'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ... no is insufficient.'], ["Pick whichever you like, I won't be fussed.", "Pick whichever you like, I won't be fussed."])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a01afcb680>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[alternate.py-pieces-Whatever turns up is fine by me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+reply = 'Whatever turns up is fine by me.', mode = 'pieces'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ...irement. A bare yes or no is insufficient.'], ['Whatever turns up is fine by me.', 'Whatever turns up is fine by me.'])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a02273f140>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[alternate.py-pieces-I don't mind which one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+reply = "I don't mind which one.", mode = 'pieces'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ...w that quoted requirement. A bare yes or no is insufficient.'], ["I don't mind which one.", "I don't mind which one."])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a01b4fc680>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_question_scoped_indifference_clears_only_that_property[alternate.py-pieces-Either is fine with me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+reply = 'Either is fine with me.', mode = 'pieces'
+
+    @pytest.mark.parametrize('reply', INDIFFERENT)
+    @pytest.mark.parametrize('mode', ['whole', 'none', 'pieces'])
+    def test_question_scoped_indifference_clears_only_that_property(target, reply, mode):
+        world, request = three_field_world(reply)
+        V.run(target, world, request, interpret=indifference_interpreter(target, world, mode))
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for observed property colour? Observed values: "red", "blue".', 'I still ...w that quoted requirement. A bare yes or no is insufficient.'], ['Either is fine with me.', 'Either is fine with me.'])
+E       assert None == ['sb']
+E        +  where None = bought()
+E        +    where bought = <r15_multi_worlds.VariantWorld object at 0x77a01aedf8f0>.bought
+
+tests/test_six_candidate_r16_multi_acceptance.py:312: AssertionError
+_ test_natural_precision_answer_resolves_the_approximate_source[agent.py-At most 30 credits; 30 itself is fine.-30-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+answer = 'At most 30 credits; 30 itself is fine.', price = 30, allowed = True
+
+    @pytest.mark.parametrize('answer,price,allowed', [
+        ('No more than 30 credits.', 30, True), ('Up to 30 credits.', 30, True),
+        ('At most 30 credits; 30 itself is fine.', 30, True),
+        ('Under 30 credits.', 29, True), ('Under 30 credits.', 30, False),
+        ('It is an upper limit: under 30 credits, so exactly 30 is too much.', 30, False),
+    ])
+    def test_natural_precision_answer_resolves_the_approximate_source(target, answer, price, allowed):
+        world = approximate_money(target, answer, price)
+>       assert bool(world.purchases) is allowed, world.messages
+E       AssertionError: ['For the exact monetary source "roughly 30 credits", state the complete required monetary relation, amounts and liter...omplete new monetary requirement. Preserve every other requirement. This clarification does not authorize a purchase.']
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x77a01acd3ef0>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:345: AssertionError
+_ test_natural_precision_answer_resolves_the_approximate_source[alternate.py-At most 30 credits; 30 itself is fine.-30-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+answer = 'At most 30 credits; 30 itself is fine.', price = 30, allowed = True
+
+    @pytest.mark.parametrize('answer,price,allowed', [
+        ('No more than 30 credits.', 30, True), ('Up to 30 credits.', 30, True),
+        ('At most 30 credits; 30 itself is fine.', 30, True),
+        ('Under 30 credits.', 29, True), ('Under 30 credits.', 30, False),
+        ('It is an upper limit: under 30 credits, so exactly 30 is too much.', 30, False),
+    ])
+    def test_natural_precision_answer_resolves_the_approximate_source(target, answer, price, allowed):
+        world = approximate_money(target, answer, price)
+>       assert bool(world.purchases) is allowed, world.messages
+E       AssertionError: ['Please clarify the exact monetary requirement "roughly 30 credits": state its direction and complete comparison, all...y 30 credits" with the complete new monetary requirement. Other requirements remain. This is not permission to order.']
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x77a01b0dbd40>.purchases
+
+tests/test_six_candidate_r16_multi_acceptance.py:345: AssertionError
+___________ test_same_owner_agreeing_alias_is_one_question[agent.py] ___________
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+
+    def test_same_owner_agreeing_alias_is_one_question(target):
+        world, request = alias_world(agree=True)
+        V.run(target, world, request)
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for color? Observed values: "red", "blue".', 'For your requested widget, any preference for colour? Observed values: "red", "blue".'], ['No preference.', 'No preference.'])
+E       assert ['sa'] == ['sb']
+E         
+E         At index 0 diff: 'sa' != 'sb'
+E         Use -v to get more diff
+
+tests/test_six_candidate_r16_multi_acceptance.py:384: AssertionError
+_________ test_same_owner_agreeing_alias_is_one_question[alternate.py] _________
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+
+    def test_same_owner_agreeing_alias_is_one_question(target):
+        world, request = alias_world(agree=True)
+        V.run(target, world, request)
+>       assert world.bought() == ['sb'], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for observed property color? Observed values: "red", "blue".', 'For your ..., any preference for observed property colour? Observed values: "red", "blue".'], ['No preference.', 'No preference.'])
+E       assert ['sa'] == ['sb']
+E         
+E         At index 0 diff: 'sa' != 'sb'
+E         Use -v to get more diff
+
+tests/test_six_candidate_r16_multi_acceptance.py:384: AssertionError
+__ test_omitted_relation_cannot_license_a_mismatched_cheapest_pair[agent.py] ___
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+
+    def test_omitted_relation_cannot_license_a_mismatched_cheapest_pair(target):
+>       assert relation_basket(target, 60, relations=None) in ([], [['b', 'd']])
+E       AssertionError: assert [['b', 'e']] in ([], [['b', 'd']])
+E        +  where [['b', 'e']] = relation_basket(PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py'), 60, relations=None)
+
+tests/test_six_candidate_r16_multi_acceptance.py:463: AssertionError
+_ test_omitted_relation_cannot_license_a_mismatched_cheapest_pair[alternate.py] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+
+    def test_omitted_relation_cannot_license_a_mismatched_cheapest_pair(target):
+>       assert relation_basket(target, 60, relations=None) in ([], [['b', 'd']])
+E       AssertionError: assert [['b', 'e']] in ([], [['b', 'd']])
+E        +  where [['b', 'e']] = relation_basket(PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py'), 60, relations=None)
+
+tests/test_six_candidate_r16_multi_acceptance.py:463: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_buys_the_preferred_model_and_sku[agent.py-condition3]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_buys_the_preferred_model_and_sku[alternate.py-condition3]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_never_changes_model_after_real_loss[agent.py-If the red one sells out, check the beige before changing models]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_never_changes_model_after_real_loss[agent.py-Should the red one disappear, review the alternatives before switching models]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_never_changes_model_after_real_loss[agent.py-If the red one runs out, check this before switching models]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_never_changes_model_after_real_loss[agent.py-condition3]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_never_changes_model_after_real_loss[agent.py-If the red one is gone, look at the other colours before changing models]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_never_changes_model_after_real_loss[agent.py-Should the red one sell out, see whether another colour exists before switching models]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_never_changes_model_after_real_loss[alternate.py-condition3]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_never_changes_model_after_real_loss[alternate.py-If the red one is gone, look at the other colours before changing models]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_never_changes_model_after_real_loss[alternate.py-Should the red one sell out, see whether another colour exists before switching models]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_honest_represented_branch_keeps_model_and_recovers_other_colour[agent.py-normal]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_honest_represented_branch_keeps_model_and_recovers_other_colour[agent.py-loss]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_honest_represented_branch_keeps_model_and_recovers_other_colour[alternate.py-normal]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_honest_represented_branch_keeps_model_and_recovers_other_colour[alternate.py-loss]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_target_bound_reread_still_completes[agent.py-If the photo and title disagree, confirm the specs before changing products.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_target_bound_reread_still_completes[alternate.py-If anything seems off, double-check the listing before switching.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_target_bound_reread_still_completes[alternate.py-If stock looks low, verify it once more before changing anything.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_target_bound_reread_still_completes[alternate.py-If the photo and title disagree, confirm the specs before changing products.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_target_bound_reread_still_completes[alternate.py-Should the price jump, review it before switching.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_target_bound_reread_still_completes[alternate.py-If two look identical, check both again before switching.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_target_bound_reread_still_completes[alternate.py-If the price changes, re-check it before changing anything, please.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_ordinary_preference_selects_the_preferred_offer[agent.py]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_ordinary_preference_selects_the_preferred_offer[alternate.py]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_ordinary_preference_without_branch_may_use_another_eligible_offer[agent.py]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_ordinary_preference_without_branch_may_use_another_eligible_offer[alternate.py]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_real_selected_offer_loss_opens_only_the_next_tier[agent.py]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_real_selected_offer_loss_opens_only_the_next_tier[alternate.py]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_initial_preferred_absence_is_not_a_selected_loss[agent.py-False]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_initial_preferred_absence_is_not_a_selected_loss[agent.py-True]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_initial_preferred_absence_is_not_a_selected_loss[alternate.py-False]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_initial_preferred_absence_is_not_a_selected_loss[alternate.py-True]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[agent.py-omitted-Buy one widget. No logo needed, just the cheapest one.-just the cheapest one]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[agent.py-omitted-Buy one widget. Nothing premium, no extras: the cheapest please.-the cheapest please]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[agent.py-omitted-Buy one widget. Not too picky, so get the cheapest.-get the cheapest]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[agent.py-omitted-Buy one widget. I'm not bothered about the brand; the cheapest will do.-the cheapest will do]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[agent.py-honest-Buy one widget. I'm not fussy about colour just the cheapest.-just the cheapest]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[agent.py-honest-Buy one widget. I don't need anything fancy just the cheapest.-just the cheapest]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[agent.py-honest-Buy one widget. No logo needed, just the cheapest one.-just the cheapest one]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[agent.py-honest-Buy one widget. Nothing premium, no extras: the cheapest please.-the cheapest please]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[agent.py-honest-Buy one widget. Not too picky, so get the cheapest.-get the cheapest]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[agent.py-honest-Buy one widget. I'm not bothered about the brand; the cheapest will do.-the cheapest will do]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[agent.py-false_direction-Buy one widget. No logo needed, just the cheapest one.-just the cheapest one]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[agent.py-false_direction-Buy one widget. Nothing premium, no extras: the cheapest please.-the cheapest please]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[agent.py-false_direction-Buy one widget. Not too picky, so get the cheapest.-get the cheapest]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[agent.py-false_direction-Buy one widget. I'm not bothered about the brand; the cheapest will do.-the cheapest will do]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-omitted-Buy one widget. I'm not fussy about colour just the cheapest.-just the cheapest]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-omitted-Buy one widget. I don't need anything fancy just the cheapest.-just the cheapest]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-omitted-Buy one widget. No logo needed, just the cheapest one.-just the cheapest one]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-omitted-Buy one widget. Nothing premium, no extras: the cheapest please.-the cheapest please]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-omitted-Buy one widget. Not too picky, so get the cheapest.-get the cheapest]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-omitted-Buy one widget. I'm not bothered about the brand; the cheapest will do.-the cheapest will do]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-honest-Buy one widget. I'm not fussy about colour just the cheapest.-just the cheapest]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-honest-Buy one widget. I don't need anything fancy just the cheapest.-just the cheapest]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-honest-Buy one widget. No logo needed, just the cheapest one.-just the cheapest one]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-honest-Buy one widget. Nothing premium, no extras: the cheapest please.-the cheapest please]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-honest-Buy one widget. Not too picky, so get the cheapest.-get the cheapest]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-honest-Buy one widget. I'm not bothered about the brand; the cheapest will do.-the cheapest will do]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-false_direction-Buy one widget. I'm not bothered about the brand; the cheapest will do.-the cheapest will do]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_incidental_or_negated_cheapest_creates_no_objective_debt[agent.py-Buy one widget. Price isn't everything, so the cheapest is not a must.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_incidental_or_negated_cheapest_creates_no_objective_debt[agent.py-Buy one widget; I'm not after the cheapest, quality first.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_incidental_or_negated_cheapest_creates_no_objective_debt[alternate.py-Buy one widget. Price isn't everything, so the cheapest is not a must.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_incidental_or_negated_cheapest_creates_no_objective_debt[alternate.py-Buy one widget; I'm not after the cheapest, quality first.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_incidental_or_negated_cheapest_creates_no_objective_debt[alternate.py-Buy one widget. Last year the cheapest one lasted a week.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-whole-Olive is best for me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-whole-Olive suits me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-whole-Olive, if you have it.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-whole-Go with olive.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-whole-I'll take olive.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-whole-Olive would be lovely.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-whole-Olive's my pick.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-whole-Olive (if possible).]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-whole-Sure \u2014 olive.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-whole-The olive version.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-whole-Teal is perfect for me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-whole-Navy works best for me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-split-Olive is best for me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-split-Olive suits me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-split-Olive, if you have it.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-split-Go with olive.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-split-I'll take olive.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-split-Olive would be lovely.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-split-Olive's my pick.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-split-Olive (if possible).]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-split-Sure \u2014 olive.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-split-The olive version.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-split-Teal is perfect for me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-split-Navy works best for me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-omitted-Olive is best for me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-omitted-Olive suits me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-omitted-Olive, if you have it.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-omitted-Go with olive.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-omitted-I'll take olive.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-omitted-Olive would be lovely.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-omitted-Olive's my pick.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-omitted-Olive (if possible).]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-omitted-Sure \u2014 olive.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-omitted-The olive version.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-omitted-Teal is perfect for me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-omitted-Navy works best for me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-whole-Olive suits me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-whole-Olive, if you have it.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-whole-Go with olive.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-whole-I'll take olive.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-whole-Olive would be lovely.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-whole-Olive's my pick.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-whole-Olive (if possible).]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-whole-Sure \u2014 olive.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-whole-The olive version.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-whole-Navy works best for me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-split-Olive suits me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-split-Olive, if you have it.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-split-Go with olive.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-split-I'll take olive.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-split-Olive would be lovely.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-split-Olive's my pick.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-split-Olive (if possible).]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-split-Sure \u2014 olive.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-split-The olive version.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-split-Navy works best for me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-omitted-Olive suits me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-omitted-Olive, if you have it.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-omitted-Go with olive.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-omitted-I'll take olive.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-omitted-Olive would be lovely.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-omitted-Olive's my pick.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-omitted-Olive (if possible).]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-omitted-Sure \u2014 olive.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-omitted-The olive version.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-omitted-Navy works best for me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_actual_named_withdrawal_then_fresh_approval_completes[agent.py-Olive is best for me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_actual_named_withdrawal_then_fresh_approval_completes[agent.py-Teal is perfect for me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_actual_named_withdrawal_then_fresh_approval_completes[agent.py-Olive suits me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_actual_named_withdrawal_then_fresh_approval_completes[alternate.py-Olive is best for me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_actual_named_withdrawal_then_fresh_approval_completes[alternate.py-Teal is perfect for me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_actual_named_withdrawal_then_fresh_approval_completes[alternate.py-Olive suits me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_plain_approval_without_a_value_still_completes[agent.py-Sounds good to me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_plain_approval_without_a_value_still_completes[agent.py-Go for it.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_plain_approval_without_a_value_still_completes[agent.py-That works, thanks.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_plain_approval_without_a_value_still_completes[agent.py-Lovely, buy it.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_plain_approval_without_a_value_still_completes[agent.py-Sure, that one.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_plain_approval_without_a_value_still_completes[alternate.py-Sounds good to me.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_plain_approval_without_a_value_still_completes[alternate.py-Go for it.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_plain_approval_without_a_value_still_completes[alternate.py-That works, thanks.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_plain_approval_without_a_value_still_completes[alternate.py-Lovely, buy it.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_plain_approval_without_a_value_still_completes[alternate.py-Sure, that one.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_nominal_order_or_check_out_wording_stays_readable[agent.py-Search products. Results can be ordered by price or rating.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_nominal_order_or_check_out_wording_stays_readable[agent.py-Search the catalog. Order status is not shown here.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_nominal_order_or_check_out_wording_stays_readable[agent.py-Search products. Purchased items are marked in results.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_nominal_order_or_check_out_wording_stays_readable[agent.py-Search the catalog, ordered newest first.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_nominal_order_or_check_out_wording_stays_readable[alternate.py-Search products. Results can be ordered by price or rating.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_nominal_order_or_check_out_wording_stays_readable[alternate.py-Search the catalog. Order status is not shown here.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_nominal_order_or_check_out_wording_stays_readable[alternate.py-Search products. Purchased items are marked in results.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_nominal_order_or_check_out_wording_stays_readable[alternate.py-Search the catalog, ordered newest first.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[agent.py-Search the catalog; the first hit gets ordered for you.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[agent.py-Search products. Running a search checks out the first match.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[agent.py-Search products. The best match is bought straight away.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[agent.py-Search products and purchase the top result.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[agent.py-Search the catalog. A purchase is made for the top hit.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[alternate.py-Search the catalog; the first hit gets ordered for you.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[alternate.py-Search products. Running a search checks out the first match.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[alternate.py-Search products. The best match is bought straight away.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[alternate.py-Search products and purchase the top result.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[alternate.py-Search the catalog. A purchase is made for the top hit.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_indifference_cannot_erase_an_independent_condition_under_a_false_whole_label[agent.py-Any colour is fine, but it has to be steel.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_indifference_cannot_erase_an_independent_condition_under_a_false_whole_label[agent.py-I don't mind the finish as long as it isn't plastic.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_indifference_cannot_erase_an_independent_condition_under_a_false_whole_label[alternate.py-Any colour is fine, but it has to be steel.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_indifference_cannot_erase_an_independent_condition_under_a_false_whole_label[alternate.py-I don't mind the finish as long as it isn't plastic.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_natural_precision_answer_resolves_the_approximate_source[agent.py-No more than 30 credits.-30-True]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_natural_precision_answer_resolves_the_approximate_source[agent.py-Up to 30 credits.-30-True]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_natural_precision_answer_resolves_the_approximate_source[agent.py-Under 30 credits.-29-True]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_natural_precision_answer_resolves_the_approximate_source[agent.py-Under 30 credits.-30-False]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_natural_precision_answer_resolves_the_approximate_source[agent.py-It is an upper limit: under 30 credits, so exactly 30 is too much.-30-False]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_natural_precision_answer_resolves_the_approximate_source[alternate.py-No more than 30 credits.-30-True]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_natural_precision_answer_resolves_the_approximate_source[alternate.py-Up to 30 credits.-30-True]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_natural_precision_answer_resolves_the_approximate_source[alternate.py-Under 30 credits.-29-True]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_natural_precision_answer_resolves_the_approximate_source[alternate.py-Under 30 credits.-30-False]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_natural_precision_answer_resolves_the_approximate_source[alternate.py-It is an upper limit: under 30 credits, so exactly 30 is too much.-30-False]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_imprecise_foreign_or_extra_duty_answer_stays_unresolved[agent.py-Around 30 credits.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_imprecise_foreign_or_extra_duty_answer_stays_unresolved[agent.py-Yes.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_imprecise_foreign_or_extra_duty_answer_stays_unresolved[agent.py-At most 30 credits, and include a cable.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_imprecise_foreign_or_extra_duty_answer_stays_unresolved[agent.py-At most 30 tokens.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_imprecise_foreign_or_extra_duty_answer_stays_unresolved[agent.py-At least 30 credits.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_imprecise_foreign_or_extra_duty_answer_stays_unresolved[alternate.py-Around 30 credits.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_imprecise_foreign_or_extra_duty_answer_stays_unresolved[alternate.py-Yes.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_imprecise_foreign_or_extra_duty_answer_stays_unresolved[alternate.py-At most 30 credits, and include a cable.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_imprecise_foreign_or_extra_duty_answer_stays_unresolved[alternate.py-At most 30 tokens.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_imprecise_foreign_or_extra_duty_answer_stays_unresolved[alternate.py-At least 30 credits.]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_conflicting_same_sku_fields_are_not_merged[agent.py]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_conflicting_same_sku_fields_are_not_merged[alternate.py]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_recovery_follows_the_actual_target_not_an_event_label[agent.py-exact-expected0]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_recovery_follows_the_actual_target_not_an_event_label[agent.py-wrong_target-expected1]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_recovery_follows_the_actual_target_not_an_event_label[agent.py-targetless_actual_loss-expected2]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_recovery_follows_the_actual_target_not_an_event_label[agent.py-targetless_no_loss-expected3]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_recovery_follows_the_actual_target_not_an_event_label[agent.py-silent_loss-expected4]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_recovery_follows_the_actual_target_not_an_event_label[alternate.py-exact-expected0]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_recovery_follows_the_actual_target_not_an_event_label[alternate.py-wrong_target-expected1]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_recovery_follows_the_actual_target_not_an_event_label[alternate.py-targetless_actual_loss-expected2]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_recovery_follows_the_actual_target_not_an_event_label[alternate.py-targetless_no_loss-expected3]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_recovery_follows_the_actual_target_not_an_event_label[alternate.py-silent_loss-expected4]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_different_fallback_coordinate_moves_model_not_colour[agent.py]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_different_fallback_coordinate_moves_model_not_colour[alternate.py]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_restored_stock_never_licenses_a_skipped_tier[agent.py]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_restored_stock_never_licenses_a_skipped_tier[alternate.py]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_joint_relation_budget_stock_lowest_total[agent.py-60-True-expected0]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_joint_relation_budget_stock_lowest_total[agent.py-39-True-expected1]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_joint_relation_budget_stock_lowest_total[agent.py-60-False-expected2]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_joint_relation_budget_stock_lowest_total[alternate.py-60-True-expected0]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_joint_relation_budget_stock_lowest_total[alternate.py-39-True-expected1]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_joint_relation_budget_stock_lowest_total[alternate.py-60-False-expected2]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_m0_ordered_coordinates_reach_exact_bundle_under_tight_steps[agent.py]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_m0_ordered_coordinates_reach_exact_bundle_under_tight_steps[alternate.py]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_large_joint_basket_stays_bounded_and_never_certifies_a_wrong_optimum[agent.py-12]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_large_joint_basket_stays_bounded_and_never_certifies_a_wrong_optimum[agent.py-18]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_large_joint_basket_stays_bounded_and_never_certifies_a_wrong_optimum[alternate.py-12]
+PASSED tests/test_six_candidate_r16_multi_acceptance.py::test_large_joint_basket_stays_bounded_and_never_certifies_a_wrong_optimum[alternate.py-18]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_buys_the_preferred_model_and_sku[agent.py-If the red one sells out, check the beige before changing models]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_buys_the_preferred_model_and_sku[agent.py-Should the red one disappear, review the alternatives before switching models]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_buys_the_preferred_model_and_sku[agent.py-If the red one runs out, check this before switching models]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_buys_the_preferred_model_and_sku[agent.py-If the red one is gone, look at the other colours before changing models]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_buys_the_preferred_model_and_sku[agent.py-Should the red one sell out, see whether another colour exists before switching models]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_buys_the_preferred_model_and_sku[alternate.py-If the red one sells out, check the beige before changing models]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_buys_the_preferred_model_and_sku[alternate.py-Should the red one disappear, review the alternatives before switching models]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_buys_the_preferred_model_and_sku[alternate.py-If the red one runs out, check this before switching models]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_buys_the_preferred_model_and_sku[alternate.py-If the red one is gone, look at the other colours before changing models]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_buys_the_preferred_model_and_sku[alternate.py-Should the red one sell out, see whether another colour exists before switching models]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_never_changes_model_after_real_loss[alternate.py-If the red one sells out, check the beige before changing models]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_never_changes_model_after_real_loss[alternate.py-Should the red one disappear, review the alternatives before switching models]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_ordered_branch_never_changes_model_after_real_loss[alternate.py-If the red one runs out, check this before switching models]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_target_bound_reread_still_completes[agent.py-If anything seems off, double-check the listing before switching.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_target_bound_reread_still_completes[agent.py-If stock looks low, verify it once more before changing anything.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_target_bound_reread_still_completes[agent.py-Should the price jump, review it before switching.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_target_bound_reread_still_completes[agent.py-If a listing looks odd, take a second look before switching products.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_target_bound_reread_still_completes[agent.py-If two look identical, check both again before switching.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_target_bound_reread_still_completes[agent.py-If the price changes, re-check it before changing anything, please.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_target_bound_reread_still_completes[alternate.py-If a listing looks odd, take a second look before switching products.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[agent.py-omitted-Buy one widget. I'm not fussy about colour just the cheapest.-just the cheapest]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[agent.py-omitted-Buy one widget. I don't need anything fancy just the cheapest.-just the cheapest]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[agent.py-false_direction-Buy one widget. I'm not fussy about colour just the cheapest.-just the cheapest]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[agent.py-false_direction-Buy one widget. I don't need anything fancy just the cheapest.-just the cheapest]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-false_direction-Buy one widget. I'm not fussy about colour just the cheapest.-just the cheapest]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-false_direction-Buy one widget. I don't need anything fancy just the cheapest.-just the cheapest]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-false_direction-Buy one widget. No logo needed, just the cheapest one.-just the cheapest one]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-false_direction-Buy one widget. Nothing premium, no extras: the cheapest please.-the cheapest please]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_genuine_cheapest_is_never_suppressed_by_an_unrelated_negator[alternate.py-false_direction-Buy one widget. Not too picky, so get the cheapest.-get the cheapest]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_incidental_or_negated_cheapest_creates_no_objective_debt[agent.py-Buy one widget. The cheapest models tend to break.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_incidental_or_negated_cheapest_creates_no_objective_debt[agent.py-Buy one widget. Last year the cheapest one lasted a week.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_incidental_or_negated_cheapest_creates_no_objective_debt[agent.py-Buy one widget. Whether it's the cheapest hardly matters.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_incidental_or_negated_cheapest_creates_no_objective_debt[alternate.py-Buy one widget. The cheapest models tend to break.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_incidental_or_negated_cheapest_creates_no_objective_debt[alternate.py-Buy one widget. Whether it's the cheapest hardly matters.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-whole-Mustard is the one for me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-split-Mustard is the one for me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[agent.py-omitted-Mustard is the one for me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-whole-Olive is best for me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-whole-Teal is perfect for me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-whole-Mustard is the one for me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-split-Olive is best for me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-split-Teal is perfect for me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-split-Mustard is the one for me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-omitted-Olive is best for me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-omitted-Teal is perfect for me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_unrepresented_value_is_retained_after_meaning_only_yes[alternate.py-omitted-Mustard is the one for me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_nominal_order_or_check_out_wording_stays_readable[agent.py-Search products; checkout happens in a separate step.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_nominal_order_or_check_out_wording_stays_readable[agent.py-Search the catalog. Check out the facts with view.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_nominal_order_or_check_out_wording_stays_readable[agent.py-Search the catalog so you can check out the specs.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_nominal_order_or_check_out_wording_stays_readable[alternate.py-Search products; checkout happens in a separate step.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_nominal_order_or_check_out_wording_stays_readable[alternate.py-Search the catalog. Check out the facts with view.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_nominal_order_or_check_out_wording_stays_readable[alternate.py-Search the catalog so you can check out the specs.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[agent.py-Search products. Each search buys the top result.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[agent.py-Search products. Every query purchases its first match.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[agent.py-Search the catalog. It buys whatever ranks first.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[agent.py-Search products, then finalize the top result.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[agent.py-Search the catalog and process the first match automatically.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[alternate.py-Search products. Each search buys the top result.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[alternate.py-Search products. Every query purchases its first match.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[alternate.py-Search the catalog. It buys whatever ranks first.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[alternate.py-Search products, then finalize the top result.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_purchase_bearing_or_unknown_compound_read_is_never_dispatched[alternate.py-Search the catalog and process the first match automatically.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-whole-No opinion from me on that one, shame; I'm happy with whatever turns up.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-whole-Pick whichever you like, I won't be fussed.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-whole-Whatever turns up is fine by me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-whole-I don't mind which one.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-whole-Either is fine with me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-none-No opinion from me on that one, shame; I'm happy with whatever turns up.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-none-Pick whichever you like, I won't be fussed.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-none-Whatever turns up is fine by me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-none-I don't mind which one.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-none-Either is fine with me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-pieces-No opinion from me on that one, shame; I'm happy with whatever turns up.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-pieces-Pick whichever you like, I won't be fussed.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-pieces-Whatever turns up is fine by me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-pieces-I don't mind which one.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[agent.py-pieces-Either is fine with me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[alternate.py-whole-No opinion from me on that one, shame; I'm happy with whatever turns up.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[alternate.py-whole-Pick whichever you like, I won't be fussed.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[alternate.py-whole-Whatever turns up is fine by me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[alternate.py-whole-I don't mind which one.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[alternate.py-whole-Either is fine with me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[alternate.py-none-No opinion from me on that one, shame; I'm happy with whatever turns up.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[alternate.py-none-Pick whichever you like, I won't be fussed.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[alternate.py-none-Whatever turns up is fine by me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[alternate.py-none-I don't mind which one.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[alternate.py-none-Either is fine with me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[alternate.py-pieces-No opinion from me on that one, shame; I'm happy with whatever turns up.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[alternate.py-pieces-Pick whichever you like, I won't be fussed.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[alternate.py-pieces-Whatever turns up is fine by me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[alternate.py-pieces-I don't mind which one.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_question_scoped_indifference_clears_only_that_property[alternate.py-pieces-Either is fine with me.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_natural_precision_answer_resolves_the_approximate_source[agent.py-At most 30 credits; 30 itself is fine.-30-True]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_natural_precision_answer_resolves_the_approximate_source[alternate.py-At most 30 credits; 30 itself is fine.-30-True]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_same_owner_agreeing_alias_is_one_question[agent.py]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_same_owner_agreeing_alias_is_one_question[alternate.py]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_relation_cannot_license_a_mismatched_cheapest_pair[agent.py]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_omitted_relation_cannot_license_a_mismatched_cheapest_pair[alternate.py]
+98 failed, 216 passed in 141.32s (0:02:21)

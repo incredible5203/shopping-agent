@@ -1,0 +1,5 @@
+cd $1/workspace/private/oro
+export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0
+ls tests/test_*.py | sort > ../files.txt
+split -n r/6 ../files.txt ../shard-
+for f in ../shard-*; do (python3 -m pytest -q -p no:cacheprovider -rfE $(cat $f) > $f.log 2>&1; echo "$f rc=$?" >> ../done.txt) & done; wait

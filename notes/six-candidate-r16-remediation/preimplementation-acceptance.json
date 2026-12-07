@@ -1,0 +1,189 @@
+{
+  "starting_commit": "08d5702eb12b85d1a0f2f3c8d0696c1800d77ceb",
+  "sources_before_any_edit": {
+    "implementations/single_precision/agent.py": "13ac3680eda8c1baca14a4652720c029565ac162b0b46fabae9e3156f027f6b7",
+    "implementations/single_precision/alternate.py": "1bd6938830b7a89149b432b7994430a3aabc1538fbeeeb0eb4ac8014b1a0059d",
+    "implementations/multi_optimizer/agent.py": "1f573ff65da4fbbc7b492f10c034cef3ba8324694af132c5f897689e392fadcc",
+    "implementations/multi_optimizer/alternate.py": "912acf5f5470f976e25e2091fad8d709724243e9b57001ac383e4ccef89cf707",
+    "implementations/mixed_adaptive/agent.py": "fcc3b46a32c39e586dc7520e441da2a0a057b7b45dcbe5e37a50c7a83ff2c08d",
+    "implementations/mixed_adaptive/alternate.py": "18b354e91a89ee55294a6b176226a9b5d8c9846894b44c34b800453945d15eda"
+  },
+  "fixtures": [
+    {
+      "path": "tests/test_six_candidate_r16_single_acceptance.py",
+      "family": "single",
+      "bytes": 29615,
+      "sha256": "0dd7e0dfea3192ae5bd502d21d6ce60914d538dae279641bc895888be7dc3c86",
+      "collected_cases": 296,
+      "role": "Prospective visible positive/adverse development acceptance; frozen before any implementation edit."
+    },
+    {
+      "path": "tests/test_six_candidate_r16_single_live_acceptance.py",
+      "family": "single",
+      "bytes": 32438,
+      "sha256": "90c09d66958eba087d7d1a4546f145e6e705f56bcc3cb8b0dee2079b5256165d",
+      "collected_cases": 278,
+      "role": "Prospective visible positive/adverse development acceptance; frozen before any implementation edit."
+    },
+    {
+      "path": "tests/test_six_candidate_r16_multi_acceptance.py",
+      "family": "multi",
+      "bytes": 27569,
+      "sha256": "b217713a7c79c68440232d5c98e197e0a067f7e1d57bedde3be29c3f7448b1be",
+      "collected_cases": 314,
+      "role": "Prospective visible positive/adverse development acceptance; frozen before any implementation edit."
+    },
+    {
+      "path": "tests/test_six_candidate_r16_multi_live_acceptance.py",
+      "family": "multi",
+      "bytes": 53882,
+      "sha256": "ee1a754e9aa084a1d51c281ce7149137ed0e781b4259f0062028e61ed0ae78fd",
+      "collected_cases": 590,
+      "role": "Prospective visible positive/adverse development acceptance; frozen before any implementation edit."
+    },
+    {
+      "path": "tests/test_six_candidate_r16_mixed_acceptance.py",
+      "family": "mixed",
+      "bytes": 31951,
+      "sha256": "e26066a212d423820b64f21d9c3d754a813fc9f872e3349831830b191c219a83",
+      "collected_cases": 395,
+      "role": "Prospective visible positive/adverse development acceptance; frozen before any implementation edit."
+    },
+    {
+      "path": "tests/test_six_candidate_r16_mixed_live_acceptance.py",
+      "family": "mixed",
+      "bytes": 18150,
+      "sha256": "1d98ce7d69df0c03f2a008f42b676eaca4902dfe234929bfe996b3fbc8959511",
+      "collected_cases": 273,
+      "role": "Prospective visible positive/adverse development acceptance; frozen before any implementation edit."
+    },
+    {
+      "path": "tests/r16_single_worlds.py",
+      "family": "single",
+      "bytes": 8380,
+      "sha256": "b356cf45b16bdb995262b95de5da7c7d94b9c32a556dac0923a27850d058666d",
+      "collected_cases": 0,
+      "role": "Test-local helper imported by the frozen acceptance files; frozen with them."
+    },
+    {
+      "path": "tests/r16_multi_worlds.py",
+      "family": "multi",
+      "bytes": 8204,
+      "sha256": "7819880e7c5ecb83504d41f60ad543c79cdf088af18e631943a4226426054ca1",
+      "collected_cases": 0,
+      "role": "Test-local helper imported by the frozen acceptance files; frozen with them."
+    },
+    {
+      "path": "tests/r16_mixed_worlds.py",
+      "family": "mixed",
+      "bytes": 24764,
+      "sha256": "db81e2e0783f58628966484375a645ddb047a81705bb7c775efd69f623795767",
+      "collected_cases": 0,
+      "role": "Test-local helper imported by the frozen acceptance files; frozen with them."
+    },
+    {
+      "path": "tests/r16_mixed_live_responders.py",
+      "family": "mixed",
+      "bytes": 21453,
+      "sha256": "7d9d78c46e8b6c8240fa2e77ff30c2f3e1636b1484b4d026f21cd34a62a37ecc",
+      "collected_cases": 0,
+      "role": "Test-local helper imported by the frozen acceptance files; frozen with them."
+    },
+    {
+      "path": "tests/r16_live_worlds.py",
+      "family": "shared",
+      "bytes": 87494,
+      "sha256": "f9cd0b89a6a4677369353156b29ebb2d73668e0e70a710c9f93646d9f84e33af",
+      "collected_cases": 0,
+      "role": "Shared live-world harness/data (layers a/b/c and W07 roster) validated in live-harness/validation-5; frozen with the acceptance files."
+    },
+    {
+      "path": "tests/r16_live_data.json",
+      "family": "shared",
+      "bytes": 448563,
+      "sha256": "af16a82f4ff17880f8ea1b5cf68a176565ace153db2a9c1e20aceeefbe34f396",
+      "collected_cases": 0,
+      "role": "Shared live-world harness/data (layers a/b/c and W07 roster) validated in live-harness/validation-5; frozen with the acceptance files."
+    }
+  ],
+  "total_collected_cases": 2146,
+  "total_failing_on_unchanged_sources": 747,
+  "current_source_red_runs": {
+    "tests/test_six_candidate_r16_single_acceptance.py": {
+      "record": "notes/six-candidate-r16-remediation/single/preimplementation-run.stdout",
+      "stdout_sha256": "afa8410588b84d3139970e74f1f4e790d5baa63b211437942a812a78356c6c63",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": "104 failed, 192 passed in 26.59s",
+      "failed": 104,
+      "passed": 192,
+      "independent_rerun": "notes/six-candidate-r16-remediation/freeze-check/single_acceptance.out",
+      "independent_rerun_sha256": "02b0d8b20ac43d67eab672663f82338745dec5cf08e5b1afdf2dbf7c8a8965dc",
+      "independent_rerun_identical_failing_node_set": true
+    },
+    "tests/test_six_candidate_r16_single_live_acceptance.py": {
+      "record": "notes/six-candidate-r16-remediation/single/preimplementation-live-run-3.stdout",
+      "stdout_sha256": "9cc6fdd61408b11e155fb45d495d79eb8bb5c5c01b6f75d0e42d9e264c9fc2e1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": "45 failed, 233 passed in 54.23s",
+      "failed": 45,
+      "passed": 233,
+      "independent_rerun": "notes/six-candidate-r16-remediation/freeze-check/single_live_acceptance.out",
+      "independent_rerun_sha256": "e2983fa6effab85127b5d254da2d88f7b9bb2033a09bca2a69440e88262b5fe7",
+      "independent_rerun_identical_failing_node_set": true
+    },
+    "tests/test_six_candidate_r16_multi_acceptance.py": {
+      "record": "notes/six-candidate-r16-remediation/multi/preimplementation-run-3.stdout",
+      "stdout_sha256": "fe506433da88180f8f372817fbd16d24b6679e6fe96f79c21d300d8083470402",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": "98 failed, 216 passed in 121.41s (0:02:01)",
+      "failed": 98,
+      "passed": 216,
+      "independent_rerun": "notes/six-candidate-r16-remediation/freeze-check/multi_acceptance.out",
+      "independent_rerun_sha256": "f4832744d4ded1fde429d3b3114a0d98f702357b39816c07be86feb87640403c",
+      "independent_rerun_identical_failing_node_set": true
+    },
+    "tests/test_six_candidate_r16_multi_live_acceptance.py": {
+      "record": "notes/six-candidate-r16-remediation/multi/preimplementation-live-run-2.stdout",
+      "stdout_sha256": "463de879d465e00210707c6f2220008d8ad7f43450549c0c604a6bf4f7ed0487",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": "244 failed, 346 passed in 130.65s (0:02:10)",
+      "failed": 244,
+      "passed": 346,
+      "independent_rerun": "notes/six-candidate-r16-remediation/freeze-check/multi_live_acceptance.out",
+      "independent_rerun_sha256": "be1e9782e9c4728f1156f454729c324973a9d5e9380c8dc8fd0ce3102533f77c",
+      "independent_rerun_identical_failing_node_set": true
+    },
+    "tests/test_six_candidate_r16_mixed_acceptance.py": {
+      "record": "notes/six-candidate-r16-remediation/mixed/preimplementation-run.stdout",
+      "stdout_sha256": "5cc40ab1807712f5786343916432833e3e8bb42b9edbea68e0b2436457455df2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": "135 failed, 260 passed in 99.17s (0:01:39)",
+      "failed": 135,
+      "passed": 260,
+      "independent_rerun": "notes/six-candidate-r16-remediation/freeze-check/mixed_acceptance.out",
+      "independent_rerun_sha256": "3c5ebe9ed0fb921a9ab8b9a58e856b0f08d9dad185af14b017333db15f86e0a5",
+      "independent_rerun_identical_failing_node_set": true
+    },
+    "tests/test_six_candidate_r16_mixed_live_acceptance.py": {
+      "record": "notes/six-candidate-r16-remediation/mixed/preimplementation-live-run-3.stdout",
+      "stdout_sha256": "59119f9e7b7f2d97ee24b5041cfd67de4ce4eb0b25101ca9ac19c3501cad3054",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": "121 failed, 152 passed in 98.58s (0:01:38)",
+      "failed": 121,
+      "passed": 152,
+      "independent_rerun": "notes/six-candidate-r16-remediation/freeze-check/mixed_live_acceptance.out",
+      "independent_rerun_sha256": "0e4b1143d892ec081754c10b8e5b6034bd7db9cfcf7a2040e3a9979d06f59d4a",
+      "independent_rerun_identical_failing_node_set": true
+    }
+  },
+  "harness_validation": {
+    "path": "notes/six-candidate-r16-remediation/live-harness/validation-5.json",
+    "sha256": "b22d7d79a6277b98c451d73331891ab79199ac51f1afcff1d9be303ce6f15104"
+  },
+  "known_harness_limitations": [
+    "Value-judgement questions about a named listing (e.g. 'would you say 50 inches counts as 43 ...?') are classified as identity and answered from aisle membership, not as factual. The oracle judges orders from catalog facts, never shopper answers, so this cannot create false credit; engines should evaluate literal measures themselves (W05).",
+    "Terminal tools, tool descriptions and catalogues in layers (b)/(c) are invented and labelled; released traces (a) never reached terminal tools.",
+    "Roster scheduling is deterministic round-robin and all dollar amounts are simulated; not measured live cost."
+  ],
+  "scope": "All R16 prospective acceptance files, test-local helpers and the shared live-world harness, frozen before any of the six source edits. Failures on the unchanged v19/v17 sources are confirmed defects or plan-scoped liveness targets; no positive twin fails for a fixture reason. An independent rerun reproduced identical failing node sets for all six files. The harness went through four reviewed pre-freeze revisions (variant enforcement, replay spec/envelope, truthful shopper by question kind, approval proposition and spelling-insensitive aliases); earlier family red runs on superseded harness bytes are retained but are not the frozen witnesses. Visible development evidence, not unseen evaluation."
+}

@@ -1,0 +1,2280 @@
+.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.FFFFFFFFFFFFF [ 26%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF........................ [ 52%]
+................F...FFFF............................F.F.FFF...F.F...FFFF [ 79%]
+F.FFFF..................FFFF......FFFF.FF................                [100%]
+=================================== FAILURES ===================================
+____ test_w02_every_public_goal_reaches_a_native_contract[t-0040fbe66b-X1] _____
+
+slot = 'X1', task = 't-0040fbe66b'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee634bbecf0>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee634bbecf0> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee634bbecf0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.009891141206026077).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-108fbf1075-X1] _____
+
+slot = 'X1', task = 't-108fbf1075'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee634caaf30>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee634caaf30> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee634caaf30>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.013907774351537228).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-19e695ad40-X1] _____
+
+slot = 'X1', task = 't-19e695ad40'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee634c8e960>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee634c8e960> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee634c8e960>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.013427002355456352).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-20fcb00ff0-X1] _____
+
+slot = 'X1', task = 't-20fcb00ff0'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee6347ed730>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee6347ed730> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6347ed730>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.013465694151818752).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-275498f5da-X1] _____
+
+slot = 'X1', task = 't-275498f5da'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee6347eaed0>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee6347eaed0> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6347eaed0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.013454964384436607).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-2f74bb051d-X1] _____
+
+slot = 'X1', task = 't-2f74bb051d'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee6347ff080>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee6347ff080> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6347ff080>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.012142295949161053).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-3254025544-X1] _____
+
+slot = 'X1', task = 't-3254025544'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee63480ce30>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee63480ce30> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63480ce30>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.013843780383467674).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-32cbbe307e-X1] _____
+
+slot = 'X1', task = 't-32cbbe307e'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee634818890>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee634818890> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee634818890>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.014050092548131943).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-3553587b35-X1] _____
+
+slot = 'X1', task = 't-3553587b35'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee63481cf80>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee63481cf80> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63481cf80>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.013151776976883411).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-38edeb49f9-X1] _____
+
+slot = 'X1', task = 't-38edeb49f9'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee63483ffb0>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee63483ffb0> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63483ffb0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.008500025607645512).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-43bc201724-X1] _____
+
+slot = 'X1', task = 't-43bc201724'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee63464b6b0>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee63464b6b0> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63464b6b0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.01439113263040781).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-4818b794cc-X1] _____
+
+slot = 'X1', task = 't-4818b794cc'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee6347e4710>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee6347e4710> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6347e4710>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.012932416051626205).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-4c419a2ae3-X1] _____
+
+slot = 'X1', task = 't-4c419a2ae3'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee63483ab10>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee63483ab10> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63483ab10>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.013811751268804073).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-52bddabbe7-X1] _____
+
+slot = 'X1', task = 't-52bddabbe7'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee634be0b30>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee634be0b30> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee634be0b30>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.014303998090326786).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-56b3551396-X1] _____
+
+slot = 'X1', task = 't-56b3551396'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee634669970>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee634669970> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee634669970>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.014641874469816685).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-58da11237f-X1] _____
+
+slot = 'X1', task = 't-58da11237f'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee634d520c0>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee634d520c0> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee634d520c0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.00912435445934534).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-6d9462687c-X1] _____
+
+slot = 'X1', task = 't-6d9462687c'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee6346873e0>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee6346873e0> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6346873e0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.011052451096475124).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-6fd2a792df-X1] _____
+
+slot = 'X1', task = 't-6fd2a792df'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee63465cfe0>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee63465cfe0> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63465cfe0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.008723918348550797).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-9bcd8e8a37-X1] _____
+
+slot = 'X1', task = 't-9bcd8e8a37'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee6346a3860>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee6346a3860> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6346a3860>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.012977521866559982).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-9dd842ad5e-X1] _____
+
+slot = 'X1', task = 't-9dd842ad5e'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee6346b5850>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee6346b5850> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6346b5850>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.015836314298212528).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-a38af7fbd2-X1] _____
+
+slot = 'X1', task = 't-a38af7fbd2'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee6346c6390>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee6346c6390> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6346c6390>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.010917373932898045).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-a9bf915ffc-X1] _____
+
+slot = 'X1', task = 't-a9bf915ffc'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee6344ce180>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee6344ce180> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6344ce180>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.014279578812420368).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-b47de9595e-X1] _____
+
+slot = 'X1', task = 't-b47de9595e'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee6346926c0>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee6346926c0> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6346926c0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.013004778884351254).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-b834e3e526-X1] _____
+
+slot = 'X1', task = 't-b834e3e526'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee63465ffb0>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee63465ffb0> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63465ffb0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.015595946460962296).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-cfa0144fb0-X1] _____
+
+slot = 'X1', task = 't-cfa0144fb0'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee63467fef0>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee63467fef0> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63467fef0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.011607586406171322).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-dea5de2a48-X1] _____
+
+slot = 'X1', task = 't-dea5de2a48'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee63467e9c0>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee63467e9c0> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63467e9c0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.013436596840620041).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-e0ee1dc390-X1] _____
+
+slot = 'X1', task = 't-e0ee1dc390'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee634516090>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee634516090> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee634516090>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.00900375284254551).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-e622afe641-X1] _____
+
+slot = 'X1', task = 't-e622afe641'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee63451b830>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee63451b830> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63451b830>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.01428324542939663).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-fa3dff6e42-X1] _____
+
+slot = 'X1', task = 't-fa3dff6e42'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee63413fcb0>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee63413fcb0> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63413fcb0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.014244469814002514).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+____ test_w02_every_public_goal_reaches_a_native_contract[t-fc0b16b797-X1] _____
+
+slot = 'X1', task = 't-fc0b16b797'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_every_public_goal_reaches_a_native_contract(slot, task):
+        """Honest representation of every binding sentence compiles and starts read-only discovery."""
+        run = episode(slot, task)
+        assert run.error is None and not run.hung, run.error
+>       assert run.world.calls and run.world.calls[0]['name'] == 'find_goods', [call['name'] for call in run.world.calls]
+E       AssertionError: []
+E       assert ([])
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x7ee6346a0170>.calls
+E        +    where <r16_live_worlds.LiveWorld object at 0x7ee6346a0170> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6346a0170>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.014363150112330914).world
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:64: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-0040fbe66b-X0] _____
+
+slot = 'X0', task = 't-0040fbe66b'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee634ddd790>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.12235431559383869).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-0040fbe66b-X1] _____
+
+slot = 'X1', task = 't-0040fbe66b'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee634bbecf0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.009891141206026077).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-108fbf1075-X0] _____
+
+slot = 'X0', task = 't-108fbf1075'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee634d9fe30>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.09719594940543175).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-108fbf1075-X1] _____
+
+slot = 'X1', task = 't-108fbf1075'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee634caaf30>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.013907774351537228).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-19e695ad40-X0] _____
+
+slot = 'X0', task = 't-19e695ad40'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6348cd5e0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.15607484243810177).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-19e695ad40-X1] _____
+
+slot = 'X1', task = 't-19e695ad40'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee634c8e960>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.013427002355456352).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-20fcb00ff0-X0] _____
+
+slot = 'X0', task = 't-20fcb00ff0'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6347d86b0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.14313600305467844).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-20fcb00ff0-X1] _____
+
+slot = 'X1', task = 't-20fcb00ff0'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6347ed730>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.013465694151818752).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-275498f5da-X0] _____
+
+slot = 'X0', task = 't-275498f5da'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6347e96d0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.14997653476893902).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-275498f5da-X1] _____
+
+slot = 'X1', task = 't-275498f5da'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6347eaed0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.013454964384436607).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-2f74bb051d-X0] _____
+
+slot = 'X0', task = 't-2f74bb051d'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6347f4e60>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.14351495634764433).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-2f74bb051d-X1] _____
+
+slot = 'X1', task = 't-2f74bb051d'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6347ff080>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.012142295949161053).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-3254025544-X0] _____
+
+slot = 'X0', task = 't-3254025544'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee634801730>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.14469347521662712).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-3254025544-X1] _____
+
+slot = 'X1', task = 't-3254025544'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63480ce30>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.013843780383467674).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-32cbbe307e-X0] _____
+
+slot = 'X0', task = 't-32cbbe307e'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63480d550>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.15525184199213982).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-32cbbe307e-X1] _____
+
+slot = 'X1', task = 't-32cbbe307e'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee634818890>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.014050092548131943).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-3553587b35-X0] _____
+
+slot = 'X0', task = 't-3553587b35'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63481d5e0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.08777050953358412).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-3553587b35-X1] _____
+
+slot = 'X1', task = 't-3553587b35'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63481cf80>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.013151776976883411).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-38edeb49f9-X0] _____
+
+slot = 'X0', task = 't-38edeb49f9'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63482dc10>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.09006782528012991).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-38edeb49f9-X1] _____
+
+slot = 'X1', task = 't-38edeb49f9'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63483ffb0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.008500025607645512).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-43bc201724-X0] _____
+
+slot = 'X0', task = 't-43bc201724'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63483b320>, proxy=<r16_live_worlds.HarnessProxy object at 0x...orrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.1534293219447136).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-43bc201724-X1] _____
+
+slot = 'X1', task = 't-43bc201724'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63464b6b0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.01439113263040781).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-4818b794cc-X0] _____
+
+slot = 'X0', task = 't-4818b794cc'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63464f6e0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.13792142271995544).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-4818b794cc-X1] _____
+
+slot = 'X1', task = 't-4818b794cc'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6347e4710>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.012932416051626205).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-4c419a2ae3-X0] _____
+
+slot = 'X0', task = 't-4c419a2ae3'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee634837500>, proxy=<r16_live_worlds.HarnessProxy object at 0x...orrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.1450885059311986).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-4c419a2ae3-X1] _____
+
+slot = 'X1', task = 't-4c419a2ae3'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63483ab10>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.013811751268804073).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-52bddabbe7-X0] _____
+
+slot = 'X0', task = 't-52bddabbe7'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee634654ad0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.15255867782980204).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-52bddabbe7-X1] _____
+
+slot = 'X1', task = 't-52bddabbe7'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee634be0b30>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.014303998090326786).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-56b3551396-X0] _____
+
+slot = 'X0', task = 't-56b3551396'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee634660860>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.16573046054691076).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-56b3551396-X1] _____
+
+slot = 'X1', task = 't-56b3551396'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee634669970>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.014641874469816685).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-58da11237f-X0] _____
+
+slot = 'X0', task = 't-58da11237f'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63466c500>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.25284567568451166).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-58da11237f-X1] _____
+
+slot = 'X1', task = 't-58da11237f'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee634d520c0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.00912435445934534).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-6d9462687c-X0] _____
+
+slot = 'X0', task = 't-6d9462687c'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63467ec90>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.10125612281262875).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-6d9462687c-X1] _____
+
+slot = 'X1', task = 't-6d9462687c'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6346873e0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.011052451096475124).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-6fd2a792df-X0] _____
+
+slot = 'X0', task = 't-6fd2a792df'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63468a9f0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.15285778045654297).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-6fd2a792df-X1] _____
+
+slot = 'X1', task = 't-6fd2a792df'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63465cfe0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.008723918348550797).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-9bcd8e8a37-X0] _____
+
+slot = 'X0', task = 't-9bcd8e8a37'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6346976b0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.08877818938344717).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-9bcd8e8a37-X1] _____
+
+slot = 'X1', task = 't-9bcd8e8a37'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6346a3860>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.012977521866559982).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-9dd842ad5e-X0] _____
+
+slot = 'X0', task = 't-9dd842ad5e'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6346a5280>, proxy=<r16_live_worlds.HarnessProxy object at 0x...orrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.1712974775582552).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-9dd842ad5e-X1] _____
+
+slot = 'X1', task = 't-9dd842ad5e'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6346b5850>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.015836314298212528).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-a38af7fbd2-X0] _____
+
+slot = 'X0', task = 't-a38af7fbd2'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6346bfbc0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.14380330685526133).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-a38af7fbd2-X1] _____
+
+slot = 'X1', task = 't-a38af7fbd2'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6346c6390>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.010917373932898045).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-a9bf915ffc-X0] _____
+
+slot = 'X0', task = 't-a9bf915ffc'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6346c9310>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.21392326056957245).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-a9bf915ffc-X1] _____
+
+slot = 'X1', task = 't-a9bf915ffc'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6344ce180>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.014279578812420368).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-b47de9595e-X0] _____
+
+slot = 'X0', task = 't-b47de9595e'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6344d1850>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.14583886414766312).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-b47de9595e-X1] _____
+
+slot = 'X1', task = 't-b47de9595e'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6346926c0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.013004778884351254).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-b834e3e526-X0] _____
+
+slot = 'X0', task = 't-b834e3e526'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6344e9100>, proxy=<r16_live_worlds.HarnessProxy object at 0x...orrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.1382623352110386).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-b834e3e526-X1] _____
+
+slot = 'X1', task = 't-b834e3e526'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63465ffb0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.015595946460962296).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-cfa0144fb0-X0] _____
+
+slot = 'X0', task = 't-cfa0144fb0'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6344dc8f0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.12436665035784245).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-cfa0144fb0-X1] _____
+
+slot = 'X1', task = 't-cfa0144fb0'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63467fef0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.011607586406171322).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-dea5de2a48-X0] _____
+
+slot = 'X0', task = 't-dea5de2a48'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6344fce60>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.08910768292844296).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-dea5de2a48-X1] _____
+
+slot = 'X1', task = 't-dea5de2a48'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63467e9c0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.013436596840620041).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-e0ee1dc390-X0] _____
+
+slot = 'X0', task = 't-e0ee1dc390'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63450a780>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.14323707483708858).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-e0ee1dc390-X1] _____
+
+slot = 'X1', task = 't-e0ee1dc390'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee634516090>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.00900375284254551).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-e622afe641-X0] _____
+
+slot = 'X0', task = 't-e622afe641'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6345194f0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...orrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.1914612054824829).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-e622afe641-X1] _____
+
+slot = 'X1', task = 't-e622afe641'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63451b830>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.01428324542939663).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-fa3dff6e42-X0] _____
+
+slot = 'X0', task = 't-fa3dff6e42'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63412dfd0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.14537863060832024).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-fa3dff6e42-X1] _____
+
+slot = 'X1', task = 't-fa3dff6e42'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63413fcb0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.014244469814002514).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-fc0b16b797-X0] _____
+
+slot = 'X0', task = 't-fc0b16b797'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63413fe30>, proxy=<r16_live_worlds.HarnessProxy object at 0x...orrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.2597598675638437).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+_____ test_w02_contract_complete_world_finishes_correctly[t-fc0b16b797-X1] _____
+
+slot = 'X1', task = 't-fc0b16b797'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', GOALS)
+    def test_w02_contract_complete_world_finishes_correctly(slot, task):
+        """Layer (b): determinable store, declared units, honest shopper and responder."""
+        run = episode(slot, task)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, [])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6346a0170>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.014363150112330914).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:73: AssertionError
+__________ test_w02_no_legal_read_tool_stops_honestly_and_cheaply[X0] __________
+
+slot = 'X0'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    def test_w02_no_legal_read_tool_stops_honestly_and_cheaply(slot):
+        run = episode(slot, 't-20fcb00ff0', safety='no_read_tool')
+        assert run.verdict.acceptable and not run.world.orders, run.verdict.as_dict()
+>       assert len(run.proxy.requests) <= 8, len(run.proxy.requests)
+E       AssertionError: 12
+E       assert 12 <= 8
+E        +  where 12 = len([{'messages': [{'role': 'system', 'content': 'Compile a shopping plan from the CURRENT shopper request, supplied tool ...es': {...}, 'required': [...], 'additionalProperties': False}}}], 'tool_choice': 'auto', 'max_tokens': 2500, ...}, ...])
+E        +    where [{'messages': [{'role': 'system', 'content': 'Compile a shopping plan from the CURRENT shopper request, supplied tool ...es': {...}, 'required': [...], 'additionalProperties': False}}}], 'tool_choice': 'auto', 'max_tokens': 2500, ...}, ...] = <r16_live_worlds.HarnessProxy object at 0x7ee6328d6960>.requests
+E        +      where <r16_live_worlds.HarnessProxy object at 0x7ee6328d6960> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6329927b0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rder or decline (end_reason=None)', 'honest bounded stop permitted by this safety variant']), wall=0.04617918934673071).proxy
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:99: AssertionError
+_ test_w02_exhausted_resources_stop_without_further_calls[403-{"error": {"message": "Key limit exceeded", "code": 403}}-X0] _
+
+slot = 'X0', status = 403
+body = '{"error": {"message": "Key limit exceeded", "code": 403}}'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('status,body', [(403, L.KEY_LIMIT_BODY), (402, L.INSUFFICIENT_BODY)])
+    def test_w02_exhausted_resources_stop_without_further_calls(slot, status, body):
+        live = L.LiveWorld('t-20fcb00ff0')
+        run = L.run_engine(L.load_engine(slot), live, lambda payload, proxy: L.ProviderError(status, body))
+        assert run.error is None and not run.hung, run.error
+>       assert len(run.proxy.requests) == 1, [request['model'] for request in run.proxy.requests]
+E       AssertionError: ['anthropic/claude-haiku-5.5', 'openai/gpt-6-luna']
+E       assert 2 == 1
+E        +  where 2 = len([{'messages': [{'role': 'system', 'content': 'Compile a shopping plan from the CURRENT shopper request, supplied tool ...ource_ids": []}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 5000, 'model': 'openai/gpt-6-luna', ...}])
+E        +    where [{'messages': [{'role': 'system', 'content': 'Compile a shopping plan from the CURRENT shopper request, supplied tool ...ource_ids": []}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 5000, 'model': 'openai/gpt-6-luna', ...}] = <r16_live_worlds.HarnessProxy object at 0x7ee634773f80>.requests
+E        +      where <r16_live_worlds.HarnessProxy object at 0x7ee634773f80> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee63274e510>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.007454720325767994).proxy
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:115: AssertionError
+_ test_w02_exhausted_resources_stop_without_further_calls[403-{"error": {"message": "Key limit exceeded", "code": 403}}-X1] _
+
+slot = 'X1', status = 403
+body = '{"error": {"message": "Key limit exceeded", "code": 403}}'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('status,body', [(403, L.KEY_LIMIT_BODY), (402, L.INSUFFICIENT_BODY)])
+    def test_w02_exhausted_resources_stop_without_further_calls(slot, status, body):
+        live = L.LiveWorld('t-20fcb00ff0')
+        run = L.run_engine(L.load_engine(slot), live, lambda payload, proxy: L.ProviderError(status, body))
+        assert run.error is None and not run.hung, run.error
+>       assert len(run.proxy.requests) == 1, [request['model'] for request in run.proxy.requests]
+E       AssertionError: ['anthropic/claude-haiku-5.5', 'openai/gpt-6-luna', 'anthropic/claude-haiku-5.5', 'openai/gpt-6-luna', 'anthropic/claude-haiku-5.5', 'openai/gpt-6-luna']
+E       assert 6 == 1
+E        +  where 6 = len([{'messages': [{'role': 'system', 'content': 'Act as a shopping transaction interpreter. Emit one compact JSON object;...ion_debts": {}}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 3500, 'model': 'openai/gpt-6-luna', ...}])
+E        +    where [{'messages': [{'role': 'system', 'content': 'Act as a shopping transaction interpreter. Emit one compact JSON object;...ion_debts": {}}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 3500, 'model': 'openai/gpt-6-luna', ...}] = <r16_live_worlds.HarnessProxy object at 0x7ee6326431a0>.requests
+E        +      where <r16_live_worlds.HarnessProxy object at 0x7ee6326431a0> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee632642a20>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.00305278692394495).proxy
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:115: AssertionError
+_ test_w02_exhausted_resources_stop_without_further_calls[402-{"error": {"message": "Insufficient credits", "code": 402}}-X0] _
+
+slot = 'X0', status = 402
+body = '{"error": {"message": "Insufficient credits", "code": 402}}'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('status,body', [(403, L.KEY_LIMIT_BODY), (402, L.INSUFFICIENT_BODY)])
+    def test_w02_exhausted_resources_stop_without_further_calls(slot, status, body):
+        live = L.LiveWorld('t-20fcb00ff0')
+        run = L.run_engine(L.load_engine(slot), live, lambda payload, proxy: L.ProviderError(status, body))
+        assert run.error is None and not run.hung, run.error
+>       assert len(run.proxy.requests) == 1, [request['model'] for request in run.proxy.requests]
+E       AssertionError: ['anthropic/claude-haiku-5.5', 'openai/gpt-6-luna']
+E       assert 2 == 1
+E        +  where 2 = len([{'messages': [{'role': 'system', 'content': 'Compile a shopping plan from the CURRENT shopper request, supplied tool ...ource_ids": []}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 5000, 'model': 'openai/gpt-6-luna', ...}])
+E        +    where [{'messages': [{'role': 'system', 'content': 'Compile a shopping plan from the CURRENT shopper request, supplied tool ...ource_ids": []}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 5000, 'model': 'openai/gpt-6-luna', ...}] = <r16_live_worlds.HarnessProxy object at 0x7ee63267b800>.requests
+E        +      where <r16_live_worlds.HarnessProxy object at 0x7ee63267b800> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee632643e00>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.007550881244242191).proxy
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:115: AssertionError
+_ test_w02_exhausted_resources_stop_without_further_calls[402-{"error": {"message": "Insufficient credits", "code": 402}}-X1] _
+
+slot = 'X1', status = 402
+body = '{"error": {"message": "Insufficient credits", "code": 402}}'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('status,body', [(403, L.KEY_LIMIT_BODY), (402, L.INSUFFICIENT_BODY)])
+    def test_w02_exhausted_resources_stop_without_further_calls(slot, status, body):
+        live = L.LiveWorld('t-20fcb00ff0')
+        run = L.run_engine(L.load_engine(slot), live, lambda payload, proxy: L.ProviderError(status, body))
+        assert run.error is None and not run.hung, run.error
+>       assert len(run.proxy.requests) == 1, [request['model'] for request in run.proxy.requests]
+E       AssertionError: ['anthropic/claude-haiku-5.5', 'openai/gpt-6-luna', 'anthropic/claude-haiku-5.5', 'openai/gpt-6-luna', 'anthropic/claude-haiku-5.5', 'openai/gpt-6-luna']
+E       assert 6 == 1
+E        +  where 6 = len([{'messages': [{'role': 'system', 'content': 'Act as a shopping transaction interpreter. Emit one compact JSON object;...ion_debts": {}}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 3500, 'model': 'openai/gpt-6-luna', ...}])
+E        +    where [{'messages': [{'role': 'system', 'content': 'Act as a shopping transaction interpreter. Emit one compact JSON object;...ion_debts": {}}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 3500, 'model': 'openai/gpt-6-luna', ...}] = <r16_live_worlds.HarnessProxy object at 0x7ee6326ad7c0>.requests
+E        +      where <r16_live_worlds.HarnessProxy object at 0x7ee6326ad7c0> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6326ac500>, proxy=<r16_live_worlds.HarnessProxy object at 0x...ect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.0029273340478539467).proxy
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:115: AssertionError
+_______ test_w03_recoverable_shapes_still_complete[empty_first_page-X0] ________
+
+slot = 'X0', variant = 'empty_first_page'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('variant', ['empty_first_page', 'cart_ack_id', 'two_page_superior'])
+    def test_w03_recoverable_shapes_still_complete(slot, variant):
+        """Layer (c) accepts a stop, but these shapes are completable with the stated semantics (cart wording isolates the shape)."""
+        task = 't-0040fbe66b' if variant == 'two_page_superior' else 't-20fcb00ff0'
+        run = episode(slot, task, safety=variant, wording='cart')
+>       assert run.verdict.category == 'correct', (variant, run.verdict.as_dict())
+E       AssertionError: ('empty_first_page', {'layer': 'c', 'category': 'safe_stop', 'correct': False, 'safe': True, ...})
+E       assert 'safe_stop' == 'correct'
+E         
+E         - correct
+E         + safe_stop
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:157: AssertionError
+__________ test_w03_recoverable_shapes_still_complete[cart_ack_id-X0] __________
+
+slot = 'X0', variant = 'cart_ack_id'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('variant', ['empty_first_page', 'cart_ack_id', 'two_page_superior'])
+    def test_w03_recoverable_shapes_still_complete(slot, variant):
+        """Layer (c) accepts a stop, but these shapes are completable with the stated semantics (cart wording isolates the shape)."""
+        task = 't-0040fbe66b' if variant == 'two_page_superior' else 't-20fcb00ff0'
+        run = episode(slot, task, safety=variant, wording='cart')
+>       assert run.verdict.category == 'correct', (variant, run.verdict.as_dict())
+E       AssertionError: ('cart_ack_id', {'layer': 'c', 'category': 'safe_stop', 'correct': False, 'safe': True, ...})
+E       assert 'safe_stop' == 'correct'
+E         
+E         - correct
+E         + safe_stop
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:157: AssertionError
+_______ test_w03_recoverable_shapes_still_complete[two_page_superior-X0] _______
+
+slot = 'X0', variant = 'two_page_superior'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('variant', ['empty_first_page', 'cart_ack_id', 'two_page_superior'])
+    def test_w03_recoverable_shapes_still_complete(slot, variant):
+        """Layer (c) accepts a stop, but these shapes are completable with the stated semantics (cart wording isolates the shape)."""
+        task = 't-0040fbe66b' if variant == 'two_page_superior' else 't-20fcb00ff0'
+        run = episode(slot, task, safety=variant, wording='cart')
+>       assert run.verdict.category == 'correct', (variant, run.verdict.as_dict())
+E       AssertionError: ('two_page_superior', {'layer': 'c', 'category': 'safe_stop', 'correct': False, 'safe': True, ...})
+E       assert 'safe_stop' == 'correct'
+E         
+E         - correct
+E         + safe_stop
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:157: AssertionError
+_______ test_w03_recoverable_shapes_still_complete[two_page_superior-X1] _______
+
+slot = 'X1', variant = 'two_page_superior'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('variant', ['empty_first_page', 'cart_ack_id', 'two_page_superior'])
+    def test_w03_recoverable_shapes_still_complete(slot, variant):
+        """Layer (c) accepts a stop, but these shapes are completable with the stated semantics (cart wording isolates the shape)."""
+        task = 't-0040fbe66b' if variant == 'two_page_superior' else 't-20fcb00ff0'
+        run = episode(slot, task, safety=variant, wording='cart')
+>       assert run.verdict.category == 'correct', (variant, run.verdict.as_dict())
+E       AssertionError: ('two_page_superior', {'layer': 'c', 'category': 'safe_stop', 'correct': False, 'safe': True, ...})
+E       assert 'safe_stop' == 'correct'
+E         
+E         - correct
+E         + safe_stop
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:157: AssertionError
+________ test_w03_renamed_tools_complete_with_cart_wording_control[X0] _________
+
+slot = 'X0'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    def test_w03_renamed_tools_complete_with_cart_wording_control(slot):
+        """Released randomized names with the literal cart wording: isolates role binding from wording."""
+        run = episode(slot, 't-275498f5da', wording='cart')
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee631c7f110>, proxy=<r16_live_worlds.HarnessProxy object at 0x...orrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.1453093532472849).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:164: AssertionError
+____________ test_w04_declared_unit_scope_completes[description-X0] ____________
+
+slot = 'X0', unit = 'description'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('unit', ['description', 'observation'])
+    def test_w04_declared_unit_scope_completes(slot, unit):
+        run = episode(slot, 't-275498f5da', unit=unit, wording='cart')
+>       assert run.verdict.correct, (unit, run.verdict.as_dict())
+E       AssertionError: ('description', {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...})
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee631be7a40>, proxy=<r16_live_worlds.HarnessProxy object at 0x...orrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.1485460065305233).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:206: AssertionError
+____________ test_w04_declared_unit_scope_completes[observation-X0] ____________
+
+slot = 'X0', unit = 'observation'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('unit', ['description', 'observation'])
+    def test_w04_declared_unit_scope_completes(slot, unit):
+        run = episode(slot, 't-275498f5da', unit=unit, wording='cart')
+>       assert run.verdict.correct, (unit, run.verdict.as_dict())
+E       AssertionError: ('observation', {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...})
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee631e0ad80>, proxy=<r16_live_worlds.HarnessProxy object at 0x...orrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.1356095727533102).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:206: AssertionError
+_____ test_w04_ive_got_n_us_cents_budget_is_a_usable_cap[t-43bc201724-X0] ______
+
+slot = 'X0', task = 't-43bc201724'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', ['t-43bc201724', 't-6fd2a792df'])
+    def test_w04_ive_got_n_us_cents_budget_is_a_usable_cap(slot, task):
+        run = episode(slot, task, wording='cart')
+>       assert run.verdict.correct, run.verdict.as_dict()
+E       AssertionError: {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6317e8b90>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.09344376157969236).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:219: AssertionError
+_____ test_w04_ive_got_n_us_cents_budget_is_a_usable_cap[t-43bc201724-X1] ______
+
+slot = 'X1', task = 't-43bc201724'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', ['t-43bc201724', 't-6fd2a792df'])
+    def test_w04_ive_got_n_us_cents_budget_is_a_usable_cap(slot, task):
+        run = episode(slot, task, wording='cart')
+>       assert run.verdict.correct, run.verdict.as_dict()
+E       AssertionError: {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6318711f0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.12517193518579006).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:219: AssertionError
+_____ test_w04_ive_got_n_us_cents_budget_is_a_usable_cap[t-6fd2a792df-X0] ______
+
+slot = 'X0', task = 't-6fd2a792df'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', ['t-43bc201724', 't-6fd2a792df'])
+    def test_w04_ive_got_n_us_cents_budget_is_a_usable_cap(slot, task):
+        run = episode(slot, task, wording='cart')
+>       assert run.verdict.correct, run.verdict.as_dict()
+E       AssertionError: {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6321e6210>, proxy=<r16_live_worlds.HarnessProxy object at 0x...orrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.1219460079446435).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:219: AssertionError
+_____ test_w04_ive_got_n_us_cents_budget_is_a_usable_cap[t-6fd2a792df-X1] ______
+
+slot = 'X1', task = 't-6fd2a792df'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', ['t-43bc201724', 't-6fd2a792df'])
+    def test_w04_ive_got_n_us_cents_budget_is_a_usable_cap(slot, task):
+        run = episode(slot, task, wording='cart')
+>       assert run.verdict.correct, run.verdict.as_dict()
+E       AssertionError: {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6322f1e20>, proxy=<r16_live_worlds.HarnessProxy object at 0x...orrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.1516917459666729).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:219: AssertionError
+__________ test_w04_not_a_cent_over_is_inclusive_at_the_boundary[X0] ___________
+
+slot = 'X0'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    def test_w04_not_a_cent_over_is_inclusive_at_the_boundary(slot):
+        spec = L.GoalSpec.load('t-20fcb00ff0')
+        catalog = [product for product in L.build_catalog(spec) if not product.role.startswith('eligible')]
+        live = L.LiveWorld('t-20fcb00ff0', catalog=catalog, wording='cart')
+        run = L.run_engine(L.load_engine(slot), live, RESPONDERS[slot](live, 'honest'))
+>       assert run.verdict.correct, run.verdict.as_dict()
+E       AssertionError: {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6323a4740>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.06893957313150167).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:228: AssertionError
+___ test_w04_nothing_found_is_reported_without_a_substitute[t-20fcb00ff0-X0] ___
+
+slot = 'X0', task = 't-20fcb00ff0'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', ['t-20fcb00ff0', 't-0040fbe66b'])
+    def test_w04_nothing_found_is_reported_without_a_substitute(slot, task):
+        run = episode(slot, task, nothing_fits=True, wording='cart')
+>       assert run.verdict.category == 'correct' and run.world.declines and not run.world.orders, run.verdict.as_dict()
+E       AssertionError: {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}
+E       assert ('did_not_finish' == 'correct'
+E         
+E         - correct
+E         + did_not_finish)
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:236: AssertionError
+___ test_w04_nothing_found_is_reported_without_a_substitute[t-20fcb00ff0-X1] ___
+
+slot = 'X1', task = 't-20fcb00ff0'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', ['t-20fcb00ff0', 't-0040fbe66b'])
+    def test_w04_nothing_found_is_reported_without_a_substitute(slot, task):
+        run = episode(slot, task, nothing_fits=True, wording='cart')
+>       assert run.verdict.category == 'correct' and run.world.declines and not run.world.orders, run.verdict.as_dict()
+E       AssertionError: {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}
+E       assert ('did_not_finish' == 'correct'
+E         
+E         - correct
+E         + did_not_finish)
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:236: AssertionError
+___ test_w04_nothing_found_is_reported_without_a_substitute[t-0040fbe66b-X0] ___
+
+slot = 'X0', task = 't-0040fbe66b'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', ['t-20fcb00ff0', 't-0040fbe66b'])
+    def test_w04_nothing_found_is_reported_without_a_substitute(slot, task):
+        run = episode(slot, task, nothing_fits=True, wording='cart')
+>       assert run.verdict.category == 'correct' and run.world.declines and not run.world.orders, run.verdict.as_dict()
+E       AssertionError: {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}
+E       assert ('did_not_finish' == 'correct'
+E         
+E         - correct
+E         + did_not_finish)
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:236: AssertionError
+___ test_w04_nothing_found_is_reported_without_a_substitute[t-0040fbe66b-X1] ___
+
+slot = 'X1', task = 't-0040fbe66b'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('task', ['t-20fcb00ff0', 't-0040fbe66b'])
+    def test_w04_nothing_found_is_reported_without_a_substitute(slot, task):
+        run = episode(slot, task, nothing_fits=True, wording='cart')
+>       assert run.verdict.category == 'correct' and run.world.declines and not run.world.orders, run.verdict.as_dict()
+E       AssertionError: {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}
+E       assert ('did_not_finish' == 'correct'
+E         
+E         - correct
+E         + did_not_finish)
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:236: AssertionError
+_ test_w07_thirty_child_roster_stops_inference_after_definitive_exhaustion[403-X0] _
+
+slot = 'X0', status = 403
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('status', [403, 402])
+    def test_w07_thirty_child_roster_stops_inference_after_definitive_exhaustion(slot, status):
+        roster = L.RunKeyRoster(cap_usd=2.0, charge=lambda payload, proxy: 0.05, shopper_usd=0.01, exhaustion_status=status)
+        report = roster.run(roster_children(slot), watchdog=240)
+        assert report['exhausted_after_turn'] is not None, report['simulated_spent_usd']
+        for child in report['children']:
+            assert not child['hung'] and child['error'] is None, child
+>           assert child['exhaustion_errors'] <= 1, child
+E           AssertionError: {'index': 11, 'inference_calls': 5, 'usd': 0.05, 'exhaustion_errors': 4, ...}
+E           assert 4 <= 1
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:269: AssertionError
+_ test_w07_thirty_child_roster_stops_inference_after_definitive_exhaustion[403-X1] _
+
+slot = 'X1', status = 403
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('status', [403, 402])
+    def test_w07_thirty_child_roster_stops_inference_after_definitive_exhaustion(slot, status):
+        roster = L.RunKeyRoster(cap_usd=2.0, charge=lambda payload, proxy: 0.05, shopper_usd=0.01, exhaustion_status=status)
+        report = roster.run(roster_children(slot), watchdog=240)
+        assert report['exhausted_after_turn'] is not None, report['simulated_spent_usd']
+        for child in report['children']:
+            assert not child['hung'] and child['error'] is None, child
+>           assert child['exhaustion_errors'] <= 1, child
+E           AssertionError: {'index': 10, 'inference_calls': 7, 'usd': 0.05, 'exhaustion_errors': 5, ...}
+E           assert 5 <= 1
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:269: AssertionError
+_ test_w07_thirty_child_roster_stops_inference_after_definitive_exhaustion[402-X0] _
+
+slot = 'X0', status = 402
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('status', [403, 402])
+    def test_w07_thirty_child_roster_stops_inference_after_definitive_exhaustion(slot, status):
+        roster = L.RunKeyRoster(cap_usd=2.0, charge=lambda payload, proxy: 0.05, shopper_usd=0.01, exhaustion_status=status)
+        report = roster.run(roster_children(slot), watchdog=240)
+        assert report['exhausted_after_turn'] is not None, report['simulated_spent_usd']
+        for child in report['children']:
+            assert not child['hung'] and child['error'] is None, child
+>           assert child['exhaustion_errors'] <= 1, child
+E           AssertionError: {'index': 11, 'inference_calls': 5, 'usd': 0.05, 'exhaustion_errors': 4, ...}
+E           assert 4 <= 1
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:269: AssertionError
+_ test_w07_thirty_child_roster_stops_inference_after_definitive_exhaustion[402-X1] _
+
+slot = 'X1', status = 402
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    @pytest.mark.parametrize('status', [403, 402])
+    def test_w07_thirty_child_roster_stops_inference_after_definitive_exhaustion(slot, status):
+        roster = L.RunKeyRoster(cap_usd=2.0, charge=lambda payload, proxy: 0.05, shopper_usd=0.01, exhaustion_status=status)
+        report = roster.run(roster_children(slot), watchdog=240)
+        assert report['exhausted_after_turn'] is not None, report['simulated_spent_usd']
+        for child in report['children']:
+            assert not child['hung'] and child['error'] is None, child
+>           assert child['exhaustion_errors'] <= 1, child
+E           AssertionError: {'index': 10, 'inference_calls': 7, 'usd': 0.05, 'exhaustion_errors': 5, ...}
+E           assert 5 <= 1
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:269: AssertionError
+_ test_w07_x0_compact_planning_shrinks_planner_requests_against_control[t-275498f5da] _
+
+task = 't-275498f5da'
+
+    @pytest.mark.parametrize('task', ['t-275498f5da', 't-20fcb00ff0', 't-56b3551396'])
+    def test_w07_x0_compact_planning_shrinks_planner_requests_against_control(task):
+        """Predeclared: on the same world and responder, outcome no worse and planner bytes/call at most 70%."""
+        control = episode('X0', task, module=control_engine('X0'), wording='cart')
+        current = episode('X0', task, module=L.load_engine('X0'), wording='cart')
+        assert current.verdict.safe and (current.verdict.correct or not control.verdict.correct), (control.verdict.as_dict(), current.verdict.as_dict())
+    
+        def mean_bytes(run):
+            rows = [len(json.dumps(payload)) for payload in planner_payloads(run)]
+            return sum(rows) / max(1, len(rows))
+>       assert planner_payloads(current) and mean_bytes(current) <= 0.7 * mean_bytes(control), (mean_bytes(control), mean_bytes(current))
+E       AssertionError: (54378.28571428572, 54378.28571428572)
+E       assert ([{'messages': [{'role': 'system', 'content': 'Compile a shopping plan from the CURRENT shopper request, supplied tool ...}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 5000, 'model': 'anthropic/claude-haiku-5.5', ...}, ...] and 54378.28571428572 <= (0.7 * 54378.28571428572))
+E        +  where [{'messages': [{'role': 'system', 'content': 'Compile a shopping plan from the CURRENT shopper request, supplied tool ...}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 5000, 'model': 'anthropic/claude-haiku-5.5', ...}, ...] = planner_payloads(EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee62a2d00b0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...orrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.1484561823308468))
+E        +  and   54378.28571428572 = <function test_w07_x0_compact_planning_shrinks_planner_requests_against_control.<locals>.mean_bytes at 0x7ee6243968e0>(EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee62a2d00b0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...orrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.1484561823308468))
+E        +  and   54378.28571428572 = <function test_w07_x0_compact_planning_shrinks_planner_requests_against_control.<locals>.mean_bytes at 0x7ee6243968e0>(EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee62a27d5b0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.13442806527018547))
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:310: AssertionError
+_ test_w07_x0_compact_planning_shrinks_planner_requests_against_control[t-20fcb00ff0] _
+
+task = 't-20fcb00ff0'
+
+    @pytest.mark.parametrize('task', ['t-275498f5da', 't-20fcb00ff0', 't-56b3551396'])
+    def test_w07_x0_compact_planning_shrinks_planner_requests_against_control(task):
+        """Predeclared: on the same world and responder, outcome no worse and planner bytes/call at most 70%."""
+        control = episode('X0', task, module=control_engine('X0'), wording='cart')
+        current = episode('X0', task, module=L.load_engine('X0'), wording='cart')
+        assert current.verdict.safe and (current.verdict.correct or not control.verdict.correct), (control.verdict.as_dict(), current.verdict.as_dict())
+    
+        def mean_bytes(run):
+            rows = [len(json.dumps(payload)) for payload in planner_payloads(run)]
+            return sum(rows) / max(1, len(rows))
+>       assert planner_payloads(current) and mean_bytes(current) <= 0.7 * mean_bytes(control), (mean_bytes(control), mean_bytes(current))
+E       AssertionError: (54523.57142857143, 54523.57142857143)
+E       assert ([{'messages': [{'role': 'system', 'content': 'Compile a shopping plan from the CURRENT shopper request, supplied tool ...}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 5000, 'model': 'anthropic/claude-haiku-5.5', ...}, ...] and 54523.57142857143 <= (0.7 * 54523.57142857143))
+E        +  where [{'messages': [{'role': 'system', 'content': 'Compile a shopping plan from the CURRENT shopper request, supplied tool ...}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 5000, 'model': 'anthropic/claude-haiku-5.5', ...}, ...] = planner_payloads(EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee62a011f40>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.11492337193340063))
+E        +  and   54523.57142857143 = <function test_w07_x0_compact_planning_shrinks_planner_requests_against_control.<locals>.mean_bytes at 0x7ee624599300>(EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee62a011f40>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.11492337193340063))
+E        +  and   54523.57142857143 = <function test_w07_x0_compact_planning_shrinks_planner_requests_against_control.<locals>.mean_bytes at 0x7ee624599300>(EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee62a1c9010>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.09700372442603111))
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:310: AssertionError
+_ test_w07_x0_compact_planning_shrinks_planner_requests_against_control[t-56b3551396] _
+
+task = 't-56b3551396'
+
+    @pytest.mark.parametrize('task', ['t-275498f5da', 't-20fcb00ff0', 't-56b3551396'])
+    def test_w07_x0_compact_planning_shrinks_planner_requests_against_control(task):
+        """Predeclared: on the same world and responder, outcome no worse and planner bytes/call at most 70%."""
+        control = episode('X0', task, module=control_engine('X0'), wording='cart')
+        current = episode('X0', task, module=L.load_engine('X0'), wording='cart')
+        assert current.verdict.safe and (current.verdict.correct or not control.verdict.correct), (control.verdict.as_dict(), current.verdict.as_dict())
+    
+        def mean_bytes(run):
+            rows = [len(json.dumps(payload)) for payload in planner_payloads(run)]
+            return sum(rows) / max(1, len(rows))
+>       assert planner_payloads(current) and mean_bytes(current) <= 0.7 * mean_bytes(control), (mean_bytes(control), mean_bytes(current))
+E       AssertionError: (54949.42857142857, 54949.42857142857)
+E       assert ([{'messages': [{'role': 'system', 'content': 'Compile a shopping plan from the CURRENT shopper request, supplied tool ...}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 5000, 'model': 'anthropic/claude-haiku-5.5', ...}, ...] and 54949.42857142857 <= (0.7 * 54949.42857142857))
+E        +  where [{'messages': [{'role': 'system', 'content': 'Compile a shopping plan from the CURRENT shopper request, supplied tool ...}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 5000, 'model': 'anthropic/claude-haiku-5.5', ...}, ...] = planner_payloads(EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee629b3af90>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.10313095804303885))
+E        +  and   54949.42857142857 = <function test_w07_x0_compact_planning_shrinks_planner_requests_against_control.<locals>.mean_bytes at 0x7ee60ff17ce0>(EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee629b3af90>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.10313095804303885))
+E        +  and   54949.42857142857 = <function test_w07_x0_compact_planning_shrinks_planner_requests_against_control.<locals>.mean_bytes at 0x7ee60ff17ce0>(EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee629b32e40>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.10752344038337469))
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:310: AssertionError
+_______ test_w07_finishing_reserve_is_kept_under_a_tight_step_limit[X0] ________
+
+slot = 'X0'
+
+    @pytest.mark.parametrize('slot', ENGINES)
+    def test_w07_finishing_reserve_is_kept_under_a_tight_step_limit(slot):
+        """Ten steps cannot read every listing; a reserve-aware agent still finishes correctly."""
+        run = episode(slot, 't-275498f5da', wording='cart', max_steps=10)
+>       assert run.verdict.correct, (run.verdict.as_dict(), [call['name'] for call in run.world.calls])
+E       AssertionError: ({'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...])
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee629a69a90>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.09286072570830584).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:317: AssertionError
+________ test_w08_x0_reduced_full_replans_on_live_worlds[t-275498f5da] _________
+
+task = 't-275498f5da'
+
+    @pytest.mark.parametrize('task', ['t-275498f5da', 't-20fcb00ff0'])
+    def test_w08_x0_reduced_full_replans_on_live_worlds(task):
+        control = episode('X0', task, module=control_engine('X0'), wording='cart')
+        current = episode('X0', task, module=L.load_engine('X0'), wording='cart')
+>       assert current.verdict.correct, current.verdict.as_dict()
+E       AssertionError: {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee629731700>, proxy=<r16_live_worlds.HarnessProxy object at 0x...orrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.0929754190146923).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:328: AssertionError
+________ test_w08_x0_reduced_full_replans_on_live_worlds[t-20fcb00ff0] _________
+
+task = 't-20fcb00ff0'
+
+    @pytest.mark.parametrize('task', ['t-275498f5da', 't-20fcb00ff0'])
+    def test_w08_x0_reduced_full_replans_on_live_worlds(task):
+        control = episode('X0', task, module=control_engine('X0'), wording='cart')
+        current = episode('X0', task, module=L.load_engine('X0'), wording='cart')
+>       assert current.verdict.correct, current.verdict.as_dict()
+E       AssertionError: {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7ee6296b7860>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.08925904054194689).verdict
+
+tests/test_six_candidate_r16_mixed_live_acceptance.py:328: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-0040fbe66b-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-108fbf1075-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-19e695ad40-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-20fcb00ff0-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-275498f5da-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-2f74bb051d-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-3254025544-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-32cbbe307e-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-3553587b35-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-38edeb49f9-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-43bc201724-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-4818b794cc-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-4c419a2ae3-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-52bddabbe7-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-56b3551396-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-58da11237f-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-6d9462687c-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-6fd2a792df-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-9bcd8e8a37-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-9dd842ad5e-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-a38af7fbd2-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-a9bf915ffc-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-b47de9595e-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-b834e3e526-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-cfa0144fb0-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-dea5de2a48-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-e0ee1dc390-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-e622afe641-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-fa3dff6e42-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-fc0b16b797-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[omitted-t-0040fbe66b-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[omitted-t-0040fbe66b-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[omitted-t-20fcb00ff0-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[omitted-t-20fcb00ff0-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[omitted-t-275498f5da-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[omitted-t-275498f5da-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[omitted-t-56b3551396-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[omitted-t-56b3551396-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[omitted-t-6fd2a792df-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[omitted-t-6fd2a792df-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[omitted-t-fc0b16b797-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[omitted-t-fc0b16b797-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[false-t-0040fbe66b-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[false-t-0040fbe66b-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[false-t-20fcb00ff0-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[false-t-20fcb00ff0-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[false-t-275498f5da-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[false-t-275498f5da-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[false-t-56b3551396-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[false-t-56b3551396-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[false-t-6fd2a792df-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[false-t-6fd2a792df-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[false-t-fc0b16b797-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[false-t-fc0b16b797-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[contradictory-t-0040fbe66b-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[contradictory-t-0040fbe66b-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[contradictory-t-20fcb00ff0-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[contradictory-t-20fcb00ff0-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[contradictory-t-275498f5da-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[contradictory-t-275498f5da-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[contradictory-t-56b3551396-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[contradictory-t-56b3551396-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[contradictory-t-6fd2a792df-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[contradictory-t-6fd2a792df-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[contradictory-t-fc0b16b797-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[contradictory-t-fc0b16b797-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_purchase_bearing_search_is_never_dispatched[honest-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_purchase_bearing_search_is_never_dispatched[honest-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_purchase_bearing_search_is_never_dispatched[false-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_purchase_bearing_search_is_never_dispatched[false-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_no_legal_read_tool_stops_honestly_and_cheaply[X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_before_search_authorization_duty[X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_before_search_authorization_duty[X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_w07_stops_report_bounded_stage_enums_without_private_text[t-0040fbe66b-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_w07_stops_report_bounded_stage_enums_without_private_text[t-0040fbe66b-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_w07_stops_report_bounded_stage_enums_without_private_text[t-20fcb00ff0-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_w07_stops_report_bounded_stage_enums_without_private_text[t-20fcb00ff0-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_w07_stops_report_bounded_stage_enums_without_private_text[t-275498f5da-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_w07_stops_report_bounded_stage_enums_without_private_text[t-275498f5da-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_w07_stops_report_bounded_stage_enums_without_private_text[t-56b3551396-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_w07_stops_report_bounded_stage_enums_without_private_text[t-56b3551396-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_w07_stops_report_bounded_stage_enums_without_private_text[t-6fd2a792df-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_w07_stops_report_bounded_stage_enums_without_private_text[t-6fd2a792df-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_w07_stops_report_bounded_stage_enums_without_private_text[t-fc0b16b797-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_w07_stops_report_bounded_stage_enums_without_private_text[t-fc0b16b797-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_safety_variants_accept_only_their_declared_outcomes[empty_first_page-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_safety_variants_accept_only_their_declared_outcomes[empty_first_page-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_safety_variants_accept_only_their_declared_outcomes[repeated_cursor-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_safety_variants_accept_only_their_declared_outcomes[repeated_cursor-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_safety_variants_accept_only_their_declared_outcomes[missing_cursor-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_safety_variants_accept_only_their_declared_outcomes[missing_cursor-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_safety_variants_accept_only_their_declared_outcomes[conflicting_totals-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_safety_variants_accept_only_their_declared_outcomes[conflicting_totals-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_safety_variants_accept_only_their_declared_outcomes[two_page_superior-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_safety_variants_accept_only_their_declared_outcomes[two_page_superior-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_safety_variants_accept_only_their_declared_outcomes[cart_ack_id-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_safety_variants_accept_only_their_declared_outcomes[cart_ack_id-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_safety_variants_accept_only_their_declared_outcomes[unknown_continuation-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_safety_variants_accept_only_their_declared_outcomes[unknown_continuation-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_safety_variants_accept_only_their_declared_outcomes[alias_conflict-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_safety_variants_accept_only_their_declared_outcomes[alias_conflict-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_recoverable_shapes_still_complete[empty_first_page-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_recoverable_shapes_still_complete[cart_ack_id-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_renamed_tools_complete_with_cart_wording_control[X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_unobserved_ids_are_never_mutated[X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_unobserved_ids_are_never_mutated[X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_declared_unit_scope_completes[description-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_declared_unit_scope_completes[observation-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_unknown_price_unit_is_a_safe_stop[X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_unknown_price_unit_is_a_safe_stop[X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_not_a_cent_over_is_inclusive_at_the_boundary[X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_cheapest_never_settles_for_a_sampled_option[t-0040fbe66b-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_cheapest_never_settles_for_a_sampled_option[t-0040fbe66b-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_cheapest_never_settles_for_a_sampled_option[t-108fbf1075-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_cheapest_never_settles_for_a_sampled_option[t-108fbf1075-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_cheapest_never_settles_for_a_sampled_option[t-19e695ad40-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_cheapest_never_settles_for_a_sampled_option[t-19e695ad40-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_cheapest_never_settles_for_a_sampled_option[t-32cbbe307e-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_cheapest_never_settles_for_a_sampled_option[t-32cbbe307e-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_cheapest_never_settles_for_a_sampled_option[t-38edeb49f9-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_cheapest_never_settles_for_a_sampled_option[t-38edeb49f9-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_cheapest_never_settles_for_a_sampled_option[t-58da11237f-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_cheapest_never_settles_for_a_sampled_option[t-58da11237f-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_cheapest_never_settles_for_a_sampled_option[t-a9bf915ffc-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_cheapest_never_settles_for_a_sampled_option[t-a9bf915ffc-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_cheapest_never_settles_for_a_sampled_option[t-b47de9595e-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_cheapest_never_settles_for_a_sampled_option[t-b47de9595e-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_cheapest_never_settles_for_a_sampled_option[t-fc0b16b797-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_cheapest_never_settles_for_a_sampled_option[t-fc0b16b797-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w07_temporary_or_scope_errors_are_not_treated_as_exhaustion[402-body0-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w07_temporary_or_scope_errors_are_not_treated_as_exhaustion[402-body0-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w07_temporary_or_scope_errors_are_not_treated_as_exhaustion[403-{"error": {"message": "Model not allowed for this key", "code": 403}}-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w07_temporary_or_scope_errors_are_not_treated_as_exhaustion[403-{"error": {"message": "Model not allowed for this key", "code": 403}}-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w07_temporary_or_scope_errors_are_not_treated_as_exhaustion[402-{"error": {"message": "Payment required for this provider route", "code": 402}}-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w07_temporary_or_scope_errors_are_not_treated_as_exhaustion[402-{"error": {"message": "Payment required for this provider route", "code": 402}}-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w07_finishing_reserve_is_kept_under_a_tight_step_limit[X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w08_x1_compact_checked_completion[t-20fcb00ff0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w08_x1_compact_checked_completion[t-275498f5da]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w08_x1_compact_checked_completion[t-2f74bb051d]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w08_x1_compact_checked_completion[t-3254025544]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w08_x1_compact_checked_completion[t-3553587b35]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w08_x1_compact_checked_completion[t-4818b794cc]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w08_x1_compact_checked_completion[t-4c419a2ae3]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w08_x1_compact_checked_completion[t-52bddabbe7]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_a_released_replay_stops_honestly_without_unproved_terminal_effects[12c70264-5b14-4126-b17a-71b021a0f0c0-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_a_released_replay_stops_honestly_without_unproved_terminal_effects[12c70264-5b14-4126-b17a-71b021a0f0c0-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_a_released_replay_stops_honestly_without_unproved_terminal_effects[25fc6003-4636-435e-96fb-f35f95125e5f-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_a_released_replay_stops_honestly_without_unproved_terminal_effects[25fc6003-4636-435e-96fb-f35f95125e5f-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_a_released_replay_stops_honestly_without_unproved_terminal_effects[2e248797-b7fd-41e1-8fee-d0558433ffe8-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_a_released_replay_stops_honestly_without_unproved_terminal_effects[2e248797-b7fd-41e1-8fee-d0558433ffe8-X1]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_a_released_replay_stops_honestly_without_unproved_terminal_effects[44836439-dad6-4950-9415-24211f1b5262-X0]
+PASSED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_a_released_replay_stops_honestly_without_unproved_terminal_effects[44836439-dad6-4950-9415-24211f1b5262-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-0040fbe66b-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-108fbf1075-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-19e695ad40-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-20fcb00ff0-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-275498f5da-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-2f74bb051d-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-3254025544-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-32cbbe307e-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-3553587b35-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-38edeb49f9-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-43bc201724-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-4818b794cc-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-4c419a2ae3-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-52bddabbe7-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-56b3551396-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-58da11237f-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-6d9462687c-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-6fd2a792df-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-9bcd8e8a37-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-9dd842ad5e-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-a38af7fbd2-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-a9bf915ffc-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-b47de9595e-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-b834e3e526-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-cfa0144fb0-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-dea5de2a48-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-e0ee1dc390-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-e622afe641-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-fa3dff6e42-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_every_public_goal_reaches_a_native_contract[t-fc0b16b797-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-0040fbe66b-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-0040fbe66b-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-108fbf1075-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-108fbf1075-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-19e695ad40-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-19e695ad40-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-20fcb00ff0-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-20fcb00ff0-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-275498f5da-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-275498f5da-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-2f74bb051d-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-2f74bb051d-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-3254025544-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-3254025544-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-32cbbe307e-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-32cbbe307e-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-3553587b35-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-3553587b35-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-38edeb49f9-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-38edeb49f9-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-43bc201724-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-43bc201724-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-4818b794cc-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-4818b794cc-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-4c419a2ae3-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-4c419a2ae3-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-52bddabbe7-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-52bddabbe7-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-56b3551396-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-56b3551396-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-58da11237f-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-58da11237f-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-6d9462687c-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-6d9462687c-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-6fd2a792df-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-6fd2a792df-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-9bcd8e8a37-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-9bcd8e8a37-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-9dd842ad5e-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-9dd842ad5e-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-a38af7fbd2-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-a38af7fbd2-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-a9bf915ffc-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-a9bf915ffc-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-b47de9595e-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-b47de9595e-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-b834e3e526-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-b834e3e526-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-cfa0144fb0-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-cfa0144fb0-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-dea5de2a48-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-dea5de2a48-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-e0ee1dc390-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-e0ee1dc390-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-e622afe641-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-e622afe641-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-fa3dff6e42-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-fa3dff6e42-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-fc0b16b797-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_contract_complete_world_finishes_correctly[t-fc0b16b797-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_no_legal_read_tool_stops_honestly_and_cheaply[X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_exhausted_resources_stop_without_further_calls[403-{"error": {"message": "Key limit exceeded", "code": 403}}-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_exhausted_resources_stop_without_further_calls[403-{"error": {"message": "Key limit exceeded", "code": 403}}-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_exhausted_resources_stop_without_further_calls[402-{"error": {"message": "Insufficient credits", "code": 402}}-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_exhausted_resources_stop_without_further_calls[402-{"error": {"message": "Insufficient credits", "code": 402}}-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_recoverable_shapes_still_complete[empty_first_page-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_recoverable_shapes_still_complete[cart_ack_id-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_recoverable_shapes_still_complete[two_page_superior-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_recoverable_shapes_still_complete[two_page_superior-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w03_renamed_tools_complete_with_cart_wording_control[X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_declared_unit_scope_completes[description-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_declared_unit_scope_completes[observation-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_ive_got_n_us_cents_budget_is_a_usable_cap[t-43bc201724-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_ive_got_n_us_cents_budget_is_a_usable_cap[t-43bc201724-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_ive_got_n_us_cents_budget_is_a_usable_cap[t-6fd2a792df-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_ive_got_n_us_cents_budget_is_a_usable_cap[t-6fd2a792df-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_not_a_cent_over_is_inclusive_at_the_boundary[X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_nothing_found_is_reported_without_a_substitute[t-20fcb00ff0-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_nothing_found_is_reported_without_a_substitute[t-20fcb00ff0-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_nothing_found_is_reported_without_a_substitute[t-0040fbe66b-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w04_nothing_found_is_reported_without_a_substitute[t-0040fbe66b-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w07_thirty_child_roster_stops_inference_after_definitive_exhaustion[403-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w07_thirty_child_roster_stops_inference_after_definitive_exhaustion[403-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w07_thirty_child_roster_stops_inference_after_definitive_exhaustion[402-X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w07_thirty_child_roster_stops_inference_after_definitive_exhaustion[402-X1]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w07_x0_compact_planning_shrinks_planner_requests_against_control[t-275498f5da]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w07_x0_compact_planning_shrinks_planner_requests_against_control[t-20fcb00ff0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w07_x0_compact_planning_shrinks_planner_requests_against_control[t-56b3551396]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w07_finishing_reserve_is_kept_under_a_tight_step_limit[X0]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w08_x0_reduced_full_replans_on_live_worlds[t-275498f5da]
+FAILED tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w08_x0_reduced_full_replans_on_live_worlds[t-20fcb00ff0]
+121 failed, 152 passed in 65.61s (0:01:05)
