@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.verification_fsm.v22"
+IMPLEMENTATION_ID = "single_precision.verification_fsm.v23"
 MISSING = object()
 
 
@@ -504,6 +504,8 @@ class VerificationFSM:
         self.acquisition = []
         self.browse_ledgers = {}
         self.cart_total_unit_undeclared = False
+        self.cart_payables = {}
+        self.cart_transitions = set()
         self.authorized_action = None
         self.finish_stamp = None
         self.unit_edges = {}
@@ -1001,9 +1003,27 @@ class VerificationFSM:
 
     @staticmethod
     def directive_clause(text):
-        """A polite or modal request to the agent, judged by its mood markers."""
-        return bool(re.match(r"\s*(?:(?:and|also|oh|but)\s*,?\s+)?please\b", text, re.I)
-                    or re.search(r"\b(?:you|u)\s+(?:must|should|need\s+to|have\s+to|are\s+to|will\s+need\s+to)\b|\b(?:make|be)\s+sure\b|\b(?:don't|do\s+not)\s+forget\b|\bremember\s+to\b", text, re.I))
+        """A polite or modal request to the agent, judged by its mood markers.
+
+        Addressed requests bind as well: "kindly <act>", "could/can/would/
+        will you <act>", "(I'd love it) if you could <act>", "I'd like you
+        to <act>", "I want/need you to <act>", "would you mind <act>ing".
+        For these forms a cognition complement ("could you believe ...",
+        "kindly note ...") asks nothing of the agent and stays background.
+        """
+        text = str(text).replace("’", "'")
+        if re.match(r"\s*(?:(?:and|also|oh|but)\s*,?\s+)?please\b", text, re.I) or re.search(r"\b(?:you|u)\s+(?:must|should|need\s+to|have\s+to|are\s+to|will\s+need\s+to)\b|\b(?:make|be)\s+sure\b|\b(?:don't|do\s+not)\s+forget\b|\bremember\s+to\b", text, re.I):
+            return True
+        cognition = r"(?!(?:know|believe|imagine|guess|understand|see|note|notice|realise|realize|tell\s+(?:that|whether|if))\b)"
+        addressed = [
+            r"\bkindly\s+"+cognition+r"[a-z]",
+            r"\b(?:could|can|would|will)\s+(?:you|u)\s+(?:please\s+|possibly\s+|kindly\s+|also\s+)?"+cognition+r"(?!mind\b)[a-z]",
+            r"\bwould\s+you\s+mind\b",
+            r"\bif\s+(?:you|u)\s+(?:could|would|can|will|might)\s+(?:please\s+|possibly\s+|kindly\s+|also\s+)?"+cognition+r"[a-z]",
+            r"\b(?:I|we)(?:'d|\s+would)\s+(?:like|love|prefer|want)\s+(?:it\s+if\s+)?(?:you|u)\s+(?:to\s+)?"+cognition+r"[a-z]",
+            r"\b(?:I|we)\s+(?:want|need|expect|ask)\s+(?:you|u)\s+to\s+"+cognition+r"[a-z]",
+        ]
+        return any(re.search(form, text, re.I) for form in addressed)
 
     def selection_sets(self):
         grouped = {identifier for group in self.choice_groups for identifier in group["items"]}
@@ -2312,6 +2332,9 @@ class VerificationFSM:
         self.cost_pending.discard(scope)
         if self.sources[self.step]["role"] == "cart_view":
             self.cart, self.cart_known = scope, True
+            # The cart's own total while it held exactly this scope remains
+            # comparison evidence after the cart moves on (cart_payables).
+            self.cart_payables[scope] = copy.deepcopy(self.quotes[scope])
 
     def field(self, listing, name):
         if isinstance(name, str) and name.startswith("@product."):
@@ -2564,6 +2587,13 @@ class VerificationFSM:
         quoted = self.quotes.get(scope)
         revisions = tuple((key, self.listings[key].revision) for key in sorted({listing.key for _, listing, _ in lines}))
         quote_valid = bool(quoted and quoted["revisions"] == revisions and quoted["cart_revision"] == self.cart_revision and (type(quoted["expiry"]) is not int or quoted["expiry"] >= self.step+1))
+        if not quote_valid and not (self.cart_known and self.cart == scope):
+            # Comparison only: the cart's total observed while it held exactly
+            # this scope, with unchanged listing and request revisions. A
+            # purchase of this scope still needs the cart's fresh total.
+            recorded = self.cart_payables.get(scope)
+            if recorded and recorded["revisions"] == revisions and recorded["request_revision"] == self.request_revision and (type(recorded["expiry"]) is not int or recorded["expiry"] >= self.step+1):
+                quoted, quote_valid = recorded, True
         if self.rules.get("requires_quote") and not quote_valid:
             return None
         unit = self.rules.get("money_unit", "").strip().casefold()
@@ -2686,6 +2716,8 @@ class VerificationFSM:
                     parsed = self.measured(value, unit, money=criterion.get("field") == "@price")
                     if not parsed:
                         return None
+                    if criterion.get("field") == "@price" and not parsed[1]:
+                        parsed = self.cart_priced(listing, parsed)
                     amount = parsed[0]
                     # Preserve literal dimensions in comparison; no conversion table.
                     expected = criterion.get("unit")
@@ -2703,6 +2735,17 @@ class VerificationFSM:
                         return None
                 values.append(-amount if criterion.get("direction", "min") == "max" else amount)
         return tuple(values)
+
+    def cart_priced(self, listing, parsed):
+        """A unit-less listing price that numerically equals the declared
+        cart total observed for exactly one unit of that listing alone, with
+        no charges, is in that total's unit; otherwise it stays unit-less."""
+        scope = exact_scope([(listing.identifier, listing.sku, 1)])
+        revisions = ((listing.key, listing.revision),)
+        for recorded in (self.quotes.get(scope), self.cart_payables.get(scope)):
+            if recorded and recorded["revisions"] == revisions and recorded["request_revision"] == self.request_revision and recorded["total"][1] and not recorded.get("charges") and recorded["total"][0] == parsed[0]:
+                return (parsed[0], recorded["total"][1])
+        return parsed
 
     def coverage_complete(self, item):
         proof = self.coverage.get(item)
@@ -5736,6 +5779,16 @@ class VerificationFSM:
         if self.cart_known and self.cart == wanted:
             return True
         current = set(self.cart) if self.cart_known else set()
+        # An unchanged cart transition repeated under unchanged evidence (the
+        # same listings and revisions, request and recorded cart totals) is a
+        # synchronisation cycle: stop it now with a scoped dead end rather
+        # than alternating add/remove until the step limit.
+        transition = fingerprint((tuple(sorted(current)), wanted, self.request_revision, [(key, row.revision) for key, row in sorted(self.listings.items())], sorted((encoded(scope), str(row["total"])) for scope, row in self.cart_payables.items())))
+        if transition in self.cart_transitions:
+            self.emit("blocked", reason="cart_sync_cycle_stopped", scope_hash=fingerprint(wanted))
+            self.note_payable_dead_end(lines)
+            return False
+        self.cart_transitions.add(transition)
         # Mutation sequence numbers are not progress. Repeated identical
         # aggregate contents under the same request and item facts have the
         # same unresolved dependency, even after remove/add/view dispatches.
