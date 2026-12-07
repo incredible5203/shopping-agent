@@ -1,0 +1,32 @@
+approval reply                             X0 v3  X0 v4  | X1 v1  X1 v2 
+'Yes.'                                     True   True   | True   True  
+'Not a problem, go ahead'                  True   True   | True   True  
+'No problem, but please hurry'             True   True   | True   True  
+'Yes, please proceed.'                     True   True   | True   True  
+'Okay, buy it.'                            True   True   | True   True  
+'Yes, go ahead.'                           True   True   | None   True  
+'Sure, go ahead.'                          True   True   | None   True  
+'Go ahead.'                                True   True   | True   True  
+'Yes, that works for me.'                  None   True   | None   True  
+"Yes, that's fine."                        None   True   | None   True  
+'Yes! Go ahead.'                           True   True   | None   True  
+'Yep, buy it.'                             None   True   | None   True  
+'OK, buy it.'                              None   True   | None   True  
+'Yes, I confirm.'                          None   True   | None   True  
+'Sounds good, go ahead.'                   None   True   | None   True  
+'Yes please, go ahead and buy it.'         True   True   | None   True  
+"Yes, that's within my budget."            None   True   | None   True  
+'Absolutely.'                              True   True   | None   True  
+'Yes, buy it.'                             True   True   | True   True  
+"Yeah, that's the one."                    None   True   | None   True  
+'Yes, please proceed with the purchase.'   None   True   | None   True  
+accepted as approval: X0 v4 21/21, X1 v2 21/21
+--- X0 v4 condition-ledger trigger on hidden-need answers (_conditional_statement and polarity None)
+'LED, please.'                             conditional=False polarity=None
+'It must be LED.'                          conditional=True polarity=None
+'I need an LED bulb.'                      conditional=True polarity=None
+'LED, not halogen.'                        conditional=True polarity=None
+'LED, but nothing too bright.'             conditional=True polarity=None
+'No preference, I just need it to work.'   conditional=True polarity=None
+"LED. I'd also prefer a USB power source." conditional=False polarity=None
+"LED only, I don't want halogen."          conditional=False polarity=None

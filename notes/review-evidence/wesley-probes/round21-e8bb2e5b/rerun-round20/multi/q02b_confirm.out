@@ -1,0 +1,6 @@
+[agent.py] Q02b no-limit confirm=Yes 'No - it needs to be stainless steel.' | fin=False buys=[] steps=10 msgs=5 calls=7 stop=['identical resolved or unresolved proposal already asked', 'unresolved request revisions'] esc=None hung=False cpu=0.10s -> no-finish
+[agent.py] Q02b no-limit confirm=Yes 'No it has to be steel.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=6 stop=[] esc=None hung=False cpu=0.02s -> CORRECT
+[agent.py] Q02b no-limit confirm=Yes 'Hmm, no plastic please - steel only.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=6 stop=[] esc=None hung=False cpu=0.02s -> CORRECT
+[agent_v1.py] Q02b no-limit confirm=Yes 'No - it needs to be stainless steel.' | fin=False buys=[] steps=10 msgs=5 calls=7 stop=['unresolved shopper update'] esc=None hung=False cpu=0.05s -> no-finish
+[agent_v1.py] Q02b no-limit confirm=Yes 'No it has to be steel.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=7 stop=[] esc=None hung=False cpu=0.02s -> CORRECT
+[agent_v1.py] Q02b no-limit confirm=Yes 'Hmm, no plastic please - steel only.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=7 stop=[] esc=None hung=False cpu=0.01s -> CORRECT

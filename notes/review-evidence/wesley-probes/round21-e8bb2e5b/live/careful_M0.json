@@ -1,0 +1,20 @@
+{"complete": true, "unresolved": [],
+ "items": [{"key": "1", "kind": "sweatshirt or hoodie", "quote": "sweatshirt or hoodie", "quantity": 1, "generic": false, "qualifiers": {}}],
+ "predicates": [
+  {"key": "p_mat", "item": "1", "field": "material", "op": "eq", "value": "100% cotton", "unit": "", "hard": true, "quote": "the material must be 100% cotton, nothing blended"},
+  {"key": "p_stock", "item": "1", "field": "@stock", "op": "eq", "value": true, "unit": "", "hard": true, "quote": "I only want what's on the shelf, nothing that has to be ordered in or waited for"}],
+ "budget": {"value": 8300, "unit": "US cents", "quote": "8300 US cents", "strict": false},
+ "same_seller": null,
+ "question_limit": {"value": 3, "quote": "Total of 3 messages from your side, no more"},
+ "objective": {"mode": "lexicographic", "scope": "item", "criteria": [{"field": "@price", "direction": "min"}], "quote": "Among those that fit, the cheapest one gets the lead role"},
+ "requires_quote": false, "duties": [], "clarifications": [],
+ "actions": [
+  {"role": "search", "tool": "find_goods", "args": {"free_search_for": "sweatshirt or hoodie"}, "item": "1",
+   "records": {"rows": ["listings_set"], "id": ["id"], "title": ["name"], "category": ["aisle_name"], "price": ["price"], "stock": ["stock_ok"], "unit_literal": "US cents", "unit_quote": "price in US cents"}},
+  {"role": "detail", "tool": "detail_product", "args": {}, "slots": {"id": ["chosen_item_id"]},
+   "records": {"rows": [], "id": ["id"], "title": ["name"], "category": ["aisle_name"], "attributes": ["facts"], "price": ["price"], "stock": ["stock_ok"], "unit_literal": "US cents", "unit_quote": "price in US cents"}},
+  {"role": "message", "tool": "contact_customer", "args": {}, "slots": {"message": ["note_text"]}},
+  {"role": "cart_add", "tool": "put_in_trolley", "args": {}, "slots": {"id": ["chosen_item_id"], "quantity": ["how_many"]}},
+  {"role": "cart_view", "tool": "trolley_contents", "args": {}, "slots": {}},
+  {"role": "purchase", "tool": "settle_trolley", "args": {}, "slots": {}},
+  {"role": "decline", "tool": "walk_away", "args": {"reason_note": "Nothing in the store satisfies every requirement."}, "slots": {}}]}

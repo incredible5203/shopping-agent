@@ -1,0 +1,12 @@
+[S0] declared contract: error => no order                                -> BUY w2       steps=10 q=2 mc=9 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'view_item(w1)', 'order(w1)', 'view_item(w1)', 'ask_shopper', 'view_item(w2)', 'order(w2)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 45 credits?', 'May I buy 1 Red widget deluxe (w2) for 60 credits?']
+[S1] declared contract: error => no order                                -> BUY w2       steps=11 q=2 mc=10 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'view_item(w1)', 'order(w1)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'view_item(w2)', 'order(w2)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 45 credits?', 'May I buy 1 Red widget deluxe (w2) for 60 credits?']
+[S0] undeclared generic error                                            -> UNFINISHED   steps=7 q=1 mc=8 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'view_item(w1)', 'order(w1)', 'view_item(w1)'] blocked=['delivered_purchase_effect_remains_unknown'] ep={'outcome': 'unresolved'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 45 credits?']
+[S1] undeclared generic error                                            -> BUY w1       steps=6 q=1 mc=7 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'view_item(w1)', 'order(w1)'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 45 credits?']
+[S0] order transport lost once (no response), then delivered             -> BUY w1       steps=6 q=1 mc=7 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'view_item(w1)', 'order(w1)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 45 credits?']
+[S1] order transport lost once (no response), then delivered             -> BUY w1       steps=6 q=1 mc=7 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'view_item(w1)', 'order(w1)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 45 credits?']
