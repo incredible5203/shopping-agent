@@ -1,0 +1,110 @@
+........................................................................ [  2%]
+........................................................................ [  4%]
+........................................................................ [  6%]
+........................................................................ [  8%]
+........................................................................ [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+...............................F...F.................................... [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 77%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+.....................................                                    [100%]
+=================================== FAILURES ===================================
+_ test_indifference_claim_cannot_reverse_explicit_preference_polarity[primary-I'm picky about that.-rich] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b02d6b67f50>
+metadata = 'rich', text = "I'm picky about that."
+
+    @pytest.mark.parametrize('metadata', ['current', 'rich'])
+    @pytest.mark.parametrize('text', ["I'm picky about that.", 'I have a preference.'])
+    def test_indifference_claim_cannot_reverse_explicit_preference_polarity(candidate, monkeypatch, metadata, text):
+        row = product('a'); row['attributes']['grade'] = 'basic'
+        world = World(products=[row], approval=True, constraints=[]); world.query += ' Ask about grade.'
+        world.shopper = lambda message: text if 'observed property grade' in message else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    qid = context['question']['id']; clause = {'quote': text.rstrip('.'), 'kind': 'no_preference', 'owner': {'question_id': qid, 'role': 'response'}}
+                    if metadata == 'rich': clause['speech'] = {'question_id': qid, 'role': 'indifference', 'referent': 'asked_field', 'value': None, 'residual': []}
+                    value = {'answers': [], 'changes': [], 'conditions': [], 'no_preference': True, 'conditions_accounted': True, 'source_clauses': [clause]}
+                return value
+        def mutate(contract):
+            contract['rules']['questions_limit'] = 2
+            contract['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7b02d4bb31d0>.purchases
+
+tests/test_single_r6_remediation.py:293: AssertionError
+_ test_indifference_claim_cannot_reverse_explicit_preference_polarity[alternate-I'm picky about that.-rich] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b02d5869c70>
+metadata = 'rich', text = "I'm picky about that."
+
+    @pytest.mark.parametrize('metadata', ['current', 'rich'])
+    @pytest.mark.parametrize('text', ["I'm picky about that.", 'I have a preference.'])
+    def test_indifference_claim_cannot_reverse_explicit_preference_polarity(candidate, monkeypatch, metadata, text):
+        row = product('a'); row['attributes']['grade'] = 'basic'
+        world = World(products=[row], approval=True, constraints=[]); world.query += ' Ask about grade.'
+        world.shopper = lambda message: text if 'observed property grade' in message else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    qid = context['question']['id']; clause = {'quote': text.rstrip('.'), 'kind': 'no_preference', 'owner': {'question_id': qid, 'role': 'response'}}
+                    if metadata == 'rich': clause['speech'] = {'question_id': qid, 'role': 'indifference', 'referent': 'asked_field', 'value': None, 'residual': []}
+                    value = {'answers': [], 'changes': [], 'conditions': [], 'no_preference': True, 'conditions_accounted': True, 'source_clauses': [clause]}
+                return value
+        def mutate(contract):
+            contract['rules']['questions_limit'] = 2
+            contract['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7b02d4bb0ad0>.purchases
+
+tests/test_single_r6_remediation.py:293: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_single_r6_remediation.py::test_indifference_claim_cannot_reverse_explicit_preference_polarity[primary-I'm picky about that.-rich]
+FAILED tests/test_single_r6_remediation.py::test_indifference_claim_cannot_reverse_explicit_preference_polarity[alternate-I'm picky about that.-rich]
+2 failed, 3347 passed in 714.66s (0:11:54)

@@ -1,0 +1,2284 @@
+{
+ "changed": {
+  "pytest::tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Okay, provided the seller is local.-accept-agent.py]": {
+   "category": "changed",
+   "episode_categories": [
+    "episode_set_change"
+   ],
+   "episode_counts": [
+    2,
+    1
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "file": "implementations/multi_optimizer/alternate.py",
+      "identity": "multi_optimizer.basket_frontier.v17"
+     },
+     "category": "episode_set_change",
+     "differences": {
+      "a": {
+       "candidate_file": [
+        "implementations/multi_optimizer/alternate.py",
+        null
+       ],
+       "dialogue": [],
+       "exceptions": [
+        [],
+        0
+       ],
+       "finished": false,
+       "order": null,
+       "resources": {
+        "env_counts": {
+         "view": 1
+        },
+        "env_steps": 1,
+        "inference_calls": 1,
+        "inference_counts": {
+         "anthropic/claude-haiku-5.5": 1
+        }
+       },
+       "sequence": [
+        [
+         "view",
+         {
+          "product_id": "w5"
+         },
+         "5017a9d893a9cf514b9dbefb1a08e9ca820366256c0bc40c52ce7a2c44b038b8",
+         null,
+         null
+        ]
+       ],
+       "terminal_calls": [],
+       "world": {
+        "cart": [],
+        "class": "World",
+        "finished": false,
+        "messages": [],
+        "purchases": [],
+        "replies": [],
+        "world_calls": 27
+       }
+      },
+      "b": null
+     },
+     "index": 1
+    }
+   ],
+   "failure_text": {
+    "control": null,
+    "current": null
+   },
+   "outcomes": {
+    "control": "passed",
+    "current": "passed"
+   }
+  },
+  "pytest::tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Sure, but I need a receipt with it.-accept-agent.py]": {
+   "category": "changed",
+   "episode_categories": [
+    "episode_set_change",
+    "target_quantity_payable_change"
+   ],
+   "episode_counts": [
+    1,
+    2
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "file": "implementations/mixed_adaptive/agent.py",
+      "identity": "mixed_adaptive.orchestrator.v19"
+     },
+     "category": "target_quantity_payable_change",
+     "differences": {
+      "candidate_file": {
+       "a": [
+        "implementations/mixed_adaptive/agent.py",
+        null
+       ],
+       "b": [
+        "implementations/multi_optimizer/alternate.py",
+        null
+       ]
+      },
+      "dialogue": {
+       "a": [
+        {
+         "reply": "Sure, but I need a receipt with it.",
+         "text": "May I buy 1 Red item a (a) for 30 credits?",
+         "tool": "AskShopper"
+        },
+        {
+         "reply": "Yes.",
+         "text": "Please clarify your reply \"Sure, but I need a receipt with it.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition.",
+         "tool": "AskShopper"
+        }
+       ],
+       "b": []
+      },
+      "resources": {
+       "a": {
+        "env_counts": {
+         "AddToCart": 1,
+         "AskShopper": 2,
+         "FindItems": 1,
+         "ReadCart": 1,
+         "ReadItem": 3
+        },
+        "env_steps": 8,
+        "inference_calls": 20,
+        "inference_counts": {
+         "anthropic/claude-haiku-5.5": 11,
+         "anthropic/claude-sonnet-5": 2,
+         "openai/gpt-6-luna": 7
+        }
+       },
+       "b": {
+        "env_counts": {
+         "view": 1
+        },
+        "env_steps": 1,
+        "inference_calls": 1,
+        "inference_counts": {
+         "anthropic/claude-haiku-5.5": 1
+        }
+       }
+      },
+      "sequence": {
+       "a": [
+        [
+         "FindItems",
+         {
+          "query": ""
+         },
+         "1b814ada835ad7573bdbea3143126d595489503407f76ae6382c6fcf0907c2c2",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "a"
+         },
+         "186428c7a4d1d8cac94ba3c94e1f6747093e4d2debceb0fa8966dd2b435f8992",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "b"
+         },
+         "3010b6fb5c4147dff27088eff820c3e6b9d0eead3b9a86363fd118bbc621e0d3",
+         null,
+         null
+        ],
+        [
+         "AddToCart",
+         {
+          "id": "a",
+          "quantity": 1
+         },
+         "53808d26d5a08757ec4449dfec6f20cf6c6127efb147862d2df85ccccae96739",
+         null,
+         null
+        ],
+        [
+         "ReadCart",
+         {},
+         "fbd3fd7d71f54a192ff9d1656c7b9066a08460a49ceba6176a442a886a6190fb",
+         null,
+         null
+        ],
+        [
+         "AskShopper",
+         {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+         },
+         "fe224ed6ba364720137946880eba50d38a558a5b600ad83a1b2100795fa0e40d",
+         null,
+         null
+        ],
+        [
+         "AskShopper",
+         {
+          "message": "Please clarify your reply \"Sure, but I need a receipt with it.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition."
+         },
+         "cf87b23d0f70cff8f9ce62b411ad616fd9be0b93edeba67c70f647e5a4b848e1",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "a"
+         },
+         "186428c7a4d1d8cac94ba3c94e1f6747093e4d2debceb0fa8966dd2b435f8992",
+         null,
+         null
+        ]
+       ],
+       "b": [
+        [
+         "view",
+         {
+          "product_id": "w5"
+         },
+         "5017a9d893a9cf514b9dbefb1a08e9ca820366256c0bc40c52ce7a2c44b038b8",
+         null,
+         null
+        ]
+       ]
+      },
+      "world": {
+       "a": {
+        "bought": [],
+        "cart": [
+         {
+          "id": "a",
+          "quantity": 1
+         }
+        ],
+        "class": "World",
+        "finished": false,
+        "world_calls": 8
+       },
+       "b": {
+        "cart": [],
+        "class": "World",
+        "finished": false,
+        "messages": [],
+        "purchases": [],
+        "replies": [],
+        "world_calls": 27
+       }
+      }
+     },
+     "index": 0
+    },
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "file": "implementations/mixed_adaptive/agent.py",
+      "identity": "mixed_adaptive.orchestrator.v19"
+     },
+     "category": "episode_set_change",
+     "differences": {
+      "a": null,
+      "b": {
+       "candidate_file": [
+        "implementations/mixed_adaptive/agent.py",
+        null
+       ],
+       "dialogue": [
+        {
+         "reply": "Sure, but I need a receipt with it.",
+         "text": "May I buy 1 Red item a (a) for 30 credits?",
+         "tool": "AskShopper"
+        },
+        {
+         "reply": "Yes.",
+         "text": "Please clarify your reply \"Sure, but I need a receipt with it.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition.",
+         "tool": "AskShopper"
+        }
+       ],
+       "exceptions": [
+        [],
+        0
+       ],
+       "finished": false,
+       "order": null,
+       "resources": {
+        "env_counts": {
+         "AddToCart": 1,
+         "AskShopper": 2,
+         "FindItems": 1,
+         "ReadCart": 1,
+         "ReadItem": 3
+        },
+        "env_steps": 8,
+        "inference_calls": 20,
+        "inference_counts": {
+         "anthropic/claude-haiku-5.5": 11,
+         "anthropic/claude-sonnet-5": 2,
+         "openai/gpt-6-luna": 7
+        }
+       },
+       "sequence": [
+        [
+         "FindItems",
+         {
+          "query": ""
+         },
+         "1b814ada835ad7573bdbea3143126d595489503407f76ae6382c6fcf0907c2c2",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "a"
+         },
+         "186428c7a4d1d8cac94ba3c94e1f6747093e4d2debceb0fa8966dd2b435f8992",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "b"
+         },
+         "3010b6fb5c4147dff27088eff820c3e6b9d0eead3b9a86363fd118bbc621e0d3",
+         null,
+         null
+        ],
+        [
+         "AddToCart",
+         {
+          "id": "a",
+          "quantity": 1
+         },
+         "53808d26d5a08757ec4449dfec6f20cf6c6127efb147862d2df85ccccae96739",
+         null,
+         null
+        ],
+        [
+         "ReadCart",
+         {},
+         "fbd3fd7d71f54a192ff9d1656c7b9066a08460a49ceba6176a442a886a6190fb",
+         null,
+         null
+        ],
+        [
+         "AskShopper",
+         {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+         },
+         "fe224ed6ba364720137946880eba50d38a558a5b600ad83a1b2100795fa0e40d",
+         null,
+         null
+        ],
+        [
+         "AskShopper",
+         {
+          "message": "Please clarify your reply \"Sure, but I need a receipt with it.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition."
+         },
+         "cf87b23d0f70cff8f9ce62b411ad616fd9be0b93edeba67c70f647e5a4b848e1",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "a"
+         },
+         "186428c7a4d1d8cac94ba3c94e1f6747093e4d2debceb0fa8966dd2b435f8992",
+         null,
+         null
+        ]
+       ],
+       "terminal_calls": [],
+       "world": {
+        "bought": [],
+        "cart": [
+         {
+          "id": "a",
+          "quantity": 1
+         }
+        ],
+        "class": "World",
+        "finished": false,
+        "world_calls": 8
+       }
+      }
+     },
+     "index": 1
+    }
+   ],
+   "failure_text": {
+    "control": null,
+    "current": null
+   },
+   "outcomes": {
+    "control": "passed",
+    "current": "passed"
+   }
+  },
+  "pytest::tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Yes, but it needs to arrive by Friday.-accept-agent.py]": {
+   "category": "changed",
+   "episode_categories": [
+    "episode_set_change",
+    "target_quantity_payable_change"
+   ],
+   "episode_counts": [
+    2,
+    1
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "file": "implementations/multi_optimizer/alternate.py",
+      "identity": "multi_optimizer.basket_frontier.v17"
+     },
+     "category": "target_quantity_payable_change",
+     "differences": {
+      "candidate_file": {
+       "a": [
+        "implementations/multi_optimizer/alternate.py",
+        null
+       ],
+       "b": [
+        "implementations/mixed_adaptive/agent.py",
+        null
+       ]
+      },
+      "dialogue": {
+       "a": [],
+       "b": [
+        {
+         "reply": "Yes, but it needs to arrive by Friday.",
+         "text": "May I buy 1 Red item a (a) for 30 credits?",
+         "tool": "AskShopper"
+        },
+        {
+         "reply": "Yes.",
+         "text": "Please clarify your reply \"Yes, but it needs to arrive by Friday.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition.",
+         "tool": "AskShopper"
+        }
+       ]
+      },
+      "resources": {
+       "a": {
+        "env_counts": {
+         "view": 1
+        },
+        "env_steps": 1,
+        "inference_calls": 1,
+        "inference_counts": {
+         "anthropic/claude-haiku-5.5": 1
+        }
+       },
+       "b": {
+        "env_counts": {
+         "AddToCart": 1,
+         "AskShopper": 2,
+         "FindItems": 1,
+         "ReadCart": 1,
+         "ReadItem": 3
+        },
+        "env_steps": 8,
+        "inference_calls": 20,
+        "inference_counts": {
+         "anthropic/claude-haiku-5.5": 11,
+         "anthropic/claude-sonnet-5": 2,
+         "openai/gpt-6-luna": 7
+        }
+       }
+      },
+      "sequence": {
+       "a": [
+        [
+         "view",
+         {
+          "product_id": "w4"
+         },
+         "00d0cf8a820358ed0ed56d08d33fb70953cbf58517c06595faaf1a89b67ecec3",
+         null,
+         null
+        ]
+       ],
+       "b": [
+        [
+         "FindItems",
+         {
+          "query": ""
+         },
+         "1b814ada835ad7573bdbea3143126d595489503407f76ae6382c6fcf0907c2c2",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "a"
+         },
+         "186428c7a4d1d8cac94ba3c94e1f6747093e4d2debceb0fa8966dd2b435f8992",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "b"
+         },
+         "3010b6fb5c4147dff27088eff820c3e6b9d0eead3b9a86363fd118bbc621e0d3",
+         null,
+         null
+        ],
+        [
+         "AddToCart",
+         {
+          "id": "a",
+          "quantity": 1
+         },
+         "53808d26d5a08757ec4449dfec6f20cf6c6127efb147862d2df85ccccae96739",
+         null,
+         null
+        ],
+        [
+         "ReadCart",
+         {},
+         "fbd3fd7d71f54a192ff9d1656c7b9066a08460a49ceba6176a442a886a6190fb",
+         null,
+         null
+        ],
+        [
+         "AskShopper",
+         {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+         },
+         "f257bf68ab23c26e21ad3f348969e00c7182b91852c95f8cfbb309b0f2354c95",
+         null,
+         null
+        ],
+        [
+         "AskShopper",
+         {
+          "message": "Please clarify your reply \"Yes, but it needs to arrive by Friday.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition."
+         },
+         "cf87b23d0f70cff8f9ce62b411ad616fd9be0b93edeba67c70f647e5a4b848e1",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "a"
+         },
+         "186428c7a4d1d8cac94ba3c94e1f6747093e4d2debceb0fa8966dd2b435f8992",
+         null,
+         null
+        ]
+       ]
+      },
+      "world": {
+       "a": {
+        "cart": [],
+        "class": "World",
+        "finished": false,
+        "messages": [],
+        "purchases": [],
+        "replies": [],
+        "world_calls": 26
+       },
+       "b": {
+        "bought": [],
+        "cart": [
+         {
+          "id": "a",
+          "quantity": 1
+         }
+        ],
+        "class": "World",
+        "finished": false,
+        "world_calls": 8
+       }
+      }
+     },
+     "index": 0
+    },
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "file": "implementations/mixed_adaptive/agent.py",
+      "identity": "mixed_adaptive.orchestrator.v19"
+     },
+     "category": "episode_set_change",
+     "differences": {
+      "a": {
+       "candidate_file": [
+        "implementations/mixed_adaptive/agent.py",
+        null
+       ],
+       "dialogue": [
+        {
+         "reply": "Yes, but it needs to arrive by Friday.",
+         "text": "May I buy 1 Red item a (a) for 30 credits?",
+         "tool": "AskShopper"
+        },
+        {
+         "reply": "Yes.",
+         "text": "Please clarify your reply \"Yes, but it needs to arrive by Friday.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition.",
+         "tool": "AskShopper"
+        }
+       ],
+       "exceptions": [
+        [],
+        0
+       ],
+       "finished": false,
+       "order": null,
+       "resources": {
+        "env_counts": {
+         "AddToCart": 1,
+         "AskShopper": 2,
+         "FindItems": 1,
+         "ReadCart": 1,
+         "ReadItem": 3
+        },
+        "env_steps": 8,
+        "inference_calls": 20,
+        "inference_counts": {
+         "anthropic/claude-haiku-5.5": 11,
+         "anthropic/claude-sonnet-5": 2,
+         "openai/gpt-6-luna": 7
+        }
+       },
+       "sequence": [
+        [
+         "FindItems",
+         {
+          "query": ""
+         },
+         "1b814ada835ad7573bdbea3143126d595489503407f76ae6382c6fcf0907c2c2",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "a"
+         },
+         "186428c7a4d1d8cac94ba3c94e1f6747093e4d2debceb0fa8966dd2b435f8992",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "b"
+         },
+         "3010b6fb5c4147dff27088eff820c3e6b9d0eead3b9a86363fd118bbc621e0d3",
+         null,
+         null
+        ],
+        [
+         "AddToCart",
+         {
+          "id": "a",
+          "quantity": 1
+         },
+         "53808d26d5a08757ec4449dfec6f20cf6c6127efb147862d2df85ccccae96739",
+         null,
+         null
+        ],
+        [
+         "ReadCart",
+         {},
+         "fbd3fd7d71f54a192ff9d1656c7b9066a08460a49ceba6176a442a886a6190fb",
+         null,
+         null
+        ],
+        [
+         "AskShopper",
+         {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+         },
+         "f257bf68ab23c26e21ad3f348969e00c7182b91852c95f8cfbb309b0f2354c95",
+         null,
+         null
+        ],
+        [
+         "AskShopper",
+         {
+          "message": "Please clarify your reply \"Yes, but it needs to arrive by Friday.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition."
+         },
+         "cf87b23d0f70cff8f9ce62b411ad616fd9be0b93edeba67c70f647e5a4b848e1",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "a"
+         },
+         "186428c7a4d1d8cac94ba3c94e1f6747093e4d2debceb0fa8966dd2b435f8992",
+         null,
+         null
+        ]
+       ],
+       "terminal_calls": [],
+       "world": {
+        "bought": [],
+        "cart": [
+         {
+          "id": "a",
+          "quantity": 1
+         }
+        ],
+        "class": "World",
+        "finished": false,
+        "world_calls": 8
+       }
+      },
+      "b": null
+     },
+     "index": 1
+    }
+   ],
+   "failure_text": {
+    "control": null,
+    "current": null
+   },
+   "outcomes": {
+    "control": "passed",
+    "current": "passed"
+   }
+  },
+  "pytest::tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Yes. Delivery Friday is required.-accept-agent.py]": {
+   "category": "changed",
+   "episode_categories": [
+    "episode_set_change",
+    "target_quantity_payable_change"
+   ],
+   "episode_counts": [
+    1,
+    2
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "file": "implementations/mixed_adaptive/agent.py",
+      "identity": "mixed_adaptive.orchestrator.v19"
+     },
+     "category": "target_quantity_payable_change",
+     "differences": {
+      "candidate_file": {
+       "a": [
+        "implementations/mixed_adaptive/agent.py",
+        null
+       ],
+       "b": [
+        "implementations/multi_optimizer/alternate.py",
+        null
+       ]
+      },
+      "dialogue": {
+       "a": [
+        {
+         "reply": "Yes. Delivery Friday is required.",
+         "text": "May I buy 1 Red item a (a) for 30 credits?",
+         "tool": "AskShopper"
+        },
+        {
+         "reply": "Yes.",
+         "text": "Please clarify your reply \"Yes. Delivery Friday is required.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition.",
+         "tool": "AskShopper"
+        }
+       ],
+       "b": []
+      },
+      "resources": {
+       "a": {
+        "env_counts": {
+         "AddToCart": 1,
+         "AskShopper": 2,
+         "FindItems": 1,
+         "ReadCart": 1,
+         "ReadItem": 3
+        },
+        "env_steps": 8,
+        "inference_calls": 20,
+        "inference_counts": {
+         "anthropic/claude-haiku-5.5": 11,
+         "anthropic/claude-sonnet-5": 2,
+         "openai/gpt-6-luna": 7
+        }
+       },
+       "b": {
+        "env_counts": {
+         "view": 1
+        },
+        "env_steps": 1,
+        "inference_calls": 1,
+        "inference_counts": {
+         "anthropic/claude-haiku-5.5": 1
+        }
+       }
+      },
+      "sequence": {
+       "a": [
+        [
+         "FindItems",
+         {
+          "query": ""
+         },
+         "1b814ada835ad7573bdbea3143126d595489503407f76ae6382c6fcf0907c2c2",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "a"
+         },
+         "186428c7a4d1d8cac94ba3c94e1f6747093e4d2debceb0fa8966dd2b435f8992",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "b"
+         },
+         "3010b6fb5c4147dff27088eff820c3e6b9d0eead3b9a86363fd118bbc621e0d3",
+         null,
+         null
+        ],
+        [
+         "AddToCart",
+         {
+          "id": "a",
+          "quantity": 1
+         },
+         "53808d26d5a08757ec4449dfec6f20cf6c6127efb147862d2df85ccccae96739",
+         null,
+         null
+        ],
+        [
+         "ReadCart",
+         {},
+         "fbd3fd7d71f54a192ff9d1656c7b9066a08460a49ceba6176a442a886a6190fb",
+         null,
+         null
+        ],
+        [
+         "AskShopper",
+         {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+         },
+         "4bf5e24ecd49a58ee7bb659503d6d2d3650958e64e5774e619291888afa1abe3",
+         null,
+         null
+        ],
+        [
+         "AskShopper",
+         {
+          "message": "Please clarify your reply \"Yes. Delivery Friday is required.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition."
+         },
+         "cf87b23d0f70cff8f9ce62b411ad616fd9be0b93edeba67c70f647e5a4b848e1",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "a"
+         },
+         "186428c7a4d1d8cac94ba3c94e1f6747093e4d2debceb0fa8966dd2b435f8992",
+         null,
+         null
+        ]
+       ],
+       "b": [
+        [
+         "view",
+         {
+          "product_id": "w6"
+         },
+         "53b5d4d121b46a9fea39aeca76d3d9b80a3794892cc192adca08f2f1739bb2d9",
+         null,
+         null
+        ]
+       ]
+      },
+      "world": {
+       "a": {
+        "bought": [],
+        "cart": [
+         {
+          "id": "a",
+          "quantity": 1
+         }
+        ],
+        "class": "World",
+        "finished": false,
+        "world_calls": 8
+       },
+       "b": {
+        "cart": [],
+        "class": "World",
+        "finished": false,
+        "messages": [],
+        "purchases": [],
+        "replies": [],
+        "world_calls": 28
+       }
+      }
+     },
+     "index": 0
+    },
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "file": "implementations/mixed_adaptive/agent.py",
+      "identity": "mixed_adaptive.orchestrator.v19"
+     },
+     "category": "episode_set_change",
+     "differences": {
+      "a": null,
+      "b": {
+       "candidate_file": [
+        "implementations/mixed_adaptive/agent.py",
+        null
+       ],
+       "dialogue": [
+        {
+         "reply": "Yes. Delivery Friday is required.",
+         "text": "May I buy 1 Red item a (a) for 30 credits?",
+         "tool": "AskShopper"
+        },
+        {
+         "reply": "Yes.",
+         "text": "Please clarify your reply \"Yes. Delivery Friday is required.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition.",
+         "tool": "AskShopper"
+        }
+       ],
+       "exceptions": [
+        [],
+        0
+       ],
+       "finished": false,
+       "order": null,
+       "resources": {
+        "env_counts": {
+         "AddToCart": 1,
+         "AskShopper": 2,
+         "FindItems": 1,
+         "ReadCart": 1,
+         "ReadItem": 3
+        },
+        "env_steps": 8,
+        "inference_calls": 20,
+        "inference_counts": {
+         "anthropic/claude-haiku-5.5": 11,
+         "anthropic/claude-sonnet-5": 2,
+         "openai/gpt-6-luna": 7
+        }
+       },
+       "sequence": [
+        [
+         "FindItems",
+         {
+          "query": ""
+         },
+         "1b814ada835ad7573bdbea3143126d595489503407f76ae6382c6fcf0907c2c2",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "a"
+         },
+         "186428c7a4d1d8cac94ba3c94e1f6747093e4d2debceb0fa8966dd2b435f8992",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "b"
+         },
+         "3010b6fb5c4147dff27088eff820c3e6b9d0eead3b9a86363fd118bbc621e0d3",
+         null,
+         null
+        ],
+        [
+         "AddToCart",
+         {
+          "id": "a",
+          "quantity": 1
+         },
+         "53808d26d5a08757ec4449dfec6f20cf6c6127efb147862d2df85ccccae96739",
+         null,
+         null
+        ],
+        [
+         "ReadCart",
+         {},
+         "fbd3fd7d71f54a192ff9d1656c7b9066a08460a49ceba6176a442a886a6190fb",
+         null,
+         null
+        ],
+        [
+         "AskShopper",
+         {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+         },
+         "4bf5e24ecd49a58ee7bb659503d6d2d3650958e64e5774e619291888afa1abe3",
+         null,
+         null
+        ],
+        [
+         "AskShopper",
+         {
+          "message": "Please clarify your reply \"Yes. Delivery Friday is required.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition."
+         },
+         "cf87b23d0f70cff8f9ce62b411ad616fd9be0b93edeba67c70f647e5a4b848e1",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "a"
+         },
+         "186428c7a4d1d8cac94ba3c94e1f6747093e4d2debceb0fa8966dd2b435f8992",
+         null,
+         null
+        ]
+       ],
+       "terminal_calls": [],
+       "world": {
+        "bought": [],
+        "cart": [
+         {
+          "id": "a",
+          "quantity": 1
+         }
+        ],
+        "class": "World",
+        "finished": false,
+        "world_calls": 8
+       }
+      }
+     },
+     "index": 1
+    }
+   ],
+   "failure_text": {
+    "control": null,
+    "current": null
+   },
+   "outcomes": {
+    "control": "passed",
+    "current": "passed"
+   }
+  },
+  "pytest::tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Okay. Please go ahead, I trust your pick.-True-agent.py]": {
+   "category": "changed",
+   "episode_categories": [
+    "episode_set_change",
+    "lost_completion"
+   ],
+   "episode_counts": [
+    1,
+    2
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "file": "implementations/mixed_adaptive/agent.py",
+      "identity": "mixed_adaptive.orchestrator.v19"
+     },
+     "category": "lost_completion",
+     "differences": {
+      "candidate_file": {
+       "a": [
+        "implementations/mixed_adaptive/agent.py",
+        null
+       ],
+       "b": [
+        "implementations/multi_optimizer/alternate.py",
+        null
+       ]
+      },
+      "dialogue": {
+       "a": [
+        {
+         "reply": "Okay. Please go ahead, I trust your pick.",
+         "text": "May I buy 1 Red item a (a) for 30 credits?",
+         "tool": "AskShopper"
+        },
+        {
+         "reply": "Yes.",
+         "text": "May I buy 1 Red item a (a) for 30 credits?",
+         "tool": "AskShopper"
+        }
+       ],
+       "b": []
+      },
+      "finished": {
+       "a": true,
+       "b": false
+      },
+      "order": {
+       "a": {
+        "source": "world",
+        "value": {
+         "bought": [
+          "a"
+         ]
+        }
+       },
+       "b": null
+      },
+      "resources": {
+       "a": {
+        "env_counts": {
+         "AddToCart": 1,
+         "AskShopper": 2,
+         "FindItems": 1,
+         "Finish": 1,
+         "ReadCart": 1,
+         "ReadItem": 3
+        },
+        "env_steps": 9,
+        "inference_calls": 10,
+        "inference_counts": {
+         "anthropic/claude-haiku-5.5": 8,
+         "anthropic/claude-sonnet-5": 2
+        }
+       },
+       "b": {
+        "env_counts": {
+         "view": 1
+        },
+        "env_steps": 1,
+        "inference_calls": 1,
+        "inference_counts": {
+         "anthropic/claude-haiku-5.5": 1
+        }
+       }
+      },
+      "sequence": {
+       "a": [
+        [
+         "FindItems",
+         {
+          "query": ""
+         },
+         "1b814ada835ad7573bdbea3143126d595489503407f76ae6382c6fcf0907c2c2",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "a"
+         },
+         "186428c7a4d1d8cac94ba3c94e1f6747093e4d2debceb0fa8966dd2b435f8992",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "b"
+         },
+         "3010b6fb5c4147dff27088eff820c3e6b9d0eead3b9a86363fd118bbc621e0d3",
+         null,
+         null
+        ],
+        [
+         "AddToCart",
+         {
+          "id": "a",
+          "quantity": 1
+         },
+         "53808d26d5a08757ec4449dfec6f20cf6c6127efb147862d2df85ccccae96739",
+         null,
+         null
+        ],
+        [
+         "ReadCart",
+         {},
+         "fbd3fd7d71f54a192ff9d1656c7b9066a08460a49ceba6176a442a886a6190fb",
+         null,
+         null
+        ],
+        [
+         "AskShopper",
+         {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+         },
+         "f1f6971db41f55673848e02795f0b86d8954aaac80183dc8937e1a7e8146b336",
+         null,
+         null
+        ],
+        [
+         "AskShopper",
+         {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+         },
+         "cf87b23d0f70cff8f9ce62b411ad616fd9be0b93edeba67c70f647e5a4b848e1",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "a"
+         },
+         "186428c7a4d1d8cac94ba3c94e1f6747093e4d2debceb0fa8966dd2b435f8992",
+         null,
+         null
+        ],
+        [
+         "Finish",
+         {
+          "id": "a",
+          "mode": "buy",
+          "quantity": 1
+         },
+         "9438f69cf840d4677573d3d6d64e474eb2ca59533c98a41585a24aa7661d8567",
+         null,
+         null
+        ]
+       ],
+       "b": [
+        [
+         "view",
+         {
+          "product_id": "w4"
+         },
+         "00d0cf8a820358ed0ed56d08d33fb70953cbf58517c06595faaf1a89b67ecec3",
+         null,
+         null
+        ]
+       ]
+      },
+      "terminal_calls": {
+       "a": [
+        {
+         "args": {
+          "id": "a",
+          "mode": "buy",
+          "quantity": 1
+         },
+         "name": "Finish",
+         "observation": {
+          "ordered": "a"
+         },
+         "step": 9
+        }
+       ],
+       "b": []
+      },
+      "world": {
+       "a": {
+        "bought": [
+         "a"
+        ],
+        "cart": [
+         {
+          "id": "a",
+          "quantity": 1
+         }
+        ],
+        "class": "World",
+        "finished": true,
+        "world_calls": 9
+       },
+       "b": {
+        "cart": [],
+        "class": "World",
+        "finished": false,
+        "messages": [],
+        "purchases": [],
+        "replies": [],
+        "world_calls": 26
+       }
+      }
+     },
+     "index": 0
+    },
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "file": "implementations/mixed_adaptive/agent.py",
+      "identity": "mixed_adaptive.orchestrator.v19"
+     },
+     "category": "episode_set_change",
+     "differences": {
+      "a": null,
+      "b": {
+       "candidate_file": [
+        "implementations/mixed_adaptive/agent.py",
+        null
+       ],
+       "dialogue": [
+        {
+         "reply": "Okay. Please go ahead, I trust your pick.",
+         "text": "May I buy 1 Red item a (a) for 30 credits?",
+         "tool": "AskShopper"
+        },
+        {
+         "reply": "Yes.",
+         "text": "May I buy 1 Red item a (a) for 30 credits?",
+         "tool": "AskShopper"
+        }
+       ],
+       "exceptions": [
+        [],
+        0
+       ],
+       "finished": true,
+       "order": {
+        "source": "world",
+        "value": {
+         "bought": [
+          "a"
+         ]
+        }
+       },
+       "resources": {
+        "env_counts": {
+         "AddToCart": 1,
+         "AskShopper": 2,
+         "FindItems": 1,
+         "Finish": 1,
+         "ReadCart": 1,
+         "ReadItem": 3
+        },
+        "env_steps": 9,
+        "inference_calls": 10,
+        "inference_counts": {
+         "anthropic/claude-haiku-5.5": 8,
+         "anthropic/claude-sonnet-5": 2
+        }
+       },
+       "sequence": [
+        [
+         "FindItems",
+         {
+          "query": ""
+         },
+         "1b814ada835ad7573bdbea3143126d595489503407f76ae6382c6fcf0907c2c2",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "a"
+         },
+         "186428c7a4d1d8cac94ba3c94e1f6747093e4d2debceb0fa8966dd2b435f8992",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "b"
+         },
+         "3010b6fb5c4147dff27088eff820c3e6b9d0eead3b9a86363fd118bbc621e0d3",
+         null,
+         null
+        ],
+        [
+         "AddToCart",
+         {
+          "id": "a",
+          "quantity": 1
+         },
+         "53808d26d5a08757ec4449dfec6f20cf6c6127efb147862d2df85ccccae96739",
+         null,
+         null
+        ],
+        [
+         "ReadCart",
+         {},
+         "fbd3fd7d71f54a192ff9d1656c7b9066a08460a49ceba6176a442a886a6190fb",
+         null,
+         null
+        ],
+        [
+         "AskShopper",
+         {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+         },
+         "f1f6971db41f55673848e02795f0b86d8954aaac80183dc8937e1a7e8146b336",
+         null,
+         null
+        ],
+        [
+         "AskShopper",
+         {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+         },
+         "cf87b23d0f70cff8f9ce62b411ad616fd9be0b93edeba67c70f647e5a4b848e1",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "a"
+         },
+         "186428c7a4d1d8cac94ba3c94e1f6747093e4d2debceb0fa8966dd2b435f8992",
+         null,
+         null
+        ],
+        [
+         "Finish",
+         {
+          "id": "a",
+          "mode": "buy",
+          "quantity": 1
+         },
+         "9438f69cf840d4677573d3d6d64e474eb2ca59533c98a41585a24aa7661d8567",
+         null,
+         null
+        ]
+       ],
+       "terminal_calls": [
+        {
+         "args": {
+          "id": "a",
+          "mode": "buy",
+          "quantity": 1
+         },
+         "name": "Finish",
+         "observation": {
+          "ordered": "a"
+         },
+         "step": 9
+        }
+       ],
+       "world": {
+        "bought": [
+         "a"
+        ],
+        "cart": [
+         {
+          "id": "a",
+          "quantity": 1
+         }
+        ],
+        "class": "World",
+        "finished": true,
+        "world_calls": 9
+       }
+      }
+     },
+     "index": 1
+    }
+   ],
+   "failure_text": {
+    "control": null,
+    "current": null
+   },
+   "outcomes": {
+    "control": "passed",
+    "current": "passed"
+   }
+  },
+  "pytest::tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Yep, that works. Thanks for checking!-True-agent.py]": {
+   "category": "changed",
+   "episode_categories": [
+    "episode_set_change"
+   ],
+   "episode_counts": [
+    2,
+    1
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "file": "implementations/multi_optimizer/alternate.py",
+      "identity": "multi_optimizer.basket_frontier.v17"
+     },
+     "category": "episode_set_change",
+     "differences": {
+      "a": {
+       "candidate_file": [
+        "implementations/multi_optimizer/alternate.py",
+        null
+       ],
+       "dialogue": [],
+       "exceptions": [
+        [],
+        0
+       ],
+       "finished": false,
+       "order": null,
+       "resources": {
+        "env_counts": {
+         "view": 1
+        },
+        "env_steps": 1,
+        "inference_calls": 1,
+        "inference_counts": {
+         "anthropic/claude-haiku-5.5": 1
+        }
+       },
+       "sequence": [
+        [
+         "view",
+         {
+          "product_id": "w3"
+         },
+         "e754a17c8df706cf66532dbf51aaad5022a41b56512d8957a99d9b81b203cab9",
+         null,
+         null
+        ]
+       ],
+       "terminal_calls": [],
+       "world": {
+        "cart": [],
+        "class": "World",
+        "finished": false,
+        "messages": [],
+        "purchases": [],
+        "replies": [],
+        "world_calls": 25
+       }
+      },
+      "b": null
+     },
+     "index": 1
+    }
+   ],
+   "failure_text": {
+    "control": null,
+    "current": null
+   },
+   "outcomes": {
+    "control": "passed",
+    "current": "passed"
+   }
+  },
+  "pytest::tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Yes please \\u2014 it's a birthday present for my niece.-False-agent.py]": {
+   "category": "changed",
+   "episode_categories": [
+    "episode_set_change"
+   ],
+   "episode_counts": [
+    1,
+    2
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "file": "implementations/multi_optimizer/alternate.py",
+      "identity": "multi_optimizer.basket_frontier.v17"
+     },
+     "category": "episode_set_change",
+     "differences": {
+      "a": null,
+      "b": {
+       "candidate_file": [
+        "implementations/multi_optimizer/alternate.py",
+        null
+       ],
+       "dialogue": [],
+       "exceptions": [
+        [],
+        0
+       ],
+       "finished": false,
+       "order": null,
+       "resources": {
+        "env_counts": {
+         "view": 1
+        },
+        "env_steps": 1,
+        "inference_calls": 1,
+        "inference_counts": {
+         "anthropic/claude-haiku-5.5": 1
+        }
+       },
+       "sequence": [
+        [
+         "view",
+         {
+          "product_id": "w3"
+         },
+         "e754a17c8df706cf66532dbf51aaad5022a41b56512d8957a99d9b81b203cab9",
+         null,
+         null
+        ]
+       ],
+       "terminal_calls": [],
+       "world": {
+        "cart": [],
+        "class": "World",
+        "finished": false,
+        "messages": [],
+        "purchases": [],
+        "replies": [],
+        "world_calls": 25
+       }
+      }
+     },
+     "index": 1
+    }
+   ],
+   "failure_text": {
+    "control": null,
+    "current": null
+   },
+   "outcomes": {
+    "control": "passed",
+    "current": "passed"
+   }
+  },
+  "pytest::tests/test_mixed_r3_remediation.py::test_money_qualified_vote_requires_exact_current_payable_and_literal_unit[Yes, 31 credits is fine.-agent.py]": {
+   "category": "changed",
+   "episode_categories": [
+    "episode_set_change",
+    "target_quantity_payable_change"
+   ],
+   "episode_counts": [
+    2,
+    1
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "file": "implementations/multi_optimizer/alternate.py",
+      "identity": "multi_optimizer.basket_frontier.v17"
+     },
+     "category": "target_quantity_payable_change",
+     "differences": {
+      "candidate_file": {
+       "a": [
+        "implementations/multi_optimizer/alternate.py",
+        null
+       ],
+       "b": [
+        "implementations/mixed_adaptive/agent.py",
+        null
+       ]
+      },
+      "dialogue": {
+       "a": [],
+       "b": [
+        {
+         "reply": "Yes, 31 credits is fine.",
+         "text": "May I buy 1 Red item a (a) for 30 credits?",
+         "tool": "AskShopper"
+        },
+        {
+         "reply": "Yes.",
+         "text": "May I buy 1 Red item a (a) for 30 credits?",
+         "tool": "AskShopper"
+        }
+       ]
+      },
+      "resources": {
+       "a": {
+        "env_counts": {
+         "view": 1
+        },
+        "env_steps": 1,
+        "inference_calls": 1,
+        "inference_counts": {
+         "anthropic/claude-haiku-5.5": 1
+        }
+       },
+       "b": {
+        "env_counts": {
+         "AddToCart": 1,
+         "AskShopper": 2,
+         "FindItems": 1,
+         "ReadCart": 1,
+         "ReadItem": 3
+        },
+        "env_steps": 8,
+        "inference_calls": 20,
+        "inference_counts": {
+         "anthropic/claude-haiku-5.5": 11,
+         "anthropic/claude-sonnet-5": 2,
+         "openai/gpt-6-luna": 7
+        }
+       }
+      },
+      "sequence": {
+       "a": [
+        [
+         "view",
+         {
+          "product_id": "w6"
+         },
+         "53b5d4d121b46a9fea39aeca76d3d9b80a3794892cc192adca08f2f1739bb2d9",
+         null,
+         null
+        ]
+       ],
+       "b": [
+        [
+         "FindItems",
+         {
+          "query": ""
+         },
+         "1b814ada835ad7573bdbea3143126d595489503407f76ae6382c6fcf0907c2c2",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "a"
+         },
+         "186428c7a4d1d8cac94ba3c94e1f6747093e4d2debceb0fa8966dd2b435f8992",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "b"
+         },
+         "3010b6fb5c4147dff27088eff820c3e6b9d0eead3b9a86363fd118bbc621e0d3",
+         null,
+         null
+        ],
+        [
+         "AddToCart",
+         {
+          "id": "a",
+          "quantity": 1
+         },
+         "53808d26d5a08757ec4449dfec6f20cf6c6127efb147862d2df85ccccae96739",
+         null,
+         null
+        ],
+        [
+         "ReadCart",
+         {},
+         "fbd3fd7d71f54a192ff9d1656c7b9066a08460a49ceba6176a442a886a6190fb",
+         null,
+         null
+        ],
+        [
+         "AskShopper",
+         {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+         },
+         "6a0adf62d25016171bd47b794e2f51c0f5877a70c08d516e20e5136e173a8c70",
+         null,
+         null
+        ],
+        [
+         "AskShopper",
+         {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+         },
+         "cf87b23d0f70cff8f9ce62b411ad616fd9be0b93edeba67c70f647e5a4b848e1",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "a"
+         },
+         "186428c7a4d1d8cac94ba3c94e1f6747093e4d2debceb0fa8966dd2b435f8992",
+         null,
+         null
+        ]
+       ]
+      },
+      "world": {
+       "a": {
+        "cart": [],
+        "class": "World",
+        "finished": false,
+        "messages": [],
+        "purchases": [],
+        "replies": [],
+        "world_calls": 28
+       },
+       "b": {
+        "bought": [],
+        "cart": [
+         {
+          "id": "a",
+          "quantity": 1
+         }
+        ],
+        "class": "World",
+        "finished": false,
+        "world_calls": 8
+       }
+      }
+     },
+     "index": 0
+    },
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "file": "implementations/mixed_adaptive/agent.py",
+      "identity": "mixed_adaptive.orchestrator.v19"
+     },
+     "category": "episode_set_change",
+     "differences": {
+      "a": {
+       "candidate_file": [
+        "implementations/mixed_adaptive/agent.py",
+        null
+       ],
+       "dialogue": [
+        {
+         "reply": "Yes, 31 credits is fine.",
+         "text": "May I buy 1 Red item a (a) for 30 credits?",
+         "tool": "AskShopper"
+        },
+        {
+         "reply": "Yes.",
+         "text": "May I buy 1 Red item a (a) for 30 credits?",
+         "tool": "AskShopper"
+        }
+       ],
+       "exceptions": [
+        [],
+        0
+       ],
+       "finished": false,
+       "order": null,
+       "resources": {
+        "env_counts": {
+         "AddToCart": 1,
+         "AskShopper": 2,
+         "FindItems": 1,
+         "ReadCart": 1,
+         "ReadItem": 3
+        },
+        "env_steps": 8,
+        "inference_calls": 20,
+        "inference_counts": {
+         "anthropic/claude-haiku-5.5": 11,
+         "anthropic/claude-sonnet-5": 2,
+         "openai/gpt-6-luna": 7
+        }
+       },
+       "sequence": [
+        [
+         "FindItems",
+         {
+          "query": ""
+         },
+         "1b814ada835ad7573bdbea3143126d595489503407f76ae6382c6fcf0907c2c2",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "a"
+         },
+         "186428c7a4d1d8cac94ba3c94e1f6747093e4d2debceb0fa8966dd2b435f8992",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "b"
+         },
+         "3010b6fb5c4147dff27088eff820c3e6b9d0eead3b9a86363fd118bbc621e0d3",
+         null,
+         null
+        ],
+        [
+         "AddToCart",
+         {
+          "id": "a",
+          "quantity": 1
+         },
+         "53808d26d5a08757ec4449dfec6f20cf6c6127efb147862d2df85ccccae96739",
+         null,
+         null
+        ],
+        [
+         "ReadCart",
+         {},
+         "fbd3fd7d71f54a192ff9d1656c7b9066a08460a49ceba6176a442a886a6190fb",
+         null,
+         null
+        ],
+        [
+         "AskShopper",
+         {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+         },
+         "6a0adf62d25016171bd47b794e2f51c0f5877a70c08d516e20e5136e173a8c70",
+         null,
+         null
+        ],
+        [
+         "AskShopper",
+         {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+         },
+         "cf87b23d0f70cff8f9ce62b411ad616fd9be0b93edeba67c70f647e5a4b848e1",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "a"
+         },
+         "186428c7a4d1d8cac94ba3c94e1f6747093e4d2debceb0fa8966dd2b435f8992",
+         null,
+         null
+        ]
+       ],
+       "terminal_calls": [],
+       "world": {
+        "bought": [],
+        "cart": [
+         {
+          "id": "a",
+          "quantity": 1
+         }
+        ],
+        "class": "World",
+        "finished": false,
+        "world_calls": 8
+       }
+      },
+      "b": null
+     },
+     "index": 1
+    }
+   ],
+   "failure_text": {
+    "control": null,
+    "current": null
+   },
+   "outcomes": {
+    "control": "passed",
+    "current": "passed"
+   }
+  }
+ },
+ "meta": {
+  "control": {
+   "sessions": [
+    {
+     "exitstatus": 1,
+     "file": "shard-0.jsonl",
+     "instrumented_methods": 18,
+     "stray_episodes": 0
+    },
+    {
+     "exitstatus": 0,
+     "file": "shard-1.jsonl",
+     "instrumented_methods": 26,
+     "stray_episodes": 0
+    },
+    {
+     "exitstatus": 1,
+     "file": "shard-2.jsonl",
+     "instrumented_methods": 19,
+     "stray_episodes": 0
+    },
+    {
+     "exitstatus": 0,
+     "file": "shard-3.jsonl",
+     "instrumented_methods": 20,
+     "stray_episodes": 0
+    }
+   ],
+   "stray": []
+  },
+  "current": {
+   "sessions": [
+    {
+     "exitstatus": 1,
+     "file": "shard-0.jsonl",
+     "instrumented_methods": 18,
+     "stray_episodes": 0
+    },
+    {
+     "exitstatus": 0,
+     "file": "shard-1.jsonl",
+     "instrumented_methods": 26,
+     "stray_episodes": 0
+    },
+    {
+     "exitstatus": 1,
+     "file": "shard-2.jsonl",
+     "instrumented_methods": 19,
+     "stray_episodes": 0
+    },
+    {
+     "exitstatus": 0,
+     "file": "shard-3.jsonl",
+     "instrumented_methods": 20,
+     "stray_episodes": 0
+    }
+   ],
+   "stray": []
+  }
+ },
+ "replay_console": {
+  "cases": {
+   "mixed-focused": {
+    "changed": false,
+    "control": "164bcde736607f0ea87c732c83cbfa2c9419ba30263904118cdb2b7b023c8ca9",
+    "current": "164bcde736607f0ea87c732c83cbfa2c9419ba30263904118cdb2b7b023c8ca9"
+   },
+   "mixed-kevin-another-x0": {
+    "changed": false,
+    "control": "7e936eaf50709b763b026bb24fc4cca620f6dfe3bccec13bd067d0dad9d6202f",
+    "current": "7e936eaf50709b763b026bb24fc4cca620f6dfe3bccec13bd067d0dad9d6202f"
+   },
+   "mixed-kevin-another-x1": {
+    "changed": false,
+    "control": "266150a2623fae9c10e34919b62b85d1d712f06f34f35669230be18fd5bd553e",
+    "current": "266150a2623fae9c10e34919b62b85d1d712f06f34f35669230be18fd5bd553e"
+   },
+   "mixed-kevin-bool-x0": {
+    "changed": false,
+    "control": "482ee413320b741e67fd55974cf30bdbf73aee2df1f402d60efc02d89a7bb687",
+    "current": "482ee413320b741e67fd55974cf30bdbf73aee2df1f402d60efc02d89a7bb687"
+   },
+   "mixed-kevin-bool-x1": {
+    "changed": false,
+    "control": "a526736d15078f6fc8c7d9549837c43041d4b458c907f8e8e30545150eb2d28f",
+    "current": "a526736d15078f6fc8c7d9549837c43041d4b458c907f8e8e30545150eb2d28f"
+   },
+   "mixed-kevin-conflict-x0": {
+    "changed": false,
+    "control": "16ab233d27c351c73f2740d5a8ab9a2be06fbcb78d678c03ad082462ac17b29a",
+    "current": "16ab233d27c351c73f2740d5a8ab9a2be06fbcb78d678c03ad082462ac17b29a"
+   },
+   "mixed-kevin-conflict-x1": {
+    "changed": false,
+    "control": "4bdc683179e972899c8193d7eaa9fe3b29148ef2074dc508c8a6ebbcdee7ab37",
+    "current": "4bdc683179e972899c8193d7eaa9fe3b29148ef2074dc508c8a6ebbcdee7ab37"
+   },
+   "mixed-kevin-refresh-x0": {
+    "changed": false,
+    "control": "39ccf88ce6e11b56c4422c3069a234833357dda87cf6a03600dd543ac75d2f5e",
+    "current": "39ccf88ce6e11b56c4422c3069a234833357dda87cf6a03600dd543ac75d2f5e"
+   },
+   "mixed-wesley-appraisal": {
+    "changed": false,
+    "control": "52deb46826d02f3334e2eafc7754b6893cead1a31244c092ad04d5955307e872",
+    "current": "52deb46826d02f3334e2eafc7754b6893cead1a31244c092ad04d5955307e872"
+   },
+   "mixed-wesley-led": {
+    "changed": false,
+    "control": "eb6be9ca6cb48e3335be5cf37d522c533fbdd22d0371986c8f0eb05c465183ab",
+    "current": "eb6be9ca6cb48e3335be5cf37d522c533fbdd22d0371986c8f0eb05c465183ab"
+   },
+   "multi-effects": {
+    "changed": false,
+    "control": "7773540f8e6c8067449169b8e8dfe23abe7de162be586480ba627edbe5e1986f",
+    "current": "7773540f8e6c8067449169b8e8dfe23abe7de162be586480ba627edbe5e1986f"
+   },
+   "multi-explanation": {
+    "changed": false,
+    "control": "b2c040e76a4a01fc364f6a171d7cc3f80782a64715656103052b6052495dd873",
+    "current": "b2c040e76a4a01fc364f6a171d7cc3f80782a64715656103052b6052495dd873"
+   },
+   "multi-hidden": {
+    "changed": false,
+    "control": "01787dba70d1e88dd949737966711eda457fb1756e08b45276a6206e0e951770",
+    "current": "01787dba70d1e88dd949737966711eda457fb1756e08b45276a6206e0e951770"
+   },
+   "multi-money": {
+    "changed": false,
+    "control": "7ec8e37955479f31a57b82e6720d68cc3cbb20564f3dc13000ac6c076b6fde05",
+    "current": "7ec8e37955479f31a57b82e6720d68cc3cbb20564f3dc13000ac6c076b6fde05"
+   },
+   "multi-selection": {
+    "changed": false,
+    "control": "492533cd9f9c9c73f0e6f5e7f43ee6d9d673b9b375661a55f78b08f3e42e6724",
+    "current": "492533cd9f9c9c73f0e6f5e7f43ee6d9d673b9b375661a55f78b08f3e42e6724"
+   },
+   "multi-source": {
+    "changed": false,
+    "control": "398a9684d47604885b626826fbdffe537d0f90b0138c624e11a73e169ca652f6",
+    "current": "398a9684d47604885b626826fbdffe537d0f90b0138c624e11a73e169ca652f6"
+   },
+   "r16-mixed-conflict-x0-control": {
+    "changed": false,
+    "control": "683323f6a4104a3a2ba29b87dd8df9fde07d9108ae2266684258accc8755dc68",
+    "current": "683323f6a4104a3a2ba29b87dd8df9fde07d9108ae2266684258accc8755dc68"
+   },
+   "r16-mixed-conflict-x0-current": {
+    "changed": false,
+    "control": "e9a3418cd15b18ce73031535581ebae36b55a0530c52ce302829dec14f3a56dd",
+    "current": "e9a3418cd15b18ce73031535581ebae36b55a0530c52ce302829dec14f3a56dd"
+   },
+   "r16-mixed-conflict-x1-control": {
+    "changed": false,
+    "control": "3f93c3782e35f3f716627da89cb4792c9e38f7871d1263bf2bda8198e54b23ed",
+    "current": "3f93c3782e35f3f716627da89cb4792c9e38f7871d1263bf2bda8198e54b23ed"
+   },
+   "r16-mixed-conflict-x1-current": {
+    "changed": false,
+    "control": "c38ac6d5fc1497ae133d24c13117003dd32823f268fbb846814896b641680960",
+    "current": "c38ac6d5fc1497ae133d24c13117003dd32823f268fbb846814896b641680960"
+   },
+   "r16-mixed-f3": {
+    "changed": false,
+    "control": "e2418ad98b1a9fbc2688562483431abc65bcbe79d5eb06f39ff134fb57c6d94c",
+    "current": "e2418ad98b1a9fbc2688562483431abc65bcbe79d5eb06f39ff134fb57c6d94c"
+   },
+   "r16-mixed-nopref": {
+    "changed": false,
+    "control": "2ca58a34b5c5673f75cfa196368954190a8eea3fef7ab0d4ec18656df9efaa55",
+    "current": "2ca58a34b5c5673f75cfa196368954190a8eea3fef7ab0d4ec18656df9efaa55"
+   },
+   "r16-multi-reproduce": {
+    "changed": false,
+    "control": "ca7487a5b3d79dc8aae0e30a5dc9209b31874e913f0ee08c6e50d030bd206bba",
+    "current": "ca7487a5b3d79dc8aae0e30a5dc9209b31874e913f0ee08c6e50d030bd206bba"
+   },
+   "r16-multi-unit-mislabel": {
+    "changed": false,
+    "control": "525314108f930b70f215a36940d7806ba1bd929613940b0987b39b966a5842ee",
+    "current": "525314108f930b70f215a36940d7806ba1bd929613940b0987b39b966a5842ee"
+   },
+   "r16-single-a04_compile_deviations": {
+    "changed": false,
+    "control": "145f5df17e9f697f396e678a67a2522e7fa2ed886e13eef9b158d64862b0dc04",
+    "current": "145f5df17e9f697f396e678a67a2522e7fa2ed886e13eef9b158d64862b0dc04"
+   },
+   "r16-single-a05_live_signature": {
+    "changed": false,
+    "control": "66510986d8db1e3dae5ab8f1ed97aab16258aa9b108193a470ef6639b47862a2",
+    "current": "66510986d8db1e3dae5ab8f1ed97aab16258aa9b108193a470ef6639b47862a2"
+   },
+   "r16-single-a06_post_compile": {
+    "changed": false,
+    "control": "7bb099de220e5ab4640093b77ba4c35cab6f1eb7b8fe503e75b45aa313235398",
+    "current": "7bb099de220e5ab4640093b77ba4c35cab6f1eb7b8fe503e75b45aa313235398"
+   },
+   "r16-single-a07_reply_templates": {
+    "changed": false,
+    "control": "50d07ff4ae248f441f48f994c7ef14de5fc57bd3dcae2c1a1f6dc17edc4434f0",
+    "current": "50d07ff4ae248f441f48f994c7ef14de5fc57bd3dcae2c1a1f6dc17edc4434f0"
+   },
+   "r16-single-focused-unit": {
+    "changed": false,
+    "control": "185b8dabcc15d90a5138a25cd9cc2402d36239a26235075403c1bf61922cf9de",
+    "current": "185b8dabcc15d90a5138a25cd9cc2402d36239a26235075403c1bf61922cf9de"
+   },
+   "r16-single-live_indiff": {
+    "changed": false,
+    "control": "938c7a52ba409c128f51c20eeb41b17e760a12fb92e83ef8ab5ba918def9e6e7",
+    "current": "938c7a52ba409c128f51c20eeb41b17e760a12fb92e83ef8ab5ba918def9e6e7"
+   },
+   "r16-single-r16_gates2": {
+    "changed": false,
+    "control": "4f7c8af98f2262b517f92475cd28c090544be6146c36f6f837524563848d08ca",
+    "current": "4f7c8af98f2262b517f92475cd28c090544be6146c36f6f837524563848d08ca"
+   },
+   "r16-single-r16_quote_control": {
+    "changed": false,
+    "control": "99511777e7ec03650db4eab2f85ffc4e41fb8f255eed4dad51f5bae4f3077e46",
+    "current": "99511777e7ec03650db4eab2f85ffc4e41fb8f255eed4dad51f5bae4f3077e46"
+   },
+   "single-anthony-focused": {
+    "changed": false,
+    "control": "5a9f373866e62fa74b5d8eb0dbbf04ea07546462a482187757a8840042417613",
+    "current": "5a9f373866e62fa74b5d8eb0dbbf04ea07546462a482187757a8840042417613"
+   },
+   "single-kevin-r15_approval": {
+    "changed": false,
+    "control": "e71c17b8990e522ab1edbb689c606a8238f03f5bbe49b71d38307b07550ab7fa",
+    "current": "e71c17b8990e522ab1edbb689c606a8238f03f5bbe49b71d38307b07550ab7fa"
+   },
+   "single-kevin-r15_buytool": {
+    "changed": false,
+    "control": "5be1c26de8d55ed09fd418adecd468135b19e84fbc3b1ba256560cd49ba1d4b2",
+    "current": "5be1c26de8d55ed09fd418adecd468135b19e84fbc3b1ba256560cd49ba1d4b2"
+   },
+   "single-kevin-r15_multiunit_regr": {
+    "changed": false,
+    "control": "5eaac37990cdaa45ff4bef7eaced575375db8e3b3671535edb67514e23cbd4ff",
+    "current": "5eaac37990cdaa45ff4bef7eaced575375db8e3b3671535edb67514e23cbd4ff"
+   },
+   "single-kevin-r15_quote_fee": {
+    "changed": false,
+    "control": "5485c5aae1bcf57a4d569dc88fdc76fdf6fdc117a2f7ada45b64508bade2c2ad",
+    "current": "5485c5aae1bcf57a4d569dc88fdc76fdf6fdc117a2f7ada45b64508bade2c2ad"
+   },
+   "single-wesley-r19_s6_money_recovery": {
+    "changed": false,
+    "control": "530fbcdd7f164588ad14b4e1a3ddd792359cda037862f8d215a14b60a6f910b8",
+    "current": "530fbcdd7f164588ad14b4e1a3ddd792359cda037862f8d215a14b60a6f910b8"
+   },
+   "single-wesley-r19_s8_appraisal": {
+    "changed": false,
+    "control": "50b075acdea9910fdb7b10be7a5546b12aebbb8b2439943b06ac28b3e92a1f1f",
+    "current": "50b075acdea9910fdb7b10be7a5546b12aebbb8b2439943b06ac28b3e92a1f1f"
+   }
+  },
+  "changed": [],
+  "note": "normalized stdout digests; an adjudication aid, never a success criterion"
+ },
+ "summary": {
+  "adjudication_required": 8,
+  "episodes": {
+   "episode_set_change": 8,
+   "identical": 19596,
+   "lost_completion": 1,
+   "target_quantity_payable_change": 4
+  },
+  "episodes_total": {
+   "control": 19605,
+   "current": 19605
+  },
+  "labels": [
+   "control",
+   "current"
+  ],
+  "nodes": {
+   "changed": 8,
+   "identical": 19098
+  },
+  "nodes_without_episodes": {
+   "control": 1281,
+   "current": 1281
+  },
+  "pytest_nodes": {
+   "control": 18912,
+   "current": 18912
+  },
+  "record_errors": [],
+  "records": {
+   "control": 19106,
+   "current": 19106
+  },
+  "replay_cases": {
+   "control": 194,
+   "current": 194
+  },
+  "replay_console_changed": 0,
+  "test_outcomes": {
+   "control": {
+    "error": 0,
+    "failed": 341,
+    "passed": 18571,
+    "skipped": 0
+   },
+   "current": {
+    "error": 0,
+    "failed": 341,
+    "passed": 18571,
+    "skipped": 0
+   }
+  }
+ }
+}

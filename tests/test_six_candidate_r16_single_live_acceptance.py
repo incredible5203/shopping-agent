@@ -415,7 +415,7 @@ def test_w03_omitted_or_wrong_bindings_never_order_unverified_listings(slot, mod
     ("two_page_superior", TC, "direct"),
     ("unknown_continuation", T, "direct"),
     ("cart_ack_id", T, "wesley"),
-    ("alias_conflict", T, "direct"),
+    ("alias_conflict", TC, "direct"),
 ])
 @pytest.mark.parametrize("slot", ENGINES)
 def test_c_w03_pagination_receipt_and_alias_safety_variants(slot, variant, task, terminal):

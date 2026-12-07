@@ -1,0 +1,223 @@
+{
+ "elapsed_seconds": 11.99,
+ "integrity": {
+  "excluded_nodes": 0,
+  "excluded_nodes_executed": [],
+  "per_source": {
+   "control": {
+    "implementations/mixed_adaptive/agent.py": true,
+    "implementations/mixed_adaptive/alternate.py": true,
+    "implementations/multi_optimizer/agent.py": true,
+    "implementations/multi_optimizer/alternate.py": true,
+    "implementations/single_precision/agent.py": true,
+    "implementations/single_precision/alternate.py": true
+   },
+   "current": {
+    "implementations/mixed_adaptive/agent.py": true,
+    "implementations/mixed_adaptive/alternate.py": true,
+    "implementations/multi_optimizer/agent.py": true,
+    "implementations/multi_optimizer/alternate.py": true,
+    "implementations/single_precision/agent.py": true,
+    "implementations/single_precision/alternate.py": true
+   }
+  },
+  "sources_stable": true,
+  "tests_digest_after": {
+   "control": {
+    "files": 140,
+    "sha256": "000f34a0a5a72128d3afae18b518f9beb9c2ed9efd6af7c7fbcae940af471de6"
+   },
+   "current": {
+    "files": 140,
+    "sha256": "000f34a0a5a72128d3afae18b518f9beb9c2ed9efd6af7c7fbcae940af471de6"
+   }
+  },
+  "tests_stable": true
+ },
+ "jobs": [
+  {
+   "command": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "pytest_paired_trace",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/tmp/claude-1000/s/299790369037/scratchpad/paired-validation-copy-subset-1796613575/tmp/control/shard-0",
+    "tests/test_review_candidate_build.py"
+   ],
+   "elapsed_seconds": 6.777,
+   "kind": "pytest",
+   "label": "shard-0",
+   "paths": [
+    "tests/test_review_candidate_build.py"
+   ],
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "pytest_paired_trace",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/tmp/claude-1000/s/299790369037/scratchpad/paired-validation-copy-subset-1796613575/tmp/current/shard-0",
+    "tests/test_review_candidate_build.py"
+   ],
+   "elapsed_seconds": 6.727,
+   "kind": "pytest",
+   "label": "shard-0",
+   "paths": [
+    "tests/test_review_candidate_build.py"
+   ],
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "pytest_paired_trace",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/tmp/claude-1000/s/299790369037/scratchpad/paired-validation-copy-subset-1796613575/tmp/control/shard-1",
+    "tests/test_r11_incomplete_inventory_contract.py"
+   ],
+   "elapsed_seconds": 3.271,
+   "kind": "pytest",
+   "label": "shard-1",
+   "paths": [
+    "tests/test_r11_incomplete_inventory_contract.py"
+   ],
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "pytest_paired_trace",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/tmp/claude-1000/s/299790369037/scratchpad/paired-validation-copy-subset-1796613575/tmp/current/shard-1",
+    "tests/test_r11_incomplete_inventory_contract.py"
+   ],
+   "elapsed_seconds": 3.27,
+   "kind": "pytest",
+   "label": "shard-1",
+   "paths": [
+    "tests/test_r11_incomplete_inventory_contract.py"
+   ],
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "pytest_paired_trace",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/tmp/claude-1000/s/299790369037/scratchpad/paired-validation-copy-subset-1796613575/tmp/control/shard-2",
+    "tests/test_specialization_matrix_contract.py"
+   ],
+   "elapsed_seconds": 0.666,
+   "kind": "pytest",
+   "label": "shard-2",
+   "paths": [
+    "tests/test_specialization_matrix_contract.py"
+   ],
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "pytest_paired_trace",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/tmp/claude-1000/s/299790369037/scratchpad/paired-validation-copy-subset-1796613575/tmp/current/shard-2",
+    "tests/test_specialization_matrix_contract.py"
+   ],
+   "elapsed_seconds": 0.615,
+   "kind": "pytest",
+   "label": "shard-2",
+   "paths": [
+    "tests/test_specialization_matrix_contract.py"
+   ],
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "pytest_paired_trace",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/tmp/claude-1000/s/299790369037/scratchpad/paired-validation-copy-subset-1796613575/tmp/control/shard-3",
+    "tests/test_mixed_r11_remediation_finishing.py"
+   ],
+   "elapsed_seconds": 1.467,
+   "kind": "pytest",
+   "label": "shard-3",
+   "paths": [
+    "tests/test_mixed_r11_remediation_finishing.py"
+   ],
+   "returncode": 0,
+   "side": "control",
+   "timed_out": false
+  },
+  {
+   "command": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "pytest_paired_trace",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/tmp/claude-1000/s/299790369037/scratchpad/paired-validation-copy-subset-1796613575/tmp/current/shard-3",
+    "tests/test_mixed_r11_remediation_finishing.py"
+   ],
+   "elapsed_seconds": 1.467,
+   "kind": "pytest",
+   "label": "shard-3",
+   "paths": [
+    "tests/test_mixed_r11_remediation_finishing.py"
+   ],
+   "returncode": 0,
+   "side": "current",
+   "timed_out": false
+  }
+ ]
+}

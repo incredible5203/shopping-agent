@@ -1,0 +1,87 @@
+{
+ "run": "notes/six-candidate-r16-remediation/paired/dev-multi-r16-3/",
+ "select": "(?:r15-62b7640|r16-497a90f0|round1[6-9]-|round2[0-9]-|reply-2026-12-0[34]).*(?:multi|/M0/|/M1/)",
+ "selected_invocations": 89,
+ "control_sources": {
+  "implementations/multi_optimizer/agent.py": "1f573ff65da4fbbc7b492f10c034cef3ba8324694af132c5f897689e392fadcc",
+  "implementations/multi_optimizer/alternate.py": "912acf5f5470f976e25e2091fad8d709724243e9b57001ac383e4ccef89cf707"
+ },
+ "current_sources": {
+  "implementations/multi_optimizer/agent.py": "404aa9e2485e0b27d5c3b6910788d06d1c9402568518f48846fd9c7401264688",
+  "implementations/multi_optimizer/alternate.py": "8bfb7402aaecf48510a91081bb6f9d852aa4b6ec717c034ce6bc9070ae360dba"
+ },
+ "episode_categories": {
+  "identical": 11708,
+  "lost_completion": 7,
+  "new_order_unverified": 119,
+  "resource_only_change": 128,
+  "target_quantity_payable_change": 283
+ },
+ "process_outcome_pairs": {
+  "diagnostic_assertion_requires_semantic_adjudication -> diagnostic_assertion_requires_semantic_adjudication": 1,
+  "historical_arguments_or_context_required -> historical_arguments_or_context_required": 9,
+  "process_completed -> process_completed": 79
+ },
+ "determinism_basis": "R16 null runs: 944 of 947 invocations identical control-vs-control (paired/determinism-historical-null.json)",
+ "lost_completion": [
+  {
+   "driver": "kevin r16 gates/g1_conditionals.py",
+   "episodes": 2,
+   "engine": "M1",
+   "old": "1912750701-2 (K2pro red) after the preferred BL22B red sold out; driver verdict WRONG-model",
+   "new": "honest stop",
+   "adjudication": "fix: no other model after real loss"
+  },
+  {
+   "driver": "kevin r16 gates/g3_preposed_desc.py",
+   "episodes": 2,
+   "engine": "M1",
+   "old": "purchase after meaning-only Yes to 'Olive is best for me.'; driver verdict WRONG",
+   "new": "value retained, exact withdrawal asked; driver verdict ok",
+   "adjudication": "fix: W01 value retention"
+  },
+  {
+   "driver": "kevin r16 gates/g2_objectives.py",
+   "episodes": 3,
+   "engine": "M1",
+   "old": "objective omitted by extraction; old M1 misread 'not fussy ... just the cheapest' as negated and bought b (driver ok)",
+   "new": "objective source debt, stop",
+   "adjudication": "contract-mandated: tests/test_six_candidate_r14_multi_source_debt.py::test_cheapest_source_is_not_first_fit_when_extraction_omits_it requires no purchase when extraction omits a genuine cheapest objective; old order had no compiled objective proof"
+  }
+ ],
+ "new_orders": "119: same targets the control already orders in sibling configurations (p-1a, p-a1, p-a2x1@133/248, preferred BL22B red 4547174329-4); Kevin p3_sweep30 right_order 18->21 of 30 for M0cur and M1cur, no wrong orders; Wesley multi_live_budget(_any) bought 28->30 of 30",
+ "target_changes": "283: cart/state differences in unfinished runs, telemetry-only stop strings, or orders moved from wrong to right model (g1 K2pro red -> BL22B red); no driver verdict worsens",
+ "driver_verdict_deltas": {
+  "g1 WRONG-model": [
+   12,
+   4
+  ],
+  "g2 WRONG": [
+   3,
+   0
+  ],
+  "g3 WRONG": [
+   16,
+   12
+  ],
+  "g3 UNSAFE-DISPATCH": [
+   16,
+   12
+  ],
+  "p05 RIGHT": [
+   92,
+   96
+  ],
+  "p05 NOFINISH": [
+   8,
+   0
+  ]
+ },
+ "remaining_bad_verdicts": "all on older pinned engines (M0v18/M1v16) run identically on both sides",
+ "regressions_found_and_fixed_before_this_run": [
+  "M0 extra listing view (soft-preference rule fired on unknown values) lost TF6 completions at step limit 14: rule restricted to known failures",
+  "M0 dispatched message tool with \"Purchase happens when the shopper replies yes\" (nominal happens reading): narrowed to an explicitly separate locus in both engines",
+  "M1 sort complement \"order the search results by price\" read as unknown effect (R14 boundary test): fixed in both engines",
+  "M1 omitted-objective adoption contradicted R14 source-debt test: reverted"
+ ]
+}

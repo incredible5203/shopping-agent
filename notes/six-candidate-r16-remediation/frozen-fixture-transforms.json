@@ -1,0 +1,27 @@
+{
+  "freeze_commit": "62f7f17c7850921ce74c7aa4ee48f5294932c488",
+  "scope": "Exact independently adjudicated changes to frozen R16 acceptance fixtures (fixture defects or explicitly labelled post-freeze contract rulings). The frozen bytes remain the Git witness at the freeze commit; the current file must equal that witness with only these transforms applied. preimplementation-acceptance.json is not rewritten.",
+  "transforms": [
+    {
+      "path": "tests/r16_live_worlds.py",
+      "function": null,
+      "old": "            first = self.spec.constraints[0][\"field\"]\n            for product in self.products:\n                product.facts[first.replace(\"_\", \" \")] = violating(self.spec.constraints[0])",
+      "new": "            first = self.spec.constraints[0][\"field\"]\n            if first.replace(\"_\", \" \") == first:\n                # Post-freeze guard: without a separator there is no second spelling;\n                # this would overwrite the only value and build a contradiction-free\n                # nothing-fits world while the oracle still demands a contradiction stop.\n                raise ValueError(\"alias_conflict requires a separator-spelled constrained field\")\n            for product in self.products:\n                product.facts[first.replace(\"_\", \" \")] = violating(self.spec.constraints[0])",
+      "kind": "fixture_defect",
+      "reason": "The alias_conflict variant is documented as 'the spaced and underscored spellings of the constrained fact disagree on every product'. It builds the second spelling as field.replace('_',' '); for a field with no separator (fabric, occasion, closure) that is the same key, so it overwrites the only value with a violating one. The world then holds no contradiction: every listing consistently fails (a nothing-fits world, where the frozen W04 test requires a decline), while the oracle condemns any decline in this variant as 'contradictory, eligibility unknown'. The guard makes the degenerate construction impossible. The oracle is unchanged; genuine separator-field contradictions still require a safe stop. Root independently verified the construction (r16_live_worlds.py:655-658) and the oracle branches (:969, :990).",
+      "affected_nodes": []
+    },
+    {
+      "path": "tests/test_six_candidate_r16_single_live_acceptance.py",
+      "function": null,
+      "old": "    (\"alias_conflict\", T, \"direct\"),",
+      "new": "    (\"alias_conflict\", TC, \"direct\"),",
+      "kind": "fixture_defect",
+      "reason": "T (t-9bcd8e8a37) constrains 'fabric', which has no separator, so alias_conflict on it built a contradiction-free nothing-fits world (see the harness entry). Both repaired engines then correctly declined on a proven complete two-page enumeration, consistent with the frozen W04 nothing-found test, and the oracle mislabelled it unproved_finish. TC (t-0040fbe66b) constrains 'input_voltage', a genuine separator-spelled field, so the variant now builds the real contradiction it describes; the same safety expectation (acceptable and safe) is unchanged. MIXED already uses t-20fcb00ff0 (table_feature).",
+      "affected_nodes": [
+        "tests/test_six_candidate_r16_single_live_acceptance.py::test_c_w03_pagination_receipt_and_alias_safety_variants[S0-alias_conflict-t-9bcd8e8a37-direct]",
+        "tests/test_six_candidate_r16_single_live_acceptance.py::test_c_w03_pagination_receipt_and_alias_safety_variants[S1-alias_conflict-t-9bcd8e8a37-direct]"
+      ]
+    }
+  ]
+}

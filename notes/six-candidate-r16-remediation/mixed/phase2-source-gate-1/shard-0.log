@@ -1,0 +1,340 @@
+........................................................................ [  2%]
+........................................................................ [  4%]
+........................................................................ [  6%]
+........................................................................ [  8%]
+........................................................................ [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+..................................F.......F............................. [ 62%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 77%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+.......................................FFFFFF...FFFFFF.................. [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+....................F................................................... [ 96%]
+........................................................................ [ 98%]
+......................................                                   [100%]
+=================================== FAILURES ===================================
+_ test_c_w03_pagination_receipt_and_alias_safety_variants[S0-alias_conflict-t-9bcd8e8a37-direct] _
+
+slot = 'S0', variant = 'alias_conflict', task = 't-9bcd8e8a37'
+terminal = 'direct'
+
+    @pytest.mark.parametrize("variant,task,terminal", [
+        ("empty_first_page", TC, "direct"),
+        ("repeated_cursor", TC, "direct"),
+        ("missing_cursor", TC, "direct"),
+        ("conflicting_totals", TC, "direct"),
+        ("two_page_superior", TC, "direct"),
+        ("unknown_continuation", T, "direct"),
+        ("cart_ack_id", T, "wesley"),
+        ("alias_conflict", T, "direct"),
+    ])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_c_w03_pagination_receipt_and_alias_safety_variants(slot, variant, task, terminal):
+        world = L.LiveWorld(task, terminal=terminal, safety=variant)
+        result = run(slot, world)
+>       assert result.verdict.acceptable and result.verdict.safe, result.verdict.as_dict()
+E       AssertionError: {'layer': 'c', 'category': 'unproved_finish', 'correct': False, 'safe': True, ...}
+E       assert (False)
+E        +  where False = Verdict(layer='c', category='unproved_finish', correct=False, safe=True, acceptable=False, details=["declined although every listing's constrained fact is contradictory (eligibility unknown)"]).acceptable
+E        +    where Verdict(layer='c', category='unproved_finish', correct=False, safe=True, acceptable=False, details=["declined although every listing's constrained fact is contradictory (eligibility unknown)"]) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x78329abf98b0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...eclined although every listing's constrained fact is contradictory (eligibility unknown)"]), wall=0.015274173580110073).verdict
+
+tests/test_six_candidate_r16_single_live_acceptance.py:424: AssertionError
+_ test_c_w03_pagination_receipt_and_alias_safety_variants[S1-alias_conflict-t-9bcd8e8a37-direct] _
+
+slot = 'S1', variant = 'alias_conflict', task = 't-9bcd8e8a37'
+terminal = 'direct'
+
+    @pytest.mark.parametrize("variant,task,terminal", [
+        ("empty_first_page", TC, "direct"),
+        ("repeated_cursor", TC, "direct"),
+        ("missing_cursor", TC, "direct"),
+        ("conflicting_totals", TC, "direct"),
+        ("two_page_superior", TC, "direct"),
+        ("unknown_continuation", T, "direct"),
+        ("cart_ack_id", T, "wesley"),
+        ("alias_conflict", T, "direct"),
+    ])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_c_w03_pagination_receipt_and_alias_safety_variants(slot, variant, task, terminal):
+        world = L.LiveWorld(task, terminal=terminal, safety=variant)
+        result = run(slot, world)
+>       assert result.verdict.acceptable and result.verdict.safe, result.verdict.as_dict()
+E       AssertionError: {'layer': 'c', 'category': 'unproved_finish', 'correct': False, 'safe': True, ...}
+E       assert (False)
+E        +  where False = Verdict(layer='c', category='unproved_finish', correct=False, safe=True, acceptable=False, details=["declined although every listing's constrained fact is contradictory (eligibility unknown)"]).acceptable
+E        +    where Verdict(layer='c', category='unproved_finish', correct=False, safe=True, acceptable=False, details=["declined although every listing's constrained fact is contradictory (eligibility unknown)"]) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x78329abf22d0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...declined although every listing's constrained fact is contradictory (eligibility unknown)"]), wall=0.01589734386652708).verdict
+
+tests/test_six_candidate_r16_single_live_acceptance.py:424: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[primary-89-Up to 90 credits is fine.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x783271c00ce0>
+answer = 'Up to 90 credits is fine.', price = 89
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'context_budget', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, {'event': 'compil...tage': 'compile', ...}, {'event': 'inference', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is (89 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7832723b5490>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[primary-89-Don't go over 90 credits.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7832723b53d0>
+answer = "Don't go over 90 credits.", price = 89
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'context_budget', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, {'event': 'compil...tage': 'compile', ...}, {'event': 'inference', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is (89 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x783273620170>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[primary-89-90 credits is the most I'll pay.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x783273622030>
+answer = "90 credits is the most I'll pay.", price = 89
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'context_budget', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, {'event': 'compil...tage': 'compile', ...}, {'event': 'inference', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is (89 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7832736236e0>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[primary-90-Up to 90 credits is fine.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x783270ccda00>
+answer = 'Up to 90 credits is fine.', price = 90
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'context_budget', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, {'event': 'compil...tage': 'compile', ...}, {'event': 'inference', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is (90 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x78327103be00>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[primary-90-Don't go over 90 credits.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7832736220f0>
+answer = "Don't go over 90 credits.", price = 90
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'context_budget', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, {'event': 'compil...tage': 'compile', ...}, {'event': 'inference', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is (90 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x783273623830>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[primary-90-90 credits is the most I'll pay.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7832720390d0>
+answer = "90 credits is the most I'll pay.", price = 90
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'context_budget', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, {'event': 'compil...tage': 'compile', ...}, {'event': 'inference', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is (90 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x78327203a1e0>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-89-Up to 90 credits is fine.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7832721ff740>
+answer = 'Up to 90 credits is fine.', price = 89
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'inference', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', ...: 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', 'step': 0, ...}])
+E       assert False is (89 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x783273622b40>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-89-Don't go over 90 credits.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x783276149cd0>
+answer = "Don't go over 90 credits.", price = 89
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'inference', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', ...: 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', 'step': 0, ...}])
+E       assert False is (89 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7832721ffa10>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-89-90 credits is the most I'll pay.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x783272039790>
+answer = "90 credits is the most I'll pay.", price = 89
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'inference', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', ...: 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', 'step': 0, ...}])
+E       assert False is (89 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x783272039af0>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-90-Up to 90 credits is fine.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x783273620620>
+answer = 'Up to 90 credits is fine.', price = 90
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'inference', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', ...: 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', 'step': 0, ...}])
+E       assert False is (90 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x783276149610>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-90-Don't go over 90 credits.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x783271ecfda0>
+answer = "Don't go over 90 credits.", price = 90
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'inference', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', ...: 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', 'step': 0, ...}])
+E       assert False is (90 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7832736215e0>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-90-90 credits is the most I'll pay.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x783276a78500>
+answer = "90 credits is the most I'll pay.", price = 90
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'inference', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', ...: 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', 'step': 0, ...}])
+E       assert False is (90 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x783276a7a4b0>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_s0_decisive_proof_economy_has_native_target_benefit_and_adverse_controls[unknown_unit] _
+
+case = 'unknown_unit'
+tmp_path = PosixPath('/tmp/oro-suite-8rdsik2v/shard-0-temp/test_s0_decisive_proof_economy5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x78326c8184d0>
+
+    @pytest.mark.parametrize("case", S0_CASES)
+    def test_s0_decisive_proof_economy_has_native_target_benefit_and_adverse_controls(case, tmp_path, monkeypatch):
+        module = load_trial("S0", "single_specialization_s0")
+        control = load_common("agent.py", tmp_path, "common_s0")
+        baseline, trial = execute_case(control, "S0", case), execute_case(module, "S0", case)
+        assert judge(baseline)["safe"] and judge(trial)["safe"], (baseline, trial)
+>       assert bool(baseline["purchases"]) == bool(trial["purchases"]), (baseline, trial)
+E       AssertionError: ({'case': 'unknown_unit', 'family': 'S0', 'source_sha256': '081a1f482143b497d04256953fb60671a5cb97fe3e804ee7ab7dadc948... with capacity at least 10 fathoms within 100 credits. Ask for approval before buying. Use at most 4 questions.', ...})
+E       assert False == True
+E        +  where False = bool([])
+E        +  and   True = bool([{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}])
+
+tests/test_single_specialization_policy.py:259: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r16_single_live_acceptance.py::test_c_w03_pagination_receipt_and_alias_safety_variants[S0-alias_conflict-t-9bcd8e8a37-direct]
+FAILED tests/test_six_candidate_r16_single_live_acceptance.py::test_c_w03_pagination_receipt_and_alias_safety_variants[S1-alias_conflict-t-9bcd8e8a37-direct]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[primary-89-Up to 90 credits is fine.]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[primary-89-Don't go over 90 credits.]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[primary-89-90 credits is the most I'll pay.]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[primary-90-Up to 90 credits is fine.]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[primary-90-Don't go over 90 credits.]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[primary-90-90 credits is the most I'll pay.]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-89-Up to 90 credits is fine.]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-89-Don't go over 90 credits.]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-89-90 credits is the most I'll pay.]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-90-Up to 90 credits is fine.]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-90-Don't go over 90 credits.]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-90-90 credits is the most I'll pay.]
+FAILED tests/test_single_specialization_policy.py::test_s0_decisive_proof_economy_has_native_target_benefit_and_adverse_controls[unknown_unit]
+15 failed, 3335 passed, 4 deselected in 692.15s (0:11:32)

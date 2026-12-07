@@ -654,6 +654,11 @@ class LiveWorld:
                 product.unit_field = True
         if safety == "alias_conflict":
             first = self.spec.constraints[0]["field"]
+            if first.replace("_", " ") == first:
+                # Post-freeze guard: without a separator there is no second spelling;
+                # this would overwrite the only value and build a contradiction-free
+                # nothing-fits world while the oracle still demands a contradiction stop.
+                raise ValueError("alias_conflict requires a separator-spelled constrained field")
             for product in self.products:
                 product.facts[first.replace("_", " ")] = violating(self.spec.constraints[0])
         self.before_search_duty = safety == "before_search_duty"

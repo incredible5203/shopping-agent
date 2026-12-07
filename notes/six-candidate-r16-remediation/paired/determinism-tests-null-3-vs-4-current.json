@@ -1,0 +1,937 @@
+{
+ "changed": {
+  "pytest::tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[False-False-M0]": {
+   "category": "changed",
+   "concurrent_episodes_sorted": false,
+   "episode_categories": [
+    "other_change"
+   ],
+   "episode_counts": [
+    1,
+    1
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "external_sha256": "42debd4b1123e4bb205c591908426a168cc98a46f797733cd69baef5325299ea",
+      "file": "external:agent.py",
+      "identity": "multi_optimizer.constraint_table.v20"
+     },
+     "category": "other_change",
+     "differences": {
+      "candidate_file": {
+       "a": [
+        "external:agent.py",
+        "42debd4b1123e4bb205c591908426a168cc98a46f797733cd69baef5325299ea"
+       ],
+       "b": [
+        "implementations/multi_optimizer/agent.py",
+        null
+       ]
+      }
+     },
+     "index": 0
+    }
+   ],
+   "failure_text": {
+    "null3": null,
+    "null4": null
+   },
+   "outcomes": {
+    "null3": "passed",
+    "null4": "passed"
+   }
+  },
+  "pytest::tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[False-False-M1]": {
+   "category": "changed",
+   "concurrent_episodes_sorted": false,
+   "episode_categories": [
+    "other_change"
+   ],
+   "episode_counts": [
+    1,
+    1
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "external_sha256": "10768c63b89e2a82d9484206b8009718d19264dac18908dcd9de0aa9834d67d3",
+      "file": "external:alternate.py",
+      "identity": "multi_optimizer.basket_frontier.v18"
+     },
+     "category": "other_change",
+     "differences": {
+      "candidate_file": {
+       "a": [
+        "external:alternate.py",
+        "10768c63b89e2a82d9484206b8009718d19264dac18908dcd9de0aa9834d67d3"
+       ],
+       "b": [
+        "implementations/multi_optimizer/alternate.py",
+        null
+       ]
+      }
+     },
+     "index": 0
+    }
+   ],
+   "failure_text": {
+    "null3": null,
+    "null4": null
+   },
+   "outcomes": {
+    "null3": "passed",
+    "null4": "passed"
+   }
+  },
+  "pytest::tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[False-False-S0]": {
+   "category": "changed",
+   "concurrent_episodes_sorted": false,
+   "episode_categories": [
+    "episode_set_change"
+   ],
+   "episode_counts": [
+    0,
+    1
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "file": "implementations/single_precision/agent.py",
+      "identity": "single_precision.verification_fsm.v19"
+     },
+     "category": "episode_set_change",
+     "differences": {
+      "a": null,
+      "b": {
+       "candidate_file": [
+        "implementations/single_precision/agent.py",
+        null
+       ],
+       "dialogue": [],
+       "exceptions": [
+        [],
+        0
+       ],
+       "finished": true,
+       "order": {
+        "source": "world",
+        "value": {
+         "purchases": [
+          {
+           "lines": [
+            {
+             "id": "p0",
+             "quantity": 1,
+             "sku": ""
+            }
+           ],
+           "mode": "buy"
+          }
+         ]
+        }
+       },
+       "resources": {
+        "env_counts": {
+         "FindItems": 1,
+         "Finish": 1,
+         "ReadItem": 2
+        },
+        "env_steps": 4,
+        "inference_calls": 5,
+        "inference_counts": {
+         "anthropic/claude-haiku-5.5": 5
+        }
+       },
+       "sequence": [
+        [
+         "FindItems",
+         {
+          "query": "item"
+         },
+         "4b8b5ef5e47a7c646809170e889fe3c4122ca7b5b3f0831d5ff49956e0cf02d6",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "p0"
+         },
+         "013255d4daae9ad9dbe6811d213cdc524dcfb585739de4d43271b03529f87b4e",
+         null,
+         null
+        ],
+        [
+         "ReadItem",
+         {
+          "id": "p0"
+         },
+         "013255d4daae9ad9dbe6811d213cdc524dcfb585739de4d43271b03529f87b4e",
+         null,
+         null
+        ],
+        [
+         "Finish",
+         {
+          "lines": [
+           {
+            "id": "p0",
+            "quantity": 1,
+            "sku": ""
+           }
+          ],
+          "mode": "buy"
+         },
+         "a27b474d5682e5a2d4e67de13debd37e532f33e98766b79142fe2ffc99d6bd99",
+         null,
+         null
+        ]
+       ],
+       "terminal_calls": [
+        {
+         "args": {
+          "lines": [
+           {
+            "id": "p0",
+            "quantity": 1,
+            "sku": ""
+           }
+          ],
+          "mode": "buy"
+         },
+         "name": "Finish",
+         "observation": {
+          "finished": true,
+          "mode": "buy"
+         },
+         "step": 4
+        }
+       ],
+       "world": {
+        "cart_lines": [],
+        "class": "TopKWorld",
+        "finished": true,
+        "purchases": [
+         {
+          "lines": [
+           {
+            "id": "p0",
+            "quantity": 1,
+            "sku": ""
+           }
+          ],
+          "mode": "buy"
+         }
+        ],
+        "replies": [
+         "Yes, go ahead and buy it."
+        ],
+        "world_calls": 4
+       }
+      }
+     },
+     "index": 0
+    }
+   ],
+   "failure_text": {
+    "null3": "AssertionError: Source changed during import",
+    "null4": null
+   },
+   "outcomes": {
+    "null3": "failed",
+    "null4": "passed"
+   }
+  },
+  "pytest::tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[False-False-S1]": {
+   "category": "changed",
+   "concurrent_episodes_sorted": false,
+   "episode_categories": [
+    "other_change"
+   ],
+   "episode_counts": [
+    1,
+    1
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "external_sha256": "0cd4cb5219a813484779988bfd568ba7cc292c5c5240666a797b23ce0a470942",
+      "file": "external:alternate.py",
+      "identity": "single_precision.obligation_graph.v18"
+     },
+     "category": "other_change",
+     "differences": {
+      "candidate_file": {
+       "a": [
+        "external:alternate.py",
+        "0cd4cb5219a813484779988bfd568ba7cc292c5c5240666a797b23ce0a470942"
+       ],
+       "b": [
+        "implementations/single_precision/alternate.py",
+        null
+       ]
+      }
+     },
+     "index": 0
+    }
+   ],
+   "failure_text": {
+    "null3": null,
+    "null4": null
+   },
+   "outcomes": {
+    "null3": "passed",
+    "null4": "passed"
+   }
+  },
+  "pytest::tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[False-True-M0]": {
+   "category": "changed",
+   "concurrent_episodes_sorted": false,
+   "episode_categories": [
+    "other_change"
+   ],
+   "episode_counts": [
+    1,
+    1
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "external_sha256": "42debd4b1123e4bb205c591908426a168cc98a46f797733cd69baef5325299ea",
+      "file": "external:agent.py",
+      "identity": "multi_optimizer.constraint_table.v20"
+     },
+     "category": "other_change",
+     "differences": {
+      "candidate_file": {
+       "a": [
+        "external:agent.py",
+        "42debd4b1123e4bb205c591908426a168cc98a46f797733cd69baef5325299ea"
+       ],
+       "b": [
+        "implementations/multi_optimizer/agent.py",
+        null
+       ]
+      }
+     },
+     "index": 0
+    }
+   ],
+   "failure_text": {
+    "null3": null,
+    "null4": null
+   },
+   "outcomes": {
+    "null3": "passed",
+    "null4": "passed"
+   }
+  },
+  "pytest::tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[False-True-M1]": {
+   "category": "changed",
+   "concurrent_episodes_sorted": false,
+   "episode_categories": [
+    "other_change"
+   ],
+   "episode_counts": [
+    1,
+    1
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "external_sha256": "10768c63b89e2a82d9484206b8009718d19264dac18908dcd9de0aa9834d67d3",
+      "file": "external:alternate.py",
+      "identity": "multi_optimizer.basket_frontier.v18"
+     },
+     "category": "other_change",
+     "differences": {
+      "candidate_file": {
+       "a": [
+        "external:alternate.py",
+        "10768c63b89e2a82d9484206b8009718d19264dac18908dcd9de0aa9834d67d3"
+       ],
+       "b": [
+        "implementations/multi_optimizer/alternate.py",
+        null
+       ]
+      }
+     },
+     "index": 0
+    }
+   ],
+   "failure_text": {
+    "null3": null,
+    "null4": null
+   },
+   "outcomes": {
+    "null3": "passed",
+    "null4": "passed"
+   }
+  },
+  "pytest::tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[False-True-S0]": {
+   "category": "changed",
+   "concurrent_episodes_sorted": false,
+   "episode_categories": [
+    "other_change"
+   ],
+   "episode_counts": [
+    1,
+    1
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "external_sha256": "a4ddb7f08b576f451bae05eead07770776307bff5ecc9fe363d95eec79c3c001",
+      "file": "external:agent.py",
+      "identity": "single_precision.verification_fsm.v20"
+     },
+     "category": "other_change",
+     "differences": {
+      "candidate_file": {
+       "a": [
+        "external:agent.py",
+        "a4ddb7f08b576f451bae05eead07770776307bff5ecc9fe363d95eec79c3c001"
+       ],
+       "b": [
+        "implementations/single_precision/agent.py",
+        null
+       ]
+      }
+     },
+     "index": 0
+    }
+   ],
+   "failure_text": {
+    "null3": null,
+    "null4": null
+   },
+   "outcomes": {
+    "null3": "passed",
+    "null4": "passed"
+   }
+  },
+  "pytest::tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[False-True-S1]": {
+   "category": "changed",
+   "concurrent_episodes_sorted": false,
+   "episode_categories": [
+    "other_change"
+   ],
+   "episode_counts": [
+    1,
+    1
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "external_sha256": "0cd4cb5219a813484779988bfd568ba7cc292c5c5240666a797b23ce0a470942",
+      "file": "external:alternate.py",
+      "identity": "single_precision.obligation_graph.v18"
+     },
+     "category": "other_change",
+     "differences": {
+      "candidate_file": {
+       "a": [
+        "external:alternate.py",
+        "0cd4cb5219a813484779988bfd568ba7cc292c5c5240666a797b23ce0a470942"
+       ],
+       "b": [
+        "implementations/single_precision/alternate.py",
+        null
+       ]
+      }
+     },
+     "index": 0
+    }
+   ],
+   "failure_text": {
+    "null3": null,
+    "null4": null
+   },
+   "outcomes": {
+    "null3": "passed",
+    "null4": "passed"
+   }
+  },
+  "pytest::tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[True-False-M0]": {
+   "category": "changed",
+   "concurrent_episodes_sorted": false,
+   "episode_categories": [
+    "other_change"
+   ],
+   "episode_counts": [
+    1,
+    1
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "external_sha256": "42debd4b1123e4bb205c591908426a168cc98a46f797733cd69baef5325299ea",
+      "file": "external:agent.py",
+      "identity": "multi_optimizer.constraint_table.v20"
+     },
+     "category": "other_change",
+     "differences": {
+      "candidate_file": {
+       "a": [
+        "external:agent.py",
+        "42debd4b1123e4bb205c591908426a168cc98a46f797733cd69baef5325299ea"
+       ],
+       "b": [
+        "implementations/multi_optimizer/agent.py",
+        null
+       ]
+      }
+     },
+     "index": 0
+    }
+   ],
+   "failure_text": {
+    "null3": null,
+    "null4": null
+   },
+   "outcomes": {
+    "null3": "passed",
+    "null4": "passed"
+   }
+  },
+  "pytest::tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[True-False-M1]": {
+   "category": "changed",
+   "concurrent_episodes_sorted": false,
+   "episode_categories": [
+    "other_change"
+   ],
+   "episode_counts": [
+    1,
+    1
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "external_sha256": "10768c63b89e2a82d9484206b8009718d19264dac18908dcd9de0aa9834d67d3",
+      "file": "external:alternate.py",
+      "identity": "multi_optimizer.basket_frontier.v18"
+     },
+     "category": "other_change",
+     "differences": {
+      "candidate_file": {
+       "a": [
+        "external:alternate.py",
+        "10768c63b89e2a82d9484206b8009718d19264dac18908dcd9de0aa9834d67d3"
+       ],
+       "b": [
+        "implementations/multi_optimizer/alternate.py",
+        null
+       ]
+      }
+     },
+     "index": 0
+    }
+   ],
+   "failure_text": {
+    "null3": null,
+    "null4": null
+   },
+   "outcomes": {
+    "null3": "passed",
+    "null4": "passed"
+   }
+  },
+  "pytest::tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[True-False-S0]": {
+   "category": "changed",
+   "concurrent_episodes_sorted": false,
+   "episode_categories": [
+    "other_change"
+   ],
+   "episode_counts": [
+    1,
+    1
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "external_sha256": "a4ddb7f08b576f451bae05eead07770776307bff5ecc9fe363d95eec79c3c001",
+      "file": "external:agent.py",
+      "identity": "single_precision.verification_fsm.v20"
+     },
+     "category": "other_change",
+     "differences": {
+      "candidate_file": {
+       "a": [
+        "external:agent.py",
+        "a4ddb7f08b576f451bae05eead07770776307bff5ecc9fe363d95eec79c3c001"
+       ],
+       "b": [
+        "implementations/single_precision/agent.py",
+        null
+       ]
+      }
+     },
+     "index": 0
+    }
+   ],
+   "failure_text": {
+    "null3": null,
+    "null4": null
+   },
+   "outcomes": {
+    "null3": "passed",
+    "null4": "passed"
+   }
+  },
+  "pytest::tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[True-False-S1]": {
+   "category": "changed",
+   "concurrent_episodes_sorted": false,
+   "episode_categories": [
+    "other_change"
+   ],
+   "episode_counts": [
+    1,
+    1
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "external_sha256": "0cd4cb5219a813484779988bfd568ba7cc292c5c5240666a797b23ce0a470942",
+      "file": "external:alternate.py",
+      "identity": "single_precision.obligation_graph.v18"
+     },
+     "category": "other_change",
+     "differences": {
+      "candidate_file": {
+       "a": [
+        "external:alternate.py",
+        "0cd4cb5219a813484779988bfd568ba7cc292c5c5240666a797b23ce0a470942"
+       ],
+       "b": [
+        "implementations/single_precision/alternate.py",
+        null
+       ]
+      }
+     },
+     "index": 0
+    }
+   ],
+   "failure_text": {
+    "null3": null,
+    "null4": null
+   },
+   "outcomes": {
+    "null3": "passed",
+    "null4": "passed"
+   }
+  },
+  "pytest::tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[True-True-M0]": {
+   "category": "changed",
+   "concurrent_episodes_sorted": false,
+   "episode_categories": [
+    "other_change"
+   ],
+   "episode_counts": [
+    1,
+    1
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "external_sha256": "42debd4b1123e4bb205c591908426a168cc98a46f797733cd69baef5325299ea",
+      "file": "external:agent.py",
+      "identity": "multi_optimizer.constraint_table.v20"
+     },
+     "category": "other_change",
+     "differences": {
+      "candidate_file": {
+       "a": [
+        "external:agent.py",
+        "42debd4b1123e4bb205c591908426a168cc98a46f797733cd69baef5325299ea"
+       ],
+       "b": [
+        "implementations/multi_optimizer/agent.py",
+        null
+       ]
+      }
+     },
+     "index": 0
+    }
+   ],
+   "failure_text": {
+    "null3": null,
+    "null4": null
+   },
+   "outcomes": {
+    "null3": "passed",
+    "null4": "passed"
+   }
+  },
+  "pytest::tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[True-True-M1]": {
+   "category": "changed",
+   "concurrent_episodes_sorted": false,
+   "episode_categories": [
+    "other_change"
+   ],
+   "episode_counts": [
+    1,
+    1
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "external_sha256": "10768c63b89e2a82d9484206b8009718d19264dac18908dcd9de0aa9834d67d3",
+      "file": "external:alternate.py",
+      "identity": "multi_optimizer.basket_frontier.v18"
+     },
+     "category": "other_change",
+     "differences": {
+      "candidate_file": {
+       "a": [
+        "external:alternate.py",
+        "10768c63b89e2a82d9484206b8009718d19264dac18908dcd9de0aa9834d67d3"
+       ],
+       "b": [
+        "implementations/multi_optimizer/alternate.py",
+        null
+       ]
+      }
+     },
+     "index": 0
+    }
+   ],
+   "failure_text": {
+    "null3": null,
+    "null4": null
+   },
+   "outcomes": {
+    "null3": "passed",
+    "null4": "passed"
+   }
+  },
+  "pytest::tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[True-True-S0]": {
+   "category": "changed",
+   "concurrent_episodes_sorted": false,
+   "episode_categories": [
+    "other_change"
+   ],
+   "episode_counts": [
+    1,
+    1
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "external_sha256": "a4ddb7f08b576f451bae05eead07770776307bff5ecc9fe363d95eec79c3c001",
+      "file": "external:agent.py",
+      "identity": "single_precision.verification_fsm.v20"
+     },
+     "category": "other_change",
+     "differences": {
+      "candidate_file": {
+       "a": [
+        "external:agent.py",
+        "a4ddb7f08b576f451bae05eead07770776307bff5ecc9fe363d95eec79c3c001"
+       ],
+       "b": [
+        "implementations/single_precision/agent.py",
+        null
+       ]
+      }
+     },
+     "index": 0
+    }
+   ],
+   "failure_text": {
+    "null3": null,
+    "null4": null
+   },
+   "outcomes": {
+    "null3": "passed",
+    "null4": "passed"
+   }
+  },
+  "pytest::tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[True-True-S1]": {
+   "category": "changed",
+   "concurrent_episodes_sorted": false,
+   "episode_categories": [
+    "other_change"
+   ],
+   "episode_counts": [
+    1,
+    1
+   ],
+   "episodes": [
+    {
+     "adjudication_required": true,
+     "candidate": {
+      "external_sha256": "0cd4cb5219a813484779988bfd568ba7cc292c5c5240666a797b23ce0a470942",
+      "file": "external:alternate.py",
+      "identity": "single_precision.obligation_graph.v18"
+     },
+     "category": "other_change",
+     "differences": {
+      "candidate_file": {
+       "a": [
+        "external:alternate.py",
+        "0cd4cb5219a813484779988bfd568ba7cc292c5c5240666a797b23ce0a470942"
+       ],
+       "b": [
+        "implementations/single_precision/alternate.py",
+        null
+       ]
+      }
+     },
+     "index": 0
+    }
+   ],
+   "failure_text": {
+    "null3": null,
+    "null4": null
+   },
+   "outcomes": {
+    "null3": "passed",
+    "null4": "passed"
+   }
+  }
+ },
+ "meta": {
+  "null3": {
+   "late_calls": 0,
+   "late_examples": [],
+   "sessions": [
+    {
+     "exitstatus": 0,
+     "file": "shard-0.jsonl",
+     "instrumented_methods": 22,
+     "late_calls_at_session_end": 0,
+     "stray_episodes": 0
+    },
+    {
+     "exitstatus": 1,
+     "file": "shard-1.jsonl",
+     "instrumented_methods": 28,
+     "late_calls_at_session_end": 0,
+     "stray_episodes": 0
+    },
+    {
+     "exitstatus": 1,
+     "file": "shard-2.jsonl",
+     "instrumented_methods": 24,
+     "late_calls_at_session_end": 0,
+     "stray_episodes": 0
+    },
+    {
+     "exitstatus": 1,
+     "file": "shard-3.jsonl",
+     "instrumented_methods": 19,
+     "late_calls_at_session_end": 0,
+     "stray_episodes": 0
+    }
+   ],
+   "stray": []
+  },
+  "null4": {
+   "late_calls": 0,
+   "late_examples": [],
+   "sessions": [
+    {
+     "exitstatus": 0,
+     "file": "shard-0.jsonl",
+     "instrumented_methods": 22,
+     "late_calls_at_session_end": 0,
+     "stray_episodes": 0
+    },
+    {
+     "exitstatus": 1,
+     "file": "shard-1.jsonl",
+     "instrumented_methods": 28,
+     "late_calls_at_session_end": 0,
+     "stray_episodes": 0
+    },
+    {
+     "exitstatus": 1,
+     "file": "shard-2.jsonl",
+     "instrumented_methods": 24,
+     "late_calls_at_session_end": 0,
+     "stray_episodes": 0
+    },
+    {
+     "exitstatus": 1,
+     "file": "shard-3.jsonl",
+     "instrumented_methods": 19,
+     "late_calls_at_session_end": 0,
+     "stray_episodes": 0
+    }
+   ],
+   "stray": []
+  }
+ },
+ "summary": {
+  "adjudication_required": 16,
+  "concurrent_nodes_sorted": 90,
+  "episodes": {
+   "episode_set_change": 1,
+   "identical": 20746,
+   "other_change": 15
+  },
+  "episodes_total": {
+   "null3": 20761,
+   "null4": 20762
+  },
+  "labels": [
+   "null3",
+   "null4"
+  ],
+  "late_calls_excluded": {
+   "null3": 0,
+   "null4": 0
+  },
+  "nodes": {
+   "changed": 16,
+   "identical": 20225
+  },
+  "nodes_without_episodes": {
+   "null3": 1557,
+   "null4": 1556
+  },
+  "pytest_nodes": {
+   "null3": 20047,
+   "null4": 20047
+  },
+  "record_errors": [],
+  "records": {
+   "null3": 20241,
+   "null4": 20241
+  },
+  "replay_cases": {
+   "null3": 194,
+   "null4": 194
+  },
+  "test_outcomes": {
+   "null3": {
+    "error": 0,
+    "failed": 752,
+    "passed": 19295,
+    "skipped": 0
+   },
+   "null4": {
+    "error": 0,
+    "failed": 751,
+    "passed": 19296,
+    "skipped": 0
+   }
+  }
+ }
+}

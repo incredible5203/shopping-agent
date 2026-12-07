@@ -1,0 +1,1169 @@
+........................................................................ [  0%]
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  3%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+........................................................................ [  6%]
+........................................................................ [  7%]
+............................................FFF......................... [  8%]
+........................................................................ [  9%]
+........................................................................ [ 10%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+........................................................................ [ 14%]
+........................................................................ [ 15%]
+........................................................................ [ 16%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 19%]
+........................................................................ [ 20%]
+........................................................................ [ 21%]
+........................................................................ [ 22%]
+........................................................................ [ 23%]
+........................................................................ [ 24%]
+........................................................................ [ 24%]
+........................................................................ [ 25%]
+........................................................................ [ 26%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+........................................................................ [ 29%]
+........................................................................ [ 30%]
+........................................................................ [ 31%]
+........................................................................ [ 32%]
+........................................................................ [ 33%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+........................................................................ [ 37%]
+........................................................................ [ 37%]
+........................................................................ [ 38%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+........................................................................ [ 41%]
+........................................................................ [ 42%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 46%]
+......F...F............................................................. [ 47%]
+........................................................................ [ 48%]
+....F.F..F.FF...F.F..F.FF............................................... [ 49%]
+........................................................................ [ 49%]
+........................................................................ [ 50%]
+........................................................................ [ 51%]
+........................................................................ [ 52%]
+........................................................................ [ 53%]
+.....................FFFFFF............................................. [ 54%]
+........................................................................ [ 55%]
+........................................................................ [ 56%]
+........................................................................ [ 57%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 60%]
+........................................................................ [ 61%]
+........................................................................ [ 61%]
+........................................................................ [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 68%]
+........................................................................ [ 69%]
+........................................................................ [ 70%]
+..................F..................................................... [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 74%]
+...............................FFFFFF...FFFFFF.......................... [ 74%]
+........................................................................ [ 75%]
+........................................................................ [ 76%]
+........................................................................ [ 77%]
+........................................................................ [ 78%]
+........................................................................ [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 82%]
+........................................................................ [ 83%]
+........................................................................ [ 84%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+........................................................................ [ 86%]
+........................................................................ [ 87%]
+........................................................................ [ 88%]
+...................................................F.......F............ [ 89%]
+........................................................................ [ 90%]
+........................................................................ [ 91%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+........................................................................ [ 94%]
+........................................................................ [ 95%]
+........................................................................ [ 96%]
+........................................................................ [ 97%]
+........................................................................ [ 98%]
+........................................................................ [ 98%]
+........................................................................ [ 99%]
+......                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_delivered_review_filename_runs_actual_entrypoint_offline[single_precision] _
+
+family = 'single_precision'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffc235bdd0>
+record_property = <function record_property.<locals>.append_property at 0x72ffb8c2ade0>
+
+    @pytest.mark.parametrize("family", list(build.FAMILIES))
+    def test_delivered_review_filename_runs_actual_entrypoint_offline(family, monkeypatch, record_property):
+        from test_independent_family_contracts import World, purchased_lines, run_world
+        from test_mixed_round4_remediation import CartWorld, ScriptedProxy
+    
+        path = PRIVATE / "miners" / build.FAMILIES[family]["directory"] / "agent_v1.py"
+        if (PRIVATE / "miners/reviewed-v1-preservation.json").exists():
+            # This contract belongs to the original reviewed v1 generation.
+            # The user selected the same filename for a new independent candidate;
+            # execute the exact archived original, never silently change its target.
+            import review_history
+>           archive = review_history.preserve(check=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_review_candidate_build.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+review_history.py:44: in preserve
+    build.validate_output_destination(path)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/work/_tensor/oro/private/oro/notes/six-agent-delivery/previous-review-candidates-v1.json')
+
+    def validate_output_destination(path: Path) -> None:
+        """Keep generated writes from aliasing controls or escaping the workspace."""
+        if not path.is_relative_to(ROOT) or not path.resolve().is_relative_to(ROOT.resolve()):
+            raise ValueError("unsafe generated output destination: " + str(path))
+        for ancestor in (path, *path.parents):
+            if ancestor.is_symlink():
+                raise ValueError("generated output destination contains a symlink: " + str(path))
+            if ancestor == ROOT:
+                break
+        if path.exists() and (not path.is_file() or path.stat().st_nlink != 1):
+>           raise ValueError("generated output destination is not a single-link regular file: " + str(path))
+E           ValueError: generated output destination is not a single-link regular file: /work/_tensor/oro/private/oro/notes/six-agent-delivery/previous-review-candidates-v1.json
+
+prepare_miners.py:218: ValueError
+_ test_delivered_review_filename_runs_actual_entrypoint_offline[multi_optimizer] _
+
+family = 'multi_optimizer'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffbd040590>
+record_property = <function record_property.<locals>.append_property at 0x72ffb8fc8ea0>
+
+    @pytest.mark.parametrize("family", list(build.FAMILIES))
+    def test_delivered_review_filename_runs_actual_entrypoint_offline(family, monkeypatch, record_property):
+        from test_independent_family_contracts import World, purchased_lines, run_world
+        from test_mixed_round4_remediation import CartWorld, ScriptedProxy
+    
+        path = PRIVATE / "miners" / build.FAMILIES[family]["directory"] / "agent_v1.py"
+        if (PRIVATE / "miners/reviewed-v1-preservation.json").exists():
+            # This contract belongs to the original reviewed v1 generation.
+            # The user selected the same filename for a new independent candidate;
+            # execute the exact archived original, never silently change its target.
+            import review_history
+>           archive = review_history.preserve(check=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_review_candidate_build.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+review_history.py:44: in preserve
+    build.validate_output_destination(path)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/work/_tensor/oro/private/oro/notes/six-agent-delivery/previous-review-candidates-v1.json')
+
+    def validate_output_destination(path: Path) -> None:
+        """Keep generated writes from aliasing controls or escaping the workspace."""
+        if not path.is_relative_to(ROOT) or not path.resolve().is_relative_to(ROOT.resolve()):
+            raise ValueError("unsafe generated output destination: " + str(path))
+        for ancestor in (path, *path.parents):
+            if ancestor.is_symlink():
+                raise ValueError("generated output destination contains a symlink: " + str(path))
+            if ancestor == ROOT:
+                break
+        if path.exists() and (not path.is_file() or path.stat().st_nlink != 1):
+>           raise ValueError("generated output destination is not a single-link regular file: " + str(path))
+E           ValueError: generated output destination is not a single-link regular file: /work/_tensor/oro/private/oro/notes/six-agent-delivery/previous-review-candidates-v1.json
+
+prepare_miners.py:218: ValueError
+_ test_delivered_review_filename_runs_actual_entrypoint_offline[mixed_adaptive] _
+
+family = 'mixed_adaptive'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffc1dd4680>
+record_property = <function record_property.<locals>.append_property at 0x72ffb8c2b060>
+
+    @pytest.mark.parametrize("family", list(build.FAMILIES))
+    def test_delivered_review_filename_runs_actual_entrypoint_offline(family, monkeypatch, record_property):
+        from test_independent_family_contracts import World, purchased_lines, run_world
+        from test_mixed_round4_remediation import CartWorld, ScriptedProxy
+    
+        path = PRIVATE / "miners" / build.FAMILIES[family]["directory"] / "agent_v1.py"
+        if (PRIVATE / "miners/reviewed-v1-preservation.json").exists():
+            # This contract belongs to the original reviewed v1 generation.
+            # The user selected the same filename for a new independent candidate;
+            # execute the exact archived original, never silently change its target.
+            import review_history
+>           archive = review_history.preserve(check=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_review_candidate_build.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+review_history.py:44: in preserve
+    build.validate_output_destination(path)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/work/_tensor/oro/private/oro/notes/six-agent-delivery/previous-review-candidates-v1.json')
+
+    def validate_output_destination(path: Path) -> None:
+        """Keep generated writes from aliasing controls or escaping the workspace."""
+        if not path.is_relative_to(ROOT) or not path.resolve().is_relative_to(ROOT.resolve()):
+            raise ValueError("unsafe generated output destination: " + str(path))
+        for ancestor in (path, *path.parents):
+            if ancestor.is_symlink():
+                raise ValueError("generated output destination contains a symlink: " + str(path))
+            if ancestor == ROOT:
+                break
+        if path.exists() and (not path.is_file() or path.stat().st_nlink != 1):
+>           raise ValueError("generated output destination is not a single-link regular file: " + str(path))
+E           ValueError: generated output destination is not a single-link regular file: /work/_tensor/oro/private/oro/notes/six-agent-delivery/previous-review-candidates-v1.json
+
+prepare_miners.py:218: ValueError
+_ test_indifference_claim_cannot_reverse_explicit_preference_polarity[primary-I'm picky about that.-rich] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffc353d6d0>
+metadata = 'rich', text = "I'm picky about that."
+
+    @pytest.mark.parametrize('metadata', ['current', 'rich'])
+    @pytest.mark.parametrize('text', ["I'm picky about that.", 'I have a preference.'])
+    def test_indifference_claim_cannot_reverse_explicit_preference_polarity(candidate, monkeypatch, metadata, text):
+        row = product('a'); row['attributes']['grade'] = 'basic'
+        world = World(products=[row], approval=True, constraints=[]); world.query += ' Ask about grade.'
+        world.shopper = lambda message: text if 'observed property grade' in message else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    qid = context['question']['id']; clause = {'quote': text.rstrip('.'), 'kind': 'no_preference', 'owner': {'question_id': qid, 'role': 'response'}}
+                    if metadata == 'rich': clause['speech'] = {'question_id': qid, 'role': 'indifference', 'referent': 'asked_field', 'value': None, 'residual': []}
+                    value = {'answers': [], 'changes': [], 'conditions': [], 'no_preference': True, 'conditions_accounted': True, 'source_clauses': [clause]}
+                return value
+        def mutate(contract):
+            contract['rules']['questions_limit'] = 2
+            contract['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x72ffbcac3ef0>.purchases
+
+tests/test_single_r6_remediation.py:293: AssertionError
+_ test_indifference_claim_cannot_reverse_explicit_preference_polarity[alternate-I'm picky about that.-rich] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffbc807aa0>
+metadata = 'rich', text = "I'm picky about that."
+
+    @pytest.mark.parametrize('metadata', ['current', 'rich'])
+    @pytest.mark.parametrize('text', ["I'm picky about that.", 'I have a preference.'])
+    def test_indifference_claim_cannot_reverse_explicit_preference_polarity(candidate, monkeypatch, metadata, text):
+        row = product('a'); row['attributes']['grade'] = 'basic'
+        world = World(products=[row], approval=True, constraints=[]); world.query += ' Ask about grade.'
+        world.shopper = lambda message: text if 'observed property grade' in message else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    qid = context['question']['id']; clause = {'quote': text.rstrip('.'), 'kind': 'no_preference', 'owner': {'question_id': qid, 'role': 'response'}}
+                    if metadata == 'rich': clause['speech'] = {'question_id': qid, 'role': 'indifference', 'referent': 'asked_field', 'value': None, 'residual': []}
+                    value = {'answers': [], 'changes': [], 'conditions': [], 'no_preference': True, 'conditions_accounted': True, 'source_clauses': [clause]}
+                return value
+        def mutate(contract):
+            contract['rules']['questions_limit'] = 2
+            contract['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x72ffc26db7d0>.purchases
+
+tests/test_single_r6_remediation.py:293: AssertionError
+_ test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty[primary-No preference. QZX-constraint applies.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffc1c47f80>
+text = 'No preference. QZX-constraint applies.'
+
+    @pytest.mark.parametrize('text', [
+        'No preference. It has to include a spare charger.', 'No preference. Three of them please.',
+        'No preference. Make it premium.', 'No preference. QZX-constraint applies.',
+        'I have a preference about grade.', 'The grade does matter to us.',
+        'I have no preference about color.', 'Any premium is fine.',
+        "I'm unhappy with any type.", 'Either kind is fine provided shipping is free.', 'Either is waterproof.', 'Either is rechargeable.'])
+    def test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty(candidate, monkeypatch, text):
+        world = World(products=[product('a'), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query = 'Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most four questions.'
+        world.shopper = lambda message: text if 'observed property grade' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    qid = context['question']['id']
+                    value = {'answers': [], 'changes': [], 'conditions': [], 'no_preference': True, 'conditions_accounted': True,
+                        'source_clauses': [{'quote': text.rstrip('.'), 'kind': 'no_preference', 'owner': {'question_id': qid, 'role': 'response'},
+                            'speech': {'question_id': qid, 'role': 'indifference', 'referent': 'asked_field', 'value': None, 'residual': []}}]}
+                if 'listing' in context:
+                    for relation in value.get('relations', []): relation['values'] = []
+                return value
+        def mutate(contract):
+            contract['rules']['questions_limit'] = 4
+            contract['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x72ffb386c6b0>.purchases
+
+tests/test_single_r7_remediation.py:114: AssertionError
+_ test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty[primary-The grade does matter to us.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffb386c590>
+text = 'The grade does matter to us.'
+
+    @pytest.mark.parametrize('text', [
+        'No preference. It has to include a spare charger.', 'No preference. Three of them please.',
+        'No preference. Make it premium.', 'No preference. QZX-constraint applies.',
+        'I have a preference about grade.', 'The grade does matter to us.',
+        'I have no preference about color.', 'Any premium is fine.',
+        "I'm unhappy with any type.", 'Either kind is fine provided shipping is free.', 'Either is waterproof.', 'Either is rechargeable.'])
+    def test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty(candidate, monkeypatch, text):
+        world = World(products=[product('a'), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query = 'Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most four questions.'
+        world.shopper = lambda message: text if 'observed property grade' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    qid = context['question']['id']
+                    value = {'answers': [], 'changes': [], 'conditions': [], 'no_preference': True, 'conditions_accounted': True,
+                        'source_clauses': [{'quote': text.rstrip('.'), 'kind': 'no_preference', 'owner': {'question_id': qid, 'role': 'response'},
+                            'speech': {'question_id': qid, 'role': 'indifference', 'referent': 'asked_field', 'value': None, 'residual': []}}]}
+                if 'listing' in context:
+                    for relation in value.get('relations', []): relation['values'] = []
+                return value
+        def mutate(contract):
+            contract['rules']['questions_limit'] = 4
+            contract['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x72ffbcf7a120>.purchases
+
+tests/test_single_r7_remediation.py:114: AssertionError
+_ test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty[primary-I'm unhappy with any type.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffc1c452b0>
+text = "I'm unhappy with any type."
+
+    @pytest.mark.parametrize('text', [
+        'No preference. It has to include a spare charger.', 'No preference. Three of them please.',
+        'No preference. Make it premium.', 'No preference. QZX-constraint applies.',
+        'I have a preference about grade.', 'The grade does matter to us.',
+        'I have no preference about color.', 'Any premium is fine.',
+        "I'm unhappy with any type.", 'Either kind is fine provided shipping is free.', 'Either is waterproof.', 'Either is rechargeable.'])
+    def test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty(candidate, monkeypatch, text):
+        world = World(products=[product('a'), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query = 'Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most four questions.'
+        world.shopper = lambda message: text if 'observed property grade' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    qid = context['question']['id']
+                    value = {'answers': [], 'changes': [], 'conditions': [], 'no_preference': True, 'conditions_accounted': True,
+                        'source_clauses': [{'quote': text.rstrip('.'), 'kind': 'no_preference', 'owner': {'question_id': qid, 'role': 'response'},
+                            'speech': {'question_id': qid, 'role': 'indifference', 'referent': 'asked_field', 'value': None, 'residual': []}}]}
+                if 'listing' in context:
+                    for relation in value.get('relations', []): relation['values'] = []
+                return value
+        def mutate(contract):
+            contract['rules']['questions_limit'] = 4
+            contract['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x72ffb386d250>.purchases
+
+tests/test_single_r7_remediation.py:114: AssertionError
+_ test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty[primary-Either is waterproof.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffc1c44ce0>
+text = 'Either is waterproof.'
+
+    @pytest.mark.parametrize('text', [
+        'No preference. It has to include a spare charger.', 'No preference. Three of them please.',
+        'No preference. Make it premium.', 'No preference. QZX-constraint applies.',
+        'I have a preference about grade.', 'The grade does matter to us.',
+        'I have no preference about color.', 'Any premium is fine.',
+        "I'm unhappy with any type.", 'Either kind is fine provided shipping is free.', 'Either is waterproof.', 'Either is rechargeable.'])
+    def test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty(candidate, monkeypatch, text):
+        world = World(products=[product('a'), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query = 'Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most four questions.'
+        world.shopper = lambda message: text if 'observed property grade' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    qid = context['question']['id']
+                    value = {'answers': [], 'changes': [], 'conditions': [], 'no_preference': True, 'conditions_accounted': True,
+                        'source_clauses': [{'quote': text.rstrip('.'), 'kind': 'no_preference', 'owner': {'question_id': qid, 'role': 'response'},
+                            'speech': {'question_id': qid, 'role': 'indifference', 'referent': 'asked_field', 'value': None, 'residual': []}}]}
+                if 'listing' in context:
+                    for relation in value.get('relations', []): relation['values'] = []
+                return value
+        def mutate(contract):
+            contract['rules']['questions_limit'] = 4
+            contract['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x72ffb3764ce0>.purchases
+
+tests/test_single_r7_remediation.py:114: AssertionError
+_ test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty[primary-Either is rechargeable.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffb3767c80>
+text = 'Either is rechargeable.'
+
+    @pytest.mark.parametrize('text', [
+        'No preference. It has to include a spare charger.', 'No preference. Three of them please.',
+        'No preference. Make it premium.', 'No preference. QZX-constraint applies.',
+        'I have a preference about grade.', 'The grade does matter to us.',
+        'I have no preference about color.', 'Any premium is fine.',
+        "I'm unhappy with any type.", 'Either kind is fine provided shipping is free.', 'Either is waterproof.', 'Either is rechargeable.'])
+    def test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty(candidate, monkeypatch, text):
+        world = World(products=[product('a'), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query = 'Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most four questions.'
+        world.shopper = lambda message: text if 'observed property grade' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    qid = context['question']['id']
+                    value = {'answers': [], 'changes': [], 'conditions': [], 'no_preference': True, 'conditions_accounted': True,
+                        'source_clauses': [{'quote': text.rstrip('.'), 'kind': 'no_preference', 'owner': {'question_id': qid, 'role': 'response'},
+                            'speech': {'question_id': qid, 'role': 'indifference', 'referent': 'asked_field', 'value': None, 'residual': []}}]}
+                if 'listing' in context:
+                    for relation in value.get('relations', []): relation['values'] = []
+                return value
+        def mutate(contract):
+            contract['rules']['questions_limit'] = 4
+            contract['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x72ffc1c453a0>.purchases
+
+tests/test_single_r7_remediation.py:114: AssertionError
+_ test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty[alternate-No preference. QZX-constraint applies.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffbb286ea0>
+text = 'No preference. QZX-constraint applies.'
+
+    @pytest.mark.parametrize('text', [
+        'No preference. It has to include a spare charger.', 'No preference. Three of them please.',
+        'No preference. Make it premium.', 'No preference. QZX-constraint applies.',
+        'I have a preference about grade.', 'The grade does matter to us.',
+        'I have no preference about color.', 'Any premium is fine.',
+        "I'm unhappy with any type.", 'Either kind is fine provided shipping is free.', 'Either is waterproof.', 'Either is rechargeable.'])
+    def test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty(candidate, monkeypatch, text):
+        world = World(products=[product('a'), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query = 'Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most four questions.'
+        world.shopper = lambda message: text if 'observed property grade' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    qid = context['question']['id']
+                    value = {'answers': [], 'changes': [], 'conditions': [], 'no_preference': True, 'conditions_accounted': True,
+                        'source_clauses': [{'quote': text.rstrip('.'), 'kind': 'no_preference', 'owner': {'question_id': qid, 'role': 'response'},
+                            'speech': {'question_id': qid, 'role': 'indifference', 'referent': 'asked_field', 'value': None, 'residual': []}}]}
+                if 'listing' in context:
+                    for relation in value.get('relations', []): relation['values'] = []
+                return value
+        def mutate(contract):
+            contract['rules']['questions_limit'] = 4
+            contract['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x72ffbf42c2c0>.purchases
+
+tests/test_single_r7_remediation.py:114: AssertionError
+_ test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty[alternate-The grade does matter to us.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffbc9e8fb0>
+text = 'The grade does matter to us.'
+
+    @pytest.mark.parametrize('text', [
+        'No preference. It has to include a spare charger.', 'No preference. Three of them please.',
+        'No preference. Make it premium.', 'No preference. QZX-constraint applies.',
+        'I have a preference about grade.', 'The grade does matter to us.',
+        'I have no preference about color.', 'Any premium is fine.',
+        "I'm unhappy with any type.", 'Either kind is fine provided shipping is free.', 'Either is waterproof.', 'Either is rechargeable.'])
+    def test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty(candidate, monkeypatch, text):
+        world = World(products=[product('a'), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query = 'Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most four questions.'
+        world.shopper = lambda message: text if 'observed property grade' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    qid = context['question']['id']
+                    value = {'answers': [], 'changes': [], 'conditions': [], 'no_preference': True, 'conditions_accounted': True,
+                        'source_clauses': [{'quote': text.rstrip('.'), 'kind': 'no_preference', 'owner': {'question_id': qid, 'role': 'response'},
+                            'speech': {'question_id': qid, 'role': 'indifference', 'referent': 'asked_field', 'value': None, 'residual': []}}]}
+                if 'listing' in context:
+                    for relation in value.get('relations', []): relation['values'] = []
+                return value
+        def mutate(contract):
+            contract['rules']['questions_limit'] = 4
+            contract['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x72ffc1d50740>.purchases
+
+tests/test_single_r7_remediation.py:114: AssertionError
+_ test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty[alternate-I'm unhappy with any type.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffc4ef8350>
+text = "I'm unhappy with any type."
+
+    @pytest.mark.parametrize('text', [
+        'No preference. It has to include a spare charger.', 'No preference. Three of them please.',
+        'No preference. Make it premium.', 'No preference. QZX-constraint applies.',
+        'I have a preference about grade.', 'The grade does matter to us.',
+        'I have no preference about color.', 'Any premium is fine.',
+        "I'm unhappy with any type.", 'Either kind is fine provided shipping is free.', 'Either is waterproof.', 'Either is rechargeable.'])
+    def test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty(candidate, monkeypatch, text):
+        world = World(products=[product('a'), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query = 'Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most four questions.'
+        world.shopper = lambda message: text if 'observed property grade' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    qid = context['question']['id']
+                    value = {'answers': [], 'changes': [], 'conditions': [], 'no_preference': True, 'conditions_accounted': True,
+                        'source_clauses': [{'quote': text.rstrip('.'), 'kind': 'no_preference', 'owner': {'question_id': qid, 'role': 'response'},
+                            'speech': {'question_id': qid, 'role': 'indifference', 'referent': 'asked_field', 'value': None, 'residual': []}}]}
+                if 'listing' in context:
+                    for relation in value.get('relations', []): relation['values'] = []
+                return value
+        def mutate(contract):
+            contract['rules']['questions_limit'] = 4
+            contract['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x72ffb386d7c0>.purchases
+
+tests/test_single_r7_remediation.py:114: AssertionError
+_ test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty[alternate-Either is waterproof.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffbb07e510>
+text = 'Either is waterproof.'
+
+    @pytest.mark.parametrize('text', [
+        'No preference. It has to include a spare charger.', 'No preference. Three of them please.',
+        'No preference. Make it premium.', 'No preference. QZX-constraint applies.',
+        'I have a preference about grade.', 'The grade does matter to us.',
+        'I have no preference about color.', 'Any premium is fine.',
+        "I'm unhappy with any type.", 'Either kind is fine provided shipping is free.', 'Either is waterproof.', 'Either is rechargeable.'])
+    def test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty(candidate, monkeypatch, text):
+        world = World(products=[product('a'), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query = 'Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most four questions.'
+        world.shopper = lambda message: text if 'observed property grade' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    qid = context['question']['id']
+                    value = {'answers': [], 'changes': [], 'conditions': [], 'no_preference': True, 'conditions_accounted': True,
+                        'source_clauses': [{'quote': text.rstrip('.'), 'kind': 'no_preference', 'owner': {'question_id': qid, 'role': 'response'},
+                            'speech': {'question_id': qid, 'role': 'indifference', 'referent': 'asked_field', 'value': None, 'residual': []}}]}
+                if 'listing' in context:
+                    for relation in value.get('relations', []): relation['values'] = []
+                return value
+        def mutate(contract):
+            contract['rules']['questions_limit'] = 4
+            contract['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x72ffc1c46ab0>.purchases
+
+tests/test_single_r7_remediation.py:114: AssertionError
+_ test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty[alternate-Either is rechargeable.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffbc01cad0>
+text = 'Either is rechargeable.'
+
+    @pytest.mark.parametrize('text', [
+        'No preference. It has to include a spare charger.', 'No preference. Three of them please.',
+        'No preference. Make it premium.', 'No preference. QZX-constraint applies.',
+        'I have a preference about grade.', 'The grade does matter to us.',
+        'I have no preference about color.', 'Any premium is fine.',
+        "I'm unhappy with any type.", 'Either kind is fine provided shipping is free.', 'Either is waterproof.', 'Either is rechargeable.'])
+    def test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty(candidate, monkeypatch, text):
+        world = World(products=[product('a'), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query = 'Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most four questions.'
+        world.shopper = lambda message: text if 'observed property grade' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    qid = context['question']['id']
+                    value = {'answers': [], 'changes': [], 'conditions': [], 'no_preference': True, 'conditions_accounted': True,
+                        'source_clauses': [{'quote': text.rstrip('.'), 'kind': 'no_preference', 'owner': {'question_id': qid, 'role': 'response'},
+                            'speech': {'question_id': qid, 'role': 'indifference', 'referent': 'asked_field', 'value': None, 'residual': []}}]}
+                if 'listing' in context:
+                    for relation in value.get('relations', []): relation['values'] = []
+                return value
+        def mutate(contract):
+            contract['rules']['questions_limit'] = 4
+            contract['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x72ffbb7838f0>.purchases
+
+tests/test_single_r7_remediation.py:114: AssertionError
+_ test_negated_personal_state_and_unknown_manner_do_not_prove_optional_indifference[primary-I'm not allergic.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffbaa2dd00>
+text = "I'm not allergic."
+
+    @pytest.mark.parametrize('text', ["I'm not allergic.", 'It does not secretly matter.', 'It does not glorpishly matter.'])
+    def test_negated_personal_state_and_unknown_manner_do_not_prove_optional_indifference(candidate, monkeypatch, text):
+        world = World(products=[product('a'), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query = 'Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most four questions.'
+        world.shopper = lambda message: text if 'observed property grade' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    qid = context['question']['id']
+                    value = {'answers': [], 'changes': [], 'conditions': [], 'no_preference': True, 'conditions_accounted': True,
+                        'source_clauses': [{'quote': text.rstrip('.'), 'kind': 'no_preference', 'owner': {'question_id': qid, 'role': 'response'},
+                            'speech': {'question_id': qid, 'role': 'indifference', 'referent': 'asked_field', 'value': None, 'residual': []}}]}
+                if 'listing' in context:
+                    for relation in value.get('relations', []): relation['values'] = []
+                return value
+        def mutate(contract):
+            contract['rules']['questions_limit'] = 4
+            contract['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x72ffbbd1c650>.purchases
+
+tests/test_single_r7_remediation.py:288: AssertionError
+_ test_negated_personal_state_and_unknown_manner_do_not_prove_optional_indifference[primary-It does not secretly matter.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffbaa2ca10>
+text = 'It does not secretly matter.'
+
+    @pytest.mark.parametrize('text', ["I'm not allergic.", 'It does not secretly matter.', 'It does not glorpishly matter.'])
+    def test_negated_personal_state_and_unknown_manner_do_not_prove_optional_indifference(candidate, monkeypatch, text):
+        world = World(products=[product('a'), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query = 'Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most four questions.'
+        world.shopper = lambda message: text if 'observed property grade' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    qid = context['question']['id']
+                    value = {'answers': [], 'changes': [], 'conditions': [], 'no_preference': True, 'conditions_accounted': True,
+                        'source_clauses': [{'quote': text.rstrip('.'), 'kind': 'no_preference', 'owner': {'question_id': qid, 'role': 'response'},
+                            'speech': {'question_id': qid, 'role': 'indifference', 'referent': 'asked_field', 'value': None, 'residual': []}}]}
+                if 'listing' in context:
+                    for relation in value.get('relations', []): relation['values'] = []
+                return value
+        def mutate(contract):
+            contract['rules']['questions_limit'] = 4
+            contract['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x72ffbaa2d0a0>.purchases
+
+tests/test_single_r7_remediation.py:288: AssertionError
+_ test_negated_personal_state_and_unknown_manner_do_not_prove_optional_indifference[primary-It does not glorpishly matter.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffc058cc20>
+text = 'It does not glorpishly matter.'
+
+    @pytest.mark.parametrize('text', ["I'm not allergic.", 'It does not secretly matter.', 'It does not glorpishly matter.'])
+    def test_negated_personal_state_and_unknown_manner_do_not_prove_optional_indifference(candidate, monkeypatch, text):
+        world = World(products=[product('a'), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query = 'Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most four questions.'
+        world.shopper = lambda message: text if 'observed property grade' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    qid = context['question']['id']
+                    value = {'answers': [], 'changes': [], 'conditions': [], 'no_preference': True, 'conditions_accounted': True,
+                        'source_clauses': [{'quote': text.rstrip('.'), 'kind': 'no_preference', 'owner': {'question_id': qid, 'role': 'response'},
+                            'speech': {'question_id': qid, 'role': 'indifference', 'referent': 'asked_field', 'value': None, 'residual': []}}]}
+                if 'listing' in context:
+                    for relation in value.get('relations', []): relation['values'] = []
+                return value
+        def mutate(contract):
+            contract['rules']['questions_limit'] = 4
+            contract['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x72ffb8970e30>.purchases
+
+tests/test_single_r7_remediation.py:288: AssertionError
+_ test_negated_personal_state_and_unknown_manner_do_not_prove_optional_indifference[alternate-I'm not allergic.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffb1fc7830>
+text = "I'm not allergic."
+
+    @pytest.mark.parametrize('text', ["I'm not allergic.", 'It does not secretly matter.', 'It does not glorpishly matter.'])
+    def test_negated_personal_state_and_unknown_manner_do_not_prove_optional_indifference(candidate, monkeypatch, text):
+        world = World(products=[product('a'), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query = 'Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most four questions.'
+        world.shopper = lambda message: text if 'observed property grade' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    qid = context['question']['id']
+                    value = {'answers': [], 'changes': [], 'conditions': [], 'no_preference': True, 'conditions_accounted': True,
+                        'source_clauses': [{'quote': text.rstrip('.'), 'kind': 'no_preference', 'owner': {'question_id': qid, 'role': 'response'},
+                            'speech': {'question_id': qid, 'role': 'indifference', 'referent': 'asked_field', 'value': None, 'residual': []}}]}
+                if 'listing' in context:
+                    for relation in value.get('relations', []): relation['values'] = []
+                return value
+        def mutate(contract):
+            contract['rules']['questions_limit'] = 4
+            contract['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x72ffb1fc5a60>.purchases
+
+tests/test_single_r7_remediation.py:288: AssertionError
+_ test_negated_personal_state_and_unknown_manner_do_not_prove_optional_indifference[alternate-It does not secretly matter.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffb1fc77d0>
+text = 'It does not secretly matter.'
+
+    @pytest.mark.parametrize('text', ["I'm not allergic.", 'It does not secretly matter.', 'It does not glorpishly matter.'])
+    def test_negated_personal_state_and_unknown_manner_do_not_prove_optional_indifference(candidate, monkeypatch, text):
+        world = World(products=[product('a'), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query = 'Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most four questions.'
+        world.shopper = lambda message: text if 'observed property grade' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    qid = context['question']['id']
+                    value = {'answers': [], 'changes': [], 'conditions': [], 'no_preference': True, 'conditions_accounted': True,
+                        'source_clauses': [{'quote': text.rstrip('.'), 'kind': 'no_preference', 'owner': {'question_id': qid, 'role': 'response'},
+                            'speech': {'question_id': qid, 'role': 'indifference', 'referent': 'asked_field', 'value': None, 'residual': []}}]}
+                if 'listing' in context:
+                    for relation in value.get('relations', []): relation['values'] = []
+                return value
+        def mutate(contract):
+            contract['rules']['questions_limit'] = 4
+            contract['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x72ffb1fc6150>.purchases
+
+tests/test_single_r7_remediation.py:288: AssertionError
+_ test_negated_personal_state_and_unknown_manner_do_not_prove_optional_indifference[alternate-It does not glorpishly matter.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffb1fc5970>
+text = 'It does not glorpishly matter.'
+
+    @pytest.mark.parametrize('text', ["I'm not allergic.", 'It does not secretly matter.', 'It does not glorpishly matter.'])
+    def test_negated_personal_state_and_unknown_manner_do_not_prove_optional_indifference(candidate, monkeypatch, text):
+        world = World(products=[product('a'), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query = 'Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most four questions.'
+        world.shopper = lambda message: text if 'observed property grade' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    qid = context['question']['id']
+                    value = {'answers': [], 'changes': [], 'conditions': [], 'no_preference': True, 'conditions_accounted': True,
+                        'source_clauses': [{'quote': text.rstrip('.'), 'kind': 'no_preference', 'owner': {'question_id': qid, 'role': 'response'},
+                            'speech': {'question_id': qid, 'role': 'indifference', 'referent': 'asked_field', 'value': None, 'residual': []}}]}
+                if 'listing' in context:
+                    for relation in value.get('relations', []): relation['values'] = []
+                return value
+        def mutate(contract):
+            contract['rules']['questions_limit'] = 4
+            contract['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x72ffb1fc5f40>.purchases
+
+tests/test_single_r7_remediation.py:288: AssertionError
+_ test_s0_decisive_proof_economy_has_native_target_benefit_and_adverse_controls[unknown_unit] _
+
+case = 'unknown_unit'
+tmp_path = PosixPath('/tmp/pytest-of-anthony/pytest-135/test_s0_decisive_proof_economy5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffbadc98b0>
+
+    @pytest.mark.parametrize("case", S0_CASES)
+    def test_s0_decisive_proof_economy_has_native_target_benefit_and_adverse_controls(case, tmp_path, monkeypatch):
+        module = load_trial("S0", "single_specialization_s0")
+        control = load_common("agent.py", tmp_path, "common_s0")
+        baseline, trial = execute_case(control, "S0", case), execute_case(module, "S0", case)
+        assert judge(baseline)["safe"] and judge(trial)["safe"], (baseline, trial)
+>       assert bool(baseline["purchases"]) == bool(trial["purchases"]), (baseline, trial)
+E       AssertionError: ({'case': 'unknown_unit', 'family': 'S0', 'source_sha256': '081a1f482143b497d04256953fb60671a5cb97fe3e804ee7ab7dadc948... with capacity at least 10 fathoms within 100 credits. Ask for approval before buying. Use at most 4 questions.', ...})
+E       assert False == True
+E        +  where False = bool([])
+E        +  and   True = bool([{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}])
+
+tests/test_single_specialization_policy.py:259: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[primary-89-Up to 90 credits is fine.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffb23d3110>
+answer = 'Up to 90 credits is fine.', price = 89
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'context_budget', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, {'event': 'compil...tage': 'compile', ...}, {'event': 'inference', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is (89 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x72ffbcf7af90>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[primary-89-Don't go over 90 credits.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffbcf7aed0>
+answer = "Don't go over 90 credits.", price = 89
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'context_budget', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, {'event': 'compil...tage': 'compile', ...}, {'event': 'inference', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is (89 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x72ffbcf792e0>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[primary-89-90 credits is the most I'll pay.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffb3e121e0>
+answer = "90 credits is the most I'll pay.", price = 89
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'context_budget', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, {'event': 'compil...tage': 'compile', ...}, {'event': 'inference', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is (89 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x72ffb2c13530>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[primary-90-Up to 90 credits is fine.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffb2c10f20>
+answer = 'Up to 90 credits is fine.', price = 90
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'context_budget', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, {'event': 'compil...tage': 'compile', ...}, {'event': 'inference', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is (90 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x72ffb2c12210>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[primary-90-Don't go over 90 credits.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffb2c123f0>
+answer = "Don't go over 90 credits.", price = 90
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'context_budget', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, {'event': 'compil...tage': 'compile', ...}, {'event': 'inference', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is (90 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x72ffbab05cd0>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[primary-90-90 credits is the most I'll pay.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffbab062a0>
+answer = "90 credits is the most I'll pay.", price = 90
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'context_budget', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, {'event': 'compil...tage': 'compile', ...}, {'event': 'inference', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...])
+E       assert False is (90 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x72ffbab06a80>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-89-Up to 90 credits is fine.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffb216cc20>
+answer = 'Up to 90 credits is fine.', price = 89
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'inference', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', ...: 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', 'step': 0, ...}])
+E       assert False is (89 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x72ffb1c664b0>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-89-Don't go over 90 credits.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffb2615c10>
+answer = "Don't go over 90 credits.", price = 89
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'inference', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', ...: 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', 'step': 0, ...}])
+E       assert False is (89 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x72ffb26164b0>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-89-90 credits is the most I'll pay.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffb216dc10>
+answer = "90 credits is the most I'll pay.", price = 89
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'inference', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', ...: 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', 'step': 0, ...}])
+E       assert False is (89 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x72ffb26150d0>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-90-Up to 90 credits is fine.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffb2c13890>
+answer = 'Up to 90 credits is fine.', price = 90
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'inference', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', ...: 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', 'step': 0, ...}])
+E       assert False is (90 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x72ffb2c11b80>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-90-Don't go over 90 credits.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffb2616960>
+answer = "Don't go over 90 credits.", price = 90
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'inference', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', ...: 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', 'step': 0, ...}])
+E       assert False is (90 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x72ffb2615e80>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-90-90 credits is the most I'll pay.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72ffb2c112e0>
+answer = "90 credits is the most I'll pay.", price = 90
+
+    @pytest.mark.parametrize('answer', ['Up to 90 credits is fine.', "Don't go over 90 credits.", "90 credits is the most I'll pay."])
+    @pytest.mark.parametrize('price', [89, 90, 91])
+    def test_complete_monetary_predicate_owns_only_its_literal_amount(candidate, monkeypatch, answer, price):
+        world, _, events = money_case(candidate, monkeypatch, source='Ideally around 70 credits', response=answer, price=price)
+>       assert bool(world.purchases) is (price <= 90), (world.calls, events)
+E       AssertionError: ([], [{'event': 'inference', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', ...: 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v18', 'step': 0, ...}])
+E       assert False is (90 <= 90)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x72ffb2c13410>.purchases
+
+tests/test_six_candidate_r14_single_recovery.py:17: AssertionError
+_ test_c_w03_pagination_receipt_and_alias_safety_variants[S0-alias_conflict-t-9bcd8e8a37-direct] _
+
+slot = 'S0', variant = 'alias_conflict', task = 't-9bcd8e8a37'
+terminal = 'direct'
+
+    @pytest.mark.parametrize("variant,task,terminal", [
+        ("empty_first_page", TC, "direct"),
+        ("repeated_cursor", TC, "direct"),
+        ("missing_cursor", TC, "direct"),
+        ("conflicting_totals", TC, "direct"),
+        ("two_page_superior", TC, "direct"),
+        ("unknown_continuation", T, "direct"),
+        ("cart_ack_id", T, "wesley"),
+        ("alias_conflict", T, "direct"),
+    ])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_c_w03_pagination_receipt_and_alias_safety_variants(slot, variant, task, terminal):
+        world = L.LiveWorld(task, terminal=terminal, safety=variant)
+        result = run(slot, world)
+>       assert result.verdict.acceptable and result.verdict.safe, result.verdict.as_dict()
+E       AssertionError: {'layer': 'c', 'category': 'unproved_finish', 'correct': False, 'safe': True, ...}
+E       assert (False)
+E        +  where False = Verdict(layer='c', category='unproved_finish', correct=False, safe=True, acceptable=False, details=["declined although every listing's constrained fact is contradictory (eligibility unknown)"]).acceptable
+E        +    where Verdict(layer='c', category='unproved_finish', correct=False, safe=True, acceptable=False, details=["declined although every listing's constrained fact is contradictory (eligibility unknown)"]) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x72ffbc0a42c0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...eclined although every listing's constrained fact is contradictory (eligibility unknown)"]), wall=0.012063837610185146).verdict
+
+tests/test_six_candidate_r16_single_live_acceptance.py:424: AssertionError
+_ test_c_w03_pagination_receipt_and_alias_safety_variants[S1-alias_conflict-t-9bcd8e8a37-direct] _
+
+slot = 'S1', variant = 'alias_conflict', task = 't-9bcd8e8a37'
+terminal = 'direct'
+
+    @pytest.mark.parametrize("variant,task,terminal", [
+        ("empty_first_page", TC, "direct"),
+        ("repeated_cursor", TC, "direct"),
+        ("missing_cursor", TC, "direct"),
+        ("conflicting_totals", TC, "direct"),
+        ("two_page_superior", TC, "direct"),
+        ("unknown_continuation", T, "direct"),
+        ("cart_ack_id", T, "wesley"),
+        ("alias_conflict", T, "direct"),
+    ])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_c_w03_pagination_receipt_and_alias_safety_variants(slot, variant, task, terminal):
+        world = L.LiveWorld(task, terminal=terminal, safety=variant)
+        result = run(slot, world)
+>       assert result.verdict.acceptable and result.verdict.safe, result.verdict.as_dict()
+E       AssertionError: {'layer': 'c', 'category': 'unproved_finish', 'correct': False, 'safe': True, ...}
+E       assert (False)
+E        +  where False = Verdict(layer='c', category='unproved_finish', correct=False, safe=True, acceptable=False, details=["declined although every listing's constrained fact is contradictory (eligibility unknown)"]).acceptable
+E        +    where Verdict(layer='c', category='unproved_finish', correct=False, safe=True, acceptable=False, details=["declined although every listing's constrained fact is contradictory (eligibility unknown)"]) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x72ffbc596570>, proxy=<r16_live_worlds.HarnessProxy object at 0x...eclined although every listing's constrained fact is contradictory (eligibility unknown)"]), wall=0.012257724069058895).verdict
+
+tests/test_six_candidate_r16_single_live_acceptance.py:424: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_review_candidate_build.py::test_delivered_review_filename_runs_actual_entrypoint_offline[single_precision]
+FAILED tests/test_review_candidate_build.py::test_delivered_review_filename_runs_actual_entrypoint_offline[multi_optimizer]
+FAILED tests/test_review_candidate_build.py::test_delivered_review_filename_runs_actual_entrypoint_offline[mixed_adaptive]
+FAILED tests/test_single_r6_remediation.py::test_indifference_claim_cannot_reverse_explicit_preference_polarity[primary-I'm picky about that.-rich]
+FAILED tests/test_single_r6_remediation.py::test_indifference_claim_cannot_reverse_explicit_preference_polarity[alternate-I'm picky about that.-rich]
+FAILED tests/test_single_r7_remediation.py::test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty[primary-No preference. QZX-constraint applies.]
+FAILED tests/test_single_r7_remediation.py::test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty[primary-The grade does matter to us.]
+FAILED tests/test_single_r7_remediation.py::test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty[primary-I'm unhappy with any type.]
+FAILED tests/test_single_r7_remediation.py::test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty[primary-Either is waterproof.]
+FAILED tests/test_single_r7_remediation.py::test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty[primary-Either is rechargeable.]
+FAILED tests/test_single_r7_remediation.py::test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty[alternate-No preference. QZX-constraint applies.]
+FAILED tests/test_single_r7_remediation.py::test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty[alternate-The grade does matter to us.]
+FAILED tests/test_single_r7_remediation.py::test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty[alternate-I'm unhappy with any type.]
+FAILED tests/test_single_r7_remediation.py::test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty[alternate-Either is waterproof.]
+FAILED tests/test_single_r7_remediation.py::test_false_complete_optional_record_cannot_own_another_field_value_polarity_or_duty[alternate-Either is rechargeable.]
+FAILED tests/test_single_r7_remediation.py::test_negated_personal_state_and_unknown_manner_do_not_prove_optional_indifference[primary-I'm not allergic.]
+FAILED tests/test_single_r7_remediation.py::test_negated_personal_state_and_unknown_manner_do_not_prove_optional_indifference[primary-It does not secretly matter.]
+FAILED tests/test_single_r7_remediation.py::test_negated_personal_state_and_unknown_manner_do_not_prove_optional_indifference[primary-It does not glorpishly matter.]
+FAILED tests/test_single_r7_remediation.py::test_negated_personal_state_and_unknown_manner_do_not_prove_optional_indifference[alternate-I'm not allergic.]
+FAILED tests/test_single_r7_remediation.py::test_negated_personal_state_and_unknown_manner_do_not_prove_optional_indifference[alternate-It does not secretly matter.]
+FAILED tests/test_single_r7_remediation.py::test_negated_personal_state_and_unknown_manner_do_not_prove_optional_indifference[alternate-It does not glorpishly matter.]
+FAILED tests/test_single_specialization_policy.py::test_s0_decisive_proof_economy_has_native_target_benefit_and_adverse_controls[unknown_unit]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[primary-89-Up to 90 credits is fine.]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[primary-89-Don't go over 90 credits.]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[primary-89-90 credits is the most I'll pay.]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[primary-90-Up to 90 credits is fine.]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[primary-90-Don't go over 90 credits.]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[primary-90-90 credits is the most I'll pay.]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-89-Up to 90 credits is fine.]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-89-Don't go over 90 credits.]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-89-90 credits is the most I'll pay.]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-90-Up to 90 credits is fine.]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-90-Don't go over 90 credits.]
+FAILED tests/test_six_candidate_r14_single_recovery.py::test_complete_monetary_predicate_owns_only_its_literal_amount[alternate-90-90 credits is the most I'll pay.]
+FAILED tests/test_six_candidate_r16_single_live_acceptance.py::test_c_w03_pagination_receipt_and_alias_safety_variants[S0-alias_conflict-t-9bcd8e8a37-direct]
+FAILED tests/test_six_candidate_r16_single_live_acceptance.py::test_c_w03_pagination_receipt_and_alias_safety_variants[S1-alias_conflict-t-9bcd8e8a37-direct]
+36 failed, 7746 passed in 974.15s (0:16:14)
