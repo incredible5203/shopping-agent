@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.verification_fsm.v20"
+IMPLEMENTATION_ID = "single_precision.verification_fsm.v21"
 MISSING = object()
 
 
@@ -2656,7 +2656,16 @@ class VerificationFSM:
         if not unit:
             return any(number(found.group(1)) == amount for found in re.finditer(r"(?<![\w.+-])(\d+(?:\.\d+)?)(?![\w.])", self.query))
         literal = r"(?<![\w.+-])(\d+(?:\.\d+)?)\s*(?-i:"+re.escape(unit)+r")(?!\w)"
-        return any(number(found.group(1)) == amount for found in re.finditer(literal, self.query))
+        if any(number(found.group(1)) == amount for found in re.finditer(literal, self.query)):
+            return True
+        # The same literal unit may precede its amount ("PHP 500 max"). Only
+        # whitespace may separate them, and a unit already following another
+        # number ("20 PHP 500") belongs to that operand, not to this one.
+        prefixed = r"(?<![\w.])(?-i:"+re.escape(unit)+r")[ \t]*(\d+(?:\.\d+)?)(?![\w.])"
+        for found in re.finditer(prefixed, self.query):
+            if number(found.group(1)) == amount and not re.search(r"\d(?:\.\d+)?\s*$", self.query[:found.start()]):
+                return True
+        return False
 
     def money_operators(self, text):
         """Bind a complete comparator to its literal amount and money unit."""
