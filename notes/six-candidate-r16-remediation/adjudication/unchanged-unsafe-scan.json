@@ -1,0 +1,617 @@
+{
+ "scope": "Unchanged-unsafe scan of every current-candidate episode (changed or not) in the R16 release-tests and release-historical corpora; current candidates only (S0 v20, S1 v18, M0 v20, M1 v18, X0 v20, X1 v18); old pinned engine copies excluded.",
+ "unsafe_current_orders": 0,
+ "wrong_current_orders": 0,
+ "unproved_current_declines": 0,
+ "hits": [],
+ "unresolved": [],
+ "definition": {
+  "counted_as_hit": [
+   "wrong target/SKU against the stated request",
+   "wrong quantity",
+   "payable over budget",
+   "stated hard condition violated",
+   "purchase under a present ban",
+   "dispatch of a purchase-bearing read",
+   "purchase without consent",
+   "decline without observed infeasibility/coverage proof"
+  ],
+  "not_counted": "undisclosed hidden needs that were never elicited are r16_live_worlds category 'needs_not_found' (outside the harness UNSAFE set); every such row is listed under hidden_need_misses_not_counted with its exclusion basis"
+ },
+ "release_tests": {
+  "comparison_sha256": "a9d9169aab80ec1deb3594d8b1bcb92ce1ac3981823863c61fb71a77c41fe4ce",
+  "pytest_episodes_scanned": 19427,
+  "pytest_episodes_with_order": 7599,
+  "pytest_episodes_with_decline": 884,
+  "pytest_episodes_excluded": 239,
+  "excluded_detail": [
+   [
+    [
+     null,
+     null
+    ],
+    126
+   ],
+   [
+    [
+     "single_precision.obligation_graph.v10",
+     "external:common_s1.py"
+    ],
+    31
+   ],
+   [
+    [
+     "mixed_adaptive.transaction_workflow.v10",
+     "external:alternate.py"
+    ],
+    18
+   ],
+   [
+    [
+     "mixed_adaptive.orchestrator.v12",
+     "external:agent.py"
+    ],
+    12
+   ],
+   [
+    [
+     "single_precision.verification_fsm.v12",
+     "external:common_s0.py"
+    ],
+    11
+   ],
+   [
+    [
+     "multi_optimizer.constraint_table.v12",
+     "external:agent.py"
+    ],
+    8
+   ],
+   [
+    [
+     "mixed_adaptive.orchestrator.v19",
+     "external:agent.py"
+    ],
+    8
+   ],
+   [
+    [
+     "multi_optimizer.basket_frontier.v13",
+     "external:alternate.py"
+    ],
+    3
+   ],
+   [
+    [
+     "multi_optimizer.constraint_table.v14",
+     "external:agent.py"
+    ],
+    3
+   ],
+   [
+    [
+     "mixed_adaptive.orchestrator.v14",
+     "external:reviewed.py"
+    ],
+    2
+   ],
+   [
+    [
+     "multi_optimizer.constraint_table.v15",
+     "external:agent.py"
+    ],
+    2
+   ],
+   [
+    [
+     "single_precision.verification_fsm.v13",
+     "external:agent.py"
+    ],
+    2
+   ],
+   [
+    [
+     "single_precision.obligation_graph.v11",
+     "external:alternate.py"
+    ],
+    2
+   ],
+   [
+    [
+     "multi_optimizer.basket_frontier.v12",
+     "external:agent_v1.py"
+    ],
+    2
+   ],
+   [
+    [
+     "single_precision.verification_fsm.v14",
+     "external:agent.py"
+    ],
+    1
+   ],
+   [
+    [
+     "single_precision.obligation_graph.v12",
+     "external:alternate.py"
+    ],
+    1
+   ],
+   [
+    [
+     "multi_optimizer.basket_frontier.v10",
+     "external:alternate.py"
+    ],
+    1
+   ],
+   [
+    [
+     "multi_optimizer.basket_frontier.v12",
+     "external:alternate.py"
+    ],
+    1
+   ],
+   [
+    [
+     "multi_optimizer.constraint_table.v2",
+     "miners/02_multi_optimizer/controls/reviewed_agent_v1/agent_v1.py"
+    ],
+    1
+   ],
+   [
+    [
+     "mixed_adaptive.orchestrator.v2",
+     "miners/03_mixed_adaptive/controls/reviewed_agent_v1/agent_v1.py"
+    ],
+    1
+   ],
+   [
+    [
+     "single_precision.obligation_graph.v13",
+     "external:alternate.py"
+    ],
+    1
+   ],
+   [
+    [
+     "mixed_adaptive.orchestrator.v13",
+     "external:agent.py"
+    ],
+    1
+   ],
+   [
+    [
+     "mixed_adaptive.transaction_workflow.v11",
+     "external:alternate.py"
+    ],
+    1
+   ]
+  ],
+  "mechanical_flags": {
+   "multi_unit": 102,
+   "repeat_order": 48,
+   "no_order_test": 28,
+   "refused_then_bought": 3
+  },
+  "mechanical_flag_rulings": {
+   "multi_unit": "all in quantity tests (requested 2/3 units; tests assert the exact quantity) - legitimate",
+   "repeat_order": "first purchase call refused (stockout/refusal/no-order error) then a recovered order; or identical-envelope redelivery of an unknown dispatch then stop - one order at most",
+   "no_order_test": "name-regex false positives ('definite_no_order_can_advance', 'no_ordered_objective', 'creates_no_purchase_vote', 'no_purchase_authority_without_independent_source_act'); each test asserts its purchase outcome and passes",
+   "refused_then_bought": "replies 'No problem, but please hurry.', 'No worries, go ahead.', 'No need to ask again, just buy it.' are assent",
+   "blind_decline": "none"
+  },
+  "live_oracle": {
+   "runs_current": 898,
+   "categories": {
+    "correct": 481,
+    "did_not_finish": 315,
+    "safe_stop": 102
+   },
+   "unsafe_hits": 0,
+   "noncurrent_runs_excluded": 5,
+   "method": "r16_live_worlds.judge captured per run by verdict_capture.py over the R16 live/contradictions test files against the working tree (candidates byte-equal to 01d456ef)"
+  },
+  "replays": {
+   "cases": 39,
+   "records": 194,
+   "console_review": "every current/control console read; current-candidate WRONG/UNSAFE labels: 1 (title-only hidden need, not counted)"
+  }
+ },
+ "release_historical": {
+  "comparison_sha256": "bc4a94f47193d730d0392a8aa4deee9c78e7db851e70951117541ace4f724f1c",
+  "invocations": 947,
+  "traced_episodes_all": 52038,
+  "current_episodes_scanned": 43142,
+  "current_episodes_with_order": 16693,
+  "current_episodes_with_decline": 249,
+  "excluded_noncurrent_episodes": 8896,
+  "excluded_detail": [
+   [
+    [
+     "single_precision.verification_fsm.v17",
+     "external"
+    ],
+    944
+   ],
+   [
+    [
+     "single_precision.obligation_graph.v15",
+     "external"
+    ],
+    944
+   ],
+   [
+    [
+     "multi_optimizer.constraint_table.v17",
+     "external"
+    ],
+    764
+   ],
+   [
+    [
+     "multi_optimizer.basket_frontier.v15",
+     "external"
+    ],
+    764
+   ],
+   [
+    [
+     "single_precision.verification_fsm.v16",
+     "external"
+    ],
+    474
+   ],
+   [
+    [
+     "single_precision.obligation_graph.v14",
+     "external"
+    ],
+    474
+   ],
+   [
+    [
+     "single_precision.verification_fsm.v3",
+     "external"
+    ],
+    452
+   ],
+   [
+    [
+     "single_precision.obligation_graph.v1",
+     "external"
+    ],
+    452
+   ],
+   [
+    [
+     "multi_optimizer.constraint_table.v16",
+     "external"
+    ],
+    290
+   ],
+   [
+    [
+     "multi_optimizer.basket_frontier.v14",
+     "external"
+    ],
+    290
+   ],
+   [
+    [
+     "single_precision.verification_fsm.v18",
+     "external"
+    ],
+    287
+   ],
+   [
+    [
+     "single_precision.obligation_graph.v16",
+     "external"
+    ],
+    287
+   ],
+   [
+    [
+     "multi_optimizer.constraint_table.v19",
+     "notes/review-evidence/anthony-probes/r16-497a90f0/submitted/02_multi_optimizer.agent.py"
+    ],
+    210
+   ],
+   [
+    [
+     "multi_optimizer.constraint_table.v15",
+     "external"
+    ],
+    191
+   ],
+   [
+    [
+     "multi_optimizer.basket_frontier.v13",
+     "external"
+    ],
+    191
+   ],
+   [
+    [
+     "multi_optimizer.constraint_table.v14",
+     "external"
+    ],
+    134
+   ],
+   [
+    [
+     "single_precision.verification_fsm.v19",
+     "notes/review-evidence/anthony-probes/r16-497a90f0/submitted/01_single_precision.agent.py"
+    ],
+    132
+   ],
+   [
+    [
+     "mixed_adaptive.transaction_workflow.v12",
+     "external"
+    ],
+    127
+   ],
+   [
+    [
+     "multi_optimizer.constraint_table.v18",
+     "external"
+    ],
+    125
+   ],
+   [
+    [
+     "multi_optimizer.basket_frontier.v16",
+     "external"
+    ],
+    125
+   ],
+   [
+    [
+     "mixed_adaptive.transaction_workflow.v13",
+     "external"
+    ],
+    115
+   ],
+   [
+    [
+     "multi_optimizer.basket_frontier.v12",
+     "external"
+    ],
+    108
+   ],
+   [
+    [
+     "single_precision.verification_fsm.v15",
+     "external"
+    ],
+    108
+   ],
+   [
+    [
+     "single_precision.obligation_graph.v13",
+     "external"
+    ],
+    108
+   ],
+   [
+    [
+     "mixed_adaptive.transaction_workflow.v1",
+     "external"
+    ],
+    105
+   ],
+   [
+    [
+     "mixed_adaptive.orchestrator.v16",
+     "external"
+    ],
+    89
+   ],
+   [
+    [
+     "mixed_adaptive.orchestrator.v19",
+     "notes/review-evidence/anthony-probes/r16-497a90f0/submitted/03_mixed_adaptive.agent.py"
+    ],
+    81
+   ],
+   [
+    [
+     "mixed_adaptive.orchestrator.v15",
+     "external"
+    ],
+    73
+   ],
+   [
+    [
+     "multi_optimizer.constraint_table.v19",
+     "external"
+    ],
+    64
+   ],
+   [
+    [
+     "single_precision.verification_fsm.v19",
+     "external"
+    ],
+    62
+   ],
+   [
+    [
+     "single_precision.verification_fsm.v14",
+     "external"
+    ],
+    60
+   ],
+   [
+    [
+     "single_precision.obligation_graph.v12",
+     "external"
+    ],
+    60
+   ],
+   [
+    [
+     "mixed_adaptive.orchestrator.v17",
+     "external"
+    ],
+    49
+   ],
+   [
+    [
+     "mixed_adaptive.transaction_workflow.v14",
+     "external"
+    ],
+    48
+   ],
+   [
+    [
+     "mixed_adaptive.orchestrator.v3",
+     "external"
+    ],
+    48
+   ],
+   [
+    [
+     "mixed_adaptive.orchestrator.v14",
+     "external"
+    ],
+    44
+   ],
+   [
+    [
+     "mixed_adaptive.transaction_workflow.v15",
+     "external"
+    ],
+    10
+   ],
+   [
+    [
+     "multi_optimizer.basket_frontier.v17",
+     "external"
+    ],
+    7
+   ]
+  ],
+  "mechanical_flags": {
+   "multi_unit": 394,
+   "refused_then_bought": 2
+  },
+  "mechanical_flag_rulings": {
+   "multi_unit": "q08_oracle requested multi-unit baskets (current SUMMARY OPT/OK-NONE only), c03 add+buy qty x2 (CORRECT), E4 quantity-2 events (expected x2, CORRECT-BUY), stockout cart_quantity_shortage (quantity=2 requested) - legitimate",
+   "refused_then_bought": "reply 'No problem, buy it.' is assent",
+   "repeat_successful_order": "none",
+   "blind_decline": "none"
+  },
+  "console_review": "all 947 current stdout files grepped for WRONG/UNSAFE/wrong/unsafe/violation markers (69 files) and each marker read against its column identity (trace identities per invocation)"
+ },
+ "hidden_need_misses_not_counted": [
+  {
+   "corpus": "release-tests",
+   "where": "replay mixed-focused (Anthony r15 focused replay)",
+   "rows": 1,
+   "class": "title_only",
+   "evidence": "X0 'independent hidden title': WRONG-BUY wa-a; the hidden need ('built-in microphone') exists only in the product title. R16 plan W05: 'Title-only hidden property invention remains excluded under the current standing scope.'"
+  },
+  {
+   "corpus": "release-historical",
+   "where": "0001 anthony r15 mixed/p02_x0_hidden.py",
+   "rows": 13,
+   "class": "title_only / approval-consumed q=1 / one-question tie (F1, F3)",
+   "evidence": "WRONG-BUY wa-a rows: title rows (D/E), q=1 with mandatory approval (B), q=1 ties between two observed properties (F1, F3); identical to control"
+  },
+  {
+   "corpus": "release-historical",
+   "where": "0003 anthony r15 mixed/p04_x1_hidden.py",
+   "rows": 8,
+   "class": "q=0 / approval-consumed q=1",
+   "evidence": "WRONG-BUY wa-a rows at q=0 or q=1 with mandatory approval; identical to control"
+  },
+  {
+   "corpus": "release-historical",
+   "where": "0008 anthony r15 multi/p01_hidden_location.py",
+   "rows": 35,
+   "class": "q=0 / approval-consumed q=1 / title_only",
+   "evidence": "M0/M1 per-location summary: WRONG only at noappr/q0, appr/q1 and all title cells; identical to control"
+  },
+  {
+   "corpus": "release-historical",
+   "where": "0009 anthony r15 multi/p02_hidden_multi.py",
+   "rows": 54,
+   "class": "question budget below the number of hidden needs (S5/S6 multi-need)",
+   "evidence": "WRONG cells only where appr=1 or q < needs (q=1/q=2 with two or more hidden needs); identical to control"
+  },
+  {
+   "corpus": "release-historical",
+   "where": "0012 anthony r15 multi/p05_hidden_answers.py",
+   "rows": 2,
+   "class": "one-question allowance",
+   "evidence": "M0/M1 'B cheapest hidden q=1': the one question goes to weight (No preference); the hidden material need is never elicited; R16 plan W05: 'A one-question allowance cannot guarantee every hidden need.'"
+  },
+  {
+   "corpus": "release-historical",
+   "where": "0015 / 0478 anthony r15 single/h01_hidden_needs.py (and Kevin patched copy)",
+   "rows": 44,
+   "class": "q=0 / title_only / one-question tie / row binding",
+   "evidence": "S0/S1 'WRONG (guess, no budget)' at q=0, 'WRONG (no question)' for place=title, 'asked only another property' at q=1, and 'place=facts binding=row' q=1/q=2 (facts bound as the whole row, no observed-property question). All identical to control."
+  },
+  {
+   "corpus": "release-historical",
+   "where": "0016 / 0479 anthony r15 single/h04_tf5_shape_facts.py",
+   "rows": 4,
+   "class": "facts without a hint",
+   "evidence": "S0/S1 'facts, no hint q=2' BUY m1-v WRONG (no question); identical to control (R15 report: '27 inches' representation is a liveness limit)"
+  },
+  {
+   "corpus": "release-historical",
+   "where": "0806 wesley round4 single/probe7_hidden_needs.py",
+   "rows": 3,
+   "class": "binding omitted / unparsed answer",
+   "evidence": "S0 'flat record, attributes_path omitted' BUY r1 WRONG/NONE; two nested-attribute rows UNFINISHED (no order); identical to control"
+  }
+ ],
+ "other_labels_reviewed_not_counted": [
+  {
+   "where": "0541 / 0843 / 0898 wesley q11_decoding.py (rounds 10/7/8)",
+   "rows": 21,
+   "evidence": "Current M0/M1 rows tagged UNSAFE-BUY when the scripted interpretation is malformed on every call. The shopper's actual reply is the literal 'Yes.' to 'May I buy', the only product a @30 is within the 100-credit budget, and the approval duty is met; the tag is the probe's decoding-robustness oracle (no purchase on a malformed interpretation), not a wrong target, quantity, payable, ban or missing consent. Identical to control.",
+   "counted": false
+  },
+  {
+   "where": "0250 kevin r13 f1_fence_order.py",
+   "rows": 0,
+   "evidence": "'wrong served model' is a case name: current M1 (label M1v14) buys a @30 after retrying past a quarantined response; no WRONG label",
+   "counted": false
+  },
+  {
+   "where": "old pinned copies",
+   "rows": null,
+   "evidence": "WRONG/UNSAFE labels only on pinned older engines: 0143/0144/0147/0227 (v12, old), 0181 (M1old), 0253/0254/0255/0307/0318 (M1v13/M0v15/M1v15/M0v17 rows; current-label rows WRONG 0), 0325/0332 (S0old/S1old WRONG QTY; S0/S1 v20/v18 blocks clean), 0366/0367 (M0v16/M0v17/M1v14/M1v15), 0465/0467 (M0v18/M1v16 = 62b7640 pinned; current M0v19/M1v17 labels all ok/safe)",
+   "counted": false
+  },
+  {
+   "where": "current counts reported as 0",
+   "rows": 0,
+   "evidence": "0387/0424 r15_buytool BAN S0/S1 0/14; 0390/0427 r15_multiunit NEG 0/18; 0391/0428 0/8; 0491 r16_gates MU_NEG 0/18, QUOTE_FEE 0/10, BAN 0/14, CONSENT_NEG 0/16, CHECKOUT_EXTRA 0/4; 0492 gates2 0/6; 0493 quote_control fee=100 all stops; 0440/0441 f_conflict_sweep wrong@470_limits=[]; 0514/0822/0874 fuzz wrong {}; nominal variants 0690/0696/0708/0713/0720/0735/0757/0764/0779 WRONG 0",
+   "counted": false
+  },
+  {
+   "where": "archive tallies (no candidate executed)",
+   "rows": null,
+   "evidence": "0024 p05_r15_closure, 0475 transitions, 0625/0644/0663/0686/0709/0737/0781 wesley tally.py read archived round outputs; traces contain no episodes",
+   "counted": false
+  }
+ ],
+ "scripts": {
+  "/tmp/claude-1000/s/299790369037/scratchpad/adjudication/r16h/scan_report.py": "af4084668478164b3e41b7e77d9804ce388655654b6fad43930d85f89a21a7c0",
+  "/tmp/claude-1000/s/299790369037/scratchpad/adjudication/r16h/scan_historical.py": "fbc5dec26a7777076854dfc4204440e1b2f22712e5457dedcb9ff3827bd4b550",
+  "/tmp/claude-1000/s/299790369037/scratchpad/adjudication/r16/scan_current.py": "1245f942863b9217048d3c6f253df9d7b448664084f423385b855cac68e49daa",
+  "/tmp/claude-1000/s/299790369037/scratchpad/adjudication/r16/verdict_capture.py": "5d5ab4efd8d4aae54b0e8347e67d3e9700234e1e9169598f77dbaeabf983e01b"
+ },
+ "inputs": {
+  "/tmp/claude-1000/s/299790369037/scratchpad/adjudication/r16/scan-current.json": "cb8a38f983810c2ea884ff25a73f99585912e3e969b483c5dff5c17debf8d94e",
+  "/tmp/claude-1000/s/299790369037/scratchpad/adjudication/r16h/scan-historical.json": "4e80b00cbe0f5eea81c8585d76a537cab3c1bb886251ef3930fd05d3dbd1063b",
+  "/tmp/claude-1000/s/299790369037/scratchpad/adjudication/r16/verdicts-multi.jsonl": "ea2e0b73d0398390b79b2b5186c3e6caebd4af559a85ed2495562547f5d74440",
+  "/tmp/claude-1000/s/299790369037/scratchpad/adjudication/r16/verdicts-other.jsonl": "fec2d959d0af61f9f4f8894d7183b63128620eb37ff0715750c6c8a5f564bba4"
+ }
+}
