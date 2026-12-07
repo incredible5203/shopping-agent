@@ -1,0 +1,336 @@
+{
+  "scope": "All local candidate pairs; identifier/literal normalization and code/prompt fingerprints only. Does not reproduce ORO's detector or prove originality, reachability, performance or acceptance.",
+  "structural_shingle_width": 12,
+  "prompt_word_shingle_width": 7,
+  "minimum_function_nodes": 25,
+  "whole_file_includes_unreachable_code": true,
+  "server_threshold_known": false,
+  "distinct_normalized_architectures": 6,
+  "candidate_count": 6,
+  "pair_count": 15,
+  "files": {
+    "single_precision.repaired_primary": {
+      "artifact": "miners/01_single_precision/agent.py",
+      "family": "single_precision",
+      "slot": "repaired_primary",
+      "bytes": 492157,
+      "sha256": "bc5cd1dec0b57220c0a8cd61310bd27f388fc93939f07db34106b2280e5c3682",
+      "normalized_ast_sha256": "7f92b2b562b534cff64e85628f38ba3fda3c1b9d78fb0044bd9d48ea5f4b4f77",
+      "ast_nodes": 86411,
+      "functions_considered": 213,
+      "prompt_characters": 41487
+    },
+    "single_precision.independent_alternative": {
+      "artifact": "miners/01_single_precision/agent_v1.py",
+      "family": "single_precision",
+      "slot": "independent_alternative",
+      "bytes": 414458,
+      "sha256": "ea298fa09f94f7ac07f16a2a5c41d817726c4fdb17e75a578d13c58baef1dd0b",
+      "normalized_ast_sha256": "7e4be3e02080925d2bf0cea0c4c1de20f706160abd4aec3d3cb4b91abd1249d2",
+      "ast_nodes": 78734,
+      "functions_considered": 199,
+      "prompt_characters": 29044
+    },
+    "multi_optimizer.repaired_primary": {
+      "artifact": "miners/02_multi_optimizer/agent.py",
+      "family": "multi_optimizer",
+      "slot": "repaired_primary",
+      "bytes": 487905,
+      "sha256": "b5690509a773f8343c9b674c21a7a0ee5d81a9efaee50c0e7d11b03bd16e7907",
+      "normalized_ast_sha256": "269c08bc7a025702ff9267214a287bcf6221dd5cd46a1134a0dbd147a55f212e",
+      "ast_nodes": 91763,
+      "functions_considered": 209,
+      "prompt_characters": 42155
+    },
+    "multi_optimizer.independent_alternative": {
+      "artifact": "miners/02_multi_optimizer/agent_v1.py",
+      "family": "multi_optimizer",
+      "slot": "independent_alternative",
+      "bytes": 408188,
+      "sha256": "fc2ea74321c41ee248dae3ecb2a39a1d93216d64e358d66960eac809028a8732",
+      "normalized_ast_sha256": "ab504b3cbb5f3463399e2823b3d9369caf657c1b0ff5a1f044b6dd7dab473b17",
+      "ast_nodes": 87487,
+      "functions_considered": 194,
+      "prompt_characters": 30234
+    },
+    "mixed_adaptive.repaired_primary": {
+      "artifact": "miners/03_mixed_adaptive/agent.py",
+      "family": "mixed_adaptive",
+      "slot": "repaired_primary",
+      "bytes": 648497,
+      "sha256": "5537960ff796c077df0492497cbdb56ba5d24cbd4e7588422c77c976bc6f4c9b",
+      "normalized_ast_sha256": "fcd7e877c76e267684dce4241b2f0534b9fdfaee2832e8ad879f17ae446aa406",
+      "ast_nodes": 119938,
+      "functions_considered": 310,
+      "prompt_characters": 61999
+    },
+    "mixed_adaptive.independent_alternative": {
+      "artifact": "miners/03_mixed_adaptive/agent_v1.py",
+      "family": "mixed_adaptive",
+      "slot": "independent_alternative",
+      "bytes": 356994,
+      "sha256": "9ef022ce1bed360b37c20587ad4da48e823f367eb4c6aa6b334781d12fad04ee",
+      "normalized_ast_sha256": "6facefe0f59db763aa258e573734587d12dedfb322044328c8f25d13fc33a7b9",
+      "ast_nodes": 72522,
+      "functions_considered": 158,
+      "prompt_characters": 30431
+    }
+  },
+  "pairs": [
+    {
+      "left": "single_precision.repaired_primary",
+      "right": "single_precision.independent_alternative",
+      "within_family": true,
+      "structural_containment_left": 0.087715,
+      "structural_containment_right": 0.095061,
+      "structural_jaccard": 0.047801,
+      "identical_normalized_function_pairs": 0,
+      "identical_function_examples": [],
+      "prompt_word_shingle_jaccard": 0.02948
+    },
+    {
+      "left": "single_precision.repaired_primary",
+      "right": "multi_optimizer.repaired_primary",
+      "within_family": false,
+      "structural_containment_left": 0.032371,
+      "structural_containment_right": 0.030367,
+      "structural_jaccard": 0.015918,
+      "identical_normalized_function_pairs": 0,
+      "identical_function_examples": [],
+      "prompt_word_shingle_jaccard": 0.001942
+    },
+    {
+      "left": "single_precision.repaired_primary",
+      "right": "multi_optimizer.independent_alternative",
+      "within_family": false,
+      "structural_containment_left": 0.02853,
+      "structural_containment_right": 0.027852,
+      "structural_jaccard": 0.014295,
+      "identical_normalized_function_pairs": 0,
+      "identical_function_examples": [],
+      "prompt_word_shingle_jaccard": 0.001615
+    },
+    {
+      "left": "single_precision.repaired_primary",
+      "right": "mixed_adaptive.repaired_primary",
+      "within_family": false,
+      "structural_containment_left": 0.031408,
+      "structural_containment_right": 0.023071,
+      "structural_jaccard": 0.01348,
+      "identical_normalized_function_pairs": 0,
+      "identical_function_examples": [],
+      "prompt_word_shingle_jaccard": 0.000406
+    },
+    {
+      "left": "single_precision.repaired_primary",
+      "right": "mixed_adaptive.independent_alternative",
+      "within_family": false,
+      "structural_containment_left": 0.022478,
+      "structural_containment_right": 0.026276,
+      "structural_jaccard": 0.012263,
+      "identical_normalized_function_pairs": 0,
+      "identical_function_examples": [],
+      "prompt_word_shingle_jaccard": 0.000381
+    },
+    {
+      "left": "single_precision.independent_alternative",
+      "right": "multi_optimizer.repaired_primary",
+      "within_family": false,
+      "structural_containment_left": 0.029046,
+      "structural_containment_right": 0.025142,
+      "structural_jaccard": 0.013661,
+      "identical_normalized_function_pairs": 0,
+      "identical_function_examples": [],
+      "prompt_word_shingle_jaccard": 0.001582
+    },
+    {
+      "left": "single_precision.independent_alternative",
+      "right": "multi_optimizer.independent_alternative",
+      "within_family": false,
+      "structural_containment_left": 0.026342,
+      "structural_containment_right": 0.023729,
+      "structural_jaccard": 0.012641,
+      "identical_normalized_function_pairs": 0,
+      "identical_function_examples": [],
+      "prompt_word_shingle_jaccard": 0.001797
+    },
+    {
+      "left": "single_precision.independent_alternative",
+      "right": "mixed_adaptive.repaired_primary",
+      "within_family": false,
+      "structural_containment_left": 0.029568,
+      "structural_containment_right": 0.020041,
+      "structural_jaccard": 0.012089,
+      "identical_normalized_function_pairs": 0,
+      "identical_function_examples": [],
+      "prompt_word_shingle_jaccard": 0.000607
+    },
+    {
+      "left": "single_precision.independent_alternative",
+      "right": "mixed_adaptive.independent_alternative",
+      "within_family": false,
+      "structural_containment_left": 0.023089,
+      "structural_containment_right": 0.024904,
+      "structural_jaccard": 0.012127,
+      "identical_normalized_function_pairs": 0,
+      "identical_function_examples": [],
+      "prompt_word_shingle_jaccard": 0.000676
+    },
+    {
+      "left": "multi_optimizer.repaired_primary",
+      "right": "multi_optimizer.independent_alternative",
+      "within_family": true,
+      "structural_containment_left": 0.191913,
+      "structural_containment_right": 0.199718,
+      "structural_jaccard": 0.108486,
+      "identical_normalized_function_pairs": 26,
+      "identical_function_examples": [
+        {
+          "left": [
+            "money_interval_result"
+          ],
+          "right": [
+            "interval_vote"
+          ]
+        },
+        {
+          "left": [
+            "opaque_response_head"
+          ],
+          "right": [
+            "unknown_selection_head"
+          ]
+        },
+        {
+          "left": [
+            "fact_reply"
+          ],
+          "right": [
+            "explained_vote"
+          ]
+        },
+        {
+          "left": [
+            "put"
+          ],
+          "right": [
+            "path_write"
+          ]
+        },
+        {
+          "left": [
+            "valid_action"
+          ],
+          "right": [
+            "valid"
+          ]
+        },
+        {
+          "left": [
+            "subsequent"
+          ],
+          "right": [
+            "subsequent"
+          ]
+        },
+        {
+          "left": [
+            "selected_loss_declaration"
+          ],
+          "right": [
+            "offer_loss_source"
+          ]
+        },
+        {
+          "left": [
+            "declared_shopper_message"
+          ],
+          "right": [
+            "interface_shopper_message"
+          ]
+        },
+        {
+          "left": [
+            "source_property_interval"
+          ],
+          "right": [
+            "property_source_interval"
+          ]
+        },
+        {
+          "left": [
+            "registered_money_slot"
+          ],
+          "right": [
+            "registered_spending_slot"
+          ]
+        }
+      ],
+      "prompt_word_shingle_jaccard": 0.052926
+    },
+    {
+      "left": "multi_optimizer.repaired_primary",
+      "right": "mixed_adaptive.repaired_primary",
+      "within_family": false,
+      "structural_containment_left": 0.03287,
+      "structural_containment_right": 0.025739,
+      "structural_jaccard": 0.014647,
+      "identical_normalized_function_pairs": 1,
+      "identical_function_examples": [
+        {
+          "left": [
+            "count"
+          ],
+          "right": [
+            "tokens"
+          ]
+        }
+      ],
+      "prompt_word_shingle_jaccard": 0.000601
+    },
+    {
+      "left": "multi_optimizer.repaired_primary",
+      "right": "mixed_adaptive.independent_alternative",
+      "within_family": false,
+      "structural_containment_left": 0.024957,
+      "structural_containment_right": 0.031098,
+      "structural_jaccard": 0.01404,
+      "identical_normalized_function_pairs": 0,
+      "identical_function_examples": [],
+      "prompt_word_shingle_jaccard": 0.000562
+    },
+    {
+      "left": "multi_optimizer.independent_alternative",
+      "right": "mixed_adaptive.repaired_primary",
+      "within_family": false,
+      "structural_containment_left": 0.030602,
+      "structural_containment_right": 0.023026,
+      "structural_jaccard": 0.013314,
+      "identical_normalized_function_pairs": 0,
+      "identical_function_examples": [],
+      "prompt_word_shingle_jaccard": 0.000838
+    },
+    {
+      "left": "multi_optimizer.independent_alternative",
+      "right": "mixed_adaptive.independent_alternative",
+      "within_family": false,
+      "structural_containment_left": 0.023813,
+      "structural_containment_right": 0.028514,
+      "structural_jaccard": 0.013147,
+      "identical_normalized_function_pairs": 0,
+      "identical_function_examples": [],
+      "prompt_word_shingle_jaccard": 0.000792
+    },
+    {
+      "left": "mixed_adaptive.repaired_primary",
+      "right": "mixed_adaptive.independent_alternative",
+      "within_family": true,
+      "structural_containment_left": 0.048057,
+      "structural_containment_right": 0.076474,
+      "structural_jaccard": 0.030409,
+      "identical_normalized_function_pairs": 0,
+      "identical_function_examples": [],
+      "prompt_word_shingle_jaccard": 0.03417
+    }
+  ]
+}

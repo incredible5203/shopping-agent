@@ -1,0 +1,23 @@
+fatal: path 'implementations/single_precision/agent.py' exists on disk, but not in 'b393eeb43ce8d0e3d1a2c3a1d4d3b1b7f3a6e2f1'
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/run_paired.py", line 255, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/run_paired.py", line 135, in main
+    manifest = materialize.materialize(work, control_commit=args.control_commit, control_artifact_commit=artifact_commit,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/materialize.py", line 224, in materialize
+    current_sources = sources_at(current_full)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/materialize.py", line 197, in sources_at
+    return {path: git("show", commit + ":" + path) for path in SIX}
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/materialize.py", line 89, in git
+    return subprocess.check_output(["git", "-c", "safe.directory=" + str(cwd), "-C", str(cwd), *args])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', '-c', 'safe.directory=/work/_tensor/oro/private/oro', '-C', '/work/_tensor/oro/private/oro', 'show', 'b393eeb43ce8d0e3d1a2c3a1d4d3b1b7f3a6e2f1:implementations/single_precision/agent.py']' returned non-zero exit status 128.

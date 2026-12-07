@@ -1,0 +1,91 @@
+{
+ "elapsed_seconds": 2313.5,
+ "integrity": {
+  "sources_stable": true,
+  "tests_stable": true
+ },
+ "jobs": 104,
+ "output": "/work/_tensor/oro/private/oro/notes/six-candidate-r17-remediation/paired/release-tests-2",
+ "summary": {
+  "adjudication_required": 1215,
+  "concurrent_nodes_sorted": 121,
+  "episodes": {
+   "dialogue_change": 32,
+   "episode_set_change": 81,
+   "gain": 592,
+   "identical": 21955,
+   "lost_completion": 109,
+   "new_order_unverified": 36,
+   "other_change": 104,
+   "resource_only_change": 121,
+   "safety_gain": 250,
+   "target_quantity_payable_change": 1177
+  },
+  "episodes_total": {
+   "control": 24455,
+   "current": 24378
+  },
+  "labels": [
+   "control",
+   "current"
+  ],
+  "late_calls_excluded": {
+   "control": 0,
+   "current": 0
+  },
+  "nodes": {
+   "changed": 2001,
+   "identical": 21358,
+   "test_outcome_only": 201
+  },
+  "nodes_without_episodes": {
+   "control": 1853,
+   "current": 1853
+  },
+  "pytest_nodes": {
+   "control": 23357,
+   "current": 23357
+  },
+  "record_errors": [
+   {
+    "file": "shard-3.jsonl",
+    "replay_error": {
+     "message": "",
+     "traceback_tail": [
+      "    record = run_cases(args.repo.resolve())",
+      "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/tmp/claude-1000/s/299790369037/scratchpad/paired-release-tests-2-1796656605/current/workspace/private/oro/paired_replays/r17_single_assessment_replay.py\", line 79, in run_cases",
+      "    assert row[\"world_steps\"] == (4 if world_steps == 4 else 6)",
+      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "AssertionError"
+     ],
+     "type": "AssertionError"
+    }
+   }
+  ],
+  "records": {
+   "control": 23560,
+   "current": 23560
+  },
+  "replay_cases": {
+   "control": 203,
+   "current": 203
+  },
+  "replay_console_changed": 24,
+  "test_outcomes": {
+   "control": {
+    "error": 0,
+    "failed": 1241,
+    "passed": 22116,
+    "skipped": 0
+   },
+   "current": {
+    "error": 0,
+    "failed": 0,
+    "passed": 23357,
+    "skipped": 0
+   }
+  }
+ },
+ "timeouts": 0
+}

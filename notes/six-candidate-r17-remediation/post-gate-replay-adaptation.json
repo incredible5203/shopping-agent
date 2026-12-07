@@ -1,0 +1,20 @@
+{
+  "path": "notes/six-candidate-r17-remediation/paired/replays/r17_single_assessment_replay.py",
+  "before_sha256": "ffb6dcae62c17a2c6abfc2fd7e77c0a8e71d598c2167169534fdbe57ede0f2b2",
+  "after_sha256": "ddcb84e8323cb0e86f09537fcdb5251dee47b7f5cdec2c176ae95a6138813cb4",
+  "reason": "The R17 SINGLE assessment replay raised on its own defect-reproduction assertion (world_steps == 6 under a 4-step source cap) once the R17 source step limit was enforced, so the current side never reached the S17-9 budget-ownership cases (paired-final-2 record error). The adaptation records each outcome assertion as {expected, observed, met} on its row and prints unmet ones, keeping fixture preconditions as asserts. Control output is identical to release-tests-2 apart from the process id.",
+  "executed_only_by": "paired release-tests gate (replays/cases.py r17-assessment-single via launch.py); rerun as paired-final-3 on the adapted bytes",
+  "not_executed_by": [
+    "source",
+    "artifact-suite",
+    "delivery",
+    "structure",
+    "history",
+    "build",
+    "matrix",
+    "matrix-control",
+    "historical",
+    "archive"
+  ],
+  "origin_record": "notes/six-candidate-r17-remediation/paired/replay-origins-r17.json"
+}

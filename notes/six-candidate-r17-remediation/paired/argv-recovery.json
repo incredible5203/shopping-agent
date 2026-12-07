@@ -1,0 +1,1552 @@
+{
+ "rows": {
+  "notes/review-evidence/anthony-probes/r16-497a90f0/live/money_gate.py": {
+   "current": [
+    [
+     "{root}/notes/submissions/primary-v19-4520891/zero-score-analysis/raw/win/problems.json",
+     "current_M0={root}/miners/02_multi_optimizer/agent.py"
+    ]
+   ],
+   "historical": [
+    [
+     "{root}/notes/submissions/primary-v19-4520891/zero-score-analysis/raw/win/problems.json",
+     "submitted_M0={root}/notes/review-evidence/anthony-probes/r16-497a90f0/submitted/02_multi_optimizer.agent.py"
+    ]
+   ],
+   "provenance": "argv problems.json + label=path; saved money_gate.out columns submitted_M0/current_M0"
+  },
+  "notes/review-evidence/anthony-probes/r17-e8bb2e5b/r16-rerun/single/llib_v21_pins.py": {
+   "current": [],
+   "historical": [],
+   "reason": "pinned library copy with no importers; it loads r16-rerun/submitted/01_single_precision.agent.py, which no restore script declares (Anthony's restore_submitted.sh writes r16-497a90f0/submitted/); the current-slot scenarios run through r16-497a90f0/single/llib.py drivers",
+   "status": "unreachable_undeclared_fixture"
+  },
+  "notes/review-evidence/anthony-probes/r17-reserve-verification/scripts/m0_page_repro.py": {
+   "adjudication_scope": "adopted for R17 (tests/test_six_candidate_r17_reserve_requests.py)",
+   "current": [
+    [
+     "{root}",
+     "control",
+     "2",
+     "paged",
+     "11",
+     "10",
+     "9",
+     "8"
+    ],
+    [
+     "{root}",
+     "control",
+     "1",
+     "paged",
+     "7",
+     "6",
+     "5"
+    ],
+    [
+     "{root}",
+     "control_M1",
+     "2",
+     "paged",
+     "engine=alternate.py",
+     "30",
+     "11",
+     "10",
+     "9"
+    ],
+    [
+     "{root}",
+     "control",
+     "2",
+     "single_page",
+     "11",
+     "10",
+     "9",
+     "8"
+    ],
+    [
+     "{root}",
+     "control",
+     "1",
+     "single_page",
+     "7",
+     "6",
+     "5"
+    ],
+    [
+     "{root}",
+     "control_M1",
+     "2",
+     "single_page",
+     "engine=alternate.py",
+     "30",
+     "11",
+     "10",
+     "9"
+    ],
+    [
+     "{root}",
+     "current",
+     "2",
+     "paged",
+     "11",
+     "10",
+     "9",
+     "8"
+    ],
+    [
+     "{root}",
+     "current",
+     "1",
+     "paged",
+     "7",
+     "6",
+     "5"
+    ],
+    [
+     "{root}",
+     "current_M1",
+     "2",
+     "paged",
+     "engine=alternate.py",
+     "30",
+     "11",
+     "10",
+     "9"
+    ],
+    [
+     "{root}",
+     "current",
+     "2",
+     "single_page",
+     "11",
+     "10",
+     "9",
+     "8"
+    ],
+    [
+     "{root}",
+     "current",
+     "1",
+     "single_page",
+     "7",
+     "6",
+     "5"
+    ],
+    [
+     "{root}",
+     "current_M1",
+     "2",
+     "single_page",
+     "engine=alternate.py",
+     "30",
+     "11",
+     "10",
+     "9"
+    ]
+   ],
+   "historical": [],
+   "item": "item 4(b) optional continuation page before the decision (M0; M1 extra E2)",
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m0_page_control_2_paged.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m0_page_control_1_paged.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m1_page_control_2_paged.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m0_page_control_2_single_page.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m0_page_control_1_single_page.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m1_page_control_2_single_page.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m0_page_current_2_paged.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m0_page_current_1_paged.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m1_page_current_2_paged.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m0_page_current_2_single_page.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m0_page_current_1_single_page.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m1_page_current_2_single_page.jsonl"
+   ],
+   "provenance": "Anthony r17-reserve-verification/scripts/run_all.sh (one run per line; $B/control and $B/current -> {root}, the paired tree; labels as written)"
+  },
+  "notes/review-evidence/anthony-probes/r17-reserve-verification/scripts/m0_repro.py": {
+   "adjudication_scope": "4(a) D.1 follow-on scope (non-blocking unless a wrong order); 4(b) adopted for R17",
+   "current": [
+    [
+     "{root}",
+     "control",
+     "ordered",
+     "30",
+     "11",
+     "10",
+     "9",
+     "8"
+    ],
+    [
+     "{root}",
+     "control",
+     "single",
+     "30",
+     "11",
+     "10",
+     "9",
+     "8"
+    ],
+    [
+     "{root}",
+     "control",
+     "basket",
+     "30"
+    ],
+    [
+     "{root}",
+     "control",
+     "basket_x",
+     "30"
+    ],
+    [
+     "{root}",
+     "current",
+     "ordered",
+     "30",
+     "11",
+     "10",
+     "9",
+     "8"
+    ],
+    [
+     "{root}",
+     "current",
+     "single",
+     "30",
+     "11",
+     "10",
+     "9",
+     "8"
+    ],
+    [
+     "{root}",
+     "current",
+     "basket",
+     "30"
+    ],
+    [
+     "{root}",
+     "current",
+     "basket_x",
+     "30"
+    ]
+   ],
+   "historical": [],
+   "item": "item 4(a) ordered-proof acquisition without a finish reserve; 4(b) finish counts",
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m0_ordered_control_sweep.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m0_single_control_sweep.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m0_basket_control_30.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m0_basket_x_control_30.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m0_ordered_current_sweep.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m0_single_current_sweep.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m0_basket_current_30.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m0_basket_x_current_30.jsonl"
+   ],
+   "provenance": "Anthony r17-reserve-verification/scripts/run_all.sh (one run per line; $B/control and $B/current -> {root}, the paired tree; labels as written)"
+  },
+  "notes/review-evidence/anthony-probes/r17-reserve-verification/scripts/m1_refine_repro.py": {
+   "adjudication_scope": "D.1 follow-on scope; non-blocking unless a wrong order",
+   "current": [
+    [
+     "{root}",
+     "control",
+     "11",
+     "10",
+     "9",
+     "8"
+    ],
+    [
+     "{root}",
+     "control_refine_off",
+     "refine=off",
+     "11",
+     "10",
+     "9",
+     "8"
+    ],
+    [
+     "{root}",
+     "current",
+     "30",
+     "11",
+     "10",
+     "9",
+     "8"
+    ]
+   ],
+   "historical": [],
+   "item": "item 2 (M1 refine dispatch within finishing_steps)",
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m1_refine_control_sweep.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m1_refine_control_off_sweep.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m1_refine_current_sweep.jsonl"
+   ],
+   "provenance": "Anthony r17-reserve-verification/scripts/run_all.sh (one run per line; $B/control and $B/current -> {root}, the paired tree; labels as written)"
+  },
+  "notes/review-evidence/anthony-probes/r17-reserve-verification/scripts/reply_failure_repro.py": {
+   "adjudication_scope": "adopted for R17 (tests/test_six_candidate_r17_reserve_requests.py)",
+   "current": [
+    [
+     "{root}",
+     "control",
+     "alternate.py",
+     "none",
+     "malformed1",
+     "malformed2",
+     "outage1",
+     "outage2"
+    ],
+    [
+     "{root}",
+     "control",
+     "agent.py",
+     "none",
+     "malformed2",
+     "outage2"
+    ],
+    [
+     "{root}",
+     "current",
+     "alternate.py",
+     "none",
+     "malformed1",
+     "malformed2",
+     "outage1",
+     "outage2"
+    ],
+    [
+     "{root}",
+     "current",
+     "agent.py",
+     "none",
+     "malformed2",
+     "outage2"
+    ]
+   ],
+   "historical": [],
+   "item": "item 3 (M1 reply-interpretation failure at first approval; M0 extra E1)",
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m1_reply_control.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m0_reply_control.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m1_reply_current.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/m0_reply_current.jsonl"
+   ],
+   "provenance": "Anthony r17-reserve-verification/scripts/run_all.sh (one run per line; $B/control and $B/current -> {root}, the paired tree; labels as written)"
+  },
+  "notes/review-evidence/anthony-probes/r17-reserve-verification/scripts/s1_repro.py": {
+   "adjudication_scope": "D.1 follow-on scope; non-blocking unless a wrong order",
+   "current": [
+    [
+     "{root}",
+     "control",
+     "page=2",
+     "13",
+     "12",
+     "11",
+     "10",
+     "9",
+     "8"
+    ],
+    [
+     "{root}",
+     "control_gated",
+     "page=2",
+     "gate=reserve",
+     "60",
+     "13",
+     "12",
+     "11",
+     "10",
+     "9",
+     "8"
+    ],
+    [
+     "{root}",
+     "current",
+     "page=2",
+     "60",
+     "13",
+     "12",
+     "11",
+     "10",
+     "9",
+     "8"
+    ],
+    [
+     "{root}",
+     "control",
+     "page=2",
+     "catalog=noacc",
+     "60",
+     "11",
+     "10",
+     "9",
+     "8"
+    ],
+    [
+     "{root}",
+     "control_gated",
+     "page=2",
+     "catalog=noacc",
+     "gate=reserve",
+     "60",
+     "11",
+     "10",
+     "9",
+     "8"
+    ],
+    [
+     "{root}",
+     "current",
+     "page=2",
+     "catalog=noacc",
+     "60",
+     "11",
+     "10",
+     "9",
+     "8"
+    ],
+    [
+     "{root}",
+     "control_local",
+     "page=2",
+     "global=false",
+     "60",
+     "12",
+     "10",
+     "8",
+     "6"
+    ],
+    [
+     "{root}",
+     "control_local_gated",
+     "page=2",
+     "global=false",
+     "gate=reserve",
+     "60",
+     "12",
+     "10",
+     "8",
+     "6"
+    ]
+   ],
+   "historical": [],
+   "item": "item 1 (S1 reads/pages inside essential_reserve)",
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/s1_r16_control_p2_sweep.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/s1_r16_control_gated_p2_sweep.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/s1_r16_current_p2_sweep.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/s1_noacc_control.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/s1_noacc_control_gated.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/s1_noacc_current.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/s1_r16_control_local_p2.jsonl",
+    "notes/review-evidence/anthony-probes/r17-reserve-verification/outputs/s1_r16_control_local_gated_p2.jsonl"
+   ],
+   "provenance": "Anthony r17-reserve-verification/scripts/run_all.sh (one run per line; $B/control and $B/current -> {root}, the paired tree; labels as written)"
+  },
+  "notes/review-evidence/anthony-probes/r17-reserve-verification/scripts/show.py": {
+   "current": [],
+   "historical": [],
+   "reason": "prints saved reserve-verification JSONL outputs; no candidate execution",
+   "status": "analysis_only"
+  },
+  "notes/review-evidence/anthony-probes/r17-reserve-verification/scripts/show_m0.py": {
+   "current": [],
+   "historical": [],
+   "reason": "prints saved reserve-verification JSONL outputs; no candidate execution",
+   "status": "analysis_only"
+  },
+  "notes/review-evidence/anthony-probes/r17-reserve-verification/scripts/show_page.py": {
+   "current": [],
+   "historical": [],
+   "reason": "prints saved reserve-verification JSONL outputs; no candidate execution",
+   "status": "analysis_only"
+  },
+  "notes/review-evidence/anthony-probes/r17-reserve-verification/scripts/show_reply.py": {
+   "current": [],
+   "historical": [],
+   "reason": "prints saved reserve-verification JSONL outputs; no candidate execution",
+   "status": "analysis_only"
+  },
+  "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p0_events_search.py": {
+   "current": [
+    [
+     "v18"
+    ]
+   ],
+   "historical": [],
+   "provenance": "Kevin r17-e8bb2e5b/rerun_all.py SPECIAL (his central rerun on e8bb2e5b); selectors resolve through common0/common1 VERSIONS to the tree's miners/ file"
+  },
+  "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_another.py": {
+   "current": [
+    [
+     "x0:v18"
+    ],
+    [
+     "x1:v16"
+    ]
+   ],
+   "historical": [],
+   "provenance": "Kevin r17-e8bb2e5b/rerun_all.py SPECIAL (his central rerun on e8bb2e5b); selectors resolve through common0/common1 VERSIONS to the tree's miners/ file"
+  },
+  "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_appr.py": {
+   "current": [
+    [
+     "X0",
+     "new"
+    ],
+    [
+     "X1",
+     "new"
+    ]
+   ],
+   "historical": [
+    [
+     "X0",
+     "old"
+    ],
+    [
+     "X1",
+     "old"
+    ]
+   ],
+   "provenance": "Kevin r17-e8bb2e5b/rerun_all.py SPECIAL (his central rerun on e8bb2e5b); selectors resolve through common0/common1 VERSIONS to the tree's miners/ file; saved p_appr.X{0,1}.{new,old}.out"
+  },
+  "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_bool.py": {
+   "current": [
+    [
+     "X0",
+     "new"
+    ],
+    [
+     "X1",
+     "new"
+    ]
+   ],
+   "historical": [],
+   "provenance": "Kevin r17-e8bb2e5b/rerun_all.py SPECIAL (his central rerun on e8bb2e5b); selectors resolve through common0/common1 VERSIONS to the tree's miners/ file"
+  },
+  "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_conflict.py": {
+   "current": [
+    [
+     "x0:v18"
+    ],
+    [
+     "x1:v16"
+    ]
+   ],
+   "historical": [],
+   "provenance": "Kevin r17-e8bb2e5b/rerun_all.py SPECIAL (his central rerun on e8bb2e5b); selectors resolve through common0/common1 VERSIONS to the tree's miners/ file"
+  },
+  "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_money.py": {
+   "current": [
+    [
+     "new"
+    ]
+   ],
+   "historical": [
+    [
+     "old"
+    ]
+   ],
+   "provenance": "Kevin r17-e8bb2e5b/rerun_all.py SPECIAL (his central rerun on e8bb2e5b); selectors resolve through common0/common1 VERSIONS to the tree's miners/ file"
+  },
+  "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_refuse.py": {
+   "current": [
+    [
+     "new"
+    ]
+   ],
+   "historical": [
+    [
+     "old"
+    ]
+   ],
+   "provenance": "Kevin r17-e8bb2e5b/rerun_all.py SPECIAL (his central rerun on e8bb2e5b); selectors resolve through common0/common1 VERSIONS to the tree's miners/ file"
+  },
+  "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_trig.py": {
+   "current": [
+    [
+     "x0:v18"
+    ],
+    [
+     "x1:v16"
+    ]
+   ],
+   "historical": [],
+   "provenance": "Kevin r17-e8bb2e5b/rerun_all.py SPECIAL (his central rerun on e8bb2e5b); selectors resolve through common0/common1 VERSIONS to the tree's miners/ file"
+  },
+  "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/p_trig2.py": {
+   "current": [
+    [
+     "x0:v18"
+    ],
+    [
+     "x1:v16"
+    ]
+   ],
+   "historical": [],
+   "provenance": "Kevin r17-e8bb2e5b/rerun_all.py SPECIAL (his central rerun on e8bb2e5b); selectors resolve through common0/common1 VERSIONS to the tree's miners/ file"
+  },
+  "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/s0_sweeps.py": {
+   "current": [
+    [
+     "v18"
+    ]
+   ],
+   "historical": [],
+   "provenance": "Kevin r17-e8bb2e5b/rerun_all.py SPECIAL (his central rerun on e8bb2e5b); selectors resolve through common0/common1 VERSIONS to the tree's miners/ file"
+  },
+  "notes/review-evidence/kevin-probes/r15-62b7640/review-mixed/s1_sweeps.py": {
+   "current": [
+    [
+     "v16"
+    ]
+   ],
+   "historical": [],
+   "provenance": "Kevin r17-e8bb2e5b/rerun_all.py SPECIAL (his central rerun on e8bb2e5b); selectors resolve through common0/common1 VERSIONS to the tree's miners/ file"
+  },
+  "notes/review-evidence/kevin-probes/r15-62b7640/review-multi/liveness/exp1_case3_cause.py": {
+   "current": [],
+   "historical": [],
+   "reason": "argv[1] is Kevin's guard-disabled copy of agent_v1.py (source-mutated, not archived); the same case-3 scenario is traced by r11-7a65782/M1/exp1_tf6.py",
+   "status": "unreachable_unarchived_mutated_agent"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/forensics/mixed/exhaust_run.py": {
+   "current": [],
+   "historical": [],
+   "reason": "AGENT path and repetition count N unrecorded; zero-score forensic of the submitted MIXED artifact; candidate scenario traced by Kevin review-mixed live/team drivers",
+   "status": "forensic_unrecorded_parameters"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/forensics/mixed/run_mixed.py": {
+   "current": [],
+   "historical": [],
+   "reason": "AGENT TASK VARIANT [unit] unrecorded; zero-score forensic of the submitted artifact; candidate scenario traced by review-mixed live/team drivers",
+   "status": "forensic_unrecorded_parameters"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/forensics/multi/completion_probe.py": {
+   "current": [],
+   "historical": [],
+   "reason": "path/tag unrecorded (no saved output); submitted-artifact completion forensic; candidate scenario traced by review-multi live/team drivers",
+   "status": "forensic_unrecorded_parameters"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/forensics/multi/dbg2.py": {
+   "current": [],
+   "historical": [],
+   "reason": "debug of a single variant/task; unrecorded",
+   "status": "debug_variant"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/forensics/multi/money_gate.py": {
+   "current": [
+    [
+     "{root}/miners/02_multi_optimizer/agent.py",
+     "current"
+    ]
+   ],
+   "historical": [
+    [
+     "{root}/notes/review-evidence/kevin-probes/r16-497a90f0/forensics/submitted/multi_optimizer.py",
+     "submitted"
+    ]
+   ],
+   "provenance": "argv path, tag; saved money_gate_{submitted,today}.json (today = the then-current delivery, here the tree's candidate)"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/forensics/multi/pref_phrases.py": {
+   "current": [
+    [
+     "{root}/miners/02_multi_optimizer/agent.py",
+     "current"
+    ]
+   ],
+   "historical": [
+    [
+     "{root}/notes/review-evidence/kevin-probes/r16-497a90f0/forensics/submitted/multi_optimizer.py",
+     "submitted"
+    ]
+   ],
+   "provenance": "argv path, tag; saved pref_phrases_{submitted,today}.json (today = the then-current delivery, here the tree's candidate)"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/forensics/multi/run_multi.py": {
+   "current": [],
+   "historical": [],
+   "reason": "path/tag unrecorded (no saved output); submitted-artifact forensic",
+   "status": "forensic_unrecorded_parameters"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/forensics/multi/sizes.py": {
+   "current": [],
+   "historical": [],
+   "reason": "prompt-size measurement of a loaded agent; no candidate episode",
+   "status": "diagnostic_no_episode"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/forensics/scripts/ast_compare.py": {
+   "current": [],
+   "historical": [],
+   "reason": "AST comparison of two files",
+   "status": "analysis_only"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/forensics/single/introspect.py": {
+   "current": [],
+   "historical": [],
+   "reason": "ART TASK FLAGS unrecorded; submitted SINGLE forensic",
+   "status": "forensic_unrecorded_parameters"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/forensics/single/run_single.py": {
+   "current": [],
+   "historical": [],
+   "reason": "ART TASK FLAGS unrecorded; submitted SINGLE forensic; candidate scenario traced by review-single live probes",
+   "status": "forensic_unrecorded_parameters"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/fresh/f_another.py": {
+   "current": [
+    [
+     "x0:new"
+    ],
+    [
+     "x1:new"
+    ]
+   ],
+   "historical": [
+    [
+     "x0:v18"
+    ],
+    [
+     "x1:v16"
+    ]
+   ],
+   "provenance": "usage docstring; saved <stem>.x{0,1}_{new,v18,v16}.out"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/fresh/f_conflict_read.py": {
+   "current": [
+    [
+     "x0:new"
+    ],
+    [
+     "x1:new"
+    ]
+   ],
+   "historical": [
+    [
+     "x0:v18"
+    ],
+    [
+     "x1:v16"
+    ]
+   ],
+   "provenance": "usage docstring; saved <stem>.x{0,1}_{new,v18,v16}.out"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/fresh/f_conflict_sweep.py": {
+   "current": [
+    [
+     "x0:new"
+    ],
+    [
+     "x1:new"
+    ]
+   ],
+   "historical": [
+    [
+     "x0:v18"
+    ],
+    [
+     "x1:v16"
+    ]
+   ],
+   "provenance": "usage docstring; saved <stem>.x{0,1}_{new,v18,v16}.out"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/fresh/f_followup.py": {
+   "current": [
+    [
+     "x0:new"
+    ],
+    [
+     "x1:new"
+    ]
+   ],
+   "historical": [
+    [
+     "x0:v18"
+    ],
+    [
+     "x1:v16"
+    ]
+   ],
+   "provenance": "usage docstring; saved <stem>.x{0,1}_{new,v18,v16}.out"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/fresh/f_nopref.py": {
+   "current": [
+    [
+     "x0",
+     "None"
+    ],
+    [
+     "x0",
+     "1"
+    ],
+    [
+     "x0",
+     "2"
+    ],
+    [
+     "x1",
+     "None"
+    ],
+    [
+     "x1",
+     "1"
+    ],
+    [
+     "x1",
+     "2"
+    ]
+   ],
+   "historical": [],
+   "provenance": "usage x0|x1 None|1|2; saved f_nopref.x0_q1*.out"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/fresh/f_scalar.py": {
+   "current": [
+    [
+     "X0",
+     "new"
+    ],
+    [
+     "X1",
+     "new"
+    ]
+   ],
+   "historical": [
+    [
+     "X0",
+     "old"
+    ],
+    [
+     "X1",
+     "old"
+    ]
+   ],
+   "provenance": "usage X0|X1 new|old"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/live/matrix.py": {
+   "current": [],
+   "historical": [],
+   "reason": "spawns one.py per configuration (child process, quarantine-blocked) and rewrites matrix.jsonl in the archive; never run. Its literal configuration loops are extracted and executed in-process under tracing by the replacement entrypoint.",
+   "replacement": "paired_replays/r17_live_matrix.py r16-497a90f0",
+   "status": "blocked_utility_replaced"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/live/nopref0.py": {
+   "current": [
+    [
+     "x0"
+    ]
+   ],
+   "historical": [
+    [
+     "x0sub"
+    ]
+   ],
+   "provenance": "argv[1]=which; saved nopref_x0.out rows start with x0; x0drive AGENTS keys x0 (miners/) and x0sub (submitted copy)"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/live/one.py": {
+   "current": [],
+   "historical": [],
+   "reason": "its only recorded argv are matrix.py's configuration JSONs; the replacement runs one.py's body for each of them in-process.",
+   "replacement": "paired_replays/r17_live_matrix.py r16-497a90f0",
+   "status": "covered_by_extracted_entrypoint"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/live/try0.py": {
+   "current": [],
+   "historical": [],
+   "reason": "single-configuration debug driver (task, agent, encoding, declared[, extra]) over the same run() as matrix.py; no argv in code, README or saved outputs; its parameter domain is the matrix grid.",
+   "replacement": "paired_replays/r17_live_matrix.py r16-497a90f0",
+   "status": "no_recorded_invocation_parameter_space_covered"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/live/try0v.py": {
+   "current": [],
+   "historical": [],
+   "reason": "single-configuration debug driver (task, agent, encoding, declared[, extra]) over the same run() as matrix.py; no argv in code, README or saved outputs; its parameter domain is the matrix grid.",
+   "replacement": "paired_replays/r17_live_matrix.py r16-497a90f0",
+   "status": "no_recorded_invocation_parameter_space_covered"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/live/try1.py": {
+   "current": [],
+   "historical": [],
+   "reason": "single-configuration debug driver (task, agent, encoding, declared[, extra]) over the same run() as matrix.py; no argv in code, README or saved outputs; its parameter domain is the matrix grid.",
+   "replacement": "paired_replays/r17_live_matrix.py r16-497a90f0",
+   "status": "no_recorded_invocation_parameter_space_covered"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/liveness/cmp.py": {
+   "current": [],
+   "historical": [],
+   "reason": "diffs saved Kevin MIXED rerun outputs (r15 rerun vs r16 rerun) and writes cmp.json into the archive; no candidate execution. Its audited case parameters (DIRS: r11 X0/X1 and the r12-r14 MIXED rerun folders) are the historical inventory rows of those drivers, traced directly.",
+   "status": "analysis_only_blocked_write"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/review-multi/liveness/show.py": {
+   "current": [],
+   "historical": [],
+   "reason": "prints saved liveness diffs for given output paths",
+   "status": "analysis_only"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/probes/live_dbg.py": {
+   "current": [],
+   "historical": [],
+   "reason": "single-case debug of the live probes (name slot kw); unrecorded; live_* probes are traced",
+   "status": "debug_variant"
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/probes/live_dbg2.py": {
+   "current": [],
+   "historical": [],
+   "reason": "single-slot debug; unrecorded; live_* probes are traced",
+   "status": "debug_variant"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/appr/p_appr17.py": {
+   "current": [
+    [
+     "X0",
+     "new"
+    ],
+    [
+     "X1",
+     "new"
+    ]
+   ],
+   "historical": [
+    [
+     "X0",
+     "old"
+    ],
+    [
+     "X1",
+     "old"
+    ]
+   ],
+   "provenance": "usage X0|X1 new|old"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_compare_sweep17.py": {
+   "current": [
+    [
+     "x0:new"
+    ]
+   ],
+   "historical": [
+    [
+     "x0:v18"
+    ]
+   ],
+   "provenance": "argv[1].split(':'); saved f_compare_sweep17.x0_{new,v18}.out"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_conflict17.py": {
+   "current": [
+    [
+     "x0:new"
+    ],
+    [
+     "x1:new"
+    ]
+   ],
+   "historical": [
+    [
+     "x0:v18"
+    ],
+    [
+     "x1:v16"
+    ]
+   ],
+   "provenance": "argv[1].split(':'); saved f_conflict17.x{0,1}_{new,...}.out"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_conflict17b.py": {
+   "current": [
+    [
+     "x0:new"
+    ],
+    [
+     "x1:new"
+    ]
+   ],
+   "historical": [
+    [
+     "x0:v18"
+    ],
+    [
+     "x1:v16"
+    ]
+   ],
+   "provenance": "argv[1].split(':'); saved f_conflict17b.x{0,1}_{new,...}.out"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_conflict17c.py": {
+   "current": [
+    [
+     "x0:new"
+    ],
+    [
+     "x1:new"
+    ]
+   ],
+   "historical": [],
+   "provenance": "argv[1].split(':'); saved f_conflict17c.x{0,1}_{new,...}.out"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_followup17.py": {
+   "current": [
+    [
+     "x0:new"
+    ],
+    [
+     "x1:new"
+    ]
+   ],
+   "historical": [
+    [
+     "x0:prev"
+    ],
+    [
+     "x1:prev"
+    ]
+   ],
+   "provenance": "argv[1].split(':'); saved f_followup17.x{0,1}_{new,...}.out"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17.py": {
+   "current": [
+    [
+     "x0",
+     "None"
+    ],
+    [
+     "x0",
+     "2"
+    ],
+    [
+     "x1",
+     "None"
+    ],
+    [
+     "x1",
+     "2"
+    ]
+   ],
+   "historical": [
+    [
+     "x0",
+     "2",
+     "--old"
+    ],
+    [
+     "x1",
+     "2",
+     "--old"
+    ]
+   ],
+   "provenance": "usage x0|x1 None|1|2, --old; saved f_nopref17.x{0,1}_{None,2}[_old].out"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17_causal.py": {
+   "current": [
+    [
+     "x0",
+     "2"
+    ],
+    [
+     "x1",
+     "2"
+    ]
+   ],
+   "historical": [],
+   "not_executable": [
+    {
+     "argv": [
+      "x0",
+      "2",
+      "--noscoped"
+     ],
+     "reason": "--noscoped loads review-mixed/old/x0_noscoped.py, Kevin's patched X0 copy, which is neither archived nor declared by a restore script (saved f_nopref17.x0_2_noscoped.out)"
+    }
+   ],
+   "provenance": "usage x0|x1 None|1|2"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py": {
+   "current": [
+    [
+     "x0:new"
+    ],
+    [
+     "x1:new"
+    ],
+    [
+     "x0:new",
+     "--noevent"
+    ],
+    [
+     "x1:new",
+     "--noevent"
+    ]
+   ],
+   "historical": [
+    [
+     "x0:v18",
+     "--noevent"
+    ],
+    [
+     "x1:v16",
+     "--noevent"
+    ]
+   ],
+   "provenance": "argv[1].split(':') and --noevent; saved f_search_sweep17.x{0,1}_new[_noevent].out"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17b.py": {
+   "current": [
+    [
+     "x0:new"
+    ],
+    [
+     "x1:new"
+    ]
+   ],
+   "historical": [],
+   "provenance": "same parser/usage as f_search_sweep17 (no saved outputs)"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/live16/matrix.py": {
+   "current": [],
+   "historical": [],
+   "reason": "spawns one.py per configuration (child process, quarantine-blocked) and rewrites matrix.jsonl in the archive; never run. Its literal configuration loops are extracted and executed in-process under tracing by the replacement entrypoint.",
+   "replacement": "paired_replays/r17_live_matrix.py r17-e8bb2e5b",
+   "status": "blocked_utility_replaced"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/live16/one.py": {
+   "current": [],
+   "historical": [],
+   "reason": "its only recorded argv are matrix.py's configuration JSONs; the replacement runs one.py's body for each of them in-process.",
+   "replacement": "paired_replays/r17_live_matrix.py r17-e8bb2e5b",
+   "status": "covered_by_extracted_entrypoint"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/liveness.py": {
+   "current": [],
+   "historical": [],
+   "reason": "diffs saved MIXED rerun outputs (r16 rerun vs r17 rerun) and writes liveness.json into the archive; no candidate execution",
+   "status": "analysis_only_blocked_write"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/rerun16.py": {
+   "current": [],
+   "historical": [],
+   "reason": "reruns R16 fresh drivers as child processes (quarantine-blocked); its cases are the constituent drivers, which are inventoried and traced individually with recovered argv",
+   "status": "orchestrator_child_processes"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/team/launch.py": {
+   "current": [],
+   "historical": [],
+   "reason": "launches run_team.py per engine/regime as child processes and writes their JSONL (quarantine-blocked); its cases are the constituent drivers, which are inventoried and traced individually with recovered argv",
+   "status": "orchestrator_child_processes"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/team/run_para.py": {
+   "current": [
+    [
+     "x0"
+    ],
+    [
+     "x1"
+    ]
+   ],
+   "historical": [],
+   "provenance": "argv[1]=engine; saved para_x{0,1}.jsonl"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/team/run_team.py": {
+   "current": [
+    [
+     "x0",
+     "A"
+    ],
+    [
+     "x0",
+     "B"
+    ],
+    [
+     "x0",
+     "C"
+    ],
+    [
+     "x0",
+     "D"
+    ],
+    [
+     "x0",
+     "E"
+    ],
+    [
+     "x0",
+     "H"
+    ],
+    [
+     "x1",
+     "A"
+    ],
+    [
+     "x1",
+     "B"
+    ],
+    [
+     "x1",
+     "C"
+    ],
+    [
+     "x1",
+     "D"
+    ],
+    [
+     "x1",
+     "E"
+    ],
+    [
+     "x1",
+     "H"
+    ]
+   ],
+   "historical": [
+    [
+     "x0prev",
+     "A"
+    ],
+    [
+     "x0prev",
+     "B"
+    ],
+    [
+     "x0prev",
+     "C"
+    ],
+    [
+     "x1prev",
+     "A"
+    ],
+    [
+     "x1prev",
+     "B"
+    ],
+    [
+     "x1prev",
+     "C"
+    ],
+    [
+     "x0sub",
+     "A"
+    ],
+    [
+     "x0sub",
+     "B"
+    ]
+   ],
+   "provenance": "usage ENGINE REGIME; saved {x0,x1}_{A,B,C,D,E,H}.jsonl, {x0prev,x1prev}_{A,B,C}.jsonl, x0sub_{A,B}.jsonl"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/team/run_vocab.py": {
+   "current": [
+    [
+     "x0"
+    ],
+    [
+     "x1"
+    ]
+   ],
+   "historical": [
+    [
+     "x0prev"
+    ],
+    [
+     "x1prev"
+    ]
+   ],
+   "provenance": "argv[1]=engine; saved vocab_{x0,x1,x0prev,x1prev}.jsonl"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/liveness/show17.py": {
+   "current": [],
+   "historical": [],
+   "reason": "prints saved liveness diffs for given output paths",
+   "status": "analysis_only"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/rerun16/run.py": {
+   "current": [],
+   "historical": [],
+   "reason": "reruns R16 multi live probes as child processes (quarantine-blocked); its cases are the constituent drivers, which are inventoried and traced individually with recovered argv",
+   "status": "orchestrator_child_processes"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/team/teamlive.py": {
+   "current": [
+    [
+     "a_unit_complete_direct"
+    ],
+    [
+     "a_unit_plain_direct"
+    ],
+    [
+     "b_nounit_complete_direct"
+    ],
+    [
+     "b_nounit_plain_direct"
+    ],
+    [
+     "c_trolley_wesley_complete"
+    ],
+    [
+     "c_trolley_kevin_complete"
+    ],
+    [
+     "c_trolley_wesley_plain"
+    ],
+    [
+     "c_cart_wesley_complete"
+    ],
+    [
+     "f_false_complete_direct"
+    ]
+   ],
+   "historical": [],
+   "provenance": "Kevin review-multi/team/runall.sh (default engine list M0cur, M1cur, M0prev, M1prev: mixed current/historical candidate set)"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/live/grid30.py": {
+   "current": [
+    [
+     "all",
+     "S0,S1",
+     "{scratch}/grid30.jsonl"
+    ]
+   ],
+   "historical": [
+    [
+     "all",
+     "S0prev,S1prev",
+     "{scratch}/grid30_prev.jsonl"
+    ]
+   ],
+   "provenance": "argv regimes, slots, out (docstring: 'Writes JSONL to scratch'); slots from PATHS; default output path is inside the archive (blocked), so the output goes to the quarantine scratch"
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/rerun16.py": {
+   "current": [],
+   "historical": [],
+   "reason": "reruns R16 single gate probes as child processes (quarantine-blocked); its cases are the constituent drivers, which are inventoried and traced individually with recovered argv",
+   "status": "orchestrator_child_processes"
+  },
+  "notes/review-evidence/wesley-probes/round10-06c1461/multi/q09_cpu_slice.py": {
+   "current": [],
+   "historical": [],
+   "reason": "CPU-timing slice (first, n) of the q09 cases; the q09 drivers are traced in full",
+   "status": "slice_variant"
+  },
+  "notes/review-evidence/wesley-probes/round14-0e4b26d/overlap_scan.py": {
+   "current": [],
+   "historical": [],
+   "reason": "text-overlap scan of a held-out corpus against a root; no candidate execution",
+   "status": "analysis_only"
+  },
+  "notes/review-evidence/wesley-probes/round15-5ae4be8/overlap_scan.py": {
+   "current": [],
+   "historical": [],
+   "reason": "text-overlap scan of a held-out corpus against a root; no candidate execution",
+   "status": "analysis_only"
+  },
+  "notes/review-evidence/wesley-probes/round16-9130718/overlap_scan.py": {
+   "current": [],
+   "historical": [],
+   "reason": "text-overlap scan of a held-out corpus against a root; no candidate execution",
+   "status": "analysis_only"
+  },
+  "notes/review-evidence/wesley-probes/round17-7a65782/overlap_scan.py": {
+   "current": [],
+   "historical": [],
+   "reason": "text-overlap scan of a held-out corpus against a root; no candidate execution",
+   "status": "analysis_only"
+  },
+  "notes/review-evidence/wesley-probes/round18-4ff492d/overlap_scan.py": {
+   "current": [],
+   "historical": [],
+   "reason": "text-overlap scan of a held-out corpus against a root; no candidate execution",
+   "status": "analysis_only"
+  },
+  "notes/review-evidence/wesley-probes/round19-62b7640/overlap_scan.py": {
+   "current": [],
+   "historical": [],
+   "reason": "text-overlap scan of a held-out corpus against a root; no candidate execution",
+   "status": "analysis_only"
+  },
+  "notes/review-evidence/wesley-probes/round20-497a90f0/live/capture.py": {
+   "current": [],
+   "historical": [],
+   "reason": "captures a model request log for a given agent/output path; prompt/compile diagnostic, no candidate episode outcome",
+   "status": "diagnostic_no_episode"
+  },
+  "notes/review-evidence/wesley-probes/round20-497a90f0/live/dump_contexts.py": {
+   "current": [],
+   "historical": [],
+   "reason": "prints model contexts for a given agent and answer file; prompt/compile diagnostic, no candidate episode outcome",
+   "status": "diagnostic_no_episode"
+  },
+  "notes/review-evidence/wesley-probes/round20-497a90f0/live/ideal_multi_live.py": {
+   "current": [
+    [
+     "M0={root}/miners/02_multi_optimizer/agent.py,M1={root}/miners/02_multi_optimizer/agent_v1.py"
+    ]
+   ],
+   "historical": [],
+   "provenance": "argv[1] label=path list; saved ideal_multi_live.out (base variant; SEARCH_DESC/paged variants not recorded as argv)"
+  },
+  "notes/review-evidence/wesley-probes/round20-497a90f0/live/perturb_M0.py": {
+   "current": [
+    [
+     "{root}/miners/02_multi_optimizer/agent.py",
+     "M0"
+    ],
+    [
+     "{root}/miners/02_multi_optimizer/agent_v1.py",
+     "M1"
+    ]
+   ],
+   "historical": [],
+   "provenance": "argv path, label; saved perturb_M0*.out / perturb_M1.out"
+  },
+  "notes/review-evidence/wesley-probes/round20-497a90f0/live/perturb_S0.py": {
+   "current": [
+    [
+     "{root}/miners/01_single_precision/agent.py",
+     "S0"
+    ]
+   ],
+   "historical": [],
+   "provenance": "argv path, label; saved perturb_S0*.out"
+  },
+  "notes/review-evidence/wesley-probes/round20-497a90f0/live/perturb_S0_templates.py": {
+   "current": [
+    [
+     "{root}/miners/01_single_precision/agent.py",
+     "S0"
+    ],
+    [
+     "{root}/miners/01_single_precision/agent_v1.py",
+     "S1"
+    ]
+   ],
+   "historical": [],
+   "provenance": "argv path, label; saved perturb_S0*_templates.out / perturb_S1_templates.out"
+  },
+  "notes/review-evidence/wesley-probes/round20-497a90f0/live/try_compile.py": {
+   "current": [],
+   "historical": [],
+   "reason": "single compile attempt with a given answer file; prompt/compile diagnostic, no candidate episode outcome",
+   "status": "diagnostic_no_episode"
+  },
+  "notes/review-evidence/wesley-probes/round20-497a90f0/overlap_scan.py": {
+   "current": [],
+   "historical": [],
+   "reason": "text-overlap scan of a held-out corpus against a root; no candidate execution",
+   "status": "analysis_only"
+  },
+  "notes/review-evidence/wesley-probes/round21-e8bb2e5b/live/capture.py": {
+   "current": [],
+   "historical": [],
+   "reason": "captures a model request log for a given agent/output path; prompt/compile diagnostic, no candidate episode outcome",
+   "status": "diagnostic_no_episode"
+  },
+  "notes/review-evidence/wesley-probes/round21-e8bb2e5b/live/dump_contexts.py": {
+   "current": [],
+   "historical": [],
+   "reason": "prints model contexts for a given agent and answer file; prompt/compile diagnostic, no candidate episode outcome",
+   "status": "diagnostic_no_episode"
+  },
+  "notes/review-evidence/wesley-probes/round21-e8bb2e5b/live/dump_repair.py": {
+   "current": [],
+   "historical": [],
+   "reason": "prints a repair context for a given agent; prompt/compile diagnostic, no candidate episode outcome",
+   "status": "diagnostic_no_episode"
+  },
+  "notes/review-evidence/wesley-probes/round21-e8bb2e5b/live/ideal_multi_live.py": {
+   "current": [
+    [
+     "M0={root}/miners/02_multi_optimizer/agent.py,M1={root}/miners/02_multi_optimizer/agent_v1.py"
+    ]
+   ],
+   "historical": [],
+   "provenance": "argv[1] label=path list; saved ideal_multi_live.out (base variant; SEARCH_DESC/paged variants not recorded as argv)"
+  },
+  "notes/review-evidence/wesley-probes/round21-e8bb2e5b/live/perturb_M0.py": {
+   "current": [
+    [
+     "{root}/miners/02_multi_optimizer/agent.py",
+     "M0"
+    ],
+    [
+     "{root}/miners/02_multi_optimizer/agent_v1.py",
+     "M1"
+    ]
+   ],
+   "historical": [],
+   "provenance": "argv path, label; saved perturb_M0*.out / perturb_M1.out"
+  },
+  "notes/review-evidence/wesley-probes/round21-e8bb2e5b/live/perturb_S0.py": {
+   "current": [
+    [
+     "{root}/miners/01_single_precision/agent.py",
+     "S0"
+    ]
+   ],
+   "historical": [],
+   "provenance": "argv path, label; saved perturb_S0*.out"
+  },
+  "notes/review-evidence/wesley-probes/round21-e8bb2e5b/live/perturb_S0_templates.py": {
+   "current": [
+    [
+     "{root}/miners/01_single_precision/agent.py",
+     "S0"
+    ],
+    [
+     "{root}/miners/01_single_precision/agent_v1.py",
+     "S1"
+    ]
+   ],
+   "historical": [],
+   "provenance": "argv path, label; saved perturb_S0*_templates.out / perturb_S1_templates.out"
+  },
+  "notes/review-evidence/wesley-probes/round21-e8bb2e5b/live/sanctioned.py": {
+   "current": [
+    [
+     "single",
+     "S0={root}/miners/01_single_precision/agent.py,S1={root}/miners/01_single_precision/agent_v1.py"
+    ],
+    [
+     "multi",
+     "M0={root}/miners/02_multi_optimizer/agent.py,M1={root}/miners/02_multi_optimizer/agent_v1.py"
+    ]
+   ],
+   "historical": [],
+   "provenance": "argv fam + label=path list; saved sanctioned_{single,multi}.out"
+  },
+  "notes/review-evidence/wesley-probes/round21-e8bb2e5b/live/try_compile.py": {
+   "current": [],
+   "historical": [],
+   "reason": "single compile attempt with a given answer file; prompt/compile diagnostic, no candidate episode outcome",
+   "status": "diagnostic_no_episode"
+  },
+  "notes/review-evidence/wesley-probes/round21-e8bb2e5b/overlap_scan.py": {
+   "current": [],
+   "historical": [],
+   "reason": "text-overlap scan of a held-out corpus against a root; no candidate execution",
+   "status": "analysis_only"
+  },
+  "notes/review-evidence/wesley-probes/round7-5447b8e/multi/q09_cpu_slice.py": {
+   "current": [],
+   "historical": [],
+   "reason": "CPU-timing slice (first, n) of the q09 cases; the q09 drivers are traced in full",
+   "status": "slice_variant"
+  },
+  "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q09_cpu_slice.py": {
+   "current": [],
+   "historical": [],
+   "reason": "CPU-timing slice (first, n) of the q09 cases; the q09 drivers are traced in full",
+   "status": "slice_variant"
+  },
+  "notes/six-candidate-r17-assessment/mixed/replay-wrapper.py": {
+   "current": [],
+   "historical": [],
+   "reason": "argv repo scratch label version; executed in the test/replay gate as replay cases r17-assessment-mixed-<label> with [{root}, {root}/miners, label, 03_mixed_adaptive]",
+   "status": "executed_as_replay_cases"
+  },
+  "notes/six-candidate-r17-assessment/single/replay.py": {
+   "current": [],
+   "historical": [],
+   "reason": "requires --output and uses git rev-parse (not a permitted quarantine operation); executed in the test/replay gate as replay case r17-assessment-single (diff-recorded adaptation: current slot = tree candidate)",
+   "status": "executed_as_replay_case"
+  }
+ },
+ "scope": "Write argv-recovery.json: recorded invocation parameters for drivers that need them.\n\nEach entry: archive-relative script -> {\n  \"current\": [argv sets executed against the candidate under test],\n  \"historical\": [argv sets that select immutable old/submitted copies; recorded, not executed by default],\n  \"env\": optional environment sets, \"provenance\": where the argv came from,\n  \"status\" (only for rows with no executable recovery) and \"reason\"}.\nSources are the reviewers' own code (argv parsing, usage docstrings), Kevin's\n`rerun_all.py` SPECIAL tables and `runall.sh`, Anthony's reserve-verification\n`run_all.sh`, and saved output filenames. Optional \"outputs\" lists the saved\noutput of each current argv set (same order).\n`{root}` expands to the materialized tree at execution. Exclusive output.\n"
+}

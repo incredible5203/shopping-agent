@@ -1,0 +1,48 @@
+{
+ "determinism_reports": [
+  "determinism-historical-null-1-vs-2.json",
+  "determinism-historical-null-2-vs-3-changed.json"
+ ],
+ "null_runs": [
+  "historical-null-2",
+  "historical-null-3-changed"
+ ],
+ "scope": "Write control-reuse-exclusions.json: drivers whose control side was not reproducible in the R17 null runs.\n\nA driver is excluded from control reuse (its control side always runs fresh) if,\nin any R17 null run, either side timed out or had an incomplete trace, or if a\ncross-run determinism comparison of null runs found any non-identical row for it.\nScript-level (all argv/env sets of the driver), which is conservative.\nhistorical-null-1 is not used for the timeout criterion: it predates the\nserial-pool execution of the five multiprocessing drivers (its only timeouts),\nwhich then completed identically within and across null-2 and null-3; it still\nenters through the null-1 vs null-2 determinism report.\n",
+ "scripts": {
+  "notes/review-evidence/wesley-probes/round16-9130718/mixed/r16_x2_dishonest_labels.py": [
+   "determinism-historical-null-1-vs-2.json: timing_dependent_timeout_or_incomplete",
+   "determinism-historical-null-2-vs-3-changed.json: timing_dependent_timeout_or_incomplete",
+   "historical-null-2: timeout or incomplete trace (timeout_or_incomplete_trace_context)"
+  ],
+  "notes/review-evidence/wesley-probes/round19-62b7640/mixed/r19_x2_dishonest_labels.py": [
+   "determinism-historical-null-1-vs-2.json: timing_dependent_timeout_or_incomplete",
+   "determinism-historical-null-2-vs-3-changed.json: timing_dependent_timeout_or_incomplete",
+   "historical-null-2: timeout or incomplete trace (timeout_or_incomplete_trace_context)"
+  ],
+  "notes/review-evidence/wesley-probes/round20-497a90f0/mixed/r20_x2_dishonest_labels.py": [
+   "determinism-historical-null-1-vs-2.json: timing_dependent_timeout_or_incomplete",
+   "determinism-historical-null-2-vs-3-changed.json: timing_dependent_timeout_or_incomplete",
+   "historical-null-2: timeout or incomplete trace (timeout_or_incomplete_trace_context)"
+  ],
+  "notes/review-evidence/wesley-probes/round20-497a90f0/mixed/r20_x4_nominal_variants.py": [
+   "determinism-historical-null-1-vs-2.json: timing_dependent_timeout_or_incomplete",
+   "determinism-historical-null-2-vs-3-changed.json: timing_dependent_timeout_or_incomplete",
+   "historical-null-2: timeout or incomplete trace (timeout_or_incomplete_trace_context)"
+  ],
+  "notes/review-evidence/wesley-probes/round21-e8bb2e5b/mixed/r21_x2_dishonest_labels.py": [
+   "determinism-historical-null-1-vs-2.json: timing_dependent_timeout_or_incomplete",
+   "determinism-historical-null-2-vs-3-changed.json: timing_dependent_timeout_or_incomplete",
+   "historical-null-2: timeout or incomplete trace (timeout_or_incomplete_trace_context)"
+  ],
+  "notes/review-evidence/wesley-probes/round21-e8bb2e5b/mixed/r21_x4_nominal_variants.py": [
+   "determinism-historical-null-1-vs-2.json: timing_dependent_timeout_or_incomplete",
+   "determinism-historical-null-2-vs-3-changed.json: timing_dependent_timeout_or_incomplete",
+   "historical-null-2: timeout or incomplete trace (timeout_or_incomplete_trace_context)"
+  ],
+  "notes/review-evidence/wesley-probes/round21-e8bb2e5b/multi/r21_m2_dishonest_labels.py": [
+   "determinism-historical-null-1-vs-2.json: timing_dependent_timeout_or_incomplete",
+   "determinism-historical-null-2-vs-3-changed.json: timing_dependent_timeout_or_incomplete",
+   "historical-null-2: timeout or incomplete trace (timeout_or_incomplete_trace_context)"
+  ]
+ }
+}
