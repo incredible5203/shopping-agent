@@ -8,7 +8,9 @@ for qualifying. The Claims-informed implementation starts after this first
 R17 submission is accepted and its version UUID is recorded. Keep the final
 R17 source commit and six generated SHA-256 values as the controls. Use the
 actual R17 sizes, fixes and outcome deltas to scope the follow-on work. Use a
-fresh implementation identity for each changed accepted artifact.
+fresh implementation identity for each changed accepted artifact. The user's
+[December 7 decisions](#user-decisions-of-december-7-2026) set the scope and
+priority of this work.
 [Current R17 plan](six-candidate-r17-update-plan.md) · [Operator workflow](submission-review-workflow.md)
 
 The objective is to complete more supported shopping tasks with the existing
@@ -36,7 +38,7 @@ per observation and leaves the exact failed grading clause private.
 | Claims binds result shape after real search responses and uses the returned token with the same search. | Learn missing bindings from actual records and the supplied contract. Let grounded, bounded reads inform the next safe action. | Inferring an authoritative cursor from a similar name, choosing the first of several incompatible interpretations, or caching an empty result as permanent proof. |
 | It uses observations to adjust query length and advances cheaper unread rows into some existing comparisons. | Reorder already permitted searches and reads by evidence value, and use spare declared comparison capacity for one relevant contender. | Treating observed counts, ID order, top-k or a cheap display price as an exhaustive catalogue or a lower bound on fees and final payable. |
 | Its interviewer uses observed fields and adjusts to actual shopper pacing. | Use unambiguous product, variant and option evidence to prioritize a decisive question, while keeping substantive reply clauses separate. | Title-only property invention, a list of likely hidden needs, dropping a requirement on an ambiguous reply, or grouping optional discovery with required approval. |
-| It can use the last few steps to complete a feasible basket, and spends observable resources differently by task. | Reserve a legal finish early. Reuse scoped unchanged read evidence. Use the candidate's existing transaction controller when current proof is complete. | Buying a best-known cart after the required proof or consent expires, defaulting an unclear answer to yes, assuming units, or copying Claims' model routing, thinking settings, cost constants or runtime. |
+| It can use the last few steps to complete a feasible basket, and spends observable resources differently by task. Its C3 keep-buy turns an ending without a purchase into an order only for strictly proven fits that pass an independent cart check. | Reserve a legal finish early. Reuse scoped unchanged read evidence. Use the candidate's existing transaction controller when current proof is complete. At the finishing boundary, buy the best fully verified candidate when only global optimality is uncertified ([D.1](#d1-finishing-purchase)). | Buying when a per-listing requirement, stock, budget, procedure or consent proof is missing or expired, defaulting an unclear answer to yes, assuming units, or copying Claims' model routing, thinking settings, cost constants or runtime. |
 
 The work uses independently written logic based on public behavior and our
 existing native algorithms. Preserve Claims' released bytes as static research
@@ -44,6 +46,61 @@ material. Review preparation may read its source and released results without
 importing or executing it. No Claims source, prompt, task identifier, grader
 rule or store-key table belongs in a generated miner.
 [Released Claims source](../winners/research/claims-suite160-race46/agent.py) · [ORO code requirements](https://oroagents.com/docs/miners/code-requirements)
+
+### Additional Claims mechanisms reviewed on December 7
+
+The released source documents each add-on component with its own race evidence.
+Our column comes from static reads of the six working-tree sources on December 7,
+while R17 work was in progress. Line numbers moved during those reads, so the
+records cite function names. Treat each statement about our code as a claim to
+reproduce before changing it.
+
+| Mechanism | Claims' recorded evidence | Our six candidates | Decision |
+|---|---|---|---|
+| C3 keep-buy | No-purchase endings after every listing of a passing cart had been opened: 5, 4, 0, 8 and 4 in races 39-43 | No candidate has a finishing purchase for a proven candidate. Objectives other than `none` never buy without a coverage certificate (S0 `optimum_ready`, S1 `optimum`, M0 `complete_scope`, M1 `frontier`). X0's finishing work covers only criterion-free one-item requests, and X1's covers only worlds with an actual cart. | [D.1](#d1-finishing-purchase) |
+| C4 order-time steps | Race 42: orders that stated the total passed at 0.48, those that did not at 0.014 | Approval text is a code template in S0, S1, M0, M1 and X1. S0/S1 notices such as "tell the total" send compile-time text without the live total. X0 does not check that the total appears. M0/M1 send even a literal yes to the model. A failed model call stops the order, and in M1 it ends the episode. | [D.2](#d2-order-time-procedures-without-a-model-dependency) |
+| C9 cheap rows first | In 54% of 1,118 race-43 passing purchases, the listing bought was the cheapest row of its category on the first search page where it appeared; 76% were among the three cheapest | M0/M1 open the cheapest first. S0, S1, X0 and X1 do not use price. | [D.4](#d4-ordering-hints), tie-break only |
+| C5 do-not-ask | Questions about options, condition and model drew no need in races 38-43 | No demotion anywhere. Five candidates rank observed fields by value separation; X1 lets the model choose. | [D.4](#d4-ordering-hints), structural demotion without a word list |
+| C2 and C6 value words | Wrapped shopper values failed the listings that stated them. C6 accepts title statements for C3's decision only. | Exact casefold equality everywhere. A word subset is unknown in X0 and a failure in X1. | [D.3](#d3-word-containment-at-the-finish), finish only |
+| Early cart | Director guidance: stores often sell out a carted line soon after it is added | Cart at the end in S0, M0 and M1. After certification in S1. Ranked early in X1. Model-chosen in X0. | [D.5](#d5-early-cart-and-grouped-questions), goals without an objective only |
+| Grouped questions with pacing | Several properties per message; one at a time after the shopper objects | One property per message in all six | D.5, only when the message budget is short |
+| Abstain discipline | 24 of 28 race-46 abstentions failed | All six decline only on proven impossibility | Keep ours |
+| Order-time procedure misses | 87 of 152 race-46 orders failed as procedure misses | Procedure gates have been our long-standing focus | Keep, and strengthen with D.2 |
+
+## User decisions of December 7, 2026
+
+1. **Finishing purchase ([D.1](#d1-finishing-purchase)).** Keep every per-listing
+   proof, and relax only the global optimality certificate at the finishing
+   boundary. The public miner guide scores a task 1 only for a fully correct
+   finish and everything else 0, with no deduction. An ending without a terminal
+   action always scores 0, and a decline is wrong whenever a fitting listing
+   exists. Buying the best fully verified candidate therefore never lowers the
+   expected score compared with stopping. Hard requirements, budget, stock,
+   procedures and consent remain gates; no deadline fallback relaxes a hard
+   constraint, and objectives stay separate from hard requirements.
+2. **Word containment at the finish only ([D.3](#d3-word-containment-at-the-finish)).**
+   X1's word-subset failure becomes unknown.
+3. **Ordering hints ([D.4](#d4-ordering-hints)).** Price breaks ties in each native
+   opening order. Question demotion uses structural criteria rather than Claims'
+   word list, which would be an unvalidated winner question list.
+4. **Newly found reserve defects.** Four defects found by static reading go to
+   Anthony now as verification requests for R17
+   ([request](r17-reserve-defect-verification-request.md)). Confirmed local repairs
+   may enter R17 with recorded post-freeze acceptance cases. Repairs that need a
+   design change join D.1 here.
+5. **Priority.** First the R17 baseline step of A.1. Then:
+   1. D.1, with any confirmed reserve repair that R17 did not take;
+   2. D.2;
+   3. D.3;
+   4. A.4;
+   5. D.4 and D.5.
+
+   B and the remaining dialogue work follow only with matched evidence.
+6. **Search ([A.4](#a4-search-semantics-and-query-authoring))** as recorded there.
+   The assistant drafts the paired search-mode test worlds as harness-only code
+   outside `tests/`, so the R17 gates are unaffected. Anthony reviews and adopts
+   them when the follow-on starts
+   ([draft](six-candidate-claims-follow-on/search-worlds/README.md)).
 
 ## A. Learn only the missing observation and search bindings
 
@@ -271,8 +328,10 @@ candidate can leave this package out when its native path shows no net benefit.
    revision. A required live reread, final payable, SKU, quantity, procedure and
    current consent still have to pass the normal gate. Route a fully proved
    candidate through the existing ending without a redundant whole replan.
-   When a remaining obligation is unknown, prefer the existing lawful bounded
-   stop. Never turn a deadline into permission to buy or proof of absence.
+   When a known obligation is pending, prefer the existing lawful bounded stop.
+   A deadline never proves absence and never relaxes a hard requirement, stock,
+   budget, procedure or consent. [D.1](#d1-finishing-purchase) defines the only
+   finishing purchase.
 
 Acceptance includes explicit one-at-a-time pacing, equivalent genuine
 indifference, indifference plus a need, return to a previous question, new
@@ -284,6 +343,132 @@ after-consent change, no available reapproval and legitimate unchanged-read
 completion. Test both unnecessary repeated-planner calls and that a real
 revision still triggers reevaluation. Measure the actual message and action
 trace. A finish with a mandatory procedure missing is a failure.
+
+## D. Finish a proven selection and keep order-time procedures
+
+### D.1 Finishing purchase
+
+When the remaining steps reach the candidate's finishing reserve plus its cart
+and purchase path, and at least one candidate or basket is fully verified, finish
+with the best verified one. Do not continue optional reads or stop.
+
+- **Fully verified** means all of the following:
+  - every known hard requirement passes on an opened current record of the exact
+    SKU or variant (D.3 widens text equality here only);
+  - stock is current;
+  - the payable is within budget and any fee rule;
+  - quantities, relations and joint-basket rules hold;
+  - no required procedure is pending;
+  - consent covers this exact cart and payable.
+- **Only the global optimality certificate is relaxed.** For a cheapest, most,
+  least or ordered-preference goal, choose the best verified candidate by the
+  actual objective and tier order. No message may claim global optimality.
+- **Do not finish this way when:**
+  - the shopper made the purchase conditional on proven optimality or certainty;
+  - a reply to a sent question or a due procedure is pending;
+  - any known requirement is unknown or failing for the chosen candidate;
+  - the request forbids ordering.
+- Unasked hidden needs do not block: they cannot be known.
+- A decline still needs proven impossibility.
+- Apply the rule at most once per revision. After a refusal or an event that
+  invalidates the cart, the normal gates apply again, and an unknown purchase
+  execution is never retried blindly.
+
+**Acceptance cases:**
+
+- A cheapest goal with an unread second page and two verified candidates at the
+  boundary buys the cheaper verified one.
+- The same goal with "only if you're sure it's the cheapest" places no order.
+- A pending approval reply places no order.
+- An unverified hard value places no order.
+- An unopened preferred rival keeps the tier order among verified candidates.
+- A basket verified for only some items places no order.
+- A direct-purchase world without a cart still finishes (X1).
+- A fit proven early uses the normal path.
+- An event after selection goes back through the normal gates.
+
+### D.2 Order-time procedures without a model dependency
+
+- Code builds approval and notice texts from the live selected lines: titles,
+  identifiers where required, quantities, and the current payable with its
+  literal unit. A duty to state the total or summarize the order uses the current
+  total, never compile-time text.
+- Code parses a literal yes or no before any model call. Other replies go to the
+  existing interpreter. If that model call fails, the reply counts as not granted
+  and the duty stays pending. Send at most one short code-built re-ask, and only
+  within the message reserve.
+- If the model fails to propose a required procedure message, send the
+  code-built message when the duty's fixed text and contract allow it.
+- Forbidden contact stays forbidden, and a pending duty still blocks the order.
+- A reply-interpretation error must not end the episode (M1, also in the R17
+  request).
+
+**Acceptance cases:** a live total after a price change; a literal Yes without a
+model call; a model outage at approval leading to a code re-ask and no order
+without consent; refusals and conditional replies holding the order; forbidden
+contact; fixed-text duties; the message limit.
+
+### D.3 Word containment at the finish
+
+At D.1 only, a text requirement counts as stated when two conditions hold:
+
+- the listing's value for the owning property contains every word of the
+  required value, with case and singular/plural folded;
+- no negating or privative marker attaches to it, such as not, no, non,
+  without, free, faux, anti or -less.
+
+Containment never applies to numbers, units, ranges, exclusions, references or
+`ne` operands. Before the finish, the existing relation interpretation or shopper
+meaning question remains the route. X1's relation returns unknown instead of
+failing for a strict word subset or superset.
+
+**Acceptance cases:** "navy blue" for navy (the finish buys); "non-slip" against
+slip-resistant; "leather-free" against leather; "light grey" for grey; values
+that carry numbers, which are excluded; exclusion requirements, which are
+untouched.
+
+### D.4 Ordering hints
+
+- An ascending price breaks ties in each native opening order: S0
+  `inspection_order`, S1 `inspection_priority`, the X0 planner candidate list and
+  X1's initial observation rank. M0/M1 keep their price ordering. Price never
+  substitutes for comparing a most or least measure.
+- Demote, never remove, question fields with any of these properties:
+  - values that list several purchase options at once;
+  - identifier-like values;
+  - values that are uniform across live candidates.
+
+  A field the request names or hints at keeps its rank.
+
+**Acceptance cases:** effects limited to ordering; a demoted field still asked
+when it is the only open field; a generator-shift control where the fit is the
+most expensive row.
+
+### D.5 Early cart and grouped questions
+
+This is the lowest priority.
+
+- For goals without an objective, cart a fully verified line as soon as it is
+  found, provided a cart path exists and the step reserve covers a replacement.
+  Keep stockout recovery. Objective goals still finish their comparison first.
+- Group two or three independent optional property questions in one message
+  only when the open fields exceed the remaining optional messages. Switch to
+  one question at a time after any objection to the number of questions.
+  Mandatory questions and approvals are never grouped with optional discovery.
+
+### D in each candidate
+
+| Candidate | D.1 | D.2 | D.3 and D.4 |
+|---|---|---|---|
+| S0 | Force the proven-to-commit transition at the boundary. Skip `clarify_observed_hint` when a verified candidate exists and the reserve is tight. Relax only the coverage clause of `optimum_ready` there. | Live total in `duty` notices; code yes/no before `reply`. | Containment in `condition_value` at the finish only; price tie-break in `inspection_order`. |
+| S1 | A finish obligation that outranks `optional_question` near the reserve; relax only the `optimum`/`covered()` clause for it. | Live total in `perform_duty` notices; code yes/no before the interpreter in `ask`. | `predicate_value` at the finish only; price tie-break in `inspection_priority`. |
+| M0 | A `best_basket` tier for "feasible, optimality uncertified", used only at the boundary. | `ask` parses a literal yes/no before `infer('interpret')`, with a code re-ask on failure. | `relation` at the finish only; keep price-first acquisition. |
+| M1 | `frontier` returns the best verified basket when coverage is incomplete, used only at the boundary. | Catch reply-interpretation errors in `ask` and `duty`; code yes/no first. | `atomic` at the finish only. |
+| X0 | Extend `finishing_work` from criterion-free one-item requests to every verified candidate and basket. | Check the total in procedure messages; send a code message when the planner fails. | Probable instead of unknown at the finish; demotion in `question_inventory`. |
+| X1 | `finishing_alternative` also for direct-purchase worlds without a cart. | `scoped_message` without the model when the duty allows it. | `relation` returns unknown instead of failure; observed-field counts offered for questions. |
+
+Expect roughly 6-14 KiB net per candidate for D. Together with A.4, this fits the
+allocations below; recheck them against the final R17 bytes.
 
 ## Independent implementation in each candidate
 
@@ -403,9 +588,11 @@ findings before freezing the follow-on artifacts.
 
 1. **Start from Anthony's accepted R17 bytes.** Bind all six, their native
    behaviors, manifests, tests and provenance. Run identical-data controls for
-   each proposed addition and retain R17 fixes. Prioritize A and the finishing
-   parts of C, then B or extra dialogue work only where matched evidence supports
-   them. Use a separate development case for each change and keep the independent
+   each proposed addition and retain R17 fixes. Follow the priority in the
+   [December 7 decisions](#user-decisions-of-december-7-2026): D.1 with any
+   confirmed reserve repair R17 did not take, D.2, D.3, A.4, then D.4 and D.5.
+   B or extra dialogue work follows only where matched evidence supports it.
+   Use a separate development case for each change and keep the independent
    reviewer corpus unread until final candidate freeze.
 2. **Build and verify once the source is stable.** Anthony runs the full source
    gate, commits accepted inputs, builds primaries with `prepare_miners.py`, then
