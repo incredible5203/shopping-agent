@@ -20,7 +20,7 @@ import time
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = 'multi_optimizer'
-IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v21'
+IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v22'
 STOP_STAGES=('extraction','compile','coverage','selection','dispatch','post_observation')
 MISSING = object()
 
@@ -1452,11 +1452,13 @@ def negated_literals(text,values):
 
     "neither X nor Y" and "not X or Y" exclude both members; a negator or an
     exclusion head before a value in the same clause excludes it. A leading
-    answer particle standing alone ("No, it has to be steel", "No. Steel.",
-    "No - steel") is the answer, not a scope; a bare "No plastic" excludes it.
+    answer particle is the answer, not a scope, when it stands alone ("No, it
+    has to be steel", "No. Steel.", "No - steel") or a clause starts right after
+    it ("No it has to be steel", "No the steel one"); a bare "No plastic"
+    excludes it.
     """
     plain=' '.join(str(text or '').replace('’',"'").casefold().split())
-    plain=re.sub(r'^(?:no|nope|nah)\s*(?:[,.:;!—–]+|-+(?=\s|$)|$)\s*','',plain)
+    plain=re.sub(r"^(?:no|nope|nah)(?:\s*(?:[,.:;!—–]+|-+(?=\s|$)|$)\s*|\s+(?=(?:it|i|i'd|i'm|it's|that's|we|you|they|he|she|this|that|these|those|there|the|a|an|my|our|just|only|actually|rather|instead|thanks|thank|sorry|not|never|please)(?!\w)))",'',plain)
     found=set()
     for value in values:
         literal=str(value).casefold().strip()
