@@ -20,7 +20,7 @@ import time
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = 'multi_optimizer'
-IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v19'
+IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v20'
 STOP_STAGES=('extraction','compile','coverage','selection','dispatch','post_observation')
 MISSING = object()
 
@@ -1447,6 +1447,42 @@ def conversational(part,phase,total=None,currency=''):
     return bool(matched and total is not None and dec(matched[1])==total)
 
 
+def negated_literals(text,values):
+    """Values the raw reply places under its own negation or exclusion.
+
+    "neither X nor Y" and "not X or Y" exclude both members; a negator or an
+    exclusion head before a value in the same clause excludes it. A leading
+    answer particle ("No, it has to be steel") is the answer, not a scope.
+    """
+    plain=' '.join(str(text or '').replace('’',"'").casefold().split())
+    plain=re.sub(r'^(?:no|nope|nah)\b[\s,.:;—–-]*','',plain)
+    found=set()
+    for value in values:
+        literal=str(value).casefold().strip()
+        if not literal:continue
+        pattern=r'(?<!\w)'+re.escape(literal)+r'(?!\w)'
+        for match in re.finditer(pattern,plain):
+            clause=re.split(r'[.,;:!?—–]|\s-\s|\bbut\s+(?!not\b)',plain[:match.start()])[-1]
+            if re.search(r"\b(?:neither|nor|not|no|never|without|non|nothing|none|except|excluding|avoid|isn't|aren't|don't|doesn't|won't)\b",clause) or exclusion_marker(plain[:match.end()],literal) is not None:found.add(str(value));break
+    return found
+
+
+def reply_label_conflict(text,op,value):
+    """The raw reply contradicts the interpreted relation's polarity.
+
+    A positive label (eq, one_of) on a value the reply negates, or an exclusion
+    label (ne) on a value the reply plainly affirms, is contradicted.
+    """
+    values=[v for v in (value if isinstance(value,list) else [value]) if isinstance(v,(str,int,float)) and not isinstance(v,bool)]
+    plain=' '.join(str(text or '').replace('’',"'").casefold().split())
+    mentioned=[v for v in values if re.search(r'(?<!\w)'+re.escape(str(v).casefold())+r'(?!\w)',plain)]
+    if not mentioned:return False
+    negated=negated_literals(text,mentioned)
+    if op in ('eq','one_of'):return bool(negated)
+    if op=='ne':return len(negated)<len(mentioned)
+    return False
+
+
 def instruction_shape(part,coordinates,labels=()):
     """Validate the minimal surface of already committed coordinates only."""
     residue=re.sub(r'^\s*hmm\s*,\s*','',part.replace('’',"'"),flags=re.I)
@@ -2272,13 +2308,48 @@ class FrontierLedger:
         for sentence in re.findall(r'[^.;!?]+',self.request):
             text=words(sentence)
             if re.search(r'\b(?:cross(?:es|ing)? off|rul(?:e|es|ed|ing) out|exclud(?:e|es|ing)|leav(?:e|es|ing) out|steer clear of|skip(?:s|ping)?|avoid(?:s|ing)?|pass(?:es|ing)? on)\s+(?:anything|everything|any|all|every)\b',text) or re.search(r'\b(?:anything|everything|any|all)\s+(?:[\w-]+\s+){1,3}(?:can|may|should|must)\s+stay\s+on\s+the\s+shelf\b|^\s*no\s+(?:[\w-]+\s+){1,3}(?:ones?|items?|products?|options?|pairs?)\b|\b(?:is|are)\s+(?:a\s+)?(?:no-go|no go|off the table|not an option|out of the question|a deal-?breaker)\b',text):
-                if not any(rule.get('hard',True) is not False and isinstance(rule.get('quote'),str) and in_source(rule['quote'].strip().rstrip('.;!?').strip(),sentence) and words(str(rule.get('value'))) in text and (rule.get('op')=='ne' or rule.get('op')=='eq' and key in negated) for key,rule in self.rules.items()):raise ValueError('binding exclusion lacks a hard negative rule: '+stable(sentence.strip()))
+                if not any(rule.get('hard',True) is not False and isinstance(rule.get('quote'),str) and in_source(rule['quote'].strip().rstrip('.;!?').strip(),sentence) and words(str(rule.get('value'))) in text and (rule.get('op')=='ne' or rule.get('op')=='eq' and key in negated) for key,rule in self.rules.items()) and not self.exclusion_owner(sentence):raise ValueError('binding exclusion lacks a hard negative rule: '+stable(sentence.strip()))
             if len(self.items)>1 and re.search(r'\b(?:both|all of them|all items|the two|the pair|they)\b.*\b(?:(?:must|should|need to|have to|has to)\s+(?:be\s+)?(?:the\s+)?(?:same|matching|identical)|(?:must|should|need to|have to)\s+match)\b',text):
                 quotes=[row.get('quote') for row in self.relations if row.get('hard',True) is not False]+[(c.get('same_seller') or {}).get('quote')]
                 if not any(isinstance(q,str) and q.strip() and (in_source(q,sentence) or in_source(sentence.strip(),q)) for q in quotes):raise ValueError('cross-item agreement lacks a relation')
             if re.search(r'\bbefore (?:you |we )?(?:search|look|browse|shop)\w*\b',text) and re.search(r'\b(?:ask|tell|check with|confirm with|message|contact)\b',text) and not nonbinding_frame(sentence) or pre_search_contact(sentence):
                 # A duty quote may keep its own sentence punctuation.
                 if not any(isinstance(duty.get('quote'),str) and in_source(duty['quote'].strip().rstrip('.;!?').strip(),sentence) and duty.get('when','before_search')=='before_search' for duty in self.duties.values()):raise ValueError('before-search procedure lacks a duty')
+
+    def exclusion_owner(self,sentence):
+        """An exclusion sentence whose whole excluded content a native row already owns.
+
+        A money owner (budget, money bound or money debt) must quote this sentence
+        and hold its one operand with the same value and literal unit, and
+        nothing but that operand may remain excluded; the existing money
+        proposition check still validates the relation (a wrong one becomes
+        source debt, never an order). A validated Pareto objective owns a
+        dominance exclusion ("skip any chair another one beats on both") whose
+        sentence its quote covers. Anything else still needs a hard negative rule.
+        """
+        clause=' '.join(str(sentence).replace('’',"'").split()).strip(' .;!?')
+        if not clause:return False
+        objective=self.objective or {}
+        quote=str(objective.get('quote') or '').strip().rstrip('.;!?').strip()
+        if objective.get('mode')=='pareto' and len(objective.get('criteria') or [])>=2 and quote and in_source(clause,quote) and re.search(r'\b(?:beats?|beaten|dominat\w*|outperform\w*|outdo\w*|better on both|worse on both)\b',clause,re.I):return True
+        owners=[]
+        if isinstance(self.budget,dict):owners.append((self.budget.get('quote'),[self.budget.get('value')],self.budget.get('unit')))
+        debt=self.plan.get('money_uncertainty')
+        if isinstance(debt,dict) and isinstance(self.budget,dict):owners.append((debt.get('quote'),[self.budget.get('value')],self.budget.get('unit')))
+        for row in self.money_bounds or []:
+            if isinstance(row,dict):owners.append((row.get('quote'),[(row.get(side) or {}).get('value') for side in ('lower','upper') if isinstance(row.get(side),dict)],row.get('unit')))
+        for owner,values,unit in owners:
+            if not isinstance(owner,str) or not isinstance(unit,str) or not unit:continue
+            owner=owner.strip().rstrip('.;!?').strip()
+            if not owner or not (in_source(owner,clause) or in_source(clause,owner)):continue
+            spelled=monetary_spelling(clause,unit,True)
+            operands=list(re.finditer(r'(?<![\w.])([0-9]+(?:\.[0-9]+)?)\s+'+re.escape(unit)+r'(?!\w)',spelled))
+            if len(operands)!=1 or not any(dec(value) is not None and dec(value)==dec(operands[0][1]) for value in values):continue
+            residual=re.sub(r'\b(?:for\s+)?(?:(?:no|not)\s+)?(?:under|below|less than|cheaper than|lower than|over|above|more than|pricier than|dearer than|higher than|beyond|exceeding)\s*$',' ',spelled[:operands[0].start()],flags=re.I)+' '+spelled[operands[0].end():]
+            residual=re.sub(r"\b(?:cross(?:es|ing)? off|rul(?:e|es|ed|ing) out|exclud(?:e|es|ing)|leav(?:e|es|ing) out|steer clear of|skip(?:s|ping)?|avoid(?:s|ing)?|pass(?:es|ing)? on|(?:is|are)\s+(?:a\s+)?(?:no-go|no go|off the table|not an option|out of the question|a deal-?breaker|out)|(?:can|may|should|must)\s+stay\s+on\s+the\s+shelf|i refuse|refuse)\b",' ',residual,flags=re.I)
+            residual=re.sub(r"\b(?:anything|everything|any|all|every|nothing|items?|options?|ones?|products?|things?|stuff|that|which|costs?|costing|priced|for|me|please|i|is|are)\b",' ',residual,flags=re.I)
+            if not re.sub(r'[\s,;:.!?\-—–]+','',residual):return True
+        return False
 
     def _declarations(self,action):
         desc=self.tools[action['tool']].get('description','')
@@ -3288,7 +3359,7 @@ class FrontierLedger:
                 committed={str(v).casefold() for v in (rule.get('value') if isinstance(rule.get('value'),list) else [rule.get('value')]) if isinstance(v,(str,int,float)) and not isinstance(v,bool)}
                 others={str(o['fields'][rule['field']]).casefold() for o in self.offers.values() if isinstance(o['fields'].get(rule['field']),(str,int,float))}-committed
                 def named(value):return bool(value) and re.search(r'(?<!\w)'+re.escape(value)+r'(?!\w)',text)
-                negated=any(re.search(r'\b(?:not|no|non|never|without)\s+(?:[\w-]+\s+)?'+re.escape(value)+r'(?!\w)',text) or exclusion_marker(part,value) is not None for value in committed if value)
+                negated=bool(negated_literals(part,[value for value in committed if value]))
                 contrary=any(named(value) for value in others) or any(named(value) for value in committed) and negated!=(rule['op']=='ne')
                 if len(content)==1 and all(sub in content for sub in self.stance_parts(part)[1]) and rule['op'] in ('eq','ne','one_of') and not re.search(r'\d',part) and not contrary:return True
             # A reply to a required procedure question may authorize that
@@ -3909,6 +3980,12 @@ class BasketFrontierAgent:
         answer=self.infer('reply',{'kind':kind,'question':question,'reply':response,'current_requirements':self.state.rules,'budget':self.state.budget,'items':self.state.items,'selection_context':self.state.journal[source].get('selection_context'),'meaning_proposition':self.state.journal[source].get('meaning_binding')},validator=reply_object)
         if not isinstance(answer.get('reply',{}),dict) or not isinstance(answer.get('revisions',[]),list) or any(not isinstance(x,dict) for x in answer.get('revisions',[])):raise ValueError('malformed reply interpretation')
         changes=answer.get('revisions',[])
+        literal_reply=scalar_reply(response)
+        contradicted=[row for row in changes if isinstance(row.get('new_value',row.get('value')),dict) and str(row.get('target','')).startswith('predicate:') and reply_label_conflict(literal_reply,row['new_value'].get('op') if isinstance(row.get('new_value'),dict) else None,(row.get('new_value') or {}).get('value'))]
+        if contradicted:
+            # A relation the raw reply itself contradicts stays unresolved; nothing is bought on it.
+            changes=[row for row in changes if row not in contradicted]
+            self.state.pending.append({'target':'interpreted label contradicts the reply','detail':literal_reply,'clause':literal_reply,'quote':literal_reply,'source':source,'detail_only':True,'attempted':True})
         if changes:
             try:self.state.revise(changes,source)
             except ValueError:
@@ -4094,6 +4171,12 @@ class BasketFrontierAgent:
             if value.get('status')=='no_preference' and in_source(value.get('quote'),response):
                 self.preference_fields[(item,field)]='no_preference'
                 self.state.instruction_coverage.setdefault(source,{'witnesses':[]}).setdefault('no_preference',[]).append({'item':str(item),'field':field})
+            elif value.get('status')=='answered' and in_source(value.get('quote'),response) and value.get('op') in ('eq','ne','lt','le','gt','ge','one_of') and 'value' in value and reply_label_conflict(scalar_reply(response),value['op'],value['value']):
+                # The raw reply contradicts the label ("Neither steel nor aluminium"
+                # labelled one_of): the label stays unresolved and buys nothing.
+                self.preference_fields[(item,field)]='contradicted'
+                self.state.pending.append({'target':'interpreted label contradicts the reply','detail':scalar_reply(response),'clause':scalar_reply(response),'quote':scalar_reply(response),'source':source,'detail_only':True,'attempted':True})
+                self.emit('reply_label_contradicted',kind=kind)
             elif value.get('status')=='answered' and in_source(value.get('quote'),response) and value.get('op') in ('eq','ne','lt','le','gt','ge','one_of') and 'value' in value:
                 name='preference:'+item+':'+field;self.state.rules[name]={'key':name,'item':item,'field':field,'op':value['op'],'value':deepcopy(value['value']),'unit':value.get('unit',''),'hard':value.get('hard',True),'quote':value['quote'],'source':source};self.preference_fields[(item,field)]='answered';self.state.epoch+=1;self.state.consent=None;self.state.quotes.clear()
                 if value.get('hard',True) is not False:self.state.instruction_coverage.setdefault(source,{'witnesses':[]})['answered_clarification']={'quote':value['quote'],'rule':name}

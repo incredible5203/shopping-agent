@@ -22,7 +22,7 @@ from decimal import Decimal, InvalidOperation
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.obligation_graph.v20"
+IMPLEMENTATION_ID = "single_precision.obligation_graph.v21"
 ABSENT = object()
 
 
@@ -688,6 +688,14 @@ class PrecisionProofs:
                 self.compile_diagnostic = {"reason": "uncovered_request", "text": "".join(c for i, c in enumerate(self.query) if i not in covered), "known_targets": sorted(known)}
                 raise ValueError("uncovered_request")
         self.contract, self.items, self.roles = copy.deepcopy(raw), selected, roles
+        goal = self.contract.get("objective")
+        if isinstance(goal, dict) and goal.get("mode", "none") != "none" and goal.get("global", True) is not True and not self.local_objective_scope(goal):
+            # A compiled local scope for an extremum is accepted only when the
+            # shopper's own sentence restricts the comparison to a local set
+            # ("among the observed offers", "on the first page"); otherwise
+            # the objective stays global and needs a coverage proof.
+            goal["global"] = True
+            self.emit("objective_scope_globalised")
         ceiling, currency = decimal(rules.get("budget")), str(rules.get("money_unit", ""))
         if not currency.strip():
             # The source cap is accounted for independently of the compiled
@@ -742,6 +750,19 @@ class PrecisionProofs:
             self.limit = max(0, source_steps)
             self.emit("source_limit_bound", resource="steps", limit=self.limit)
         self.emit("compiled_request", items=len(selected), conditions=len(known), content_hash=digest(raw))
+
+    def local_objective_scope(self, goal):
+        """Does the source sentence carrying this objective restrict it to a
+        local set of results rather than every matching listing?"""
+        quote = goal.get("quote") if isinstance(goal.get("quote"), str) else ""
+        sentences = [part for part in re.split(r"(?<=[.!?;])\s+", self.query) if quote and quote in part]
+        local = (r"\b(?:on|from|in|of|among)\s+(?:the\s+)?first\s+(?:page|few|results?|listings?|hits?)\b"
+                 r"|\b(?:from|among|of|in)\s+(?:these|those|the)\s+(?:(?:observed|seen|shown|listed|found|displayed|returned|current)\s+)?(?:search\s+)?(?:results|listings|hits|offers|options)\b(?!\s+that\s+(?:fit|match|qualify))"
+                 r"|\b(?:from|among|of|in)\s+(?:the\s+)?(?:observed|seen|shown|listed|found|displayed|returned)\s+(?:offers|listings|results|items|options|ones)\b"
+                 r"|\b(?:from|among|of|in)\s+(?:the\s+)?ones\s+(?:you|we)\s+(?:find|found|see|saw|get|got|show|showed|list|listed)\b"
+                 r"|\b(?:in|from|on)\s+(?:this|that|your|the\s+current)\s+(?:search|page|result\s+page|list)\b"
+                 r"|\bwhatever\s+(?:you|the\s+search)\s+(?:find|finds|shows?|returns?)\b")
+        return any(re.search(local, sentence, re.I) and not re.search(r"\b(?:whole|entire|every|all)\s+(?:store|shop|catalog(?:ue)?|listings?)\b", sentence, re.I) for sentence in sentences)
 
     def source_message_limit(self):
         """The tightest message allowance the shopper's own text states.
@@ -1411,6 +1432,23 @@ class PrecisionProofs:
             # The page node carries its declared route; the graph's native
             # page follow-up reads it from the descriptor's cursor path.
             descriptor = {**descriptor, "paths": {**descriptor.get("paths", {}), "cursor": cursor_path}}
+            stub = copy.deepcopy(args_sent)
+            bind(stub, cursor_path, None)
+            chain = self.pages.get(digest((item, descriptor["name"], stub, self.revision)))
+            if chain is not None and not isinstance(rows, list) and isinstance(chain.get("rows_path"), list):
+                # A page that binds no element record (an empty or past-the-
+                # end page) is read through the chain's own collection path.
+                rows_path, id_path = chain["rows_path"], chain.get("id_path", id_path)
+                rows = lookup(observation, rows_path)
+                if route and route["kind"] == "page" and type(lookup(args_sent, cursor_path, None)) is int and not (isinstance(rows, list) and rows) and type(more) is not bool:
+                    following = None
+            if chain is not None and not isinstance(rows, list):
+                # Nothing readable came back for this continuation: re-requesting
+                # the identical page cannot establish any further proof.
+                chain["next"] = None
+                chain["seen"].add(digest(lookup(args_sent, cursor_path, route["first"] if route and route["kind"] == "page" else None)))
+                self.emit("blocked", reason="continuation_without_result")
+                return
         statement = lookup(observation, proof.get("complete_path")) if isinstance(proof.get("complete_path"), list) else ABSENT
         returned = lookup(observation, proof.get("returned_path")) if isinstance(proof.get("returned_path"), list) else ABSENT
         if statement is False:
@@ -1451,6 +1489,15 @@ class PrecisionProofs:
                 page["invalid"] = True
             self.coverage.pop(item, None)
             page["declared"] = False
+        page.setdefault("rows_path", rows_path)
+        page.setdefault("id_path", id_path)
+        # A continuation page that returns only listings already seen in this
+        # chain makes no progress; following it again cannot add proof.
+        stalled = bool(page["seen"]) and marker not in page["seen"] and bool(ids) and ids <= page["ids"]
+        if stalled:
+            page["invalid"] = True
+            self.coverage.pop(item, None)
+            self.emit("blocked", reason="continuation_without_progress")
         page["seen"].add(marker)
         page["ids"].update(ids)
         if following is ABSENT:
