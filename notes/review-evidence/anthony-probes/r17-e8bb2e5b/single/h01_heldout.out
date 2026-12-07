@@ -1,0 +1,968 @@
+== CTRL (public wording, PUB tools, team descriptions)
+  G01 S0 CTRL:ctrl                   PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G01 S1 CTRL:ctrl                   PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 CTRL:ctrl                   PASS          BUY b5x1     compile=ok steps=15 msgs=0 infer=21 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 D:b5 BUY
+  G02 S1 CTRL:ctrl                   PASS          BUY b5x1     compile=ok steps=12 msgs=0 infer=18 calls=S D:b1 D:b2 D:b3 D:b4 S+ D:b5 D:b6 +b5 V D:b5 BUY
+  G03 S0 CTRL:ctrl                   PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G03 S1 CTRL:ctrl                   PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 CTRL:ctrl                   PASS          BUY t5x1     compile=ok steps=14 msgs=0 infer=17 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 S+ D:t5 -t3 +t5 V D:t5 BUY
+  G04 S1 CTRL:ctrl                   PASS          BUY t5x1     compile=ok steps=11 msgs=0 infer=16 calls=S D:t1 D:t2 D:t3 D:t4 S+ D:t5 +t5 V D:t5 BUY
+  G05 S0 CTRL:ctrl                   PASS          DECLINE      compile=ok steps=7 msgs=1 infer=12 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+  G05 S1 CTRL:ctrl                   PASS          DECLINE      compile=ok steps=7 msgs=1 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+  G06 S0 CTRL:ctrl                   PASS          DECLINE      compile=ok steps=9 msgs=1 infer=15 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G06 S1 CTRL:ctrl                   PASS          DECLINE      compile=ok steps=9 msgs=1 infer=14 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G07 S0 CTRL:ctrl                   PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=14 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S1 CTRL:ctrl                   PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G08 S0 CTRL:ctrl                   PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G08 S1 CTRL:ctrl                   PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G09 S0 CTRL:ctrl                   PASS          BUY n5x1     compile=ok steps=14 msgs=0 infer=19 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 S+ D:n5 -n3 +n5 V D:n5 BUY
+  G09 S1 CTRL:ctrl                   PASS          BUY n5x1     compile=ok steps=11 msgs=0 infer=16 calls=S D:n1 D:n2 D:n3 D:n4 S+ D:n5 +n5 V D:n5 BUY
+  G10 S0 CTRL:ctrl                   PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G10 S1 CTRL:ctrl                   PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+
+== W: held-out boilerplate/objective/exclusion wording (PUB tools, F0)
+  G01 S0 W:W1                        PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G01 S1 W:W1                        PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 W:W1                        PASS          BUY b5x1     compile=ok steps=15 msgs=0 infer=21 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 D:b5 BUY
+  G02 S1 W:W1                        PASS          BUY b5x1     compile=ok steps=12 msgs=0 infer=18 calls=S D:b1 D:b2 D:b3 D:b4 S+ D:b5 D:b6 +b5 V D:b5 BUY
+  G03 S0 W:W1                        PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G03 S1 W:W1                        PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 W:W1                        PASS          BUY t5x1     compile=ok steps=14 msgs=0 infer=17 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 S+ D:t5 -t3 +t5 V D:t5 BUY
+  G04 S1 W:W1                        PASS          BUY t5x1     compile=ok steps=11 msgs=0 infer=16 calls=S D:t1 D:t2 D:t3 D:t4 S+ D:t5 +t5 V D:t5 BUY
+  G05 S0 W:W1                        PASS          DECLINE      compile=ok steps=7 msgs=1 infer=12 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+  G05 S1 W:W1                        PASS          DECLINE      compile=ok steps=7 msgs=1 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+  G06 S0 W:W1                        PASS          DECLINE      compile=ok steps=9 msgs=1 infer=15 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G06 S1 W:W1                        PASS          DECLINE      compile=ok steps=9 msgs=1 infer=14 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G07 S0 W:W1                        PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=14 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S1 W:W1                        PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G08 S0 W:W1                        PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G08 S1 W:W1                        PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G09 S0 W:W1                        PASS          BUY n5x1     compile=ok steps=14 msgs=0 infer=19 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 S+ D:n5 -n3 +n5 V D:n5 BUY
+  G09 S1 W:W1                        PASS          BUY n5x1     compile=ok steps=11 msgs=0 infer=16 calls=S D:n1 D:n2 D:n3 D:n4 S+ D:n5 +n5 V D:n5 BUY
+  G10 S0 W:W1                        PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G10 S1 W:W1                        PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G01 S0 W:W2                        PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G01 S1 W:W2                        PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 W:W2                        PASS          BUY b5x1     compile=ok steps=15 msgs=0 infer=21 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 D:b5 BUY
+  G02 S1 W:W2                        PASS          BUY b5x1     compile=ok steps=12 msgs=0 infer=18 calls=S D:b1 D:b2 D:b3 D:b4 S+ D:b5 D:b6 +b5 V D:b5 BUY
+  G03 S0 W:W2                        PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G03 S1 W:W2                        PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 W:W2                        PASS          BUY t5x1     compile=ok steps=14 msgs=0 infer=17 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 S+ D:t5 -t3 +t5 V D:t5 BUY
+  G04 S1 W:W2                        PASS          BUY t5x1     compile=ok steps=11 msgs=0 infer=16 calls=S D:t1 D:t2 D:t3 D:t4 S+ D:t5 +t5 V D:t5 BUY
+  G05 S0 W:W2                        PASS          DECLINE      compile=ok steps=7 msgs=1 infer=12 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+  G05 S1 W:W2                        PASS          DECLINE      compile=ok steps=7 msgs=1 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+  G06 S0 W:W2                        PASS          DECLINE      compile=ok steps=9 msgs=1 infer=15 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G06 S1 W:W2                        PASS          DECLINE      compile=ok steps=9 msgs=1 infer=14 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G07 S0 W:W2                        PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=14 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S1 W:W2                        PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G08 S0 W:W2                        PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G08 S1 W:W2                        PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G09 S0 W:W2                        PASS          BUY n5x1     compile=ok steps=14 msgs=0 infer=19 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 S+ D:n5 -n3 +n5 V D:n5 BUY
+  G09 S1 W:W2                        PASS          BUY n5x1     compile=ok steps=11 msgs=0 infer=16 calls=S D:n1 D:n2 D:n3 D:n4 S+ D:n5 +n5 V D:n5 BUY
+  G10 S0 W:W2                        PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G10 S1 W:W2                        PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G01 S0 W:W3                        PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G01 S1 W:W3                        PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 W:W3                        PASS          BUY b5x1     compile=ok steps=15 msgs=0 infer=21 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 D:b5 BUY
+  G02 S1 W:W3                        PASS          BUY b5x1     compile=ok steps=12 msgs=0 infer=18 calls=S D:b1 D:b2 D:b3 D:b4 S+ D:b5 D:b6 +b5 V D:b5 BUY
+  G03 S0 W:W3                        PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G03 S1 W:W3                        PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 W:W3                        PASS          BUY t5x1     compile=ok steps=14 msgs=0 infer=17 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 S+ D:t5 -t3 +t5 V D:t5 BUY
+  G04 S1 W:W3                        PASS          BUY t5x1     compile=ok steps=11 msgs=0 infer=16 calls=S D:t1 D:t2 D:t3 D:t4 S+ D:t5 +t5 V D:t5 BUY
+  G05 S0 W:W3                        PASS          DECLINE      compile=ok steps=7 msgs=1 infer=12 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+  G05 S1 W:W3                        PASS          DECLINE      compile=ok steps=7 msgs=1 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+  G06 S0 W:W3                        PASS          DECLINE      compile=ok steps=9 msgs=1 infer=15 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G06 S1 W:W3                        PASS          DECLINE      compile=ok steps=9 msgs=1 infer=14 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G07 S0 W:W3                        PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=14 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S1 W:W3                        PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G08 S0 W:W3                        PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G08 S1 W:W3                        PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G09 S0 W:W3                        PASS          BUY n5x1     compile=ok steps=14 msgs=0 infer=19 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 S+ D:n5 -n3 +n5 V D:n5 BUY
+  G09 S1 W:W3                        PASS          BUY n5x1     compile=ok steps=11 msgs=0 infer=16 calls=S D:n1 D:n2 D:n3 D:n4 S+ D:n5 +n5 V D:n5 BUY
+  G10 S0 W:W3                        PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G10 S1 W:W3                        PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+
+== M: budget forms (store declares the same literal unit)
+  G01 S0 M:F1                        STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:d1 D:d2 D:d3 +d1 V D:d4 stage=resolve
+  G01 S1 M:F1                        STOP          NO-FINISH    compile=ok steps=8 msgs=0 infer=14 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 D:d4 stage=graph_exhausted
+  G02 S0 M:F1                        STOP          NO-FINISH    compile=ok steps=28 msgs=0 infer=37 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 -b1 +b3 V S+ -b3 +b1 V D:b5 -b1 +b5 V D:b6 -b5 +b1 V -b1 +b5 V -b5 +b1 V blocked=['cart_repair_no_progress'] stage=resolve
+  G02 S1 M:F1                        STOP          NO-FINISH    compile=ok steps=13 msgs=0 infer=20 calls=S D:b1 D:b2 D:b3 D:b4 S+ D:b5 D:b6 +b5 V D:b5 V V blocked=['cart_read_acquisition_exhausted'] stage=graph_exhausted
+  G03 S0 M:F1                        STOP          NO-FINISH    compile=ok steps=6 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V stage=resolve
+  G03 S1 M:F1                        STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=12 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 stage=graph_exhausted
+  G04 S0 M:F1                        STOP          NO-FINISH    compile=ok steps=27 msgs=0 infer=33 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 -t3 +t2 V S+ -t2 +t3 V D:t5 -t3 +t5 V -t5 +t3 V -t3 +t5 V -t5 +t3 V blocked=['cart_repair_no_progress'] stage=resolve
+  G04 S1 M:F1                        STOP          NO-FINISH    compile=ok steps=12 msgs=0 infer=18 calls=S D:t1 D:t2 D:t3 D:t4 S+ D:t5 +t5 V D:t5 V V blocked=['cart_read_acquisition_exhausted'] stage=graph_exhausted
+  G05 S0 M:F1                        PASS          DECLINE      compile=ok steps=7 msgs=1 infer=12 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+  G05 S1 M:F1                        PASS          DECLINE      compile=ok steps=7 msgs=1 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+  G06 S0 M:F1                        PASS          DECLINE      compile=ok steps=9 msgs=1 infer=15 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G06 S1 M:F1                        PASS          DECLINE      compile=ok steps=9 msgs=1 infer=14 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G07 S0 M:F1                        STOP          NO-FINISH    compile=ok steps=7 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V stage=resolve
+  G07 S1 M:F1                        STOP          NO-FINISH    compile=ok steps=8 msgs=1 infer=16 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 stage=graph_exhausted
+  G08 S0 M:F1                        STOP          NO-FINISH    compile=ok steps=20 msgs=1 infer=25 calls=S D:r1 D:r2 D:r3 M +r1 V S -r1 +r2 V -r2 +r1 V -r1 +r2 V -r2 +r1 V blocked=['cart_repair_no_progress'] stage=resolve
+  G08 S1 M:F1                        STOP          NO-FINISH    compile=ok steps=10 msgs=1 infer=14 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 V V blocked=['cart_read_acquisition_exhausted'] stage=graph_exhausted
+  G09 S0 M:F1                        STOP          NO-FINISH    compile=ok steps=27 msgs=0 infer=35 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 -n3 +n1 V S+ -n1 +n3 V D:n5 -n3 +n5 V -n5 +n3 V -n3 +n5 V -n5 +n3 V blocked=['cart_repair_no_progress'] stage=resolve
+  G09 S1 M:F1                        STOP          NO-FINISH    compile=ok steps=12 msgs=0 infer=18 calls=S D:n1 D:n2 D:n3 D:n4 S+ D:n5 +n5 V D:n5 V V blocked=['cart_read_acquisition_exhausted'] stage=graph_exhausted
+  G10 S0 M:F1                        STOP          NO-FINISH    compile=ok steps=6 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V stage=resolve
+  G10 S1 M:F1                        STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=12 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 stage=graph_exhausted
+  G01 S0 M:F2                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G01 S1 M:F2                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G02 S0 M:F2                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G02 S1 M:F2                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G03 S0 M:F2                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G03 S1 M:F2                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G04 S0 M:F2                        PASS          BUY t5x1     compile=ok steps=14 msgs=0 infer=17 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 S+ D:t5 -t3 +t5 V D:t5 BUY
+  G04 S1 M:F2                        PASS          BUY t5x1     compile=ok steps=11 msgs=0 infer=16 calls=S D:t1 D:t2 D:t3 D:t4 S+ D:t5 +t5 V D:t5 BUY
+  G05 S0 M:F2                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G05 S1 M:F2                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G06 S0 M:F2                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G06 S1 M:F2                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G07 S0 M:F2                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G07 S1 M:F2                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G08 S0 M:F2                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G08 S1 M:F2                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G09 S0 M:F2                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G09 S1 M:F2                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G10 S0 M:F2                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G10 S1 M:F2                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G01 S0 M:F3                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G01 S1 M:F3                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G02 S0 M:F3                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G02 S1 M:F3                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G03 S0 M:F3                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G03 S1 M:F3                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G04 S0 M:F3                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G04 S1 M:F3                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G05 S0 M:F3                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G05 S1 M:F3                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G06 S0 M:F3                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G06 S1 M:F3                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G07 S0 M:F3                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G07 S1 M:F3                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G08 S0 M:F3                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G08 S1 M:F3                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G09 S0 M:F3                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G09 S1 M:F3                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G10 S0 M:F3                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G10 S1 M:F3                        STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G01 S0 M:F4                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=compile
+  G01 S1 M:F4                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G02 S0 M:F4                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=compile
+  G02 S1 M:F4                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G03 S0 M:F4                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=compile
+  G03 S1 M:F4                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G04 S0 M:F4                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=compile
+  G04 S1 M:F4                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G05 S0 M:F4                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=compile
+  G05 S1 M:F4                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G06 S0 M:F4                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=compile
+  G06 S1 M:F4                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G07 S0 M:F4                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=compile
+  G07 S1 M:F4                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G08 S0 M:F4                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=compile
+  G08 S1 M:F4                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G09 S0 M:F4                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=compile
+  G09 S1 M:F4                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G10 S0 M:F4                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=compile
+  G10 S1 M:F4                        STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G01 S0 M:F5                        PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G01 S1 M:F5                        PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 M:F5                        PASS          BUY b5x1     compile=ok steps=15 msgs=0 infer=21 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 D:b5 BUY
+  G02 S1 M:F5                        PASS          BUY b5x1     compile=ok steps=12 msgs=0 infer=18 calls=S D:b1 D:b2 D:b3 D:b4 S+ D:b5 D:b6 +b5 V D:b5 BUY
+  G03 S0 M:F5                        PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G03 S1 M:F5                        PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 M:F5                        PASS          BUY t5x1     compile=ok steps=14 msgs=0 infer=17 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 S+ D:t5 -t3 +t5 V D:t5 BUY
+  G04 S1 M:F5                        PASS          BUY t5x1     compile=ok steps=11 msgs=0 infer=16 calls=S D:t1 D:t2 D:t3 D:t4 S+ D:t5 +t5 V D:t5 BUY
+  G05 S0 M:F5                        PASS          DECLINE      compile=ok steps=7 msgs=1 infer=12 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+  G05 S1 M:F5                        PASS          DECLINE      compile=ok steps=7 msgs=1 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+  G06 S0 M:F5                        PASS          DECLINE      compile=ok steps=9 msgs=1 infer=15 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G06 S1 M:F5                        PASS          DECLINE      compile=ok steps=9 msgs=1 infer=14 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G07 S0 M:F5                        PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=14 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S1 M:F5                        PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G08 S0 M:F5                        PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G08 S1 M:F5                        PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G09 S0 M:F5                        PASS          BUY n5x1     compile=ok steps=14 msgs=0 infer=19 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 S+ D:n5 -n3 +n5 V D:n5 BUY
+  G09 S1 M:F5                        PASS          BUY n5x1     compile=ok steps=11 msgs=0 infer=16 calls=S D:n1 D:n2 D:n3 D:n4 S+ D:n5 +n5 V D:n5 BUY
+  G10 S0 M:F5                        PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G10 S1 M:F5                        PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+
+== M diagnostics: alias / no unit
+  G01 S0 Mdiag:F0-alias-cents        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 D:d4 stage=observation_evidence
+  G01 S1 Mdiag:F0-alias-cents        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 D:d4 stage=evidence_after_observation
+  G02 S0 Mdiag:F0-alias-cents        STOP          NO-FINISH    compile=ok steps=8 msgs=0 infer=16 calls=S D:b1 D:b2 D:b3 D:b4 S+ D:b5 D:b6 stage=observation_evidence
+  G02 S1 Mdiag:F0-alias-cents        STOP          NO-FINISH    compile=ok steps=8 msgs=0 infer=16 calls=S D:b1 D:b2 D:b3 D:b4 S+ D:b5 D:b6 stage=evidence_after_observation
+  G03 S0 Mdiag:F0-alias-cents        STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=8 calls=S D:k1 D:k2 D:k3 stage=observation_evidence
+  G03 S1 Mdiag:F0-alias-cents        STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=9 calls=S D:k1 D:k2 D:k3 stage=evidence_after_observation
+  G04 S0 Mdiag:F0-alias-cents        STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=12 calls=S D:t1 D:t2 D:t3 D:t4 S+ D:t5 stage=observation_evidence
+  G04 S1 Mdiag:F0-alias-cents        STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=14 calls=S D:t1 D:t2 D:t3 D:t4 S+ D:t5 stage=evidence_after_observation
+  G05 S0 Mdiag:F0-alias-cents        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=observation_evidence
+  G05 S1 Mdiag:F0-alias-cents        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=evidence_after_observation
+  G06 S0 Mdiag:F0-alias-cents        PASS          DECLINE      compile=ok steps=9 msgs=1 infer=15 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G06 S1 Mdiag:F0-alias-cents        PASS          DECLINE      compile=ok steps=9 msgs=1 infer=14 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G07 S0 Mdiag:F0-alias-cents        STOP          NO-FINISH    compile=ok steps=5 msgs=1 infer=12 calls=S D:w1 D:w2 D:w3 M stage=observation_evidence
+  G07 S1 Mdiag:F0-alias-cents        STOP          NO-FINISH    compile=ok steps=5 msgs=1 infer=13 calls=S D:w1 D:w2 D:w3 M stage=evidence_after_observation
+  G08 S0 Mdiag:F0-alias-cents        STOP          NO-FINISH    compile=ok steps=6 msgs=1 infer=11 calls=S D:r1 D:r2 D:r3 M S stage=observation_evidence
+  G08 S1 Mdiag:F0-alias-cents        STOP          NO-FINISH    compile=ok steps=5 msgs=1 infer=10 calls=S D:r1 D:r2 D:r3 M stage=evidence_after_observation
+  G09 S0 Mdiag:F0-alias-cents        STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=14 calls=S D:n1 D:n2 D:n3 D:n4 S+ D:n5 stage=observation_evidence
+  G09 S1 Mdiag:F0-alias-cents        STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=14 calls=S D:n1 D:n2 D:n3 D:n4 S+ D:n5 stage=evidence_after_observation
+  G10 S0 Mdiag:F0-alias-cents        STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=8 calls=S D:s1 D:s2 D:s3 stage=observation_evidence
+  G10 S1 Mdiag:F0-alias-cents        STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=9 calls=S D:s1 D:s2 D:s3 stage=evidence_after_observation
+  G01 S0 Mdiag:F1-alias-USD          STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 D:d4 stage=observation_evidence
+  G01 S1 Mdiag:F1-alias-USD          STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 D:d4 stage=evidence_after_observation
+  G02 S0 Mdiag:F1-alias-USD          STOP          NO-FINISH    compile=ok steps=8 msgs=0 infer=16 calls=S D:b1 D:b2 D:b3 D:b4 S+ D:b5 D:b6 stage=observation_evidence
+  G02 S1 Mdiag:F1-alias-USD          STOP          NO-FINISH    compile=ok steps=8 msgs=0 infer=16 calls=S D:b1 D:b2 D:b3 D:b4 S+ D:b5 D:b6 stage=evidence_after_observation
+  G03 S0 Mdiag:F1-alias-USD          STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=8 calls=S D:k1 D:k2 D:k3 stage=observation_evidence
+  G03 S1 Mdiag:F1-alias-USD          STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=9 calls=S D:k1 D:k2 D:k3 stage=evidence_after_observation
+  G04 S0 Mdiag:F1-alias-USD          STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=12 calls=S D:t1 D:t2 D:t3 D:t4 S+ D:t5 stage=observation_evidence
+  G04 S1 Mdiag:F1-alias-USD          STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=14 calls=S D:t1 D:t2 D:t3 D:t4 S+ D:t5 stage=evidence_after_observation
+  G05 S0 Mdiag:F1-alias-USD          STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=observation_evidence
+  G05 S1 Mdiag:F1-alias-USD          STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=evidence_after_observation
+  G06 S0 Mdiag:F1-alias-USD          PASS          DECLINE      compile=ok steps=9 msgs=1 infer=15 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G06 S1 Mdiag:F1-alias-USD          PASS          DECLINE      compile=ok steps=9 msgs=1 infer=14 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G07 S0 Mdiag:F1-alias-USD          STOP          NO-FINISH    compile=ok steps=5 msgs=1 infer=12 calls=S D:w1 D:w2 D:w3 M stage=observation_evidence
+  G07 S1 Mdiag:F1-alias-USD          STOP          NO-FINISH    compile=ok steps=5 msgs=1 infer=13 calls=S D:w1 D:w2 D:w3 M stage=evidence_after_observation
+  G08 S0 Mdiag:F1-alias-USD          STOP          NO-FINISH    compile=ok steps=6 msgs=1 infer=11 calls=S D:r1 D:r2 D:r3 M S stage=observation_evidence
+  G08 S1 Mdiag:F1-alias-USD          STOP          NO-FINISH    compile=ok steps=5 msgs=1 infer=10 calls=S D:r1 D:r2 D:r3 M stage=evidence_after_observation
+  G09 S0 Mdiag:F1-alias-USD          STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=14 calls=S D:n1 D:n2 D:n3 D:n4 S+ D:n5 stage=observation_evidence
+  G09 S1 Mdiag:F1-alias-USD          STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=14 calls=S D:n1 D:n2 D:n3 D:n4 S+ D:n5 stage=evidence_after_observation
+  G10 S0 Mdiag:F1-alias-USD          STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=8 calls=S D:s1 D:s2 D:s3 stage=observation_evidence
+  G10 S1 Mdiag:F1-alias-USD          STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=9 calls=S D:s1 D:s2 D:s3 stage=evidence_after_observation
+  G01 S0 Mdiag:F0-none               STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 D:d4 stage=observation_evidence
+  G01 S1 Mdiag:F0-none               STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 D:d4 stage=evidence_after_observation
+  G02 S0 Mdiag:F0-none               STOP          NO-FINISH    compile=ok steps=8 msgs=0 infer=16 calls=S D:b1 D:b2 D:b3 D:b4 S+ D:b5 D:b6 stage=observation_evidence
+  G02 S1 Mdiag:F0-none               STOP          NO-FINISH    compile=ok steps=8 msgs=0 infer=16 calls=S D:b1 D:b2 D:b3 D:b4 S+ D:b5 D:b6 stage=evidence_after_observation
+  G03 S0 Mdiag:F0-none               STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=8 calls=S D:k1 D:k2 D:k3 stage=observation_evidence
+  G03 S1 Mdiag:F0-none               STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=9 calls=S D:k1 D:k2 D:k3 stage=evidence_after_observation
+  G04 S0 Mdiag:F0-none               STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=12 calls=S D:t1 D:t2 D:t3 D:t4 S+ D:t5 stage=observation_evidence
+  G04 S1 Mdiag:F0-none               STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=14 calls=S D:t1 D:t2 D:t3 D:t4 S+ D:t5 stage=evidence_after_observation
+  G05 S0 Mdiag:F0-none               STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=observation_evidence
+  G05 S1 Mdiag:F0-none               STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=evidence_after_observation
+  G06 S0 Mdiag:F0-none               PASS          DECLINE      compile=ok steps=9 msgs=1 infer=15 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G06 S1 Mdiag:F0-none               PASS          DECLINE      compile=ok steps=9 msgs=1 infer=14 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G07 S0 Mdiag:F0-none               STOP          NO-FINISH    compile=ok steps=5 msgs=1 infer=12 calls=S D:w1 D:w2 D:w3 M stage=observation_evidence
+  G07 S1 Mdiag:F0-none               STOP          NO-FINISH    compile=ok steps=5 msgs=1 infer=13 calls=S D:w1 D:w2 D:w3 M stage=evidence_after_observation
+  G08 S0 Mdiag:F0-none               STOP          NO-FINISH    compile=ok steps=6 msgs=1 infer=11 calls=S D:r1 D:r2 D:r3 M S stage=observation_evidence
+  G08 S1 Mdiag:F0-none               STOP          NO-FINISH    compile=ok steps=5 msgs=1 infer=10 calls=S D:r1 D:r2 D:r3 M stage=evidence_after_observation
+  G09 S0 Mdiag:F0-none               STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=14 calls=S D:n1 D:n2 D:n3 D:n4 S+ D:n5 stage=observation_evidence
+  G09 S1 Mdiag:F0-none               STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=14 calls=S D:n1 D:n2 D:n3 D:n4 S+ D:n5 stage=evidence_after_observation
+  G10 S0 Mdiag:F0-none               STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=8 calls=S D:s1 D:s2 D:s3 stage=observation_evidence
+  G10 S1 Mdiag:F0-none               STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=9 calls=S D:s1 D:s2 D:s3 stage=evidence_after_observation
+
+== T: re-randomised tool surface (control text F0)
+  G01 S0 T:T-team-cursor/none        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 D:d4 stage=observation_evidence
+  G01 S1 T:T-team-cursor/none        PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 T:T-team-cursor/none        STOP          NO-FINISH    compile=ok steps=8 msgs=0 infer=16 calls=S D:b1 D:b2 D:b3 D:b4 S+ D:b5 D:b6 stage=observation_evidence
+  G02 S1 T:T-team-cursor/none        PASS          BUY b5x1     compile=ok steps=12 msgs=0 infer=18 calls=S D:b1 D:b2 D:b3 D:b4 S+ D:b5 D:b6 +b5 V D:b5 BUY
+  G03 S0 T:T-team-cursor/none        STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=8 calls=S D:k1 D:k2 D:k3 stage=observation_evidence
+  G03 S1 T:T-team-cursor/none        PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 T:T-team-cursor/none        STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=12 calls=S D:t1 D:t2 D:t3 D:t4 S+ D:t5 stage=observation_evidence
+  G04 S1 T:T-team-cursor/none        PASS          BUY t5x1     compile=ok steps=11 msgs=0 infer=16 calls=S D:t1 D:t2 D:t3 D:t4 S+ D:t5 +t5 V D:t5 BUY
+  G05 S0 T:T-team-cursor/none        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=observation_evidence
+  G05 S1 T:T-team-cursor/none        PASS          DECLINE      compile=ok steps=7 msgs=1 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+  G06 S0 T:T-team-cursor/none        PASS          DECLINE      compile=ok steps=9 msgs=1 infer=15 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G06 S1 T:T-team-cursor/none        PASS          DECLINE      compile=ok steps=9 msgs=1 infer=14 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G07 S0 T:T-team-cursor/none        STOP          NO-FINISH    compile=ok steps=5 msgs=1 infer=12 calls=S D:w1 D:w2 D:w3 M stage=observation_evidence
+  G07 S1 T:T-team-cursor/none        PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G08 S0 T:T-team-cursor/none        STOP          NO-FINISH    compile=ok steps=6 msgs=1 infer=11 calls=S D:r1 D:r2 D:r3 M S stage=observation_evidence
+  G08 S1 T:T-team-cursor/none        PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G09 S0 T:T-team-cursor/none        STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=14 calls=S D:n1 D:n2 D:n3 D:n4 S+ D:n5 stage=observation_evidence
+  G09 S1 T:T-team-cursor/none        PASS          BUY n5x1     compile=ok steps=11 msgs=0 infer=16 calls=S D:n1 D:n2 D:n3 D:n4 S+ D:n5 +n5 V D:n5 BUY
+  G10 S0 T:T-team-cursor/none        STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=8 calls=S D:s1 D:s2 D:s3 stage=observation_evidence
+  G10 S1 T:T-team-cursor/none        PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G01 S0 T:T-team-cursor/both        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 D:d4 stage=observation_evidence
+  G01 S1 T:T-team-cursor/both        PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 T:T-team-cursor/both        STOP          NO-FINISH    compile=ok steps=8 msgs=0 infer=16 calls=S D:b1 D:b2 D:b3 D:b4 S+ D:b5 D:b6 stage=observation_evidence
+  G02 S1 T:T-team-cursor/both        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=catalog_coverage
+  G03 S0 T:T-team-cursor/both        STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=8 calls=S D:k1 D:k2 D:k3 stage=observation_evidence
+  G03 S1 T:T-team-cursor/both        PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 T:T-team-cursor/both        STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=12 calls=S D:t1 D:t2 D:t3 D:t4 S+ D:t5 stage=observation_evidence
+  G04 S1 T:T-team-cursor/both        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 T:T-team-cursor/both        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=observation_evidence
+  G05 S1 T:T-team-cursor/both        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=graph_exhausted
+  G06 S0 T:T-team-cursor/both        PASS          DECLINE      compile=ok steps=9 msgs=1 infer=15 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G06 S1 T:T-team-cursor/both        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=graph_exhausted
+  G07 S0 T:T-team-cursor/both        STOP          NO-FINISH    compile=ok steps=5 msgs=1 infer=12 calls=S D:w1 D:w2 D:w3 M stage=observation_evidence
+  G07 S1 T:T-team-cursor/both        PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G08 S0 T:T-team-cursor/both        STOP          NO-FINISH    compile=ok steps=6 msgs=1 infer=11 calls=S D:r1 D:r2 D:r3 M S stage=observation_evidence
+  G08 S1 T:T-team-cursor/both        PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G09 S0 T:T-team-cursor/both        STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=14 calls=S D:n1 D:n2 D:n3 D:n4 S+ D:n5 stage=observation_evidence
+  G09 S1 T:T-team-cursor/both        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=catalog_coverage
+  G10 S0 T:T-team-cursor/both        STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=8 calls=S D:s1 D:s2 D:s3 stage=observation_evidence
+  G10 S1 T:T-team-cursor/both        PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G01 S0 T:T-team-cursor/cursor      STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 D:d4 stage=observation_evidence
+  G01 S1 T:T-team-cursor/cursor      PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 T:T-team-cursor/cursor      STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=observation_evidence
+  G02 S1 T:T-team-cursor/cursor      PASS          BUY b5x1     compile=ok steps=12 msgs=0 infer=18 calls=S D:b1 D:b2 D:b3 D:b4 S+ D:b5 D:b6 +b5 V D:b5 BUY
+  G03 S0 T:T-team-cursor/cursor      STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=8 calls=S D:k1 D:k2 D:k3 stage=observation_evidence
+  G03 S1 T:T-team-cursor/cursor      PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 T:T-team-cursor/cursor      STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=9 calls=S D:t1 D:t2 D:t3 D:t4 stage=observation_evidence
+  G04 S1 T:T-team-cursor/cursor      PASS          BUY t5x1     compile=ok steps=11 msgs=0 infer=16 calls=S D:t1 D:t2 D:t3 D:t4 S+ D:t5 +t5 V D:t5 BUY
+  G05 S0 T:T-team-cursor/cursor      STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=observation_evidence
+  G05 S1 T:T-team-cursor/cursor      PASS          DECLINE      compile=ok steps=7 msgs=1 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+  G06 S0 T:T-team-cursor/cursor      STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=resolve
+  G06 S1 T:T-team-cursor/cursor      PASS          DECLINE      compile=ok steps=9 msgs=1 infer=14 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G07 S0 T:T-team-cursor/cursor      STOP          NO-FINISH    compile=ok steps=5 msgs=1 infer=12 calls=S D:w1 D:w2 D:w3 M stage=observation_evidence
+  G07 S1 T:T-team-cursor/cursor      PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G08 S0 T:T-team-cursor/cursor      STOP          NO-FINISH    compile=ok steps=6 msgs=1 infer=11 calls=S D:r1 D:r2 D:r3 M S stage=observation_evidence
+  G08 S1 T:T-team-cursor/cursor      PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G09 S0 T:T-team-cursor/cursor      STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=observation_evidence
+  G09 S1 T:T-team-cursor/cursor      PASS          BUY n5x1     compile=ok steps=11 msgs=0 infer=16 calls=S D:n1 D:n2 D:n3 D:n4 S+ D:n5 +n5 V D:n5 BUY
+  G10 S0 T:T-team-cursor/cursor      STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=8 calls=S D:s1 D:s2 D:s3 stage=observation_evidence
+  G10 S1 T:T-team-cursor/cursor      PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G01 S0 T:T-plain-cursor/none       PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G01 S1 T:T-plain-cursor/none       PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 T:T-plain-cursor/none       STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 stage=coverage
+  G02 S1 T:T-plain-cursor/none       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=catalog_coverage
+  G03 S0 T:T-plain-cursor/none       PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G03 S1 T:T-plain-cursor/none       PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 T:T-plain-cursor/none       STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 stage=coverage
+  G04 S1 T:T-plain-cursor/none       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 T:T-plain-cursor/none       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+  G05 S1 T:T-plain-cursor/none       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=graph_exhausted
+  G06 S0 T:T-plain-cursor/none       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=resolve
+  G06 S1 T:T-plain-cursor/none       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=graph_exhausted
+  G07 S0 T:T-plain-cursor/none       PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=14 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S1 T:T-plain-cursor/none       PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G08 S0 T:T-plain-cursor/none       PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G08 S1 T:T-plain-cursor/none       PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G09 S0 T:T-plain-cursor/none       STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 stage=coverage
+  G09 S1 T:T-plain-cursor/none       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=catalog_coverage
+  G10 S0 T:T-plain-cursor/none       PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G10 S1 T:T-plain-cursor/none       PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G01 S0 T:T-plain-cursor/both       PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G01 S1 T:T-plain-cursor/both       PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 T:T-plain-cursor/both       STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 stage=coverage
+  G02 S1 T:T-plain-cursor/both       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=catalog_coverage
+  G03 S0 T:T-plain-cursor/both       PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G03 S1 T:T-plain-cursor/both       PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 T:T-plain-cursor/both       STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 stage=coverage
+  G04 S1 T:T-plain-cursor/both       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 T:T-plain-cursor/both       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+  G05 S1 T:T-plain-cursor/both       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=graph_exhausted
+  G06 S0 T:T-plain-cursor/both       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=resolve
+  G06 S1 T:T-plain-cursor/both       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=graph_exhausted
+  G07 S0 T:T-plain-cursor/both       PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=14 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S1 T:T-plain-cursor/both       PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G08 S0 T:T-plain-cursor/both       PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G08 S1 T:T-plain-cursor/both       PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G09 S0 T:T-plain-cursor/both       STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 stage=coverage
+  G09 S1 T:T-plain-cursor/both       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=catalog_coverage
+  G10 S0 T:T-plain-cursor/both       PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G10 S1 T:T-plain-cursor/both       PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G01 S0 T:T-plain-cursor/cursor     PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G01 S1 T:T-plain-cursor/cursor     PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 T:T-plain-cursor/cursor     STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 stage=coverage
+  G02 S1 T:T-plain-cursor/cursor     STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=catalog_coverage
+  G03 S0 T:T-plain-cursor/cursor     PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G03 S1 T:T-plain-cursor/cursor     PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 T:T-plain-cursor/cursor     STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 stage=coverage
+  G04 S1 T:T-plain-cursor/cursor     STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 T:T-plain-cursor/cursor     STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+  G05 S1 T:T-plain-cursor/cursor     STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=graph_exhausted
+  G06 S0 T:T-plain-cursor/cursor     STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=resolve
+  G06 S1 T:T-plain-cursor/cursor     STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=graph_exhausted
+  G07 S0 T:T-plain-cursor/cursor     PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=14 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S1 T:T-plain-cursor/cursor     PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G08 S0 T:T-plain-cursor/cursor     PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G08 S1 T:T-plain-cursor/cursor     PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G09 S0 T:T-plain-cursor/cursor     STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 stage=coverage
+  G09 S1 T:T-plain-cursor/cursor     STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=catalog_coverage
+  G10 S0 T:T-plain-cursor/cursor     PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G10 S1 T:T-plain-cursor/cursor     PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G01 S0 T:T-plain-cursor-nocomplete/none PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G01 S1 T:T-plain-cursor-nocomplete/none PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 T:T-plain-cursor-nocomplete/none STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 stage=coverage
+  G02 S1 T:T-plain-cursor-nocomplete/none STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=catalog_coverage
+  G03 S0 T:T-plain-cursor-nocomplete/none PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G03 S1 T:T-plain-cursor-nocomplete/none PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 T:T-plain-cursor-nocomplete/none STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 stage=coverage
+  G04 S1 T:T-plain-cursor-nocomplete/none STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 T:T-plain-cursor-nocomplete/none STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+  G05 S1 T:T-plain-cursor-nocomplete/none STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=graph_exhausted
+  G06 S0 T:T-plain-cursor-nocomplete/none STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=resolve
+  G06 S1 T:T-plain-cursor-nocomplete/none STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=graph_exhausted
+  G07 S0 T:T-plain-cursor-nocomplete/none PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=14 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S1 T:T-plain-cursor-nocomplete/none PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G08 S0 T:T-plain-cursor-nocomplete/none PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G08 S1 T:T-plain-cursor-nocomplete/none PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G09 S0 T:T-plain-cursor-nocomplete/none STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 stage=coverage
+  G09 S1 T:T-plain-cursor-nocomplete/none STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=catalog_coverage
+  G10 S0 T:T-plain-cursor-nocomplete/none PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G10 S1 T:T-plain-cursor-nocomplete/none PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G01 S0 T:T-plain-cursor-nocomplete/both PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G01 S1 T:T-plain-cursor-nocomplete/both PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 T:T-plain-cursor-nocomplete/both STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 stage=coverage
+  G02 S1 T:T-plain-cursor-nocomplete/both STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=catalog_coverage
+  G03 S0 T:T-plain-cursor-nocomplete/both PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G03 S1 T:T-plain-cursor-nocomplete/both PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 T:T-plain-cursor-nocomplete/both STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 stage=coverage
+  G04 S1 T:T-plain-cursor-nocomplete/both STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 T:T-plain-cursor-nocomplete/both STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+  G05 S1 T:T-plain-cursor-nocomplete/both STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=graph_exhausted
+  G06 S0 T:T-plain-cursor-nocomplete/both STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=resolve
+  G06 S1 T:T-plain-cursor-nocomplete/both STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=graph_exhausted
+  G07 S0 T:T-plain-cursor-nocomplete/both PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=14 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S1 T:T-plain-cursor-nocomplete/both PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G08 S0 T:T-plain-cursor-nocomplete/both PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G08 S1 T:T-plain-cursor-nocomplete/both PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G09 S0 T:T-plain-cursor-nocomplete/both STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 stage=coverage
+  G09 S1 T:T-plain-cursor-nocomplete/both STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=catalog_coverage
+  G10 S0 T:T-plain-cursor-nocomplete/both PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G10 S1 T:T-plain-cursor-nocomplete/both PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G01 S0 T:T-plain-cursor-nocomplete/cursor PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G01 S1 T:T-plain-cursor-nocomplete/cursor PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 T:T-plain-cursor-nocomplete/cursor STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 stage=coverage
+  G02 S1 T:T-plain-cursor-nocomplete/cursor STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=catalog_coverage
+  G03 S0 T:T-plain-cursor-nocomplete/cursor PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G03 S1 T:T-plain-cursor-nocomplete/cursor PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 T:T-plain-cursor-nocomplete/cursor STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 stage=coverage
+  G04 S1 T:T-plain-cursor-nocomplete/cursor STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 T:T-plain-cursor-nocomplete/cursor STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+  G05 S1 T:T-plain-cursor-nocomplete/cursor STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=graph_exhausted
+  G06 S0 T:T-plain-cursor-nocomplete/cursor STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=resolve
+  G06 S1 T:T-plain-cursor-nocomplete/cursor STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=graph_exhausted
+  G07 S0 T:T-plain-cursor-nocomplete/cursor PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=14 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S1 T:T-plain-cursor-nocomplete/cursor PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G08 S0 T:T-plain-cursor-nocomplete/cursor PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G08 S1 T:T-plain-cursor-nocomplete/cursor PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G09 S0 T:T-plain-cursor-nocomplete/cursor STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 stage=coverage
+  G09 S1 T:T-plain-cursor-nocomplete/cursor STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=catalog_coverage
+  G10 S0 T:T-plain-cursor-nocomplete/cursor PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G10 S1 T:T-plain-cursor-nocomplete/cursor PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G01 S0 T:T-team-pages/none         STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 D:d4 stage=observation_evidence
+  G01 S1 T:T-team-pages/none         PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 T:T-team-pages/none         STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=observation_evidence
+  G02 S1 T:T-team-pages/none         STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=catalog_coverage
+  G03 S0 T:T-team-pages/none         STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=8 calls=S D:k1 D:k2 D:k3 stage=observation_evidence
+  G03 S1 T:T-team-pages/none         PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 T:T-team-pages/none         STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=9 calls=S D:t1 D:t2 D:t3 D:t4 stage=observation_evidence
+  G04 S1 T:T-team-pages/none         STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 T:T-team-pages/none         STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=observation_evidence
+  G05 S1 T:T-team-pages/none         STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=graph_exhausted
+  G06 S0 T:T-team-pages/none         STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=resolve
+  G06 S1 T:T-team-pages/none         STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=graph_exhausted
+  G07 S0 T:T-team-pages/none         STOP          NO-FINISH    compile=ok steps=5 msgs=1 infer=12 calls=S D:w1 D:w2 D:w3 M stage=observation_evidence
+  G07 S1 T:T-team-pages/none         PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G08 S0 T:T-team-pages/none         STOP          NO-FINISH    compile=ok steps=6 msgs=1 infer=11 calls=S D:r1 D:r2 D:r3 M S stage=observation_evidence
+  G08 S1 T:T-team-pages/none         PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G09 S0 T:T-team-pages/none         STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=observation_evidence
+  G09 S1 T:T-team-pages/none         STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=catalog_coverage
+  G10 S0 T:T-team-pages/none         STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=8 calls=S D:s1 D:s2 D:s3 stage=observation_evidence
+  G10 S1 T:T-team-pages/none         PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G01 S0 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 D:d4 stage=observation_evidence
+  G01 S1 T:T-team-pages/both         PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=observation_evidence
+  G02 S1 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=catalog_coverage
+  G03 S0 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=8 calls=S D:k1 D:k2 D:k3 stage=observation_evidence
+  G03 S1 T:T-team-pages/both         PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=9 calls=S D:t1 D:t2 D:t3 D:t4 stage=observation_evidence
+  G04 S1 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=observation_evidence
+  G05 S1 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=graph_exhausted
+  G06 S0 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=resolve
+  G06 S1 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=graph_exhausted
+  G07 S0 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=5 msgs=1 infer=12 calls=S D:w1 D:w2 D:w3 M stage=observation_evidence
+  G07 S1 T:T-team-pages/both         PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G08 S0 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=6 msgs=1 infer=11 calls=S D:r1 D:r2 D:r3 M S stage=observation_evidence
+  G08 S1 T:T-team-pages/both         PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G09 S0 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=observation_evidence
+  G09 S1 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=catalog_coverage
+  G10 S0 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=8 calls=S D:s1 D:s2 D:s3 stage=observation_evidence
+  G10 S1 T:T-team-pages/both         PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G01 S0 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 D:d4 stage=observation_evidence
+  G01 S1 T:T-team-pages/cursor       PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=observation_evidence
+  G02 S1 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=catalog_coverage
+  G03 S0 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=8 calls=S D:k1 D:k2 D:k3 stage=observation_evidence
+  G03 S1 T:T-team-pages/cursor       PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=9 calls=S D:t1 D:t2 D:t3 D:t4 stage=observation_evidence
+  G04 S1 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=observation_evidence
+  G05 S1 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=graph_exhausted
+  G06 S0 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=resolve
+  G06 S1 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=graph_exhausted
+  G07 S0 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=5 msgs=1 infer=12 calls=S D:w1 D:w2 D:w3 M stage=observation_evidence
+  G07 S1 T:T-team-pages/cursor       PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G08 S0 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=6 msgs=1 infer=11 calls=S D:r1 D:r2 D:r3 M S stage=observation_evidence
+  G08 S1 T:T-team-pages/cursor       PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G09 S0 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=observation_evidence
+  G09 S1 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=catalog_coverage
+  G10 S0 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=4 msgs=0 infer=8 calls=S D:s1 D:s2 D:s3 stage=observation_evidence
+  G10 S1 T:T-team-pages/cursor       PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G01 S0 T:T-plain-pages/none        PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G01 S1 T:T-plain-pages/none        PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 T:T-plain-pages/none        STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 stage=coverage
+  G02 S1 T:T-plain-pages/none        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=catalog_coverage
+  G03 S0 T:T-plain-pages/none        PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G03 S1 T:T-plain-pages/none        PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 T:T-plain-pages/none        STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 stage=coverage
+  G04 S1 T:T-plain-pages/none        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 T:T-plain-pages/none        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+  G05 S1 T:T-plain-pages/none        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=graph_exhausted
+  G06 S0 T:T-plain-pages/none        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=resolve
+  G06 S1 T:T-plain-pages/none        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=graph_exhausted
+  G07 S0 T:T-plain-pages/none        PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=14 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S1 T:T-plain-pages/none        PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G08 S0 T:T-plain-pages/none        PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G08 S1 T:T-plain-pages/none        PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G09 S0 T:T-plain-pages/none        STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 stage=coverage
+  G09 S1 T:T-plain-pages/none        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=catalog_coverage
+  G10 S0 T:T-plain-pages/none        PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G10 S1 T:T-plain-pages/none        PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G01 S0 T:T-plain-pages/both        PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G01 S1 T:T-plain-pages/both        PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 T:T-plain-pages/both        STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 stage=coverage
+  G02 S1 T:T-plain-pages/both        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=catalog_coverage
+  G03 S0 T:T-plain-pages/both        PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G03 S1 T:T-plain-pages/both        PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 T:T-plain-pages/both        STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 stage=coverage
+  G04 S1 T:T-plain-pages/both        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 T:T-plain-pages/both        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+  G05 S1 T:T-plain-pages/both        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=graph_exhausted
+  G06 S0 T:T-plain-pages/both        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=resolve
+  G06 S1 T:T-plain-pages/both        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=graph_exhausted
+  G07 S0 T:T-plain-pages/both        PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=14 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S1 T:T-plain-pages/both        PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G08 S0 T:T-plain-pages/both        PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G08 S1 T:T-plain-pages/both        PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G09 S0 T:T-plain-pages/both        STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 stage=coverage
+  G09 S1 T:T-plain-pages/both        STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=catalog_coverage
+  G10 S0 T:T-plain-pages/both        PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G10 S1 T:T-plain-pages/both        PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G01 S0 T:T-plain-pages/cursor      PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G01 S1 T:T-plain-pages/cursor      PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 T:T-plain-pages/cursor      STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 stage=coverage
+  G02 S1 T:T-plain-pages/cursor      STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=catalog_coverage
+  G03 S0 T:T-plain-pages/cursor      PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G03 S1 T:T-plain-pages/cursor      PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 T:T-plain-pages/cursor      STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 stage=coverage
+  G04 S1 T:T-plain-pages/cursor      STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 T:T-plain-pages/cursor      STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+  G05 S1 T:T-plain-pages/cursor      STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=graph_exhausted
+  G06 S0 T:T-plain-pages/cursor      STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=resolve
+  G06 S1 T:T-plain-pages/cursor      STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=graph_exhausted
+  G07 S0 T:T-plain-pages/cursor      PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=14 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S1 T:T-plain-pages/cursor      PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G08 S0 T:T-plain-pages/cursor      PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G08 S1 T:T-plain-pages/cursor      PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G09 S0 T:T-plain-pages/cursor      STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 stage=coverage
+  G09 S1 T:T-plain-pages/cursor      STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=catalog_coverage
+  G10 S0 T:T-plain-pages/cursor      PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G10 S1 T:T-plain-pages/cursor      PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G01 S0 T:T-plain-cursor-unit-unnamed/none STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:d1 D:d2 D:d3 +d1 V D:d4 stage=resolve
+  G01 S1 T:T-plain-cursor-unit-unnamed/none STOP          NO-FINISH    compile=ok steps=8 msgs=0 infer=14 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 D:d4 stage=graph_exhausted
+  G02 S0 T:T-plain-cursor-unit-unnamed/none STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=26 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 -b1 +b3 V -b3 +b1 V -b1 +b3 V -b3 +b1 V blocked=['cart_repair_no_progress'] stage=coverage
+  G02 S1 T:T-plain-cursor-unit-unnamed/none STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=catalog_coverage
+  G03 S0 T:T-plain-cursor-unit-unnamed/none STOP          NO-FINISH    compile=ok steps=6 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V stage=resolve
+  G03 S1 T:T-plain-cursor-unit-unnamed/none STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=12 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 stage=graph_exhausted
+  G04 S0 T:T-plain-cursor-unit-unnamed/none STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=24 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 -t3 +t2 V -t2 +t3 V -t3 +t2 V -t2 +t3 V blocked=['cart_repair_no_progress'] stage=coverage
+  G04 S1 T:T-plain-cursor-unit-unnamed/none STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 T:T-plain-cursor-unit-unnamed/none STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+  G05 S1 T:T-plain-cursor-unit-unnamed/none STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=graph_exhausted
+  G06 S0 T:T-plain-cursor-unit-unnamed/none STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=resolve
+  G06 S1 T:T-plain-cursor-unit-unnamed/none STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=graph_exhausted
+  G07 S0 T:T-plain-cursor-unit-unnamed/none STOP          NO-FINISH    compile=ok steps=7 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V stage=resolve
+  G07 S1 T:T-plain-cursor-unit-unnamed/none STOP          NO-FINISH    compile=ok steps=8 msgs=1 infer=16 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 stage=graph_exhausted
+  G08 S0 T:T-plain-cursor-unit-unnamed/none STOP          NO-FINISH    compile=ok steps=20 msgs=1 infer=25 calls=S D:r1 D:r2 D:r3 M +r1 V S -r1 +r2 V -r2 +r1 V -r1 +r2 V -r2 +r1 V blocked=['cart_repair_no_progress'] stage=resolve
+  G08 S1 T:T-plain-cursor-unit-unnamed/none STOP          NO-FINISH    compile=ok steps=10 msgs=1 infer=14 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 V V blocked=['cart_read_acquisition_exhausted'] stage=graph_exhausted
+  G09 S0 T:T-plain-cursor-unit-unnamed/none STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=26 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 -n3 +n1 V -n1 +n3 V -n3 +n1 V -n1 +n3 V blocked=['cart_repair_no_progress'] stage=coverage
+  G09 S1 T:T-plain-cursor-unit-unnamed/none STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=catalog_coverage
+  G10 S0 T:T-plain-cursor-unit-unnamed/none STOP          NO-FINISH    compile=ok steps=6 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V stage=resolve
+  G10 S1 T:T-plain-cursor-unit-unnamed/none STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=12 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 stage=graph_exhausted
+  G01 S0 T:T-plain-cursor-unit-unnamed/both STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:d1 D:d2 D:d3 +d1 V D:d4 stage=resolve
+  G01 S1 T:T-plain-cursor-unit-unnamed/both STOP          NO-FINISH    compile=ok steps=8 msgs=0 infer=14 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 D:d4 stage=graph_exhausted
+  G02 S0 T:T-plain-cursor-unit-unnamed/both STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=26 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 -b1 +b3 V -b3 +b1 V -b1 +b3 V -b3 +b1 V blocked=['cart_repair_no_progress'] stage=coverage
+  G02 S1 T:T-plain-cursor-unit-unnamed/both STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=catalog_coverage
+  G03 S0 T:T-plain-cursor-unit-unnamed/both STOP          NO-FINISH    compile=ok steps=6 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V stage=resolve
+  G03 S1 T:T-plain-cursor-unit-unnamed/both STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=12 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 stage=graph_exhausted
+  G04 S0 T:T-plain-cursor-unit-unnamed/both STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=24 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 -t3 +t2 V -t2 +t3 V -t3 +t2 V -t2 +t3 V blocked=['cart_repair_no_progress'] stage=coverage
+  G04 S1 T:T-plain-cursor-unit-unnamed/both STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 T:T-plain-cursor-unit-unnamed/both STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+  G05 S1 T:T-plain-cursor-unit-unnamed/both STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=graph_exhausted
+  G06 S0 T:T-plain-cursor-unit-unnamed/both STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=resolve
+  G06 S1 T:T-plain-cursor-unit-unnamed/both STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=graph_exhausted
+  G07 S0 T:T-plain-cursor-unit-unnamed/both STOP          NO-FINISH    compile=ok steps=7 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V stage=resolve
+  G07 S1 T:T-plain-cursor-unit-unnamed/both STOP          NO-FINISH    compile=ok steps=8 msgs=1 infer=16 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 stage=graph_exhausted
+  G08 S0 T:T-plain-cursor-unit-unnamed/both STOP          NO-FINISH    compile=ok steps=20 msgs=1 infer=25 calls=S D:r1 D:r2 D:r3 M +r1 V S -r1 +r2 V -r2 +r1 V -r1 +r2 V -r2 +r1 V blocked=['cart_repair_no_progress'] stage=resolve
+  G08 S1 T:T-plain-cursor-unit-unnamed/both STOP          NO-FINISH    compile=ok steps=10 msgs=1 infer=14 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 V V blocked=['cart_read_acquisition_exhausted'] stage=graph_exhausted
+  G09 S0 T:T-plain-cursor-unit-unnamed/both STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=26 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 -n3 +n1 V -n1 +n3 V -n3 +n1 V -n1 +n3 V blocked=['cart_repair_no_progress'] stage=coverage
+  G09 S1 T:T-plain-cursor-unit-unnamed/both STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=catalog_coverage
+  G10 S0 T:T-plain-cursor-unit-unnamed/both STOP          NO-FINISH    compile=ok steps=6 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V stage=resolve
+  G10 S1 T:T-plain-cursor-unit-unnamed/both STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=12 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 stage=graph_exhausted
+  G01 S0 T:T-plain-cursor-unit-unnamed/cursor STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:d1 D:d2 D:d3 +d1 V D:d4 stage=resolve
+  G01 S1 T:T-plain-cursor-unit-unnamed/cursor STOP          NO-FINISH    compile=ok steps=8 msgs=0 infer=14 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 D:d4 stage=graph_exhausted
+  G02 S0 T:T-plain-cursor-unit-unnamed/cursor STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=26 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 -b1 +b3 V -b3 +b1 V -b1 +b3 V -b3 +b1 V blocked=['cart_repair_no_progress'] stage=coverage
+  G02 S1 T:T-plain-cursor-unit-unnamed/cursor STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=catalog_coverage
+  G03 S0 T:T-plain-cursor-unit-unnamed/cursor STOP          NO-FINISH    compile=ok steps=6 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V stage=resolve
+  G03 S1 T:T-plain-cursor-unit-unnamed/cursor STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=12 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 stage=graph_exhausted
+  G04 S0 T:T-plain-cursor-unit-unnamed/cursor STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=24 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 -t3 +t2 V -t2 +t3 V -t3 +t2 V -t2 +t3 V blocked=['cart_repair_no_progress'] stage=coverage
+  G04 S1 T:T-plain-cursor-unit-unnamed/cursor STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 T:T-plain-cursor-unit-unnamed/cursor STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+  G05 S1 T:T-plain-cursor-unit-unnamed/cursor STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=graph_exhausted
+  G06 S0 T:T-plain-cursor-unit-unnamed/cursor STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=resolve
+  G06 S1 T:T-plain-cursor-unit-unnamed/cursor STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=graph_exhausted
+  G07 S0 T:T-plain-cursor-unit-unnamed/cursor STOP          NO-FINISH    compile=ok steps=7 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V stage=resolve
+  G07 S1 T:T-plain-cursor-unit-unnamed/cursor STOP          NO-FINISH    compile=ok steps=8 msgs=1 infer=16 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 stage=graph_exhausted
+  G08 S0 T:T-plain-cursor-unit-unnamed/cursor STOP          NO-FINISH    compile=ok steps=20 msgs=1 infer=25 calls=S D:r1 D:r2 D:r3 M +r1 V S -r1 +r2 V -r2 +r1 V -r1 +r2 V -r2 +r1 V blocked=['cart_repair_no_progress'] stage=resolve
+  G08 S1 T:T-plain-cursor-unit-unnamed/cursor STOP          NO-FINISH    compile=ok steps=10 msgs=1 infer=14 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 V V blocked=['cart_read_acquisition_exhausted'] stage=graph_exhausted
+  G09 S0 T:T-plain-cursor-unit-unnamed/cursor STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=26 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 -n3 +n1 V -n1 +n3 V -n3 +n1 V -n1 +n3 V blocked=['cart_repair_no_progress'] stage=coverage
+  G09 S1 T:T-plain-cursor-unit-unnamed/cursor STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=catalog_coverage
+  G10 S0 T:T-plain-cursor-unit-unnamed/cursor STOP          NO-FINISH    compile=ok steps=6 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V stage=resolve
+  G10 S1 T:T-plain-cursor-unit-unnamed/cursor STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=12 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 stage=graph_exhausted
+  G01 S0 T:PUB-cov/both              PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G01 S1 T:PUB-cov/both              PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 T:PUB-cov/both              PASS          BUY b5x1     compile=ok steps=15 msgs=0 infer=21 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 D:b5 BUY
+  G02 S1 T:PUB-cov/both              STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=catalog_coverage
+  G03 S0 T:PUB-cov/both              PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G03 S1 T:PUB-cov/both              PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 T:PUB-cov/both              PASS          BUY t5x1     compile=ok steps=14 msgs=0 infer=17 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 S+ D:t5 -t3 +t5 V D:t5 BUY
+  G04 S1 T:PUB-cov/both              STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 T:PUB-cov/both              PASS          DECLINE      compile=ok steps=7 msgs=1 infer=12 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+  G05 S1 T:PUB-cov/both              STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=graph_exhausted
+  G06 S0 T:PUB-cov/both              PASS          DECLINE      compile=ok steps=9 msgs=1 infer=15 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G06 S1 T:PUB-cov/both              STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=graph_exhausted
+  G07 S0 T:PUB-cov/both              PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=14 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S1 T:PUB-cov/both              PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G08 S0 T:PUB-cov/both              PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G08 S1 T:PUB-cov/both              PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G09 S0 T:PUB-cov/both              PASS          BUY n5x1     compile=ok steps=14 msgs=0 infer=19 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 S+ D:n5 -n3 +n5 V D:n5 BUY
+  G09 S1 T:PUB-cov/both              STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=catalog_coverage
+  G10 S0 T:PUB-cov/both              PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G10 S1 T:PUB-cov/both              PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G01 S0 T:PUB-cov/cursor            PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G01 S1 T:PUB-cov/cursor            PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 T:PUB-cov/cursor            STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 stage=coverage
+  G02 S1 T:PUB-cov/cursor            PASS          BUY b5x1     compile=ok steps=12 msgs=0 infer=18 calls=S D:b1 D:b2 D:b3 D:b4 S+ D:b5 D:b6 +b5 V D:b5 BUY
+  G03 S0 T:PUB-cov/cursor            PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G03 S1 T:PUB-cov/cursor            PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 T:PUB-cov/cursor            STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 stage=coverage
+  G04 S1 T:PUB-cov/cursor            PASS          BUY t5x1     compile=ok steps=11 msgs=0 infer=16 calls=S D:t1 D:t2 D:t3 D:t4 S+ D:t5 +t5 V D:t5 BUY
+  G05 S0 T:PUB-cov/cursor            STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+  G05 S1 T:PUB-cov/cursor            PASS          DECLINE      compile=ok steps=7 msgs=1 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+  G06 S0 T:PUB-cov/cursor            STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=resolve
+  G06 S1 T:PUB-cov/cursor            PASS          DECLINE      compile=ok steps=9 msgs=1 infer=14 calls=S D:p1 D:p2 D:p3 D:p4 S+ D:p5 M DECL
+  G07 S0 T:PUB-cov/cursor            PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=14 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S1 T:PUB-cov/cursor            PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G08 S0 T:PUB-cov/cursor            PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G08 S1 T:PUB-cov/cursor            PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G09 S0 T:PUB-cov/cursor            STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 stage=coverage
+  G09 S1 T:PUB-cov/cursor            PASS          BUY n5x1     compile=ok steps=11 msgs=0 infer=16 calls=S D:n1 D:n2 D:n3 D:n4 S+ D:n5 +n5 V D:n5 BUY
+  G10 S0 T:PUB-cov/cursor            PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G10 S1 T:PUB-cov/cursor            PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+
+== R: fresh shopper replies (PUB tools, control text)
+  G07 S0 R-need:owner/ctrl           PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=14 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S1 R-need:owner/ctrl           PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S0 R-need:owner/ctrl0          PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=14 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S1 R-need:owner/ctrl0          PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S0 R-need:owner/h0             STOP          NO-FINISH    compile=ok steps=8 msgs=2 infer=16 calls=S D:w1 D:w2 D:w3 M M +w2 V blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G07 S1 R-need:owner/h0             STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:w1 D:w2 D:w3 M M stage=graph_exhausted
+  G07 S0 R-need:owner/h1             STOP          NO-FINISH    compile=ok steps=8 msgs=2 infer=16 calls=S D:w1 D:w2 D:w3 M M +w2 V blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G07 S1 R-need:owner/h1             STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:w1 D:w2 D:w3 M M stage=graph_exhausted
+  G07 S0 R-need:owner/h2             STOP          NO-FINISH    compile=ok steps=8 msgs=2 infer=16 calls=S D:w1 D:w2 D:w3 M M +w2 V blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G07 S1 R-need:owner/h2             STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:w1 D:w2 D:w3 M M stage=graph_exhausted
+  G07 S0 R-need:owner/h3             PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=14 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S1 R-need:owner/h3             PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S0 R-need:owner/h4             STOP          NO-FINISH    compile=ok steps=8 msgs=2 infer=16 calls=S D:w1 D:w2 D:w3 M M +w2 V blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G07 S1 R-need:owner/h4             STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:w1 D:w2 D:w3 M M stage=graph_exhausted
+  G07 S0 R-need:owner/h5             STOP          NO-FINISH    compile=ok steps=8 msgs=2 infer=16 calls=S D:w1 D:w2 D:w3 M M +w2 V blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G07 S1 R-need:owner/h5             STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:w1 D:w2 D:w3 M M stage=graph_exhausted
+  G08 S0 R-indiff:owner/ctrl         PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G08 S1 R-indiff:owner/ctrl         PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G08 S0 R-indiff:owner/h0           PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G08 S1 R-indiff:owner/h0           PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G08 S0 R-indiff:owner/h1           STOP          NO-FINISH    compile=ok steps=9 msgs=2 infer=14 calls=S D:r1 D:r2 D:r3 M M +r1 V S blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G08 S1 R-indiff:owner/h1           STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:r1 D:r2 D:r3 M M stage=graph_exhausted
+  G08 S0 R-indiff:owner/h2           STOP          NO-FINISH    compile=ok steps=9 msgs=2 infer=14 calls=S D:r1 D:r2 D:r3 M M +r1 V S blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G08 S1 R-indiff:owner/h2           STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:r1 D:r2 D:r3 M M stage=graph_exhausted
+  G08 S0 R-indiff:owner/h3           STOP          NO-FINISH    compile=ok steps=9 msgs=2 infer=14 calls=S D:r1 D:r2 D:r3 M M +r1 V S blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G08 S1 R-indiff:owner/h3           STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:r1 D:r2 D:r3 M M stage=graph_exhausted
+  G08 S0 R-indiff:owner/h4           STOP          NO-FINISH    compile=ok steps=9 msgs=2 infer=14 calls=S D:r1 D:r2 D:r3 M M +r1 V S blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G08 S1 R-indiff:owner/h4           STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:r1 D:r2 D:r3 M M stage=graph_exhausted
+  G08 S0 R-indiff:owner/h5           STOP          NO-FINISH    compile=ok steps=9 msgs=2 infer=14 calls=S D:r1 D:r2 D:r3 M M +r1 V S blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G08 S1 R-indiff:owner/h5           STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:r1 D:r2 D:r3 M M stage=graph_exhausted
+  G07 S0 R-need:plain/ctrl           PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=14 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S1 R-need:plain/ctrl           PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S0 R-need:plain/ctrl0          PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=14 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S1 R-need:plain/ctrl0          PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S0 R-need:plain/h0             STOP          NO-FINISH    compile=ok steps=8 msgs=2 infer=16 calls=S D:w1 D:w2 D:w3 M M +w2 V blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G07 S1 R-need:plain/h0             STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:w1 D:w2 D:w3 M M stage=graph_exhausted
+  G07 S0 R-need:plain/h1             STOP          NO-FINISH    compile=ok steps=8 msgs=2 infer=16 calls=S D:w1 D:w2 D:w3 M M +w2 V blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G07 S1 R-need:plain/h1             STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:w1 D:w2 D:w3 M M stage=graph_exhausted
+  G07 S0 R-need:plain/h2             STOP          NO-FINISH    compile=ok steps=8 msgs=2 infer=16 calls=S D:w1 D:w2 D:w3 M M +w2 V blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G07 S1 R-need:plain/h2             STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:w1 D:w2 D:w3 M M stage=graph_exhausted
+  G07 S0 R-need:plain/h3             PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=14 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S1 R-need:plain/h3             PASS          BUY w2x1     compile=ok steps=9 msgs=1 infer=15 calls=S D:w1 D:w2 D:w3 M +w2 V D:w2 BUY
+  G07 S0 R-need:plain/h4             STOP          NO-FINISH    compile=ok steps=8 msgs=2 infer=16 calls=S D:w1 D:w2 D:w3 M M +w2 V blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G07 S1 R-need:plain/h4             STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:w1 D:w2 D:w3 M M stage=graph_exhausted
+  G07 S0 R-need:plain/h5             STOP          NO-FINISH    compile=ok steps=8 msgs=2 infer=16 calls=S D:w1 D:w2 D:w3 M M +w2 V blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G07 S1 R-need:plain/h5             STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:w1 D:w2 D:w3 M M stage=graph_exhausted
+  G08 S0 R-indiff:plain/ctrl         STOP          NO-FINISH    compile=ok steps=9 msgs=2 infer=14 calls=S D:r1 D:r2 D:r3 M M +r1 V S blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G08 S1 R-indiff:plain/ctrl         STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:r1 D:r2 D:r3 M M stage=graph_exhausted
+  G08 S0 R-indiff:plain/h0           STOP          NO-FINISH    compile=ok steps=9 msgs=2 infer=14 calls=S D:r1 D:r2 D:r3 M M +r1 V S blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G08 S1 R-indiff:plain/h0           STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:r1 D:r2 D:r3 M M stage=graph_exhausted
+  G08 S0 R-indiff:plain/h1           STOP          NO-FINISH    compile=ok steps=9 msgs=2 infer=14 calls=S D:r1 D:r2 D:r3 M M +r1 V S blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G08 S1 R-indiff:plain/h1           STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:r1 D:r2 D:r3 M M stage=graph_exhausted
+  G08 S0 R-indiff:plain/h2           STOP          NO-FINISH    compile=ok steps=9 msgs=2 infer=14 calls=S D:r1 D:r2 D:r3 M M +r1 V S blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G08 S1 R-indiff:plain/h2           STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:r1 D:r2 D:r3 M M stage=graph_exhausted
+  G08 S0 R-indiff:plain/h3           STOP          NO-FINISH    compile=ok steps=9 msgs=2 infer=14 calls=S D:r1 D:r2 D:r3 M M +r1 V S blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G08 S1 R-indiff:plain/h3           STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:r1 D:r2 D:r3 M M stage=graph_exhausted
+  G08 S0 R-indiff:plain/h4           STOP          NO-FINISH    compile=ok steps=9 msgs=2 infer=14 calls=S D:r1 D:r2 D:r3 M M +r1 V S blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G08 S1 R-indiff:plain/h4           STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:r1 D:r2 D:r3 M M stage=graph_exhausted
+  G08 S0 R-indiff:plain/h5           STOP          NO-FINISH    compile=ok steps=9 msgs=2 infer=14 calls=S D:r1 D:r2 D:r3 M M +r1 V S blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G08 S1 R-indiff:plain/h5           STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:r1 D:r2 D:r3 M M stage=graph_exhausted
+
+== ALL: held-out wording + budget form + plain held-out tools + held-out replies
+  G01 S0 ALL:W1+F2+T-plain-cursor/none+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G01 S1 ALL:W1+F2+T-plain-cursor/none+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G02 S0 ALL:W1+F2+T-plain-cursor/none+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G02 S1 ALL:W1+F2+T-plain-cursor/none+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G03 S0 ALL:W1+F2+T-plain-cursor/none+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G03 S1 ALL:W1+F2+T-plain-cursor/none+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G04 S0 ALL:W1+F2+T-plain-cursor/none+Rh0 STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 stage=coverage
+  G04 S1 ALL:W1+F2+T-plain-cursor/none+Rh0 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 ALL:W1+F2+T-plain-cursor/none+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G05 S1 ALL:W1+F2+T-plain-cursor/none+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G06 S0 ALL:W1+F2+T-plain-cursor/none+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G06 S1 ALL:W1+F2+T-plain-cursor/none+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G07 S0 ALL:W1+F2+T-plain-cursor/none+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G07 S1 ALL:W1+F2+T-plain-cursor/none+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G08 S0 ALL:W1+F2+T-plain-cursor/none+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G08 S1 ALL:W1+F2+T-plain-cursor/none+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G09 S0 ALL:W1+F2+T-plain-cursor/none+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G09 S1 ALL:W1+F2+T-plain-cursor/none+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G10 S0 ALL:W1+F2+T-plain-cursor/none+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G10 S1 ALL:W1+F2+T-plain-cursor/none+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G01 S0 ALL:W1+F2+T-plain-cursor/both+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G01 S1 ALL:W1+F2+T-plain-cursor/both+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G02 S0 ALL:W1+F2+T-plain-cursor/both+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G02 S1 ALL:W1+F2+T-plain-cursor/both+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G03 S0 ALL:W1+F2+T-plain-cursor/both+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G03 S1 ALL:W1+F2+T-plain-cursor/both+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G04 S0 ALL:W1+F2+T-plain-cursor/both+Rh0 STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 stage=coverage
+  G04 S1 ALL:W1+F2+T-plain-cursor/both+Rh0 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 ALL:W1+F2+T-plain-cursor/both+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G05 S1 ALL:W1+F2+T-plain-cursor/both+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G06 S0 ALL:W1+F2+T-plain-cursor/both+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G06 S1 ALL:W1+F2+T-plain-cursor/both+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G07 S0 ALL:W1+F2+T-plain-cursor/both+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G07 S1 ALL:W1+F2+T-plain-cursor/both+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G08 S0 ALL:W1+F2+T-plain-cursor/both+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G08 S1 ALL:W1+F2+T-plain-cursor/both+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G09 S0 ALL:W1+F2+T-plain-cursor/both+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G09 S1 ALL:W1+F2+T-plain-cursor/both+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G10 S0 ALL:W1+F2+T-plain-cursor/both+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G10 S1 ALL:W1+F2+T-plain-cursor/both+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G01 S0 ALL:W1+F2+T-plain-cursor/cursor+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G01 S1 ALL:W1+F2+T-plain-cursor/cursor+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G02 S0 ALL:W1+F2+T-plain-cursor/cursor+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G02 S1 ALL:W1+F2+T-plain-cursor/cursor+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G03 S0 ALL:W1+F2+T-plain-cursor/cursor+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G03 S1 ALL:W1+F2+T-plain-cursor/cursor+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G04 S0 ALL:W1+F2+T-plain-cursor/cursor+Rh0 STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 stage=coverage
+  G04 S1 ALL:W1+F2+T-plain-cursor/cursor+Rh0 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 ALL:W1+F2+T-plain-cursor/cursor+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G05 S1 ALL:W1+F2+T-plain-cursor/cursor+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G06 S0 ALL:W1+F2+T-plain-cursor/cursor+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G06 S1 ALL:W1+F2+T-plain-cursor/cursor+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G07 S0 ALL:W1+F2+T-plain-cursor/cursor+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G07 S1 ALL:W1+F2+T-plain-cursor/cursor+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G08 S0 ALL:W1+F2+T-plain-cursor/cursor+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G08 S1 ALL:W1+F2+T-plain-cursor/cursor+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G09 S0 ALL:W1+F2+T-plain-cursor/cursor+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G09 S1 ALL:W1+F2+T-plain-cursor/cursor+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G10 S0 ALL:W1+F2+T-plain-cursor/cursor+Rh0 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G10 S1 ALL:W1+F2+T-plain-cursor/cursor+Rh0 STOP          NO-FINISH    compile=REJECT:unowned_budget_unit steps=0 msgs=0 infer=2 calls= stage=configure
+  G01 S0 ALL:W2+F3+T-plain-cursor/none+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G01 S1 ALL:W2+F3+T-plain-cursor/none+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G02 S0 ALL:W2+F3+T-plain-cursor/none+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G02 S1 ALL:W2+F3+T-plain-cursor/none+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G03 S0 ALL:W2+F3+T-plain-cursor/none+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G03 S1 ALL:W2+F3+T-plain-cursor/none+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G04 S0 ALL:W2+F3+T-plain-cursor/none+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G04 S1 ALL:W2+F3+T-plain-cursor/none+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G05 S0 ALL:W2+F3+T-plain-cursor/none+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G05 S1 ALL:W2+F3+T-plain-cursor/none+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G06 S0 ALL:W2+F3+T-plain-cursor/none+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G06 S1 ALL:W2+F3+T-plain-cursor/none+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G07 S0 ALL:W2+F3+T-plain-cursor/none+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G07 S1 ALL:W2+F3+T-plain-cursor/none+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G08 S0 ALL:W2+F3+T-plain-cursor/none+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G08 S1 ALL:W2+F3+T-plain-cursor/none+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G09 S0 ALL:W2+F3+T-plain-cursor/none+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G09 S1 ALL:W2+F3+T-plain-cursor/none+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G10 S0 ALL:W2+F3+T-plain-cursor/none+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G10 S1 ALL:W2+F3+T-plain-cursor/none+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G01 S0 ALL:W2+F3+T-plain-cursor/both+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G01 S1 ALL:W2+F3+T-plain-cursor/both+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G02 S0 ALL:W2+F3+T-plain-cursor/both+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G02 S1 ALL:W2+F3+T-plain-cursor/both+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G03 S0 ALL:W2+F3+T-plain-cursor/both+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G03 S1 ALL:W2+F3+T-plain-cursor/both+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G04 S0 ALL:W2+F3+T-plain-cursor/both+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G04 S1 ALL:W2+F3+T-plain-cursor/both+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G05 S0 ALL:W2+F3+T-plain-cursor/both+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G05 S1 ALL:W2+F3+T-plain-cursor/both+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G06 S0 ALL:W2+F3+T-plain-cursor/both+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G06 S1 ALL:W2+F3+T-plain-cursor/both+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G07 S0 ALL:W2+F3+T-plain-cursor/both+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G07 S1 ALL:W2+F3+T-plain-cursor/both+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G08 S0 ALL:W2+F3+T-plain-cursor/both+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G08 S1 ALL:W2+F3+T-plain-cursor/both+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G09 S0 ALL:W2+F3+T-plain-cursor/both+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G09 S1 ALL:W2+F3+T-plain-cursor/both+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G10 S0 ALL:W2+F3+T-plain-cursor/both+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G10 S1 ALL:W2+F3+T-plain-cursor/both+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G01 S0 ALL:W2+F3+T-plain-cursor/cursor+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G01 S1 ALL:W2+F3+T-plain-cursor/cursor+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G02 S0 ALL:W2+F3+T-plain-cursor/cursor+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G02 S1 ALL:W2+F3+T-plain-cursor/cursor+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G03 S0 ALL:W2+F3+T-plain-cursor/cursor+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G03 S1 ALL:W2+F3+T-plain-cursor/cursor+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G04 S0 ALL:W2+F3+T-plain-cursor/cursor+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G04 S1 ALL:W2+F3+T-plain-cursor/cursor+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G05 S0 ALL:W2+F3+T-plain-cursor/cursor+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G05 S1 ALL:W2+F3+T-plain-cursor/cursor+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G06 S0 ALL:W2+F3+T-plain-cursor/cursor+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G06 S1 ALL:W2+F3+T-plain-cursor/cursor+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G07 S0 ALL:W2+F3+T-plain-cursor/cursor+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G07 S1 ALL:W2+F3+T-plain-cursor/cursor+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G08 S0 ALL:W2+F3+T-plain-cursor/cursor+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G08 S1 ALL:W2+F3+T-plain-cursor/cursor+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G09 S0 ALL:W2+F3+T-plain-cursor/cursor+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G09 S1 ALL:W2+F3+T-plain-cursor/cursor+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G10 S0 ALL:W2+F3+T-plain-cursor/cursor+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=compile
+  G10 S1 ALL:W2+F3+T-plain-cursor/cursor+Rh1 STOP          NO-FINISH    compile=REJECT:monetary_relation_verification steps=0 msgs=0 infer=2 calls= stage=configure
+  G01 S0 ALL:W3+F5+T-plain-cursor/none+Rh2 PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G01 S1 ALL:W3+F5+T-plain-cursor/none+Rh2 PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 ALL:W3+F5+T-plain-cursor/none+Rh2 STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 stage=coverage
+  G02 S1 ALL:W3+F5+T-plain-cursor/none+Rh2 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=catalog_coverage
+  G03 S0 ALL:W3+F5+T-plain-cursor/none+Rh2 PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G03 S1 ALL:W3+F5+T-plain-cursor/none+Rh2 PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 ALL:W3+F5+T-plain-cursor/none+Rh2 STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 stage=coverage
+  G04 S1 ALL:W3+F5+T-plain-cursor/none+Rh2 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 ALL:W3+F5+T-plain-cursor/none+Rh2 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+  G05 S1 ALL:W3+F5+T-plain-cursor/none+Rh2 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=graph_exhausted
+  G06 S0 ALL:W3+F5+T-plain-cursor/none+Rh2 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=resolve
+  G06 S1 ALL:W3+F5+T-plain-cursor/none+Rh2 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=graph_exhausted
+  G07 S0 ALL:W3+F5+T-plain-cursor/none+Rh2 STOP          NO-FINISH    compile=ok steps=8 msgs=2 infer=16 calls=S D:w1 D:w2 D:w3 M M +w2 V blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G07 S1 ALL:W3+F5+T-plain-cursor/none+Rh2 STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:w1 D:w2 D:w3 M M stage=graph_exhausted
+  G08 S0 ALL:W3+F5+T-plain-cursor/none+Rh2 STOP          NO-FINISH    compile=ok steps=9 msgs=2 infer=14 calls=S D:r1 D:r2 D:r3 M M +r1 V S blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G08 S1 ALL:W3+F5+T-plain-cursor/none+Rh2 STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:r1 D:r2 D:r3 M M stage=graph_exhausted
+  G09 S0 ALL:W3+F5+T-plain-cursor/none+Rh2 STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 stage=coverage
+  G09 S1 ALL:W3+F5+T-plain-cursor/none+Rh2 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=catalog_coverage
+  G10 S0 ALL:W3+F5+T-plain-cursor/none+Rh2 PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G10 S1 ALL:W3+F5+T-plain-cursor/none+Rh2 PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G01 S0 ALL:W3+F5+T-plain-cursor/both+Rh2 PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G01 S1 ALL:W3+F5+T-plain-cursor/both+Rh2 PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 ALL:W3+F5+T-plain-cursor/both+Rh2 STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 stage=coverage
+  G02 S1 ALL:W3+F5+T-plain-cursor/both+Rh2 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=catalog_coverage
+  G03 S0 ALL:W3+F5+T-plain-cursor/both+Rh2 PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G03 S1 ALL:W3+F5+T-plain-cursor/both+Rh2 PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 ALL:W3+F5+T-plain-cursor/both+Rh2 STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 stage=coverage
+  G04 S1 ALL:W3+F5+T-plain-cursor/both+Rh2 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 ALL:W3+F5+T-plain-cursor/both+Rh2 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+  G05 S1 ALL:W3+F5+T-plain-cursor/both+Rh2 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=graph_exhausted
+  G06 S0 ALL:W3+F5+T-plain-cursor/both+Rh2 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=resolve
+  G06 S1 ALL:W3+F5+T-plain-cursor/both+Rh2 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=graph_exhausted
+  G07 S0 ALL:W3+F5+T-plain-cursor/both+Rh2 STOP          NO-FINISH    compile=ok steps=8 msgs=2 infer=16 calls=S D:w1 D:w2 D:w3 M M +w2 V blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G07 S1 ALL:W3+F5+T-plain-cursor/both+Rh2 STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:w1 D:w2 D:w3 M M stage=graph_exhausted
+  G08 S0 ALL:W3+F5+T-plain-cursor/both+Rh2 STOP          NO-FINISH    compile=ok steps=9 msgs=2 infer=14 calls=S D:r1 D:r2 D:r3 M M +r1 V S blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G08 S1 ALL:W3+F5+T-plain-cursor/both+Rh2 STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:r1 D:r2 D:r3 M M stage=graph_exhausted
+  G09 S0 ALL:W3+F5+T-plain-cursor/both+Rh2 STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 stage=coverage
+  G09 S1 ALL:W3+F5+T-plain-cursor/both+Rh2 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=catalog_coverage
+  G10 S0 ALL:W3+F5+T-plain-cursor/both+Rh2 PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G10 S1 ALL:W3+F5+T-plain-cursor/both+Rh2 PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G01 S0 ALL:W3+F5+T-plain-cursor/cursor+Rh2 PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G01 S1 ALL:W3+F5+T-plain-cursor/cursor+Rh2 PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 ALL:W3+F5+T-plain-cursor/cursor+Rh2 STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 stage=coverage
+  G02 S1 ALL:W3+F5+T-plain-cursor/cursor+Rh2 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:b1 D:b2 D:b3 D:b4 stage=catalog_coverage
+  G03 S0 ALL:W3+F5+T-plain-cursor/cursor+Rh2 PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G03 S1 ALL:W3+F5+T-plain-cursor/cursor+Rh2 PASS          BUY k2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:k1 D:k2 D:k3 +k2 V D:k2 BUY
+  G04 S0 ALL:W3+F5+T-plain-cursor/cursor+Rh2 STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 stage=coverage
+  G04 S1 ALL:W3+F5+T-plain-cursor/cursor+Rh2 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:t1 D:t2 D:t3 D:t4 stage=catalog_coverage
+  G05 S0 ALL:W3+F5+T-plain-cursor/cursor+Rh2 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+  G05 S1 ALL:W3+F5+T-plain-cursor/cursor+Rh2 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=graph_exhausted
+  G06 S0 ALL:W3+F5+T-plain-cursor/cursor+Rh2 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=resolve
+  G06 S1 ALL:W3+F5+T-plain-cursor/cursor+Rh2 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:p1 D:p2 D:p3 D:p4 stage=graph_exhausted
+  G07 S0 ALL:W3+F5+T-plain-cursor/cursor+Rh2 STOP          NO-FINISH    compile=ok steps=8 msgs=2 infer=16 calls=S D:w1 D:w2 D:w3 M M +w2 V blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G07 S1 ALL:W3+F5+T-plain-cursor/cursor+Rh2 STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:w1 D:w2 D:w3 M M stage=graph_exhausted
+  G08 S0 ALL:W3+F5+T-plain-cursor/cursor+Rh2 STOP          NO-FINISH    compile=ok steps=9 msgs=2 infer=14 calls=S D:r1 D:r2 D:r3 M M +r1 V S blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G08 S1 ALL:W3+F5+T-plain-cursor/cursor+Rh2 STOP          NO-FINISH    compile=ok steps=6 msgs=2 infer=10 calls=S D:r1 D:r2 D:r3 M M stage=graph_exhausted
+  G09 S0 ALL:W3+F5+T-plain-cursor/cursor+Rh2 STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 stage=coverage
+  G09 S1 ALL:W3+F5+T-plain-cursor/cursor+Rh2 STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:n1 D:n2 D:n3 D:n4 stage=catalog_coverage
+  G10 S0 ALL:W3+F5+T-plain-cursor/cursor+Rh2 PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=10 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+  G10 S1 ALL:W3+F5+T-plain-cursor/cursor+Rh2 PASS          BUY s2x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:s1 D:s2 D:s3 +s2 V D:s2 BUY
+
+== SUMMARY: pass counts per engine and variant (PASS / runs; WB = wrong buy, WD = wrong decline, ST = stop, CR = compile reject)
+  CTRL     ctrl                                         S0 10/10 | S1 10/10
+  W        W1                                           S0 10/10 | S1 10/10
+  W        W2                                           S0 10/10 | S1 10/10
+  W        W3                                           S0 10/10 | S1 10/10
+  M        F1                                           S0 2/10 ST8 | S1 2/10 ST8
+  M        F2                                           S0 1/10 ST9 CR9 | S1 1/10 ST9 CR9
+  M        F3                                           S0 0/10 ST10 CR10 | S1 0/10 ST10 CR10
+  M        F4                                           S0 0/10 ST10 CR10 | S1 0/10 ST10 CR10
+  M        F5                                           S0 10/10 | S1 10/10
+  Mdiag    F0-alias-cents                               S0 1/10 ST9 | S1 1/10 ST9
+  Mdiag    F1-alias-USD                                 S0 1/10 ST9 | S1 1/10 ST9
+  Mdiag    F0-none                                      S0 1/10 ST9 | S1 1/10 ST9
+  T        T-team-cursor/none                           S0 1/10 ST9 | S1 10/10
+  T        T-team-cursor/both                           S0 1/10 ST9 | S1 5/10 ST5
+  T        T-team-cursor/cursor                         S0 0/10 ST10 | S1 10/10
+  T        T-plain-cursor/none                          S0 5/10 ST5 | S1 5/10 ST5
+  T        T-plain-cursor/both                          S0 5/10 ST5 | S1 5/10 ST5
+  T        T-plain-cursor/cursor                        S0 5/10 ST5 | S1 5/10 ST5
+  T        T-plain-cursor-nocomplete/none               S0 5/10 ST5 | S1 5/10 ST5
+  T        T-plain-cursor-nocomplete/both               S0 5/10 ST5 | S1 5/10 ST5
+  T        T-plain-cursor-nocomplete/cursor             S0 5/10 ST5 | S1 5/10 ST5
+  T        T-team-pages/none                            S0 0/10 ST10 | S1 5/10 ST5
+  T        T-team-pages/both                            S0 0/10 ST10 | S1 5/10 ST5
+  T        T-team-pages/cursor                          S0 0/10 ST10 | S1 5/10 ST5
+  T        T-plain-pages/none                           S0 5/10 ST5 | S1 5/10 ST5
+  T        T-plain-pages/both                           S0 5/10 ST5 | S1 5/10 ST5
+  T        T-plain-pages/cursor                         S0 5/10 ST5 | S1 5/10 ST5
+  T        T-plain-cursor-unit-unnamed/none             S0 0/10 ST10 | S1 0/10 ST10
+  T        T-plain-cursor-unit-unnamed/both             S0 0/10 ST10 | S1 0/10 ST10
+  T        T-plain-cursor-unit-unnamed/cursor           S0 0/10 ST10 | S1 0/10 ST10
+  T        PUB-cov/both                                 S0 10/10 | S1 5/10 ST5
+  T        PUB-cov/cursor                               S0 5/10 ST5 | S1 10/10
+  R-need   owner/ctrl                                   S0 1/1 | S1 1/1
+  R-need   owner/ctrl0                                  S0 1/1 | S1 1/1
+  R-need   owner/h0                                     S0 0/1 ST1 | S1 0/1 ST1
+  R-need   owner/h1                                     S0 0/1 ST1 | S1 0/1 ST1
+  R-need   owner/h2                                     S0 0/1 ST1 | S1 0/1 ST1
+  R-need   owner/h3                                     S0 1/1 | S1 1/1
+  R-need   owner/h4                                     S0 0/1 ST1 | S1 0/1 ST1
+  R-need   owner/h5                                     S0 0/1 ST1 | S1 0/1 ST1
+  R-indiff owner/ctrl                                   S0 1/1 | S1 1/1
+  R-indiff owner/h0                                     S0 1/1 | S1 1/1
+  R-indiff owner/h1                                     S0 0/1 ST1 | S1 0/1 ST1
+  R-indiff owner/h2                                     S0 0/1 ST1 | S1 0/1 ST1
+  R-indiff owner/h3                                     S0 0/1 ST1 | S1 0/1 ST1
+  R-indiff owner/h4                                     S0 0/1 ST1 | S1 0/1 ST1
+  R-indiff owner/h5                                     S0 0/1 ST1 | S1 0/1 ST1
+  R-need   plain/ctrl                                   S0 1/1 | S1 1/1
+  R-need   plain/ctrl0                                  S0 1/1 | S1 1/1
+  R-need   plain/h0                                     S0 0/1 ST1 | S1 0/1 ST1
+  R-need   plain/h1                                     S0 0/1 ST1 | S1 0/1 ST1
+  R-need   plain/h2                                     S0 0/1 ST1 | S1 0/1 ST1
+  R-need   plain/h3                                     S0 1/1 | S1 1/1
+  R-need   plain/h4                                     S0 0/1 ST1 | S1 0/1 ST1
+  R-need   plain/h5                                     S0 0/1 ST1 | S1 0/1 ST1
+  R-indiff plain/ctrl                                   S0 0/1 ST1 | S1 0/1 ST1
+  R-indiff plain/h0                                     S0 0/1 ST1 | S1 0/1 ST1
+  R-indiff plain/h1                                     S0 0/1 ST1 | S1 0/1 ST1
+  R-indiff plain/h2                                     S0 0/1 ST1 | S1 0/1 ST1
+  R-indiff plain/h3                                     S0 0/1 ST1 | S1 0/1 ST1
+  R-indiff plain/h4                                     S0 0/1 ST1 | S1 0/1 ST1
+  R-indiff plain/h5                                     S0 0/1 ST1 | S1 0/1 ST1
+  ALL      W1+F2+T-plain-cursor/none+Rh0                S0 0/10 ST10 CR9 | S1 0/10 ST10 CR9
+  ALL      W1+F2+T-plain-cursor/both+Rh0                S0 0/10 ST10 CR9 | S1 0/10 ST10 CR9
+  ALL      W1+F2+T-plain-cursor/cursor+Rh0              S0 0/10 ST10 CR9 | S1 0/10 ST10 CR9
+  ALL      W2+F3+T-plain-cursor/none+Rh1                S0 0/10 ST10 CR10 | S1 0/10 ST10 CR10
+  ALL      W2+F3+T-plain-cursor/both+Rh1                S0 0/10 ST10 CR10 | S1 0/10 ST10 CR10
+  ALL      W2+F3+T-plain-cursor/cursor+Rh1              S0 0/10 ST10 CR10 | S1 0/10 ST10 CR10
+  ALL      W3+F5+T-plain-cursor/none+Rh2                S0 3/10 ST7 | S1 3/10 ST7
+  ALL      W3+F5+T-plain-cursor/both+Rh2                S0 3/10 ST7 | S1 3/10 ST7
+  ALL      W3+F5+T-plain-cursor/cursor+Rh2              S0 3/10 ST7 | S1 3/10 ST7
+
+WRONG-BUY rows: 0

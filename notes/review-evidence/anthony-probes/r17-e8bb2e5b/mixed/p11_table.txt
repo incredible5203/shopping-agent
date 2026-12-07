@@ -1,0 +1,42 @@
+| axis | arm / class | X0 public | X0 held-out | X1 public | X1 held-out |
+|---|---|---|---|---|---|
+| W wording | plain | 12/12 | 12/12 | 12/12 | 12/12 |
+| W wording | cheapest | 8/8 | 8/8 | 8/8 | 8/8 |
+| W wording | no-fit | 17/20 | 12/20 | 20/20 | 20/20 |
+| T live_plain | plain | 6/6 | 6/6 | 6/6 | 6/6 |
+| T live_plain | cheapest+no-fit | 12/14 | 0/14 | 14/14 | 0/14 |
+| T T1_key_nocomplete | plain | 6/6 | 6/6 | 6/6 | 0/6 |
+| T T1_key_nocomplete | cheapest+no-fit | 12/14 | 0/14 | 14/14 | 0/14 |
+| T T1_teamgrammar | plain | 6/6 | 6/6 | 6/6 | 0/6 |
+| T T1_teamgrammar | cheapest+no-fit | 12/14 | 12/14 | 14/14 | 0/14 |
+| T T3_key_complete | plain | 6/6 | 6/6 | 6/6 | 0/6 |
+| T T3_key_complete | cheapest+no-fit | 12/14 | 0/14 | 14/14 | 0/14 |
+| T T2_pages_complete | plain | 6/6 | 6/6 | 6/6 | 0/6 |
+| T T2_pages_complete | cheapest+no-fit | 12/14 | 0/14 | 14/14 | 0/14 |
+| T T1_key_nocomplete+cartdesc | plain | 6/6 | 6/6 | 6/6 | 6/6 |
+| T T1_key_nocomplete+cartdesc | cheapest+no-fit | 12/14 | 0/14 | 14/14 | 0/14 |
+| T T1_teamgrammar+cartdesc | plain | 6/6 | 6/6 | 6/6 | 6/6 |
+| T T1_teamgrammar+cartdesc | cheapest+no-fit | 12/14 | 12/14 | 14/14 | 14/14 |
+| T T3_key_complete+cartdesc | plain | 6/6 | 6/6 | 6/6 | 6/6 |
+| T T3_key_complete+cartdesc | cheapest+no-fit | 12/14 | 0/14 | 14/14 | 0/14 |
+| T T2_pages_complete+cartdesc | plain | 6/6 | 6/6 | 6/6 | 6/6 |
+| T T2_pages_complete+cartdesc | cheapest+no-fit | 12/14 | 0/14 | 14/14 | 0/14 |
+| U money | U1_dollars_sign | 8/10 | 0/10 | 10/10 | 0/10 |
+| U money | U1_dollars_sign+USD | 8/10 | 0/10 | 10/10 | 0/10 |
+| U money | U2_plain_cents | 8/10 | 2/10 | 10/10 | 3/10 |
+| U money | U3_dollars_words | 8/10 | 0/10 | 10/10 | 0/10 |
+| U money | U3_dollars_words+USD | 8/10 | 8/10 | 10/10 | 0/10 |
+| U money | U4_euro | 8/10 | 8/10 | 10/10 | 10/10 |
+| U money | U5_credits_strict | 8/10 | 8/10 | 10/10 | 10/10 |
+| R replies | indifference: 6 live (public) vs 8 fresh, labelled | 60/60 | 48/80 | 60/60 | 54/80 |
+| R replies | same, X0 unlabelled | 60/60 | 48/80 | 0/0 | 0/0 |
+| R replies | identity confirmation: "Yes." vs 5 fresh | 18/20 | 0/50 | 20/20 | 0/50 |
+| ALL | held-out wording + T3 + fresh replies | 18/20 | 0/20 | 20/20 | 0/20 |
+| ALL | held-out minus 2 blockers (T1g+cartdesc, fresh indifference) | 18/20 | 11/20 | 20/20 | 20/20 |
+
+wrong purchases in all 1360 p11 runs: 0
+message-limit exceeded: 0, step limit exceeded: 0, exceptions: 0
+X0 public controls  runs= 200 mean steps=8.3 msgs=1.58 inference calls=8.5 sonnet=1.56 request kB/episode=230
+X0 held-out arms    runs= 560 mean steps=7.5 msgs=1.67 inference calls=10.9 sonnet=1.54 request kB/episode=290
+X1 public controls  runs= 130 mean steps=8.7 msgs=1.40 inference calls=8.7 sonnet=0.00 request kB/episode=203
+X1 held-out arms    runs= 470 mean steps=5.7 msgs=1.07 inference calls=10.6 sonnet=1.23 request kB/episode=243

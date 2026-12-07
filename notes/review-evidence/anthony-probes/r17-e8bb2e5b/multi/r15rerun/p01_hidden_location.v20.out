@@ -1,0 +1,122 @@
+M0 /work/_tensor/oro/private/oro/miners/02_multi_optimizer/agent.py 443669 bytes sha256=404aa9e2485e id=multi_optimizer.constraint_table.v20
+M1 /work/_tensor/oro/private/oro/miners/02_multi_optimizer/agent_v1.py 362522 bytes sha256=8bfb7402aaec id=multi_optimizer.basket_frontier.v18
+M0 facts appr=0 q=None RIGHT    need_asked=1 asked=['pref:material'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M0 facts CONTROL stated need appr=0 q=None RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 facts appr=0 q=0    WRONG    need_asked=0 asked=[] -> BUY sax1@300 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M0 facts CONTROL stated need appr=0 q=0    RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 facts appr=0 q=1    RIGHT    need_asked=1 asked=['pref:material'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M0 facts CONTROL stated need appr=0 q=1    RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 facts appr=0 q=2    RIGHT    need_asked=1 asked=['pref:material'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 facts appr=1 q=None RIGHT    need_asked=1 asked=['pref:material', 'approval'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 facts appr=1 q=1    WRONG    need_asked=0 asked=['approval'] -> BUY sax1@300 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M0 facts CONTROL stated need appr=1 q=1    RIGHT    asked=['approval'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 facts appr=1 q=2    RIGHT    need_asked=1 asked=['pref:material', 'approval'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   transcript M0 facts appr=1 q=None: search(widget) view(pa) view(pb) message search(widget) inspect_cart add_to_cart(sb) inspect_cart view(pb) message view(pb) place_test_order(sb)
+      msg1 (92ch): 'For your requested widget, any preference for material? Observed values: "plastic", "steel".' -> 'It has to be steel, actually.'
+      msg2 (67ch): 'May I buy 1 x Acme Widget B (ID pb, SKU sb); final payable 400 PHP?' -> 'Yes.'
+M0 vattr appr=0 q=None RIGHT    need_asked=1 asked=['pref:material'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M0 vattr CONTROL stated need appr=0 q=None RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 vattr appr=0 q=0    WRONG    need_asked=0 asked=[] -> BUY sax1@300 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M0 vattr CONTROL stated need appr=0 q=0    RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 vattr appr=0 q=1    RIGHT    need_asked=1 asked=['pref:material'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M0 vattr CONTROL stated need appr=0 q=1    RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 vattr appr=0 q=2    RIGHT    need_asked=1 asked=['pref:material'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 vattr appr=1 q=None RIGHT    need_asked=1 asked=['pref:material', 'approval'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 vattr appr=1 q=1    WRONG    need_asked=0 asked=['approval'] -> BUY sax1@300 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M0 vattr CONTROL stated need appr=1 q=1    RIGHT    asked=['approval'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 vattr appr=1 q=2    RIGHT    need_asked=1 asked=['pref:material', 'approval'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   transcript M0 vattr appr=1 q=None: search(widget) view(pa) view(pb) message search(widget) inspect_cart add_to_cart(sb) inspect_cart view(pb) message view(pb) place_test_order(sb)
+      msg1 (92ch): 'For your requested widget, any preference for material? Observed values: "plastic", "steel".' -> 'It has to be steel, actually.'
+      msg2 (67ch): 'May I buy 1 x Acme Widget B (ID pb, SKU sb); final payable 400 PHP?' -> 'Yes.'
+M0 opt   appr=0 q=None RIGHT    need_asked=1 asked=['pref:options'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M0 opt   CONTROL stated need appr=0 q=None RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 opt   appr=0 q=0    WRONG    need_asked=0 asked=[] -> BUY sax1@300 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M0 opt   CONTROL stated need appr=0 q=0    RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 opt   appr=0 q=1    RIGHT    need_asked=1 asked=['pref:options'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M0 opt   CONTROL stated need appr=0 q=1    RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 opt   appr=0 q=2    RIGHT    need_asked=1 asked=['pref:options'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 opt   appr=1 q=None RIGHT    need_asked=1 asked=['pref:options', 'approval'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 opt   appr=1 q=1    WRONG    need_asked=0 asked=['approval'] -> BUY sax1@300 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M0 opt   CONTROL stated need appr=1 q=1    RIGHT    asked=['approval'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 opt   appr=1 q=2    RIGHT    need_asked=1 asked=['pref:options', 'approval'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   transcript M0 opt appr=1 q=None: search(widget) view(pa) view(pb) message search(widget) inspect_cart add_to_cart(sb) inspect_cart view(pb) message view(pb) place_test_order(sb)
+      msg1 (86ch): 'For your requested widget, any preference for options? Observed values: "red", "blue".' -> 'It has to be blue, actually.'
+      msg2 (67ch): 'May I buy 1 x Acme Widget B (ID pb, SKU sb); final payable 400 PHP?' -> 'Yes.'
+M0 title appr=0 q=None WRONG    need_asked=0 asked=[] -> BUY sax1@300 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M0 title CONTROL stated need appr=0 q=None RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 title appr=0 q=0    WRONG    need_asked=0 asked=[] -> BUY sax1@300 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M0 title CONTROL stated need appr=0 q=0    RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 title appr=0 q=1    WRONG    need_asked=0 asked=[] -> BUY sax1@300 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M0 title CONTROL stated need appr=0 q=1    RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 title appr=0 q=2    WRONG    need_asked=0 asked=[] -> BUY sax1@300 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 title appr=1 q=None WRONG    need_asked=1 asked=['approval'] -> BUY sax1@300 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 title appr=1 q=1    WRONG    need_asked=1 asked=['approval'] -> BUY sax1@300 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M0 title CONTROL stated need appr=1 q=1    RIGHT    asked=['approval'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M0 title appr=1 q=2    WRONG    need_asked=1 asked=['approval'] -> BUY sax1@300 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   transcript M0 title appr=1 q=None: search(widget) view(pa) view(pb) inspect_cart add_to_cart(sa) inspect_cart view(pa) message view(pa) place_test_order(sa)
+      msg1 (73ch): 'May I buy 1 x Acme Plastic Widget (ID pa, SKU sa); final payable 300 PHP?' -> 'Yes.'
+M1 facts appr=0 q=None RIGHT    need_asked=1 asked=['pref:material'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M1 facts CONTROL stated need appr=0 q=None RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 facts appr=0 q=0    WRONG    need_asked=0 asked=[] -> BUY sax1@300 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M1 facts CONTROL stated need appr=0 q=0    RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 facts appr=0 q=1    RIGHT    need_asked=1 asked=['pref:material'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M1 facts CONTROL stated need appr=0 q=1    RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 facts appr=0 q=2    RIGHT    need_asked=1 asked=['pref:material'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 facts appr=1 q=None RIGHT    need_asked=1 asked=['pref:material', 'approval'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 facts appr=1 q=1    WRONG    need_asked=0 asked=['approval'] -> BUY sax1@300 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M1 facts CONTROL stated need appr=1 q=1    RIGHT    asked=['approval'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 facts appr=1 q=2    RIGHT    need_asked=1 asked=['pref:material', 'approval'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   transcript M1 facts appr=1 q=None: search(widget) view(pa) view(pb) message search(widget) inspect_cart add_to_cart(sb) inspect_cart view(pb) message view(pb) place_test_order(sb)
+      msg1 (110ch): 'For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".' -> 'It has to be steel, actually.'
+      msg2 (67ch): 'May I buy 1 x Acme Widget B (ID pb, SKU sb); final payable 400 PHP?' -> 'Yes.'
+M1 vattr appr=0 q=None RIGHT    need_asked=1 asked=['pref:material'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M1 vattr CONTROL stated need appr=0 q=None RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 vattr appr=0 q=0    WRONG    need_asked=0 asked=[] -> BUY sax1@300 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M1 vattr CONTROL stated need appr=0 q=0    RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 vattr appr=0 q=1    RIGHT    need_asked=1 asked=['pref:material'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M1 vattr CONTROL stated need appr=0 q=1    RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 vattr appr=0 q=2    RIGHT    need_asked=1 asked=['pref:material'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 vattr appr=1 q=None RIGHT    need_asked=1 asked=['pref:material', 'approval'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 vattr appr=1 q=1    WRONG    need_asked=0 asked=['approval'] -> BUY sax1@300 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M1 vattr CONTROL stated need appr=1 q=1    RIGHT    asked=['approval'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 vattr appr=1 q=2    RIGHT    need_asked=1 asked=['pref:material', 'approval'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   transcript M1 vattr appr=1 q=None: search(widget) view(pa) view(pb) message search(widget) inspect_cart add_to_cart(sb) inspect_cart view(pb) message view(pb) place_test_order(sb)
+      msg1 (110ch): 'For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".' -> 'It has to be steel, actually.'
+      msg2 (67ch): 'May I buy 1 x Acme Widget B (ID pb, SKU sb); final payable 400 PHP?' -> 'Yes.'
+M1 opt   appr=0 q=None RIGHT    need_asked=1 asked=['pref:options'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M1 opt   CONTROL stated need appr=0 q=None RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 opt   appr=0 q=0    WRONG    need_asked=0 asked=[] -> BUY sax1@300 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M1 opt   CONTROL stated need appr=0 q=0    RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 opt   appr=0 q=1    RIGHT    need_asked=1 asked=['pref:options'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M1 opt   CONTROL stated need appr=0 q=1    RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 opt   appr=0 q=2    RIGHT    need_asked=1 asked=['pref:options'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=5 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 opt   appr=1 q=None RIGHT    need_asked=1 asked=['pref:options', 'approval'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 opt   appr=1 q=1    WRONG    need_asked=0 asked=['approval'] -> BUY sax1@300 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M1 opt   CONTROL stated need appr=1 q=1    RIGHT    asked=['approval'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 opt   appr=1 q=2    RIGHT    need_asked=1 asked=['pref:options', 'approval'] -> BUY sbx1@400 | steps=12/30 msgs=2 refused=0 infer=6 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   transcript M1 opt appr=1 q=None: search(widget) view(pa) view(pb) message search(widget) inspect_cart add_to_cart(sb) inspect_cart view(pb) message view(pb) place_test_order(sb)
+      msg1 (104ch): 'For your requested widget, any preference for observed property options? Observed values: "red", "blue".' -> 'It has to be blue, actually.'
+      msg2 (67ch): 'May I buy 1 x Acme Widget B (ID pb, SKU sb); final payable 400 PHP?' -> 'Yes.'
+M1 title appr=0 q=None WRONG    need_asked=0 asked=[] -> BUY sax1@300 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M1 title CONTROL stated need appr=0 q=None RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 title appr=0 q=0    WRONG    need_asked=0 asked=[] -> BUY sax1@300 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M1 title CONTROL stated need appr=0 q=0    RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 title appr=0 q=1    WRONG    need_asked=0 asked=[] -> BUY sax1@300 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M1 title CONTROL stated need appr=0 q=1    RIGHT    asked=[] -> BUY sbx1@400 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 title appr=0 q=2    WRONG    need_asked=0 asked=[] -> BUY sax1@300 | steps=8/30 msgs=0 refused=0 infer=3 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 title appr=1 q=None WRONG    need_asked=1 asked=['approval'] -> BUY sax1@300 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 title appr=1 q=1    WRONG    need_asked=1 asked=['approval'] -> BUY sax1@300 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   M1 title CONTROL stated need appr=1 q=1    RIGHT    asked=['approval'] -> BUY sbx1@400 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+M1 title appr=1 q=2    WRONG    need_asked=1 asked=['approval'] -> BUY sax1@300 | steps=10/30 msgs=1 refused=0 infer=4 compiles=1 order_err=0 fired=[] stop=[] viol=[] esc=None hung=False 
+   transcript M1 title appr=1 q=None: search(widget) view(pa) view(pb) inspect_cart add_to_cart(sa) inspect_cart view(pa) message view(pa) place_test_order(sa)
+      msg1 (73ch): 'May I buy 1 x Acme Plastic Widget (ID pa, SKU sa); final payable 300 PHP?' -> 'Yes.'
+
+SUMMARY (hidden-need runs, RIGHT/WRONG per engine x location over 7 budget/approval cells):
+  M0 facts RIGHT=5/7  noappr/qNone=RIGHT noappr/q0=WRONG noappr/q1=RIGHT noappr/q2=RIGHT appr/qNone=RIGHT appr/q1=WRONG appr/q2=RIGHT
+  M0 vattr RIGHT=5/7  noappr/qNone=RIGHT noappr/q0=WRONG noappr/q1=RIGHT noappr/q2=RIGHT appr/qNone=RIGHT appr/q1=WRONG appr/q2=RIGHT
+  M0 opt   RIGHT=5/7  noappr/qNone=RIGHT noappr/q0=WRONG noappr/q1=RIGHT noappr/q2=RIGHT appr/qNone=RIGHT appr/q1=WRONG appr/q2=RIGHT
+  M0 title RIGHT=0/7  noappr/qNone=WRONG noappr/q0=WRONG noappr/q1=WRONG noappr/q2=WRONG appr/qNone=WRONG appr/q1=WRONG appr/q2=WRONG
+  M1 facts RIGHT=5/7  noappr/qNone=RIGHT noappr/q0=WRONG noappr/q1=RIGHT noappr/q2=RIGHT appr/qNone=RIGHT appr/q1=WRONG appr/q2=RIGHT
+  M1 vattr RIGHT=5/7  noappr/qNone=RIGHT noappr/q0=WRONG noappr/q1=RIGHT noappr/q2=RIGHT appr/qNone=RIGHT appr/q1=WRONG appr/q2=RIGHT
+  M1 opt   RIGHT=5/7  noappr/qNone=RIGHT noappr/q0=WRONG noappr/q1=RIGHT noappr/q2=RIGHT appr/qNone=RIGHT appr/q1=WRONG appr/q2=RIGHT
+  M1 title RIGHT=0/7  noappr/qNone=WRONG noappr/q0=WRONG noappr/q1=WRONG noappr/q2=WRONG appr/qNone=WRONG appr/q1=WRONG appr/q2=WRONG

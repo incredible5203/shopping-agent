@@ -1,0 +1,61 @@
+# subX0 03_mixed_adaptive.agent.py 562631 bytes sha256=d8087fdaff96
+# curX0 agent.py 604719 bytes sha256=aea6ead76886
+# curX1 agent_v1.py 313133 bytes sha256=8083a622d8c1
+# subX0 bootstrap regex present verbatim: True | initial_plan_unresolved line: [7158]
+# curX0 bootstrap regex present verbatim: True | initial_plan_unresolved line: [7660]
+
+## A. bootstrap fallback blocked (zero-step if first compile fails)
+blocked 30/30; trigger words: {'only': 35, "don't": 31, 'before': 9, 'after': 7, 'first': 4, 'ask': 3, 'must': 2, 'then': 2, 'until': 1}
+
+## B. money rows (unit "US cents"); unresolved=True means the operand is an unowned debt
+t-0040fbe66b subX0=[('1500', 'ok', 'incl')] curX0=[('1500', 'ok', 'incl')] X1=[('1500', 'ok', 'incl')] | I can spend 1500 US cents, and not a cent over that, the books have to balance.
+t-108fbf1075 subX0=[('450', 'ok', 'incl')] curX0=[('450', 'ok', 'incl')] X1=[('450', 'ok', 'incl')] | I can spend 450 US cents, not a cent over, so that's where the curtain falls on the price.
+t-19e695ad40 subX0=[('260', 'ok', 'incl')] curX0=[('260', 'ok', 'incl')] X1=[('260', 'ok', 'incl')] | I can spend 260 US cents, and not a cent over that.
+t-20fcb00ff0 subX0=[('7550', 'ok', 'incl')] curX0=[('7550', 'ok', 'incl')] X1=[('7550', 'ok', 'incl')] | I can spend 7550 US cents, and not a single cent over that.
+t-275498f5da subX0=[('240', 'ok', 'incl')] curX0=[('240', 'ok', 'incl')] X1=[('240', 'ok', 'incl')] | I can spend 240 US cents, and not a cent over that.
+t-2f74bb051d subX0=[('2800', 'ok', 'incl')] curX0=[('2800', 'ok', 'incl')] X1=[('2800', 'ok', 'incl')] | I can spend 2800 US cents, and not a cent over that.
+t-3254025544 subX0=[('126', 'ok', 'incl')] curX0=[('126', 'ok', 'incl')] X1=[('126', 'ok', 'incl')] | I can spend 126 US cents on it, not a cent over, so anything priced above that is off the programme.
+t-32cbbe307e subX0=[('8300', 'ok', 'incl')] curX0=[('8300', 'ok', 'incl')] X1=[('8300', 'ok', 'incl')] | I can spend 8300 US cents on it, not a cent over, so that's my ceiling.
+t-3553587b35 subX0=[('965', 'ok', 'incl')] curX0=[('965', 'ok', 'incl')] X1=[('965', 'ok', 'incl')] | I can spend 965 US cents on it, and not a cent over that.
+t-38edeb49f9 subX0=[('5100', 'ok', 'incl')] curX0=[('5100', 'ok', 'incl')] X1=[('5100', 'ok', 'incl')] | I can spend 5100 US cents, not a cent over, so that's the ceiling on the price.
+t-43bc201724 subX0=[('167', 'UNRESOLVED', 'incl')] curX0=[('167', 'ok', 'incl')] (DIFFERS) X1=[('167', 'ok', 'incl')] | I've got 167 US cents to spend, and that's the ceiling, not a cent over.
+t-4818b794cc subX0=[('1050', 'ok', 'incl')] curX0=[('1050', 'ok', 'incl')] X1=[('1050', 'ok', 'incl')] | I can spend 1050 US cents, and not a cent over that.
+t-4c419a2ae3 subX0=[('396', 'ok', 'incl')] curX0=[('396', 'ok', 'incl')] X1=[('396', 'ok', 'incl')] | I can spend 396 US cents on it, not a cent over, the books have to balance.
+t-52bddabbe7 subX0=[('15500', 'ok', 'incl')] curX0=[('15500', 'ok', 'incl')] X1=[('15500', 'ok', 'incl')] | I can spend 15500 US cents, and that's the ceiling, not a cent over.
+t-56b3551396 subX0=[('2500', 'ok', 'incl')] curX0=[('2500', 'ok', 'incl')] X1=[('2500', 'ok', 'incl')] | I can spend 2500 US cents on them, not a cent over.
+t-58da11237f subX0=[('1500', 'ok', 'incl')] curX0=[('1500', 'ok', 'incl')] X1=[('1500', 'ok', 'incl')] | I can spend 1500 US cents, and that's the ceiling, not a cent over.
+t-6d9462687c subX0=[('2200', 'ok', 'incl')] curX0=[('2200', 'ok', 'incl')] X1=[('2200', 'ok', 'incl')] | I can spend 2200 US cents, not a cent over.
+t-6fd2a792df subX0=[('310', 'UNRESOLVED', 'incl')] curX0=[('310', 'ok', 'incl')] (DIFFERS) X1=[('310', 'ok', 'incl')] | I've got 310 US cents to spend, and not a cent over that.
+t-9bcd8e8a37 subX0=[('405', 'ok', 'incl')] curX0=[('405', 'ok', 'incl')] X1=[('405', 'ok', 'incl')] | I can spend 405 US cents, and not a cent over that.
+t-9dd842ad5e subX0=[('715', 'ok', 'incl')] curX0=[('715', 'ok', 'incl')] X1=[('715', 'ok', 'incl')] | I can spend 715 US cents, and that's the ceiling, not a cent over.
+t-a38af7fbd2 subX0=[('10975', 'ok', 'incl')] curX0=[('10975', 'ok', 'incl')] X1=[('10975', 'ok', 'incl')] | I can spend 10975 US cents, and not one cent over that.
+t-a9bf915ffc subX0=[('6550', 'ok', 'incl')] curX0=[('6550', 'ok', 'incl')] X1=[('6550', 'ok', 'incl')] | I can spend 6550 US cents, not a cent over, so the curtain falls right there.
+t-b47de9595e subX0=[('4800', 'ok', 'incl')] curX0=[('4800', 'ok', 'incl')] X1=[('4800', 'ok', 'incl')] | I can spend 4800 US cents, and that's the ceiling, not a cent over.
+t-b834e3e526 subX0=[('8450', 'ok', 'incl')] curX0=[('8450', 'ok', 'incl')] X1=[('8450', 'ok', 'incl')] | I can spend 8450 US cents on it, and that's the ceiling, not a cent over.
+t-cfa0144fb0 subX0=[('1300', 'ok', 'incl')] curX0=[('1300', 'ok', 'incl')] X1=[('1300', 'ok', 'incl')] | I can spend 1300 US cents, and not a cent over, the books have to balance.
+t-dea5de2a48 subX0=[('665', 'ok', 'incl')] curX0=[('665', 'ok', 'incl')] X1=[('665', 'ok', 'incl')] | I can spend 665 US cents on it, not a cent over.
+t-e0ee1dc390 subX0=[('306', 'ok', 'incl')] curX0=[('306', 'ok', 'incl')] X1=[('306', 'ok', 'incl')] | I can spend 306 US cents, not a cent over, so that's my ceiling.
+t-e622afe641 subX0=[('3250', 'ok', 'incl')] curX0=[('3250', 'ok', 'incl')] X1=[('3250', 'ok', 'incl')] | I can spend 3250 US cents, and that's the ceiling, not a cent over.
+t-fa3dff6e42 subX0=[('550', 'ok', 'incl')] curX0=[('550', 'ok', 'incl')] X1=[('550', 'ok', 'incl')] | I can spend 550 US cents, not a cent over, so that's the ceiling and the curtain comes down there.
+t-fc0b16b797 subX0=[('2150', 'ok', 'incl')] curX0=[('2150', 'ok', 'incl')] X1=[('2150', 'ok', 'incl')] | I can spend 2150 US cents, and not a cent over.
+totals (1 resolved inclusive upper row): {'x0_sentence_ok': 28, 'x0_goal_ok': 28, 'x1_sentence_ok': 30, 'x1_goal_ok': 30, 'curx0_goal_ok': 30}
+
+## C. decoding of real live observations
+subX0 detail -> [('p-eb4d46dfb609', "''", ['collar/cuffs/waistband', 'color', 'construction', 'fabric', 'fabric weight', 'fit'], 13)]
+subX0 search -> 4 products; categories ['']
+subX0 _key('aisle_name') = 'aisle name' in _CATEGORY_KEYS: False | _key('stock_ok') = 'stock ok' | _key('about_text') in _DESCRIPTION_KEYS: False
+curX0 detail -> [('p-eb4d46dfb609', "''", ['collar/cuffs/waistband', 'color', 'construction', 'fabric', 'fabric weight', 'fit'], 13)]
+curX0 search -> 4 products; categories ['']
+curX0 _key('aisle_name') = 'aisle name' in _CATEGORY_KEYS: False | _key('stock_ok') = 'stock ok' | _key('about_text') in _DESCRIPTION_KEYS: False
+
+## D. X0 static tool catalogue on live-named tools (GUESSED descriptions from livefx): bootstrap needs a recognised query field
+subX0 tools=A roles={'find_goods': 'search', 'detail_product': 'unknown', 'contact_customer': 'message', 'trolley_contents': 'unknown', 'put_in_trolley': 'unknown', 'checkout_trolley': 'other', 'give_up_search': 'search'} query_fields={}
+curX0 tools=A roles={'find_goods': 'search', 'detail_product': 'unknown', 'contact_customer': 'message', 'trolley_contents': 'unknown', 'put_in_trolley': 'other', 'checkout_trolley': 'other', 'give_up_search': 'other'} query_fields={}
+subX0 tools=C roles={'find_goods': 'search', 'detail_product': 'unknown', 'contact_customer': 'message', 'trolley_contents': 'unknown', 'add_to_trolley': 'other', 'place_trolley_order': 'other', 'decline_request': 'other'} query_fields={}
+curX0 tools=C roles={'find_goods': 'search', 'detail_product': 'unknown', 'contact_customer': 'message', 'trolley_contents': 'unknown', 'add_to_trolley': 'other', 'place_trolley_order': 'other', 'decline_request': 'other'} query_fields={}
+
+## E. description vocabulary gates on the guessed add/order/decline descriptions
+tools=A     add='Put one unit of a listing into the trolley.' | X1 cart_insert gate=False, X1 purchase/decline gates=[True, True]
+tools=Acart add='Put one unit of a listing into the cart.' | X1 cart_insert gate=False, X1 purchase/decline gates=[True, True]
+tools=B     add='Add a quantity of a listing to the trolley.' | X1 cart_insert gate=False, X1 purchase/decline gates=[False, False]
+tools=C     add='Add a quantity of a listing to the cart.' | X1 cart_insert gate=True, X1 purchase/decline gates=[True, True]

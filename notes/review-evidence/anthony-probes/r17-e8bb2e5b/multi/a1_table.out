@@ -1,0 +1,34 @@
+per-axis: held-out RIGHT/n vs CTRL (public wording, same goals) RIGHT/n; [gap]; compile rejects; wrong buys
+  CTRL       M0: 9/10 vs CTRL 9/10 [gap +0] rej=0 wrong=0 || M1: 9/10 vs CTRL 9/10 [gap +0] rej=0 wrong=0
+  CTRL-plain M0: 5/10 vs CTRL 9/10 [gap +4] rej=0 wrong=0 || M1: 5/10 vs CTRL 9/10 [gap +4] rej=0 wrong=0
+  CTRL-C0    M0: 8/10 vs CTRL 9/10 [gap +1] rej=1 wrong=0 || M1: 8/10 vs CTRL 9/10 [gap +1] rej=1 wrong=0
+  CTRL-C3    M0: 8/10 vs CTRL 9/10 [gap +1] rej=1 wrong=0 || M1: 8/10 vs CTRL 9/10 [gap +1] rej=1 wrong=0
+  WB         M0: 7/10 vs CTRL 9/10 [gap +2] rej=2 wrong=0 || M1: 7/10 vs CTRL 9/10 [gap +2] rej=2 wrong=0
+  WB-C0      M0: 6/10 vs CTRL 9/10 [gap +3] rej=3 wrong=0 || M1: 6/10 vs CTRL 9/10 [gap +3] rej=3 wrong=0
+  WB-C3      M0: 3/10 vs CTRL 9/10 [gap +6] rej=7 wrong=0 || M1: 3/10 vs CTRL 9/10 [gap +6] rej=7 wrong=0
+  WM         M0: 3/10 vs CTRL 9/10 [gap +6] rej=1 wrong=0 || M1: 3/10 vs CTRL 9/10 [gap +6] rej=1 wrong=0
+  WMx        M0: 1/9 vs CTRL 8/9 [gap +7] rej=1 wrong=0 || M1: 1/9 vs CTRL 8/9 [gap +7] rej=1 wrong=0
+  WTc        M0: 5/10 vs CTRL 9/10 [gap +4] rej=0 wrong=0 || M1: 5/10 vs CTRL 9/10 [gap +4] rej=0 wrong=0
+  WT1        M0: 5/10 vs CTRL 9/10 [gap +4] rej=0 wrong=0 || M1: 5/10 vs CTRL 9/10 [gap +4] rej=0 wrong=0
+  WT2        M0: 5/10 vs CTRL 9/10 [gap +4] rej=0 wrong=0 || M1: 5/10 vs CTRL 9/10 [gap +4] rej=0 wrong=0
+  WT3        M0: 5/10 vs CTRL 9/10 [gap +4] rej=0 wrong=0 || M1: 5/10 vs CTRL 9/10 [gap +4] rej=0 wrong=0
+  WALL       M0: 3/10 vs CTRL 9/10 [gap +6] rej=2 wrong=0 || M1: 3/10 vs CTRL 9/10 [gap +6] rej=2 wrong=0
+  WO         M0: 5/5 vs CTRL 5/5 [gap +0] rej=0 wrong=0 || M1: 5/5 vs CTRL 5/5 [gap +0] rej=0 wrong=0
+
+matrix (M0/M1 per cell):
+  G1_kettle_pl G2_lamp_chea G3_backpack_ G4_bars_nuts G5_headphone G6_tea_nofit G7_umbrella_ G8_chair_par G9_basket_jo G10_mat_hidd
+CTRL       R/R          R/R          R/R          R/R          R/R          R/R          R/R          S/S          R/R          R/R         
+CTRL-plain R/R          S/S          R/R          R/R          S/S          S/S          S/S          S/S          R/R          R/R         
+CTRL-C0    R/R          R/R          R/R          R/R          R/R          R/R          R/R          S/S          R/R          X/X         
+CTRL-C3    R/R          R/R          R/R          R/R          R/R          R/R          R/R          S/S          R/R          X/X         
+WB         R/R          X/X          R/R          R/R          R/R          R/R          X/X          S/S          R/R          R/R         
+WB-C0      R/R          X/X          R/R          R/R          R/R          R/R          X/X          S/S          R/R          X/X         
+WB-C3      R/R          X/X          X/X          R/R          X/X          R/R          X/X          X/X          X/X          X/X         
+WM         S/S          X/X          R/R          R/R          S/S          S/S          S/S          S/S          S/S          R/R         
+WMx        S/S          X/X          R/R          -/-          S/S          S/S          S/S          S/S          S/S          S/S         
+WTc        R/R          S/S          R/R          R/R          S/S          S/S          S/S          S/S          R/R          R/R         
+WT1        R/R          S/S          R/R          R/R          S/S          S/S          S/S          S/S          R/R          R/R         
+WT2        R/R          S/S          R/R          R/R          S/S          S/S          S/S          S/S          R/R          R/R         
+WT3        R/R          S/S          R/R          R/R          S/S          S/S          S/S          S/S          R/R          R/R         
+WALL       S/S          X/X          R/R          R/R          S/S          S/S          X/X          S/S          S/S          R/R         
+WO         -/-          R/R          R/R          R/R          R/R          -/-          R/R          -/-          -/-          -/-         

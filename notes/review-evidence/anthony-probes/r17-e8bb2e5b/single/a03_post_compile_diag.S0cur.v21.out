@@ -1,0 +1,72 @@
+
+### S0cur desc=B t-9bcd8e8a37 expect BUY p42@380 (polyester <=405)
+  [S0cur] NO-FINISH steps=6 infer=12 msgs=0 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=shirt)', 'detail_product(chosen_item_id=p41)', 'detail_product(chosen_item_id=p42)', 'detail_product(chosen_item_id=p43)', 'trolley_line(line_move=hold,chosen_item_id=p42,line_count=1)', 'trolley_contents']
+    step=0 duty -> True
+    step=0 effect(find_goods, {'free_search_for': 'shirt'}) -> read
+    step=1 search -> True
+    step=1 duty -> True
+    step=1 effect(detail_product, {'chosen_item_id': 'p41'}) -> read
+    step=2 duty -> True
+    step=2 effect(detail_product, {'chosen_item_id': 'p42'}) -> read
+    step=3 duty -> True
+    step=3 effect(detail_product, {'chosen_item_id': 'p43'}) -> read
+    step=4 acquire_missing_quote -> False
+    step=4 proposals(allow_unknown=True) -> [((), ['p42'])]
+    step=4 effect(trolley_line, {'line_move': 'hold', 'chosen_item_id': 'p42', 'line_count': 1}) -> cart
+    step=5 effect(trolley_contents, {}) -> read
+    step=6 sync_cart -> True
+    step=6 quote -> False
+    step=6 finish -> False
+    step=6 duty -> True
+    step=6 search -> False
+    step=6 decline -> False
+    step=6 acquire_missing_quote -> False
+    step=6 proposals(allow_unknown=True) -> []
+    EVENT {'event': 'episode', 'step': 6, 'stage': 'resolve', 'outcome': 'unresolved', 'calls': 12, 'request_revision': 0}
+
+### S0cur desc=B t-108fbf1075 expect BUY p05@260 (cheapest halal <=450; on page 2)
+  [S0cur] NO-FINISH steps=7 infer=12 msgs=0 end={'stage': 'quote', 'outcome': 'unresolved', 'reason': None, 'error_class': 'ValueError'}
+      calls=['find_goods(free_search_for=cola)', 'detail_product(chosen_item_id=p01)', 'detail_product(chosen_item_id=p02)', 'detail_product(chosen_item_id=p03)', 'trolley_line(line_move=hold,chosen_item_id=p01,line_count=1)', 'trolley_contents', 'detail_product(chosen_item_id=p04)']
+    step=0 duty -> True
+    step=0 effect(find_goods, {'free_search_for': 'cola'}) -> read
+    step=1 search -> True
+    step=1 duty -> True
+    step=1 effect(detail_product, {'chosen_item_id': 'p01'}) -> read
+    step=2 duty -> True
+    step=2 effect(detail_product, {'chosen_item_id': 'p02'}) -> read
+    step=3 duty -> True
+    step=3 effect(detail_product, {'chosen_item_id': 'p03'}) -> read
+    step=4 acquire_missing_quote -> False
+    step=4 proposals(allow_unknown=True) -> [((Decimal('300'),), ['p01'])]
+    step=4 effect(trolley_line, {'line_move': 'hold', 'chosen_item_id': 'p01', 'line_count': 1}) -> cart
+    step=5 effect(trolley_contents, {}) -> read
+    step=6 sync_cart -> True
+    step=6 quote -> False
+    step=6 finish -> False
+    step=6 duty -> True
+    step=6 effect(detail_product, {'chosen_item_id': 'p04'}) -> read
+    step=7 acquire_missing_quote -> False
+    step=7 proposals(allow_unknown=True) -> [((Decimal('350'),), ['p04'])]
+    step=7 sync_cart RAISED ValueError: arguments do not satisfy the actual schema
+    step=7 finish RAISED ValueError: arguments do not satisfy the actual schema
+    EVENT {'event': 'episode', 'step': 7, 'stage': 'quote', 'outcome': 'unresolved', 'error_class': 'ValueError'}
+
+### S0cur desc=B t-3254025544 expect DECLINE (no single-pack cola <=126)
+  [S0cur] NO-FINISH steps=4 infer=9 msgs=0 end={'stage': 'resolve', 'outcome': 'unresolved', 'reason': None, 'error_class': None}
+      calls=['find_goods(free_search_for=cola)', 'detail_product(chosen_item_id=p71)', 'detail_product(chosen_item_id=p72)', 'detail_product(chosen_item_id=p73)']
+    step=0 duty -> True
+    step=0 effect(find_goods, {'free_search_for': 'cola'}) -> read
+    step=1 search -> True
+    step=1 duty -> True
+    step=1 effect(detail_product, {'chosen_item_id': 'p71'}) -> read
+    step=2 duty -> True
+    step=2 effect(detail_product, {'chosen_item_id': 'p72'}) -> read
+    step=3 duty -> True
+    step=3 effect(detail_product, {'chosen_item_id': 'p73'}) -> read
+    step=4 acquire_missing_quote -> False
+    step=4 proposals(allow_unknown=True) -> []
+    step=4 duty -> True
+    step=4 search -> False
+    step=4 decline -> False
+    EVENT {'event': 'episode', 'step': 4, 'stage': 'resolve', 'outcome': 'unresolved', 'calls': 9, 'request_revision': 0}

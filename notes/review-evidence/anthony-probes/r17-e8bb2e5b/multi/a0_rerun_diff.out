@@ -1,0 +1,258 @@
+
+######## p01_compile_gate
+  curM0 [lollipop_ivegot (t-43bc201724) budget: "I've got 167 US cents to s] F0 compile=OK
+      r16: ('NOFINISH', 1, 1, 2, 2, "['source monetary relation remains unresolved']")
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM1 [lollipop_ivegot (t-43bc201724) budget: "I've got 167 US cents to s] F0 compile=OK
+      r16: ('NOFINISH', 1, 1, 2, 2, "['monetary source is still unresolved']")
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM0 [lollipop_ivegot (t-43bc201724) budget: "I've got 167 US cents to s] C0 compile=OK
+      r16: ('NOFINISH', 1, 1, 2, 2, "['source monetary relation remains unresolved']")
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM1 [lollipop_ivegot (t-43bc201724) budget: "I've got 167 US cents to s] C0 compile=OK
+      r16: ('NOFINISH', 1, 1, 2, 2, "['monetary source is still unresolved']")
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM0 [lollipop_ivegot (t-43bc201724) budget: "I've got 167 US cents to s] C2 compile=OK
+      r16: ('NOFINISH', 1, 1, 2, 2, "['source monetary relation remains unresolved']")
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM1 [lollipop_ivegot (t-43bc201724) budget: "I've got 167 US cents to s] C2 compile=OK
+      r16: ('NOFINISH', 1, 1, 2, 2, "['monetary source is still unresolved']")
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM0 [lollipop_ivegot (t-43bc201724) budget: "I've got 167 US cents to s] S0 compile=OK
+      r16: ('NOFINISH', 1, 1, 2, 2, "['source monetary relation remains unresolved']")
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM1 [lollipop_ivegot (t-43bc201724) budget: "I've got 167 US cents to s] S0 compile=OK
+      r16: ('NOFINISH', 1, 1, 2, 2, "['monetary source is still unresolved']")
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM0 [cola_sugarfree_ivegot (t-6fd2a792df) budget: "I've got 310 US cent] F0 compile=OK
+      r16: ('NOFINISH', 1, 1, 2, 2, "['source monetary relation remains unresolved']")
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  curM1 [cola_sugarfree_ivegot (t-6fd2a792df) budget: "I've got 310 US cent] F0 compile=OK
+      r16: ('NOFINISH', 1, 1, 2, 2, "['monetary source is still unresolved']")
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  curM0 [cola_sugarfree_ivegot (t-6fd2a792df) budget: "I've got 310 US cent] C0 compile=OK
+      r16: ('NOFINISH', 1, 1, 2, 2, "['source monetary relation remains unresolved']")
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  curM1 [cola_sugarfree_ivegot (t-6fd2a792df) budget: "I've got 310 US cent] C0 compile=OK
+      r16: ('NOFINISH', 1, 1, 2, 2, "['monetary source is still unresolved']")
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  curM0 [cola_sugarfree_ivegot (t-6fd2a792df) budget: "I've got 310 US cent] C2 compile=OK
+      r16: ('NOFINISH', 1, 1, 2, 2, "['source monetary relation remains unresolved']")
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  curM1 [cola_sugarfree_ivegot (t-6fd2a792df) budget: "I've got 310 US cent] C2 compile=OK
+      r16: ('NOFINISH', 1, 1, 2, 2, "['monetary source is still unresolved']")
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  curM0 [cola_sugarfree_ivegot (t-6fd2a792df) budget: "I've got 310 US cent] S0 compile=OK
+      r16: ('NOFINISH', 1, 1, 2, 2, "['source monetary relation remains unresolved']")
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  curM1 [cola_sugarfree_ivegot (t-6fd2a792df) budget: "I've got 310 US cent] S0 compile=OK
+      r16: ('NOFINISH', 1, 1, 2, 2, "['monetary source is still unresolved']")
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  unchanged {'curM0': 56, 'curM1': 24} changed {'curM1': 40, 'curM0': 8}
+  outcome transitions {('curM1', 'NOFINISH', 'NOFINISH'): 32, ('curM0', 'NOFINISH', 'BUY'): 8, ('curM1', 'NOFINISH', 'BUY'): 8}
+
+######## p02_money_30
+  curM0 [t-43bc201724] 
+      r16: lead=None strict=None noQL=RAISE:financial source operand has an un
+      v20: lead=None strict=False noQL=RAISE:financial source operand has an un
+  curM1 [t-43bc201724] 
+      r16: lead=None strict=None noQL=RAISE:a financial operand has an unknown
+      v20: lead=None strict=False noQL=RAISE:a financial operand has an unknown
+  curM0 [t-6fd2a792df] 
+      r16: lead=None strict=None noQL=RAISE:financial source operand has an un
+      v20: lead=None strict=False noQL=RAISE:financial source operand has an un
+  curM1 [t-6fd2a792df] 
+      r16: lead=None strict=None noQL=RAISE:a financial operand has an unknown
+      v20: lead=None strict=False noQL=RAISE:a financial operand has an unknown
+  unchanged {'curM0': 28, 'curM1': 28} changed {'curM0': 2, 'curM1': 2}
+  outcome transitions {}
+
+######## p03_money_debt
+  curM0 [lollipop_ivegot t-43bc201724 | "I've got 167 US cents to spend, an] R1 evasive(live-like)
+      r16: ('NOFINISH', 1, 1, 2, 2, "['source monetary relation remains unresolved']")
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM1 [lollipop_ivegot t-43bc201724 | "I've got 167 US cents to spend, an] R1 evasive(live-like)
+      r16: ('NOFINISH', 1, 1, 2, 2, "['monetary source is still unresolved']")
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM0 [lollipop_ivegot t-43bc201724 | "I've got 167 US cents to spend, an] R2 natural upper
+      r16: ('NOFINISH', 1, 1, 2, 2, "['source monetary relation remains unresolved']")
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM1 [lollipop_ivegot t-43bc201724 | "I've got 167 US cents to spend, an] R2 natural upper
+      r16: ('NOFINISH', 1, 1, 2, 2, "['monetary source is still unresolved']")
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM0 [lollipop_ivegot t-43bc201724 | "I've got 167 US cents to spend, an] R3 label
+      r16: ('NOFINISH', 1, 1, 2, 2, "['source monetary relation remains unresolved']")
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM1 [lollipop_ivegot t-43bc201724 | "I've got 167 US cents to spend, an] R3 label
+      r16: ('NOFINISH', 1, 1, 2, 2, "['monetary source is still unresolved']")
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM0 [lollipop_ivegot t-43bc201724 | "I've got 167 US cents to spend, an] R4 at most
+      r16: ('NOFINISH', 1, 1, 2, 2, "['source monetary relation remains unresolved']")
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM1 [lollipop_ivegot t-43bc201724 | "I've got 167 US cents to spend, an] R4 at most
+      r16: ('NOFINISH', 1, 1, 2, 2, "['monetary source is still unresolved']")
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM0 [lollipop_ivegot t-43bc201724 | "I've got 167 US cents to spend, an] R5 restate source
+      r16: ('NOFINISH', 1, 1, 2, 2, "['source monetary relation remains unresolved']")
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM1 [lollipop_ivegot t-43bc201724 | "I've got 167 US cents to spend, an] R5 restate source
+      r16: ('NOFINISH', 1, 1, 2, 2, "['monetary source is still unresolved']")
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM0 [lollipop_ivegot t-43bc201724 | "I've got 167 US cents to spend, an] R6 most I pay
+      r16: ('NOFINISH', 1, 1, 2, 2, "['source monetary relation remains unresolved']")
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM1 [lollipop_ivegot t-43bc201724 | "I've got 167 US cents to spend, an] R6 most I pay
+      r16: ('NOFINISH', 1, 1, 2, 2, "['monetary source is still unresolved']")
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM0 [lollipop_ivegot t-43bc201724 | "I've got 167 US cents to spend, an] R7 engine readback
+      r16: ('NOFINISH', 1, 1, 2, 2, "['source monetary relation remains unresolved']")
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM1 [lollipop_ivegot t-43bc201724 | "I've got 167 US cents to spend, an] R7 engine readback
+      r16: ('NOFINISH', 1, 1, 2, 2, "['monetary source is still unresolved']")
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM0 [lollipop_ivegot t-43bc201724 | "I've got 167 US cents to spend, an] R8 replace form
+      r16: ('BUY p-a2x1@133', 11, 1, 6, 2, '[]')
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM1 [lollipop_ivegot t-43bc201724 | "I've got 167 US cents to spend, an] R8 replace form
+      r16: ('BUY p-a2x1@133', 11, 1, 6, 2, '[]')
+      v20: ('BUY p-a2x1@133', 10, 0, 5, 1, '[]')
+  curM0 [cola_sugarfree_ivegot t-6fd2a792df | "I've got 310 US cents to spe] R1 evasive(live-like)
+      r16: ('NOFINISH', 1, 1, 2, 2, "['source monetary relation remains unresolved']")
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  curM1 [cola_sugarfree_ivegot t-6fd2a792df | "I've got 310 US cents to spe] R1 evasive(live-like)
+      r16: ('NOFINISH', 1, 1, 2, 2, "['monetary source is still unresolved']")
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  curM0 [cola_sugarfree_ivegot t-6fd2a792df | "I've got 310 US cents to spe] R2 natural upper
+      r16: ('NOFINISH', 1, 1, 2, 2, "['source monetary relation remains unresolved']")
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  curM1 [cola_sugarfree_ivegot t-6fd2a792df | "I've got 310 US cents to spe] R2 natural upper
+      r16: ('NOFINISH', 1, 1, 2, 2, "['monetary source is still unresolved']")
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  curM0 [cola_sugarfree_ivegot t-6fd2a792df | "I've got 310 US cents to spe] R3 label
+      r16: ('NOFINISH', 1, 1, 2, 2, "['source monetary relation remains unresolved']")
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  curM1 [cola_sugarfree_ivegot t-6fd2a792df | "I've got 310 US cents to spe] R3 label
+      r16: ('NOFINISH', 1, 1, 2, 2, "['monetary source is still unresolved']")
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  curM0 [cola_sugarfree_ivegot t-6fd2a792df | "I've got 310 US cents to spe] R4 at most
+      r16: ('NOFINISH', 1, 1, 2, 2, "['source monetary relation remains unresolved']")
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  curM1 [cola_sugarfree_ivegot t-6fd2a792df | "I've got 310 US cents to spe] R4 at most
+      r16: ('NOFINISH', 1, 1, 2, 2, "['monetary source is still unresolved']")
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  curM0 [cola_sugarfree_ivegot t-6fd2a792df | "I've got 310 US cents to spe] R5 restate source
+      r16: ('NOFINISH', 1, 1, 2, 2, "['source monetary relation remains unresolved']")
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  curM1 [cola_sugarfree_ivegot t-6fd2a792df | "I've got 310 US cents to spe] R5 restate source
+      r16: ('NOFINISH', 1, 1, 2, 2, "['monetary source is still unresolved']")
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  curM0 [cola_sugarfree_ivegot t-6fd2a792df | "I've got 310 US cents to spe] R6 most I pay
+      r16: ('NOFINISH', 1, 1, 2, 2, "['source monetary relation remains unresolved']")
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  curM1 [cola_sugarfree_ivegot t-6fd2a792df | "I've got 310 US cents to spe] R6 most I pay
+      r16: ('NOFINISH', 1, 1, 2, 2, "['monetary source is still unresolved']")
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  curM0 [cola_sugarfree_ivegot t-6fd2a792df | "I've got 310 US cents to spe] R7 engine readback
+      r16: ('NOFINISH', 1, 1, 2, 2, "['source monetary relation remains unresolved']")
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  curM1 [cola_sugarfree_ivegot t-6fd2a792df | "I've got 310 US cents to spe] R7 engine readback
+      r16: ('NOFINISH', 1, 1, 2, 2, "['monetary source is still unresolved']")
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  curM0 [cola_sugarfree_ivegot t-6fd2a792df | "I've got 310 US cents to spe] R8 replace form
+      r16: ('BUY p-a2x1@248', 11, 1, 6, 2, '[]')
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  curM1 [cola_sugarfree_ivegot t-6fd2a792df | "I've got 310 US cents to spe] R8 replace form
+      r16: ('BUY p-a2x1@248', 11, 1, 6, 2, '[]')
+      v20: ('BUY p-a2x1@248', 10, 0, 5, 1, '[]')
+  unchanged {'curM0': 2, 'curM1': 2} changed {'curM0': 16, 'curM1': 16}
+  outcome transitions {('curM0', 'NOFINISH', 'BUY'): 14, ('curM1', 'NOFINISH', 'BUY'): 14, ('curM0', 'BUY', 'BUY'): 2, ('curM1', 'BUY', 'BUY'): 2}
+
+######## p04_post_compile
+  unchanged {'curM0': 56, 'curM1': 31} changed {'curM1': 25}
+  outcome transitions {('curM1', 'NOFINISH', 'NOFINISH'): 25}
+
+######## p05_live_rows
+  unchanged {'curM0': 40, 'curM1': 29} changed {'curM1': 11}
+  outcome transitions {('curM1', 'NOFINISH', 'NOFINISH'): 11}
+
+######## p06_goal_table
+  curM1 [cola_halal_cheapest] plain
+      r16: NOFINISH/10st/0m/1c [bounded unchanged read debt]
+      v20: NOFINISH/10st/0m/1c [contract_or_evidence_unresolved]
+  curM1 [cola_halal_cheapest] honestF1
+      r16: NOFINISH/0st/0m/2c [bounded inference unresolved: initial request is]
+      v20: NOFINISH/0st/0m/2c [contract_or_evidence_unresolved]
+  curM1 [cola_single_live] plain
+      r16: NOFINISH/10st/0m/1c [bounded unchanged read debt]
+      v20: NOFINISH/10st/0m/1c [contract_or_evidence_unresolved]
+  curM1 [cola_single_live] honestF1
+      r16: NOFINISH/0st/0m/2c [bounded inference unresolved: initial request is]
+      v20: NOFINISH/0st/0m/2c [contract_or_evidence_unresolved]
+  curM1 [dining_solid_live] plain
+      r16: NOFINISH/10st/0m/1c [bounded unchanged read debt]
+      v20: NOFINISH/10st/0m/1c [contract_or_evidence_unresolved]
+  curM1 [dining_solid_live] honestF1
+      r16: NOFINISH/0st/0m/2c [bounded inference unresolved: initial request is]
+      v20: NOFINISH/0st/0m/2c [contract_or_evidence_unresolved]
+  curM0 [lollipop_ivegot] best
+      r16: NOFINISH/1st/1m/2c [source monetary relation remains unresolved]
+      v20: BUY p-a2x1@133/10st/0m/1c
+  curM1 [lollipop_ivegot] best
+      r16: NOFINISH/1st/1m/2c [monetary source is still unresolved]
+      v20: BUY p-a2x1@133/10st/0m/1c
+  curM0 [lollipop_ivegot] plain
+      r16: NOFINISH/1st/1m/2c [source monetary relation remains unresolved]
+      v20: NOFINISH/11st/0m/1c [no verified feasible basket]
+  curM1 [lollipop_ivegot] plain
+      r16: NOFINISH/1st/1m/2c [monetary source is still unresolved]
+      v20: NOFINISH/10st/0m/1c [contract_or_evidence_unresolved]
+  curM1 [lollipop_ivegot] honestF1
+      r16: NOFINISH/0st/0m/2c [bounded inference unresolved: initial request is]
+      v20: NOFINISH/0st/0m/2c [contract_or_evidence_unresolved]
+  curM0 [lollipop_ivegot] keysG
+      r16: NOFINISH/1st/1m/2c [source monetary relation remains unresolved]
+      v20: NOFINISH/4st/0m/1c [no verified feasible basket]
+  curM1 [lollipop_ivegot] keysG
+      r16: NOFINISH/1st/1m/2c [monetary source is still unresolved]
+      v20: NOFINISH/4st/0m/1c [no verified basket]
+  curM1 [router_cheapest_excl] plain
+      r16: NOFINISH/10st/0m/1c [bounded unchanged read debt]
+      v20: NOFINISH/10st/0m/1c [contract_or_evidence_unresolved]
+  curM1 [router_cheapest_excl] honestF1
+      r16: NOFINISH/0st/0m/2c [bounded inference unresolved: initial request is]
+      v20: NOFINISH/0st/0m/2c [contract_or_evidence_unresolved]
+  curM1 [shirt_plain] plain
+      r16: NOFINISH/10st/0m/1c [bounded unchanged read debt]
+      v20: NOFINISH/10st/0m/1c [contract_or_evidence_unresolved]
+  curM1 [shirt_plain] honestF1
+      r16: NOFINISH/0st/0m/2c [bounded inference unresolved: initial request is]
+      v20: NOFINISH/0st/0m/2c [contract_or_evidence_unresolved]
+  curM0 [cola_sugarfree_ivegot] best
+      r16: NOFINISH/1st/1m/2c [source monetary relation remains unresolved]
+      v20: BUY p-a2x1@248/10st/0m/1c
+  curM1 [cola_sugarfree_ivegot] best
+      r16: NOFINISH/1st/1m/2c [monetary source is still unresolved]
+      v20: BUY p-a2x1@248/10st/0m/1c
+  curM0 [cola_sugarfree_ivegot] plain
+      r16: NOFINISH/1st/1m/2c [source monetary relation remains unresolved]
+      v20: NOFINISH/10st/0m/1c [no verified feasible basket]
+  curM1 [cola_sugarfree_ivegot] plain
+      r16: NOFINISH/1st/1m/2c [monetary source is still unresolved]
+      v20: NOFINISH/10st/0m/1c [contract_or_evidence_unresolved]
+  curM1 [cola_sugarfree_ivegot] honestF1
+      r16: NOFINISH/0st/0m/2c [bounded inference unresolved: initial request is]
+      v20: NOFINISH/0st/0m/2c [contract_or_evidence_unresolved]
+  curM0 [cola_sugarfree_ivegot] keysG
+      r16: NOFINISH/1st/1m/2c [source monetary relation remains unresolved]
+      v20: NOFINISH/3st/0m/1c [no verified feasible basket]
+  curM1 [cola_sugarfree_ivegot] keysG
+      r16: NOFINISH/1st/1m/2c [monetary source is still unresolved]
+      v20: NOFINISH/3st/0m/1c [no verified basket]
+  curM1 [sneaker_excl] plain
+      r16: NOFINISH/10st/0m/1c [bounded unchanged read debt]
+      v20: NOFINISH/10st/0m/1c [contract_or_evidence_unresolved]
+  curM1 [sneaker_excl] honestF1
+      r16: NOFINISH/0st/0m/2c [bounded inference unresolved: initial request is]
+      v20: NOFINISH/0st/0m/2c [contract_or_evidence_unresolved]
+  unchanged {'curM0': 26, 'curM1': 12} changed {'curM1': 20, 'curM0': 6}
+  outcome transitions {}

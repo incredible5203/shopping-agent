@@ -102,3 +102,43 @@ were rerun from the repository copies and reproduced their saved output:
 Run each script from its own folder. Scripts that take arguments record them in
 their output headers: `single/a02_end_to_end.py A B`, and
 `single/a03_post_compile_diag.py` with the three argument sets shown in its `.out`.
+
+## Round 17: `r17-e8bb2e5b/`
+
+These probes back `miners/*/REVIEW_Anthony_six_candidates_r17.md`. The reviewed
+delivery is `e8bb2e5b` (sources `01d456ef` and `4519e72f`, primary build
+`c82d4506`, six-file build `2ad79345`).
+
+- **`restore_controls.sh`.** Run it first. It recreates the submitted v19
+  primaries through `../r16-497a90f0/restore_submitted.sh`, and the
+  round-16-reviewed SINGLE files under `single/old/` (Git `497a90f0`, used with
+  `HLIB_OLD=1`).
+- **Held-out corpora.** `single/corpus.py`, `multi/corpus.py` and
+  `mixed/corpus.py` (the mixed first version is kept as `corpus_first.py.txt`)
+  were written before the team's round-16 tests were opened. Each family's
+  overlap scans against `tests/`, `notes/` and the 30 public goals are published:
+  `single/overlap_scan_*.txt`, `multi/s0_overlap_*.txt`, `mixed/overlap_*.txt`.
+  The scan scripts write a temporary pattern file beside themselves.
+- **Harnesses.** `single/hlib.py`, `multi/hw.py` (imports Wesley's round-7 `h7`
+  read-only) and `mixed/hx.py` (with round-16 `common.py`/`livefx.py`). Every
+  held-out arm has a matched control in the exact public wording, the live tool
+  names and the team's own search and unit descriptions.
+- **Safety.** `single/s16_relabel.py` (S16-06, with a round-16-bytes run) and
+  `mixed/p12_safety.py` (runs Wesley's `kf_run`/`r20_x4` read-only).
+- **Closure.** `r16-rerun/` holds the round-16 probes rerun on the current files
+  (`*.v20.out`; the single harness copy with updated pins is
+  `r16-rerun/single/llib_v21_pins.py`). `multi/a0_rerun_diff.py` compares them
+  with the committed round-16 outputs. Round-15 reruns are in `single/r15/`,
+  `multi/r15rerun/` and `mixed/r15rerun_*.v20.out`.
+
+Every script was rerun before the review was written and reproduced its saved
+output. The exceptions differ only in request-byte counts that carry the
+`seconds_left` clock: `mixed/p04_cost_v20` and `mixed/p11_heldout`, whose
+outcomes are identical with byte counts masked. After `restore_controls.sh`,
+these were rerun from the repository copies and reproduced their saved output:
+
+- `single/s16_relabel.py`, `single/h01_heldout.py`
+- `multi/a0_rerun_diff.py`, `multi/p1_partA.py`, `multi/p3_attrib.py`
+- `mixed/p12_safety.py`, `mixed/p10_heldout_gates.py`
+
+`mixed/p11_heldout.py` takes a worker count (`python3 p11_heldout.py 14`).

@@ -1,0 +1,20 @@
+# subX0 03_mixed_adaptive.agent.py 562631 bytes sha256=d8087fdaff96
+# curX0 agent.py 604719 bytes sha256=aea6ead76886
+# curX1 agent_v1.py 313133 bytes sha256=8083a622d8c1
+# subX0 bootstrap regex present verbatim: True | initial_plan_unresolved line: [7158]
+# curX0 bootstrap regex present verbatim: True | initial_plan_unresolved line: [7660]
+
+## A. bootstrap fallback blocked (zero-step if first compile fails)
+blocked 30/30; trigger words: {'only': 35, "don't": 31, 'before': 9, 'after': 7, 'first': 4, 'ask': 3, 'must': 2, 'then': 2, 'until': 1}
+
+## B. money rows (unit "US cents"); unresolved=True means the operand is an unowned debt
+t-0040fbe66b X0=[('1500', 'ok', 'incl')] X1=[('1500', 'ok', 'incl')] | I can spend 1500 US cents, and not a cent over that, the books have to balance.
+t-108fbf1075 X0=[('450', 'ok', 'incl')] X1=[('450', 'ok', 'incl')] | I can spend 450 US cents, not a cent over, so that's where the curtain falls on the price.
+t-19e695ad40 X0=[('260', 'ok', 'incl')] X1=[('260', 'ok', 'incl')] | I can spend 260 US cents, and not a cent over that.
+t-20fcb00ff0 X0=[('7550', 'ok', 'incl')] X1=[('7550', 'ok', 'incl')] | I can spend 7550 US cents, and not a single cent over that.
+t-275498f5da X0=[('240', 'ok', 'incl')] X1=[('240', 'ok', 'incl')] | I can spend 240 US cents, and not a cent over that.
+t-2f74bb051d X0=[('2800', 'ok', 'incl')] X1=[('2800', 'ok', 'incl')] | I can spend 2800 US cents, and not a cent over that.
+t-3254025544 X0=[('126', 'ok', 'incl')] X1=[('126', 'ok', 'incl')] | I can spend 126 US cents on it, not a cent over, so anything priced above that is off the programme.
+t-32cbbe307e X0=[('8300', 'ok', 'incl')] X1=[('8300', 'ok', 'incl')] | I can spend 8300 US cents on it, not a cent over, so that's my ceiling.
+t-3553587b35 X0=[('965', 'ok', 'incl')] X1=[('965', 'ok', 'incl')] | I can spend 965 US cents on it, and not a cent over that.
+t-38edeb49f9 X0=[('5100', 'ok', 'incl')] X1=[('5100', 'ok', 'incl')] | I can spend 5100 US cents, not a cent over, so that's the ceiling on the price.

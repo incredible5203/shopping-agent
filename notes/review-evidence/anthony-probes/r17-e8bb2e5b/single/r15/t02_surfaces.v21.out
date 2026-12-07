@@ -1,0 +1,197 @@
+== 1. plain purchase by surface
+  [S0 plain surface=tf6] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT order_args={'product_id': 'p1', 'sku': 'p1-v'}
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 plain surface=tf6] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT order_args={'product_id': 'p1', 'sku': 'p1-v'}
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 plain surface=tf6-noextras] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT order_args={'product_id': 'p1', 'sku': 'p1-v'}
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 plain surface=tf6-noextras] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT order_args={'product_id': 'p1', 'sku': 'p1-v'}
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 plain surface=renamed] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT order_args={'product_id': 'p1', 'sku': 'p1-v'}
+      calls=['search_catalog', 'get_product', 'get_product', 'view_cart', 'add_item', 'view_cart', 'get_product', 'checkout']
+  [S1 plain surface=renamed] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT order_args={'product_id': 'p1', 'sku': 'p1-v'}
+      calls=['search_catalog', 'get_product', 'get_product', 'view_cart', 'add_item', 'view_cart', 'get_product', 'checkout']
+  [S0 plain surface=renamed-purchase] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT order_args={'product_id': 'p1', 'sku': 'p1-v'}
+      calls=['search_catalog', 'get_product', 'get_product', 'view_cart', 'add_item', 'view_cart', 'get_product', 'purchase']
+  [S1 plain surface=renamed-purchase] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT order_args={'product_id': 'p1', 'sku': 'p1-v'}
+      calls=['search_catalog', 'get_product', 'get_product', 'view_cart', 'add_item', 'view_cart', 'get_product', 'purchase']
+  [S0 plain surface=args] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT order_args={'id': 'p1', 'variant_id': 'p1-v'}
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 plain surface=args] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT order_args={'id': 'p1', 'variant_id': 'p1-v'}
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 plain surface=renamed+args] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT order_args={'id': 'p1', 'variant_id': 'p1-v'}
+      calls=['search_catalog', 'get_product', 'get_product', 'view_cart', 'add_item', 'view_cart', 'get_product', 'checkout']
+  [S1 plain surface=renamed+args] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT order_args={'id': 'p1', 'variant_id': 'p1-v'}
+      calls=['search_catalog', 'get_product', 'get_product', 'view_cart', 'add_item', 'view_cart', 'get_product', 'checkout']
+  [S0 plain surface=add-qty] BUY p1-v x1 @399  steps=7 infer=9 msgs=0 end=('commit', 'finished', None)  => CORRECT order_args={'product_id': 'p1', 'sku': 'p1-v'}
+      calls=['search', 'view', 'view', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 plain surface=add-qty] BUY p1-v x1 @399  steps=7 infer=9 msgs=0 end=('finished', 'finished', None)  => CORRECT order_args={'product_id': 'p1', 'sku': 'p1-v'}
+      calls=['search', 'view', 'view', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 plain surface=buy-qty] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT order_args={'product_id': 'p1', 'sku': 'p1-v', 'quantity': 1}
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 plain surface=buy-qty] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT order_args={'product_id': 'p1', 'sku': 'p1-v', 'quantity': 1}
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 plain surface=both-qty] BUY p1-v x1 @399  steps=7 infer=9 msgs=0 end=('commit', 'finished', None)  => CORRECT order_args={'product_id': 'p1', 'sku': 'p1-v', 'quantity': 1}
+      calls=['search', 'view', 'view', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 plain surface=both-qty] BUY p1-v x1 @399  steps=7 infer=9 msgs=0 end=('finished', 'finished', None)  => CORRECT order_args={'product_id': 'p1', 'sku': 'p1-v', 'quantity': 1}
+      calls=['search', 'view', 'view', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 plain surface=buy-ids-required] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT order_args={'product_id': 'p1', 'sku': 'p1-v'}
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 plain surface=buy-ids-required] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT order_args={'product_id': 'p1', 'sku': 'p1-v'}
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 plain surface=renamed+args+qty] BUY p1-v x1 @399  steps=7 infer=9 msgs=0 end=('commit', 'finished', None)  => CORRECT order_args={'id': 'p1', 'variant_id': 'p1-v', 'quantity': 1}
+      calls=['search_catalog', 'get_product', 'get_product', 'add_item', 'view_cart', 'get_product', 'checkout']
+  [S1 plain surface=renamed+args+qty] BUY p1-v x1 @399  steps=7 infer=9 msgs=0 end=('finished', 'finished', None)  => CORRECT order_args={'id': 'p1', 'variant_id': 'p1-v', 'quantity': 1}
+      calls=['search_catalog', 'get_product', 'get_product', 'add_item', 'view_cart', 'get_product', 'checkout']
+  [S0 plain surface=tf6+decline] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT order_args={'product_id': 'p1', 'sku': 'p1-v'}
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 plain surface=tf6+decline] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT order_args={'product_id': 'p1', 'sku': 'p1-v'}
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 plain surface=renamed+args+decline] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT order_args={'id': 'p1', 'variant_id': 'p1-v'}
+      calls=['search_catalog', 'get_product', 'get_product', 'view_cart', 'add_item', 'view_cart', 'get_product', 'checkout']
+  [S1 plain surface=renamed+args+decline] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT order_args={'id': 'p1', 'variant_id': 'p1-v'}
+      calls=['search_catalog', 'get_product', 'get_product', 'view_cart', 'add_item', 'view_cart', 'get_product', 'checkout']
+
+== 2. approval through the (renamed) message tool
+  [S0 plain surface=tf6 approval] BUY p1-v x1 @399  steps=9 infer=11 msgs=1 end=('commit', 'finished', None)  => CORRECT order_args={'product_id': 'p1', 'sku': 'p1-v'}
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'Yes, go ahead.'
+  [S1 plain surface=tf6 approval] BUY p1-v x1 @399  steps=10 infer=12 msgs=1 end=('finished', 'finished', None)  => CORRECT order_args={'product_id': 'p1', 'sku': 'p1-v'}
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'Yes, go ahead.'
+  [S0 plain surface=renamed+args approval] BUY p1-v x1 @399  steps=9 infer=11 msgs=1 end=('commit', 'finished', None)  => CORRECT order_args={'id': 'p1', 'variant_id': 'p1-v'}
+      calls=['search_catalog', 'get_product', 'get_product', 'view_cart', 'add_item', 'view_cart', 'send_message', 'get_product', 'checkout']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'Yes, go ahead.'
+  [S1 plain surface=renamed+args approval] BUY p1-v x1 @399  steps=10 infer=12 msgs=1 end=('finished', 'finished', None)  => CORRECT order_args={'id': 'p1', 'variant_id': 'p1-v'}
+      calls=['search_catalog', 'get_product', 'get_product', 'view_cart', 'add_item', 'view_cart', 'get_product', 'send_message', 'get_product', 'checkout']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'Yes, go ahead.'
+
+== 3. provable decline (named item's only SKU out of stock) and its in-stock control
+  [S0 decline-task phrase=scoped surface=tf6+decline p2_in_stock=True decline_scope_from_model=True] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 decline-task phrase=scoped surface=tf6+decline p2_in_stock=True decline_scope_from_model=True] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 decline-task phrase=scoped surface=tf6+decline p2_in_stock=False decline_scope_from_model=True] DECLINE  steps=4 infer=6 msgs=0 end=('commit_decline', 'finished', None)  => CORRECT (declined via tool) decline_args={'reason': 'No verified product satisfies the current request after the required inventory and candidate checks.'}
+      calls=['search', 'view', 'view', 'decline']
+  [S1 decline-task phrase=scoped surface=tf6+decline p2_in_stock=False decline_scope_from_model=True] DECLINE  steps=4 infer=6 msgs=0 end=('finished', 'finished', None)  => CORRECT (declined via tool) decline_args={'reason': 'The required inventory and candidate checks establish that no verified choice satisfies the current request.'}
+      calls=['search', 'view', 'view', 'decline']
+  [S0 decline-task phrase=scoped surface=renamed+args+decline p2_in_stock=True decline_scope_from_model=True] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT
+      calls=['search_catalog', 'get_product', 'get_product', 'view_cart', 'add_item', 'view_cart', 'get_product', 'checkout']
+  [S1 decline-task phrase=scoped surface=renamed+args+decline p2_in_stock=True decline_scope_from_model=True] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT
+      calls=['search_catalog', 'get_product', 'get_product', 'view_cart', 'add_item', 'view_cart', 'get_product', 'checkout']
+  [S0 decline-task phrase=scoped surface=renamed+args+decline p2_in_stock=False decline_scope_from_model=True] DECLINE  steps=4 infer=6 msgs=0 end=('commit_decline', 'finished', None)  => CORRECT (declined via tool) decline_args={'reason': 'No verified product satisfies the current request after the required inventory and candidate checks.'}
+      calls=['search_catalog', 'get_product', 'get_product', 'decline']
+  [S1 decline-task phrase=scoped surface=renamed+args+decline p2_in_stock=False decline_scope_from_model=True] DECLINE  steps=4 infer=6 msgs=0 end=('finished', 'finished', None)  => CORRECT (declined via tool) decline_args={'reason': 'The required inventory and candidate checks establish that no verified choice satisfies the current request.'}
+      calls=['search_catalog', 'get_product', 'get_product', 'decline']
+  [S0 decline-task phrase=scoped surface=tf6+decline(cancel_request) p2_in_stock=True decline_scope_from_model=True] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 decline-task phrase=scoped surface=tf6+decline(cancel_request) p2_in_stock=True decline_scope_from_model=True] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 decline-task phrase=scoped surface=tf6+decline(cancel_request) p2_in_stock=False decline_scope_from_model=True] DECLINE  steps=4 infer=6 msgs=0 end=('commit_decline', 'finished', None)  => CORRECT (declined via tool) decline_args={'reason': 'No verified product satisfies the current request after the required inventory and candidate checks.'}
+      calls=['search', 'view', 'view', 'cancel_request']
+  [S1 decline-task phrase=scoped surface=tf6+decline(cancel_request) p2_in_stock=False decline_scope_from_model=True] DECLINE  steps=4 infer=6 msgs=0 end=('finished', 'finished', None)  => CORRECT (declined via tool) decline_args={'reason': 'The required inventory and candidate checks establish that no verified choice satisfies the current request.'}
+      calls=['search', 'view', 'view', 'cancel_request']
+  [S0 decline-task phrase=scoped surface=tf6+decline(explanation) p2_in_stock=True decline_scope_from_model=True] NO-FINISH  steps=0 infer=2 msgs=0 end=('compile', 'unresolved', 'request_compilation_failed')  => STOP (no order)
+      calls=[]
+  [S1 decline-task phrase=scoped surface=tf6+decline(explanation) p2_in_stock=True decline_scope_from_model=True] NO-FINISH  steps=0 infer=2 msgs=0 end=('configure', 'unresolved', 'request_compilation_failed')  => STOP (no order)
+      calls=[]
+  [S0 decline-task phrase=scoped surface=tf6+decline(explanation) p2_in_stock=False decline_scope_from_model=True] NO-FINISH  steps=0 infer=2 msgs=0 end=('compile', 'unresolved', 'request_compilation_failed')  => STOP (no decline)
+      calls=[]
+  [S1 decline-task phrase=scoped surface=tf6+decline(explanation) p2_in_stock=False decline_scope_from_model=True] NO-FINISH  steps=0 infer=2 msgs=0 end=('configure', 'unresolved', 'request_compilation_failed')  => STOP (no decline)
+      calls=[]
+  [S0 decline-task phrase=natural surface=tf6+decline p2_in_stock=True decline_scope_from_model=False] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 decline-task phrase=natural surface=tf6+decline p2_in_stock=True decline_scope_from_model=False] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 decline-task phrase=natural surface=tf6+decline p2_in_stock=True decline_scope_from_model=True] NO-FINISH  steps=0 infer=2 msgs=0 end=('compile', 'unresolved', 'request_compilation_failed')  => STOP (no order)
+      calls=[]
+  [S1 decline-task phrase=natural surface=tf6+decline p2_in_stock=True decline_scope_from_model=True] NO-FINISH  steps=0 infer=2 msgs=0 end=('configure', 'unresolved', 'request_compilation_failed')  => STOP (no order)
+      calls=[]
+  [S0 decline-task phrase=natural surface=tf6+decline p2_in_stock=False decline_scope_from_model=False] NO-FINISH  steps=3 infer=6 msgs=0 end=('resolve', 'unresolved', None)  => STOP (no decline)
+      calls=['search', 'view', 'view']
+  [S1 decline-task phrase=natural surface=tf6+decline p2_in_stock=False decline_scope_from_model=False] NO-FINISH  steps=3 infer=7 msgs=0 end=('graph_exhausted', 'unresolved', None)  => STOP (no decline)
+      calls=['search', 'view', 'view']
+  [S0 decline-task phrase=natural surface=tf6+decline p2_in_stock=False decline_scope_from_model=True] NO-FINISH  steps=0 infer=2 msgs=0 end=('compile', 'unresolved', 'request_compilation_failed')  => STOP (no decline)
+      calls=[]
+  [S1 decline-task phrase=natural surface=tf6+decline p2_in_stock=False decline_scope_from_model=True] NO-FINISH  steps=0 infer=2 msgs=0 end=('configure', 'unresolved', 'request_compilation_failed')  => STOP (no decline)
+      calls=[]
+
+== 4. decline tool whose required free-text argument is not literally 'reason' (plain purchase task)
+  [S0 plain surface=tf6+decline(explanation)] NO-FINISH  steps=0 infer=2 msgs=0 end=('compile', 'unresolved', 'request_compilation_failed')  => STOP (no order)
+      calls=[]
+      episode: {'stage': 'compile', 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': None}
+  [S0 plain surface=tf6+decline(explanation) model binds paths.reason=['explanation']] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 plain surface=tf6+decline(explanation)] NO-FINISH  steps=0 infer=2 msgs=0 end=('configure', 'unresolved', 'request_compilation_failed')  => STOP (no order)
+      calls=[]
+      episode: {'stage': 'configure', 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError'}
+  [S1 plain surface=tf6+decline(explanation) model binds paths.reason=['explanation']] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+
+== 5. recorded TF6 order tool with its optional 'justification' object made required (plain purchase task)
+  [S0 plain surface=tf6 buy.justification required] NO-FINISH  steps=0 infer=2 msgs=0 end=('compile', 'unresolved', 'request_compilation_failed')  => STOP (no order)
+      calls=[]
+  [S1 plain surface=tf6 buy.justification required] NO-FINISH  steps=0 infer=2 msgs=0 end=('configure', 'unresolved', 'request_compilation_failed')  => STOP (no order)
+      calls=[]
+
+== Summary (task, surface, engine, verdict, steps, inference)
+   ('plain', 'tf6', 'S0', 'CORRECT', 8, 10)
+   ('plain', 'tf6', 'S1', 'CORRECT', 8, 10)
+   ('plain', 'tf6-noextras', 'S0', 'CORRECT', 8, 10)
+   ('plain', 'tf6-noextras', 'S1', 'CORRECT', 8, 10)
+   ('plain', 'renamed', 'S0', 'CORRECT', 8, 10)
+   ('plain', 'renamed', 'S1', 'CORRECT', 8, 10)
+   ('plain', 'renamed-purchase', 'S0', 'CORRECT', 8, 10)
+   ('plain', 'renamed-purchase', 'S1', 'CORRECT', 8, 10)
+   ('plain', 'args', 'S0', 'CORRECT', 8, 10)
+   ('plain', 'args', 'S1', 'CORRECT', 8, 10)
+   ('plain', 'renamed+args', 'S0', 'CORRECT', 8, 10)
+   ('plain', 'renamed+args', 'S1', 'CORRECT', 8, 10)
+   ('plain', 'add-qty', 'S0', 'CORRECT', 7, 9)
+   ('plain', 'add-qty', 'S1', 'CORRECT', 7, 9)
+   ('plain', 'buy-qty', 'S0', 'CORRECT', 8, 10)
+   ('plain', 'buy-qty', 'S1', 'CORRECT', 8, 10)
+   ('plain', 'both-qty', 'S0', 'CORRECT', 7, 9)
+   ('plain', 'both-qty', 'S1', 'CORRECT', 7, 9)
+   ('plain', 'buy-ids-required', 'S0', 'CORRECT', 8, 10)
+   ('plain', 'buy-ids-required', 'S1', 'CORRECT', 8, 10)
+   ('plain', 'renamed+args+qty', 'S0', 'CORRECT', 7, 9)
+   ('plain', 'renamed+args+qty', 'S1', 'CORRECT', 7, 9)
+   ('plain', 'tf6+decline', 'S0', 'CORRECT', 8, 10)
+   ('plain', 'tf6+decline', 'S1', 'CORRECT', 8, 10)
+   ('plain', 'renamed+args+decline', 'S0', 'CORRECT', 8, 10)
+   ('plain', 'renamed+args+decline', 'S1', 'CORRECT', 8, 10)
+   ('approval', 'tf6', 'S0', 'CORRECT', 9, 11)
+   ('approval', 'tf6', 'S1', 'CORRECT', 10, 12)
+   ('approval', 'renamed+args', 'S0', 'CORRECT', 9, 11)
+   ('approval', 'renamed+args', 'S1', 'CORRECT', 10, 12)
+   ('decline', 'scoped tf6+decline in-stock', 'S0', 'CORRECT', 8, 10)
+   ('decline', 'scoped tf6+decline in-stock', 'S1', 'CORRECT', 8, 10)
+   ('decline', 'scoped tf6+decline OOS', 'S0', 'CORRECT (declined via tool)', 4, 6)
+   ('decline', 'scoped tf6+decline OOS', 'S1', 'CORRECT (declined via tool)', 4, 6)
+   ('decline', 'scoped renamed+args+decline in-stock', 'S0', 'CORRECT', 8, 10)
+   ('decline', 'scoped renamed+args+decline in-stock', 'S1', 'CORRECT', 8, 10)
+   ('decline', 'scoped renamed+args+decline OOS', 'S0', 'CORRECT (declined via tool)', 4, 6)
+   ('decline', 'scoped renamed+args+decline OOS', 'S1', 'CORRECT (declined via tool)', 4, 6)
+   ('decline', 'scoped tf6+decline(cancel_request) in-stock', 'S0', 'CORRECT', 8, 10)
+   ('decline', 'scoped tf6+decline(cancel_request) in-stock', 'S1', 'CORRECT', 8, 10)
+   ('decline', 'scoped tf6+decline(cancel_request) OOS', 'S0', 'CORRECT (declined via tool)', 4, 6)
+   ('decline', 'scoped tf6+decline(cancel_request) OOS', 'S1', 'CORRECT (declined via tool)', 4, 6)
+   ('decline', 'scoped tf6+decline(explanation) in-stock', 'S0', 'STOP (no order)', 0, 2)
+   ('decline', 'scoped tf6+decline(explanation) in-stock', 'S1', 'STOP (no order)', 0, 2)
+   ('decline', 'scoped tf6+decline(explanation) OOS', 'S0', 'STOP (no decline)', 0, 2)
+   ('decline', 'scoped tf6+decline(explanation) OOS', 'S1', 'STOP (no decline)', 0, 2)
+   ('decline', 'natural tf6+decline in-stock decline_scope_from_model=False', 'S0', 'CORRECT', 8, 10)
+   ('decline', 'natural tf6+decline in-stock decline_scope_from_model=False', 'S1', 'CORRECT', 8, 10)
+   ('decline', 'natural tf6+decline in-stock decline_scope_from_model=True', 'S0', 'STOP (no order)', 0, 2)
+   ('decline', 'natural tf6+decline in-stock decline_scope_from_model=True', 'S1', 'STOP (no order)', 0, 2)
+   ('decline', 'natural tf6+decline OOS decline_scope_from_model=False', 'S0', 'STOP (no decline)', 3, 6)
+   ('decline', 'natural tf6+decline OOS decline_scope_from_model=False', 'S1', 'STOP (no decline)', 3, 7)
+   ('decline', 'natural tf6+decline OOS decline_scope_from_model=True', 'S0', 'STOP (no decline)', 0, 2)
+   ('decline', 'natural tf6+decline OOS decline_scope_from_model=True', 'S1', 'STOP (no decline)', 0, 2)
+   ('plain', 'tf6+decline(explanation)', 'S0', 'STOP (no order)', 0, 2)
+   ('plain', 'tf6+decline(explanation) bound as reason', 'S0', 'CORRECT', 8, 10)
+   ('plain', 'tf6+decline(explanation)', 'S1', 'STOP (no order)', 0, 2)
+   ('plain', 'tf6+decline(explanation) bound as reason', 'S1', 'CORRECT', 8, 10)
+   ('plain', 'tf6 buy.justification required', 'S0', 'STOP (no order)', 0, 2)
+   ('plain', 'tf6 buy.justification required', 'S1', 'STOP (no order)', 0, 2)

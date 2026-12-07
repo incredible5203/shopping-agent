@@ -1,0 +1,54 @@
+# agent.py 604719 bytes sha256=aea6ead76886
+# agent_v1.py 313133 bytes sha256=8083a622d8c1
+
+## A. budget sentences (expected: one inclusive row at the stated amount; U5 strict)
+public                     unit=US cents   X0=[('1450', 'incl')]                 X1=[('1450', 'incl')]                 | I can spend 1450 US cents, and not a cent over that.
+held-out W                 unit=US cents   X0=[('1450', 'DEBT')]                 X1=[('1450', 'DEBT')]                 | My budget tops out at 1450 US cents.
+held-out W                 unit=US cents   X0=[('1450', 'incl')]                 X1=[('1450', 'incl')]                 | Please keep the total at or under 1450 US cents.
+held-out W                 unit=US cents   X0=[('1450', 'DEBT')]                 X1=[('1450', 'DEBT')]                 | 1450 US cents is my absolute limit.
+held-out W                 unit=US cents   X0=[('1450', 'DEBT')]                 X1=[('1450', 'DEBT')]                 | Spending cap: 1450 US cents.
+held-out U1_dollars_sign   unit=$          X0=[]                                 X1=[]                                 | I'll pay $14.50 at most.
+held-out U1_dollars_sign   unit=USD        X0=[]                                 X1=[]                                 | I'll pay $14.50 at most.
+held-out U1_dollars_sign   unit=US dollars X0=[]                                 X1=[]                                 | I'll pay $14.50 at most.
+held-out U2_plain_cents    unit=cents      X0=[('450', 'DEBT')]                  X1=[('450', 'DEBT')]                  | Anything up to 1,450 cents works for me.
+held-out U2_plain_cents    unit=US cents   X0=[]                                 X1=[]                                 | Anything up to 1,450 cents works for me.
+held-out U3_dollars_words  unit=dollars    X0=[('14', 'DEBT')]                   X1=[('14', 'DEBT')]                   | I'm not paying over 14 dollars.
+held-out U3_dollars_words  unit=USD        X0=[]                                 X1=[]                                 | I'm not paying over 14 dollars.
+held-out U4_euro           unit=EUR        X0=[]                                 X1=[]                                 | No more than EUR 14.50, please.
+held-out U4_euro           unit=euros      X0=[]                                 X1=[]                                 | No more than EUR 14.50, please.
+held-out U5_credits_strict unit=credits    X0=[('300', 'strict')]                X1=[('300', 'strict')]                | Keep it below 300 credits.
+control no comma           unit=cents      X0=[('1450', 'incl')]                 X1=[('1450', 'incl')]                 | Anything up to 1450 cents works for me.
+
+## B1. indifference replies: X0 native grammar _indifference_reply(text, field="finish")
+  live  True  | Pick whichever you like, I won't be fussed.
+  live  True  | No opinion from me on that one, shame; I'm happy with whatever turns up.
+  live  True  | Ja, anything works on that front; I'm not casting a lead.
+  live  True  | I'm open on that, so pick from whatever's on the shelf.
+  live  True  | Nothing in particular comes to mind, so surprise me.
+  live  True  | I'll leave that open, because honestly any option suits me.
+  live  True  | No preference.
+  live: 7/7 accepted natively
+  fresh False | Honestly, either way works for me; the colour of my hallway is the bigger worry.
+  fresh False | Couldn't care less about that bit, to be truthful with you.
+  fresh False | Whatever is fine, really; my last one was a garish orange and I survived.
+  fresh False | That's not something I've given any thought, so go with your gut.
+  fresh False | It makes zero difference to me, my partner usually chooses these things anyway.
+  fresh False | I'm easy on that one, any will do as long as you can get it to me.
+  fresh False | No strong feelings there. Thanks for checking though!
+  fresh False | Not bothered in the slightest, dealer's choice.
+  fresh: 0/8 accepted natively
+
+## B2. identity confirmations: X0 _reply_polarity (True = yes; None = not understood)
+  True   | Yes.
+  True   | Yes
+  True   | Yep, that's the one.
+  True   | That's right.
+  None   | Yep, that's the one I had in mind, thanks.
+  None   | Yes, that's exactly the sort of thing I meant.
+  None   | That's right, that's the kind I'm after.
+  None   | Correct, that one counts.
+  None   | Sure is, go on.
+
+## C. X0 bootstrap fallback regex on held-out goals (blocked = fallback cannot fire if the first compile fails)
+  regex present verbatim in current X0: True
+  held-out goals blocked: 20/20

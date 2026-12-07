@@ -1,0 +1,61 @@
+## static sizes
+curX0 agent.py 604719 bytes sha256=aea6ead76886 _PLANNER bytes=35365 _ACTOR bytes=917 SPECIALIST_LIMIT=2
+  _planner_protocol(compact=False) bytes=35365
+  _planner_protocol(compact=True) bytes=14482
+curX1 agent_v1.py 313133 bytes sha256=8083a622d8c1
+
+## curX0: per-episode inference volume (live-shaped worlds, tools C, replies=live)
+t-0040fbe66b         UNFINISHED               steps=11 calls=17 sonnet=2 req_bytes total= 545461 max= 42280 mean= 32085 planner mean= 35801 est $0.0771-0.1487
+t-0040fbe66b/nofit   UNFINISHED               steps= 8 calls=14 sonnet=2 req_bytes total= 403228 max= 42279 mean= 28802 planner mean= 37209 est $0.0734-0.1342
+t-3254025544         CORRECT-BUY p-cola3      steps= 8 calls= 8 sonnet=2 req_bytes total= 252362 max= 42501 mean= 31545 planner mean= 37111 est $0.0658-0.1199
+t-dea5de2a48         CORRECT-BUY p-jam2       steps= 9 calls= 9 sonnet=2 req_bytes total= 267825 max= 41871 mean= 29758 planner mean= 37532 est $0.0645-0.1224
+t-9bcd8e8a37         CORRECT-BUY p-sh2        steps= 5 calls= 5 sonnet=1 req_bytes total= 143767 max= 41874 mean= 28753 planner mean= 32924 est $0.0298-0.0611
+t-b47de9595e         UNFINISHED               steps= 9 calls=15 sonnet=2 req_bytes total= 437506 max= 41811 mean= 29167 planner mean= 35423 est $0.0699-0.1374
+t-43bc201724         CORRECT-BUY p-ca1        steps= 7 calls= 7 sonnet=2 req_bytes total= 209029 max= 42600 mean= 29861 planner mean= 35806 est $0.0641-0.1154
+t-cfa0144fb0         CORRECT-BUY p-mj1        steps= 7 calls= 7 sonnet=2 req_bytes total= 204531 max= 41976 mean= 29218 planner mean= 35385 est $0.0619-0.1148
+t-a9bf915ffc         UNFINISHED               steps= 9 calls=15 sonnet=2 req_bytes total= 415916 max= 41868 mean= 27727 planner mean= 35317 est $0.0709-0.1370
+MEAN per episode: calls=10.8 sonnet=1.9 bytes=319958 est $0.0641-0.1212  => 30 episodes: calls=323 sonnet=56 est $1.92-3.64 (cap $2 per run, shopper model excluded)
+
+## curX0: per-episode inference volume (live-shaped worlds, tools C, replies=control)
+t-0040fbe66b         UNFINISHED               steps=11 calls=17 sonnet=2 req_bytes total= 542961 max= 42279 mean= 31938 planner mean= 35679 est $0.0767-0.1486
+t-0040fbe66b/nofit   UNFINISHED               steps= 8 calls=14 sonnet=2 req_bytes total= 400329 max= 42280 mean= 28594 planner mean= 37016 est $0.0725-0.1340
+t-3254025544         CORRECT-BUY p-cola3      steps= 8 calls= 8 sonnet=2 req_bytes total= 251927 max= 42501 mean= 31490 planner mean= 37039 est $0.0656-0.1199
+t-dea5de2a48         CORRECT-BUY p-jam2       steps= 9 calls= 9 sonnet=2 req_bytes total= 267393 max= 41871 mean= 29710 planner mean= 37460 est $0.0642-0.1224
+t-9bcd8e8a37         CORRECT-BUY p-sh2        steps= 5 calls= 5 sonnet=1 req_bytes total= 143767 max= 41874 mean= 28753 planner mean= 32924 est $0.0298-0.0611
+t-b47de9595e         UNFINISHED               steps= 9 calls=15 sonnet=2 req_bytes total= 435244 max= 41812 mean= 29016 planner mean= 35288 est $0.0695-0.1373
+t-43bc201724         CORRECT-BUY p-ca1        steps= 7 calls= 7 sonnet=2 req_bytes total= 208914 max= 42601 mean= 29844 planner mean= 35783 est $0.0639-0.1154
+t-cfa0144fb0         CORRECT-BUY p-mj1        steps= 7 calls= 7 sonnet=2 req_bytes total= 204412 max= 41975 mean= 29201 planner mean= 35362 est $0.0617-0.1148
+t-a9bf915ffc         UNFINISHED               steps= 9 calls=15 sonnet=2 req_bytes total= 415184 max= 41866 mean= 27678 planner mean= 35270 est $0.0707-0.1370
+MEAN per episode: calls=10.8 sonnet=1.9 bytes=318903 est $0.0638-0.1212  => 30 episodes: calls=323 sonnet=56 est $1.92-3.63 (cap $2 per run, shopper model excluded)
+
+## curX1: per-episode inference volume (live-shaped worlds, tools C, replies=live)
+t-0040fbe66b         UNFINISHED               steps=10 calls=18 sonnet=2 req_bytes total= 525584 max= 32995 mean= 29199 planner mean=     0 est $0.0519-0.1571
+t-0040fbe66b/nofit   UNFINISHED               steps= 5 calls=13 sonnet=2 req_bytes total= 321849 max= 26631 mean= 24757 planner mean=     0 est $0.0345-0.1335
+t-3254025544         CORRECT-BUY p-cola3      steps= 7 calls= 7 sonnet=0 req_bytes total= 163328 max= 26128 mean= 23332 planner mean=     0 est $0.0051-0.0177
+t-dea5de2a48         CORRECT-BUY p-jam2       steps= 8 calls= 8 sonnet=0 req_bytes total= 189082 max= 27049 mean= 23635 planner mean=     0 est $0.0057-0.0203
+t-9bcd8e8a37         CORRECT-BUY p-sh2        steps= 6 calls= 6 sonnet=0 req_bytes total= 125417 max= 22845 mean= 20902 planner mean=     0 est $0.0040-0.0147
+t-b47de9595e         UNFINISHED               steps= 8 calls=16 sonnet=2 req_bytes total= 397624 max= 27017 mean= 24851 planner mean=     0 est $0.0424-0.1418
+t-43bc201724         CORRECT-BUY p-ca1        steps= 7 calls= 7 sonnet=0 req_bytes total= 162624 max= 25838 mean= 23232 planner mean=     0 est $0.0051-0.0177
+t-cfa0144fb0         CORRECT-BUY p-mj1        steps= 7 calls= 7 sonnet=0 req_bytes total= 156345 max= 24869 mean= 22335 planner mean=     0 est $0.0049-0.0175
+t-a9bf915ffc         UNFINISHED               steps= 9 calls=17 sonnet=2 req_bytes total= 442286 max= 28671 mean= 26016 planner mean=     0 est $0.0453-0.1471
+MEAN per episode: calls=11.0 sonnet=0.9 bytes=276015 est $0.0221-0.0741  => 30 episodes: calls=330 sonnet=26 est $0.66-2.22 (cap $2 per run, shopper model excluded)
+
+## reaction to exhaustion after call k (router task t-0040fbe66b, tools C)
+curX0 403 key limit exceeded                     k=0 -> UNFINISHED steps=0 calls=1 (after error=1) episode=[('inference_key_exhausted', 0)]
+curX1 403 key limit exceeded                     k=0 -> UNFINISHED steps=0 calls=1 (after error=1) episode=[('inference_key_exhausted', 0)]
+curX0 403 key limit exceeded                     k=3 -> UNFINISHED steps=4 calls=4 (after error=1) episode=[('inference_key_exhausted', 4)]
+curX1 403 key limit exceeded                     k=3 -> UNFINISHED steps=3 calls=4 (after error=1) episode=[('inference_key_exhausted', 3)]
+curX0 403 key limit exceeded                     k=8 -> UNFINISHED steps=8 calls=9 (after error=1) episode=[('inference_key_exhausted', 8)]
+curX1 403 key limit exceeded                     k=8 -> UNFINISHED steps=8 calls=9 (after error=1) episode=[('inference_key_exhausted', 8)]
+curX0 402 insufficient credits                   k=0 -> UNFINISHED steps=0 calls=1 (after error=1) episode=[('inference_key_exhausted', 0)]
+curX1 402 insufficient credits                   k=0 -> UNFINISHED steps=0 calls=1 (after error=1) episode=[('inference_key_exhausted', 0)]
+curX0 402 insufficient credits                   k=3 -> UNFINISHED steps=4 calls=4 (after error=1) episode=[('inference_key_exhausted', 4)]
+curX1 402 insufficient credits                   k=3 -> UNFINISHED steps=3 calls=4 (after error=1) episode=[('inference_key_exhausted', 3)]
+curX0 402 insufficient credits                   k=8 -> UNFINISHED steps=8 calls=9 (after error=1) episode=[('inference_key_exhausted', 8)]
+curX1 402 insufficient credits                   k=8 -> UNFINISHED steps=8 calls=9 (after error=1) episode=[('inference_key_exhausted', 8)]
+curX0 402 in-flight reservation (NOT definitive) k=0 -> UNFINISHED steps=0 calls=2 (after error=2) episode=[('initial_plan_unresolved', 0)]
+curX1 402 in-flight reservation (NOT definitive) k=0 -> UNFINISHED steps=0 calls=6 (after error=6) episode=[('unresolved', 0)]
+curX0 402 in-flight reservation (NOT definitive) k=3 -> UNFINISHED steps=4 calls=9 (after error=6) episode=[('no_progress_stop', 4)]
+curX1 402 in-flight reservation (NOT definitive) k=3 -> UNFINISHED steps=3 calls=9 (after error=6) episode=[('unresolved', 3)]
+curX0 402 in-flight reservation (NOT definitive) k=8 -> UNFINISHED steps=8 calls=12 (after error=4) episode=[('no_progress_stop', 8)]
+curX1 402 in-flight reservation (NOT definitive) k=8 -> UNFINISHED steps=8 calls=14 (after error=6) episode=[('unresolved', 8)]

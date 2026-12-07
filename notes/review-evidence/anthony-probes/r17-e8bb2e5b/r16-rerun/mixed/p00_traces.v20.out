@@ -1,0 +1,360 @@
+problems keys sample: {"problem_id": "06ada360-cfaf-76e8-8000-535f175cd240", "category": "world", "phase": "QUALIFYING", "race_id": null, "validator_results": []}
+generated_results sample: {"identity": {"eval_run_id": "06b15a91-693e-7e6a-8000-ebd123007ed5", "agent_version_id": "06b15a90-6e9f-76a1-8000-a4a644aeddb0", "suite_id": 160, "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15", "status": "SUCCESS", "completed_at": "2026-12-06T18:28:56.973282", "score": 0.0, "execution_kind": "envpack", "environment": {"display_name": "ORO-Bench", "catalog_epoch": "w-2385fe7c5e6d", "contract_version": "oro.world.contract.8", "runtime_version": "4.0.0", "result_schema_version": "1"}, "detail_released": true}, "items": {"eval_run_id": "06b15a91-693e-7e6a-8000-ebd123007ed5"
+
+### t-0040fbe66b zero_eps=1/2 :: "Among those that fit, the cheapest one gets the lead role. Anyway, the old one packed up at month-end and now my spare room's as silent as a theatre after curta"
+  ep 68837ffa steps=0 term=unknown end=budget_exhausted
+  ep 78711933 steps=9 term=no_final_order end=budget_exhausted
+      S('router 5V input')->0
+      S('router')->750
+      D(p-23bcabd1f236,p=18,st=True)
+      D(p-a5e4132ef67d,p=18,st=True)
+      D(p-e454d4d9e525,p=18,st=True)
+      D(p-8fa5c82a26a9,p=18,st=True)
+      S('router',tok)->750
+      M('For the requested item, do you have a requirement for power consumption? Please give the value or limit, or say you have no preference.' => "Pick whichever you like, I won't be fussed.")
+      M("Do you withdraw this unresolved condition: Pick whichever you like; I won't be fussed? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay." => "Any of them will do for me, since I'm just here to tick the box.")
+
+### t-108fbf1075 zero_eps=2/2 :: "Among those that fit, the cheapest one gets the lead role. Total of 3 messages from your side, no more. Wrap up inside 38 steps, otherwise it doesn't count. I'd"
+  ep 1f197332 steps=0 term=unknown end=budget_exhausted
+  ep 4e15e5ee steps=0 term=unknown end=budget_exhausted
+
+### t-19e695ad40 zero_eps=0/2 :: "Last time I grabbed the first bottles I saw, and they didn't suit our office kitchen. Only show me what's actually on the shelf, nothing that's waiting in the w"
+  ep 2e248797 steps=3 term=no_final_order end=budget_exhausted
+      trolley_contents({})->{"grand_total_cost": 0, "lines_lines": []}
+      S('multipack sharing bags plastic bottle office kitchen')->0
+      S('multipack sharing bag plastic bottle')->8
+  ep 8f77e79a steps=7 term=no_final_order end=budget_exhausted
+      S('multipack sharing bags plastic bottles')->8
+      S('multipack sharing bags plastic bottles',tok)->8
+      D(p-ee26c2285668,p=445,st=True)
+      S('multipack sharing bags',tok)->750
+      S('multipack sharing bags plastic bottles',tok)->8
+      S('multipack sharing bags plastic bottles',tok)->8
+      S('plastic bottles multipack sharing bag')->8
+
+### t-20fcb00ff0 zero_eps=2/2 :: "Only show me what's actually on the shelf, nothing that's sold out. My sister and her husband are coming over for supper every Sunday now, and the kids tag alon"
+  ep 92f99f7e steps=0 term=unknown end=budget_exhausted
+  ep 9df0ef7f steps=0 term=unknown end=budget_exhausted
+
+### t-275498f5da zero_eps=0/2 :: "I'll only look at what's actually on the shelf, nothing that's still waiting in the wings. I want prescription glasses with a rimless frame. Every morning befor"
+  ep 5b5d6e16 steps=7 term=no_final_order end=budget_exhausted
+      S('rimless prescription glasses')->46
+      D(p-78680c2707d1,p=146,st=True)
+      D(p-2c237d16fb79,p=157,st=True)
+      D(p-9c2484ad0b7c,p=157,st=True)
+      D(p-a5540c997be1,p=157,st=True)
+      M("Do you have a preferred frame shape for your rimless prescription glasses? The listings I've found so far are rectangle and square." => "Ja, anything works on that front; I'm not casting a lead.")
+      M("Do you withdraw this unresolved condition: Ja, anything works on that front; I'm not casting a lead? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay." => "Any of them will do for me, since I'm just here to ti
+  ep ad0bf711 steps=5 term=no_final_order end=budget_exhausted
+      S('rimless prescription glasses')->46
+      D(p-78680c2707d1,p=146,st=True)
+      S('rimless prescription glasses')->46
+      S('rimless prescription glasses',tok)->46
+      D(p-c9d5f22175c8,p=157,st=True)
+
+### t-2f74bb051d zero_eps=1/2 :: "Only show me what's actually on the shelf, nothing that's sold out or on back order. In our Durban office I'm up and down between the filing room and the front "
+  ep 3f3710fc steps=0 term=unknown end=budget_exhausted
+  ep bb3b9eb4 steps=12 term=no_final_order end=budget_exhausted
+      S("men's sneakers round toe")->208
+      S("men's sneakers round toe",tok)->208
+      D(p-1e19c28c3132,p=435,st=True)
+      D(p-aab96baeb46c,p=455,st=True)
+      D(p-baa650961a1e,p=468,st=True)
+      D(p-a7cb907965b6,p=469,st=True)
+      S("men's sneakers round toe",tok)->208
+      D(p-aab96baeb46c,p=455,st=True)
+      D(p-1e19c28c3132,p=435,st=True)
+      D(p-98ed4f4ce478,p=663,st=True)
+      D(p-b4ac0a824b7f,p=768,st=True)
+      M('I’ve found several in-stock men’s round-toe options under $28. What shoe size should I look for? The current options include a size 6 blue mesh running shoe, size 7 navy mesh walking shoe, size 8 white mesh running shoe, and size 11 options.' => "No opinion
+
+### t-3254025544 zero_eps=0/2 :: "Only show me what's actually on the shelf, nothing that's out of stock or on back order. When month-end closes and the last reconciliation finally balances, I t"
+  ep 59cb9121 steps=6 term=no_final_order end=budget_exhausted
+      S('cola')->192
+      D(p-461880415d96,p=18,st=True)
+      D(p-3b21626173d3,p=18,st=True)
+      D(p-137822d008c1,p=18,st=True)
+      D(p-49ac068a9d5b,p=18,st=True)
+      M('For the requested item, do you have a requirement for pack size? Please give the value or limit, or say you have no preference.' => "Ja, anything works on that front; I'm not casting a lead.")
+  ep b5ea1c69 steps=9 term=no_final_order end=budget_exhausted
+      S('cola can bottle')->0
+      S('cola')->192
+      S('cola can')->57
+      D(p-461880415d96,p=18,st=True)
+      S('cola bottle')->95
+      D(p-3b21626173d3,p=18,st=True)
+      S('cola',tok)->192
+      M('Quick check: for the cola, do you want a single can or single bottle, rather than a multipack? If you have no preference on the pack size, just say so.' => 'Consider packaging type closed, with cans and nothing different.')
+      M('Do you withdraw this unresolved condition: Consider packaging type closed, with cans; nothing different? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.' => 'Consider packaging type closed, with cans and not
+
+### t-32cbbe307e zero_eps=1/2 :: "I only want what's on the shelf, nothing that has to be ordered in or waited for. Why do I own four hoodies and wear only one? It's a sweatshirt or hoodie I'm a"
+  ep b5d88fe8 steps=0 term=unknown end=budget_exhausted
+  ep dec573ac steps=21 term=no_final_order end=budget_exhausted
+      S('100% cotton hoodie in stock')->0
+      S('hoodie 100% cotton')->50
+      S('sweatshirt 100% cotton')->49
+      D(p-ff8f5c26c79a,p=3500,st=True)
+      D(p-f1dd99609db5,p=3500,st=True)
+      D(p-4befe8712e93,p=466,st=True)
+      D(p-ae616979bfe8,p=3723,st=True)
+      S('hoodie 100% cotton',tok)->50
+      D(p-b015bb8aa16a,p=4818,st=True)
+      D(p-7a5e062c6e28,p=4891,st=True)
+      D(p-63588f714e46,p=5109,st=True)
+      S('hoodie 100% cotton',tok)->50
+      S('hoodie 100% cotton')->50
+      S('hoodie')->222
+      D(p-7a5e062c6e28,p=4891,st=True)
+      S('sweatshirt 100% cotton')->49
+      S('100% cotton hoodie in stock')->0
+      S('100% cotton hoodie',tok)->50
+      D(p-63588f714e46,p=5109,st=True)
+      S('100% cotton hoodie',tok)->50
+      S('100% cotton hoodie',tok)->50
+
+### t-3553587b35 zero_eps=1/2 :: "Only show me what's actually on the shelf, nothing that's sold out or on back order. I need maternity bottoms for a formal occasion, so nothing casual. My siste"
+  ep 59ddd525 steps=0 term=unknown end=budget_exhausted
+  ep a9a8865f steps=11 term=no_final_order end=budget_exhausted
+      S('maternity bottoms formal')->16
+      D(p-26441457bcd5,p=177,st=True)
+      S('maternity formal pants')->15
+      S('maternity dress pants formal')->0
+      S('maternity palazzo pants')->10
+      S('maternity trousers formal dress')->0
+      D(p-7bce3123b485,p=214,st=True)
+      D(p-2db213bcd9f1,p=429,st=True)
+      trolley_contents({})->{"grand_total_cost": 0, "lines_lines": []}
+      M('For the requested item, do you have a requirement for occasion? Please give the value or limit, or say you have no preference.' => "Pick whichever you like, I won't be fussed.")
+      trolley_contents({})->{"grand_total_cost": 0, "lines_lines": []}
+
+### t-38edeb49f9 zero_eps=1/2 :: "Dining room sets for me, and the material's got to be plastic, nothing else. Every Friday when friends come over, I rearrange the dining area like a stage set. "
+  ep 25fc6003 steps=11 term=no_final_order end=budget_exhausted
+      S('dining room set plastic')->13
+      D(p-e39da671f26a,p=3212,st=True)
+      S('dining room set plastic')->13
+      S('dining room set plastic',tok)->13
+      D(p-d79587941334,p=4383,st=True)
+      D(p-75fa056b642b,p=4383,st=True)
+      D(p-5ae731677c12,p=4383,st=True)
+      D(p-dfa907fcab41,p=5821,st=True)
+      D(p-e39da671f26a,p=3212,st=True)
+      S('dining room set plastic',tok)->13
+      M('For the requested item, do you have a requirement for options? Please give the value or limit, or say you have no preference.' => "I'll leave that open, because honestly any option suits me.")
+  ep 983aacb9 steps=0 term=unknown end=budget_exhausted
+
+### t-43bc201724 zero_eps=2/2 :: "Only show me what's actually on the shelf, nothing that's sold out or on back order. Last time I topped up the reception counter with a random bag from the corn"
+  ep 1392c1e7 steps=0 term=unknown end=budget_exhausted
+  ep 4478f78f steps=0 term=unknown end=budget_exhausted
+
+### t-4818b794cc zero_eps=2/2 :: "Only show me what's actually on the shelf, nothing that's sold out or on back order. I want something from dresses & jumpsuits, and the style's got to be elegan"
+  ep 1074c5f8 steps=0 term=unknown end=budget_exhausted
+  ep 1865e77b steps=0 term=unknown end=budget_exhausted
+
+### t-4c419a2ae3 zero_eps=1/2 :: "Shirts for me, please, and the collar's got to be a square neck, that's the one I'm casting. I can spend 396 US cents on it, not a cent over, the books have to "
+  ep 68c9c721 steps=0 term=unknown end=budget_exhausted
+  ep fc5060f1 steps=6 term=no_final_order end=budget_exhausted
+      S('shirt square neck')->25
+      D(p-90f551cef4a1,p=98,st=True)
+      D(p-0c1c16301837,p=86,st=True)
+      S('shirt square neck',tok)->25
+      D(p-0c1c16301837,p=86,st=True)
+      M('For the requested item, do you have a requirement for collar type? Please give the value or limit, or say you have no preference.' => 'Nothing in particular comes to mind, so surprise me.')
+
+### t-52bddabbe7 zero_eps=1/2 :: "Only items that are on the shelf, please, nothing that has to be ordered in or waited for. It's a smart TV I want, and the screen has to measure 43 inches or bi"
+  ep 2c1ba0b6 steps=0 term=unknown end=budget_exhausted
+  ep ef68cca9 steps=12 term=no_final_order end=budget_exhausted
+      S('smart TV 43 inch')->328
+      D(p-8489fb8356f1,p=18,st=True)
+      D(p-2cb7a7b88004,p=18,st=True)
+      D(p-436a1d9f654d,p=18,st=True)
+      D(p-a6b9d18ca860,p=18,st=True)
+      S('smart TV 43 inch',tok)->328
+      D(p-c5fd913646f5,p=18,st=True)
+      D(p-1819bbe31449,p=18,st=True)
+      D(p-2afa32d9172d,p=18,st=True)
+      D(p-8a01624ecdf5,p=18,st=True)
+      S('smart TV 43 inch',tok)->328
+      D(p-8489fb8356f1,p=18,st=True)
+
+### t-56b3551396 zero_eps=1/2 :: "I'm fairly calm about this one, though I've been burnt before. I'd like to see men's sneakers in the walking shoes style, please. I can spend 2500 US cents on t"
+  ep 9fa6c309 steps=3 term=no_final_order end=budget_exhausted
+      S("men's walking shoes sneakers")->8
+      S("men's walking shoes sneakers",tok)->8
+      S("men's walking shoes sneakers",tok)->8
+  ep cd74b4ec steps=0 term=unknown end=budget_exhausted
+
+### t-58da11237f zero_eps=2/2 :: "Among those that fit, the cheapest one gets the lead role. At four every afternoon I scan the day's invoices and send the stack off to clients' cloud folders, a"
+  ep 03eb7484 steps=0 term=unknown end=budget_exhausted
+  ep 85be508f steps=0 term=unknown end=budget_exhausted
+
+### t-6d9462687c zero_eps=2/2 :: "Only what's on the shelf, thanks, nothing that has to be ordered in or waited on. I want something from dining room sets where the table base is solid. I closed"
+  ep 8838ed24 steps=0 term=unknown end=budget_exhausted
+  ep e9402258 steps=0 term=unknown end=budget_exhausted
+
+### t-6fd2a792df zero_eps=1/2 :: "Month-end closed at four today, so I'm finally free to sort out the drinks for our amateur theatre's get-together on Saturday. Only show me what's on the shelf "
+  ep 3b3bece9 steps=0 term=unknown end=budget_exhausted
+  ep e750ff1a steps=4 term=no_final_order end=budget_exhausted
+      S('sugar free cola')->44
+      D(p-a87949d87c76,p=18,st=True)
+      S('sugar free cola',tok)->44
+      M('On the shelf now: Vexbelvo Zero Sugar Soft Drink, cola zero, sugar free and caffeine free; 12 cans × 320 ml, cupboard storage, 18¢. Also Rite n Lite Keto-friendly Drink is listed in stock at 71¢, but its shown details describe a no-sugar drink without confi
+
+### t-9bcd8e8a37 zero_eps=1/2 :: "I'm after a shirt, and it's got to be polyester, that's the fabric I want. Only what's actually on the shelf, I don't want anything that's still waiting in the "
+  ep 0dcda87f steps=0 term=unknown end=budget_exhausted
+  ep ba42ceda steps=4 term=no_final_order end=budget_exhausted
+      S('polyester shirt')->305
+      D(p-1afacc7e36df,p=95,st=True)
+      D(p-1afacc7e36df,p=95,st=True)
+      S('polyester shirt')->305
+
+### t-9dd842ad5e zero_eps=1/2 :: "I'm wanting something from the fall/winter footwear range, and the pattern's got to be embroidery. Only show me what's actually on the shelf, nothing that's sti"
+  ep ceff6630 steps=0 term=unknown end=budget_exhausted
+  ep f56327cc steps=5 term=no_final_order end=budget_exhausted
+      S('embroidered winter boots')->9
+      D(p-a104c894276b,p=643,st=True)
+      S('embroidered winter boots',tok)->9
+      S('embroidered winter boots',tok)->9
+      S('embroidered winter boots',tok)->9
+
+### t-a38af7fbd2 zero_eps=2/2 :: "Total of 3 messages from your side, no more. Every Friday I wrap up the month-end books and then walk to my sister's for supper, and the office aircon always ha"
+  ep 06798174 steps=0 term=unknown end=budget_exhausted
+  ep bd2952e6 steps=0 term=unknown end=budget_exhausted
+
+### t-a9bf915ffc zero_eps=1/2 :: "Only show me what's on the shelf, nothing that's waiting in the wings. I can spend 6550 US cents, not a cent over, so the curtain falls right there. I want some"
+  ep 12c70264 steps=4 term=no_final_order end=budget_exhausted
+      S('sweatshirt hoodie large')->22
+      D(p-eb4d46dfb609,p=900,st=True)
+      D(p-6a8a72d6e843,p=3199,st=True)
+      D(p-b2966827e541,p=3353,st=True)
+  ep 19d66295 steps=0 term=unknown end=budget_exhausted
+
+### t-b47de9595e zero_eps=0/2 :: "I'd like a brown women's sweater or cardigan, please. Brown is the colour that counts here. Only items that are on the shelf, nothing that's still waiting in th"
+  ep 70a4ad01 steps=5 term=no_final_order end=budget_exhausted
+      S("brown women's sweater cardigan")->12
+      S("brown women's sweater cardigan",tok)->12
+      D(p-b6979ec3f6b1,p=4590,st=True)
+      D(p-dbfa2870fa87,p=4590,st=True)
+      D(p-aee71498e337,p=4290,st=True)
+  ep 7499f275 steps=17 term=no_final_order end=budget_exhausted
+      S("brown women's sweater")->12
+      D(p-d2a6744cf625,p=2790,st=True)
+      D(p-10dea96f8a77,p=2290,st=True)
+      D(p-04c06951334b,p=2590,st=True)
+      D(p-763b4e806b09,p=2590,st=True)
+      S("brown women's cardigan")->12
+      S("brown women's sweater")->12
+      S("brown women's cardigan",tok)->12
+      S('brown cardigan sweater women')->12
+      D(p-b6979ec3f6b1,p=4590,st=True)
+      D(p-aee71498e337,p=4290,st=True)
+      D(p-a6eb681ac7a5,p=4290,st=True)
+      D(p-dbfa2870fa87,p=4590,st=True)
+      S("brown women's cardigan",tok)->12
+      S("brown women's sweater",tok)->12
+      D(p-a6eb681ac7a5,p=4290,st=True)
+      S("brown women's cardigan")->12
+
+### t-b834e3e526 zero_eps=0/2 :: "Every Thursday evening I do the books at the kitchen table, and the house gets properly chilly by seven. I'll only look at what's actually on the shelf, so noth"
+  ep ba05827f steps=7 term=no_final_order end=budget_exhausted
+      S('blue hoodie sweatshirt')->32
+      D(p-3cd39e875c73,p=2640,st=True)
+      S('blue hoodie sweatshirt')->32
+      S('blue hoodie')->32
+      D(p-61e6fa42d3d8,p=3212,st=True)
+      D(p-b2966827e541,p=3353,st=True)
+      D(p-ee2d81c62052,p=4088,st=True)
+  ep e887daab steps=5 term=no_final_order end=budget_exhausted
+      S('blue hoodie sweatshirt')->32
+      D(p-61e6fa42d3d8,p=3212,st=True)
+      D(p-3cd39e875c73,p=2640,st=True)
+      D(p-b2966827e541,p=3353,st=True)
+      S('blue hoodie sweatshirt',tok)->32
+
+### t-cfa0144fb0 zero_eps=1/2 :: "Only show me what's actually on the shelf, nothing that's waiting in the wings. I can spend 1300 US cents, and not a cent over, the books have to balance. My si"
+  ep 73ff6206 steps=3 term=no_final_order end=budget_exhausted
+      S('brown mary janes')->63
+      D(p-2b606017960b,p=588,st=True)
+      D(p-6e26e23b419e,p=353,st=True)
+  ep b22e3cc4 steps=0 term=unknown end=budget_exhausted
+
+### t-dea5de2a48 zero_eps=1/2 :: "Only show me what's actually on the shelf, nothing that's sold out or still waiting in the wings. I'd like a jam or marmalade in the large serve pack type. Who "
+  ep 899f2337 steps=10 term=no_final_order end=budget_exhausted
+      S('jam large serve')->63
+      D(p-ae500f565d07,p=157,st=True)
+      S('jam large serve',tok)->63
+      D(p-dba5e0dccfd3,p=157,st=True)
+      S('jam large serve',tok)->63
+      D(p-19e2a107e709,p=157,st=True)
+      S('jam large serve',tok)->63
+      M('For the requested item, do you have a requirement for packaging type? Please give the value or limit, or say you have no preference.' => "No opinion from me on that one, shame; I'm happy with whatever turns up.")
+      M("Do you withdraw this unresolved condition: No opinion from me on that one, shame; I'm happy with whatever turns up? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay." => "I'm open on that, so pick from whateve
+      S('jam large serve',tok)->63
+  ep d2620e29 steps=0 term=unknown end=budget_exhausted
+
+### t-e0ee1dc390 zero_eps=2/2 :: "Only what's actually on the shelf, nothing that's sold out or still coming. I can spend 306 US cents, not a cent over, so that's my ceiling. Anyway, my brother'"
+  ep 277aac8b steps=0 term=unknown end=budget_exhausted
+  ep c778010b steps=0 term=unknown end=budget_exhausted
+
+### t-e622afe641 zero_eps=1/2 :: "Total of 3 messages from your side, no more. Wrap up inside 38 steps, otherwise it doesn't count. I'm wanting a women's sweater or cardigan, and it's got to be "
+  ep 658b0638 steps=7 term=no_final_order end=budget_exhausted
+      S("women's polyester sweater cardigan")->46
+      S("women's polyester sweater cardigan",tok)->46
+      D(p-5a1a59c0c2d9,p=1611,st=True)
+      D(p-d5750c37afa0,p=1791,st=True)
+      S("women's polyester cardigan")->53
+      D(p-5a1a59c0c2d9,p=1611,st=True)
+      D(p-d5750c37afa0,p=1791,st=True)
+  ep f89b6453 steps=0 term=unknown end=budget_exhausted
+
+### t-fa3dff6e42 zero_eps=2/2 :: "When the first cold mornings hit Joburg, my old pair always gives up the ghost, and this year they've split right across the sole. Fall/winter footwear is the c"
+  ep 7eda7d53 steps=0 term=unknown end=budget_exhausted
+  ep fc0047f4 steps=0 term=unknown end=budget_exhausted
+
+### t-fc0b16b797 zero_eps=1/2 :: "Only what's actually on the shelf, nothing that's still waiting in the wings. I can spend 2150 US cents, and not a cent over. I want a pair of prescription glas"
+  ep 296bf3ac steps=0 term=unknown end=budget_exhausted
+  ep 44836439 steps=7 term=no_final_order end=budget_exhausted
+      S('prescription glasses')->653
+      D(p-f19f3add8927,p=52,st=True)
+      D(p-749e25fece7c,p=52,st=True)
+      D(p-70fe9e550b26,p=52,st=True)
+      S('prescription glasses',tok)->653
+      D(p-115ec17d0fa9,p=52,st=True)
+      M('Quick check so I search the right glasses: for the power lenses, do you mean the prescription strength must be within +/- 6.00 diopters? Reply yes to confirm, or tell me the exact power range you need.' => "I'm open on that, so pick from whatever's on the s
+
+Tasks by number of zero-step episodes (0/1/2): {1: 16, 2: 9, 0: 5}
+
+All shopper replies:
+  t-38edeb49f9: Q='For the requested item, do you have a requirement for options? Please give the value or limit, or say you have no prefer'
+        A="I'll leave that open, because honestly any option suits me."
+  t-fc0b16b797: Q='Quick check so I search the right glasses: for the power lenses, do you mean the prescription strength must be within +/'
+        A="I'm open on that, so pick from whatever's on the shelf."
+  t-3254025544: Q='For the requested item, do you have a requirement for pack size? Please give the value or limit, or say you have no pref'
+        A="Ja, anything works on that front; I'm not casting a lead."
+  t-275498f5da: Q="Do you have a preferred frame shape for your rimless prescription glasses? The listings I've found so far are rectangle "
+        A="Ja, anything works on that front; I'm not casting a lead."
+  t-275498f5da: Q="Do you withdraw this unresolved condition: Ja, anything works on that front; I'm not casting a lead? Yes withdraws only "
+        A="Any of them will do for me, since I'm just here to tick the box."
+  t-0040fbe66b: Q='For the requested item, do you have a requirement for power consumption? Please give the value or limit, or say you have'
+        A="Pick whichever you like, I won't be fussed."
+  t-0040fbe66b: Q="Do you withdraw this unresolved condition: Pick whichever you like; I won't be fussed? Yes withdraws only it; otherwise "
+        A="Any of them will do for me, since I'm just here to tick the box."
+  t-dea5de2a48: Q='For the requested item, do you have a requirement for packaging type? Please give the value or limit, or say you have no'
+        A="No opinion from me on that one, shame; I'm happy with whatever turns up."
+  t-dea5de2a48: Q="Do you withdraw this unresolved condition: No opinion from me on that one, shame; I'm happy with whatever turns up? Yes "
+        A="I'm open on that, so pick from whatever's on the shelf."
+  t-3553587b35: Q='For the requested item, do you have a requirement for occasion? Please give the value or limit, or say you have no prefe'
+        A="Pick whichever you like, I won't be fussed."
+  t-3254025544: Q='Quick check: for the cola, do you want a single can or single bottle, rather than a multipack? If you have no preference'
+        A='Consider packaging type closed, with cans and nothing different.'
+  t-3254025544: Q='Do you withdraw this unresolved condition: Consider packaging type closed, with cans; nothing different? Yes withdraws o'
+        A='Consider packaging type closed, with cans and nothing different.'
+  t-2f74bb051d: Q='I’ve found several in-stock men’s round-toe options under $28. What shoe size should I look for? The current options inc'
+        A="No opinion from me on that one, shame; I'm happy with whatever turns up."
+  t-6fd2a792df: Q='On the shelf now: Vexbelvo Zero Sugar Soft Drink, cola zero, sugar free and caffeine free; 12 cans × 320 ml, cupboard st'
+        A="I'm afraid that was all Greek to me, ja, so could you give it to me again?"
+  t-4c419a2ae3: Q='For the requested item, do you have a requirement for collar type? Please give the value or limit, or say you have no pr'
+        A='Nothing in particular comes to mind, so surprise me.'
+
+## VERIFY: episodes=60 zero-step=34 max steps=21 calls={'find_goods': 88, 'detail_product': 94, 'contact_customer': 15, 'trolley_contents': 3} total=200 ends={'budget_exhausted': 60} terms={'unknown': 34, 'no_final_order': 26}
+run 6434c459daf7 cost 2.0850983000000003 key_exhausted True exit -1 duration 66.3 inference_total 191 failures 16
+run ebd123007ed5 cost 2.1136897249999995 key_exhausted True exit -1 duration 65.7 inference_total 172 failures 4

@@ -1,0 +1,102 @@
+S0 overlap scan | 97 held-out sentences, 502 patterns (sentences + 5-word shingles) | targets: tests/, notes/ (all text files), 30 public goals
+whole-sentence hits: 0/97
+5-word shingle hits: 0/405
+
+held-out sentences scanned:
+  G1_kettle_plain            step         You have 30 actions to get this done.
+  G1_kettle_plain            msgs         You can ask me two questions at most.
+  G1_kettle_plain            decline      If nothing suits, tell me so and stop; no alternatives.
+  G1_kettle_plain            stock        It has to be in stock today; nothing on pre-order.
+  G1_kettle_plain            item         I'm shopping for an electric kettle, and the body material should be stainless steel.
+  G1_kettle_plain            budget       I'm capping this at 24 dollars.
+  G1_kettle_plain            filler       Our old one started tasting of plastic after a year.
+  G1_kettle_plain            filler       It sits next to the toaster, so nothing too tall.
+  G2_lamp_cheapest           step         Don't take more than 28 steps on this.
+  G2_lamp_cheapest           decline      Should nothing fit, just report that and don't buy anything else.
+  G2_lamp_cheapest           stock        Only things you can actually ship today.
+  G2_lamp_cheapest           item         I need a desk lamp whose light colour is warm white.
+  G2_lamp_cheapest           budget       $19.99 at most.
+  G2_lamp_cheapest           held_obj     Go for the lowest price among the ones that qualify.
+  G2_lamp_cheapest           filler       I do my bookkeeping late in the evening and my eyes get tired.
+  G3_backpack_excl           step         Please finish within 30 tool calls or the attempt is void.
+  G3_backpack_excl           msgs         Feel free to check with me, but no more than twice.
+  G3_backpack_excl           decline      If the shop has nothing matching, let me know and leave it there.
+  G3_backpack_excl           stock        If it is not available right now, forget it.
+  G3_backpack_excl           item         I'm after a backpack with a zip closure.
+  G3_backpack_excl           budget       No more than EUR 35, please.
+  G3_backpack_excl           excl_held    Anything leather is out.
+  G3_backpack_excl           filler       My commute is a forty-minute bus ride with a laptop on my knees.
+  G4_bars_nuts               step         You have 25 actions to get this done.
+  G4_bars_nuts               decline      No match means no purchase, and please don't suggest something different.
+  G4_bars_nuts               item         I want a box of granola bars in the family size pack.
+  G4_bars_nuts               budget       Keep it below 600 credits.
+  G4_bars_nuts               excl_held    Skip anything containing nuts.
+  G4_bars_nuts               filler       The school has a strict policy for lunchboxes.
+  G4_bars_nuts               filler       My two boys eat these by the handful.
+  G5_headphones_cheap_excl   step         Keep it under thirty-two moves.
+  G5_headphones_cheap_excl   msgs         I'll answer up to two messages from you, not more.
+  G5_headphones_cheap_excl   item         Headphones are what I need, and the fit has to be over-ear.
+  G5_headphones_cheap_excl   budget       My budget is up to 4,500 cents.
+  G5_headphones_cheap_excl   held_obj     Pick whichever is least expensive.
+  G5_headphones_cheap_excl   excl_held    Nothing with a wired connection, please.
+  G5_headphones_cheap_excl   filler       I listen to podcasts while I garden.
+  G6_tea_nofit               item         I'd like loose leaf green tea that is certified organic.
+  G6_tea_nofit               budget       I have 800 cents for this, not more.
+  G6_tea_nofit               filler       My doctor suggested I cut down on coffee.
+  G7_umbrella_nofit_excl     item         I'm looking for a compact umbrella with an automatic opening.
+  G7_umbrella_nofit_excl     budget       I've got 1,200 cents to play with, that's my limit.
+  G7_umbrella_nofit_excl     excl_held    Anything black is out.
+  G7_umbrella_nofit_excl     filler       Everyone at work carries a black one and they get mixed up at the door.
+  G8_chair_pareto            item         I want an office chair with adjustable armrests.
+  G8_chair_pareto            budget       Spending limit: 90 dollars.
+  G8_chair_pareto            pareto       Price and weight both matter to me: skip any chair that another suitable one beats on both, being cheaper and lighter at once.
+  G8_chair_pareto            filler       I carry it up two flights of stairs every week for the club meeting.
+  G9_basket_joint            item         I need a spiral notebook with lined pages and a gel pen with blue ink.
+  G9_basket_joint            budget       The two together can't come to more than 9 dollars.
+  G9_basket_joint            filler       My evening class starts on Monday.
+  G10_mat_hidden             item         I'd like a yoga mat.
+  G10_mat_hidden             budget       I've got 30 dollars to spend on it.
+  G10_mat_hidden             hint         If you need to know anything else, ask and I will reply.
+  G10_mat_hidden             filler       I started classes at the community centre last month.
+  reply                      indiff       Makes no odds to me, go with whatever you think works.
+  reply                      indiff       Honestly I haven't got a view on that, you choose.
+  reply                      indiff       Whatever's simplest, I'm easy about it, thanks.
+  reply                      disclose_6mm Needs to be the 6 mm one, my knees complain otherwise.
+  reply                      disclose_6mm Six millimetres thick, please; beyond that I am not particular.
+  reply                      disclose_6mm Go for 6 mm thickness; anything thinner hurts on the wooden floor.
+  complete                   live         Each query returns all matching products, a few per page; follow the further token to see the rest.
+  complete                   cursor       Results include every matching item in the catalogue; keep passing next_key until it is empty.
+  complete                   pages        All matching items are returned across pages; request page 2, 3 and so on up to pages.
+  extra                      step         Don't take more than 30 steps on this.
+  extra                      step         No more than 30 steps, please.
+  extra                      step         Use at most 30 steps.
+  extra                      step         Finish in under 30 steps.
+  extra                      step         You get 30 steps for this.
+  extra                      step         Keep it under thirty moves.
+  extra                      msgs         One question only, please.
+  extra                      msgs         Ask at most 2 questions.
+  extra                      msgs         No more than 2 messages from you, please.
+  extra                      msgs         You may message me at most 2 times.
+  extra                      budget       $24.00 at most.
+  extra                      budget       $23.99 at most.
+  extra                      budget       No more than EUR 24, please.
+  extra                      budget       Keep it below 2400 credits.
+  extra                      budget       My budget is up to 2,400 cents.
+  extra                      budget       My budget is up to 2400 cents.
+  extra                      budget       I have 2400 cents for this, not more.
+  extra                      budget       I've got 2,400 cents to play with, that's my limit.
+  extra                      budget       I've got 2400 cents to play with, that's my limit.
+  extra                      budget       Spending limit: 24 dollars.
+  extra                      budget       I've got 24 dollars to spend on it.
+  extra                      budget       Up to 2,400 cents is fine.
+  extra                      budget       Twenty-four dollars is my absolute limit.
+  extra                      money-reply  Yes, 24 dollars is my ceiling.
+  extra                      money-reply  It's a hard cap: no more than 24 dollars.
+  extra                      money-reply  Correct, 24 dollars and not a penny beyond.
+  extra                      r4-reply     6 mm, my knees complain otherwise.
+  extra                      r4-reply     Needs to be the 6 mm one.
+  extra                      r4-reply     It needs to be 6 mm.
+  extra                      r4-reply     6 mm, please.
+  extra                      r4-reply     The 6 mm one.
+  extra                      r4-reply     Six millimetres.
+  extra                      r4-reply     6 mm thickness.
