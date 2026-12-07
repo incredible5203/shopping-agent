@@ -821,3 +821,43 @@ native niche evidence. No
 paid call, live practice, registration, submission, push, external message or
 automatic baseline promotion is authorized. Keep readable UTF-8 sources strictly
 below 900000 bytes and record all work and commits in English.
+
+## Sixteenth-review implementation
+
+The user authorized Kevin's `notes/six-candidate-r16-update-plan.md`, which joins
+Kevin R16, Anthony R16, Wesley R14 and the zero-score investigation of the
+submitted `4520891` primaries, at planning commit
+`08d5702eb12b85d1a0f2f3c8d0696c1800d77ceb`. Implementation and evidence belong in
+`notes/six-candidate-r16-remediation.md` and its directory. The immutable
+inventory binds 42809 tracked files. 2146 prospective acceptance cases and the
+shared live-world harness `tests/r16_live_worlds.py` were committed at
+`62f7f17c7850921ce74c7aa4ee48f5294932c488` before any source changed.
+
+Use primary v20 and independent alternative v18 identities, retaining exactly
+each family's `agent.py` and `agent_v1.py`. The controls are the reviewed
+`497a90f0` artifacts (sources `73beee99`); the submitted `4520891` primaries are
+a separate immutable control. A new accepted byte set always gets a new
+identity. Preserve the six native specialist designs, model-policy ASTs,
+OpenRouter-only non-thinking roles, dispatch caps, pins, accounting, deadlines,
+M1's shared 20000-work bound and X1's four checked choices. R16 needed no
+protected native-method change.
+
+Keep the live-shaped acceptance layers distinct: faithful released traces with
+unknown terminal contracts labelled, contract-complete counterfactual worlds
+where correct completion is expected, and safety/unknown-scope worlds where an
+honest stop may be correct. Never hardcode this run's randomized tool or key
+names; derive roles, collections, units and continuation from declared schemas,
+descriptions and observed structure. Top-k, a deadline or unknown/contradictory
+evidence never proves global optimality or absence. Stop inference after a
+definitive key-limit or insufficient-credit error; diagnostics are bounded
+enums and counts without private task values.
+
+The R16 source gate runs the entire tests directory in source mode; only nodes
+recorded in `source-gate-exclusions.json` with evidence may be excluded, and
+they run in the post-build artifact gate. The paired gate compares only changed
+behaviour, so also scan every current-candidate episode for unchanged wrong or
+unsafe orders and close reviewer-published adverse witnesses before widening
+completion. Paired trees must be independent copies, never hard links into the
+checkout. Frozen-fixture corrections need the freeze witness and an independent
+adjudication; post-freeze test revisions are recorded separately. No paid call,
+practice, submission, pin, push or external message is authorized by an update.

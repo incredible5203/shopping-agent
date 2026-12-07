@@ -76,6 +76,8 @@ def validate():
     initial = json.loads((HERE / "before.json").read_text())
     authority = json.loads((HERE / "delivery-gates.json").read_text())
     comparison_path = (HERE / authority.pop("matrix_comparison")).resolve()
+    authority_scan = authority.pop("unchanged_unsafe_scan")
+    assert "/" not in authority_scan
     assert comparison_path.is_relative_to(HERE)
     required = {"source", "artifact-suite", "delivery", "structure", "history", "build", "matrix",
                 "paired", "historical", "archive"}
@@ -144,7 +146,7 @@ def validate():
     assert all(replay["sources_stable"].values())
     flagged = {(row["key"], -1) for row in replay["records"] if row["adjudication_required"] or row.get("console_changed")}
     historical_verdicts = check_adjudication(historical.name + ".json", flagged)
-    scan = json.loads((HERE / "adjudication" / "unchanged-unsafe-scan.json").read_text())
+    scan = json.loads((HERE / "adjudication" / authority_scan).read_text())
     assert scan["unsafe_current_orders"] == 0 and scan["wrong_current_orders"] == 0, "Unchanged unsafe current orders"
     archive = json.loads((HERE / "archive-verification.json").read_text())
     assert archive["source_executed"] is False
