@@ -31,21 +31,25 @@ sys.path.insert(0, "/tmp/oro-private-test-deps")
 sys.path.insert(0, str(ROOT / "tests"))
 import r16_live_worlds as r16  # noqa: E402
 
-COMMIT = "86830260"
-ARTIFACTS = {
-    "S0": ("miners/01_single_precision/agent.py", "bc5cd1dec0b57220c0a8cd61310bd27f388fc93939f07db34106b2280e5c3682"),
-    "M0": ("miners/02_multi_optimizer/agent.py", "b5690509a773f8343c9b674c21a7a0ee5d81a9efaee50c0e7d11b03bd16e7907"),
+COMMIT = "86830260"   # primary build; the six-file build b393eeb4 carries the same primary bytes
+ARTIFACTS = {   # slot -> (commit, path, sha256), all present in b393eeb4 miners/six-candidates.json
+    "S0": ("86830260", "miners/01_single_precision/agent.py", "bc5cd1dec0b57220c0a8cd61310bd27f388fc93939f07db34106b2280e5c3682"),
+    "M0": ("86830260", "miners/02_multi_optimizer/agent.py", "b5690509a773f8343c9b674c21a7a0ee5d81a9efaee50c0e7d11b03bd16e7907"),
+    "S1": ("b393eeb4", "miners/01_single_precision/agent_v1.py", "ea298fa09f94f7ac07f16a2a5c41d817726c4fdb17e75a578d13c58baef1dd0b"),
+    "M1": ("b393eeb4", "miners/02_multi_optimizer/agent_v1.py", "fc2ea74321c41ee248dae3ecb2a39a1d93216d64e358d66960eac809028a8732"),
+    "X0": ("86830260", "miners/03_mixed_adaptive/agent.py", "5537960ff796c077df0492497cbdb56ba5d24cbd4e7588422c77c976bc6f4c9b"),
+    "X1": ("b393eeb4", "miners/03_mixed_adaptive/agent_v1.py", "9ef022ce1bed360b37c20587ad4da48e823f367eb4c6aa6b334781d12fad04ee"),
 }
 OPENROUTER = "https://openrouter.ai/api/v1/chat/completions"
 STRIP = ("models", "provider", "route", "transforms", "preset", "plugins", "web_search_options")
 
 
 def stage(slot, out):
-    path, sha = ARTIFACTS[slot]
-    data = subprocess.run(["git", "-C", str(ROOT), "show", f"{COMMIT}:{path}"], capture_output=True, check=True).stdout
+    commit, path, sha = ARTIFACTS[slot]
+    data = subprocess.run(["git", "-C", str(ROOT), "show", f"{commit}:{path}"], capture_output=True, check=True).stdout
     if hashlib.sha256(data).hexdigest() != sha:
         raise SystemExit(f"hash mismatch for {slot}")
-    target = out / f"{slot}-{COMMIT}.py"
+    target = out / f"{slot}-{commit}.py"
     target.write_bytes(data)
     return target
 
@@ -196,7 +200,7 @@ def main():
                              | {"verdict": summary["verdict"]["category"],
                                 "blocked": [(b.get("reason"), b.get("stage")) for b in summary["blocked_events"]]},
                              ensure_ascii=False), flush=True)
-    (args.out / "summary.json").write_text(json.dumps({"commit": COMMIT, "search": args.search, "dry": args.dry,
+    (args.out / "summary.json").write_text(json.dumps({"artifacts": {s: ARTIFACTS[s] for s in args.slots}, "search": args.search, "dry": args.dry,
         "spent_usd": round(budget.spent, 6), "calls": budget.calls, "episodes": summaries}, ensure_ascii=False, indent=1, default=str))
     print("TOTAL spent_usd", round(budget.spent, 6), "calls", budget.calls)
 

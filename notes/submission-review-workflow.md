@@ -87,3 +87,51 @@ Do not overwrite Anthony's in-progress validation records, generated manifests,
 other worktree edits or historical evidence to record a live submission. New
 ledger observations supplement those records. Local artifact equality, user
 CLI receipts and actual server observations are different evidence levels.
+
+## December 7, 2026: paid real-model evaluation joins the cycle
+
+The user's instruction of December 7 updates the sequence above. It was
+prompted by two events. First, the hot1 upload of an empty file was rejected
+and consumed the hot1 cooldown. Second, the R17 M0 build scored 0.0 in
+qualifying with zero world actions, and a paid reproduction traced that result
+to compile validation rejecting real model output.
+[hot1 record](submissions/hot1-empty-upload-2026-12-07/README.md) ·
+[M0 result](submissions/r17-m0-hot2-2026-12-07/README.md) ·
+[real-model reproduction](submissions/r17-m0-hot2-2026-12-07/real-inference-repro/README.md)
+
+1. **No submission on December 7.**
+2. **Reviews.** When Anthony's current R17 build completes its gates, Kevin,
+   Wesley and Anthony review that frozen set. Each member's own review session
+   performs the review. The assistant does not write reviews on their behalf.
+3. **Consolidated plan.** The user then confirms one comprehensive plan. It
+   joins three inputs:
+   - the review findings;
+   - the search and final-decision improvements in the
+     [Claims follow-on plan](six-candidate-claims-follow-on-plan.md), A.4 and
+     D;
+   - the defects found by paid real-model evaluation.
+
+   This plan replaces the earlier order of submitting R17 first and starting
+   the follow-on work afterwards.
+4. **Build.** Anthony implements and builds the confirmed plan.
+5. **Paid evaluation.** After the build completes, a paid real-model evaluation
+   runs on the exact built bytes before any submission decision.
+
+### Paid real-model evaluation
+
+Offline tests with scripted model responses cannot show whether the approved
+models' real output passes each engine's compile and decision gates.
+
+- **Inputs.** Run the hash-verified artifacts on public goals in the live-world
+  harness, with the approved OpenRouter models. Apply the public proxy's
+  request transforms.
+- **Limits.** Cap the calls per episode and bound the total spend.
+- **Records.** Keep the raw model responses, a validator trace for every
+  rejection, world actions and verdicts.
+- **Fixtures.** Keep the recorded real responses as deterministic offline
+  fixtures, so they replay at no cost.
+
+A compile pass is necessary but not sufficient: record what happens after it.
+Each paid run needs the user's authorization. The API key is read from a local
+file, never printed or stored, and every record is checked for key material
+before commit.

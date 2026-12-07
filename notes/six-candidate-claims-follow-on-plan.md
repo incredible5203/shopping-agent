@@ -1,5 +1,14 @@
 # Claims-informed follow-on plan for the six ORO candidates
 
+**Sequence update, December 7, 2026.** Following the user's instruction in the
+[workflow](submission-review-workflow.md#december-7-2026-paid-real-model-evaluation-joins-the-cycle),
+there is no R17 submission first. After the three reviews of the current R17
+build, the user confirms one comprehensive plan. That plan joins the review
+findings, A.4 and D below, and the defects found by paid real-model evaluation.
+Anthony builds it, and a paid evaluation of the built bytes precedes any
+submission. The submission steps under "Current R17 submission" below are
+superseded by this sequence.
+
 Status: proposed follow-on work, deferred to the post-submission stage at the
 user's instruction. Anthony completes the current R17 build and acceptance for
 the approaching submission cutoff. Kevin, Wesley and Anthony review that

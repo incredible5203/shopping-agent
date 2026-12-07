@@ -38,7 +38,7 @@ class ReplayProxy(r16.HarnessProxy):
 
 
 def trace_episode(slot, task, responses):
-    path = RUN / f"{slot}-86830260.py"
+    path = next(RUN.glob(f"{slot}-*.py"))
     lines = path.read_text().splitlines()
     module = r16.load_engine(slot, path=path)
     world = r16.LiveWorld(task, search="complete")
