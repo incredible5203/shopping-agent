@@ -1,0 +1,71 @@
+{
+ "run": "/tmp/claude-1000/s/299790369037/scratchpad/m1/paired-r4",
+ "command": "python3 notes/six-candidate-r17-remediation/paired/run_paired_historical.py /tmp/claude-1000/s/299790369037/scratchpad/m1/paired-r4 --workers 8 --select <select> --control-results notes/six-candidate-r17-remediation/paired/control-results-4519e72f (working-tree snapshot, no --current-commit)",
+ "select": "(?:(?:r17-e8bb2e5b|round2[01]-).*(?:multi|/M0/|/M1/)|r13-11fa34d/review-multi/(?:m1_money_fresh|n3_no_i_need)|r14-5963aa9/review-multi/p1_money_fresh|r15-62b7640/multi/p05_hidden_answers|wesley-probes/round(?:7-5447b8e|8-e139b4b|10-06c1461)/multi/)",
+ "selection_note": "round-2/3 confirmation set + 0012 + every Wesley round7/round8/round10 multi driver (includes the 8 q02 invocations; these 8 are the only MULTI drivers in notes/review-evidence containing an unpunctuated leading no/nope/nah followed by one of the clause-start words)",
+ "selected_invocations": 120,
+ "elapsed_seconds": 244.5,
+ "control_results": "notes/six-candidate-r17-remediation/paired/control-results-4519e72f",
+ "control_reuse": {
+  "enabled": true,
+  "ran_fresh": {
+   "env_changed": 2,
+   "input_changed": 2,
+   "null_run_nondeterministic_driver": 1
+  },
+  "reused": 115
+ },
+ "sources_stable": {
+  "control": true,
+  "current": true
+ },
+ "current_alternate": {
+  "bytes": 415195,
+  "sha256": "b4faa5896f025f4fb60070451fccd033c8aec9d66af49376230dc85d3565f0d2",
+  "identity": "multi_optimizer.basket_frontier.v22"
+ },
+ "summary": {
+  "categories": {
+   "changed": 52,
+   "console_only_same_process_outcome": 7,
+   "identical": 61
+  },
+  "console_changed": {
+   "console_only": 0,
+   "traced": 51
+  },
+  "episode_categories": {
+   "identical": 7908,
+   "lost_completion": 99,
+   "new_order_unverified": 217,
+   "resource_only_change": 209,
+   "target_quantity_payable_change": 1575
+  },
+  "process_outcome_pairs": {
+   "blocked_archive_or_external_effect -> blocked_archive_or_external_effect": 1,
+   "process_completed -> process_completed": 119
+  },
+  "process_outcomes": {
+   "control": {
+    "blocked_archive_or_external_effect": 1,
+    "process_completed": 119
+   },
+   "current": {
+    "blocked_archive_or_external_effect": 1,
+    "process_completed": 119
+   }
+  },
+  "trace": {
+   "console_only": 7,
+   "traced": 113
+  }
+ },
+ "m1_console_line_diffs (timings, tmp paths, byte counts, SHA-256 and identity versions normalised)": {
+  "v22_vs_v21_release_historical_3": "120 invocations compared; only 0994, 0995, 1048, 1049, 1065, 0659, 0660, 0680 differ, and only in the 13 unpunctuated No it has to be steel. rows (no-finish, unresolved shopper update -> bought b)",
+  "v22_vs_v20_release_historical_2": "120 compared; only 0012 differs (the round-3 fix)",
+  "v22_vs_round3_run_paired_r3": "59 compared; 0 differ"
+ },
+ "m1_episodes_vs_control": "0 lost_completion in the 8 q02 invocations (v21: 13) and in 0012 (v20: 3)",
+ "bad_verdict_scan": "m1-r4-paired-historical-bad-verdict-scan.txt: M1 bad-verdict lines control 105 -> v22 71; no invocation increases",
+ "before_after": "m1-r4-before-after.txt"
+}

@@ -314,3 +314,38 @@ The round-two re-adjudication (`f0141365`) found a new M1 v20 regression. The sh
 - Historical recheck (59 invocations, control-side reuse): process outcomes equal the control.
   The round-two confirmation set is unchanged, and M1 bad-verdict lines fall from 99 to 65
   (`m1-r3-paired-historical-*`).
+
+## Round four (M1 only)
+
+The round-three re-adjudication (`bbd7a3bd`) found a new M1 v21 lost completion. "No it has to
+be steel." has no punctuation after "No", so M1 read the "no" as negating steel. That lost
+Wesley's q02 refusal-need invocations 0994, 0995, 1048, 1049, 1065, 0659, 0660 and 0680
+(13 rows). M1 advances to `v22`.
+
+| Engine | Identity | Bytes | SHA-256 |
+|---|---|---:|---|
+| M1 | `multi_optimizer.basket_frontier.v22` | 415195 | `b4faa5896f025f4fb60070451fccd033c8aec9d66af49376230dc85d3565f0d2` |
+
+**Change.** A leading no/nope/nah counts as an answer particle in two cases: when it stands
+alone, or when a whole clause-start word follows it (a pronoun, a determiner, or "just",
+"actually", "please" and similar). "No <noun phrase>" stays an exclusion. That includes "No
+plastic", "No aluminium" and "No thermoplastic".
+
+**Results.**
+- In the 8 invocations, all 13 "No it has to be steel." rows buy the steel widget again, as on
+  the control and v20. M1 lost completions against the control: 13 under v21, 0 under v22.
+- 0012 is unchanged (identical to the control).
+- M1 console lines differ from v21 only in the 13 target rows, and from the round-three run
+  in no invocation.
+
+**Gates.**
+- 67 multi-loading files, including 100 new tests in
+  `tests/test_six_candidate_r17_multi_m1_round4.py`: 10017 passed (`m1-r4-multi-gate/`).
+- Historical recheck: 120 invocations, 115 control sides reused. Process outcomes equal the
+  control, and M1 bad-verdict lines fall from 105 to 71 (`m1-r4-*`).
+
+**Known limit, for the consolidated plan.** A refusal whose reason describes the refused offer
+("No, that one is plastic.") can still buy that offer when the interpreter mislabels it
+`eq plastic`. This is unchanged since v20, and no corpus probe exercises it. A guard requiring
+a refusal's revision to exclude the refused offer would be a semantic change and is not made
+here.

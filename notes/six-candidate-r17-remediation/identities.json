@@ -8,7 +8,7 @@
     },
     "multi_optimizer": {
       "primary": "v21",
-      "alternate": "v21"
+      "alternate": "v22"
     },
     "mixed_adaptive": {
       "primary": "v21",
@@ -53,6 +53,27 @@
         "multi_optimizer": {
           "primary": "v21",
           "alternate": "v20"
+        },
+        "mixed_adaptive": {
+          "primary": "v21",
+          "alternate": "v20"
+        }
+      }
+    },
+    {
+      "reason": "The round-three release checkpoint (sources f4983d9c, artifacts b77471f0) is preserved as a non-accepted checkpoint. Its re-adjudication blocked acceptance only on an M1 v21 lost completion (unpunctuated leading 'No' followed by a clause), so only M1 advances.",
+      "checkpoint": {
+        "source_commit": "f4983d9c",
+        "artifact_commit": "b77471f0"
+      },
+      "from": {
+        "single_precision": {
+          "primary": "v24",
+          "alternate": "v21"
+        },
+        "multi_optimizer": {
+          "primary": "v21",
+          "alternate": "v21"
         },
         "mixed_adaptive": {
           "primary": "v21",

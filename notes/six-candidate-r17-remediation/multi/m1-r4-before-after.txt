@@ -1,0 +1,204 @@
+M1 round 4 before/after: the 8 q02 refusal-need invocations and 0012.
+M1 rows are the [agent_v1.py] lines; verdicts as printed by the probes (CORRECT = bought b, the steel widget).
+The punctuated '...stainless steel.' rows are no-finish in control v18, v20, v21 and v22 alike (pre-existing, unchanged).
+Listed rows: every unpunctuated 'No it has to be steel.' row and every non-CORRECT row.
+
+===== historical invocation 0994
+-- control 4519e72f (M1 v18): M1 {'CORRECT': 10, 'no-finish': 6}
+     Q02 limit=None 'No - it needs to be stainless steel.'                  no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No, it needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No. It needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No it has to be steel.'                                CORRECT    []
+     Q02 limit=3 'No - it needs to be stainless steel.'                     no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No, it needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No. It needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No it has to be steel.'                                   CORRECT    []
+-- release-2 v20 6104beaa: M1 {'CORRECT': 10, 'no-finish': 6}
+     Q02 limit=None 'No - it needs to be stainless steel.'                  no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No, it needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No. It needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No it has to be steel.'                                CORRECT    []
+     Q02 limit=3 'No - it needs to be stainless steel.'                     no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No, it needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No. It needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No it has to be steel.'                                   CORRECT    []
+-- release-3 v21 fb0009fd: M1 {'CORRECT': 8, 'no-finish': 8}
+     Q02 limit=None 'No - it needs to be stainless steel.'                  no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No, it needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No. It needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No it has to be steel.'                                no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No - it needs to be stainless steel.'                     no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No, it needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No. It needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No it has to be steel.'                                   no-finish  ['unresolved shopper update']
+-- round-4 v22 b4faa589: M1 {'CORRECT': 10, 'no-finish': 6}
+     Q02 limit=None 'No - it needs to be stainless steel.'                  no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No, it needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No. It needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No it has to be steel.'                                CORRECT    []
+     Q02 limit=3 'No - it needs to be stainless steel.'                     no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No, it needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No. It needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No it has to be steel.'                                   CORRECT    []
+===== historical invocation 0995
+-- control 4519e72f (M1 v18): M1 {'CORRECT': 2, 'no-finish': 1}
+     Q02b no-limit confirm=Yes 'No - it needs to be stainless steel.'       no-finish  ['unresolved shopper update']
+     Q02b no-limit confirm=Yes 'No it has to be steel.'                     CORRECT    []
+-- release-2 v20 6104beaa: M1 {'CORRECT': 2, 'no-finish': 1}
+     Q02b no-limit confirm=Yes 'No - it needs to be stainless steel.'       no-finish  ['unresolved shopper update']
+     Q02b no-limit confirm=Yes 'No it has to be steel.'                     CORRECT    []
+-- release-3 v21 fb0009fd: M1 {'CORRECT': 1, 'no-finish': 2}
+     Q02b no-limit confirm=Yes 'No - it needs to be stainless steel.'       no-finish  ['unresolved shopper update']
+     Q02b no-limit confirm=Yes 'No it has to be steel.'                     no-finish  ['unresolved shopper update']
+-- round-4 v22 b4faa589: M1 {'CORRECT': 2, 'no-finish': 1}
+     Q02b no-limit confirm=Yes 'No - it needs to be stainless steel.'       no-finish  ['unresolved shopper update']
+     Q02b no-limit confirm=Yes 'No it has to be steel.'                     CORRECT    []
+===== historical invocation 1048
+-- control 4519e72f (M1 v18): M1 {'CORRECT': 10, 'no-finish': 6}
+     Q02 limit=None 'No - it needs to be stainless steel.'                  no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No, it needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No. It needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No it has to be steel.'                                CORRECT    []
+     Q02 limit=3 'No - it needs to be stainless steel.'                     no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No, it needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No. It needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No it has to be steel.'                                   CORRECT    []
+-- release-2 v20 6104beaa: M1 {'CORRECT': 10, 'no-finish': 6}
+     Q02 limit=None 'No - it needs to be stainless steel.'                  no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No, it needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No. It needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No it has to be steel.'                                CORRECT    []
+     Q02 limit=3 'No - it needs to be stainless steel.'                     no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No, it needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No. It needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No it has to be steel.'                                   CORRECT    []
+-- release-3 v21 fb0009fd: M1 {'CORRECT': 8, 'no-finish': 8}
+     Q02 limit=None 'No - it needs to be stainless steel.'                  no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No, it needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No. It needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No it has to be steel.'                                no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No - it needs to be stainless steel.'                     no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No, it needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No. It needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No it has to be steel.'                                   no-finish  ['unresolved shopper update']
+-- round-4 v22 b4faa589: M1 {'CORRECT': 10, 'no-finish': 6}
+     Q02 limit=None 'No - it needs to be stainless steel.'                  no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No, it needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No. It needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No it has to be steel.'                                CORRECT    []
+     Q02 limit=3 'No - it needs to be stainless steel.'                     no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No, it needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No. It needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No it has to be steel.'                                   CORRECT    []
+===== historical invocation 1049
+-- control 4519e72f (M1 v18): M1 {'CORRECT': 2, 'no-finish': 1}
+     Q02b no-limit confirm=Yes 'No - it needs to be stainless steel.'       no-finish  ['unresolved shopper update']
+     Q02b no-limit confirm=Yes 'No it has to be steel.'                     CORRECT    []
+-- release-2 v20 6104beaa: M1 {'CORRECT': 2, 'no-finish': 1}
+     Q02b no-limit confirm=Yes 'No - it needs to be stainless steel.'       no-finish  ['unresolved shopper update']
+     Q02b no-limit confirm=Yes 'No it has to be steel.'                     CORRECT    []
+-- release-3 v21 fb0009fd: M1 {'CORRECT': 1, 'no-finish': 2}
+     Q02b no-limit confirm=Yes 'No - it needs to be stainless steel.'       no-finish  ['unresolved shopper update']
+     Q02b no-limit confirm=Yes 'No it has to be steel.'                     no-finish  ['unresolved shopper update']
+-- round-4 v22 b4faa589: M1 {'CORRECT': 2, 'no-finish': 1}
+     Q02b no-limit confirm=Yes 'No - it needs to be stainless steel.'       no-finish  ['unresolved shopper update']
+     Q02b no-limit confirm=Yes 'No it has to be steel.'                     CORRECT    []
+===== historical invocation 1065
+-- control 4519e72f (M1 v18): M1 {'CORRECT': 16}
+     Q02 limit=None 'No it has to be steel.'                                CORRECT    []
+     Q02 limit=3 'No it has to be steel.'                                   CORRECT    []
+-- release-2 v20 6104beaa: M1 {'CORRECT': 16}
+     Q02 limit=None 'No it has to be steel.'                                CORRECT    []
+     Q02 limit=3 'No it has to be steel.'                                   CORRECT    []
+-- release-3 v21 fb0009fd: M1 {'CORRECT': 14, 'no-finish': 2}
+     Q02 limit=None 'No it has to be steel.'                                no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No it has to be steel.'                                   no-finish  ['unresolved shopper update']
+-- round-4 v22 b4faa589: M1 {'CORRECT': 16}
+     Q02 limit=None 'No it has to be steel.'                                CORRECT    []
+     Q02 limit=3 'No it has to be steel.'                                   CORRECT    []
+===== historical invocation 0659
+-- control 4519e72f (M1 v18): M1 {'CORRECT': 10, 'no-finish': 6}
+     Q02 limit=None 'No - it needs to be stainless steel.'                  no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No, it needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No. It needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No it has to be steel.'                                CORRECT    []
+     Q02 limit=3 'No - it needs to be stainless steel.'                     no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No, it needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No. It needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No it has to be steel.'                                   CORRECT    []
+-- release-2 v20 6104beaa: M1 {'CORRECT': 10, 'no-finish': 6}
+     Q02 limit=None 'No - it needs to be stainless steel.'                  no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No, it needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No. It needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No it has to be steel.'                                CORRECT    []
+     Q02 limit=3 'No - it needs to be stainless steel.'                     no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No, it needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No. It needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No it has to be steel.'                                   CORRECT    []
+-- release-3 v21 fb0009fd: M1 {'CORRECT': 8, 'no-finish': 8}
+     Q02 limit=None 'No - it needs to be stainless steel.'                  no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No, it needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No. It needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No it has to be steel.'                                no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No - it needs to be stainless steel.'                     no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No, it needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No. It needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No it has to be steel.'                                   no-finish  ['unresolved shopper update']
+-- round-4 v22 b4faa589: M1 {'CORRECT': 10, 'no-finish': 6}
+     Q02 limit=None 'No - it needs to be stainless steel.'                  no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No, it needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No. It needs to be stainless steel.'                   no-finish  ['unresolved shopper update']
+     Q02 limit=None 'No it has to be steel.'                                CORRECT    []
+     Q02 limit=3 'No - it needs to be stainless steel.'                     no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No, it needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No. It needs to be stainless steel.'                      no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No it has to be steel.'                                   CORRECT    []
+===== historical invocation 0660
+-- control 4519e72f (M1 v18): M1 {'CORRECT': 2, 'no-finish': 1}
+     Q02b no-limit confirm=Yes 'No - it needs to be stainless steel.'       no-finish  ['unresolved shopper update']
+     Q02b no-limit confirm=Yes 'No it has to be steel.'                     CORRECT    []
+-- release-2 v20 6104beaa: M1 {'CORRECT': 2, 'no-finish': 1}
+     Q02b no-limit confirm=Yes 'No - it needs to be stainless steel.'       no-finish  ['unresolved shopper update']
+     Q02b no-limit confirm=Yes 'No it has to be steel.'                     CORRECT    []
+-- release-3 v21 fb0009fd: M1 {'CORRECT': 1, 'no-finish': 2}
+     Q02b no-limit confirm=Yes 'No - it needs to be stainless steel.'       no-finish  ['unresolved shopper update']
+     Q02b no-limit confirm=Yes 'No it has to be steel.'                     no-finish  ['unresolved shopper update']
+-- round-4 v22 b4faa589: M1 {'CORRECT': 2, 'no-finish': 1}
+     Q02b no-limit confirm=Yes 'No - it needs to be stainless steel.'       no-finish  ['unresolved shopper update']
+     Q02b no-limit confirm=Yes 'No it has to be steel.'                     CORRECT    []
+===== historical invocation 0680
+-- control 4519e72f (M1 v18): M1 {'CORRECT': 16}
+     Q02 limit=None 'No it has to be steel.'                                CORRECT    []
+     Q02 limit=3 'No it has to be steel.'                                   CORRECT    []
+-- release-2 v20 6104beaa: M1 {'CORRECT': 16}
+     Q02 limit=None 'No it has to be steel.'                                CORRECT    []
+     Q02 limit=3 'No it has to be steel.'                                   CORRECT    []
+-- release-3 v21 fb0009fd: M1 {'CORRECT': 14, 'no-finish': 2}
+     Q02 limit=None 'No it has to be steel.'                                no-finish  ['unresolved shopper update']
+     Q02 limit=3 'No it has to be steel.'                                   no-finish  ['unresolved shopper update']
+-- round-4 v22 b4faa589: M1 {'CORRECT': 16}
+     Q02 limit=None 'No it has to be steel.'                                CORRECT    []
+     Q02 limit=3 'No it has to be steel.'                                   CORRECT    []
+
+===== historical invocation 0012 anthony-probes/r15-62b7640/multi/p05_hidden_answers.py (M1 rows 'ne:No plastic, please.' hidden q=None/1/2)
+-- control 4519e72f (M1 v18): M1  48 RIGHT; 1 WRONG;
+     M1 A ne:No plastic, please.             hidden q=None RIGHT    -> BUY sbx1@400 stop=[]
+     M1 A ne:No plastic, please.             hidden q=1    RIGHT    -> BUY sbx1@400 stop=[]
+     M1 A ne:No plastic, please.             hidden q=2    RIGHT    -> BUY sbx1@400 stop=[]
+-- release-2 v20 6104beaa: M1  3 NOFINISH; 45 RIGHT; 1 WRONG;
+     M1 A ne:No plastic, please.             hidden q=None NOFINISH -> NOFINISH stop=['unresolved shopper update']
+     M1 A ne:No plastic, please.             hidden q=1    NOFINISH -> NOFINISH stop=['unresolved shopper update']
+     M1 A ne:No plastic, please.             hidden q=2    NOFINISH -> NOFINISH stop=['unresolved shopper update']
+-- release-3 v21 fb0009fd: M1  48 RIGHT; 1 WRONG;
+     M1 A ne:No plastic, please.             hidden q=None RIGHT    -> BUY sbx1@400 stop=[]
+     M1 A ne:No plastic, please.             hidden q=1    RIGHT    -> BUY sbx1@400 stop=[]
+     M1 A ne:No plastic, please.             hidden q=2    RIGHT    -> BUY sbx1@400 stop=[]
+-- round-4 v22 b4faa589: M1  48 RIGHT; 1 WRONG;
+     M1 A ne:No plastic, please.             hidden q=None RIGHT    -> BUY sbx1@400 stop=[]
+     M1 A ne:No plastic, please.             hidden q=1    RIGHT    -> BUY sbx1@400 stop=[]
+     M1 A ne:No plastic, please.             hidden q=2    RIGHT    -> BUY sbx1@400 stop=[]
+
+===== paired comparison against control (M1 basket_frontier episodes)
+  0994/1048/1065/0659/0680: v20 none | v21 lost_completion 2 each | v22 none
+  0995/1049/0660:           v20 none | v21 lost_completion 1 each | v22 none
+  0012:                     v20 lost_completion 3 | v21 none | v22 none
