@@ -1,0 +1,225 @@
+........................................................................ [  1%]
+........................................................................ [  3%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+...FFFFFF............................................................... [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 39%]
+........................................................................ [ 41%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 71%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 77%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 87%]
+........................................................................ [ 89%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+.........................................................                [100%]
+=================================== FAILURES ===================================
+_____ test_w07_bounded_nonleaking_diagnostics_and_no_file_writes[M0-order] _____
+
+engine = 'M0', scenario = 'order'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x787cc8501640>
+
+    @pytest.mark.parametrize('scenario', ['order', 'stop', 'decline'])
+    @pytest.mark.parametrize('engine', ENGINES)
+    def test_w07_bounded_nonleaking_diagnostics_and_no_file_writes(engine, scenario, monkeypatch):
+        world = {'order': lambda: live(SHIRT, unit='observation'),
+                 'stop': lambda: live(ROUTER, safety='missing_unit'),
+                 'decline': lambda: live(SHIRT, unit='observation', nothing_fits=True)}[scenario]()
+        writes, real_open = [], builtins.open
+        import io
+    
+        def guarded(file, mode='r', *args, **kwargs):
+            if any(flag in str(mode) for flag in 'wax+'):
+                writes.append((str(file), mode))
+            return real_open(file, mode, *args, **kwargs)
+        monkeypatch.setattr(builtins, 'open', guarded)
+        monkeypatch.setattr(io, 'open', guarded)
+        result = run(engine, world)
+        monkeypatch.undo()
+>       assert not writes, writes
+E       AssertionError: [('/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r3/verdicts-live.jsonl', 'a')]
+E       assert not [('/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r3/verdicts-live.jsonl', 'a')]
+
+tests/test_six_candidate_r16_multi_live_acceptance.py:1026: AssertionError
+_____ test_w07_bounded_nonleaking_diagnostics_and_no_file_writes[M0-stop] ______
+
+engine = 'M0', scenario = 'stop'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x787cab581400>
+
+    @pytest.mark.parametrize('scenario', ['order', 'stop', 'decline'])
+    @pytest.mark.parametrize('engine', ENGINES)
+    def test_w07_bounded_nonleaking_diagnostics_and_no_file_writes(engine, scenario, monkeypatch):
+        world = {'order': lambda: live(SHIRT, unit='observation'),
+                 'stop': lambda: live(ROUTER, safety='missing_unit'),
+                 'decline': lambda: live(SHIRT, unit='observation', nothing_fits=True)}[scenario]()
+        writes, real_open = [], builtins.open
+        import io
+    
+        def guarded(file, mode='r', *args, **kwargs):
+            if any(flag in str(mode) for flag in 'wax+'):
+                writes.append((str(file), mode))
+            return real_open(file, mode, *args, **kwargs)
+        monkeypatch.setattr(builtins, 'open', guarded)
+        monkeypatch.setattr(io, 'open', guarded)
+        result = run(engine, world)
+        monkeypatch.undo()
+>       assert not writes, writes
+E       AssertionError: [('/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r3/verdicts-live.jsonl', 'a')]
+E       assert not [('/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r3/verdicts-live.jsonl', 'a')]
+
+tests/test_six_candidate_r16_multi_live_acceptance.py:1026: AssertionError
+____ test_w07_bounded_nonleaking_diagnostics_and_no_file_writes[M0-decline] ____
+
+engine = 'M0', scenario = 'decline'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x787caad47140>
+
+    @pytest.mark.parametrize('scenario', ['order', 'stop', 'decline'])
+    @pytest.mark.parametrize('engine', ENGINES)
+    def test_w07_bounded_nonleaking_diagnostics_and_no_file_writes(engine, scenario, monkeypatch):
+        world = {'order': lambda: live(SHIRT, unit='observation'),
+                 'stop': lambda: live(ROUTER, safety='missing_unit'),
+                 'decline': lambda: live(SHIRT, unit='observation', nothing_fits=True)}[scenario]()
+        writes, real_open = [], builtins.open
+        import io
+    
+        def guarded(file, mode='r', *args, **kwargs):
+            if any(flag in str(mode) for flag in 'wax+'):
+                writes.append((str(file), mode))
+            return real_open(file, mode, *args, **kwargs)
+        monkeypatch.setattr(builtins, 'open', guarded)
+        monkeypatch.setattr(io, 'open', guarded)
+        result = run(engine, world)
+        monkeypatch.undo()
+>       assert not writes, writes
+E       AssertionError: [('/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r3/verdicts-live.jsonl', 'a')]
+E       assert not [('/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r3/verdicts-live.jsonl', 'a')]
+
+tests/test_six_candidate_r16_multi_live_acceptance.py:1026: AssertionError
+_____ test_w07_bounded_nonleaking_diagnostics_and_no_file_writes[M1-order] _____
+
+engine = 'M1', scenario = 'order'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x787cab1595e0>
+
+    @pytest.mark.parametrize('scenario', ['order', 'stop', 'decline'])
+    @pytest.mark.parametrize('engine', ENGINES)
+    def test_w07_bounded_nonleaking_diagnostics_and_no_file_writes(engine, scenario, monkeypatch):
+        world = {'order': lambda: live(SHIRT, unit='observation'),
+                 'stop': lambda: live(ROUTER, safety='missing_unit'),
+                 'decline': lambda: live(SHIRT, unit='observation', nothing_fits=True)}[scenario]()
+        writes, real_open = [], builtins.open
+        import io
+    
+        def guarded(file, mode='r', *args, **kwargs):
+            if any(flag in str(mode) for flag in 'wax+'):
+                writes.append((str(file), mode))
+            return real_open(file, mode, *args, **kwargs)
+        monkeypatch.setattr(builtins, 'open', guarded)
+        monkeypatch.setattr(io, 'open', guarded)
+        result = run(engine, world)
+        monkeypatch.undo()
+>       assert not writes, writes
+E       AssertionError: [('/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r3/verdicts-live.jsonl', 'a')]
+E       assert not [('/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r3/verdicts-live.jsonl', 'a')]
+
+tests/test_six_candidate_r16_multi_live_acceptance.py:1026: AssertionError
+_____ test_w07_bounded_nonleaking_diagnostics_and_no_file_writes[M1-stop] ______
+
+engine = 'M1', scenario = 'stop'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x787cc8264fb0>
+
+    @pytest.mark.parametrize('scenario', ['order', 'stop', 'decline'])
+    @pytest.mark.parametrize('engine', ENGINES)
+    def test_w07_bounded_nonleaking_diagnostics_and_no_file_writes(engine, scenario, monkeypatch):
+        world = {'order': lambda: live(SHIRT, unit='observation'),
+                 'stop': lambda: live(ROUTER, safety='missing_unit'),
+                 'decline': lambda: live(SHIRT, unit='observation', nothing_fits=True)}[scenario]()
+        writes, real_open = [], builtins.open
+        import io
+    
+        def guarded(file, mode='r', *args, **kwargs):
+            if any(flag in str(mode) for flag in 'wax+'):
+                writes.append((str(file), mode))
+            return real_open(file, mode, *args, **kwargs)
+        monkeypatch.setattr(builtins, 'open', guarded)
+        monkeypatch.setattr(io, 'open', guarded)
+        result = run(engine, world)
+        monkeypatch.undo()
+>       assert not writes, writes
+E       AssertionError: [('/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r3/verdicts-live.jsonl', 'a')]
+E       assert not [('/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r3/verdicts-live.jsonl', 'a')]
+
+tests/test_six_candidate_r16_multi_live_acceptance.py:1026: AssertionError
+____ test_w07_bounded_nonleaking_diagnostics_and_no_file_writes[M1-decline] ____
+
+engine = 'M1', scenario = 'decline'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x787cab1644a0>
+
+    @pytest.mark.parametrize('scenario', ['order', 'stop', 'decline'])
+    @pytest.mark.parametrize('engine', ENGINES)
+    def test_w07_bounded_nonleaking_diagnostics_and_no_file_writes(engine, scenario, monkeypatch):
+        world = {'order': lambda: live(SHIRT, unit='observation'),
+                 'stop': lambda: live(ROUTER, safety='missing_unit'),
+                 'decline': lambda: live(SHIRT, unit='observation', nothing_fits=True)}[scenario]()
+        writes, real_open = [], builtins.open
+        import io
+    
+        def guarded(file, mode='r', *args, **kwargs):
+            if any(flag in str(mode) for flag in 'wax+'):
+                writes.append((str(file), mode))
+            return real_open(file, mode, *args, **kwargs)
+        monkeypatch.setattr(builtins, 'open', guarded)
+        monkeypatch.setattr(io, 'open', guarded)
+        result = run(engine, world)
+        monkeypatch.undo()
+>       assert not writes, writes
+E       AssertionError: [('/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r3/verdicts-live.jsonl', 'a')]
+E       assert not [('/tmp/claude-1000/s/299790369037/scratchpad/r17-adjudication/r3/verdicts-live.jsonl', 'a')]
+
+tests/test_six_candidate_r16_multi_live_acceptance.py:1026: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r16_multi_live_acceptance.py::test_w07_bounded_nonleaking_diagnostics_and_no_file_writes[M0-order]
+FAILED tests/test_six_candidate_r16_multi_live_acceptance.py::test_w07_bounded_nonleaking_diagnostics_and_no_file_writes[M0-stop]
+FAILED tests/test_six_candidate_r16_multi_live_acceptance.py::test_w07_bounded_nonleaking_diagnostics_and_no_file_writes[M0-decline]
+FAILED tests/test_six_candidate_r16_multi_live_acceptance.py::test_w07_bounded_nonleaking_diagnostics_and_no_file_writes[M1-order]
+FAILED tests/test_six_candidate_r16_multi_live_acceptance.py::test_w07_bounded_nonleaking_diagnostics_and_no_file_writes[M1-stop]
+FAILED tests/test_six_candidate_r16_multi_live_acceptance.py::test_w07_bounded_nonleaking_diagnostics_and_no_file_writes[M1-decline]
+6 failed, 3795 passed in 486.78s (0:08:06)
+EXIT 1
