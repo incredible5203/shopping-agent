@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/tmp/oro-r16-single-81jise42/single/a05_live_signature.py", line 10, in <module>
+    from llib import *
+  File "/tmp/oro-r16-single-81jise42/single/llib.py", line 56, in <module>
+    AGENTS = {e: _load(e) for e in TARGETS}
+                 ^^^^^^^^
+  File "/tmp/oro-r16-single-81jise42/single/llib.py", line 46, in _load
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'read_bytes'

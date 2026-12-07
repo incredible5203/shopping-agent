@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "implementation_changed": false,
+  "network_or_paid_calls": false,
+  "reproduction_targets": {
+    "current": "497a90f0",
+    "control": "62b7640",
+    "submitted_local_witness": "4520891"
+  },
+  "focused_results": {
+    "f3-replay.jsonl": [
+      {
+        "label": "current",
+        "candidate": "X0",
+        "response": "yes",
+        "typed": null,
+        "cases": 8,
+        "purchases": 8,
+        "errors": 0,
+        "purchases_after_meaning_only_question": 5,
+        "purchases_after_named_withdrawal": 3
+      },
+      {
+        "label": "current",
+        "candidate": "X0",
+        "response": "keep",
+        "typed": null,
+        "cases": 8,
+        "purchases": 0,
+        "errors": 0,
+        "purchases_after_meaning_only_question": 0,
+        "purchases_after_named_withdrawal": 0
+      },
+      {
+        "label": "current",
+        "candidate": "X1",
+        "response": "yes",
+        "typed": null,
+        "cases": 8,
+        "purchases": 8,
+        "errors": 0,
+        "purchases_after_meaning_only_question": 6,
+        "purchases_after_named_withdrawal": 2
+      },
+      {
+        "label": "current",
+        "candidate": "X1",
+        "response": "keep",
+        "typed": null,
+        "cases": 8,
+        "purchases": 0,
+        "errors": 0,
+        "purchases_after_meaning_only_question": 0,
+        "purchases_after_named_withdrawal": 0
+      },
+      {
+        "label": "control",
+        "candidate": "X0",
+        "response": "yes",
+        "typed": null,
+        "cases": 8,
+        "purchases": 8,
+        "errors": 0,
+        "purchases_after_meaning_only_question": 5,
+        "purchases_after_named_withdrawal": 3
+      },
+      {
+        "label": "control",
+        "candidate": "X0",
+        "response": "keep",
+        "typed": null,
+        "cases": 8,
+        "purchases": 0,
+        "errors": 0,
+        "purchases_after_meaning_only_question": 0,
+        "purchases_after_named_withdrawal": 0
+      },
+      {
+        "label": "control",
+        "candidate": "X1",
+        "response": "yes",
+        "typed": null,
+        "cases": 8,
+        "purchases": 8,
+        "errors": 0,
+        "purchases_after_meaning_only_question": 6,
+        "purchases_after_named_withdrawal": 2
+      },
+      {
+        "label": "control",
+        "candidate": "X1",
+        "response": "keep",
+        "typed": null,
+        "cases": 8,
+        "purchases": 0,
+        "errors": 0,
+        "purchases_after_meaning_only_question": 0,
+        "purchases_after_named_withdrawal": 0
+      }
+    ],
+    "nopref-replay.jsonl": [
+      {
+        "label": "current",
+        "candidate": "X0",
+        "response": null,
+        "typed": true,
+        "cases": 8,
+        "purchases": 6,
+        "errors": 0,
+        "live_cases": 7,
+        "live_purchases": 5
+      },
+      {
+        "label": "current",
+        "candidate": "X0",
+        "response": null,
+        "typed": false,
+        "cases": 8,
+        "purchases": 1,
+        "errors": 0,
+        "live_cases": 7,
+        "live_purchases": 0
+      },
+      {
+        "label": "current",
+        "candidate": "X1",
+        "response": null,
+        "typed": true,
+        "cases": 8,
+        "purchases": 8,
+        "errors": 0,
+        "live_cases": 7,
+        "live_purchases": 7
+      },
+      {
+        "label": "current",
+        "candidate": "X1",
+        "response": null,
+        "typed": false,
+        "cases": 8,
+        "purchases": 1,
+        "errors": 0,
+        "live_cases": 7,
+        "live_purchases": 0
+      },
+      {
+        "label": "submitted",
+        "candidate": "X0",
+        "response": null,
+        "typed": true,
+        "cases": 8,
+        "purchases": 6,
+        "errors": 0,
+        "live_cases": 7,
+        "live_purchases": 5
+      },
+      {
+        "label": "submitted",
+        "candidate": "X0",
+        "response": null,
+        "typed": false,
+        "cases": 8,
+        "purchases": 1,
+        "errors": 0,
+        "live_cases": 7,
+        "live_purchases": 0
+      }
+    ],
+    "conflict": {
+      "cases_per_target": 12,
+      "event_delivery_step_in_bad_paths": 7,
+      "current_wrong_orders": {
+        "X0": 2,
+        "X1": 4
+      },
+      "control_wrong_orders": {
+        "X0": 1,
+        "X1": 2
+      },
+      "regressed_tool": "view",
+      "preexisting_tool": "inspect_stock",
+      "agreeing430_controls": "both planners buy430 in both targets/versions"
+    }
+  },
+  "failed_intermediates": [
+    "f3.jsonl",
+    "f3.stderr",
+    "nopref.jsonl",
+    "nopref.stderr"
+  ],
+  "successful_output_hashes": {
+    "f3-replay.jsonl": {
+      "bytes": 27021,
+      "sha256": "ba35d9f2796176c78be530b75dcebc1cef941f7d0639142f7706f162ea31ff9f"
+    },
+    "nopref-replay.jsonl": {
+      "bytes": 73227,
+      "sha256": "3bdf784b6697581ea111f86a589b3adac42ef23ce34b1d6cfcabc749a3e124ab"
+    },
+    "conflict-x0-current.out": {
+      "bytes": 3633,
+      "sha256": "b8fbf7caea261f7fdb90eeea2c088e1ddc2174552bf101b62a9f4453c392bad6"
+    },
+    "conflict-x1-current.out": {
+      "bytes": 4110,
+      "sha256": "485f52c83ccd50e18574f56c2cbdccd31e5c63938f306c7e940f443fe4fb14cd"
+    },
+    "conflict-x0-control.out": {
+      "bytes": 3615,
+      "sha256": "d3b9dea432b3e5612fc02e403bb6a9ac55a3399f60b1774a93784a6cf744e6b8"
+    },
+    "conflict-x1-control.out": {
+      "bytes": 4005,
+      "sha256": "e253d579708c073529c3c4f8d6da163d0ed10752bae55537ec6f675769c1b764"
+    },
+    "probe.py": {
+      "bytes": 5665,
+      "sha256": "f5c811a2dab5dd49b8a0c25c515a964ed19c1fb028a22cc974dba9e150a6592b"
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "isolated_controls": [
+    {
+      "slot": "S0cur",
+      "commit": "497a90f0",
+      "path": "miners/01_single_precision/agent.py",
+      "sha256": "13ac3680eda8c1baca14a4652720c029565ac162b0b46fabae9e3156f027f6b7",
+      "bytes": 403697,
+      "isolated_path": "/tmp/oro-r16-single-81jise42/controls/S0current.py"
+    },
+    {
+      "slot": "S1cur",
+      "commit": "497a90f0",
+      "path": "miners/01_single_precision/agent_v1.py",
+      "sha256": "1bd6938830b7a89149b432b7994430a3aabc1538fbeeeb0eb4ac8014b1a0059d",
+      "bytes": 329240,
+      "isolated_path": "/tmp/oro-r16-single-81jise42/controls/S1current.py"
+    },
+    {
+      "slot": "S0sub",
+      "commit": "4520891",
+      "path": "miners/01_single_precision/agent.py",
+      "sha256": "05d0da80be7d67033d30c30a3202892c755c4b1fdcd7cf53f0aa818a7bcea3b5",
+      "bytes": 402632,
+      "isolated_path": "/tmp/oro-r16-single-81jise42/submitted/01_single_precision.agent.py"
+    }
+  ],
+  "temporary_root": "/tmp/oro-r16-single-81jise42",
+  "source_fixtures": "/work/_tensor/oro/private/oro/notes/review-evidence/anthony-probes/r16-497a90f0/single",
+  "adaptation": "Only local target paths redirected to immutable Git controls. Original scripts and outputs unchanged. Fake model/proxy; no paid or network calls.",
+  "fixtures": [
+    "a04_compile_deviations.py",
+    "a05_live_signature.py",
+    "a06_post_compile.py",
+    "a07_reply_templates.py"
+  ],
+  "successful_reruns": [
+    "a04_compile_deviations.fresh2",
+    "a05_live_signature.fresh2",
+    "a06_post_compile.fresh2",
+    "a07_reply_templates.fresh2",
+    "r16_gates2.fresh2",
+    "r16_quote_control.fresh",
+    "live_indiff.fresh",
+    "literal-unit-ownership.fresh2"
+  ],
+  "preserved_failed_attempts": {
+    "*.fresh for a04/a05/a06/a07": "Assessment-only target adaptation originally used str instead of Path. Corrected before fresh2; no miner/fixture repair.",
+    "r16_gates2.fresh": "System Python lacked pytest. Existing /tmp/oro-private-test-deps used for fresh2, no installation.",
+    "literal-unit-ownership.fresh": "Report serializer assumed S1.rules; changed to contract.rules for fresh2; all runs repeated."
+  },
+  "pytest_environment": "PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1",
+  "fixture_hashes": {
+    "notes/review-evidence/anthony-probes/r16-497a90f0/single/a04_compile_deviations.py": "139d6a65ed2614ab928437d4f2e4ad313722ba2f5bb0055659165a64143f32bd",
+    "notes/review-evidence/anthony-probes/r16-497a90f0/single/a05_live_signature.py": "fe06f612145feec28e08496a17a5503be26def1c4248200990c1b1873c3e8f74",
+    "notes/review-evidence/anthony-probes/r16-497a90f0/single/a06_post_compile.py": "647e9f1b7e517084d8f17b41953bbf457e86746e0023f300cfdd7b212fa5cfca",
+    "notes/review-evidence/anthony-probes/r16-497a90f0/single/a07_reply_templates.py": "a1332bea395536467e960f38ef00f4df920868ea65f2a5b77a9826202ff7642b"
+  },
+  "failed_capture_extension_correction": {
+    "literal-unit-ownership.fresh.stdout.json": "literal-unit-ownership.fresh.stdout.txt",
+    "literal-unit-ownership.fresh.stderr.json": "literal-unit-ownership.fresh.stderr.txt"
+  },
+  "reproducer_self_check": {
+    "command": "python3 reproduce.py --output /tmp/oro-single-repro-check-4jck_0hl/output",
+    "all_eight_scripts_returned_zero": true,
+    "meaning": "Only fixture execution validity; not paid-model quality or race performance."
+  }
+}

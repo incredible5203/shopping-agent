@@ -1,0 +1,74 @@
+D0 honest control
+   S0sub  30/30 ok
+   S0cur  30/30 ok
+   S1cur  30/30 ok
+D1 nothing-found clause targets ['decline']
+   S0sub  30/30 REJECT diag=SILENT(generic repair text)
+   S0cur  30/30 REJECT diag=SILENT(generic repair text)
+   S1cur  30/30 REJECT ValueError: invalid_clause diag=invalid_clause
+D2 nothing-found clause kind=procedure targets=[]
+   S0sub  30/30 REJECT diag=unbound_clause
+   S0cur  30/30 REJECT diag=unbound_clause
+   S1cur  30/30 REJECT ValueError: invalid_clause diag=invalid_clause
+D3 nothing-found clause kind=context
+   S0sub  30/30 ok
+   S0cur  30/30 ok
+   S1cur  30/30 ok
+D4 nothing-found clause omitted
+   S0sub  30/30 REJECT diag=uncovered_request_text
+   S0cur  30/30 REJECT diag=uncovered_request_text
+   S1cur  30/30 REJECT ValueError: uncovered_request diag=uncovered_request
+D5 all context clauses omitted
+   S0sub  28/30 REJECT diag=uncovered_request_text; 2/30 ok
+   S0cur  28/30 REJECT diag=uncovered_request_text; 2/30 ok
+   S1cur  28/30 REJECT ValueError: uncovered_request diag=uncovered_request; 2/30 ok
+D6 one context quote with a 1-char slip
+   S0sub  28/30 REJECT diag=SILENT(generic repair text); 2/30 ok
+   S0cur  28/30 REJECT diag=SILENT(generic repair text); 2/30 ok
+   S1cur  28/30 REJECT ValueError: invalid_clause diag=invalid_clause; 2/30 ok
+D7 stock clause targets ['in_stock']
+   S0sub  30/30 REJECT diag=SILENT(generic repair text)
+   S0cur  30/30 REJECT diag=SILENT(generic repair text)
+   S1cur  30/30 REJECT ValueError: invalid_clause diag=invalid_clause
+D8 steps clause targets ['max_steps']
+   S0sub  30/30 REJECT diag=SILENT(generic repair text)
+   S0cur  30/30 REJECT diag=SILENT(generic repair text)
+   S1cur  30/30 REJECT ValueError: invalid_clause diag=invalid_clause
+D9 messages clause targets ['messages']
+   S0sub  30/30 REJECT diag=SILENT(generic repair text)
+   S0cur  30/30 REJECT diag=SILENT(generic repair text)
+   S1cur  30/30 REJECT ValueError: invalid_clause diag=invalid_clause
+D10 rules.questions_limit=null
+   S0sub  30/30 REJECT diag=unowned_financial_unit
+   S0cur  30/30 REJECT diag=unowned_financial_unit
+   S1cur  30/30 REJECT ValueError: unrepresented_money_unit diag=none (repair gets only the exception string)
+D11 money_unit='USD', budget=4.5
+   S0sub  30/30 ok
+   S0cur  30/30 ok
+   S1cur  30/30 ok
+D12 money_unit='cents'
+   S0sub  30/30 ok
+   S0cur  30/30 ok
+   S1cur  30/30 ok
+D13 cautious partial-money protocol (money_debts)
+   S0sub  30/30 REJECT diag=SILENT(generic repair text)
+   S0cur  30/30 REJECT diag=SILENT(generic repair text)
+   S1cur  30/30 REJECT ValueError: unrepresented_money_relation diag=none (repair gets only the exception string)
+D14 finish tool role='finish' (not in enum)
+   S0sub  30/30 REJECT diag=SILENT(generic repair text)
+   S0cur  30/30 REJECT diag=SILENT(generic repair text)
+   S1cur  30/30 REJECT ValueError: invalid_tool diag=none (repair gets only the exception string)
+D15 finish tool mode unbound
+   S0sub  30/30 REJECT diag=invalid_tool_paths
+   S0cur  30/30 REJECT diag=invalid_tool_paths
+   S1cur  30/30 REJECT ValueError: invalid_tool_paths:wrap_session diag=invalid_tool_paths:wrap_session
+D16 'Just say so' as a before_decline message duty
+   S0sub  30/30 ok
+   S0cur  30/30 ok
+   S1cur  30/30 ok
+D17 clauses omitted entirely (legacy flat)
+   S0sub  30/30 ok
+   S0cur  30/30 ok
+   S1cur  30/30 ok
+
+D0 native budget recognition (budget==literal, budget_strict): {'S0sub': {(True, False): 30}, 'S0cur': {(True, False): 30}}

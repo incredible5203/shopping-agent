@@ -1,0 +1,38 @@
+[
+  {
+    "engine": "M0",
+    "actual_budget_source": "I can spend 2200 US cents, not a cent over",
+    "false_compiled_unit": "USD",
+    "outcome": "NOFINISH",
+    "calls": [],
+    "repairs": [
+      [
+        "ValueError",
+        "unresolved source monetary relation cannot authorize equality",
+        false
+      ]
+    ],
+    "stops": [
+      "contract_or_evidence_unresolved"
+    ],
+    "error": null
+  },
+  {
+    "engine": "M1",
+    "actual_budget_source": "I can spend 2200 US cents, not a cent over",
+    "false_compiled_unit": "USD",
+    "outcome": "NOFINISH",
+    "calls": [],
+    "repairs": [
+      [
+        null,
+        "unknown source budget relation has no equality permission",
+        false
+      ]
+    ],
+    "stops": [
+      "bounded inference unresolved: unknown source budget relation has no equality permission"
+    ],
+    "error": null
+  }
+]

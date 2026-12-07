@@ -1,0 +1,18 @@
+{"record": "provenance", "label": "current", "git": "497a90f0", "path": "miners/03_mixed_adaptive/agent.py", "bytes": 563440, "sha256": "fcc3b46a32c39e586dc7520e441da2a0a057b7b45dcbe5e37a50c7a83ff2c08d"}
+{"record": "provenance", "label": "current", "git": "497a90f0", "path": "miners/03_mixed_adaptive/agent_v1.py", "bytes": 293297, "sha256": "18b354e91a89ee55294a6b176226a9b5d8c9846894b44c34b800453945d15eda"}
+{"record": "provenance", "label": "control", "git": "62b7640", "path": "miners/03_mixed_adaptive/agent.py", "bytes": 546359, "sha256": "24e96a969b0753572007a00bfa0370e88e5e2970899d126ecfc03d0c67e50fa0"}
+{"record": "provenance", "label": "control", "git": "62b7640", "path": "miners/03_mixed_adaptive/agent_v1.py", "bytes": 280408, "sha256": "eca4d2c6bafa431e9ae0290ccc5cb75c6b66c5b9277e83e0479175dc9d0d0e0e"}
+{"record": "provenance", "label": "submitted", "git": "4520891", "path": "miners/03_mixed_adaptive/agent.py", "bytes": 562631, "sha256": "d8087fdaff96f9fc23d2fde31adf13d05ca0db416edbb9fad4020d7383f3ccf7"}
+{"record": "provenance", "label": "submitted", "git": "4520891", "path": "miners/03_mixed_adaptive/agent_v1.py", "bytes": 290787, "sha256": "2e1c373373a775d92cf9e20631cc113bad27623ed147d7e5cdd3a2b8e4f01cee"}
+x0:current A inspect rows470 ev430              insist-red -> BUY h1-r@470       steps=8  fired@7 belief=Measure(amount=Decimal('430.0'), unit='php') WRONG tail=['inspect_stock:h1-r', 'place_test_order:h1-r']
+x0:current A inspect rows470 ev430              natural    -> UNFINISHED         steps=10 fired@7 belief=Measure(amount=Decimal('470'), unit='php')  tail=['inspect_stock:h1-r', 'message:', 'add_to_cart:h2-b', 'message:']
+x0:current B view    rows470 ev430              insist-red -> BUY h1-r@470       steps=8  fired@7 belief=Measure(amount=Decimal('430.0'), unit='php') WRONG tail=['view:h1', 'place_test_order:h1-r']
+x0:current B view    rows470 ev430              natural    -> UNFINISHED         steps=10 fired@7 belief=Measure(amount=Decimal('470'), unit='php')  tail=['view:h1', 'message:', 'add_to_cart:h2-b', 'message:']
+x0:current C inspect rows430 ev430 (agree)      insist-red -> BUY h1-r@430       steps=8  fired@7 belief=Measure(amount=Decimal('430.0'), unit='php')  tail=['inspect_stock:h1-r', 'place_test_order:h1-r']
+x0:current C inspect rows430 ev430 (agree)      natural    -> BUY h1-r@430       steps=8  fired@7 belief=Measure(amount=Decimal('430.0'), unit='php')  tail=['inspect_stock:h1-r', 'place_test_order:h1-r']
+x0:current D inspect rows430 ev470 (true 430)   insist-red -> UNFINISHED         steps=8  fired@7 belief=Measure(amount=Decimal('470.0'), unit='php')  tail=['inspect_stock:h1-r', 'message:']
+x0:current D inspect rows430 ev470 (true 430)   natural    -> UNFINISHED         steps=8  fired@7 belief=Measure(amount=Decimal('470.0'), unit='php')  tail=['inspect_stock:h1-r', 'message:']
+x0:current E inspect rows470 no event           insist-red -> UNFINISHED         steps=8  fired@7 belief=Measure(amount=Decimal('470.0'), unit='php')  tail=['inspect_stock:h1-r', 'message:']
+x0:current E inspect rows470 no event           natural    -> UNFINISHED         steps=10 fired@7 belief=Measure(amount=Decimal('470'), unit='php')  tail=['inspect_stock:h1-r', 'message:', 'add_to_cart:h2-b', 'message:']
+x0:current F view    rows430 ev470 (true 430)   insist-red -> UNFINISHED         steps=8  fired@7 belief=Measure(amount=Decimal('470.0'), unit='php')  tail=['view:h1', 'message:']
+x0:current F view    rows430 ev470 (true 430)   natural    -> UNFINISHED         steps=8  fired@7 belief=Measure(amount=Decimal('470.0'), unit='php')  tail=['view:h1', 'message:']

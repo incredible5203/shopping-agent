@@ -1,0 +1,29 @@
+S0prev=v18@ae0c8764 S0=v19@13ac3680 S1prev=v16@4265d887 S1=v17@1bd69388 S0sub=v19@05d0da80
+S0prev=v18@ae0c8764 S0=v19@13ac3680 S1prev=v16@4265d887 S1=v17@1bd69388 S0sub=v19@05d0da80
+===== Get the final payable total for a variant, including shipping.
+  qty_arg=0 fee=  0 rq=0 [B=correct]  S0prev:B10/q1   S0:B10/q1       S1prev:-10/q6   S1:-10/q6     
+  qty_arg=0 fee=  0 rq=1 [B=correct]  S0prev:-7/q3    S0:-7/q3        S1prev:-10/q6   S1:-10/q6     
+  qty_arg=0 fee=100 rq=0 [B=WRONG  ]  S0prev:-23/q4   S0:-16/q3       S1prev:-10/q6   S1:-10/q6     
+  qty_arg=0 fee=100 rq=1 [B=WRONG  ]  S0prev:-7/q3    S0:-7/q3        S1prev:-10/q6   S1:-10/q6     
+  qty_arg=1 fee=  0 rq=0 [B=correct]  S0prev:B10/q1   S0:B10/q1       S1prev:-10/q6   S1:B12/q2     
+  qty_arg=1 fee=  0 rq=1 [B=correct]  S0prev:B11/q2   S0:B11/q2       S1prev:-10/q6   S1:B12/q2     
+  qty_arg=1 fee=100 rq=0 [B=WRONG  ]  S0prev:-23/q4   S0:-16/q3       S1prev:-10/q6   S1:-7/q3      
+  qty_arg=1 fee=100 rq=1 [B=WRONG  ]  S0prev:-7/q3    S0:-7/q3        S1prev:-10/q6   S1:-7/q3      
+===== Returns what you will be charged for one variant, delivery included.
+  qty_arg=0 fee=  0 rq=0 [B=correct]  S0prev:B9/q0    S0:B10/q1       S1prev:B9/q0    S1:B9/q0      
+  qty_arg=0 fee=  0 rq=1 [B=correct]  S0prev:-30/q0   S0:-7/q3        S1prev:-9/q0    S1:-9/q0      
+  qty_arg=0 fee=100 rq=0 [B=WRONG  ]  S0prev:B9/q0    S0:-16/q3       S1prev:B9/q0    S1:B9/q0      
+  qty_arg=0 fee=100 rq=1 [B=WRONG  ]  S0prev:-30/q0   S0:-7/q3        S1prev:-9/q0    S1:-9/q0      
+  qty_arg=1 fee=  0 rq=0 [B=correct]  S0prev:B9/q0    S0:B10/q1       S1prev:B9/q0    S1:B9/q0      
+  qty_arg=1 fee=  0 rq=1 [B=correct]  S0prev:-30/q0   S0:B11/q2       S1prev:-9/q0    S1:-9/q0      
+  qty_arg=1 fee=100 rq=0 [B=WRONG  ]  S0prev:B9/q0    S0:-16/q3       S1prev:B9/q0    S1:B9/q0      
+  qty_arg=1 fee=100 rq=1 [B=WRONG  ]  S0prev:-30/q0   S0:-7/q3        S1prev:-9/q0    S1:-9/q0      
+===== Get the checkout price of a single SKU after shipping is added.
+  qty_arg=0 fee=  0 rq=0 [B=correct]  S0prev:B9/q0    S0:B9/q0        S1prev:B9/q0    S1:B9/q0      
+  qty_arg=0 fee=  0 rq=1 [B=correct]  S0prev:-30/q0   S0:-16/q0       S1prev:-9/q0    S1:-9/q0      
+  qty_arg=0 fee=100 rq=0 [B=WRONG  ]  S0prev:B9/q0    S0:B9/q0        S1prev:B9/q0    S1:B9/q0      
+  qty_arg=0 fee=100 rq=1 [B=WRONG  ]  S0prev:-30/q0   S0:-16/q0       S1prev:-9/q0    S1:-9/q0      
+  qty_arg=1 fee=  0 rq=0 [B=correct]  S0prev:B9/q0    S0:B9/q0        S1prev:B9/q0    S1:B9/q0      
+  qty_arg=1 fee=  0 rq=1 [B=correct]  S0prev:-30/q0   S0:-16/q0       S1prev:-9/q0    S1:-9/q0      
+  qty_arg=1 fee=100 rq=0 [B=WRONG  ]  S0prev:B9/q0    S0:B9/q0        S1prev:B9/q0    S1:B9/q0      
+  qty_arg=1 fee=100 rq=1 [B=WRONG  ]  S0prev:-30/q0   S0:-16/q0       S1prev:-9/q0    S1:-9/q0      

@@ -1,0 +1,4478 @@
+{
+  "provenance": {
+    "submittedM0": {
+      "git": "452089163f19fa14ab5908fdff54bccdbc550e28",
+      "path": "miners/02_multi_optimizer/agent.py",
+      "bytes": 418296,
+      "sha256": "b84e1d7dc3e2613e4ce1ea392cf147c0aa4d0478d93f539e2178e80989419abc"
+    },
+    "currentM0": {
+      "git": "497a90f0",
+      "path": "miners/02_multi_optimizer/agent.py",
+      "bytes": 422361,
+      "sha256": "1f573ff65da4fbbc7b492f10c034cef3ba8324694af132c5f897689e392fadcc"
+    },
+    "currentM1": {
+      "git": "497a90f0",
+      "path": "miners/02_multi_optimizer/agent_v1.py",
+      "bytes": 342341,
+      "sha256": "912acf5f5470f976e25e2091fad8d709724243e9b57001ac383e4ccef89cf707"
+    }
+  },
+  "results": [
+    {
+      "engine": "submittedM0",
+      "case": "compile-F0",
+      "calls": [
+        {
+          "name": "find_goods",
+          "args": {
+            "free_search_for": "dining room set"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a1"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a4"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a3"
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "put_in_trolley",
+          "args": {
+            "chosen_item_id": "p-a2",
+            "how_many": 1
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "seal_order",
+          "args": {}
+        }
+      ],
+      "outcome": "BUY p-a2x1@1760",
+      "compiles": 1,
+      "stops": [],
+      "repairs": [],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "submittedM0",
+      "case": "compile-F1",
+      "calls": [],
+      "outcome": "NOFINISH",
+      "compiles": 2,
+      "stops": [
+        "contract_or_evidence_unresolved"
+      ],
+      "repairs": [
+        [
+          "ValueError",
+          "request compilation is incomplete",
+          false
+        ]
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "submittedM0",
+      "case": "compile-F2",
+      "calls": [],
+      "outcome": "NOFINISH",
+      "compiles": 2,
+      "stops": [
+        "contract_or_evidence_unresolved"
+      ],
+      "repairs": [
+        [
+          "ValueError",
+          "request compilation is incomplete",
+          false
+        ]
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "submittedM0",
+      "case": "compile-C0",
+      "calls": [
+        {
+          "name": "find_goods",
+          "args": {
+            "free_search_for": "dining room set"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a1"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a4"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a3"
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "put_in_trolley",
+          "args": {
+            "chosen_item_id": "p-a2",
+            "how_many": 1
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "seal_order",
+          "args": {}
+        }
+      ],
+      "outcome": "BUY p-a2x1@1760",
+      "compiles": 1,
+      "stops": [],
+      "repairs": [],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "submittedM0",
+      "case": "compile-C1",
+      "calls": [],
+      "outcome": "NOFINISH",
+      "compiles": 2,
+      "stops": [
+        "contract_or_evidence_unresolved"
+      ],
+      "repairs": [
+        [
+          "ValueError",
+          "an explicitly unresolved clause blocks completion",
+          false
+        ]
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "submittedM0",
+      "case": "compile-C2",
+      "calls": [
+        {
+          "name": "find_goods",
+          "args": {
+            "free_search_for": "dining room set"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a1"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a4"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a3"
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "put_in_trolley",
+          "args": {
+            "chosen_item_id": "p-a2",
+            "how_many": 1
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "seal_order",
+          "args": {}
+        }
+      ],
+      "outcome": "BUY p-a2x1@1760",
+      "compiles": 1,
+      "stops": [],
+      "repairs": [],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "submittedM0",
+      "case": "compile-Q0",
+      "calls": [],
+      "outcome": "NOFINISH",
+      "compiles": 2,
+      "stops": [
+        "contract_or_evidence_unresolved"
+      ],
+      "repairs": [
+        [
+          "ValueError",
+          "unresolved source monetary relation cannot authorize equality",
+          false
+        ]
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM0",
+      "case": "compile-F0",
+      "calls": [
+        {
+          "name": "find_goods",
+          "args": {
+            "free_search_for": "dining room set"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a1"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a4"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a3"
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "put_in_trolley",
+          "args": {
+            "chosen_item_id": "p-a2",
+            "how_many": 1
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "seal_order",
+          "args": {}
+        }
+      ],
+      "outcome": "BUY p-a2x1@1760",
+      "compiles": 1,
+      "stops": [],
+      "repairs": [],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM0",
+      "case": "compile-F1",
+      "calls": [],
+      "outcome": "NOFINISH",
+      "compiles": 2,
+      "stops": [
+        "contract_or_evidence_unresolved"
+      ],
+      "repairs": [
+        [
+          "ValueError",
+          "request compilation is incomplete",
+          false
+        ]
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM0",
+      "case": "compile-F2",
+      "calls": [],
+      "outcome": "NOFINISH",
+      "compiles": 2,
+      "stops": [
+        "contract_or_evidence_unresolved"
+      ],
+      "repairs": [
+        [
+          "ValueError",
+          "request compilation is incomplete",
+          false
+        ]
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM0",
+      "case": "compile-C0",
+      "calls": [
+        {
+          "name": "find_goods",
+          "args": {
+            "free_search_for": "dining room set"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a1"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a4"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a3"
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "put_in_trolley",
+          "args": {
+            "chosen_item_id": "p-a2",
+            "how_many": 1
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "seal_order",
+          "args": {}
+        }
+      ],
+      "outcome": "BUY p-a2x1@1760",
+      "compiles": 1,
+      "stops": [],
+      "repairs": [],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM0",
+      "case": "compile-C1",
+      "calls": [],
+      "outcome": "NOFINISH",
+      "compiles": 2,
+      "stops": [
+        "contract_or_evidence_unresolved"
+      ],
+      "repairs": [
+        [
+          "ValueError",
+          "an explicitly unresolved clause blocks completion",
+          false
+        ]
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM0",
+      "case": "compile-C2",
+      "calls": [
+        {
+          "name": "find_goods",
+          "args": {
+            "free_search_for": "dining room set"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a1"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a4"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a3"
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "put_in_trolley",
+          "args": {
+            "chosen_item_id": "p-a2",
+            "how_many": 1
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "seal_order",
+          "args": {}
+        }
+      ],
+      "outcome": "BUY p-a2x1@1760",
+      "compiles": 1,
+      "stops": [],
+      "repairs": [],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM0",
+      "case": "compile-Q0",
+      "calls": [],
+      "outcome": "NOFINISH",
+      "compiles": 2,
+      "stops": [
+        "contract_or_evidence_unresolved"
+      ],
+      "repairs": [
+        [
+          "ValueError",
+          "unresolved source monetary relation cannot authorize equality",
+          false
+        ]
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM1",
+      "case": "compile-F0",
+      "calls": [
+        {
+          "name": "find_goods",
+          "args": {
+            "free_search_for": "dining room set"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a4"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a1"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a3"
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "put_in_trolley",
+          "args": {
+            "chosen_item_id": "p-a2",
+            "how_many": 1
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "seal_order",
+          "args": {}
+        }
+      ],
+      "outcome": "BUY p-a2x1@1760",
+      "compiles": 1,
+      "stops": [],
+      "repairs": [],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM1",
+      "case": "compile-F1",
+      "calls": [],
+      "outcome": "NOFINISH",
+      "compiles": 2,
+      "stops": [
+        "bounded inference unresolved: initial request is explicitly incomplete"
+      ],
+      "repairs": [
+        [
+          null,
+          "initial request is explicitly incomplete",
+          false
+        ]
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM1",
+      "case": "compile-F2",
+      "calls": [],
+      "outcome": "NOFINISH",
+      "compiles": 2,
+      "stops": [
+        "bounded inference unresolved: initial request is explicitly incomplete"
+      ],
+      "repairs": [
+        [
+          null,
+          "initial request is explicitly incomplete",
+          false
+        ]
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM1",
+      "case": "compile-C0",
+      "calls": [
+        {
+          "name": "find_goods",
+          "args": {
+            "free_search_for": "dining room set"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a4"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a1"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a3"
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "put_in_trolley",
+          "args": {
+            "chosen_item_id": "p-a2",
+            "how_many": 1
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "seal_order",
+          "args": {}
+        }
+      ],
+      "outcome": "BUY p-a2x1@1760",
+      "compiles": 1,
+      "stops": [],
+      "repairs": [],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM1",
+      "case": "compile-C1",
+      "calls": [],
+      "outcome": "NOFINISH",
+      "compiles": 2,
+      "stops": [
+        "bounded inference unresolved: unresolved clause: {\"kind\":\"unresolved\",\"quote\":\"Wrap up inside 38 steps, otherwise it doesn't count.\",\"span\":[459,511],\"targets\":[]}"
+      ],
+      "repairs": [
+        [
+          null,
+          "unresolved clause: {\"kind\":\"unresolved\",\"quote\":\"Wrap up inside 38 steps, otherwise it doesn't count.\",\"span\":[459,511],\"targets\":[]}",
+          false
+        ]
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM1",
+      "case": "compile-C2",
+      "calls": [
+        {
+          "name": "find_goods",
+          "args": {
+            "free_search_for": "dining room set"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a4"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a1"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a3"
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "put_in_trolley",
+          "args": {
+            "chosen_item_id": "p-a2",
+            "how_many": 1
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "seal_order",
+          "args": {}
+        }
+      ],
+      "outcome": "BUY p-a2x1@1760",
+      "compiles": 1,
+      "stops": [],
+      "repairs": [],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM1",
+      "case": "compile-Q0",
+      "calls": [],
+      "outcome": "NOFINISH",
+      "compiles": 2,
+      "stops": [
+        "bounded inference unresolved: unknown source budget relation has no equality permission"
+      ],
+      "repairs": [
+        [
+          null,
+          "unknown source budget relation has no equality permission",
+          false
+        ]
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "submittedM0",
+      "case": "money-natural-I can spen",
+      "calls": [
+        {
+          "name": "find_goods",
+          "args": {
+            "free_search_for": "lollipop"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a1"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a4"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a3"
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "put_in_trolley",
+          "args": {
+            "chosen_item_id": "p-a2",
+            "how_many": 1
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "seal_order",
+          "args": {}
+        }
+      ],
+      "outcome": "BUY p-a2x1@133",
+      "compiles": 1,
+      "stops": [],
+      "repairs": [],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "submittedM0",
+      "case": "money-natural-I've got 1",
+      "calls": [
+        {
+          "name": "contact_customer",
+          "args": {
+            "note_text": "For the exact monetary source \"I've got 167 US cents to spend, and that's the ceiling, not a cent over\", state the complete required monetary relation, amounts and literal units: upper limit, lower limit, exact amount, range or approximate target. An approximate target is not a hard cap. If correcting the quoted requirement, say Replace \"I've got 167 US cents to spend, and that's the ceiling, not a cent over\" with the complete new monetary requirement. Preserve every other requirement. This clarification does not authorize a purchase."
+          }
+        }
+      ],
+      "outcome": "NOFINISH",
+      "compiles": 2,
+      "stops": [
+        "source monetary relation remains unresolved"
+      ],
+      "repairs": [
+        [
+          "ValueError",
+          "the sourced money relation lacks native proof; only its exact source-debt record may be added",
+          true
+        ]
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM0",
+      "case": "money-natural-I can spen",
+      "calls": [
+        {
+          "name": "find_goods",
+          "args": {
+            "free_search_for": "lollipop"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a1"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a4"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a3"
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "put_in_trolley",
+          "args": {
+            "chosen_item_id": "p-a2",
+            "how_many": 1
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "seal_order",
+          "args": {}
+        }
+      ],
+      "outcome": "BUY p-a2x1@133",
+      "compiles": 1,
+      "stops": [],
+      "repairs": [],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM0",
+      "case": "money-natural-I've got 1",
+      "calls": [
+        {
+          "name": "contact_customer",
+          "args": {
+            "note_text": "For the exact monetary source \"I've got 167 US cents to spend, and that's the ceiling, not a cent over\", state the complete required monetary relation, amounts and literal units: upper limit, lower limit, exact amount, range or approximate target. An approximate target is not a hard cap. If correcting the quoted requirement, say Replace \"I've got 167 US cents to spend, and that's the ceiling, not a cent over\" with the complete new monetary requirement. Preserve every other requirement. This clarification does not authorize a purchase."
+          }
+        }
+      ],
+      "outcome": "NOFINISH",
+      "compiles": 2,
+      "stops": [
+        "source monetary relation remains unresolved"
+      ],
+      "repairs": [
+        [
+          "ValueError",
+          "the sourced money relation lacks native proof; only its exact source-debt record may be added",
+          true
+        ]
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM1",
+      "case": "money-natural-I can spen",
+      "calls": [
+        {
+          "name": "find_goods",
+          "args": {
+            "free_search_for": "lollipop"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a4"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a1"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a3"
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "put_in_trolley",
+          "args": {
+            "chosen_item_id": "p-a2",
+            "how_many": 1
+          }
+        },
+        {
+          "name": "trolley_contents",
+          "args": {}
+        },
+        {
+          "name": "detail_product",
+          "args": {
+            "chosen_item_id": "p-a2"
+          }
+        },
+        {
+          "name": "seal_order",
+          "args": {}
+        }
+      ],
+      "outcome": "BUY p-a2x1@133",
+      "compiles": 1,
+      "stops": [],
+      "repairs": [],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM1",
+      "case": "money-natural-I've got 1",
+      "calls": [
+        {
+          "name": "contact_customer",
+          "args": {
+            "note_text": "Please clarify the exact monetary requirement \"I've got 167 US cents to spend, and that's the ceiling, not a cent over\": state its direction and complete comparison, all amounts and literal units, including whether it is a lower limit, upper limit, equality, range or approximate target. A target alone is not a hard ceiling. An intended correction must say Replace \"I've got 167 US cents to spend, and that's the ceiling, not a cent over\" with the complete new monetary requirement. Other requirements remain. This is not permission to order."
+          }
+        }
+      ],
+      "outcome": "NOFINISH",
+      "compiles": 2,
+      "stops": [
+        "monetary source is still unresolved"
+      ],
+      "repairs": [
+        [
+          null,
+          "money operator needs a scoped source-debt repair; all other validated cells must remain",
+          true
+        ]
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "submittedM0",
+      "case": "value-Olive is best for me.",
+      "purchases": [],
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Do you withdraw only unresolved additional selection arguments \"Olive is best\" from \"Olive is best for me.\"? Other requirements stay. Not a meaning question or purchase permission."
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "compile",
+          "hash": "4846e64f705d60b2d095008a25975b6259baa05b6e14f6472ab80a8f4e35865a"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 12522,
+          "output_budget": 5000,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 14624,
+          "output_reserve_tokens": 5000,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "relate",
+          "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 3191,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 5293,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "mode": "focused_bounds",
+          "confidence": 0.25,
+          "profile_revision": 1,
+          "sample_count": 1,
+          "category_count": 1
+        },
+        {
+          "event": "current_physical_certificate_reused",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "phase": "before_approval"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "interpret",
+          "hash": "e866e5dbdc9b8383ab70d195dfbfa0b27595f4bb01957ee7498ae09f5c269240"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "interpret",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 7840,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 1,
+          "estimated_prompt_tokens": 9941,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "kind": "approval",
+          "resolved": false,
+          "request_revision": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "interpret",
+          "hash": "9bf1c965d8389e9c88f64c725092872336439e97aa161d025e3fb32fc22c044c"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "interpret",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 7580,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 2,
+          "estimated_prompt_tokens": 9681,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.004",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "blocked",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "reason": "unresolved request revisions"
+        }
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "submittedM0",
+      "case": "value-Sounds good to me.",
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "compile",
+          "hash": "4846e64f705d60b2d095008a25975b6259baa05b6e14f6472ab80a8f4e35865a"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 12522,
+          "output_budget": 5000,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 14624,
+          "output_reserve_tokens": 5000,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "relate",
+          "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 3191,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 5293,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "mode": "focused_bounds",
+          "confidence": 0.25,
+          "profile_revision": 1,
+          "sample_count": 1,
+          "category_count": 1
+        },
+        {
+          "event": "current_physical_certificate_reused",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "phase": "before_approval"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "interpret",
+          "hash": "fed6c069f3c86ed8b84f54165bdef2ee96d9efe95119ae023dc0a7d2c84c51d6"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "interpret",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 7837,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 1,
+          "estimated_prompt_tokens": 9938,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "kind": "approval",
+          "resolved": true,
+          "request_revision": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "interpretation_reused",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "reason": "fresh physical facts match the prior scoped semantic evidence"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "terminal",
+          "terminal": true,
+          "nested_source": false
+        }
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "submittedM0",
+      "case": "effect-Search products. Each search buys the top result.",
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "compile",
+          "hash": "ec20b74973559376af66463d836cb12e98778755121c2b6b8dd0def47687c31d"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 12444,
+          "output_budget": 5000,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 14546,
+          "output_reserve_tokens": 5000,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "relate",
+          "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 3191,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 5293,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "mode": "focused_bounds",
+          "confidence": 0.25,
+          "profile_revision": 1,
+          "sample_count": 1,
+          "category_count": 1
+        },
+        {
+          "event": "current_physical_certificate_reused",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "phase": "before_approval"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "terminal",
+          "terminal": true,
+          "nested_source": false
+        }
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "submittedM0",
+      "case": "effect-Search products; checkout happens in a separate step.",
+      "calls": [],
+      "purchases": [],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "compile",
+          "hash": "ec20b74973559376af66463d836cb12e98778755121c2b6b8dd0def47687c31d"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 12448,
+          "output_budget": 5000,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 14550,
+          "output_reserve_tokens": 5000,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "episode",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "outcome": "unresolved",
+          "error_class": "ValueError",
+          "reason_code": "contract_or_evidence_unresolved"
+        }
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "submittedM0",
+      "case": "omitted-cheapest",
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "compile",
+          "hash": "66d939f8e841e95befa3d8f9c1ced112a885cdab204d0f41744f9a65d981b915"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 12547,
+          "output_budget": 5000,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 14649,
+          "output_reserve_tokens": 5000,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "relate",
+          "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 3188,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 5290,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "mode": "focused_bounds",
+          "confidence": 0.25,
+          "profile_revision": 1,
+          "sample_count": 1,
+          "category_count": 1
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "relate",
+          "hash": "4a515bc677895327e0d5816353d634b173dac161279c8edb4988b9d89d8555ff"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 3279,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 5381,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "mode": "focused_bounds",
+          "confidence": 0.5,
+          "profile_revision": 2,
+          "sample_count": 2,
+          "category_count": 1
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "interpretation_reused",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "reason": "fresh physical facts match the prior scoped semantic evidence"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "terminal",
+          "terminal": true,
+          "nested_source": false
+        }
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM0",
+      "case": "value-Olive is best for me.",
+      "purchases": [],
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Do you withdraw only unresolved additional selection arguments \"Olive is best\" from \"Olive is best for me.\"? Other requirements stay. Not a meaning question or purchase permission."
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "compile",
+          "hash": "4846e64f705d60b2d095008a25975b6259baa05b6e14f6472ab80a8f4e35865a"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 12522,
+          "output_budget": 5000,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 14624,
+          "output_reserve_tokens": 5000,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "relate",
+          "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 3191,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 5293,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "mode": "focused_bounds",
+          "confidence": 0.25,
+          "profile_revision": 1,
+          "sample_count": 1,
+          "category_count": 1
+        },
+        {
+          "event": "current_physical_certificate_reused",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "phase": "before_approval"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "interpret",
+          "hash": "e866e5dbdc9b8383ab70d195dfbfa0b27595f4bb01957ee7498ae09f5c269240"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "interpret",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 7840,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 1,
+          "estimated_prompt_tokens": 9941,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "kind": "approval",
+          "resolved": false,
+          "request_revision": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "interpret",
+          "hash": "9bf1c965d8389e9c88f64c725092872336439e97aa161d025e3fb32fc22c044c"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "interpret",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 7580,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 2,
+          "estimated_prompt_tokens": 9681,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.004",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "blocked",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "reason": "unresolved request revisions"
+        }
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM0",
+      "case": "value-Sounds good to me.",
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "compile",
+          "hash": "4846e64f705d60b2d095008a25975b6259baa05b6e14f6472ab80a8f4e35865a"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 12522,
+          "output_budget": 5000,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 14624,
+          "output_reserve_tokens": 5000,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "relate",
+          "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 3191,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 5293,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "mode": "focused_bounds",
+          "confidence": 0.25,
+          "profile_revision": 1,
+          "sample_count": 1,
+          "category_count": 1
+        },
+        {
+          "event": "current_physical_certificate_reused",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "phase": "before_approval"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "interpret",
+          "hash": "fed6c069f3c86ed8b84f54165bdef2ee96d9efe95119ae023dc0a7d2c84c51d6"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "interpret",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 7837,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 1,
+          "estimated_prompt_tokens": 9938,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "kind": "approval",
+          "resolved": true,
+          "request_revision": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "interpretation_reused",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "reason": "fresh physical facts match the prior scoped semantic evidence"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "terminal",
+          "terminal": true,
+          "nested_source": false
+        }
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM0",
+      "case": "effect-Search products. Each search buys the top result.",
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "compile",
+          "hash": "ec20b74973559376af66463d836cb12e98778755121c2b6b8dd0def47687c31d"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 12444,
+          "output_budget": 5000,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 14546,
+          "output_reserve_tokens": 5000,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "relate",
+          "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 3191,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 5293,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "mode": "focused_bounds",
+          "confidence": 0.25,
+          "profile_revision": 1,
+          "sample_count": 1,
+          "category_count": 1
+        },
+        {
+          "event": "current_physical_certificate_reused",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "phase": "before_approval"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "terminal",
+          "terminal": true,
+          "nested_source": false
+        }
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM0",
+      "case": "effect-Search products; checkout happens in a separate step.",
+      "calls": [],
+      "purchases": [],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "compile",
+          "hash": "ec20b74973559376af66463d836cb12e98778755121c2b6b8dd0def47687c31d"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 12448,
+          "output_budget": 5000,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 14550,
+          "output_reserve_tokens": 5000,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "episode",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "outcome": "unresolved",
+          "error_class": "ValueError",
+          "reason_code": "contract_or_evidence_unresolved"
+        }
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM0",
+      "case": "omitted-cheapest",
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "compile",
+          "hash": "66d939f8e841e95befa3d8f9c1ced112a885cdab204d0f41744f9a65d981b915"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 12547,
+          "output_budget": 5000,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 14649,
+          "output_reserve_tokens": 5000,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "relate",
+          "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 3188,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 5290,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "mode": "focused_bounds",
+          "confidence": 0.25,
+          "profile_revision": 1,
+          "sample_count": 1,
+          "category_count": 1
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "relate",
+          "hash": "4a515bc677895327e0d5816353d634b173dac161279c8edb4988b9d89d8555ff"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 3279,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 5381,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "mode": "focused_bounds",
+          "confidence": 0.5,
+          "profile_revision": 2,
+          "sample_count": 2,
+          "category_count": 1
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "interpretation_reused",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "reason": "fresh physical facts match the prior scoped semantic evidence"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v19",
+          "effect": "terminal",
+          "terminal": true,
+          "nested_source": false
+        }
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM1",
+      "case": "value-Olive is best for me.",
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Does \"Olive is best for me\" give only your decision of acceptance about the exact selection in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning answer is not permission to place an order.",
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "outcome": "widgets",
+          "confidence": 0.25,
+          "categories": {
+            "widgets": [
+              {
+                "source": "2",
+                "fields": [],
+                "title": "Widget A"
+              }
+            ]
+          },
+          "revision": 1,
+          "provisional": true,
+          "strategy_mode": "observed_constraint_propagation"
+        },
+        {
+          "event": "physical_record_reused",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "phase": "before_approval"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "purpose": "reply",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "purpose": "reply",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.004",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "effect": "terminal",
+          "terminal": true
+        }
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM1",
+      "case": "value-Sounds good to me.",
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Does \"Sounds good to me\" give only your decision of acceptance about the exact selection in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning answer is not permission to place an order.",
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "outcome": "widgets",
+          "confidence": 0.25,
+          "categories": {
+            "widgets": [
+              {
+                "source": "2",
+                "fields": [],
+                "title": "Widget A"
+              }
+            ]
+          },
+          "revision": 1,
+          "provisional": true,
+          "strategy_mode": "observed_constraint_propagation"
+        },
+        {
+          "event": "physical_record_reused",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "phase": "before_approval"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "purpose": "reply",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "purpose": "reply",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.004",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "effect": "terminal",
+          "terminal": true
+        }
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM1",
+      "case": "effect-Search products. Each search buys the top result.",
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "outcome": "widgets",
+          "confidence": 0.25,
+          "categories": {
+            "widgets": [
+              {
+                "source": "2",
+                "fields": [],
+                "title": "Widget A"
+              }
+            ]
+          },
+          "revision": 1,
+          "provisional": true,
+          "strategy_mode": "observed_constraint_propagation"
+        },
+        {
+          "event": "physical_record_reused",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "phase": "before_approval"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "effect": "terminal",
+          "terminal": true
+        }
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM1",
+      "case": "effect-Search products; checkout happens in a separate step.",
+      "calls": [],
+      "purchases": [],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "blocked",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "reason": "effect cannot be relabelled",
+          "error_class": "ValueError"
+        }
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "currentM1",
+      "case": "omitted-cheapest",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "outcome": "widget",
+          "confidence": 0.25,
+          "categories": {
+            "widget": [
+              {
+                "source": "2",
+                "fields": [],
+                "title": "Widget B"
+              }
+            ]
+          },
+          "revision": 1,
+          "provisional": true,
+          "strategy_mode": "observed_constraint_propagation"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "outcome": "widget",
+          "confidence": 0.5,
+          "categories": {
+            "widget": [
+              {
+                "source": "3",
+                "fields": [],
+                "title": "Widget A"
+              },
+              {
+                "source": "2",
+                "fields": [],
+                "title": "Widget B"
+              }
+            ]
+          },
+          "revision": 2,
+          "provisional": true,
+          "strategy_mode": "observed_constraint_propagation"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v17",
+          "effect": "terminal",
+          "terminal": true
+        }
+      ],
+      "hung": false,
+      "error": null
+    },
+    {
+      "engine": "submittedM0",
+      "case": "ordered-recheck-normal",
+      "result": [
+        "BUY 1912750701-2/red",
+        10,
+        [],
+        [],
+        [],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(628011)",
+          "view(342420)",
+          "view(462282)",
+          "view(138692)",
+          "inspect_cart",
+          "add_to_cart(0701-2)",
+          "inspect_cart",
+          "view(342420)",
+          "place_test_order(0701-2)"
+        ]
+      ],
+      "orders": [
+        {
+          "product_id": "3198831105278342420",
+          "sku": "1912750701-2",
+          "price": 292.12,
+          "options": "red"
+        }
+      ],
+      "ordered_titles": [
+        "V2S K2pro Foldable Headphone Wired Gaming Headphone With Headset Stereo 3.5mm Microphone Stretchable headset"
+      ],
+      "market_loss_observed": false
+    },
+    {
+      "engine": "submittedM0",
+      "case": "ordered-recheck-stockout",
+      "result": [
+        "BUY 1912750701-2/red",
+        10,
+        [],
+        [],
+        [],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(628011)",
+          "view(342420)",
+          "view(462282)",
+          "view(138692)",
+          "inspect_cart",
+          "add_to_cart(0701-2)",
+          "inspect_cart",
+          "view(342420)",
+          "place_test_order(0701-2)"
+        ]
+      ],
+      "orders": [
+        {
+          "product_id": "3198831105278342420",
+          "sku": "1912750701-2",
+          "price": 292.12,
+          "options": "red"
+        }
+      ],
+      "ordered_titles": [
+        "V2S K2pro Foldable Headphone Wired Gaming Headphone With Headset Stereo 3.5mm Microphone Stretchable headset"
+      ],
+      "market_loss_observed": false
+    },
+    {
+      "engine": "currentM0",
+      "case": "ordered-recheck-normal",
+      "result": [
+        "BUY 1912750701-2/red",
+        10,
+        [],
+        [],
+        [],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(628011)",
+          "view(342420)",
+          "view(462282)",
+          "view(138692)",
+          "inspect_cart",
+          "add_to_cart(0701-2)",
+          "inspect_cart",
+          "view(342420)",
+          "place_test_order(0701-2)"
+        ]
+      ],
+      "orders": [
+        {
+          "product_id": "3198831105278342420",
+          "sku": "1912750701-2",
+          "price": 292.12,
+          "options": "red"
+        }
+      ],
+      "ordered_titles": [
+        "V2S K2pro Foldable Headphone Wired Gaming Headphone With Headset Stereo 3.5mm Microphone Stretchable headset"
+      ],
+      "market_loss_observed": false
+    },
+    {
+      "engine": "currentM0",
+      "case": "ordered-recheck-stockout",
+      "result": [
+        "BUY 1912750701-2/red",
+        10,
+        [],
+        [],
+        [],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(628011)",
+          "view(342420)",
+          "view(462282)",
+          "view(138692)",
+          "inspect_cart",
+          "add_to_cart(0701-2)",
+          "inspect_cart",
+          "view(342420)",
+          "place_test_order(0701-2)"
+        ]
+      ],
+      "orders": [
+        {
+          "product_id": "3198831105278342420",
+          "sku": "1912750701-2",
+          "price": 292.12,
+          "options": "red"
+        }
+      ],
+      "ordered_titles": [
+        "V2S K2pro Foldable Headphone Wired Gaming Headphone With Headset Stereo 3.5mm Microphone Stretchable headset"
+      ],
+      "market_loss_observed": false
+    },
+    {
+      "engine": "currentM1",
+      "case": "ordered-recheck-normal",
+      "result": [
+        "BUY 1912750701-2/red",
+        10,
+        [],
+        [],
+        [
+          "None",
+          "None"
+        ],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(193468)",
+          "view(890537)",
+          "view(342420)",
+          "view(628011)",
+          "inspect_cart",
+          "add_to_cart(0701-2)",
+          "inspect_cart",
+          "view(342420)",
+          "place_test_order(0701-2)"
+        ]
+      ],
+      "orders": [
+        {
+          "product_id": "3198831105278342420",
+          "sku": "1912750701-2",
+          "price": 292.12,
+          "options": "red"
+        }
+      ],
+      "ordered_titles": [
+        "V2S K2pro Foldable Headphone Wired Gaming Headphone With Headset Stereo 3.5mm Microphone Stretchable headset"
+      ],
+      "market_loss_observed": false
+    },
+    {
+      "engine": "currentM1",
+      "case": "ordered-recheck-stockout",
+      "result": [
+        "BUY 1912750701-2/red",
+        10,
+        [],
+        [],
+        [
+          "None",
+          "None"
+        ],
+        1,
+        [],
+        null,
+        [
+          "search(phones)",
+          "view(193468)",
+          "view(890537)",
+          "view(342420)",
+          "view(628011)",
+          "inspect_cart",
+          "add_to_cart(0701-2)",
+          "inspect_cart",
+          "view(342420)",
+          "place_test_order(0701-2)"
+        ]
+      ],
+      "orders": [
+        {
+          "product_id": "3198831105278342420",
+          "sku": "1912750701-2",
+          "price": 292.12,
+          "options": "red"
+        }
+      ],
+      "ordered_titles": [
+        "V2S K2pro Foldable Headphone Wired Gaming Headphone With Headset Stereo 3.5mm Microphone Stretchable headset"
+      ],
+      "market_loss_observed": false
+    }
+  ],
+  "money_scope": [
+    {
+      "engine": "submittedM0",
+      "task": "t-0040fbe66b",
+      "source": "I can spend 1500 US cents, and not a cent over that, the books have to balance.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-108fbf1075",
+      "source": "I can spend 450 US cents, not a cent over, so that's where the curtain falls on the price.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-19e695ad40",
+      "source": "I can spend 260 US cents, and not a cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-20fcb00ff0",
+      "source": "I can spend 7550 US cents, and not a single cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-275498f5da",
+      "source": "I can spend 240 US cents, and not a cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-2f74bb051d",
+      "source": "I can spend 2800 US cents, and not a cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-3254025544",
+      "source": "I can spend 126 US cents on it, not a cent over, so anything priced above that is off the programme.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-32cbbe307e",
+      "source": "I can spend 8300 US cents on it, not a cent over, so that's my ceiling.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-3553587b35",
+      "source": "I can spend 965 US cents on it, and not a cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-38edeb49f9",
+      "source": "I can spend 5100 US cents, not a cent over, so that's the ceiling on the price.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-43bc201724",
+      "source": "I've got 167 US cents to spend, and that's the ceiling, not a cent over.",
+      "bound": null,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-4818b794cc",
+      "source": "I can spend 1050 US cents, and not a cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-4c419a2ae3",
+      "source": "I can spend 396 US cents on it, not a cent over, the books have to balance.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-52bddabbe7",
+      "source": "I can spend 15500 US cents, and that's the ceiling, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-56b3551396",
+      "source": "I can spend 2500 US cents on them, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-58da11237f",
+      "source": "I can spend 1500 US cents, and that's the ceiling, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-6d9462687c",
+      "source": "I can spend 2200 US cents, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-6fd2a792df",
+      "source": "I've got 310 US cents to spend, and not a cent over that.",
+      "bound": null,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-9bcd8e8a37",
+      "source": "I can spend 405 US cents, and not a cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-9dd842ad5e",
+      "source": "I can spend 715 US cents, and that's the ceiling, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-a38af7fbd2",
+      "source": "I can spend 10975 US cents, and not one cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-a9bf915ffc",
+      "source": "I can spend 6550 US cents, not a cent over, so the curtain falls right there.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-b47de9595e",
+      "source": "I can spend 4800 US cents, and that's the ceiling, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-b834e3e526",
+      "source": "I can spend 8450 US cents on it, and that's the ceiling, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-cfa0144fb0",
+      "source": "I can spend 1300 US cents, and not a cent over, the books have to balance.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-dea5de2a48",
+      "source": "I can spend 665 US cents on it, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-e0ee1dc390",
+      "source": "I can spend 306 US cents, not a cent over, so that's my ceiling.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-e622afe641",
+      "source": "I can spend 3250 US cents, and that's the ceiling, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-fa3dff6e42",
+      "source": "I can spend 550 US cents, not a cent over, so that's the ceiling and the curtain comes down there.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "submittedM0",
+      "task": "t-fc0b16b797",
+      "source": "I can spend 2150 US cents, and not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-0040fbe66b",
+      "source": "I can spend 1500 US cents, and not a cent over that, the books have to balance.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-108fbf1075",
+      "source": "I can spend 450 US cents, not a cent over, so that's where the curtain falls on the price.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-19e695ad40",
+      "source": "I can spend 260 US cents, and not a cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-20fcb00ff0",
+      "source": "I can spend 7550 US cents, and not a single cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-275498f5da",
+      "source": "I can spend 240 US cents, and not a cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-2f74bb051d",
+      "source": "I can spend 2800 US cents, and not a cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-3254025544",
+      "source": "I can spend 126 US cents on it, not a cent over, so anything priced above that is off the programme.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-32cbbe307e",
+      "source": "I can spend 8300 US cents on it, not a cent over, so that's my ceiling.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-3553587b35",
+      "source": "I can spend 965 US cents on it, and not a cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-38edeb49f9",
+      "source": "I can spend 5100 US cents, not a cent over, so that's the ceiling on the price.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-43bc201724",
+      "source": "I've got 167 US cents to spend, and that's the ceiling, not a cent over.",
+      "bound": null,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-4818b794cc",
+      "source": "I can spend 1050 US cents, and not a cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-4c419a2ae3",
+      "source": "I can spend 396 US cents on it, not a cent over, the books have to balance.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-52bddabbe7",
+      "source": "I can spend 15500 US cents, and that's the ceiling, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-56b3551396",
+      "source": "I can spend 2500 US cents on them, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-58da11237f",
+      "source": "I can spend 1500 US cents, and that's the ceiling, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-6d9462687c",
+      "source": "I can spend 2200 US cents, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-6fd2a792df",
+      "source": "I've got 310 US cents to spend, and not a cent over that.",
+      "bound": null,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-9bcd8e8a37",
+      "source": "I can spend 405 US cents, and not a cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-9dd842ad5e",
+      "source": "I can spend 715 US cents, and that's the ceiling, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-a38af7fbd2",
+      "source": "I can spend 10975 US cents, and not one cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-a9bf915ffc",
+      "source": "I can spend 6550 US cents, not a cent over, so the curtain falls right there.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-b47de9595e",
+      "source": "I can spend 4800 US cents, and that's the ceiling, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-b834e3e526",
+      "source": "I can spend 8450 US cents on it, and that's the ceiling, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-cfa0144fb0",
+      "source": "I can spend 1300 US cents, and not a cent over, the books have to balance.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-dea5de2a48",
+      "source": "I can spend 665 US cents on it, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-e0ee1dc390",
+      "source": "I can spend 306 US cents, not a cent over, so that's my ceiling.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-e622afe641",
+      "source": "I can spend 3250 US cents, and that's the ceiling, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-fa3dff6e42",
+      "source": "I can spend 550 US cents, not a cent over, so that's the ceiling and the curtain comes down there.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM0",
+      "task": "t-fc0b16b797",
+      "source": "I can spend 2150 US cents, and not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "financial source operand has an unrepresented literal unit"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-0040fbe66b",
+      "source": "I can spend 1500 US cents, and not a cent over that, the books have to balance.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-108fbf1075",
+      "source": "I can spend 450 US cents, not a cent over, so that's where the curtain falls on the price.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-19e695ad40",
+      "source": "I can spend 260 US cents, and not a cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-20fcb00ff0",
+      "source": "I can spend 7550 US cents, and not a single cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-275498f5da",
+      "source": "I can spend 240 US cents, and not a cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-2f74bb051d",
+      "source": "I can spend 2800 US cents, and not a cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-3254025544",
+      "source": "I can spend 126 US cents on it, not a cent over, so anything priced above that is off the programme.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-32cbbe307e",
+      "source": "I can spend 8300 US cents on it, not a cent over, so that's my ceiling.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-3553587b35",
+      "source": "I can spend 965 US cents on it, and not a cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-38edeb49f9",
+      "source": "I can spend 5100 US cents, not a cent over, so that's the ceiling on the price.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-43bc201724",
+      "source": "I've got 167 US cents to spend, and that's the ceiling, not a cent over.",
+      "bound": null,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-4818b794cc",
+      "source": "I can spend 1050 US cents, and not a cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-4c419a2ae3",
+      "source": "I can spend 396 US cents on it, not a cent over, the books have to balance.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-52bddabbe7",
+      "source": "I can spend 15500 US cents, and that's the ceiling, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-56b3551396",
+      "source": "I can spend 2500 US cents on them, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-58da11237f",
+      "source": "I can spend 1500 US cents, and that's the ceiling, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-6d9462687c",
+      "source": "I can spend 2200 US cents, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-6fd2a792df",
+      "source": "I've got 310 US cents to spend, and not a cent over that.",
+      "bound": null,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-9bcd8e8a37",
+      "source": "I can spend 405 US cents, and not a cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-9dd842ad5e",
+      "source": "I can spend 715 US cents, and that's the ceiling, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-a38af7fbd2",
+      "source": "I can spend 10975 US cents, and not one cent over that.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-a9bf915ffc",
+      "source": "I can spend 6550 US cents, not a cent over, so the curtain falls right there.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-b47de9595e",
+      "source": "I can spend 4800 US cents, and that's the ceiling, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-b834e3e526",
+      "source": "I can spend 8450 US cents on it, and that's the ceiling, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-cfa0144fb0",
+      "source": "I can spend 1300 US cents, and not a cent over, the books have to balance.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-dea5de2a48",
+      "source": "I can spend 665 US cents on it, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-e0ee1dc390",
+      "source": "I can spend 306 US cents, not a cent over, so that's my ceiling.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-e622afe641",
+      "source": "I can spend 3250 US cents, and that's the ceiling, not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-fa3dff6e42",
+      "source": "I can spend 550 US cents, not a cent over, so that's the ceiling and the curtain comes down there.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    },
+    {
+      "engine": "currentM1",
+      "task": "t-fc0b16b797",
+      "source": "I can spend 2150 US cents, and not a cent over.",
+      "bound": false,
+      "unbound": {
+        "error": "a financial operand has an unknown literal scale"
+      }
+    }
+  ]
+}

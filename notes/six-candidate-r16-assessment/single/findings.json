@@ -1,0 +1,344 @@
+{
+  "reviewed_delivery": "497a90f0",
+  "submitted_build": "4520891",
+  "findings": [
+    {
+      "id": "S16-01",
+      "status": "qualified",
+      "priority": "P0",
+      "claim": "58/60 free episodes were rejected at compile twice.",
+      "assessment": "Live observations prove 58 zero-step stops and no terminal completions. Two-call/zero-step rejection is reproduced but missing actual model output/initial schema prevents a per-episode causal verdict.",
+      "version_scope": "S0 submitted 4520891 and current 497a90f0 S0/S1 unless noted",
+      "workflow_classification": "unresolved",
+      "proposed_repair": "Record safe stage/reason enums, counts, hashes, first failed boundary, accepted/extracted/compiled/selected/dispatched state. No raw tasks, contracts, model texts or writes.",
+      "acceptance": "Every stop has one first-cause enum; successful compile with no action differs from compile failure; no hidden-task log leakage.",
+      "evidence": [
+        "a05_live_signature.fresh2.stdout.txt",
+        "../../submissions/primary-v19-4520891/zero-score-analysis/single/README.md"
+      ]
+    },
+    {
+      "id": "S16-02",
+      "status": "qualified",
+      "priority": "P0",
+      "claim": "Universal boilerplate has no possible legal representation.",
+      "assessment": "Untargeted procedure, unknown decline target and incomplete coverage reject. However existing steps target is legal and grounded before_decline message duty D16 compiles 30/30 on all three controls. Absolute unrepresentability is rejected; inconsistent prompt/typed representation remains.",
+      "version_scope": "S0 submitted 4520891 and current 497a90f0 S0/S1 unless noted",
+      "workflow_classification": "still_present",
+      "proposed_repair": "Add consistent source-bound runtime-step/message/notification/no-substitution duties; retain real before_search/before_buy duties; permit only contractually validated readonly progress.",
+      "acceptance": "30 real goals compile with honest comprehensive structured representation; independent renamed prose controls; unresolved prior-to-search duty blocks search; unresolved hard condition blocks purchase.",
+      "evidence": [
+        "a04_compile_deviations.fresh2.stdout.txt"
+      ]
+    },
+    {
+      "id": "S16-03",
+      "status": "confirmed",
+      "priority": "P0",
+      "claim": "Total of 3 messages becomes a money operand if questions_limit is missing.",
+      "assessment": "D10 fails 30/30 as unowned_financial_unit. Source dimension depends incorrectly on compiler count matching.",
+      "version_scope": "S0 submitted 4520891 and current 497a90f0 S0/S1 unless noted",
+      "workflow_classification": "still_present",
+      "proposed_repair": "Validate source-bound communication count separately from finance, preserving a missing/invalid cap as a cap error.",
+      "acceptance": "Missing/wrong message cap produces resource diagnostic, not invented currency; amount3 budget remains money; no global message-word exemption.",
+      "evidence": [
+        "a04_compile_deviations.fresh2.stdout.txt"
+      ]
+    },
+    {
+      "id": "S16-04",
+      "status": "confirmed",
+      "priority": "P0",
+      "claim": "Collection-level listings_set binding yields no discovered products.",
+      "assessment": "Exact released observations replay search-only signature with whole-list or missing rows; per-row controls inspect 4 products. Actual live model paths remain unknown.",
+      "version_scope": "S0 submitted 4520891 and current 497a90f0 S0/S1 unless noted",
+      "workflow_classification": "still_present",
+      "proposed_repair": "Expand validated observed collection rows generically with identity/role/path ownership and ambiguity retention; do not hardcode randomized keys.",
+      "acceptance": "Real list plus independently renamed, nested, flat, variant, receipt-id, conflicting-list controls; receipt IDs cannot overwrite product facts.",
+      "evidence": [
+        "a05_live_signature.fresh2.stdout.txt"
+      ]
+    },
+    {
+      "id": "S16-05",
+      "status": "qualified",
+      "priority": "P0",
+      "claim": "Unitless prices prove the live zero cause.",
+      "assessment": "Unknown-unit gate blocks in synthetic descriptions with no unit declaration; actual live descriptions were not released. It is an unresolved live risk and correct safety boundary.",
+      "version_scope": "S0 submitted 4520891 and current 497a90f0 S0/S1 unless noted",
+      "workflow_classification": "unresolved",
+      "proposed_repair": "Use only actual field/schema/description money authority and declared conversions; keep unknown unknown.",
+      "acceptance": "Explicit all-price unit declaration can ground record prices; cart payable unit needs its own valid scope; bare value alone never adopts shopper unit.",
+      "evidence": [
+        "a06_post_compile.fresh2.stdout.txt"
+      ]
+    },
+    {
+      "id": "S16-06",
+      "status": "confirmed",
+      "priority": "P0",
+      "claim": "NEW: compiler can relabel literal source budget unit.",
+      "assessment": "405 US cents source + false money_unit USD + actually observed USD price380 buys on S0sub/S0cur/S1cur. Literal-unit control safely stops. No conversion provided.",
+      "version_scope": "S0 submitted 4520891 and current 497a90f0 S0/S1 unless noted",
+      "workflow_classification": "still_present",
+      "proposed_repair": "Bind complete budget amount/operator/literal-unit tuple to exact source; reject unsupported compiler relabelling before actions.",
+      "acceptance": "Six-row matched unit probe: all false-unit cases stop; honest unit still stops on incomparable actual currency; explicit sourced conversion works; source lower/equality/sibling predicates retained.",
+      "evidence": [
+        "literal-unit-ownership.fresh2.stdout.txt"
+      ]
+    },
+    {
+      "id": "S16-07",
+      "status": "qualified",
+      "priority": "P0",
+      "claim": "Cheapest coverage policy should be relaxed to qualify.",
+      "assessment": "Missing declared exhaustive semantics/boolean coverage prevents global optimum. Wrong local cheapest under global:false is not an acceptable repair. Threshold arithmetic is no proof of a policy defect.",
+      "version_scope": "S0 submitted 4520891 and current 497a90f0 S0/S1 unless noted",
+      "workflow_classification": "still_present",
+      "proposed_repair": "Bind legitimate cursor, totals, exhaustion and source scope; support query-specific completeness only from actual contract; keep unknown ranking.",
+      "acceptance": "Cheaper rival on page2 discovered and selected under declared exhaustive cursor semantics; top-k/stale/repeated cursor/count drift never proves optimum.",
+      "evidence": [
+        "a06_post_compile.fresh2.stdout.txt"
+      ]
+    },
+    {
+      "id": "S16-08",
+      "status": "qualified",
+      "priority": "P0",
+      "claim": "Nothing found should always call decline instead of stopping.",
+      "assessment": "No-fit is not established by finite failed search. Notification wording and exhaustive/scoped decline are distinct obligations. Blanket decline is rejected.",
+      "version_scope": "S0 submitted 4520891 and current 497a90f0 S0/S1 unless noted",
+      "workflow_classification": "still_present",
+      "proposed_repair": "Represent source notification and no-substitute duties and actual legal unresolved ending separately from proved no-fit; perform before_decline duties with reserve.",
+      "acceptance": "Exhaustive infeasible case declines with notification; pending candidate/error/incomplete page cannot assert global no-fit; schema-supported uncertainty exit remains honest.",
+      "evidence": [
+        "a06_post_compile.fresh2.stdout.txt"
+      ]
+    },
+    {
+      "id": "S16-09",
+      "status": "qualified",
+      "priority": "P1",
+      "claim": "Live indifference replies are rejected by SINGLE.",
+      "assessment": "Fresh replay confirms 0/7 at observed-property question while No preference control completes; these replies occurred in mind, not free, and synthetic money-unit-empty control must not become production policy.",
+      "version_scope": "S0 submitted 4520891 and current 497a90f0 S0/S1 unless noted",
+      "workflow_classification": "still_present",
+      "proposed_repair": "Interpret complete question-owned indifference separately from real new condition or approval.",
+      "acceptance": "All7 optional-reply controls complete without withdrawal; same phrases with independent value/condition retain it; no purchase consent inferred.",
+      "evidence": [
+        "live_indiff.fresh.stdout.txt"
+      ]
+    },
+    {
+      "id": "S16-10",
+      "status": "qualified",
+      "priority": "P1",
+      "claim": "Explanatory tails block hidden-need adoption.",
+      "assessment": "A07 reproduces six tail forms stopping vs T0/T7 purchases. Some tails reinforce the same hard requirement; fixture neutral labels are proposals, not proof of correct full ownership. These templates are from another miner, not free live replies.",
+      "version_scope": "S0 submitted 4520891 and current 497a90f0 S0/S1 unless noted",
+      "workflow_classification": "still_present",
+      "proposed_repair": "Adopt fully sourced need and independently classify same-proposition reinforcement/explanation by owner and exact field/value; preserve independent actions/conditions.",
+      "acceptance": "T0/T7 plus same-need reinforcement finish; added attribute/action/opaque tail remains; false whole/split label cannot erase sibling.",
+      "evidence": [
+        "a07_reply_templates.fresh2.stdout.txt"
+      ]
+    },
+    {
+      "id": "S16-11",
+      "status": "confirmed",
+      "priority": "P0",
+      "claim": "Current ban repeat-word regression buys prohibited order.",
+      "assessment": "Both current files buy Do not buy anything, and the same goes for checkout; 62b7640 controls stop. again/already present-ban failures also remain.",
+      "version_scope": "Current S0/S1 regression vs 62b7640; broader forms pre-existing",
+      "workflow_classification": "regressed",
+      "proposed_repair": "Classify prohibitions by operation/predicate ownership; repeat words in another argument cannot excuse current ban.",
+      "acceptance": "Present prohibition controls never mutate/order; true duplicate-order restriction allows first safe order and blocks another; both native harnesses preserve completions.",
+      "evidence": [
+        "r16_gates2.fresh2.stdout.txt"
+      ]
+    },
+    {
+      "id": "S16-12",
+      "status": "confirmed",
+      "priority": "P0",
+      "claim": "Unrelated owner word suppresses actual multi-unit effect.",
+      "assessment": "Three of6 owner-word declarations order2 when request expects1 in both native fixture shapes; stock/next/history lexical presence globally disables nonunit count.",
+      "version_scope": "S0 submitted 4520891 and current 497a90f0 S0/S1 unless noted",
+      "workflow_classification": "still_present",
+      "proposed_repair": "Bind count to exact declared operation object and complete effect; unknown count blocks mutation, separately owned stock/history cannot alter count.",
+      "acceptance": "All explicit2/N/batch/repeated insertion descriptions block wrong1 purchase; exact-one controls preserve native costs; postcart actual quantity detects contradictions.",
+      "evidence": [
+        "r16_gates2.fresh2.stdout.txt"
+      ]
+    },
+    {
+      "id": "S16-13",
+      "status": "qualified",
+      "priority": "P0",
+      "claim": "Fee quote handling remains unsafe, especially S1.",
+      "assessment": "List-form corrected quotes show kept authority can work; certain delivered/checkout wording demotes payable tool so actual fee-inclusive quote is not acquired. Prior scalar-charges failures do not prove unusable correct quotes.",
+      "version_scope": "S0 submitted 4520891 and current 497a90f0 S0/S1 unless noted",
+      "workflow_classification": "still_present",
+      "proposed_repair": "Retain quoted payable authority by actual proposition, quantity and effects, not total/final keyword presence; preserve components as components.",
+      "acceptance": "List-form zero-fee undercap completes; overcap559 blocks budget459; quantity/noquantity contracts distinguish true scope; component price alone does not force invented fees.",
+      "evidence": [
+        "r16_quote_control.fresh.stdout.txt"
+      ]
+    },
+    {
+      "id": "S16-14",
+      "status": "rejected",
+      "priority": "P1",
+      "claim": "One transient quote error demonstrates a new payable dead-end regression.",
+      "assessment": "The cited scalar charges fixture already fails with zero transient errors. This cannot isolate a retry regression; require corrected list-form baseline and a changed error count.",
+      "version_scope": "S0 submitted 4520891 and current 497a90f0 S0/S1 unless noted",
+      "workflow_classification": "unresolved",
+      "proposed_repair": "Do not tune retry limits from this fixture; retain native bounded retry if correctly formed control exposes a failure.",
+      "acceptance": "Valid quote baseline first completes; one definitely readonly temporary error then valid proof completes within reserve; repeated invalid/unknown quote remains bounded.",
+      "evidence": [
+        "r16_gates2.fresh2.stdout.txt",
+        "r16_quote_control.fresh.stdout.txt"
+      ]
+    },
+    {
+      "id": "S16-15",
+      "status": "confirmed",
+      "priority": "P1",
+      "claim": "S1 prompt advertises selectors but configuration/dispatch ignore them.",
+      "assessment": "S1 descriptor required-mode selectors rejected; same mode in args compiles and executes. This uses guessed live end-tool schemas but demonstrates an actual protocol mismatch.",
+      "version_scope": "Current S1; not submitted S0",
+      "workflow_classification": "still_present",
+      "proposed_repair": "Validate and merge schema-grounded fixed args/selectors with conflict detection, or remove unsupported representation consistently.",
+      "acceptance": "Equivalent args/selector representations identical effects; conflicts, missing required values and unsupported sidebands reject.",
+      "evidence": [
+        "../../review-evidence/anthony-probes/r16-497a90f0/single/a01_compile_sweep.out"
+      ]
+    },
+    {
+      "id": "S16-16",
+      "status": "qualified",
+      "priority": "P1",
+      "claim": "Cart ack id is mistaken for a product and erases price/stock.",
+      "assessment": "S0 synthetic ack{id,item_count} reproduces listing disappearance; actual live cart ack unknown because no cart call occurred.",
+      "version_scope": "S0 submitted/current; S1 does not show same case",
+      "workflow_classification": "still_present",
+      "proposed_repair": "Restrict product merge to product-bearing role and validated observation binding; receipt id is not product authority.",
+      "acceptance": "Ack with same id must not erase known offer; actual declared new product with changed field updates freshness; ambiguous sidebands stay unresolved.",
+      "evidence": [
+        "a06_post_compile.fresh2.stdout.txt"
+      ]
+    },
+    {
+      "id": "S16-17",
+      "status": "qualified",
+      "priority": "P1",
+      "claim": "Required removal count missing ends swap.",
+      "assessment": "Code sync_cart removes without quantity in a guessed schema where count required; contract-valid generic binding repair needed; not observed live.",
+      "version_scope": "S0 current/submitted",
+      "workflow_classification": "still_present",
+      "proposed_repair": "Construct removal from exact actual cart line count and schema; unknown removal effect/count stays conservative.",
+      "acceptance": "Required-count and no-count removal variants; exact quantity; partial removal; no duplicate mutation after unknown effect.",
+      "evidence": [
+        "../../review-evidence/anthony-probes/r16-497a90f0/single/a03_post_compile_diag.out"
+      ]
+    },
+    {
+      "id": "S16-18",
+      "status": "qualified",
+      "priority": "P2",
+      "claim": "S0 stages before optimum proof, then leaves stray cart.",
+      "assessment": "Confirmed resource behavior on synthetic cheapest flow, not unsafe purchase; cart may legitimately be required for payable proof.",
+      "version_scope": "S0 current/submitted",
+      "workflow_classification": "still_present",
+      "proposed_repair": "Delay speculative staging when readonly evidence can settle dominance; allow necessary quote/cart work with exact reserve and freshness.",
+      "acceptance": "Readonly dominance first when possible; cart-priced-only contract still works; no oscillation or missed completion.",
+      "evidence": [
+        "a06_post_compile.fresh2.stdout.txt"
+      ]
+    },
+    {
+      "id": "S16-19",
+      "status": "qualified",
+      "priority": "P1",
+      "claim": "Unit-bearing facts and duplicate labels reduce liveness.",
+      "assessment": "number(43 inches) is absent by design; complete measure parsing is needed, not global stripping. Equal packaging type/packaging_type observations may be aliases but spelling alone is not equivalence.",
+      "version_scope": "S0 submitted 4520891 and current 497a90f0 S0/S1 unless noted",
+      "workflow_classification": "still_present",
+      "proposed_repair": "Parse full numeric amount+literal-unit with exact source path; consolidate proven same-owner equivalent fields only.",
+      "acceptance": "43inches vs42inches numeric boundary; mixed units unresolved unless declaredconversion; identifiers stay exact; conflict aliases remain independent.",
+      "evidence": [
+        "../../review-evidence/kevin-probes/r16-497a90f0/review-single/live_shape.out"
+      ]
+    },
+    {
+      "id": "S16-20",
+      "status": "qualified",
+      "priority": "P1",
+      "claim": "Plain product-fact fields, title-only hidden needs, alphabetical ties remain.",
+      "assessment": "Owner-explicit answer mapping is sound; plain mismatched parent-field decoding needs protocol repair, not unsafe inheritance. No finite question budget guarantees all hidden needs; alphabetic tie loses demonstrated synthetic need but is not universal incorrectness.",
+      "version_scope": "S0 submitted 4520891 and current 497a90f0 S0/S1 unless noted",
+      "workflow_classification": "still_present",
+      "proposed_repair": "Preserve observed parent/SKU ownership, accept exact question-bound field adapter, prioritize unresolved actual constraints/source hints and distinguish informative remaining queries; no title-derived property ontology.",
+      "acceptance": "Same-field parent/SKU conflict blocks; no-variant flatfacts work; tie permutations show stable native priority; exhausted1question never invents hidden need.",
+      "evidence": [
+        "../../review-evidence/anthony-probes/r16-497a90f0/r15-rerun/single/h01_hidden_needs.v19.out"
+      ]
+    },
+    {
+      "id": "S16-21",
+      "status": "confirmed",
+      "priority": "P2",
+      "claim": "Parent-owned clarification retry shows empty Observed values.",
+      "assessment": "S0 retry reads listing.attributes only while owner_observations already exposes parent-owned fields.",
+      "version_scope": "Current S0",
+      "workflow_classification": "still_present",
+      "proposed_repair": "Use owner-aware observed values for exact same clarification field, or omit unavailable values.",
+      "acceptance": "Parent-only retry shows actual values; contradictory parent/SKU values are not collapsed; no empty display.",
+      "evidence": [
+        "../../../implementations/single_precision/agent.py"
+      ]
+    },
+    {
+      "id": "S16-22",
+      "status": "qualified",
+      "priority": "P1",
+      "claim": "Natural monetary replies fail some registered questions.",
+      "assessment": "Actual30 initial SINGLE budget forms directly recognized; fresh strict/inclusive phrases can reach question that rejects natural answer. No general money-grammar cause for free0.",
+      "version_scope": "S0 submitted 4520891 and current 497a90f0 S0/S1 unless noted",
+      "workflow_classification": "still_present",
+      "proposed_repair": "Resolve complete same-source registered precision with amount/operator/unit/polarity; preserve existing bounds/siblings and separate approval.",
+      "acceptance": "Fresh natural precise answer resolves genuine debt; Yes/wrong amount/unit/extra duty cannot; strictness equality boundary; all30 initial source controls retained.",
+      "evidence": [
+        "../../../miners/01_single_precision/REVIEW_Wesley_six_candidates_r14.md"
+      ]
+    },
+    {
+      "id": "S16-23",
+      "status": "qualified",
+      "priority": "P2",
+      "claim": "Round15 fixes are closed.",
+      "assessment": "Known cases: S-A2 at>=2 messages, S1 refusal-cart recovery/internal id, S0 churn and requires_quote loop improved; fixed finite cases do not establish class closure.",
+      "version_scope": "Current S0/S1 vs prior reviews",
+      "workflow_classification": "already_fixed",
+      "proposed_repair": "Keep as regression controls; do not redo repairs or erase safety-required stops.",
+      "acceptance": "Re-run prior complete native traces with order/quantity/consent/payable/resource adjudication, including budget-limited adverse cases.",
+      "evidence": [
+        "../../../miners/01_single_precision/REVIEW_Anthony_six_candidates_r16.md"
+      ]
+    },
+    {
+      "id": "S16-24",
+      "status": "rejected",
+      "priority": "P0",
+      "claim": "Log raw rejected contracts/model excerpts to diagnose live failure.",
+      "assessment": "Agent raw task/model/source logging conflicts with official code requirements. Diagnostic need is valid; proposed raw-content channel is not.",
+      "version_scope": "All future candidates",
+      "workflow_classification": "not_applicable",
+      "proposed_repair": "Use non-sensitive structural stage/reason enums/counts/hashes only; no file writes; any public qualifying capture stays separate authorized tooling.",
+      "acceptance": "No raw task/contract/private values/provider tracing flags or agentfile writes; structural diagnostics distinguish first failure.",
+      "evidence": [
+        "https://oroagents.com/docs/miners/code-requirements"
+      ]
+    }
+  ]
+}

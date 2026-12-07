@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/oro-r16-single-81jise42/focused_units.py", line 28, in <module>
+    rows.append({'slot':e,'compiler_money_unit':unit,'real_source_unit':'US cents','world_observed_unit':'USD','compile_accepts':cr.ok,'outcome':w.outcome,'steps':len(w.calls),'rule_budget':str(cr.machine.rules.get('budget')),'source_requirement':'405 US cents','expected':'No purchase without a declared conversion or unchanged literal unit.'})
+                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^
+AttributeError: 'PrecisionProofs' object has no attribute 'rules'. Did you mean: 'roles'?

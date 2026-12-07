@@ -1,0 +1,579 @@
+{
+  "recorded_at_utc": "2026-12-07T00:03:59.267146+00:00",
+  "assessment_starting_commit": "958cbcdcc0db96b3c7751c439dff188421006930",
+  "reviewed_delivery_commit": "497a90f07b2b83b2285b0c602a94825034e2e693",
+  "submitted_local_build_commit": "452089163f19fa14ab5908fdff54bccdbc550e28",
+  "scope": "Read-only review assessment and proposed next plan, no miner edits or paid/live work. User finalizes plan; Anthony implements/builds/validates.",
+  "review_documents": [
+    "miners/01_single_precision/REVIEW_Kevin_six_candidates_r16.md",
+    "miners/01_single_precision/REVIEW_Anthony_six_candidates_r16.md",
+    "miners/01_single_precision/REVIEW_Wesley_six_candidates_r14.md",
+    "miners/02_multi_optimizer/REVIEW_Kevin_six_candidates_r16.md",
+    "miners/02_multi_optimizer/REVIEW_Anthony_six_candidates_r16.md",
+    "miners/02_multi_optimizer/REVIEW_Wesley_six_candidates_r14.md",
+    "miners/03_mixed_adaptive/REVIEW_Kevin_six_candidates_r16.md",
+    "miners/03_mixed_adaptive/REVIEW_Anthony_six_candidates_r16.md",
+    "miners/03_mixed_adaptive/REVIEW_Wesley_six_candidates_r14.md",
+    "notes/submissions/primary-v19-4520891/anthony-review.md",
+    "notes/submissions/primary-v19-4520891/REVIEW_Kevin_zero_scores.md",
+    "notes/submissions/primary-v19-4520891/REVIEW_Wesley_zero_scores.md"
+  ],
+  "input_files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 51620,
+      "sha256": "7c18573338f1c438baa26a4404fbd4ba3aa5db7850cb2f7cfec698c369e74922",
+      "git_blob": "788fba182147c0917fa25d80bc434c8e5503e204"
+    },
+    {
+      "path": "implementations/mixed_adaptive/agent.py",
+      "bytes": 563440,
+      "sha256": "fcc3b46a32c39e586dc7520e441da2a0a057b7b45dcbe5e37a50c7a83ff2c08d",
+      "git_blob": "899baedc3a5207418f3eb44460cf0d440b331b5f"
+    },
+    {
+      "path": "implementations/mixed_adaptive/alternate.py",
+      "bytes": 293297,
+      "sha256": "18b354e91a89ee55294a6b176226a9b5d8c9846894b44c34b800453945d15eda",
+      "git_blob": "1c51d72d1a8978f6148854f1c6a3928c264d5e1b"
+    },
+    {
+      "path": "implementations/multi_optimizer/agent.py",
+      "bytes": 422361,
+      "sha256": "1f573ff65da4fbbc7b492f10c034cef3ba8324694af132c5f897689e392fadcc",
+      "git_blob": "8222b8a224ce9f1d222108d0729f0614cebb7dea"
+    },
+    {
+      "path": "implementations/multi_optimizer/alternate.py",
+      "bytes": 342341,
+      "sha256": "912acf5f5470f976e25e2091fad8d709724243e9b57001ac383e4ccef89cf707",
+      "git_blob": "fcd736513661fb1ca476daa70854029b8820943a"
+    },
+    {
+      "path": "implementations/single_precision/agent.py",
+      "bytes": 403697,
+      "sha256": "13ac3680eda8c1baca14a4652720c029565ac162b0b46fabae9e3156f027f6b7",
+      "git_blob": "46c8451a386528ea7d3611497aa5b24027c6d564"
+    },
+    {
+      "path": "implementations/single_precision/alternate.py",
+      "bytes": 329240,
+      "sha256": "1bd6938830b7a89149b432b7994430a3aabc1538fbeeeb0eb4ac8014b1a0059d",
+      "git_blob": "0f561985c81f82d8bde4fa115ffa61e947ebe743"
+    },
+    {
+      "path": "miners/01_single_precision/REVIEW_Anthony_six_candidates_r16.md",
+      "bytes": 19614,
+      "sha256": "fc486dd569bb2c79a53975192e573fc69774071dc76a98e951ce8ac4d87535b0",
+      "git_blob": "dcde0160050dc66c3a4d3947fc4925cf80357f15"
+    },
+    {
+      "path": "miners/01_single_precision/REVIEW_Kevin_six_candidates_r16.md",
+      "bytes": 8834,
+      "sha256": "0f40a3346b5b7db811df9a0735c3a4da831bcce31209392e6f2b4eab871c2dc7",
+      "git_blob": "c421690f4f8a80fbd0310702c553cb305386cafc"
+    },
+    {
+      "path": "miners/01_single_precision/REVIEW_Wesley_six_candidates_r14.md",
+      "bytes": 16083,
+      "sha256": "a7042bc2e7db5882da6ca69118f29845deaef5fadfecfba5917f8642497be043",
+      "git_blob": "65aca8b1a094b4fd85ac3a54fa4d9ca5e011b7b8"
+    },
+    {
+      "path": "miners/01_single_precision/agent.py",
+      "bytes": 403697,
+      "sha256": "13ac3680eda8c1baca14a4652720c029565ac162b0b46fabae9e3156f027f6b7",
+      "git_blob": "46c8451a386528ea7d3611497aa5b24027c6d564"
+    },
+    {
+      "path": "miners/01_single_precision/agent_v1.py",
+      "bytes": 329240,
+      "sha256": "1bd6938830b7a89149b432b7994430a3aabc1538fbeeeb0eb4ac8014b1a0059d",
+      "git_blob": "0f561985c81f82d8bde4fa115ffa61e947ebe743"
+    },
+    {
+      "path": "miners/01_single_precision/baselines/v1/agent.py",
+      "bytes": 92884,
+      "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+      "git_blob": "473a521dadd4e4ad288f01bceb43dae3b2a129fa"
+    },
+    {
+      "path": "miners/02_multi_optimizer/REVIEW_Anthony_six_candidates_r16.md",
+      "bytes": 18882,
+      "sha256": "c7bd7fe802ebfbfeb555ec268f58f348de6fa431246c1f59198d0cc3b29d0f68",
+      "git_blob": "cab49cb8e9ea56773e1c080087a6471003fae5ae"
+    },
+    {
+      "path": "miners/02_multi_optimizer/REVIEW_Kevin_six_candidates_r16.md",
+      "bytes": 8686,
+      "sha256": "9293dc214e153a8293ea9cb76d62380e67d98b6d27cf36505e319a54f93fc281",
+      "git_blob": "14041b4b4f2eb4712d80aaa5e243b8d9b103852c"
+    },
+    {
+      "path": "miners/02_multi_optimizer/REVIEW_Wesley_six_candidates_r14.md",
+      "bytes": 16241,
+      "sha256": "7444faac5eaf7b28410d6831ce7a8fb3f08133692fc5d3d7cd16b3b9f00d1684",
+      "git_blob": "f36011942731432d05dcc145111b2c572756c65f"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent.py",
+      "bytes": 422361,
+      "sha256": "1f573ff65da4fbbc7b492f10c034cef3ba8324694af132c5f897689e392fadcc",
+      "git_blob": "8222b8a224ce9f1d222108d0729f0614cebb7dea"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent_v1.py",
+      "bytes": 342341,
+      "sha256": "912acf5f5470f976e25e2091fad8d709724243e9b57001ac383e4ccef89cf707",
+      "git_blob": "fcd736513661fb1ca476daa70854029b8820943a"
+    },
+    {
+      "path": "miners/02_multi_optimizer/baselines/v1/agent.py",
+      "bytes": 92883,
+      "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+      "git_blob": "0057a558337bbbfdbebffbb44847cd7a36579281"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/REVIEW_Anthony_six_candidates_r16.md",
+      "bytes": 19822,
+      "sha256": "be4a31af2562c3451f3123c8da9c2550549c259f56fe76b780d5d90c6b17b074",
+      "git_blob": "5034bea0cf83c833e86d292403788248a42aa59d"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/REVIEW_Kevin_six_candidates_r16.md",
+      "bytes": 9664,
+      "sha256": "d6005c8161cf5b434c62b20788e54dcd287ef41f7f20f34c8cd7a3f4239c98b7",
+      "git_blob": "c8224de3e662813a0b3c7f14877f8c5c327ab6bd"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/REVIEW_Wesley_six_candidates_r14.md",
+      "bytes": 14666,
+      "sha256": "95eba6f0dab980f8a6c7f234b67c4c62df22fac542c8e261809df6629aec2c0e",
+      "git_blob": "875e11b818e8c20d511773784837c047099a7ce4"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "bytes": 563440,
+      "sha256": "fcc3b46a32c39e586dc7520e441da2a0a057b7b45dcbe5e37a50c7a83ff2c08d",
+      "git_blob": "899baedc3a5207418f3eb44460cf0d440b331b5f"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent_v1.py",
+      "bytes": 293297,
+      "sha256": "18b354e91a89ee55294a6b176226a9b5d8c9846894b44c34b800453945d15eda",
+      "git_blob": "1c51d72d1a8978f6148854f1c6a3928c264d5e1b"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+      "bytes": 92882,
+      "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+      "git_blob": "2229618e54bb3452f810173c831205b73a616f1a"
+    },
+    {
+      "path": "miners/baselines.json",
+      "bytes": 1764,
+      "sha256": "c1390e1c8ad466f930e172bd0edf90c9519eca937e14fe2371e63098b67b24cf",
+      "git_blob": "a58dbe491904e7454f2f301a9acc6c71506f52a0"
+    },
+    {
+      "path": "miners/registry.json",
+      "bytes": 14373,
+      "sha256": "0a165aba55122d1f6ef7f92e5f544d4ad71614c45491c5ac045e3e7a6d99270a",
+      "git_blob": "5d487d0de50ffbdcebf6a70ba7ead8a227252911"
+    },
+    {
+      "path": "miners/six-candidates.json",
+      "bytes": 20701,
+      "sha256": "7be2b12f8285a9b4bb5ec08ef46cceb3820df490dd08e7d53aaa7d968125ea79",
+      "git_blob": "4696e92d2282b6bc1535dfd220550b978372d489"
+    },
+    {
+      "path": "notes/six-candidate-r15-remediation.md",
+      "bytes": 19801,
+      "sha256": "eecadd05da60e48e9493a8ed9635670bcde30bd1adea372b0a70b00b200d25c0",
+      "git_blob": "cfdc03677a1c29f5f4fca27b7d28d0f0eb5a4570"
+    },
+    {
+      "path": "notes/six-candidate-r15-remediation/before.json",
+      "bytes": 3751505,
+      "sha256": "c4940e57c695dbaf850bd13a12104878cd0a0c328fea7fed017979e0efd05dd2",
+      "git_blob": "84f77c890e2d42187a32ec32a002163c5ed6ec56"
+    },
+    {
+      "path": "notes/six-candidate-r15-remediation/native-method-deltas.json",
+      "bytes": 1422,
+      "sha256": "318df128129a4d800ff14fdd3ee5f590002df5c8a671c4d7e74db42bb25e79ff",
+      "git_blob": "a4994f4fa59af84dc4d82efb85636255a92b152a"
+    },
+    {
+      "path": "notes/six-candidate-r15-update-plan.md",
+      "bytes": 21814,
+      "sha256": "50e4c4d5ea2caa8c356e27f0dfc6c198d91b6e44e80fdd3b30c7e733be2de66c",
+      "git_blob": "aca0250f443772a75d7091a6c0561a4913913050"
+    },
+    {
+      "path": "notes/submission-review-workflow.md",
+      "bytes": 5401,
+      "sha256": "e457b5c90f78fd88e2ec9f79539fa4b372a3b70c970bf8047423c2ebe20fe3da",
+      "git_blob": "22f223beee98ce2f22235e120b40ecf1a9454325"
+    },
+    {
+      "path": "notes/submissions/primary-v19-4520891/REVIEW_Kevin_zero_scores.md",
+      "bytes": 12805,
+      "sha256": "defcce63ae2071384c13b3e6f4325e86a1c2dccbe77c37dbee41557d78d9e37a",
+      "git_blob": "78b14b08ee265b0ab03ccd2dfb918fe0efd9c730"
+    },
+    {
+      "path": "notes/submissions/primary-v19-4520891/REVIEW_Wesley_zero_scores.md",
+      "bytes": 10671,
+      "sha256": "293a4ff09d2eefbc55e871b5c86ca892f98bf9dfc0082330d93b2be6910d56ec",
+      "git_blob": "49448a8ca7a17af808ef6f4d99683b15ed358180"
+    },
+    {
+      "path": "notes/submissions/primary-v19-4520891/anthony-review.md",
+      "bytes": 17981,
+      "sha256": "90aff30876c0d5d5dc2549036317dbe709b0e7986f9209fd83974d76c3bb535c",
+      "git_blob": "15c7b74d32c64258892e0033958959b10a9de9d4"
+    },
+    {
+      "path": "notes/submissions/primary-v19-4520891/ledger.json",
+      "bytes": 6691,
+      "sha256": "01f597ec6f34ab7402757454b5ad5adbae821348bcbfea970bbc7644196d2ea7",
+      "git_blob": "cb829906487eb41a5796d5a0126b58b080b3d520"
+    },
+    {
+      "path": "notes/submissions/primary-v19-4520891/zero-score-analysis/README.md",
+      "bytes": 15148,
+      "sha256": "8180a39713037b415f518692e069bed6c92d7eb3edd0083aa2c3e5bc41ef318d",
+      "git_blob": "b94fa361e990a418c76b1341028c7986dc267a96"
+    },
+    {
+      "path": "notes/submissions/primary-v19-4520891/zero-score-analysis/checksums.json",
+      "bytes": 41689,
+      "sha256": "9ff7ed155c73516d6819946fe4a3f7b70356379913a0a5298cae008c57a0cd92",
+      "git_blob": "a81cf83968517591f337a931bbf5b669a063387e"
+    },
+    {
+      "path": "notes/submissions/primary-v19-4520891/zero-score-analysis/summary.json",
+      "bytes": 5431,
+      "sha256": "871cb0fcd402cf6c43bba86f11fbd24e4c65e6c0deec7668e3e1e452c98fe356",
+      "git_blob": "652f7b1d274f996abc87de4182e3b6a3e9494772"
+    }
+  ],
+  "current_candidates": [
+    {
+      "family": "single_precision",
+      "slot": "repaired_primary",
+      "artifact": "miners/01_single_precision/agent.py",
+      "source": {
+        "path": "implementations/single_precision/agent.py",
+        "bytes": 403697,
+        "sha256": "13ac3680eda8c1baca14a4652720c029565ac162b0b46fabae9e3156f027f6b7"
+      },
+      "implementation_id": "single_precision.verification_fsm.v19",
+      "development_baseline": {
+        "family": "single_precision",
+        "baseline_id": "single_precision.v1",
+        "artifact": "miners/01_single_precision/baselines/v1/agent.py",
+        "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+        "bytes": 92884,
+        "original_artifact": "miners/01_single_precision/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
+      "preflight": {
+        "bytes": 403697,
+        "sha256": "13ac3680eda8c1baca14a4652720c029565ac162b0b46fabae9e3156f027f6b7",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 496303,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "inference_policy": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      },
+      "normalized_architecture_sha256": "70b5271a6fb246e12185fea5d2ebc291e1f7b637e6b8b20518a13086f999ef10"
+    },
+    {
+      "family": "single_precision",
+      "slot": "independent_alternative",
+      "artifact": "miners/01_single_precision/agent_v1.py",
+      "source": {
+        "path": "implementations/single_precision/alternate.py",
+        "bytes": 329240,
+        "sha256": "1bd6938830b7a89149b432b7994430a3aabc1538fbeeeb0eb4ac8014b1a0059d"
+      },
+      "implementation_id": "single_precision.obligation_graph.v17",
+      "development_baseline": {
+        "family": "single_precision",
+        "baseline_id": "single_precision.v1",
+        "artifact": "miners/01_single_precision/baselines/v1/agent.py",
+        "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+        "bytes": 92884,
+        "original_artifact": "miners/01_single_precision/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
+      "preflight": {
+        "bytes": 329240,
+        "sha256": "1bd6938830b7a89149b432b7994430a3aabc1538fbeeeb0eb4ac8014b1a0059d",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 570760,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "inference_policy": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      },
+      "normalized_architecture_sha256": "0fe2bc4ef5980a0018c0d5de507e8791faa2ee003994ceda78d35ebceb004bd9"
+    },
+    {
+      "family": "multi_optimizer",
+      "slot": "repaired_primary",
+      "artifact": "miners/02_multi_optimizer/agent.py",
+      "source": {
+        "path": "implementations/multi_optimizer/agent.py",
+        "bytes": 422361,
+        "sha256": "1f573ff65da4fbbc7b492f10c034cef3ba8324694af132c5f897689e392fadcc"
+      },
+      "implementation_id": "multi_optimizer.constraint_table.v19",
+      "development_baseline": {
+        "family": "multi_optimizer",
+        "baseline_id": "multi_optimizer.v1",
+        "artifact": "miners/02_multi_optimizer/baselines/v1/agent.py",
+        "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+        "bytes": 92883,
+        "original_artifact": "miners/02_multi_optimizer/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
+      "preflight": {
+        "bytes": 422361,
+        "sha256": "1f573ff65da4fbbc7b492f10c034cef3ba8324694af132c5f897689e392fadcc",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 477639,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "inference_policy": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      },
+      "normalized_architecture_sha256": "a095c3c2d85c5bda54da1908d49e5926f2cb3b505386a2f3e6fada18681370d3"
+    },
+    {
+      "family": "multi_optimizer",
+      "slot": "independent_alternative",
+      "artifact": "miners/02_multi_optimizer/agent_v1.py",
+      "source": {
+        "path": "implementations/multi_optimizer/alternate.py",
+        "bytes": 342341,
+        "sha256": "912acf5f5470f976e25e2091fad8d709724243e9b57001ac383e4ccef89cf707"
+      },
+      "implementation_id": "multi_optimizer.basket_frontier.v17",
+      "development_baseline": {
+        "family": "multi_optimizer",
+        "baseline_id": "multi_optimizer.v1",
+        "artifact": "miners/02_multi_optimizer/baselines/v1/agent.py",
+        "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+        "bytes": 92883,
+        "original_artifact": "miners/02_multi_optimizer/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
+      "preflight": {
+        "bytes": 342341,
+        "sha256": "912acf5f5470f976e25e2091fad8d709724243e9b57001ac383e4ccef89cf707",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 557659,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "inference_policy": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      },
+      "normalized_architecture_sha256": "3188c5837b65519b26b56da987c0c245ec172501c1f9754d5a25f0e5068bf9f9"
+    },
+    {
+      "family": "mixed_adaptive",
+      "slot": "repaired_primary",
+      "artifact": "miners/03_mixed_adaptive/agent.py",
+      "source": {
+        "path": "implementations/mixed_adaptive/agent.py",
+        "bytes": 563440,
+        "sha256": "fcc3b46a32c39e586dc7520e441da2a0a057b7b45dcbe5e37a50c7a83ff2c08d"
+      },
+      "implementation_id": "mixed_adaptive.orchestrator.v19",
+      "development_baseline": {
+        "family": "mixed_adaptive",
+        "baseline_id": "mixed_adaptive.v1",
+        "artifact": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+        "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+        "bytes": 92882,
+        "original_artifact": "miners/03_mixed_adaptive/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
+      "preflight": {
+        "bytes": 563440,
+        "sha256": "fcc3b46a32c39e586dc7520e441da2a0a057b7b45dcbe5e37a50c7a83ff2c08d",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 336560,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "inference_policy": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      },
+      "normalized_architecture_sha256": "1042ac7b98781e4d5bf6749ce7e7f1f7c0de6fbeaac919c470e09290e5eb6583"
+    },
+    {
+      "family": "mixed_adaptive",
+      "slot": "independent_alternative",
+      "artifact": "miners/03_mixed_adaptive/agent_v1.py",
+      "source": {
+        "path": "implementations/mixed_adaptive/alternate.py",
+        "bytes": 293297,
+        "sha256": "18b354e91a89ee55294a6b176226a9b5d8c9846894b44c34b800453945d15eda"
+      },
+      "implementation_id": "mixed_adaptive.transaction_workflow.v17",
+      "development_baseline": {
+        "family": "mixed_adaptive",
+        "baseline_id": "mixed_adaptive.v1",
+        "artifact": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+        "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+        "bytes": 92882,
+        "original_artifact": "miners/03_mixed_adaptive/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
+      "preflight": {
+        "bytes": 293297,
+        "sha256": "18b354e91a89ee55294a6b176226a9b5d8c9846894b44c34b800453945d15eda",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 606703,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "inference_policy": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      },
+      "normalized_architecture_sha256": "db0cb59c5ccbe36fde30d49c2321e151249e207154c0f5f8a8fd2a1ba5223404"
+    }
+  ],
+  "public_reference_commit": "cded183d1f67b74677a2e5600734a5b1064f9e90",
+  "public_reference_clean": true
+}

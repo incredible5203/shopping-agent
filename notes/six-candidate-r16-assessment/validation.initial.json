@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-07T00:17:54.906137+00:00",
+  "assessment_starting_commit": "958cbcdcc0db96b3c7751c439dff188421006930",
+  "checked_head": "958cbcdcc0db96b3c7751c439dff188421006930",
+  "implementation_performed": false,
+  "full_test_suite_rerun": false,
+  "paid_or_live_validation_performed": false,
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "check": "bound_inputs_unchanged",
+      "passed": true,
+      "detail": {
+        "inputs": 40,
+        "errors": []
+      }
+    },
+    {
+      "check": "no_existing_source_or_evidence_changes",
+      "passed": true,
+      "detail": {
+        "unexpected": []
+      }
+    },
+    {
+      "check": "structured_evidence_and_python_syntax",
+      "passed": true,
+      "detail": {
+        "structured_files": 15,
+        "errors": []
+      }
+    },
+    {
+      "check": "local_markdown_links",
+      "passed": true,
+      "detail": {
+        "local_links": 53,
+        "pending_self_output_links": [
+          "notes/six-candidate-r16-assessment/validation.json"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "check": "complete_plan_coverage",
+      "passed": true,
+      "detail": {
+        "findings": 72
+      }
+    },
+    {
+      "check": "python3 prepare_six_miners.py --check",
+      "passed": true,
+      "detail": {
+        "exit_code": 0,
+        "stdout": "miners/01_single_precision/agent.py: 403,697 bytes, single_precision.verification_fsm.v19\nminers/01_single_precision/agent_v1.py: 329,240 bytes, single_precision.obligation_graph.v17\nminers/02_multi_optimizer/agent.py: 422,361 bytes, multi_optimizer.constraint_table.v19\nminers/02_multi_optimizer/agent_v1.py: 342,341 bytes, multi_optimizer.basket_frontier.v17\nminers/03_mixed_adaptive/agent.py: 563,440 bytes, mixed_adaptive.orchestrator.v19\nminers/03_mixed_adaptive/agent_v1.py: 293,297 bytes, mixed_adaptive.transaction_workflow.v17\n",
+        "stderr": ""
+      }
+    },
+    {
+      "check": "python3 review_history.py --check",
+      "passed": true,
+      "detail": {
+        "exit_code": 0,
+        "stdout": "{\"preserved_files\": 16, \"source_commit\": \"e66d4db3dd354f1db56e6cfc01be130d0de422b5\"}\n",
+        "stderr": ""
+      }
+    },
+    {
+      "check": "public_reference_pinned_clean",
+      "passed": true,
+      "detail": {
+        "commit": "cded183d1f67b74677a2e5600734a5b1064f9e90",
+        "status": ""
+      }
+    },
+    {
+      "check": "no_matching_credentials_in_new_record",
+      "passed": true,
+      "detail": {
+        "suspect_paths": []
+      }
+    }
+  ]
+}
