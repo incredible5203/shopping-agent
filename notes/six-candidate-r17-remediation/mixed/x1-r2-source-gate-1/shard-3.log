@@ -1,0 +1,169 @@
+........................................................................ [  1%]
+........................................................................ [  3%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 14%]
+........................................................................ [ 16%]
+........................................................................ [ 18%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+..............FF........................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 77%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+=================================== FAILURES ===================================
+_ test_refusal_plus_need_buys_the_needed_item_after_fresh_consent[alternate.py-Not that \u2014 get me steel.-get me steel-None] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Not that — get me steel.', need_quote = 'get me steel', limit = None
+
+    @pytest.mark.parametrize('limit', [None, 3])
+    @pytest.mark.parametrize('first,need_quote', REFUSAL_NEED)
+    def test_refusal_plus_need_buys_the_needed_item_after_fresh_consent(target, first, need_quote, limit):
+        engine = 'M0' if target.name == 'agent.py' else 'M1'
+        asked = [0]
+    
+        def shopper(question, world):
+            low = question.casefold()
+            if low.startswith('may i buy'):
+                asked[0] += 1
+                return first if asked[0] == 1 else 'Yes.'
+            if 'preference' in low:
+                return 'No preference.'
+            if 'confirm' in low:
+                return 'Yes.'
+            return R.DETAIL
+    
+        def interpret(question, kind, value):
+            text = h.reply_text(value)
+            vote = 'no' if text == first else 'yes' if text == 'Yes.' else 'unknown'
+            revisions = [R.steel_revision(need_quote)] if text == first else [R.steel_revision('It has to be steel')] if text == R.DETAIL else []
+            rows = []
+            if text == first:
+                refusal_part = text[:text.find(need_quote)].strip(' .!;,—–-')
+                rows = [R.fact_reply_clause(engine, question, refusal_part, 'no'), {'kind': 'represented', 'quote': need_quote, 'targets': ['predicate:material']}]
+            elif text == 'Yes.':
+                rows = [R.fact_reply_clause(engine, question, text, 'yes')]
+            result = {'reply': {'answer': vote, 'quote': text}, 'revisions': revisions, 'unresolved': [], 'clauses': rows}
+            if kind == 'preference' and text == 'No preference.':
+                result['clarification'] = {'status': 'no_preference', 'quote': text}
+            return result
+        query = R.REFUSAL_QUERY + (' Total of 3 messages from your side, no more.' if limit else '')
+        request = h.contract(items=[h.item('1', 'widget')], budget=INCLUSIVE_BUDGET, duties=[h.approval_duty('Ask for my approval before buying')],
+                             question_limit={'value': 3, 'quote': 'Total of 3 messages from your side, no more'} if limit else None)
+        world = h.World([dict(p) for p in R.REFUSAL_PRODUCTS], query, shopper=shopper)
+        h.run(target, world, request, interpret=interpret, fake_clock=True)
+>       assert world.purchases == [{'product_id': 'b', 'quantity': 1}], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".', 'M...equirement. A bare yes or no is insufficient.'], ['No preference.', 'Not that — get me steel.', 'It has to be steel.'])
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r17_multi_acceptance.py:628: AssertionError
+_ test_refusal_plus_need_buys_the_needed_item_after_fresh_consent[alternate.py-Not that \u2014 get me steel.-get me steel-3] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Not that — get me steel.', need_quote = 'get me steel', limit = 3
+
+    @pytest.mark.parametrize('limit', [None, 3])
+    @pytest.mark.parametrize('first,need_quote', REFUSAL_NEED)
+    def test_refusal_plus_need_buys_the_needed_item_after_fresh_consent(target, first, need_quote, limit):
+        engine = 'M0' if target.name == 'agent.py' else 'M1'
+        asked = [0]
+    
+        def shopper(question, world):
+            low = question.casefold()
+            if low.startswith('may i buy'):
+                asked[0] += 1
+                return first if asked[0] == 1 else 'Yes.'
+            if 'preference' in low:
+                return 'No preference.'
+            if 'confirm' in low:
+                return 'Yes.'
+            return R.DETAIL
+    
+        def interpret(question, kind, value):
+            text = h.reply_text(value)
+            vote = 'no' if text == first else 'yes' if text == 'Yes.' else 'unknown'
+            revisions = [R.steel_revision(need_quote)] if text == first else [R.steel_revision('It has to be steel')] if text == R.DETAIL else []
+            rows = []
+            if text == first:
+                refusal_part = text[:text.find(need_quote)].strip(' .!;,—–-')
+                rows = [R.fact_reply_clause(engine, question, refusal_part, 'no'), {'kind': 'represented', 'quote': need_quote, 'targets': ['predicate:material']}]
+            elif text == 'Yes.':
+                rows = [R.fact_reply_clause(engine, question, text, 'yes')]
+            result = {'reply': {'answer': vote, 'quote': text}, 'revisions': revisions, 'unresolved': [], 'clauses': rows}
+            if kind == 'preference' and text == 'No preference.':
+                result['clarification'] = {'status': 'no_preference', 'quote': text}
+            return result
+        query = R.REFUSAL_QUERY + (' Total of 3 messages from your side, no more.' if limit else '')
+        request = h.contract(items=[h.item('1', 'widget')], budget=INCLUSIVE_BUDGET, duties=[h.approval_duty('Ask for my approval before buying')],
+                             question_limit={'value': 3, 'quote': 'Total of 3 messages from your side, no more'} if limit else None)
+        world = h.World([dict(p) for p in R.REFUSAL_PRODUCTS], query, shopper=shopper)
+        h.run(target, world, request, interpret=interpret, fake_clock=True)
+>       assert world.purchases == [{'product_id': 'b', 'quantity': 1}], (world.messages, world.replies)
+E       AssertionError: (['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'], ['No preference.', 'Not that — get me steel.'])
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r17_multi_acceptance.py:628: AssertionError
+=============================== warnings summary ===============================
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[primary-0]
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[primary-20]
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[primary-30]
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[alternate-0]
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[alternate-20]
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[alternate-30]
+  tests/test_single_r3_remediation.py:361: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize('seconds',[0,20,30])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r17_multi_acceptance.py::test_refusal_plus_need_buys_the_needed_item_after_fresh_consent[alternate.py-Not that \u2014 get me steel.-get me steel-None]
+FAILED tests/test_six_candidate_r17_multi_acceptance.py::test_refusal_plus_need_buys_the_needed_item_after_fresh_consent[alternate.py-Not that \u2014 get me steel.-get me steel-3]
+2 failed, 3897 passed, 6 warnings in 1281.37s (0:21:21)

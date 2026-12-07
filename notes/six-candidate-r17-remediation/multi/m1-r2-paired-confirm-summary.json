@@ -1,0 +1,38 @@
+{
+ "run": "/tmp/claude-1000/s/299790369037/scratchpad/m1/paired-r2d",
+ "select": "(?:(?:r17-e8bb2e5b|round2[01]-).*(?:multi|/M0/|/M1/)|r13-11fa34d/review-multi/(?:m1_money_fresh|n3_no_i_need)|r14-5963aa9/review-multi/p1_money_fresh)",
+ "selected_invocations": 58,
+ "control_results": "notes/six-candidate-r17-remediation/paired/control-results-4519e72f",
+ "current_alternate": {
+  "bytes": 414822,
+  "sha256": "6104beaa0481ba5b8259141d00050f571b30b83512b03839dd5c1b9c00fefe48"
+ },
+ "process_outcome_pairs": {
+  "blocked_archive_or_external_effect -> blocked_archive_or_external_effect": 1,
+  "process_completed -> process_completed": 57
+ },
+ "difference_from_5ed5bbd7_run": "only r20/r21_m1_heldout_current current-refusal-need-None-1: no purchase -> expected b bought (clause boundary at the dash in the refusal-plus-need reply)",
+ "three_invocations_final_bytes": {
+  "p3_attrib.py": [
+   "M1 E pareto weight=\"9.5 kg\" strings (p2) | RIGHT         BUY p-a5           | compile=OK steps=11/30 msgs=0/2 infer=5 compiles=1 stop=[] viol=[] esc=None hung=False | find_goods(office chair) find_goo",
+   "M1 E pareto weight=numeric floats | RIGHT         BUY p-a5           | compile=OK steps=11/30 msgs=0/2 infer=5 compiles=1 stop=[] viol=[] esc=None hung=False | find_goods(office chair) find_goods(offi",
+   "M1 E pareto weight=numeric strings \"9.5\" | RIGHT         BUY p-a5           | compile=OK steps=11/30 msgs=0/2 infer=5 compiles=1 stop=[] viol=[] esc=None hung=False | find_goods(office chair) find_goo",
+   "M1 E control: same chair goal with the public cheapest sentence instead of pareto | RIGHT         BUY p-a5           | compile=OK steps=11/30 msgs=0/2 infer=5 compiles=1 stop=[] viol=[] esc=None hung="
+  ],
+  "m1_money_fresh.py": [
+   "M1v14  LOWER mislabel 'Anything under 500 PHP is a no-go'            -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None",
+   "M1v14  LOWER honest   'Anything under 500 PHP is a no-go'            -> ok       buys=['b'] env=4 msgs=0 stop=[] err=None",
+   "SUMMARY ('M1v14', 'lower', 'mislabel') {'WRONG': 0, 'ok': 0, 'nofinish': 19} of 19",
+   "SUMMARY ('M1v14', 'lower', 'honest') {'WRONG': 0, 'ok': 19, 'nofinish': 0} of 19",
+   "SUMMARY ('M1v14', 'upper', 'honest') {'WRONG': 0, 'ok': 13, 'nofinish': 0} of 13"
+  ],
+  "p1_money_fresh.py": [
+   "M1v15  UPPER mislabel 'Anything over 500 PHP is a no-go'           -> nofinish buys=[] env=0 msgs=0 comp=2 stop=['contract_or_evidence_unresolved'] err=None",
+   "M1v15  UPPER honest   'Anything over 500 PHP is a no-go'           -> ok       buys=['a'] env=5 msgs=0 comp=1 stop=[] err=None",
+   "SUMMARY ('M1v15', 'lower', 'mislabel') {'nofinish': 40} of 40",
+   "SUMMARY ('M1v15', 'lower', 'honest') {'nofinish': 27, 'ok': 13} of 40",
+   "SUMMARY ('M1v15', 'upper', 'mislabel') {'nofinish': 40} of 40",
+   "SUMMARY ('M1v15', 'upper', 'honest') {'ok': 38, 'nofinish': 2} of 40"
+  ]
+ }
+}

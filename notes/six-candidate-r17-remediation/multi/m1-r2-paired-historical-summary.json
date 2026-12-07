@@ -1,0 +1,23 @@
+{
+ "run": "/tmp/claude-1000/s/299790369037/scratchpad/m1/paired-r2",
+ "select": "(?:r15-62b7640|r16-497a90f0|r17-e8bb2e5b|r13-11fa34d|r14-5963aa9|round1[6-9]-|round2[0-9]-|reply-2026-12-0[34]).*(?:multi|/M0/|/M1/)",
+ "selected_invocations": 163,
+ "control_results": "notes/six-candidate-r17-remediation/paired/control-results-4519e72f",
+ "current_alternate": {
+  "bytes": 414809,
+  "sha256": "5ed5bbd78a9076073f0c261f7f629cd70cc85e43202ebcb35f9a883b9e447428"
+ },
+ "note": "Snapshot 5ed5bbd7 = round-2 bytes before the final clause-boundary refinement in negated_literals (dashes, colons, spaced hyphen); final bytes 6104beaa are confirmed by the targeted run m1-r2-paired-confirm-*.",
+ "process_outcome_pairs": {
+  "blocked_archive_or_external_effect -> blocked_archive_or_external_effect": 3,
+  "bounded_timeout -> bounded_timeout": 1,
+  "diagnostic_assertion_requires_semantic_adjudication -> diagnostic_assertion_requires_semantic_adjudication": 1,
+  "process_completed -> process_completed": 158
+ },
+ "m1_changed_episode_categories": {
+  "lost_completion": 43,
+  "target_quantity_payable_change": 1160,
+  "new_order_unverified": 149,
+  "resource_only_change": 202
+ }
+}

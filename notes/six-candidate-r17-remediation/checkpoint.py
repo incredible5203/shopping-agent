@@ -112,7 +112,7 @@ def main():
             expected = transform(expected, row)
         assert (ROOT / name).read_text() == expected, "Unrecorded post-freeze test change: " + name
     allowed = ALLOWED | {row["path"] for row in migrations["transforms"]}
-    changed = []
+    changed, other_operator = [], []
     for row in before["original_files"]:
         path = ROOT / row["path"]
         info = path.lstat()
@@ -124,7 +124,15 @@ def main():
             mode = "100755" if info.st_mode & 0o111 else "100644"
         digest = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
         if (len(data), digest, mode) != (row["bytes"], row["git_blob"], row["mode"]):
-            assert row["path"] in allowed, "Protected original changed: " + row["path"]
+            if row["path"] not in allowed:
+                # Another operator commits in this checkout. An original outside the
+                # task paths may differ only through their committed changes: the file
+                # equals HEAD and no commit by this task's author touched it.
+                authors = set(git("log", "--format=%an", before["starting_commit"] + "..HEAD", "--", row["path"]).decode().split("\n")) - {""}
+                assert authors and "iTopTech" not in authors, "Protected original changed: " + row["path"]
+                assert not git("status", "--porcelain", "--", row["path"]).strip(), "Uncommitted protected change: " + row["path"]
+                other_operator.append({"path": row["path"], "authors": sorted(authors)})
+                continue
             changed.append(row["path"])
     for name in {row["path"] for row in migrations["transforms"]}:
         expected = git("show", before["starting_commit"] + ":" + name).decode()
@@ -172,6 +180,7 @@ def main():
     result = {"starting_commit": before["starting_commit"], "head": git("rev-parse", "HEAD").decode().strip(),
               "stage": args.stage, "original_files_checked": len(before["original_files"]),
               "authorized_original_changes": sorted(changed),
+              "other_operator_committed_changes": other_operator,
               "adjudicated_frozen_fixture_corrections": sorted(corrected),
               "post_freeze_test_revisions": sorted({row["path"] for row in revisions}), "model_policy_asts_unchanged": True,
               "native_policy_asts_unchanged_except_recorded": True, "recorded_native_method_deltas": native_changed,

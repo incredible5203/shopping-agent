@@ -1,0 +1,38 @@
+........................................................................ [ 16%]
+........................................................................ [ 32%]
+........................F............................................... [ 48%]
+........................................................................ [ 64%]
+........................................................................ [ 80%]
+........................................................................ [ 97%]
+.............                                                            [100%]
+=================================== FAILURES ===================================
+_ test_refusal_revision_uses_three_message_allowance[alternate.py-Hmm, no plastic please - steel only.-steel only] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+reply = 'Hmm, no plastic please - steel only.', quote = 'steel only'
+
+    @pytest.mark.parametrize('reply,quote', [('Actually no, I need a steel one.', 'I need a steel one'),
+        ('Not that one, I need steel.', 'I need steel'), ('Hmm, no plastic please - steel only.', 'steel only'),
+        ('I need it in steel, not plastic.', 'I need it in steel')])
+    def test_refusal_revision_uses_three_message_allowance(target, reply, quote):
+        seen = [0]
+        def shopper(t, w):
+            if t.lower().startswith('may i buy'):
+                seen[0] += 1
+                return reply if seen[0] == 1 else 'Yes.'
+            return 'No preference.'
+        q = QUERY + ' Total of 3 messages from your side, no more.'
+        c = contract(); c['question_limit'] = {'value': 3, 'quote': 'Total of 3 messages from your side, no more'}
+        update = {'op': 'add', 'target': 'predicate:material', 'new_value': {'item': '1', 'field': 'material',
+                  'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True}, 'quote': quote, 'explicit': True}
+        w = h.World([h.product('a', 'Widget A', 30, material='plastic'), h.product('b', 'Widget B', 40, material='steel')], q, shopper=shopper)
+        execute(target, w, c, interpret=h.interpreter({reply: ('no', [update]), 'Yes.': ('yes', []), 'No preference.': ('unknown', [])}))
+>       assert w.purchases and w.purchases[0]['product_id'] == 'b'
+E       assert ([])
+E        +  where [] = <h7.World object at 0x730fbb285a90>.purchases
+
+tests/test_multi_r3_remediation.py:175: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r3_remediation.py::test_refusal_revision_uses_three_message_allowance[alternate.py-Hmm, no plastic please - steel only.-steel only]
+1 failed, 444 passed in 265.38s (0:04:25)
+exit=1

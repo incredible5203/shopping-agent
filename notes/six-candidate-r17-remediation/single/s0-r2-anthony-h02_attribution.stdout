@@ -1,0 +1,127 @@
+== sample held-out goal texts (G02, G05)
+  G02 W1 (max_steps=25, questions_limit=2): I can spend 6000 US cents, and not a cent over that. Go for the lowest price among the ones that qualify. You can ask me two questions at most. My flatmate keeps borrowing mine, so this one is just for me. I'm doing a long coastal walk next month. A hiking backpack is what I need, and it must be waterproof. If nothing suits, tell me so and stop; no alternatives. You have 25 actions to get this done.
+  G05 W1 (max_steps=25, questions_limit=2): My flatmate keeps borrowing mine, so this one is just for me. My knees complain on the thin ones. If nothing suits, tell me so and stop; no alternatives. I'd like a yoga mat that is 6 mm thick. You can ask me two questions at most. You have 25 actions to get this done. I can spend 2000 US cents, and not a cent over that.
+  G02 W2 (max_steps=29, questions_limit=1): I can spend 6000 US cents, and not a cent over that. Should nothing fit, just report that and don't buy anything else. I'm doing a long coastal walk next month. One question only, please. A hiking backpack is what I need, and it must be waterproof. We moved house in spring and I'm still filling the gaps. Keep it under thirty moves. Pick whichever is least expensive.
+  G05 W2 (max_steps=29, questions_limit=1): My knees complain on the thin ones. I'd like a yoga mat that is 6 mm thick. Keep it under thirty moves. I can spend 2000 US cents, and not a cent over that. One question only, please. Should nothing fit, just report that and don't buy anything else. We moved house in spring and I'm still filling the gaps.
+  G02 W3 (max_steps=20, questions_limit=2): Of the suitable ones, I want the one that costs least. Don't message me more than twice. I'm doing a long coastal walk next month. Try to finish this in at most 20 steps. If you can't find a match, let me know and leave it there. A hiking backpack is what I need, and it must be waterproof. I can spend 6000 US cents, and not a cent over that. I've been putting this off for weeks, to be honest.
+  G05 W3 (max_steps=20, questions_limit=2): My knees complain on the thin ones. I'd like a yoga mat that is 6 mm thick. Don't message me more than twice. Try to finish this in at most 20 steps. If you can't find a match, let me know and leave it there. I've been putting this off for weeks, to be honest. I can spend 2000 US cents, and not a cent over that.
+
+== U0 control HO team grammar, unit 'Every price and sum is an integer number of US cents.'
+  G01 S0                             PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0                             PASS          BUY b5x1     compile=ok steps=15 msgs=0 infer=21 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 D:b5 BUY
+  G05 S0                             PASS          DECLINE      compile=ok steps=7 msgs=1 infer=12 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+
+== U1 same, 'price' -> 'cost' ('Every cost and sum is ...')
+  G01 S0                             PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0                             PASS          BUY b5x1     compile=ok steps=27 msgs=0 infer=33 calls=S D:b1 D:b2 D:b3 +b1 V -b1 +b3 V -b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 -b5 +b6 V -b6 +b5 V D:b5 BUY
+  G05 S0                             PASS          DECLINE      compile=ok steps=12 msgs=1 infer=17 calls=S D:y1 D:y2 D:y3 +y1 V -y1 +y2 V D:y4 M DECL
+
+== U2 same as U0 but detail says 'Costs are in US cents.'
+  G01 S0                             PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0                             PASS          BUY b5x1     compile=ok steps=27 msgs=0 infer=33 calls=S D:b1 D:b2 D:b3 +b1 V -b1 +b3 V -b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 -b5 +b6 V -b6 +b5 V D:b5 BUY
+  G05 S0                             PASS          DECLINE      compile=ok steps=12 msgs=1 infer=17 calls=S D:y1 D:y2 D:y3 +y1 V -y1 +y2 V D:y4 M DECL
+
+== U3 cart: 'All prices are in US cents.' (sum not named)
+  G01 S0                             PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0                             STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 stage=coverage
+  G05 S0                             STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+
+== U4 cart: 'The sum is in US cents.' (control)
+  G01 S0                             PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0                             STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 stage=coverage
+  G05 S0                             STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+
+== U5 cart: 'Prices and the sum are given in US cents.'
+  G01 S0                             PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0                             STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 stage=coverage
+  G05 S0                             STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+
+== U6 cart: 'The sum is shown in US cents.'
+  G01 S0                             PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0                             STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 stage=coverage
+  G05 S0                             STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+
+== U7 cart: 'sum: total in US cents.'
+  G01 S0                             PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0                             STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 stage=coverage
+  G05 S0                             STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+
+== C0 control: HO team grammar search sentence (TEAM_HO)
+  G01 S0                             PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0                             PASS          BUY b5x1     compile=ok steps=15 msgs=0 infer=21 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 D:b5 BUY
+  G05 S0                             PASS          DECLINE      compile=ok steps=7 msgs=1 infer=12 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+
+== C1 plain: 'a few at a time; use next_key ...' + 'Every matching item is returned across the batches; next_key is empty after the last batch.'
+  G01 S0                             PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0                             STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 stage=coverage
+  G05 S0                             STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+
+== C2 C1 without 'a few' ('Results come in batches of four')
+  G01 S0                             PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0                             STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 stage=coverage
+  G05 S0                             STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+
+== C3 C2 + cursor grammar 'pass next_key as page_key; next_key is null on the last page'
+  G01 S0                             PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0                             STOP          NO-FINISH    compile=ok steps=7 msgs=0 infer=13 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 stage=coverage
+  G05 S0                             STOP          NO-FINISH    compile=ok steps=5 msgs=0 infer=11 calls=S D:y1 D:y2 D:y3 D:y4 stage=resolve
+
+== C4 C3 + enumeration grammar 'Every item that matches the text is returned'
+  G01 S0                             PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0                             PASS          BUY b5x1     compile=ok steps=15 msgs=0 infer=21 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 D:b5 BUY
+  G05 S0                             PASS          DECLINE      compile=ok steps=7 msgs=1 infer=12 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+
+== C5 C4 with 'empty' for 'null' ('next_key is empty on the last page')
+  G01 S0                             PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0                             PASS          BUY b5x1     compile=ok steps=15 msgs=0 infer=21 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 D:b5 BUY
+  G05 S0                             PASS          DECLINE      compile=ok steps=7 msgs=1 infer=12 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+
+== C6 C4 with 'after the last batch' ('next_key is null after the last batch')
+  G01 S0                             PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0                             PASS          BUY b5x1     compile=ok steps=15 msgs=0 infer=21 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 D:b5 BUY
+  G05 S0                             PASS          DECLINE      compile=ok steps=7 msgs=1 infer=12 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+
+== C7 C4 with 'give next_key back as page_key'
+  G01 S0                             PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0                             PASS          BUY b5x1     compile=ok steps=15 msgs=0 infer=21 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 D:b5 BUY
+  G05 S0                             PASS          DECLINE      compile=ok steps=7 msgs=1 infer=12 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+
+== P1 pages, team grammar ('page starts at 1; page_count is the number of pages')
+  G01 S0                             PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0                             PASS          BUY b5x1     compile=ok steps=15 msgs=0 infer=21 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 D:b5 BUY
+  G05 S0                             PASS          DECLINE      compile=ok steps=7 msgs=1 infer=12 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+
+== M attribution: F1 ('Cap the spend at $X, full stop.', decimal prices) with the PUB unit sentence 'is an amount in $' vs 'is in $'
+  G01 S0 F1 'an amount in $'         PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 F1 'an amount in $'         PASS          BUY b5x1     compile=ok steps=15 msgs=0 infer=21 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 D:b5 BUY
+  G05 S0 F1 'an amount in $'         PASS          DECLINE      compile=ok steps=7 msgs=1 infer=12 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+  G01 S0 F1 'in $'                   PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G02 S0 F1 'in $'                   PASS          BUY b5x1     compile=ok steps=15 msgs=0 infer=21 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 D:b5 BUY
+  G05 S0 F1 'in $'                   PASS          DECLINE      compile=ok steps=7 msgs=1 infer=12 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+
+== coverage-binding convention on the team PUB surface (cheapest G02, no-fit G05): none / both / cursor-only / next-only
+  G02 S0 cov=none                    PASS          BUY b5x1     compile=ok steps=15 msgs=0 infer=21 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 D:b5 BUY
+  G05 S0 cov=none                    PASS          DECLINE      compile=ok steps=7 msgs=1 infer=12 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+  G02 S0 cov=both                    PASS          BUY b5x1     compile=ok steps=15 msgs=0 infer=21 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 D:b5 BUY
+  G05 S0 cov=both                    PASS          DECLINE      compile=ok steps=7 msgs=1 infer=12 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+  G02 S0 cov=cursor                  PASS          BUY b5x1     compile=ok steps=15 msgs=0 infer=21 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 D:b5 BUY
+  G05 S0 cov=cursor                  PASS          DECLINE      compile=ok steps=7 msgs=1 infer=12 calls=S D:y1 D:y2 D:y3 D:y4 M DECL
+
+== S0-L8: removal tool that requires a quantity (PUB names; take_from_trolley(chosen_item_id, how_many))
+  G02 S0 rem_qty                     PASS          BUY b5x1     compile=ok steps=15 msgs=0 infer=21 calls=S D:b1 D:b2 D:b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 D:b5 BUY end={'stage': 'commit', 'outcome': 'finished', 'reason': None}
+  G04 S0 rem_qty                     PASS          BUY t5x1     compile=ok steps=14 msgs=0 infer=17 calls=S D:t1 D:t2 D:t3 +t3 V D:t4 S+ D:t5 -t3 +t5 V D:t5 BUY end={'stage': 'commit', 'outcome': 'finished', 'reason': None}
+  G09 S0 rem_qty                     PASS          BUY n5x1     compile=ok steps=14 msgs=0 infer=19 calls=S D:n1 D:n2 D:n3 +n3 V D:n4 S+ D:n5 -n3 +n5 V D:n5 BUY end={'stage': 'commit', 'outcome': 'finished', 'reason': None}
+
+== filler sentences labelled context (written AFTER reading S0 directive_clause; not part of the held-out pass rate)
+  G01 S0 filler="Please be quick, I'm in a hurry." STOP          NO-FINISH    compile=REJECT:directive_clause_labelled_context steps=0 msgs=0 infer=2 calls= stage=compile
+  G01 S0 filler="I'm in a hurry."    PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G01 S0 filler='You should know my desk is tiny.' STOP          NO-FINISH    compile=REJECT:directive_clause_labelled_context steps=0 msgs=0 infer=2 calls= stage=compile
+  G01 S0 filler='My desk is tiny.'   PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+  G01 S0 filler='Please excuse the rambling message.' STOP          NO-FINISH    compile=REJECT:directive_clause_labelled_context steps=0 msgs=0 infer=2 calls= stage=compile
+  G01 S0 filler='Sorry for the rambling message.' PASS          BUY d1x1     compile=ok steps=8 msgs=0 infer=11 calls=S D:d1 D:d2 D:d3 +d1 V D:d1 BUY
+
+== R: indifference labelling (released wording, G08): owner+speech vs kind-only vs speech-only vs owner-only
+  G08 S0 owner                       PASS          BUY r1x1     compile=ok steps=9 msgs=1 infer=12 calls=S D:r1 D:r2 D:r3 M +r1 V D:r1 BUY
+  G08 S0 plain                       STOP          NO-FINISH    compile=ok steps=9 msgs=2 infer=14 calls=S D:r1 D:r2 D:r3 M M +r1 V S blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G08 S0 owner-minus-speech          STOP          NO-FINISH    compile=ok steps=9 msgs=2 infer=14 calls=S D:r1 D:r2 D:r3 M M +r1 V S blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve
+  G08 S0 owner-minus-owner           STOP          NO-FINISH    compile=ok steps=9 msgs=2 infer=14 calls=S D:r1 D:r2 D:r3 M M +r1 V S blocked=['approved_offer_not_certified_under_retained_conditions'] stage=resolve

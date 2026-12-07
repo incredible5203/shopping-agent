@@ -232,3 +232,53 @@ There are no native-method deltas.
 - Literal yes/no parsing is deferred (D.2).
 - Hidden needs can still be missed under a limited question budget.
 - Offline evidence only.
+
+## Round two (after the first release checkpoint)
+
+The first release adjudication (`7feb322e`) blocked M1. M1 advances to `v20`; M0 is
+unchanged at `v21` (`b5690509…`, the bytes submitted on hot2).
+
+| Engine | Identity | Bytes | SHA-256 |
+|---|---|---:|---|
+| M1 | `multi_optimizer.basket_frontier.v20` | 414822 | `6104beaa0481ba5b8259141d00050f571b30b83512b03839dd5c1b9c00fefe48` |
+
+**Blocking issue: exclusions already owned by a money bound or objective.**
+`source_obligations` (:2311) no longer demands a separate hard `ne` row when
+`exclusion_owner` (:2319) holds, in one of two cases:
+- A money owner whose quote covers the sentence and holds its single operand with the same
+  value and literal unit, with nothing else excluded. The existing money-proposition check
+  still validates the relation.
+- A Pareto objective of at least two criteria whose quote covers a dominance exclusion.
+
+"Skip anything black", a mismatched value or unit, and broad objective quotes still refuse.
+
+| Invocation | Control | v19 | v20 |
+|---|---|---|---|
+| 0053 `p3_attrib` G8 chair | p-a5 | compile reject | p-a5 |
+| 0312 honest "under 500 PHP is a no-go" | ok | stop | ok |
+| 0370 honest "over 500 PHP is a no-go" | ok | stop | ok |
+
+Mislabelled directions stay money-debt stops.
+
+**Reply checked against the raw text (plan §5).**
+- `negated_literals` (:1450) reads "neither X nor Y" and "not X or Y" as excluding both.
+- `reply_label_conflict` (:1470) blocks a positive label on a value the reply negates, and a
+  negative label on a value the reply affirms. It applies to clarification answers (:4175),
+  reply revisions (:3984) and the paraphrase witness (:3362).
+- "Neither steel nor aluminium." no longer buys steel. "Either steel or aluminium." still
+  does.
+
+**Gates.**
+- MULTI-loading files (63, including both frozen files, the reserve requests and 22 new tests
+  in `tests/test_six_candidate_r17_multi_m1_round2.py`): 9834 passed, 0 failed
+  (`m1-r2-multi-gate-2/`).
+- Historical rechecks with control-side reuse: 163 invocations on interim bytes and 58 on
+  the final bytes. M1-attributed bad lines fell from 216 to 182 (full run) and from 98 to 64
+  (final-bytes run). No driver is above the control; the remaining lines are pinned older
+  engines or tallies equal on both sides.
+
+**Limits.**
+- Money ownership covers a single operand.
+- Pareto ownership needs explicit dominance wording.
+- The polarity reader is an English grammar and fails toward stopping.
+- A contradicted label stops without a re-ask; literal yes/no parsing is D.2.

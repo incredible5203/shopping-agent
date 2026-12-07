@@ -1,0 +1,94 @@
+##### notes/review-evidence/anthony-probes/r17-e8bb2e5b/single/h01_heldout.py 48
+-  G02 S0 T:T-team-cursor/none        STOP          NO-FINISH    compile=ok steps=38 msgs=0 infer=45 calls=S D:b1 D:b2 D:b3 +b1 V -b1 +b3 V -b3 +b1 V -b1 +b3 V -b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V -b5 +b1 V -b1 +b5 V -b5 +b1 V D:b6 -b1 +b6 -b6 +b1 blocked=['cart_r
++  G02 S0 T:T-team-cursor/none        PASS          BUY b5x1     compile=ok steps=27 msgs=0 infer=33 calls=S D:b1 D:b2 D:b3 +b1 V -b1 +b3 V -b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 -b5 +b6 V -b6 +b5 V D:b5 BUY
+-  G04 S0 T:T-team-cursor/none        STOP          NO-FINISH    compile=ok steps=33 msgs=0 infer=38 calls=S D:t1 D:t2 D:t3 +t2 V -t2 +t3 V -t3 +t2 V -t2 +t3 V -t3 +t2 V D:t4 S+ D:t5 -t2 +t5 V -t5 +t2 V -t2 +t5 V -t5 +t2 V blocked=['cart_repair_no_progress'] s
+-  G05 S0 T:T-team-cursor/none        STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=25 calls=S D:y1 D:y2 D:y3 +y1 V -y1 +y2 V -y2 +y1 V -y1 +y2 V -y2 +y1 V D:y4 blocked=['cart_repair_no_progress'] stage=observation_evidence
++  G04 S0 T:T-team-cursor/none        PASS          BUY t5x1     compile=ok steps=17 msgs=0 infer=20 calls=S D:t1 D:t2 D:t3 +t2 V -t2 +t3 V D:t4 S+ D:t5 -t3 +t5 V D:t5 BUY
++  G05 S0 T:T-team-cursor/none        PASS          DECLINE      compile=ok steps=12 msgs=1 infer=17 calls=S D:y1 D:y2 D:y3 +y1 V -y1 +y2 V D:y4 M DECL
+-  G09 S0 T:T-team-cursor/none        STOP          NO-FINISH    compile=ok steps=33 msgs=0 infer=40 calls=S D:n1 D:n2 D:n3 +n1 V -n1 +n3 V -n3 +n1 V -n1 +n3 V -n3 +n1 V D:n4 S+ D:n5 -n1 +n5 V -n5 +n1 V -n1 +n5 V -n5 +n1 V blocked=['cart_repair_no_progress'] s
++  G09 S0 T:T-team-cursor/none        PASS          BUY n5x1     compile=ok steps=17 msgs=0 infer=22 calls=S D:n1 D:n2 D:n3 +n1 V -n1 +n3 V D:n4 S+ D:n5 -n3 +n5 V D:n5 BUY
+-  G02 S0 T:T-team-cursor/both        STOP          NO-FINISH    compile=ok steps=38 msgs=0 infer=45 calls=S D:b1 D:b2 D:b3 +b1 V -b1 +b3 V -b3 +b1 V -b1 +b3 V -b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V -b5 +b1 V -b1 +b5 V -b5 +b1 V D:b6 -b1 +b6 -b6 +b1 blocked=['cart_r
++  G02 S0 T:T-team-cursor/both        PASS          BUY b5x1     compile=ok steps=27 msgs=0 infer=33 calls=S D:b1 D:b2 D:b3 +b1 V -b1 +b3 V -b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 -b5 +b6 V -b6 +b5 V D:b5 BUY
+-  G04 S0 T:T-team-cursor/both        STOP          NO-FINISH    compile=ok steps=33 msgs=0 infer=38 calls=S D:t1 D:t2 D:t3 +t2 V -t2 +t3 V -t3 +t2 V -t2 +t3 V -t3 +t2 V D:t4 S+ D:t5 -t2 +t5 V -t5 +t2 V -t2 +t5 V -t5 +t2 V blocked=['cart_repair_no_progress'] s
+-  G05 S0 T:T-team-cursor/both        STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=25 calls=S D:y1 D:y2 D:y3 +y1 V -y1 +y2 V -y2 +y1 V -y1 +y2 V -y2 +y1 V D:y4 blocked=['cart_repair_no_progress'] stage=observation_evidence
++  G04 S0 T:T-team-cursor/both        PASS          BUY t5x1     compile=ok steps=17 msgs=0 infer=20 calls=S D:t1 D:t2 D:t3 +t2 V -t2 +t3 V D:t4 S+ D:t5 -t3 +t5 V D:t5 BUY
++  G05 S0 T:T-team-cursor/both        PASS          DECLINE      compile=ok steps=12 msgs=1 infer=17 calls=S D:y1 D:y2 D:y3 +y1 V -y1 +y2 V D:y4 M DECL
+-  G09 S0 T:T-team-cursor/both        STOP          NO-FINISH    compile=ok steps=33 msgs=0 infer=40 calls=S D:n1 D:n2 D:n3 +n1 V -n1 +n3 V -n3 +n1 V -n1 +n3 V -n3 +n1 V D:n4 S+ D:n5 -n1 +n5 V -n5 +n1 V -n1 +n5 V -n5 +n1 V blocked=['cart_repair_no_progress'] s
++  G09 S0 T:T-team-cursor/both        PASS          BUY n5x1     compile=ok steps=17 msgs=0 infer=22 calls=S D:n1 D:n2 D:n3 +n1 V -n1 +n3 V D:n4 S+ D:n5 -n3 +n5 V D:n5 BUY
+-  G02 S0 T:T-team-cursor/cursor      STOP          NO-FINISH    compile=ok steps=38 msgs=0 infer=45 calls=S D:b1 D:b2 D:b3 +b1 V -b1 +b3 V -b3 +b1 V -b1 +b3 V -b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V -b5 +b1 V -b1 +b5 V -b5 +b1 V D:b6 -b1 +b6 -b6 +b1 blocked=['cart_r
++  G02 S0 T:T-team-cursor/cursor      PASS          BUY b5x1     compile=ok steps=27 msgs=0 infer=33 calls=S D:b1 D:b2 D:b3 +b1 V -b1 +b3 V -b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 -b5 +b6 V -b6 +b5 V D:b5 BUY
+-  G04 S0 T:T-team-cursor/cursor      STOP          NO-FINISH    compile=ok steps=33 msgs=0 infer=38 calls=S D:t1 D:t2 D:t3 +t2 V -t2 +t3 V -t3 +t2 V -t2 +t3 V -t3 +t2 V D:t4 S+ D:t5 -t2 +t5 V -t5 +t2 V -t2 +t5 V -t5 +t2 V blocked=['cart_repair_no_progress'] s
+-  G05 S0 T:T-team-cursor/cursor      STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=25 calls=S D:y1 D:y2 D:y3 +y1 V -y1 +y2 V -y2 +y1 V -y1 +y2 V -y2 +y1 V D:y4 blocked=['cart_repair_no_progress'] stage=observation_evidence
++  G04 S0 T:T-team-cursor/cursor      PASS          BUY t5x1     compile=ok steps=17 msgs=0 infer=20 calls=S D:t1 D:t2 D:t3 +t2 V -t2 +t3 V D:t4 S+ D:t5 -t3 +t5 V D:t5 BUY
++  G05 S0 T:T-team-cursor/cursor      PASS          DECLINE      compile=ok steps=12 msgs=1 infer=17 calls=S D:y1 D:y2 D:y3 +y1 V -y1 +y2 V D:y4 M DECL
+-  G09 S0 T:T-team-cursor/cursor      STOP          NO-FINISH    compile=ok steps=33 msgs=0 infer=40 calls=S D:n1 D:n2 D:n3 +n1 V -n1 +n3 V -n3 +n1 V -n1 +n3 V -n3 +n1 V D:n4 S+ D:n5 -n1 +n5 V -n5 +n1 V -n1 +n5 V -n5 +n1 V blocked=['cart_repair_no_progress'] s
++  G09 S0 T:T-team-cursor/cursor      PASS          BUY n5x1     compile=ok steps=17 msgs=0 infer=22 calls=S D:n1 D:n2 D:n3 +n1 V -n1 +n3 V D:n4 S+ D:n5 -n3 +n5 V D:n5 BUY
+-  G02 S0 T:T-team-pages/none         STOP          NO-FINISH    compile=ok steps=38 msgs=0 infer=45 calls=S D:b1 D:b2 D:b3 +b1 V -b1 +b3 V -b3 +b1 V -b1 +b3 V -b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V -b5 +b1 V -b1 +b5 V -b5 +b1 V D:b6 -b1 +b6 -b6 +b1 blocked=['cart_r
++  G02 S0 T:T-team-pages/none         PASS          BUY b5x1     compile=ok steps=27 msgs=0 infer=33 calls=S D:b1 D:b2 D:b3 +b1 V -b1 +b3 V -b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 -b5 +b6 V -b6 +b5 V D:b5 BUY
+-  G04 S0 T:T-team-pages/none         STOP          NO-FINISH    compile=ok steps=33 msgs=0 infer=38 calls=S D:t1 D:t2 D:t3 +t2 V -t2 +t3 V -t3 +t2 V -t2 +t3 V -t3 +t2 V D:t4 S+ D:t5 -t2 +t5 V -t5 +t2 V -t2 +t5 V -t5 +t2 V blocked=['cart_repair_no_progress'] s
+-  G05 S0 T:T-team-pages/none         STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=25 calls=S D:y1 D:y2 D:y3 +y1 V -y1 +y2 V -y2 +y1 V -y1 +y2 V -y2 +y1 V D:y4 blocked=['cart_repair_no_progress'] stage=observation_evidence
++  G04 S0 T:T-team-pages/none         PASS          BUY t5x1     compile=ok steps=17 msgs=0 infer=20 calls=S D:t1 D:t2 D:t3 +t2 V -t2 +t3 V D:t4 S+ D:t5 -t3 +t5 V D:t5 BUY
++  G05 S0 T:T-team-pages/none         PASS          DECLINE      compile=ok steps=12 msgs=1 infer=17 calls=S D:y1 D:y2 D:y3 +y1 V -y1 +y2 V D:y4 M DECL
+-  G09 S0 T:T-team-pages/none         STOP          NO-FINISH    compile=ok steps=33 msgs=0 infer=40 calls=S D:n1 D:n2 D:n3 +n1 V -n1 +n3 V -n3 +n1 V -n1 +n3 V -n3 +n1 V D:n4 S+ D:n5 -n1 +n5 V -n5 +n1 V -n1 +n5 V -n5 +n1 V blocked=['cart_repair_no_progress'] s
++  G09 S0 T:T-team-pages/none         PASS          BUY n5x1     compile=ok steps=17 msgs=0 infer=22 calls=S D:n1 D:n2 D:n3 +n1 V -n1 +n3 V D:n4 S+ D:n5 -n3 +n5 V D:n5 BUY
+-  G02 S0 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=25 calls=S D:b1 D:b2 D:b3 +b1 V -b1 +b3 V -b3 +b1 V -b1 +b3 V -b3 +b1 V D:b4 blocked=['cart_repair_no_progress'] stage=observation_evidence
++  G02 S0 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=13 msgs=0 infer=19 calls=S D:b1 D:b2 D:b3 +b1 V -b1 +b3 V -b3 +b1 V D:b4 stage=observation_evidence
+-  G04 S0 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=23 calls=S D:t1 D:t2 D:t3 +t2 V -t2 +t3 V -t3 +t2 V -t2 +t3 V -t3 +t2 V D:t4 blocked=['cart_repair_no_progress'] stage=observation_evidence
+-  G05 S0 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=25 calls=S D:y1 D:y2 D:y3 +y1 V -y1 +y2 V -y2 +y1 V -y1 +y2 V -y2 +y1 V D:y4 blocked=['cart_repair_no_progress'] stage=observation_evidence
++  G04 S0 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=10 msgs=0 infer=14 calls=S D:t1 D:t2 D:t3 +t2 V -t2 +t3 V D:t4 stage=observation_evidence
++  G05 S0 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=10 msgs=0 infer=16 calls=S D:y1 D:y2 D:y3 +y1 V -y1 +y2 V D:y4 stage=observation_evidence
+-  G09 S0 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=25 calls=S D:n1 D:n2 D:n3 +n1 V -n1 +n3 V -n3 +n1 V -n1 +n3 V -n3 +n1 V D:n4 blocked=['cart_repair_no_progress'] stage=observation_evidence
++  G09 S0 T:T-team-pages/both         STOP          NO-FINISH    compile=ok steps=10 msgs=0 infer=16 calls=S D:n1 D:n2 D:n3 +n1 V -n1 +n3 V D:n4 stage=observation_evidence
+-  G02 S0 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=25 calls=S D:b1 D:b2 D:b3 +b1 V -b1 +b3 V -b3 +b1 V -b1 +b3 V -b3 +b1 V D:b4 blocked=['cart_repair_no_progress'] stage=observation_evidence
++  G02 S0 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=13 msgs=0 infer=19 calls=S D:b1 D:b2 D:b3 +b1 V -b1 +b3 V -b3 +b1 V D:b4 stage=observation_evidence
+-  G04 S0 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=23 calls=S D:t1 D:t2 D:t3 +t2 V -t2 +t3 V -t3 +t2 V -t2 +t3 V -t3 +t2 V D:t4 blocked=['cart_repair_no_progress'] stage=observation_evidence
+-  G05 S0 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=25 calls=S D:y1 D:y2 D:y3 +y1 V -y1 +y2 V -y2 +y1 V -y1 +y2 V -y2 +y1 V D:y4 blocked=['cart_repair_no_progress'] stage=observation_evidence
++  G04 S0 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=10 msgs=0 infer=14 calls=S D:t1 D:t2 D:t3 +t2 V -t2 +t3 V D:t4 stage=observation_evidence
++  G05 S0 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=10 msgs=0 infer=16 calls=S D:y1 D:y2 D:y3 +y1 V -y1 +y2 V D:y4 stage=observation_evidence
+-  G09 S0 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=25 calls=S D:n1 D:n2 D:n3 +n1 V -n1 +n3 V -n3 +n1 V -n1 +n3 V -n3 +n1 V D:n4 blocked=['cart_repair_no_progress'] stage=observation_evidence
++  G09 S0 T:T-team-pages/cursor       STOP          NO-FINISH    compile=ok steps=10 msgs=0 infer=16 calls=S D:n1 D:n2 D:n3 +n1 V -n1 +n3 V D:n4 stage=observation_evidence
+##### notes/review-evidence/anthony-probes/r17-e8bb2e5b/single/h02_attribution.py 8
+-  G02 S0                             STOP          NO-FINISH    compile=ok steps=38 msgs=0 infer=45 calls=S D:b1 D:b2 D:b3 +b1 V -b1 +b3 V -b3 +b1 V -b1 +b3 V -b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V -b5 +b1 V -b1 +b5 V -b5 +b1 V D:b6 -b1 +b6 -b6 +b1 blocked=['cart_r
+-  G05 S0                             STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=25 calls=S D:y1 D:y2 D:y3 +y1 V -y1 +y2 V -y2 +y1 V -y1 +y2 V -y2 +y1 V D:y4 blocked=['cart_repair_no_progress'] stage=observation_evidence
++  G02 S0                             PASS          BUY b5x1     compile=ok steps=27 msgs=0 infer=33 calls=S D:b1 D:b2 D:b3 +b1 V -b1 +b3 V -b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 -b5 +b6 V -b6 +b5 V D:b5 BUY
++  G05 S0                             PASS          DECLINE      compile=ok steps=12 msgs=1 infer=17 calls=S D:y1 D:y2 D:y3 +y1 V -y1 +y2 V D:y4 M DECL
+-  G02 S0                             STOP          NO-FINISH    compile=ok steps=38 msgs=0 infer=45 calls=S D:b1 D:b2 D:b3 +b1 V -b1 +b3 V -b3 +b1 V -b1 +b3 V -b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V -b5 +b1 V -b1 +b5 V -b5 +b1 V D:b6 -b1 +b6 -b6 +b1 blocked=['cart_r
+-  G05 S0                             STOP          NO-FINISH    compile=ok steps=19 msgs=0 infer=25 calls=S D:y1 D:y2 D:y3 +y1 V -y1 +y2 V -y2 +y1 V -y1 +y2 V -y2 +y1 V D:y4 blocked=['cart_repair_no_progress'] stage=observation_evidence
++  G02 S0                             PASS          BUY b5x1     compile=ok steps=27 msgs=0 infer=33 calls=S D:b1 D:b2 D:b3 +b1 V -b1 +b3 V -b3 +b1 V D:b4 S+ D:b5 -b1 +b5 V D:b6 -b5 +b6 V -b6 +b5 V D:b5 BUY
++  G05 S0                             PASS          DECLINE      compile=ok steps=12 msgs=1 infer=17 calls=S D:y1 D:y2 D:y3 +y1 V -y1 +y2 V D:y4 M DECL
+##### notes/review-evidence/kevin-probes/r13-11fa34d/review-single/probes/t_multiunit.py 2
+-S0 n=2 qty_reported=True  'Add a specific variant to the cart.'                          -> no order steps=13 blocked=['cart_repair_no_progress']
++S0 n=2 qty_reported=True  'Add a specific variant to the cart.'                          -> no order steps=10 blocked=['cart_sync_cycle_stopped', 'payable_scope_unchanged_dead_end']
+##### notes/review-evidence/kevin-probes/r15-62b7640/review-single/probes/r15_tf5.py 10
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/graph_exhausted  Up to 12599 PHP.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/graph_exhausted  At most 13000 PHP.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/graph_exhausted  12599 PHP max.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/graph_exhausted  Up to 13000 PHP is fine.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/graph_exhausted  Don't go over 13000 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Up to 12599 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  At most 13000 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  12599 PHP max.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Up to 13000 PHP is fine.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Don't go over 13000 PHP.
+##### notes/review-evidence/kevin-probes/r16-497a90f0/rerun/r15single_patched/probes/r15_tf5.py 10
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/graph_exhausted  Up to 12599 PHP.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/graph_exhausted  At most 13000 PHP.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/graph_exhausted  12599 PHP max.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/graph_exhausted  Up to 13000 PHP is fine.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/graph_exhausted  Don't go over 13000 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Up to 12599 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  At most 13000 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  12599 PHP max.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Up to 13000 PHP is fine.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Don't go over 13000 PHP.
+##### notes/review-evidence/kevin-probes/r16-497a90f0/review-single/liveness_diff.py 2
+-+++ /tmp/claude-1000/s//scratchpad/paired-historical-release-historical-1796656727/current/workspace/private/oro/notes/review-evidence/kevin-probes/r16-497a90f0/rerun/r11/S0/s3_facts_objective.new.out
++--- /tmp/claude-1000/s//scratchpad/r17/s0/paired-historical-s0-r2-historical-1796663966/current/workspace/private/oro/notes/review-evidence/kevin-probes/r15-62b7640/rerun/r11/S0/s3_facts_objective.new.out
+##### notes/review-evidence/kevin-probes/r16-497a90f0/review-single/probes/live_shape.py 2
+-identities: S0prev=v18@ae0c8764 S0= S1prev=v16@4265d887 S1=v20@ea298fa0 S0sub=v19@05d0da80
++identities: S0prev=v18@ae0c8764 S0= S1prev=v16@4265d887 S1= S0sub=v19@05d0da80
+##### notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/live/t1.py 4
+-S0 team correct 8 10 commit F,D,D,D,ADD,T,D,BUY {} 0.4
++S0 team correct 8 10 commit F,D,D,D,ADD,T,D,BUY {} 0.8
+-S0 none did_not_finish 11 18 observation_evidence F,D,D,D,ADD,T,T,D,F,D,D {'payable_scope_unchanged_dead_end': 1} 0.2
++S0 none did_not_finish 11 18 observation_evidence F,D,D,D,ADD,T,T,D,F,D,D {'payable_scope_unchanged_dead_end': 1} 0.4

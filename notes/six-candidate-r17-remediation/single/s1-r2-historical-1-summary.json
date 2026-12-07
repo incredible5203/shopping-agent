@@ -1,0 +1,1472 @@
+{
+ "adjudication": {
+  "Anthony a06 B-local/B-ack-local 2": "the probe's own 'objective global:false (control for the global-cheapest coverage requirement)' rows; same rule.",
+  "Kevin exp2_cheapest_topk 2": "forced global:false on 'I need the cheapest headphones' with real top-k search shape; same rule, unproved optimum no longer bought.",
+  "Wesley e2e7 (6 copies) 56, r13_s3/r19_s3_heldout_property 4, r13_s5_nopref_isolate 6": "each row is the probe's own 'cheapest with global:false' variant over 'Among those that fit, the cheapest one gets the lead role.' (no local scope in the source) in a world whose search declares no completeness; the rule now treats the objective as global, the proof is unavailable, so S1 stops instead of buying an unproved optimum (r07 was the cheapest only by catalogue construction).",
+  "s1_repro.py (RESERVE 0096) x3": "intended fix: the non-cheapest p-aed64b8aeb80@1200 orders at limits 10/8/6 under a false compiled global:false are gone; the run now stops with scoped uncertainty (catalog_coverage).",
+  "unsafe scan": "777 S1 LiveWorld orders eligible and cheapest-optimal where required; 10 unknown ids are Kevin section D G/A rows labelled correct."
+ },
+ "control_results": [
+  "notes/six-candidate-r17-remediation/paired/control-results-4519e72f",
+  "notes/six-candidate-r17-remediation/paired/control-results-4519e72f-reserve"
+ ],
+ "current_alternate": {
+  "bytes": 418257,
+  "sha256": "c188340e3ead3235cf45da2d8eb57e3ed75885a38a2c4a558470a9da1b431130"
+ },
+ "run": "/tmp/claude-1000/s/299790369037/scratchpad/s1r2/hist-r2-1",
+ "s1_v20_to_v21": {
+  "by_script": {
+   "a06_post_compile.py|lost_completion": 2,
+   "e2e7.py|lost_completion": 56,
+   "exp2_cheapest_topk.py|lost_completion": 2,
+   "r13_s3_heldout_property.py|lost_completion": 2,
+   "r13_s5_nopref_isolate.py|lost_completion": 6,
+   "r19_s3_heldout_property.py|lost_completion": 2,
+   "s1_repro.py|lost_completion": 3
+  },
+  "categories": {
+   "identical": 12516,
+   "lost_completion": 73,
+   "target_quantity_payable_change": 9
+  },
+  "order_changes": [
+   [
+    "0037",
+    "a06_post_compile.py",
+    56,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "p05": 1
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0037",
+    "a06_post_compile.py",
+    65,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "p05": 1
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0096",
+    "s1_repro.py",
+    2,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "charged": 1200,
+        "lines": [
+         {
+          "how_many": 1,
+          "id": "p-aed64b8aeb80",
+          "variant": null
+         }
+        ],
+        "step": 5,
+        "via": "buy_listing"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0096",
+    "s1_repro.py",
+    3,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "charged": 1200,
+        "lines": [
+         {
+          "how_many": 1,
+          "id": "p-aed64b8aeb80",
+          "variant": null
+         }
+        ],
+        "step": 5,
+        "via": "buy_listing"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0096",
+    "s1_repro.py",
+    4,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "charged": 1200,
+        "lines": [
+         {
+          "how_many": 1,
+          "id": "p-aed64b8aeb80",
+          "variant": null
+         }
+        ],
+        "step": 5,
+        "via": "buy_listing"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0147",
+    "exp2_cheapest_topk.py",
+    5,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "currency": "PHP",
+        "price": 300,
+        "product_id": "p0",
+        "sku": "p0-a"
+       }
+      ],
+      "purchases": [
+       {
+        "currency": "PHP",
+        "price": 300,
+        "product_id": "p0",
+        "sku": "p0-a"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0147",
+    "exp2_cheapest_topk.py",
+    7,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "currency": "PHP",
+        "price": 300,
+        "product_id": "p0",
+        "sku": "p0-a"
+       }
+      ],
+      "purchases": [
+       {
+        "currency": "PHP",
+        "price": 300,
+        "product_id": "p0",
+        "sku": "p0-a"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0682",
+    "e2e7.py",
+    15,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0682",
+    "e2e7.py",
+    19,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0682",
+    "e2e7.py",
+    47,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0682",
+    "e2e7.py",
+    51,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0710",
+    "e2e7.py",
+    15,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0710",
+    "e2e7.py",
+    19,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0710",
+    "e2e7.py",
+    47,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0710",
+    "e2e7.py",
+    51,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0720",
+    "e2e7.py",
+    15,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0720",
+    "e2e7.py",
+    19,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0720",
+    "e2e7.py",
+    47,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0720",
+    "e2e7.py",
+    51,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0732",
+    "e2e7.py",
+    15,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0732",
+    "e2e7.py",
+    19,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0732",
+    "e2e7.py",
+    47,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0732",
+    "e2e7.py",
+    51,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0736",
+    "r13_s3_heldout_property.py",
+    11,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0736",
+    "r13_s3_heldout_property.py",
+    27,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0738",
+    "r13_s5_nopref_isolate.py",
+    7,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0738",
+    "r13_s5_nopref_isolate.py",
+    11,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0738",
+    "r13_s5_nopref_isolate.py",
+    15,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0738",
+    "r13_s5_nopref_isolate.py",
+    19,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0738",
+    "r13_s5_nopref_isolate.py",
+    23,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0738",
+    "r13_s5_nopref_isolate.py",
+    27,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0747",
+    "e2e7.py",
+    15,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0747",
+    "e2e7.py",
+    19,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0747",
+    "e2e7.py",
+    47,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0747",
+    "e2e7.py",
+    51,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0763",
+    "e2e7.py",
+    15,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0763",
+    "e2e7.py",
+    19,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0763",
+    "e2e7.py",
+    47,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0763",
+    "e2e7.py",
+    51,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0783",
+    "e2e7.py",
+    15,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0783",
+    "e2e7.py",
+    19,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0783",
+    "e2e7.py",
+    47,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0783",
+    "e2e7.py",
+    51,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0803",
+    "e2e7.py",
+    15,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0803",
+    "e2e7.py",
+    19,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0803",
+    "e2e7.py",
+    47,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0803",
+    "e2e7.py",
+    51,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0825",
+    "e2e7.py",
+    15,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0825",
+    "e2e7.py",
+    19,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0825",
+    "e2e7.py",
+    47,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0825",
+    "e2e7.py",
+    51,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0851",
+    "e2e7.py",
+    15,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0851",
+    "e2e7.py",
+    19,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0851",
+    "e2e7.py",
+    47,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0851",
+    "e2e7.py",
+    51,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0855",
+    "r19_s3_heldout_property.py",
+    11,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0855",
+    "r19_s3_heldout_property.py",
+    27,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0893",
+    "e2e7.py",
+    15,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0893",
+    "e2e7.py",
+    19,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0893",
+    "e2e7.py",
+    47,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0893",
+    "e2e7.py",
+    51,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0935",
+    "e2e7.py",
+    15,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0935",
+    "e2e7.py",
+    19,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "0935",
+    "e2e7.py",
+    47,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "0935",
+    "e2e7.py",
+    51,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "1010",
+    "e2e7.py",
+    15,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "1010",
+    "e2e7.py",
+    19,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "1010",
+    "e2e7.py",
+    47,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "1010",
+    "e2e7.py",
+    51,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "1067",
+    "e2e7.py",
+    15,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "1067",
+    "e2e7.py",
+    19,
+    "lost_completion",
+    {
+     "source": "terminal_calls",
+     "value": [
+      [
+       "order",
+       {
+        "id": "r07",
+        "quantity": 1
+       }
+      ]
+     ]
+    },
+    null
+   ],
+   [
+    "1067",
+    "e2e7.py",
+    47,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ],
+   [
+    "1067",
+    "e2e7.py",
+    51,
+    "lost_completion",
+    {
+     "source": "world",
+     "value": {
+      "orders": [
+       {
+        "product_id": "r07",
+        "sku": "r07-1"
+       }
+      ]
+     }
+    },
+    null
+   ]
+  ],
+  "reference": "notes/six-candidate-r17-remediation/paired/release-historical (current side, S1 v20 ea298fa0)"
+ },
+ "select": "kevin-probes/r11-7a65782/S[01]/|kevin-probes/r1[2-7]-[0-9a-f]+/(review-single|rerun/r1[45]single_patched|forensics/single)/|wesley-probes/round[0-9]+-[0-9a-f]+/single/|wesley-probes/round2[01]-[0-9a-f]+/live/(single_|perturb_S|unit_relabel|sanctioned)|anthony-probes/r1[5-7]-[0-9a-f]+/(single|r15-rerun/single|r16-rerun/single)/|wesley-round4-2026-12-03/single|wesley-reply-2026-12-04/single|zero-score-analysis/single/|anthony-probes/r16-497a90f0/live/|anthony-probes/r17-reserve-verification/scripts/",
+ "selected_invocations": 393,
+ "summary_vs_control_4519e72f": {
+  "categories": {
+   "changed": 72,
+   "console_only_same_outcome_console_changed": 1,
+   "console_only_same_process_outcome": 25,
+   "identical": 295
+  },
+  "console_changed": {
+   "console_only": 1,
+   "traced": 111
+  },
+  "episode_categories": {
+   "identical": 23843,
+   "lost_completion": 233,
+   "new_order_unverified": 680,
+   "other_change": 6,
+   "resource_only_change": 67,
+   "target_quantity_payable_change": 1655
+  },
+  "process_outcome_pairs": {
+   "blocked_archive_or_external_effect -> blocked_archive_or_external_effect": 9,
+   "diagnostic_assertion_requires_semantic_adjudication -> diagnostic_assertion_requires_semantic_adjudication": 1,
+   "process_completed -> process_completed": 383
+  },
+  "process_outcomes": {
+   "control": {
+    "blocked_archive_or_external_effect": 9,
+    "diagnostic_assertion_requires_semantic_adjudication": 1,
+    "process_completed": 383
+   },
+   "current": {
+    "blocked_archive_or_external_effect": 9,
+    "diagnostic_assertion_requires_semantic_adjudication": 1,
+    "process_completed": 383
+   }
+  },
+  "trace": {
+   "console_only": 26,
+   "traced": 367
+  }
+ }
+}

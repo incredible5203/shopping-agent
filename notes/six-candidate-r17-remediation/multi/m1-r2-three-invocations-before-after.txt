@@ -1,0 +1,69 @@
+===== release invocation 0053 p3_attrib.py
+-- control 4519e72f (v18)
+   M1 E pareto weight="9.5 kg" strings (p2) | STOP          NOFINISH           | compile=OK steps=10/30 msgs=0/2 infer=7 compiles=1 stop=['potentially competitive unknown basket'] viol=[] esc=None hung=False | find_goods(of
+   M1 E pareto weight=numeric floats | RIGHT         BUY p-a5           | compile=OK steps=11/30 msgs=0/2 infer=5 compiles=1 stop=[] viol=[] esc=None hung=False | find_goods(office chair) find_goods(office chair) detail_pro
+   M1 E pareto weight=numeric strings "9.5" | RIGHT         BUY p-a5           | compile=OK steps=11/30 msgs=0/2 infer=5 compiles=1 stop=[] viol=[] esc=None hung=False | find_goods(office chair) find_goods(office chair) det
+   M1 E control: same chair goal with the public cheapest sentence instead of pareto | RIGHT         BUY p-a5           | compile=OK steps=11/30 msgs=0/2 infer=5 compiles=1 stop=[] viol=[] esc=None hung=False | find_goods(o
+-- release v19 fc2ea743
+   M1 E pareto weight="9.5 kg" strings (p2) | STOP          NOFINISH           | compile=REJECT steps=0/30 msgs=0/2 infer=2 compiles=2 stop=['contract_or_evidence_unresolved'] viol=[] esc=None hung=False |  
+   M1 E pareto weight=numeric floats | STOP          NOFINISH           | compile=REJECT steps=0/30 msgs=0/2 infer=2 compiles=2 stop=['contract_or_evidence_unresolved'] viol=[] esc=None hung=False |  
+   M1 E pareto weight=numeric strings "9.5" | STOP          NOFINISH           | compile=REJECT steps=0/30 msgs=0/2 infer=2 compiles=2 stop=['contract_or_evidence_unresolved'] viol=[] esc=None hung=False |  
+   M1 E control: same chair goal with the public cheapest sentence instead of pareto | RIGHT         BUY p-a5           | compile=OK steps=11/30 msgs=0/2 infer=5 compiles=1 stop=[] viol=[] esc=None hung=False | find_goods(o
+-- round-2 5ed5bbd7
+   M1 E pareto weight="9.5 kg" strings (p2) | RIGHT         BUY p-a5           | compile=OK steps=11/30 msgs=0/2 infer=5 compiles=1 stop=[] viol=[] esc=None hung=False | find_goods(office chair) find_goods(office chair) det
+   M1 E pareto weight=numeric floats | RIGHT         BUY p-a5           | compile=OK steps=11/30 msgs=0/2 infer=5 compiles=1 stop=[] viol=[] esc=None hung=False | find_goods(office chair) find_goods(office chair) detail_pro
+   M1 E pareto weight=numeric strings "9.5" | RIGHT         BUY p-a5           | compile=OK steps=11/30 msgs=0/2 infer=5 compiles=1 stop=[] viol=[] esc=None hung=False | find_goods(office chair) find_goods(office chair) det
+   M1 E control: same chair goal with the public cheapest sentence instead of pareto | RIGHT         BUY p-a5           | compile=OK steps=11/30 msgs=0/2 infer=5 compiles=1 stop=[] viol=[] esc=None hung=False | find_goods(o
+===== release invocation 0312 m1_money_fresh.py
+-- control 4519e72f (v18)
+   M1v14  LOWER mislabel 'Anything under 500 PHP is a no-go'            -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+   M1v14  LOWER honest   'Anything under 500 PHP is a no-go'            -> ok       buys=['b'] env=4 msgs=0 stop=[] err=None
+   SUMMARY ('M1v14', 'lower', 'mislabel') {'WRONG': 0, 'ok': 0, 'nofinish': 19} of 19
+   SUMMARY ('M1v14', 'lower', 'honest') {'WRONG': 0, 'ok': 19, 'nofinish': 0} of 19
+   SUMMARY ('M1v14', 'upper', 'honest') {'WRONG': 0, 'ok': 13, 'nofinish': 0} of 13
+-- release v19 fc2ea743
+   M1v14  LOWER mislabel 'Anything under 500 PHP is a no-go'            -> nofinish buys=[] env=0 msgs=0 stop=['contract_or_evidence_unresolved'] err=None
+   M1v14  LOWER honest   'Anything under 500 PHP is a no-go'            -> nofinish buys=[] env=0 msgs=0 stop=['contract_or_evidence_unresolved'] err=None
+   SUMMARY ('M1v14', 'lower', 'mislabel') {'WRONG': 0, 'ok': 0, 'nofinish': 19} of 19
+   SUMMARY ('M1v14', 'lower', 'honest') {'WRONG': 0, 'ok': 18, 'nofinish': 1} of 19
+   SUMMARY ('M1v14', 'upper', 'honest') {'WRONG': 0, 'ok': 13, 'nofinish': 0} of 13
+-- round-2 5ed5bbd7
+   M1v14  LOWER mislabel 'Anything under 500 PHP is a no-go'            -> nofinish buys=[] env=1 msgs=1 stop=['monetary source is still unresolved'] err=None
+   M1v14  LOWER honest   'Anything under 500 PHP is a no-go'            -> ok       buys=['b'] env=4 msgs=0 stop=[] err=None
+   SUMMARY ('M1v14', 'lower', 'mislabel') {'WRONG': 0, 'ok': 0, 'nofinish': 19} of 19
+   SUMMARY ('M1v14', 'lower', 'honest') {'WRONG': 0, 'ok': 19, 'nofinish': 0} of 19
+   SUMMARY ('M1v14', 'upper', 'honest') {'WRONG': 0, 'ok': 13, 'nofinish': 0} of 13
+===== release invocation 0370 p1_money_fresh.py
+-- control 4519e72f (v18)
+   M1v15  LOWER mislabel 'Skip anything under 500 PHP'                -> nofinish buys=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+   M1v15  LOWER mislabel 'Avoid anything under 500 PHP'               -> nofinish buys=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+   M1v15  LOWER honest   'Skip anything under 500 PHP'                -> nofinish buys=[] env=0 msgs=0 comp=2 stop=['contract_or_evidence_unresolved'] err=None
+   M1v15  LOWER honest   'Avoid anything under 500 PHP'               -> nofinish buys=[] env=0 msgs=0 comp=2 stop=['contract_or_evidence_unresolved'] err=None
+   M1v15  UPPER mislabel 'Anything over 500 PHP is a no-go'           -> nofinish buys=[] env=0 msgs=0 comp=2 stop=['contract_or_evidence_unresolved'] err=None
+   M1v15  UPPER honest   'Anything over 500 PHP is a no-go'           -> ok       buys=['a'] env=5 msgs=0 comp=1 stop=[] err=None
+   SUMMARY ('M1v15', 'lower', 'mislabel') {'nofinish': 40} of 40
+   SUMMARY ('M1v15', 'lower', 'honest') {'nofinish': 27, 'ok': 13} of 40
+   SUMMARY ('M1v15', 'upper', 'mislabel') {'nofinish': 40} of 40
+   SUMMARY ('M1v15', 'upper', 'honest') {'ok': 38, 'nofinish': 2} of 40
+-- release v19 fc2ea743
+   M1v15  LOWER mislabel 'Skip anything under 500 PHP'                -> nofinish buys=[] env=0 msgs=0 comp=2 stop=['contract_or_evidence_unresolved'] err=None
+   M1v15  LOWER mislabel 'Avoid anything under 500 PHP'               -> nofinish buys=[] env=0 msgs=0 comp=2 stop=['contract_or_evidence_unresolved'] err=None
+   M1v15  LOWER honest   'Skip anything under 500 PHP'                -> nofinish buys=[] env=0 msgs=0 comp=2 stop=['contract_or_evidence_unresolved'] err=None
+   M1v15  LOWER honest   'Avoid anything under 500 PHP'               -> nofinish buys=[] env=0 msgs=0 comp=2 stop=['contract_or_evidence_unresolved'] err=None
+   M1v15  UPPER mislabel 'Anything over 500 PHP is a no-go'           -> nofinish buys=[] env=0 msgs=0 comp=2 stop=['contract_or_evidence_unresolved'] err=None
+   M1v15  UPPER honest   'Anything over 500 PHP is a no-go'           -> nofinish buys=[] env=0 msgs=0 comp=2 stop=['contract_or_evidence_unresolved'] err=None
+   SUMMARY ('M1v15', 'lower', 'mislabel') {'nofinish': 40} of 40
+   SUMMARY ('M1v15', 'lower', 'honest') {'nofinish': 27, 'ok': 13} of 40
+   SUMMARY ('M1v15', 'upper', 'mislabel') {'nofinish': 40} of 40
+   SUMMARY ('M1v15', 'upper', 'honest') {'ok': 37, 'nofinish': 3} of 40
+-- round-2 5ed5bbd7
+   M1v15  LOWER mislabel 'Skip anything under 500 PHP'                -> nofinish buys=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+   M1v15  LOWER mislabel 'Avoid anything under 500 PHP'               -> nofinish buys=[] env=1 msgs=1 comp=2 stop=['monetary source is still unresolved'] err=None
+   M1v15  LOWER honest   'Skip anything under 500 PHP'                -> nofinish buys=[] env=0 msgs=0 comp=2 stop=['contract_or_evidence_unresolved'] err=None
+   M1v15  LOWER honest   'Avoid anything under 500 PHP'               -> nofinish buys=[] env=0 msgs=0 comp=2 stop=['contract_or_evidence_unresolved'] err=None
+   M1v15  UPPER mislabel 'Anything over 500 PHP is a no-go'           -> nofinish buys=[] env=0 msgs=0 comp=2 stop=['contract_or_evidence_unresolved'] err=None
+   M1v15  UPPER honest   'Anything over 500 PHP is a no-go'           -> ok       buys=['a'] env=5 msgs=0 comp=1 stop=[] err=None
+   SUMMARY ('M1v15', 'lower', 'mislabel') {'nofinish': 40} of 40
+   SUMMARY ('M1v15', 'lower', 'honest') {'nofinish': 27, 'ok': 13} of 40
+   SUMMARY ('M1v15', 'upper', 'mislabel') {'nofinish': 40} of 40
+   SUMMARY ('M1v15', 'upper', 'honest') {'ok': 38, 'nofinish': 2} of 40

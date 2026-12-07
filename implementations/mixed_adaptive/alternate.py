@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v19'
+IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v20'
 
 import copy
 import itertools
@@ -3118,6 +3118,7 @@ class TransactionWorkflow:
             replay=not self.fresh_event_receipt(event)
             identifier,sku,fresh=self.event_owner(event)
             fresh=fresh and not replay
+            possible=self.event_scope(event,action,interface,receipt_prices)
             for key,listing in self.listings.items():
                 if identifier is not None and key[0]!=str(identifier) or sku is not None and key[1]!=str(sku):continue
                 exact=identifier is not None and (sku is not None or len([candidate for candidate in self.listings if candidate[0]==str(identifier)])==1)
@@ -3125,7 +3126,11 @@ class TransactionWorkflow:
                 # same receipt cannot both create and discharge freshness.
                 price=scoped_number(event.get('new_price'),str(event.get('currency','')))
                 witnessed=receipt_prices.get(key,set())
-                if exact and 'new_price' in event and event.get('new_price') is not None and (price is None or price<0 or not isinstance(event.get('currency'),str) or not event.get('currency') or witnessed and witnessed!={(price,event['currency'])}):
+                if not exact and key in possible and not witnessed and decimal_value(listing.get('price')) is not None:
+                    # A non-exact event that could apply compares with the
+                    # offer's current price when this receipt shows none.
+                    witnessed={(decimal_value(listing.get('price')),listing.get('currency'))}
+                if (exact or key in possible) and 'new_price' in event and event.get('new_price') is not None and (price is None or price<0 or not isinstance(event.get('currency'),str) or not event.get('currency') or witnessed and witnessed!={(price,event['currency'])}):
                     # Same-receipt rows/events disagree (amount or literal
                     # unit), or the event price is unusable. Neither the
                     # cheaper nor the newer value certifies current cost.
@@ -3328,6 +3333,26 @@ class TransactionWorkflow:
             except (ContractError,ValueError,TypeError,KeyError,IndexError,AttributeError):continue
             return action
         return None
+
+    def event_scope(self, event, action, interface, receipt_prices):
+        """Listings a price event without an exact target could still apply to.
+
+        Any listing the event names by an identity-like value (an id, SKU or
+        listing reference, nested or not, including an ambiguous receipt id);
+        otherwise every listing this receipt reports or this read addresses.
+        Such an event can never certify a price, only make one stale.
+        """
+        fields=list(event.items())
+        if isinstance(event.get('target'),dict):fields.extend(event['target'].items())
+        named={str(value) for field,value in fields if isinstance(value,(str,int)) and not isinstance(value,bool) and field not in {'new_price','old_price','price','currency','kind','type','contract_version','in_stock_after','in_stock_before','revision','quantity','reason','message','note'}}
+        scope={key for key in self.listings if key[0] in named or key[1] and key[1] in named}
+        if scope:return scope
+        scope=set(receipt_prices)
+        key=self.observation_key(action,interface)
+        if len(key)==2:scope.update(candidate for candidate in self.listings if candidate[0]==key[0] and (key[1] in {'*',''} or candidate[1]==key[1]))
+        if interface.get('effect') in {'cart_insert','cart_remove','cart_read'}:
+            scope.update((line['id'],line.get('sku','')) for line in self.actual_cart or [])
+        return scope
 
     def receipt_events(self, data):
         """Every event of one receipt: the singular channel and a plural

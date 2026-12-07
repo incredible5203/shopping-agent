@@ -175,3 +175,79 @@ Lost orders, sent for adjudication:
   need-disclosure tails, and some fresh enumeration wordings.
 
 Offline evidence only. Live accuracy, race score and cost fit are unmeasured.
+
+## Round two (after the first release checkpoint)
+
+The first release adjudication (`7feb322e`) blocked S0 and S1. Both advanced: S0 to `v23`
+and S1 to `v21`.
+
+| Engine | Identity | Bytes | SHA-256 |
+|---|---|---:|---|
+| S0 | `single_precision.verification_fsm.v23` | 496009 | `6273f2c8e9e15f1cc5d4cecb3f1371d3912634b0fedbb5f5161c475bcaeb7421` |
+| S1 | `single_precision.obligation_graph.v21` | 418257 | `c188340e3ead3235cf45da2d8eb57e3ed75885a38a2c4a558470a9da1b431130` |
+
+### S0, v23
+
+**Blocking issue: addressed requests are now binding.**
+- `directive_clause` (:1005), called by the compile gate (:992) on clauses labelled context,
+  now recognizes requests addressed to the agent: "kindly …", "could/can/would/will you …",
+  "if you could …", "I'd like/love you to …", "I want/need you to …" and "would you mind …".
+  If the compile labels such a request as context, S0 refuses unless a hard row represents
+  it.
+- Kevin's `r17_gates` section G ("Kindly include a gift receipt.", "I'd love it if you could
+  gift-wrap it.") is now refused in both drivers (0615, 0617).
+- Clauses that ask nothing of the agent still complete.
+
+**Cart-sync loops (plan §5).**
+- A cart total observed while the cart held exactly one candidate is kept for comparison
+  only (:2337, :507). `payable_total` (:2594) uses it only while the listing and the request
+  are unchanged, and a purchase still needs a fresh total.
+- `cart_priced` (:2739) adopts the declared cart unit for a unit-less listing price that
+  equals a one-unit cart total.
+- `sync_cart` (:5786) stops an unchanged, repeated cart change (`cart_sync_cycle_stopped`).
+
+| Invocation | Before (v22) | After (v23) |
+|---|---|---|
+| 0056 `h01_heldout` | 227 pass; 24 repeat-add rows; 4 rows at 38 steps | 243 pass; 0 repeat-add rows; max 27 steps |
+| 0057 `h02_attribution` | 50 pass; 2 rows at 38 steps | 54 pass |
+| 0618 `extra.py` | 9 episodes at 38 steps | 0 episodes at 38 steps; nine `fieldnamed` goals go from did_not_finish to correct |
+
+No pass was lost.
+
+**Gates.**
+- All 373 frozen S0 nodes pass, plus 73 S0 unit tests (34 new in
+  `tests/test_six_candidate_r17_single_s0_round2.py`).
+- 62 single-loading files: 8948 passed with stable inputs (`s0-r2-gate2`).
+- Historical recheck with control-side reuse: only gains against v22 (`s0-r2-historical/`).
+
+### S1, v21
+
+**Blocking issue: objective scope.**
+- A compiled `global:false` on a cheapest objective is kept only when the sentence carrying
+  the objective names a local set (`local_objective_scope` :754, used by `configure` :691).
+  Otherwise the objective is made global again (`objective_scope_globalised`), so missing
+  coverage stops the run instead of buying an unproved optimum.
+- RESERVE 0096 at step limits 10, 8 and 6 no longer buys the 1200 listing. The 11-step
+  correct finish is kept.
+
+**Paging loop (plan §6).**
+- `catalog_proof` (:1433–1449, :1494–1500) clears a chain's next page after a continuation
+  with no readable result. It invalidates a chain whose page repeats listings already seen,
+  and never requests the same page or cursor twice.
+- `page_continuation_p0`: 38 steps → 11 steps, and 45 → 19 inference calls.
+
+**Ruled lost completions.** The historical recheck lost 70 orders from probe variants that
+force `global:false` while the source says "the cheapest" with no local set and no declared
+completeness: Wesley e2e7, r13/r19 `s3_heldout_property` and `s5_nopref_isolate`, Kevin
+`exp2_cheapest_topk`, and Anthony a06 B-local.
+- Those orders were never proved; they matched the cheapest only because of how the
+  catalogue was built. An honest global compile already stops in the same worlds.
+- Ruled as justified under plan §4. The finishing purchase of the best verified candidate is
+  follow-on D.1.
+
+**Gates.**
+- 404 S1 nodes pass: frozen files, guards, and 18 round-2 tests in
+  `tests/test_six_candidate_r17_single_s1_round2.py`.
+- 58 single-loading files: 8719 passed.
+- Historical recheck (SINGLE and RESERVE, 393 invocations): all 777 current S1 orders are
+  eligible, and are the cheapest where the goal requires it.

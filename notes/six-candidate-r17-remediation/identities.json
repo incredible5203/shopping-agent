@@ -3,16 +3,40 @@
   "scope": "Plan-proposed R17 identities for changed bytes. If accepted bytes change after the freeze or after a committed build, advance again and record it here.",
   "final": {
     "single_precision": {
-      "primary": "v22",
-      "alternate": "v20"
+      "primary": "v23",
+      "alternate": "v21"
     },
     "multi_optimizer": {
       "primary": "v21",
-      "alternate": "v19"
+      "alternate": "v20"
     },
     "mixed_adaptive": {
       "primary": "v21",
-      "alternate": "v19"
+      "alternate": "v20"
     }
-  }
+  },
+  "advances": [
+    {
+      "reason": "The first R17 release checkpoint (sources 1f6c733f, artifacts b393eeb4) used SINGLE v22/v20, MULTI v21/v19 and MIXED v21/v19 and is preserved as a non-accepted checkpoint (7feb322e). Its adjudication blocked acceptance; round-two repairs change S0, S1, M1 and X1 only, so those four advance. M0 v21 and X0 v21 keep their bytes and identities, each bound to one payload (M0 v21 is the bytes submitted on hot2 as 06b16db3).",
+      "first_checkpoint": {
+        "source_commit": "1f6c733f20aa8c008032222e0f294a626b67ba15",
+        "artifact_commit": "b393eeb469c8528f5cfcf5d1b350cd2df311a26b",
+        "adjudication_commit": "7feb322e"
+      },
+      "from": {
+        "single_precision": {
+          "primary": "v22",
+          "alternate": "v20"
+        },
+        "multi_optimizer": {
+          "primary": "v21",
+          "alternate": "v19"
+        },
+        "mixed_adaptive": {
+          "primary": "v21",
+          "alternate": "v19"
+        }
+      }
+    }
+  ]
 }

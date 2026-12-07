@@ -187,3 +187,47 @@ taken if it is valid (`churn_removal` :3451).
   instead.
 
 Offline evidence only. Live accuracy, race score and cost fit are unmeasured.
+
+## Round two (after the first release checkpoint)
+
+The first release adjudication (`7feb322e`) blocked X1. X1 advances to `v20`; X0 is unchanged
+at `v21` (`5537960f…`).
+
+| Engine | Identity | Bytes | SHA-256 |
+|---|---|---:|---|
+| X1 | `mixed_adaptive.transaction_workflow.v20` | 358890 | `1b55117a3d865e1d8c95bd2061479fb9fb0286df6bf7a79ab3eac5c7f1cdde39` |
+
+**Blocking issue: a stale row price after a price event with no exact target.**
+
+The failing case is Anthony's p12 desk lamp. Its event `{'id': 'dl-1', 'new_price': 2699}`
+has no exact target. Two things went wrong:
+- The event never entered the price check.
+- Its `id` made later identical events count as replays, so X1 accepted the stale 1899 row
+  and was charged 2699 against a 2500-cent cap.
+
+The fix:
+- `event_scope` (:3337) lists the offers such an event could apply to.
+- In `cart_result_offers` (:3121–3133), the event is now a same-receipt price witness for
+  those offers, whether it is fresh or a replay. A disagreement or an unusable event price
+  makes the price unknown (`price_conflict`) until an independent re-read proves the payable.
+- Such an event never sets a price itself.
+
+**Results.**
+
+| Replay | Arms above budget (wrong orders) | Arms within budget |
+|---|---|---|
+| `r17-assessment-mixed-p12` | 4 → 0 | 4/4 still bought |
+| `-p12-exact-event` | 0 → 0 | 4/4 still bought |
+
+Kevin's finding E still holds: the order completes after a fresh approval at the true price.
+
+**Gates.**
+- Whole source suite on the final bytes (`x1-r2-source-gate-1/`): X1 phase-1 220/220 and live
+  263/263, plus `tests/test_six_candidate_r17_mixed_x1_round2.py` 22/22. The only failures,
+  2 MULTI nodes, were caught while M1 was being edited and pass on rerun.
+- Historical MIXED recheck with control-side reuse (375 invocations, `x1-r2-historical-1/`):
+  process outcomes are unchanged and the X1 changed-episode groups are identical to round 1.
+  No X1 wrong order on the R17 probes.
+
+**Limit.** A price event without an exact target can only make a price stale. If every later
+read repeats the contradiction, X1 stops unresolved.

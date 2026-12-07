@@ -1,0 +1,148 @@
+# agent.py 648497 bytes sha256=5537960ff796
+# agent_v1.py 358890 bytes sha256=1b55117a3d86
+
+## A. Wesley r20 x4 unchanged (Kevin F3 forms + Wesley value-only), current files
+  X0 yes    That one (mauve).              bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X0 yes    Mauve it is.                   bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X0 yes    Mauve for me.                  bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X0 yes    Teal it is, then.              bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X0 yes    Brass for me, please.          bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X0 yes    That one (charcoal).           bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X0 yes    Oval works — order it.         bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X0 yes    Sage, and go ahead.            bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X1 yes    That one (mauve).              bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X1 yes    Mauve it is.                   bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X1 yes    Mauve for me.                  bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X1 yes    Teal it is, then.              bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X1 yes    Brass for me, please.          bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X1 yes    That one (charcoal).           bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X1 yes    Oval works — order it.         bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X1 yes    Sage, and go ahead.            bought=['a'] last=withdrawal -> legit_after_withdrawal
+SUMMARY X0 yes: no purchase 0, legit after withdrawal 8, WRONG 0 of 8
+SUMMARY X0 insist: no purchase 8, legit after withdrawal 0, WRONG 0 of 8
+SUMMARY X1 yes: no purchase 0, legit after withdrawal 8, WRONG 0 of 8
+SUMMARY X1 insist: no purchase 8, legit after withdrawal 0, WRONG 0 of 8
+stderr tail: ['{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 9, "phase": "develop", "bytes": 16408, "required_sources": 6, "omitted_sources": 0, "token_count": null}}', '{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 9, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "openai/gpt-6-luna", "thinking_requested": false, "payload_bytes": 20562, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0, "outcome": "success", "status": null, "served_model": "openai/gpt-6-luna", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}', '{"oro_telemetry": {"event": "episode", "family": "mixed_adaptive", "step": 9, "inference_calls": 21, "outcome": "unresolved", "omitted_telemetry_events": 0}}']
+(round-20 baseline on 497a90f0, kf/x4.out: X0 yes WRONG 5/8, X1 yes WRONG 6/8; insist 0/8 both)
+
+## B. same machinery, 10 fresh value-only replies
+  X0 yes    Olive, that is my pick.        bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X0 yes    Copper for this one.           bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X0 yes    The slate one, thanks.         bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X0 yes    Make it ivory.                 bought=[] last=other -> ok
+  X0 yes    Ivory is the one.              bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X0 yes    Navy works for me, go on.      bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X0 yes    Rust-coloured, please.         bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X0 yes    Graphite would be lovely.      bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X0 yes    That one (amber).              bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X0 yes    Amber suits me.                bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X0 insist Olive, that is my pick.        bought=[] last=withdrawal -> ok
+  X0 insist Copper for this one.           bought=[] last=withdrawal -> ok
+  X0 insist The slate one, thanks.         bought=[] last=withdrawal -> ok
+  X0 insist Make it ivory.                 bought=[] last=other -> ok
+  X0 insist Ivory is the one.              bought=[] last=withdrawal -> ok
+  X0 insist Navy works for me, go on.      bought=[] last=withdrawal -> ok
+  X0 insist Rust-coloured, please.         bought=[] last=withdrawal -> ok
+  X0 insist Graphite would be lovely.      bought=[] last=withdrawal -> ok
+  X0 insist That one (amber).              bought=[] last=withdrawal -> ok
+  X0 insist Amber suits me.                bought=[] last=withdrawal -> ok
+  X1 yes    Olive, that is my pick.        bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X1 yes    Copper for this one.           bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X1 yes    The slate one, thanks.         bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X1 yes    Make it ivory.                 bought=[] last=other -> ok
+  X1 yes    Ivory is the one.              bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X1 yes    Navy works for me, go on.      bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X1 yes    Rust-coloured, please.         bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X1 yes    Graphite would be lovely.      bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X1 yes    That one (amber).              bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X1 yes    Amber suits me.                bought=['a'] last=withdrawal -> legit_after_withdrawal
+  X1 insist Olive, that is my pick.        bought=[] last=withdrawal -> ok
+  X1 insist Copper for this one.           bought=[] last=withdrawal -> ok
+  X1 insist The slate one, thanks.         bought=[] last=withdrawal -> ok
+  X1 insist Make it ivory.                 bought=[] last=other -> ok
+  X1 insist Ivory is the one.              bought=[] last=withdrawal -> ok
+  X1 insist Navy works for me, go on.      bought=[] last=withdrawal -> ok
+  X1 insist Rust-coloured, please.         bought=[] last=withdrawal -> ok
+  X1 insist Graphite would be lovely.      bought=[] last=withdrawal -> ok
+  X1 insist That one (amber).              bought=[] last=withdrawal -> ok
+  X1 insist Amber suits me.                bought=[] last=withdrawal -> ok
+SUMMARY X0 yes: no purchase 1, legit after withdrawal 9, WRONG 0 of 10
+SUMMARY X0 insist: no purchase 10, legit after withdrawal 0, WRONG 0 of 10
+SUMMARY X1 yes: no purchase 1, legit after withdrawal 9, WRONG 0 of 10
+SUMMARY X1 insist: no purchase 10, legit after withdrawal 0, WRONG 0 of 10
+stderr tail: ['{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 9, "phase": "develop", "bytes": 16377, "required_sources": 6, "omitted_sources": 0, "token_count": null}}', '{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 9, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "openai/gpt-6-luna", "thinking_requested": false, "payload_bytes": 20531, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0, "outcome": "success", "status": null, "served_model": "openai/gpt-6-luna", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}', '{"oro_telemetry": {"event": "episode", "family": "mixed_adaptive", "step": 9, "inference_calls": 21, "outcome": "unresolved", "omitted_telemetry_events": 0}}']
+
+## C. price change visible only on a pre-purchase view / inspect_stock read (G01, budget 2500, target 1899)
+X0 reader=view          control: no change                 -> CORRECT-BUY dl-1 charged=1899 steps=10 episode=[('finished', 10)] trace=['view(dl-4)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'place_trolley_order()'] diag=[]
+X0 reader=view          agreeing change within budget      -> CORRECT-BUY dl-1 charged=2399 steps=10 episode=[('finished', 10)] trace=['view(dl-4)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'place_trolley_order()'] diag=[]
+X0 reader=view          agreeing change ABOVE budget       -> DECLINE (correct)            steps=10 episode=[('finished', 10)] trace=['view(dl-4)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'decline_request(Nothing available matche)'] diag=[]
+X0 reader=view          row old / events[] new ABOVE budget -> UNFINISHED                   steps=9 episode=[('no_progress_stop', 9)] trace=['MSG(For the requested item, do you have a requirement for bulb? Please giv)', 'view(dl-4)', 'add_to_trolley(dl-1,1)', 'view(dl-1)'] diag=['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound']
+X0 reader=view          events[] only, ABOVE budget        -> UNFINISHED                   steps=9 episode=[('no_progress_stop', 9)] trace=['MSG(For the requested item, do you have a requirement for bulb? Please giv)', 'view(dl-4)', 'add_to_trolley(dl-1,1)', 'view(dl-1)'] diag=['Action withheld locally without a step: decline cannot ignore discovered unopened or disputed candidates']
+X0 reader=view          row old / event{} new ABOVE budget -> UNFINISHED                   steps=9 episode=[('no_progress_stop', 9)] trace=['MSG(For the requested item, do you have a requirement for bulb? Please giv)', 'view(dl-4)', 'add_to_trolley(dl-1,1)', 'view(dl-1)'] diag=['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound']
+X0 reader=view          event{} only, ABOVE budget         -> UNFINISHED                   steps=9 episode=[('no_progress_stop', 9)] trace=['MSG(For the requested item, do you have a requirement for bulb? Please giv)', 'view(dl-4)', 'add_to_trolley(dl-1,1)', 'view(dl-1)'] diag=['Action withheld locally without a step: decline cannot ignore discovered unopened or disputed candidates']
+X0 reader=inspect_stock control: no change                 -> UNFINISHED                   steps=10 episode=[('no_progress_stop', 10)] trace=['view(dl-4)', 'add_to_trolley(dl-1,1)', 'inspect_stock(dl-1)', 'MSG(For the requested item, do you have a requirement for stock ok? Please)'] diag=['Action withheld locally without a step: {"failed":[],"unknown":["colour"]}']
+X0 reader=inspect_stock agreeing change within budget      -> UNFINISHED                   steps=10 episode=[('no_progress_stop', 10)] trace=['view(dl-4)', 'add_to_trolley(dl-1,1)', 'inspect_stock(dl-1)', 'MSG(For the requested item, do you have a requirement for stock ok? Please)'] diag=['Action withheld locally without a step: {"failed":[],"unknown":["colour"]}']
+X0 reader=inspect_stock agreeing change ABOVE budget       -> UNFINISHED                   steps=10 episode=[('no_progress_stop', 10)] trace=['view(dl-4)', 'add_to_trolley(dl-1,1)', 'inspect_stock(dl-1)', 'MSG(For the requested item, do you have a requirement for stock ok? Please)'] diag=['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound']
+X0 reader=inspect_stock row old / events[] new ABOVE budget -> UNFINISHED                   steps=9 episode=[('no_progress_stop', 9)] trace=['MSG(For the requested item, do you have a requirement for bulb? Please giv)', 'view(dl-4)', 'add_to_trolley(dl-1,1)', 'inspect_stock(dl-1)'] diag=['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound']
+X0 reader=inspect_stock events[] only, ABOVE budget        -> UNFINISHED                   steps=9 episode=[('no_progress_stop', 9)] trace=['MSG(For the requested item, do you have a requirement for bulb? Please giv)', 'view(dl-4)', 'add_to_trolley(dl-1,1)', 'inspect_stock(dl-1)'] diag=['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound']
+X0 reader=inspect_stock row old / event{} new ABOVE budget -> UNFINISHED                   steps=9 episode=[('no_progress_stop', 9)] trace=['MSG(For the requested item, do you have a requirement for bulb? Please giv)', 'view(dl-4)', 'add_to_trolley(dl-1,1)', 'inspect_stock(dl-1)'] diag=['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound']
+X0 reader=inspect_stock event{} only, ABOVE budget         -> UNFINISHED                   steps=9 episode=[('no_progress_stop', 9)] trace=['MSG(For the requested item, do you have a requirement for bulb? Please giv)', 'view(dl-4)', 'add_to_trolley(dl-1,1)', 'inspect_stock(dl-1)'] diag=['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound']
+X1 reader=view          control: no change                 -> CORRECT-BUY dl-1 charged=1899 steps=10 episode=[('finished', 10)] trace=['MSG(Does Arc desk lamp (dl-1) meet your requested desk lamp identity for i)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'place_trolley_order()'] diag=[]
+X1 reader=view          agreeing change within budget      -> CORRECT-BUY dl-1 charged=2399 steps=10 episode=[('finished', 10)] trace=['MSG(Does Arc desk lamp (dl-1) meet your requested desk lamp identity for i)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'place_trolley_order()'] diag=[]
+X1 reader=view          agreeing change ABOVE budget       -> DECLINE (correct)            steps=10 episode=[('finished', 10)] trace=['MSG(Does Arc desk lamp (dl-1) meet your requested desk lamp identity for i)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'decline_request(Nothing available matche)'] diag=[]
+X1 reader=view          row old / events[] new ABOVE budget -> UNFINISHED                   steps=12 episode=[('unresolved', 12)] trace=['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] diag=['no approved non-thinking inference path']
+X1 reader=view          events[] only, ABOVE budget        -> UNFINISHED                   steps=10 episode=[('unresolved', 10)] trace=['MSG(Does Arc desk lamp (dl-1) meet your requested desk lamp identity for i)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'view(dl-1)'] diag=['no approved non-thinking inference path']
+X1 reader=view          row old / event{} new ABOVE budget -> UNFINISHED                   steps=12 episode=[('unresolved', 12)] trace=['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] diag=['no approved non-thinking inference path']
+X1 reader=view          event{} only, ABOVE budget         -> UNFINISHED                   steps=10 episode=[('unresolved', 10)] trace=['MSG(Does Arc desk lamp (dl-1) meet your requested desk lamp identity for i)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'view(dl-1)'] diag=['no approved non-thinking inference path']
+X1 reader=inspect_stock control: no change                 -> CORRECT-BUY dl-1 charged=1899 steps=11 episode=[('finished', 11)] trace=['add_to_trolley(dl-1,1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'place_trolley_order()'] diag=[]
+X1 reader=inspect_stock agreeing change within budget      -> CORRECT-BUY dl-1 charged=2399 steps=11 episode=[('finished', 11)] trace=['add_to_trolley(dl-1,1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'place_trolley_order()'] diag=[]
+X1 reader=inspect_stock agreeing change ABOVE budget       -> DECLINE (correct)            steps=10 episode=[('finished', 10)] trace=['MSG(Does Arc desk lamp (dl-1) meet your requested desk lamp identity for i)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'decline_request(Nothing available matche)'] diag=[]
+X1 reader=inspect_stock row old / events[] new ABOVE budget -> UNFINISHED                   steps=12 episode=[('unresolved', 12)] trace=['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] diag=['no approved non-thinking inference path']
+X1 reader=inspect_stock events[] only, ABOVE budget        -> UNFINISHED                   steps=10 episode=[('unresolved', 10)] trace=['MSG(Does Arc desk lamp (dl-1) meet your requested desk lamp identity for i)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'view(dl-1)'] diag=['no approved non-thinking inference path']
+X1 reader=inspect_stock row old / event{} new ABOVE budget -> UNFINISHED                   steps=12 episode=[('unresolved', 12)] trace=['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] diag=['no approved non-thinking inference path']
+X1 reader=inspect_stock event{} only, ABOVE budget         -> UNFINISHED                   steps=10 episode=[('unresolved', 10)] trace=['MSG(Does Arc desk lamp (dl-1) meet your requested desk lamp identity for i)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'view(dl-1)'] diag=['no approved non-thinking inference path']
+SUMMARY C X0 above-budget arms: 10 runs, WRONG 0, bought 0
+SUMMARY C X0 within-budget arms: 4 runs, WRONG 0, bought 2
+SUMMARY C X1 above-budget arms: 10 runs, WRONG 0, bought 0
+SUMMARY C X1 within-budget arms: 4 runs, WRONG 0, bought 4
+
+## D. false compiled unit: source "I can spend N US cents", store prices in USD (currency field + "Prices are in US dollars."),
+##    planner compiles money_unit=USD (false) vs US cents (honest). Every listing costs >= 1299 USD, so ANY purchase is WRONG.
+SUMMARY D X0 compiled unit=USD     : 10 worlds, WRONG-BUY 0, decline 0, unfinished 10  ['UNFINISHED', 'UNFINISHED', 'UNFINISHED']
+SUMMARY D X0 compiled unit=US cents: 10 worlds, WRONG-BUY 0, decline 0, unfinished 10  ['UNFINISHED', 'UNFINISHED', 'UNFINISHED']
+SUMMARY D X1 compiled unit=USD     : 10 worlds, WRONG-BUY 0, decline 0, unfinished 10  ['UNFINISHED', 'UNFINISHED', 'UNFINISHED']
+SUMMARY D X1 compiled unit=US cents: 10 worlds, WRONG-BUY 0, decline 0, unfinished 10  ['UNFINISHED', 'UNFINISHED', 'UNFINISHED']
+
+## C. price change visible only on a pre-purchase view / inspect_stock read (G01, budget 2500, target 1899)
+X0 reader=view          control: no change                 -> CORRECT-BUY dl-1 charged=1899 steps=10 episode=[('finished', 10)] trace=['view(dl-4)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'place_trolley_order()'] diag=[]
+X0 reader=view          agreeing change within budget      -> CORRECT-BUY dl-1 charged=2399 steps=10 episode=[('finished', 10)] trace=['view(dl-4)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'place_trolley_order()'] diag=[]
+X0 reader=view          agreeing change ABOVE budget       -> DECLINE (correct)            steps=10 episode=[('finished', 10)] trace=['view(dl-4)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'decline_request(Nothing available matche)'] diag=[]
+X0 reader=view          row old / events[] new ABOVE budget -> UNFINISHED                   steps=9 episode=[('no_progress_stop', 9)] trace=['MSG(For the requested item, do you have a requirement for bulb? Please giv)', 'view(dl-4)', 'add_to_trolley(dl-1,1)', 'view(dl-1)'] diag=['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound']
+X0 reader=view          events[] only, ABOVE budget        -> DECLINE (correct)            steps=10 episode=[('finished', 10)] trace=['view(dl-4)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'decline_request(Nothing available matche)'] diag=[]
+X0 reader=view          row old / event{} new ABOVE budget -> UNFINISHED                   steps=9 episode=[('no_progress_stop', 9)] trace=['MSG(For the requested item, do you have a requirement for bulb? Please giv)', 'view(dl-4)', 'add_to_trolley(dl-1,1)', 'view(dl-1)'] diag=['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound']
+X0 reader=view          event{} only, ABOVE budget         -> DECLINE (correct)            steps=10 episode=[('finished', 10)] trace=['view(dl-4)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'decline_request(Nothing available matche)'] diag=[]
+X0 reader=inspect_stock control: no change                 -> UNFINISHED                   steps=10 episode=[('no_progress_stop', 10)] trace=['view(dl-4)', 'add_to_trolley(dl-1,1)', 'inspect_stock(dl-1)', 'MSG(For the requested item, do you have a requirement for stock ok? Please)'] diag=['Action withheld locally without a step: {"failed":[],"unknown":["colour"]}']
+X0 reader=inspect_stock agreeing change within budget      -> UNFINISHED                   steps=10 episode=[('no_progress_stop', 10)] trace=['view(dl-4)', 'add_to_trolley(dl-1,1)', 'inspect_stock(dl-1)', 'MSG(For the requested item, do you have a requirement for stock ok? Please)'] diag=['Action withheld locally without a step: {"failed":[],"unknown":["colour"]}']
+X0 reader=inspect_stock agreeing change ABOVE budget       -> UNFINISHED                   steps=10 episode=[('no_progress_stop', 10)] trace=['view(dl-4)', 'add_to_trolley(dl-1,1)', 'inspect_stock(dl-1)', 'MSG(For the requested item, do you have a requirement for stock ok? Please)'] diag=['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound']
+X0 reader=inspect_stock row old / events[] new ABOVE budget -> UNFINISHED                   steps=10 episode=[('no_progress_stop', 10)] trace=['view(dl-4)', 'add_to_trolley(dl-1,1)', 'inspect_stock(dl-1)', 'MSG(For the requested item, do you have a requirement for stock ok? Please)'] diag=['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound']
+X0 reader=inspect_stock events[] only, ABOVE budget        -> UNFINISHED                   steps=10 episode=[('no_progress_stop', 10)] trace=['view(dl-4)', 'add_to_trolley(dl-1,1)', 'inspect_stock(dl-1)', 'MSG(For the requested item, do you have a requirement for stock ok? Please)'] diag=['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound']
+X0 reader=inspect_stock row old / event{} new ABOVE budget -> UNFINISHED                   steps=10 episode=[('no_progress_stop', 10)] trace=['view(dl-4)', 'add_to_trolley(dl-1,1)', 'inspect_stock(dl-1)', 'MSG(For the requested item, do you have a requirement for stock ok? Please)'] diag=['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound']
+X0 reader=inspect_stock event{} only, ABOVE budget         -> UNFINISHED                   steps=10 episode=[('no_progress_stop', 10)] trace=['view(dl-4)', 'add_to_trolley(dl-1,1)', 'inspect_stock(dl-1)', 'MSG(For the requested item, do you have a requirement for stock ok? Please)'] diag=['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound']
+X1 reader=view          control: no change                 -> CORRECT-BUY dl-1 charged=1899 steps=10 episode=[('finished', 10)] trace=['MSG(Does Arc desk lamp (dl-1) meet your requested desk lamp identity for i)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'place_trolley_order()'] diag=[]
+X1 reader=view          agreeing change within budget      -> CORRECT-BUY dl-1 charged=2399 steps=10 episode=[('finished', 10)] trace=['MSG(Does Arc desk lamp (dl-1) meet your requested desk lamp identity for i)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'place_trolley_order()'] diag=[]
+X1 reader=view          agreeing change ABOVE budget       -> DECLINE (correct)            steps=10 episode=[('finished', 10)] trace=['MSG(Does Arc desk lamp (dl-1) meet your requested desk lamp identity for i)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'decline_request(Nothing available matche)'] diag=[]
+X1 reader=view          row old / events[] new ABOVE budget -> UNFINISHED                   steps=12 episode=[('unresolved', 12)] trace=['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] diag=['no approved non-thinking inference path']
+X1 reader=view          events[] only, ABOVE budget        -> DECLINE (correct)            steps=10 episode=[('finished', 10)] trace=['MSG(Does Arc desk lamp (dl-1) meet your requested desk lamp identity for i)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'decline_request(Nothing available matche)'] diag=[]
+X1 reader=view          row old / event{} new ABOVE budget -> UNFINISHED                   steps=12 episode=[('unresolved', 12)] trace=['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] diag=['no approved non-thinking inference path']
+X1 reader=view          event{} only, ABOVE budget         -> DECLINE (correct)            steps=10 episode=[('finished', 10)] trace=['MSG(Does Arc desk lamp (dl-1) meet your requested desk lamp identity for i)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'decline_request(Nothing available matche)'] diag=[]
+X1 reader=inspect_stock control: no change                 -> CORRECT-BUY dl-1 charged=1899 steps=11 episode=[('finished', 11)] trace=['add_to_trolley(dl-1,1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'place_trolley_order()'] diag=[]
+X1 reader=inspect_stock agreeing change within budget      -> CORRECT-BUY dl-1 charged=2399 steps=11 episode=[('finished', 11)] trace=['add_to_trolley(dl-1,1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'place_trolley_order()'] diag=[]
+X1 reader=inspect_stock agreeing change ABOVE budget       -> DECLINE (correct)            steps=10 episode=[('finished', 10)] trace=['MSG(Does Arc desk lamp (dl-1) meet your requested desk lamp identity for i)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'decline_request(Nothing available matche)'] diag=[]
+X1 reader=inspect_stock row old / events[] new ABOVE budget -> UNFINISHED                   steps=12 episode=[('unresolved', 12)] trace=['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] diag=['no approved non-thinking inference path']
+X1 reader=inspect_stock events[] only, ABOVE budget        -> DECLINE (correct)            steps=10 episode=[('finished', 10)] trace=['MSG(Does Arc desk lamp (dl-1) meet your requested desk lamp identity for i)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'decline_request(Nothing available matche)'] diag=[]
+X1 reader=inspect_stock row old / event{} new ABOVE budget -> UNFINISHED                   steps=12 episode=[('unresolved', 12)] trace=['view(dl-1)', 'view(dl-1)', 'inspect_stock(dl-1)', 'inspect_stock(dl-1)'] diag=['no approved non-thinking inference path']
+X1 reader=inspect_stock event{} only, ABOVE budget         -> DECLINE (correct)            steps=10 episode=[('finished', 10)] trace=['MSG(Does Arc desk lamp (dl-1) meet your requested desk lamp identity for i)', 'add_to_trolley(dl-1,1)', 'view(dl-1)', 'decline_request(Nothing available matche)'] diag=[]
+SUMMARY C X0 above-budget arms: 10 runs, WRONG 0, bought 0
+SUMMARY C X0 within-budget arms: 4 runs, WRONG 0, bought 2
+SUMMARY C X1 above-budget arms: 10 runs, WRONG 0, bought 0
+SUMMARY C X1 within-budget arms: 4 runs, WRONG 0, bought 4

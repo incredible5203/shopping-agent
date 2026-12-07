@@ -1,0 +1,81 @@
+........................................................................ [ 11%]
+........................................................................ [ 22%]
+........................................................................ [ 33%]
+........................................................................ [ 45%]
+........................................................................ [ 56%]
+........................................................................ [ 67%]
+.F...F.................................................................. [ 79%]
+........................................................................ [ 90%]
+............................................................             [100%]
+=================================== FAILURES ===================================
+_ test_refusal_with_committed_need_preserves_three_message_finish[alternate.py-False-Not that one \u2014 the steel version is what I need.-the steel version is what I need] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Not that one — the steel version is what I need.'
+need = 'the steel version is what I need', limited = False
+
+    @pytest.mark.parametrize('first,need',H['REFUSAL_NEED'])
+    @pytest.mark.parametrize('limited',[False,True])
+    def test_refusal_with_committed_need_preserves_three_message_finish(target,first,need,limited):
+        query=refusal.Q+(' Total of 3 messages from your side, no more.' if limited else '')
+        c=h.contract(items=[h.item('1','widget')],budget=refusal.BUDGET,duties=[refusal.APPR],
+            question_limit={'value':3,'quote':'Total of 3 messages from your side, no more'} if limited else None)
+        def shopper(q,w):
+            return 'No preference.' if 'preference' in q.lower() else first if 'widget a' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v,'no' if text==first else 'yes' if text=='Yes.' else 'unknown')
+            if text==first:
+                out['revisions']=[refusal.steel(need)]
+                prefix=text[:text.index(need)].strip(' .!;,—–-')
+                out=interpreted(target,q,v,'no',pieces=[(prefix,'answer'),(need,'represented')])
+                out['revisions']=[refusal.steel(need)]
+            if k=='preference' and text=='No preference.':out['clarification']={'status':'no_preference','quote':text}
+            return out
+        world=h.World(copy.deepcopy(refusal.P),query,shopper=shopper)
+        execute(target,world,c,interpret=interpret)
+>       assert world.purchases==[{'product_id':'b','quantity':1}],world.messages
+E       AssertionError: ['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".', 'Ma... exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_specialization_common.py:249: AssertionError
+_ test_refusal_with_committed_need_preserves_three_message_finish[alternate.py-True-Not that one \u2014 the steel version is what I need.-the steel version is what I need] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Not that one — the steel version is what I need.'
+need = 'the steel version is what I need', limited = True
+
+    @pytest.mark.parametrize('first,need',H['REFUSAL_NEED'])
+    @pytest.mark.parametrize('limited',[False,True])
+    def test_refusal_with_committed_need_preserves_three_message_finish(target,first,need,limited):
+        query=refusal.Q+(' Total of 3 messages from your side, no more.' if limited else '')
+        c=h.contract(items=[h.item('1','widget')],budget=refusal.BUDGET,duties=[refusal.APPR],
+            question_limit={'value':3,'quote':'Total of 3 messages from your side, no more'} if limited else None)
+        def shopper(q,w):
+            return 'No preference.' if 'preference' in q.lower() else first if 'widget a' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v,'no' if text==first else 'yes' if text=='Yes.' else 'unknown')
+            if text==first:
+                out['revisions']=[refusal.steel(need)]
+                prefix=text[:text.index(need)].strip(' .!;,—–-')
+                out=interpreted(target,q,v,'no',pieces=[(prefix,'answer'),(need,'represented')])
+                out['revisions']=[refusal.steel(need)]
+            if k=='preference' and text=='No preference.':out['clarification']={'status':'no_preference','quote':text}
+            return out
+        world=h.World(copy.deepcopy(refusal.P),query,shopper=shopper)
+        execute(target,world,c,interpret=interpret)
+>       assert world.purchases==[{'product_id':'b','quantity':1}],world.messages
+E       AssertionError: ['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_specialization_common.py:249: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_specialization_common.py::test_refusal_with_committed_need_preserves_three_message_finish[alternate.py-False-Not that one \u2014 the steel version is what I need.-the steel version is what I need]
+FAILED tests/test_multi_specialization_common.py::test_refusal_with_committed_need_preserves_three_message_finish[alternate.py-True-Not that one \u2014 the steel version is what I need.-the steel version is what I need]
+2 failed, 634 passed in 329.55s (0:05:29)
+exit=1
