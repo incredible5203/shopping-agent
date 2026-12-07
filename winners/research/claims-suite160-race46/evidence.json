@@ -1,0 +1,129 @@
+{
+  "agent_name": "Claims",
+  "agent_version_id": "06b12b77-d7aa-7c42-8000-2aeac2977882",
+  "api": {
+    "agent_metadata": "https://api.oroagents.com/v1/public/agent-versions/06b12b77-d7aa-7c42-8000-2aeac2977882",
+    "feedback_endpoint_template": "https://api.oroagents.com/v1/public/episode-results/{episode_result_id}/feedback",
+    "qualifying": "https://api.oroagents.com/v1/public/agent-versions/06b12b77-d7aa-7c42-8000-2aeac2977882/problems?phase=QUALIFYING",
+    "race_detail": "https://api.oroagents.com/v1/public/races/38f18d18-27ad-4b48-94a1-92a052141b8f",
+    "race_feedback_index": "https://api.oroagents.com/v1/public/agent-versions/06b12b77-d7aa-7c42-8000-2aeac2977882/problems?phase=RACE&race_id=38f18d18-27ad-4b48-94a1-92a052141b8f",
+    "runs": "https://api.oroagents.com/v1/public/agent-versions/06b12b77-d7aa-7c42-8000-2aeac2977882/runs"
+  },
+  "public_examples": {
+    "same_task_procedure_failure": "5de0db18-ceb1-4534-a2f8-f7c0d2cc0400",
+    "scope_retained_page_success": "6bd41fa0-86d0-424c-8483-b214c39d7a18",
+    "shopper_pacing_adapted_success": "c2abbcc9-e39e-40c6-b5a8-b06c4824c795"
+  },
+  "race": {
+    "completion_api": "2026-12-07T02:02:08.238225",
+    "id": "38f18d18-27ad-4b48-94a1-92a052141b8f",
+    "latest_window_raw_rank": 3,
+    "overall_rank": 1,
+    "overall_score": 0.2807,
+    "qualifying_score": 0.9,
+    "qualifying_threshold_historical": 0.55,
+    "race_number": 46,
+    "race_score": 0.2945,
+    "suite_id": 160
+  },
+  "race_feedback": {
+    "available": 180,
+    "count_by_verdict_and_last_tool": [
+      {
+        "category": "not_the_best_option",
+        "count": 12,
+        "last_tool": "FinalizeSelection"
+      },
+      {
+        "category": "passed",
+        "count": 4,
+        "last_tool": "AbstainRequest"
+      },
+      {
+        "category": "passed",
+        "count": 49,
+        "last_tool": "FinalizeSelection"
+      },
+      {
+        "category": "process_requirement_missed",
+        "count": 87,
+        "last_tool": "FinalizeSelection"
+      },
+      {
+        "category": "request_not_met",
+        "count": 24,
+        "last_tool": "AbstainRequest"
+      },
+      {
+        "category": "request_not_met",
+        "count": 4,
+        "last_tool": "FinalizeSelection"
+      }
+    ],
+    "count_by_verdict_or_failure": {
+      "not_the_best_option": 12,
+      "passed": 53,
+      "process_requirement_missed": 87,
+      "request_not_met": 28
+    },
+    "distinct_tasks": 90,
+    "episodes": 180,
+    "scope": "One public failure category per observed episode. This does not identify private failed checks."
+  },
+  "record_scope": "Public Claims exact source and aggregate comparison evidence. Supplemental record separate from the December 3 winner archive snapshot.",
+  "released_at_api": "2026-12-07T02:02:08.646775",
+  "response_sha256": {
+    "metadata": "0b0399fdb0bd66c2f1a42ef5318689316770fab70f5de1438884386a5d5e639a",
+    "problems": "403b8812af5c4bb153dab35dbbc7fe4fae2f72467b334512e9527b4a8889d428",
+    "qualifying": "5b91b1c1401bd97eef43c6779c13e3d5adf84436d2a3e1e46e56b8e8a60ddda8",
+    "race": "66f65dbf869c5c2b8cff0ad014e5073e745646e4ef5f575d6dbe500c398756d4",
+    "runs": "6ccb2d872cb9e82abb2df192e70aff893dd0f01640563873fb2e6e84e611c612"
+  },
+  "runs": [
+    {
+      "expected_tasks": 90,
+      "id": "06b16079-3792-718e-8000-c5fbc9b073a0",
+      "inference_failure_count": 5,
+      "inference_total": 2007,
+      "phase": "RACE",
+      "reported_inference_usd": 3.8654227749999994,
+      "score": 0.3
+    },
+    {
+      "expected_tasks": 90,
+      "id": "06b15fb3-ce96-755c-8000-a7c421dd59b7",
+      "inference_failure_count": 8,
+      "inference_total": 1994,
+      "phase": "RACE",
+      "reported_inference_usd": 3.7365258349999997,
+      "score": 0.2889
+    },
+    {
+      "expected_tasks": 30,
+      "id": "06b12b78-4aa0-7258-8000-537d8cbe7abd",
+      "inference_failure_count": 0,
+      "inference_total": 448,
+      "phase": "QUALIFYING",
+      "reported_inference_usd": 0.5547352400000001,
+      "score": 0.9
+    },
+    {
+      "expected_tasks": 30,
+      "id": "06b12b78-1ec4-72c6-8000-166dc22c114a",
+      "inference_failure_count": 0,
+      "inference_total": 450,
+      "phase": "QUALIFYING",
+      "reported_inference_usd": 0.51235007,
+      "score": 0.9
+    }
+  ],
+  "source": {
+    "artifact_type": "AGENT_CODE",
+    "bytes": 774136,
+    "download_endpoint": "https://api.oroagents.com/v1/public/artifacts/download-url",
+    "executed": false,
+    "path": "agent.py",
+    "sha256": "7d5364268d2e65347193226576e51aae17d9ba9bfc5e6d948787706441d92a71"
+  },
+  "version_number": 1
+}
