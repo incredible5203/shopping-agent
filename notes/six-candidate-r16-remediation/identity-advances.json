@@ -1,0 +1,21 @@
+{
+  "scope": "Per-family final identities. The plan requires a new identity whenever accepted bytes change (assessment C14 confirmed R15 reused v19 for two payloads, one of which was submitted live). The first R16 build (sources 01d456ef, artifacts 3d5eb846) used v20/v18 for all families and is preserved as a non-accepted checkpoint. Only SINGLE's bytes changed after it (prefix literal budget units), so SINGLE alone advances; MULTI and MIXED keep v20/v18, each bound to one payload.",
+  "first_checkpoint": {
+    "source_commit": "01d456ef1f7eccbd3d3eee5050d0914bfba8d63b",
+    "artifact_commit": "3d5eb846fbcccdd86882f4748afcfb9091d0eda3"
+  },
+  "final": {
+    "single_precision": {
+      "primary": "v21",
+      "alternate": "v19"
+    },
+    "multi_optimizer": {
+      "primary": "v20",
+      "alternate": "v18"
+    },
+    "mixed_adaptive": {
+      "primary": "v20",
+      "alternate": "v18"
+    }
+  }
+}

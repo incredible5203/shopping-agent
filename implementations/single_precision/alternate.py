@@ -22,7 +22,7 @@ from decimal import Decimal, InvalidOperation
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.obligation_graph.v18"
+IMPLEMENTATION_ID = "single_precision.obligation_graph.v19"
 ABSENT = object()
 
 
@@ -1973,7 +1973,18 @@ class PrecisionProofs:
     def literal_budget_span(self, ceiling, currency):
         """Return whether the source states this ceiling with this literal unit."""
         tail = r"\s*(?-i:"+re.escape(currency)+r")(?!\w)" if currency else r"(?![\w.])"
-        return any(decimal(hit.group(1)) == ceiling for hit in re.finditer(r"(?<![\w.+-])([0-9]+(?:\.[0-9]+)?)"+tail, self.query))
+        if any(decimal(hit.group(1)) == ceiling for hit in re.finditer(r"(?<![\w.+-])([0-9]+(?:\.[0-9]+)?)"+tail, self.query)):
+            return True
+        if not currency:
+            return False
+        # A literal unit written immediately before the ceiling is the same
+        # span ("below PHP 500"), unless that unit already closes a preceding
+        # amount, where it is that other operand's unit.
+        for hit in re.finditer(r"(?<![\w.])(?-i:"+re.escape(currency)+r")[ \t]*([0-9]+(?:\.[0-9]+)?)(?![\w.])", self.query):
+            owner = re.search(r"[0-9](?:\.[0-9]+)?\s*$", self.query[:hit.start()])
+            if decimal(hit.group(1)) == ceiling and owner is None:
+                return True
+        return False
 
     def monetary_comparisons(self, statement):
         currency = str(self.contract.get("rules", {}).get("money_unit", ""))

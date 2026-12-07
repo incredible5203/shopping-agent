@@ -33,6 +33,9 @@ for family, folder in FAMILIES:
     ALLOWED.update(f"implementations/{family}/{name}" for name in ("agent.py", "alternate.py"))
     ALLOWED.update(f"miners/{folder}/{name}" for name in ("agent.py", "agent_v1.py", "README.md", "registry.json"))
 PRIMARY, ALTERNATE = ("v19", "v20"), ("v17", "v18")
+# Per-family final identities (identity-advances.json): SINGLE advanced again
+# after the first R16 build because its accepted bytes changed.
+FINAL_IDENTITIES = json.loads((HERE / "identity-advances.json").read_text())["final"]
 
 
 def git(*args, cwd=ROOT):
@@ -136,6 +139,15 @@ def main():
             expected = expected.replace(prefix + PRIMARY[0], prefix + PRIMARY[1])
         for prefix in ("single_precision.obligation_graph.", "multi_optimizer.basket_frontier.", "mixed_adaptive.transaction_workflow."):
             expected = expected.replace(prefix + ALTERNATE[0], prefix + ALTERNATE[1])
+        for family, ids in FINAL_IDENTITIES.items():
+            for kind, prefix in (("primary", {"single_precision": "single_precision.verification_fsm.",
+                                               "multi_optimizer": "multi_optimizer.constraint_table.",
+                                               "mixed_adaptive": "mixed_adaptive.orchestrator."}[family]),
+                                 ("alternate", {"single_precision": "single_precision.obligation_graph.",
+                                                 "multi_optimizer": "multi_optimizer.basket_frontier.",
+                                                 "mixed_adaptive": "mixed_adaptive.transaction_workflow."}[family])):
+                base = PRIMARY[1] if kind == "primary" else ALTERNATE[1]
+                expected = expected.replace(prefix + base, prefix + ids[kind])
         if name == "prepare_miners.py":
             expected = expected.replace("[current repair and validation record](../../notes/six-candidate-r15-remediation.md)",
                                         "[current repair and validation record](../../notes/six-candidate-r16-remediation.md)")
@@ -159,7 +171,8 @@ def main():
                                        "reason": recorded[(row["source"], name)]["reason"]})
         old, new = ALTERNATE if source.name == "alternate.py" else PRIMARY
         assert row["identity"].endswith("." + old)
-        assert identity(tree) == row["identity"].rsplit(".", 1)[0] + "." + new
+        final = FINAL_IDENTITIES[source.parent.name]["alternate" if source.name == "alternate.py" else "primary"]
+        assert identity(tree) == row["identity"].rsplit(".", 1)[0] + "." + final
         if args.stage == "final":
             assert data == artifact.read_bytes(), "Generated source mismatch: " + row["artifact"]
         targets.append({"source": row["source"], "artifact": row["artifact"], "identity": identity(tree),

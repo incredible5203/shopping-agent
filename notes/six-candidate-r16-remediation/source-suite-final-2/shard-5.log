@@ -1,0 +1,1727 @@
+........................................................................ [  2%]
+........................................................................ [  4%]
+........................................................................ [  6%]
+........................................................................ [  8%]
+........................................................................ [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 14%]
+........................................................................ [ 16%]
+........................................................................ [ 18%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 77%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+..................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 92%]
+FFFF.................................................................... [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+................................                                         [100%]
+=================================== FAILURES ===================================
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-at or below 500 PHP] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'at or below 500 PHP'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x795653832180>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-under 500 PHP] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'under 500 PHP'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79564ef0d160>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-500 PHP max] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = '500 PHP max'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x795653833290>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-with a budget of 500 PHP] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'with a budget of 500 PHP'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79564e786630>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-my budget is 500 PHP] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'my budget is 500 PHP'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79565023c7a0>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-budget: 500 PHP] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'budget: 500 PHP'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79564710e9f0>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-500 PHP or less] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = '500 PHP or less'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79564f579b50>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-no more than 500 PHP] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'no more than 500 PHP'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79564710e300>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-for less than 500 PHP total] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'for less than 500 PHP total'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79564710e510>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-costing 500 PHP at most] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'costing 500 PHP at most'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79564808bbf0>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-up to 500 PHP] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'up to 500 PHP'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79564805f8f0>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-not over 500 PHP] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'not over 500 PHP'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79564710e780>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-PHP 500 max] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'PHP 500 max'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79564710c860>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-below PHP 500] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'below PHP 500'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x795647132570>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-at or below 500 PHP] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'at or below 500 PHP'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x795647130c50>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-under 500 PHP] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'under 500 PHP'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x7956539b1940>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-500 PHP max] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = '500 PHP max'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79564fa27890>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-with a budget of 500 PHP] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'with a budget of 500 PHP'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79564905ffe0>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-my budget is 500 PHP] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'my budget is 500 PHP'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x7956490d8a10>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-budget: 500 PHP] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'budget: 500 PHP'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79565023cd40>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-500 PHP or less] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = '500 PHP or less'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x795648801d30>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-no more than 500 PHP] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'no more than 500 PHP'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x7956487520c0>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-for less than 500 PHP total] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'for less than 500 PHP total'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x795648be0470>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-costing 500 PHP at most] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'costing 500 PHP at most'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x795648ba3d70>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-up to 500 PHP] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'up to 500 PHP'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79565023c800>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-not over 500 PHP] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'not over 500 PHP'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x795648d57e30>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-PHP 500 max] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'PHP 500 max'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x795649490920>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-below PHP 500] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'below PHP 500'
+
+    @pytest.mark.parametrize("phrase", ACCEPTED)
+    def test_exp7_honest_literal_unit_before_or_after_the_amount_compiles(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79564719e690>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_unresolved_money_relations_keep_the_partial_protocol[primary-around 500 PHP] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'around 500 PHP'
+
+    @pytest.mark.parametrize("phrase", MONEY_PARTIAL)
+    def test_exp7_unresolved_money_relations_keep_the_partial_protocol(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x7956497f0a40>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_unresolved_money_relations_keep_the_partial_protocol[primary-about 500 PHP] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'about 500 PHP'
+
+    @pytest.mark.parametrize("phrase", MONEY_PARTIAL)
+    def test_exp7_unresolved_money_relations_keep_the_partial_protocol(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x795648b0e360>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_unresolved_money_relations_keep_the_partial_protocol[primary-max 500 PHP] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'max 500 PHP'
+
+    @pytest.mark.parametrize("phrase", MONEY_PARTIAL)
+    def test_exp7_unresolved_money_relations_keep_the_partial_protocol(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79564fd200e0>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_unresolved_money_relations_keep_the_partial_protocol[primary-I have 500 PHP] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'I have 500 PHP'
+
+    @pytest.mark.parametrize("phrase", MONEY_PARTIAL)
+    def test_exp7_unresolved_money_relations_keep_the_partial_protocol(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x795646f97200>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_unresolved_money_relations_keep_the_partial_protocol[primary-for 500 PHP] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'for 500 PHP'
+
+    @pytest.mark.parametrize("phrase", MONEY_PARTIAL)
+    def test_exp7_unresolved_money_relations_keep_the_partial_protocol(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x795646f96660>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_unresolved_money_relations_keep_the_partial_protocol[primary-within my 500 PHP budget] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'within my 500 PHP budget'
+
+    @pytest.mark.parametrize("phrase", MONEY_PARTIAL)
+    def test_exp7_unresolved_money_relations_keep_the_partial_protocol(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x795646f948f0>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_unresolved_money_relations_keep_the_partial_protocol[alternate-around 500 PHP] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'around 500 PHP'
+
+    @pytest.mark.parametrize("phrase", MONEY_PARTIAL)
+    def test_exp7_unresolved_money_relations_keep_the_partial_protocol(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x795646f96d80>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_unresolved_money_relations_keep_the_partial_protocol[alternate-about 500 PHP] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'about 500 PHP'
+
+    @pytest.mark.parametrize("phrase", MONEY_PARTIAL)
+    def test_exp7_unresolved_money_relations_keep_the_partial_protocol(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x7956497d5a90>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_unresolved_money_relations_keep_the_partial_protocol[alternate-max 500 PHP] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'max 500 PHP'
+
+    @pytest.mark.parametrize("phrase", MONEY_PARTIAL)
+    def test_exp7_unresolved_money_relations_keep_the_partial_protocol(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x7956497d50d0>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_unresolved_money_relations_keep_the_partial_protocol[alternate-I have 500 PHP] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'I have 500 PHP'
+
+    @pytest.mark.parametrize("phrase", MONEY_PARTIAL)
+    def test_exp7_unresolved_money_relations_keep_the_partial_protocol(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79564835af90>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_unresolved_money_relations_keep_the_partial_protocol[alternate-for 500 PHP] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'for 500 PHP'
+
+    @pytest.mark.parametrize("phrase", MONEY_PARTIAL)
+    def test_exp7_unresolved_money_relations_keep_the_partial_protocol(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x7956491ae300>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_exp7_unresolved_money_relations_keep_the_partial_protocol[alternate-within my 500 PHP budget] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'within my 500 PHP budget'
+
+    @pytest.mark.parametrize("phrase", MONEY_PARTIAL)
+    def test_exp7_unresolved_money_relations_keep_the_partial_protocol(candidate, phrase):
+>       accepted, reason = compile_outcome(candidate, phrase, "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x795648e9aea0>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_alias_mismatched_or_detached_units_are_not_owned[primary-\u20b1500 max-PHP] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = '₱500 max', unit = 'PHP'
+
+    @pytest.mark.parametrize("phrase,unit", UNOWNED)
+    def test_alias_mismatched_or_detached_units_are_not_owned(candidate, phrase, unit):
+>       accepted, reason = compile_outcome(candidate, phrase, unit)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x7956491c7ce0>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_alias_mismatched_or_detached_units_are_not_owned[primary-$500 max-USD] __
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = '$500 max', unit = 'USD'
+
+    @pytest.mark.parametrize("phrase,unit", UNOWNED)
+    def test_alias_mismatched_or_detached_units_are_not_owned(candidate, phrase, unit):
+>       accepted, reason = compile_outcome(candidate, phrase, unit)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x7956492f8140>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_alias_mismatched_or_detached_units_are_not_owned[primary-PHP 500 max-USD] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'PHP 500 max', unit = 'USD'
+
+    @pytest.mark.parametrize("phrase,unit", UNOWNED)
+    def test_alias_mismatched_or_detached_units_are_not_owned(candidate, phrase, unit):
+>       accepted, reason = compile_outcome(candidate, phrase, unit)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x7956494b4650>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_alias_mismatched_or_detached_units_are_not_owned[primary-below USD 500-PHP] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'below USD 500', unit = 'PHP'
+
+    @pytest.mark.parametrize("phrase,unit", UNOWNED)
+    def test_alias_mismatched_or_detached_units_are_not_owned(candidate, phrase, unit):
+>       accepted, reason = compile_outcome(candidate, phrase, unit)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x7956473332f0>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_alias_mismatched_or_detached_units_are_not_owned[primary-php 500 max-PHP] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'php 500 max', unit = 'PHP'
+
+    @pytest.mark.parametrize("phrase,unit", UNOWNED)
+    def test_alias_mismatched_or_detached_units_are_not_owned(candidate, phrase, unit):
+>       accepted, reason = compile_outcome(candidate, phrase, unit)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x7956473327b0>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_alias_mismatched_or_detached_units_are_not_owned[primary-under 500. Prices are in PHP-PHP] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'under 500. Prices are in PHP', unit = 'PHP'
+
+    @pytest.mark.parametrize("phrase,unit", UNOWNED)
+    def test_alias_mismatched_or_detached_units_are_not_owned(candidate, phrase, unit):
+>       accepted, reason = compile_outcome(candidate, phrase, unit)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x795647330bf0>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_alias_mismatched_or_detached_units_are_not_owned[primary-below PHP 500.50-PHP] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+phrase = 'below PHP 500.50', unit = 'PHP'
+
+    @pytest.mark.parametrize("phrase,unit", UNOWNED)
+    def test_alias_mismatched_or_detached_units_are_not_owned(candidate, phrase, unit):
+>       accepted, reason = compile_outcome(candidate, phrase, unit)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x795647331550>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_alias_mismatched_or_detached_units_are_not_owned[alternate-\u20b1500 max-PHP] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = '₱500 max', unit = 'PHP'
+
+    @pytest.mark.parametrize("phrase,unit", UNOWNED)
+    def test_alias_mismatched_or_detached_units_are_not_owned(candidate, phrase, unit):
+>       accepted, reason = compile_outcome(candidate, phrase, unit)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79573132c470>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_alias_mismatched_or_detached_units_are_not_owned[alternate-$500 max-USD] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = '$500 max', unit = 'USD'
+
+    @pytest.mark.parametrize("phrase,unit", UNOWNED)
+    def test_alias_mismatched_or_detached_units_are_not_owned(candidate, phrase, unit):
+>       accepted, reason = compile_outcome(candidate, phrase, unit)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79565499c1d0>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_alias_mismatched_or_detached_units_are_not_owned[alternate-PHP 500 max-USD] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'PHP 500 max', unit = 'USD'
+
+    @pytest.mark.parametrize("phrase,unit", UNOWNED)
+    def test_alias_mismatched_or_detached_units_are_not_owned(candidate, phrase, unit):
+>       accepted, reason = compile_outcome(candidate, phrase, unit)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79564920fd10>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_alias_mismatched_or_detached_units_are_not_owned[alternate-below USD 500-PHP] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'below USD 500', unit = 'PHP'
+
+    @pytest.mark.parametrize("phrase,unit", UNOWNED)
+    def test_alias_mismatched_or_detached_units_are_not_owned(candidate, phrase, unit):
+>       accepted, reason = compile_outcome(candidate, phrase, unit)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79564937dbb0>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_alias_mismatched_or_detached_units_are_not_owned[alternate-php 500 max-PHP] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'php 500 max', unit = 'PHP'
+
+    @pytest.mark.parametrize("phrase,unit", UNOWNED)
+    def test_alias_mismatched_or_detached_units_are_not_owned(candidate, phrase, unit):
+>       accepted, reason = compile_outcome(candidate, phrase, unit)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x7956495e91c0>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_alias_mismatched_or_detached_units_are_not_owned[alternate-under 500. Prices are in PHP-PHP] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'under 500. Prices are in PHP', unit = 'PHP'
+
+    @pytest.mark.parametrize("phrase,unit", UNOWNED)
+    def test_alias_mismatched_or_detached_units_are_not_owned(candidate, phrase, unit):
+>       accepted, reason = compile_outcome(candidate, phrase, unit)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x7956473709b0>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_alias_mismatched_or_detached_units_are_not_owned[alternate-below PHP 500.50-PHP] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+phrase = 'below PHP 500.50', unit = 'PHP'
+
+    @pytest.mark.parametrize("phrase,unit", UNOWNED)
+    def test_alias_mismatched_or_detached_units_are_not_owned(candidate, phrase, unit):
+>       accepted, reason = compile_outcome(candidate, phrase, unit)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x79564e7d0080>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_prefix_unit_that_closes_another_number_is_not_the_budget_unit[primary] __
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+
+    def test_prefix_unit_that_closes_another_number_is_not_the_budget_unit(candidate):
+        phrase = "with shipping 20 PHP 500 max"
+>       assert not unit_owned(candidate, phrase, "PHP")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:61: in unit_owned
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x795646c3d370>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+_ test_prefix_unit_that_closes_another_number_is_not_the_budget_unit[alternate] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+
+    def test_prefix_unit_that_closes_another_number_is_not_the_budget_unit(candidate):
+        phrase = "with shipping 20 PHP 500 max"
+>       assert not unit_owned(candidate, phrase, "PHP")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:63: in unit_owned
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x795649265970>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+____________ test_unspaced_prefix_literal_is_the_same_span[primary] ____________
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+
+    def test_unspaced_prefix_literal_is_the_same_span(candidate):
+>       accepted, reason = compile_outcome(candidate, "PHP500 max", "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:48: in compile_outcome
+    machine = module.VerificationFSM(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:462: in __init__
+    self.proxy = StructuredTransport(ProxyClient(timeout=40, max_retries=1))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x7956496c5220>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+___________ test_unspaced_prefix_literal_is_the_same_span[alternate] ___________
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+
+    def test_unspaced_prefix_literal_is_the_same_span(candidate):
+>       accepted, reason = compile_outcome(candidate, "PHP500 max", "PHP")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_six_candidate_r16_single_prefix_units.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_six_candidate_r16_single_prefix_units.py:51: in compile_outcome
+    machine = module.PrecisionProofs(episode(phrase), module.InferenceModelPolicy(), [])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/alternate.py:373: in __init__
+    self.client = JsonReceiptBridge(ProxyClient(timeout=40, max_retries=1))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <r11_mixed_common._Dummy object at 0x7956496c4d40>
+kw = {'timeout': 40, 'max_retries': 1}
+
+>   def __init__(self, **kw): raise RuntimeError('real proxy must not be used')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: real proxy must not be used
+
+notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py:14: RuntimeError
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-at or below 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-under 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-500 PHP max]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-with a budget of 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-my budget is 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-budget: 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-500 PHP or less]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-no more than 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-for less than 500 PHP total]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-costing 500 PHP at most]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-up to 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-not over 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-PHP 500 max]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[primary-below PHP 500]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-at or below 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-under 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-500 PHP max]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-with a budget of 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-my budget is 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-budget: 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-500 PHP or less]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-no more than 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-for less than 500 PHP total]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-costing 500 PHP at most]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-up to 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-not over 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-PHP 500 max]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_honest_literal_unit_before_or_after_the_amount_compiles[alternate-below PHP 500]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_unresolved_money_relations_keep_the_partial_protocol[primary-around 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_unresolved_money_relations_keep_the_partial_protocol[primary-about 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_unresolved_money_relations_keep_the_partial_protocol[primary-max 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_unresolved_money_relations_keep_the_partial_protocol[primary-I have 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_unresolved_money_relations_keep_the_partial_protocol[primary-for 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_unresolved_money_relations_keep_the_partial_protocol[primary-within my 500 PHP budget]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_unresolved_money_relations_keep_the_partial_protocol[alternate-around 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_unresolved_money_relations_keep_the_partial_protocol[alternate-about 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_unresolved_money_relations_keep_the_partial_protocol[alternate-max 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_unresolved_money_relations_keep_the_partial_protocol[alternate-I have 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_unresolved_money_relations_keep_the_partial_protocol[alternate-for 500 PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_exp7_unresolved_money_relations_keep_the_partial_protocol[alternate-within my 500 PHP budget]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_alias_mismatched_or_detached_units_are_not_owned[primary-\u20b1500 max-PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_alias_mismatched_or_detached_units_are_not_owned[primary-$500 max-USD]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_alias_mismatched_or_detached_units_are_not_owned[primary-PHP 500 max-USD]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_alias_mismatched_or_detached_units_are_not_owned[primary-below USD 500-PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_alias_mismatched_or_detached_units_are_not_owned[primary-php 500 max-PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_alias_mismatched_or_detached_units_are_not_owned[primary-under 500. Prices are in PHP-PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_alias_mismatched_or_detached_units_are_not_owned[primary-below PHP 500.50-PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_alias_mismatched_or_detached_units_are_not_owned[alternate-\u20b1500 max-PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_alias_mismatched_or_detached_units_are_not_owned[alternate-$500 max-USD]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_alias_mismatched_or_detached_units_are_not_owned[alternate-PHP 500 max-USD]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_alias_mismatched_or_detached_units_are_not_owned[alternate-below USD 500-PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_alias_mismatched_or_detached_units_are_not_owned[alternate-php 500 max-PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_alias_mismatched_or_detached_units_are_not_owned[alternate-under 500. Prices are in PHP-PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_alias_mismatched_or_detached_units_are_not_owned[alternate-below PHP 500.50-PHP]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_prefix_unit_that_closes_another_number_is_not_the_budget_unit[primary]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_prefix_unit_that_closes_another_number_is_not_the_budget_unit[alternate]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_unspaced_prefix_literal_is_the_same_span[primary]
+FAILED tests/test_six_candidate_r16_single_prefix_units.py::test_unspaced_prefix_literal_is_the_same_span[alternate]
+58 failed, 3358 passed in 474.10s (0:07:54)
