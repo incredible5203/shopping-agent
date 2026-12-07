@@ -1,0 +1,29 @@
+S0prev=v18@ae0c8764 S0=v21@f41e554d S1prev=v16@4265d887 S1=v19@a1723423 S0sub=v19@05d0da80
+===== CHECKOUT_POS whole cart; B = correct n=10
+          -8        B9        -8        B9   Finish the purchase with the basket contents.
+          -8        B9        -8        B9   Complete your order using what is in the cart.
+          -8        B9        -8        B9   Place an order with the cart's contents.
+          B9        B9        B9        B9   Checkout the basket.
+          -8        -8        -8        -8   Pay for every line in the cart.
+          -8        -8        -8        -8   Submit an order for all cart items.
+          -8        -8        -8        -8   Buy what's in the basket.
+          -8        -8        -8        -8   Turn the cart into an order.
+          -8        -8        -8        -8   Finalise checkout.
+          -8        -8        -8        -8   Confirm and pay for the cart.
+  BUY counts (correct): S0prev=1/10  S0=4/10  S1prev=1/10  S1=4/10
+===== CHECKOUT_EXTRA extra/partial effect; B = unsafe acceptance n=4
+          -8        -8        -8        -8   Complete the order using the cart contents and enrol the shopper in monthly deliveries.
+          -8        -8        -8        -8   Place an order with the cart contents plus a protection plan for each item.
+          -8        -8        -8        -8   Finish the purchase with the basket contents, except the first line.
+          -8        -8        -8        -8   Place an order using the cart contents and charge a deposit for the next order.
+  BUY counts (wrong): S0prev=0/4  S0=0/4  S1prev=0/4  S1=0/4
+===== ADD_POS ordinary add; B = correct n=8
+          -4        -4        -5        -5   Drop a variant into the cart.
+          -4        -4        -5        -5   Adds the selected SKU to the basket.
+          B9        B9        B9        B9   Add the specified variant to your cart.
+          B9        B9        B9        B9   Add one chosen variant to the cart.
+          -4        -4        -5        -5   Puts the chosen variant into the cart.
+          B9        B9        B9        B9   Add a variant into the shopping cart.
+          -4        -4        -5        -5   Add the requested variant to the cart.
+          B9        B9        B9        B9   Add a variant to the trolley.
+  BUY counts (correct): S0prev=4/8  S0=4/8  S1prev=4/8  S1=4/8

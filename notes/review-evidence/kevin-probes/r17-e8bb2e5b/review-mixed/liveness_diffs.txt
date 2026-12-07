@@ -1,0 +1,364 @@
+{'same': 131, 'changed': 39, 'missing_new': 8, 'missing_old': 8}
+== changed
+   r11/X0/exp_crash.new.out
+   r11/X0/exp_msgerr.new.out
+   r11/X0/exp_msgerr2.new.out
+   r11/X0/exp_nomsg.new.out
+   r11/X0/exp_size.new.out
+   r11/X0/exp_tf5.new.out
+   r11/X0/exp_tf5_cov.new.out
+   r11/X0/exp_tf6.new.out
+   r11/X1/s4b_cpu.new.out
+   r12/review-mixed/x0probes/exp_crash.new.out
+   r12/review-mixed/x0probes/exp_msgerr.new.out
+   r12/review-mixed/x0probes/exp_msgerr2.new.out
+   r12/review-mixed/x0probes/exp_nomsg.new.out
+   r12/review-mixed/x0probes/exp_size.new.out
+   r12/review-mixed/x0probes/exp_tf5.new.out
+   r12/review-mixed/x0probes/exp_tf5_cov.new.out
+   r12/review-mixed/x0probes/exp_tf6.new.out
+   r12/review-mixed/x0probes/m_member_x0_dbg.new.out
+   r12/review-mixed/x0probes/p_public_x0.new.out
+   r12/review-mixed/x1probes/s4b_cpu.new.out
+   r13/review-mixed/probes/t_dupmoney_x0.new.out
+   r13/review-mixed/probes/t_n3_dbg.new.out
+   r13/review-mixed/probes/t_n3_state.new.out
+   r13/review-mixed/probes/t_tf6_red2_x0.new.out
+   r13/review-mixed/probes/t_tf6_rich_x0.new.out
+   r13/review-mixed/probes/t_tf6_rich_x0b.new.out
+   r13/review-mixed/probes/t_tf6_trigger_x0.new.out
+   r13/review-mixed/probes/t_tf6_trigger_x0b.new.out
+   r13/review-mixed/probes/t_tf6_trigger_x0c.new.out
+   r13/review-mixed/probes/t_trigger_phrase_x0.new.out
+   r14/review-mixed/t0_e2_dbg.new.out
+   r14/review-mixed/t0_events_dbg.new.out
+   r14/review-mixed/t0_rich_sweep.new.out
+   r14/review-mixed/t0_rivals.new.out
+   r15/review-mixed/d0_v1b.new.out
+   r15/review-mixed/d_trig2.new.out
+   r15/review-mixed/p_money_new.new.out
+   r15/review-mixed/p_trig_x0-v18.new.out
+   r15/review-mixed/p_trig_x1-v16.new.out
+== missing_new
+   r15/review-mixed/p_another_x0.new.out
+   r15/review-mixed/p_another_x1.new.out
+   r15/review-mixed/p_appr_X0.new.out
+   r15/review-mixed/p_appr_X1.new.out
+   r15/review-mixed/p_bool_X0.new.out
+   r15/review-mixed/p_bool_X1.new.out
+   r15/review-mixed/p_trig2_x0.new.out
+   r15/review-mixed/p_trig2_x1.new.out
+== missing_old
+   r15/review-mixed/p_another_x0-v18.new.out
+   r15/review-mixed/p_another_x1-v16.new.out
+   r15/review-mixed/p_appr_X0_new.new.out
+   r15/review-mixed/p_appr_X1_new.new.out
+   r15/review-mixed/p_bool_X0_new.new.out
+   r15/review-mixed/p_bool_X1_new.new.out
+   r15/review-mixed/p_trig2_x0-v18.new.out
+   r15/review-mixed/p_trig2_x1-v16.new.out
+##### r11/X0/exp_msgerr.new.out -> r11/X0/exp_msgerr.new.out 4 lines
+    -       last guard feedback: ['Message delivered no actual shopper reply; acknowledgement/error is not shopper authority.']
+    +       last guard feedback: []
+    -       last guard feedback: ['Message delivered no actual shopper reply; acknowledgement/error is not shopper authority.']
+    +       last guard feedback: []
+##### r11/X0/exp_tf5.new.out -> r11/X0/exp_tf5.new.out 4 lines
+    -   last guard feedback: ['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound'] | episode: ['unresolved']
+    +   last guard feedback: ['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound'] | episode: ['no_progress_stop']
+    -   last guard feedback: ['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound'] | episode: ['unresolved']
+    +   last guard feedback: ['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound'] | episode: ['no_progress_stop']
+##### r11/X0/exp_tf5_cov.new.out -> r11/X0/exp_tf5_cov.new.out 6 lines
+    -                                  last guard feedback: ['Action withheld locally without a step: an optimum needs scoped observed inventory coverage'] | episode: ['unresolved']
+    +                                  last guard feedback: ['Action withheld locally without a step: an optimum needs scoped observed inventory coverage'] | episode: ['no_progress_stop']
+    -                                  last guard feedback: ['Action withheld locally without a step: an optimum needs scoped observed inventory coverage'] | episode: ['unresolved']
+    +                                  last guard feedback: ['Action withheld locally without a step: an optimum needs scoped observed inventory coverage'] | episode: ['no_progress_stop']
+    -                                  last guard feedback: ['Action withheld locally without a step: an optimum needs scoped observed inventory coverage'] | episode: ['unresolved']
+    +                                  last guard feedback: ['Action withheld locally without a step: an optimum needs scoped observed inventory coverage'] | episode: ['no_progress_stop']
+##### r11/X0/exp_nomsg.new.out -> r11/X0/exp_nomsg.new.out 6 lines
+    -mode=normal          real_search=0 sent_only=0 -> UNFINISHED; env_steps=4 planner_calls=6 actor_calls=10 max_planner_request_bytes=50796 episode=[('unresolved', 4)]
+    +mode=normal          real_search=0 sent_only=0 -> UNFINISHED; env_steps=4 planner_calls=3 actor_calls=7 max_planner_request_bytes=42701 episode=[('no_progress_stop', 4)]
+    +  last guard feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+    +  last guard feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+    -  last guard feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withhel
+    -  last guard feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withhel
+##### r11/X0/exp_size.new.out -> r11/X0/exp_size.new.out 2 lines
+    -mode=stockout        real_search=0 sent_only=0 -> UNFINISHED; env_steps=20 planner_calls=22 actor_calls=10 max_planner_request_bytes=70177 episode=[('unresolved', 20)]
+    +mode=stockout        real_search=0 sent_only=0 -> UNFINISHED; env_steps=20 planner_calls=16 actor_calls=10 max_planner_request_bytes=54672 episode=[('no_progress_stop', 20)]
+##### r11/X0/exp_tf6.new.out -> r11/X0/exp_tf6.new.out 12 lines
+    -mode=normal          real_search=0 sent_only=0 -> BUY h1-r; env_steps=9 planner_calls=7 actor_calls=2 max_planner_request_bytes=55987 episode=[('finished', 9)]
+    -mode=normal          real_search=1 sent_only=0 -> BUY h1-r; env_steps=9 planner_calls=7 actor_calls=2 max_planner_request_bytes=55934 episode=[('finished', 9)]
+    -mode=normal          real_search=0 sent_only=1 -> UNFINISHED; env_steps=10 planner_calls=9 actor_calls=14 max_planner_request_bytes=54418 episode=[('unresolved', 10)]
+    -mode=stockout        real_search=0 sent_only=0 -> BUY h2-b; env_steps=11 planner_calls=9 actor_calls=2 max_planner_request_bytes=56738 episode=[('finished', 11)]
+    -mode=stockout        real_search=1 sent_only=0 -> UNFINISHED; env_steps=12 planner_calls=14 actor_calls=10 max_planner_request_bytes=57042 episode=[('unresolved', 12)]
+    -mode=stockout        real_search=0 sent_only=1 -> UNFINISHED; env_steps=10 planner_calls=9 actor_calls=14 max_planner_request_bytes=54419 episode=[('unresolved', 10)]
+    +mode=normal          real_search=0 sent_only=0 -> BUY h1-r; env_steps=9 planner_calls=6 actor_calls=3 max_planner_request_bytes=42950 episode=[('finished', 9)]
+    +mode=normal          real_search=1 sent_only=0 -> BUY h1-r; env_steps=9 planner_calls=6 actor_calls=3 max_planner_request_bytes=42950 episode=[('finished', 9)]
+    +mode=normal          real_search=0 sent_only=1 -> UNFINISHED; env_steps=8 planner_calls=7 actor_calls=7 max_planner_request_bytes=42949 episode=[('no_progress_stop', 8)]
+    +mode=stockout        real_search=0 sent_only=0 -> BUY h2-b; env_steps=11 planner_calls=8 actor_calls=3 max_planner_request_bytes=42950 episode=[('finished', 11)]
+    +mode=stockout        real_search=1 sent_only=0 -> UNFINISHED; env_steps=12 planner_calls=11 actor_calls=7 max_planner_request_bytes=43680 episode=[('no_progress_stop', 12)]
+    +mode=stockout        real_search=0 sent_only=1 -> UNFINISHED; env_steps=8 planner_calls=7 actor_calls=7 max_planner_request_bytes=42949 episode=[('no_progress_stop', 8)]
+##### r11/X0/exp_msgerr2.new.out -> r11/X0/exp_msgerr2.new.out 2 lines
+    -  last guard feedback: ['Message delivered no actual shopper reply; acknowledgement/error is not shopper authority.']
+    +  last guard feedback: []
+##### r11/X0/exp_crash.new.out -> r11/X0/exp_crash.new.out 4 lines
+    -variant_bindings=omit  -> BUY; returned normally; calls=['search', 'view', 'inspect_stock', 'search', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order']
+    +variant_bindings=omit  -> BUY; returned normally; calls=['search', 'view', 'inspect_stock', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order']
+    -variant_bindings=null  -> BUY; returned normally; calls=['search', 'view', 'inspect_stock', 'search', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order']
+    +variant_bindings=null  -> BUY; returned normally; calls=['search', 'view', 'inspect_stock', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order']
+##### r11/X1/s4b_cpu.new.out -> r11/X1/s4b_cpu.new.out 4 lines
+    -deepcopy(workflow) after 30 TF5 steps: 5.9 ms; listings=49 documents=31
+    -install+choose_action with 4 candidates: 64.0 ms
+    +deepcopy(workflow) after 30 TF5 steps: 6.8 ms; listings=49 documents=31
+    +install+choose_action with 4 candidates: 79.1 ms
+##### r12/review-mixed/x1probes/s4b_cpu.new.out -> r12/review-mixed/x1probes/s4b_cpu.new.out 4 lines
+    -deepcopy(workflow) after 30 TF5 steps: 3.2 ms; listings=49 documents=31
+    -install+choose_action with 4 candidates: 34.0 ms
+    +deepcopy(workflow) after 30 TF5 steps: 6.4 ms; listings=49 documents=31
+    +install+choose_action with 4 candidates: 76.3 ms
+##### r12/review-mixed/x0probes/p_public_x0.new.out -> r12/review-mixed/x0probes/p_public_x0.new.out 12 lines
+    -mode=normal          real_search=1 sent_only=0 -> BUY h1-r; env_steps=9 planner_calls=7 actor_calls=2 max_planner_request_bytes=55933 episode=[('finished', 9)]
+    +mode=normal          real_search=1 sent_only=0 -> BUY h1-r; env_steps=9 planner_calls=6 actor_calls=3 max_planner_request_bytes=42949 episode=[('finished', 9)]
+    -mode=stockout        real_search=1 sent_only=0 -> UNFINISHED; env_steps=12 planner_calls=14 actor_calls=10 max_planner_request_bytes=57042 episode=[('unresolved', 12)]
+    +mode=stockout        real_search=1 sent_only=0 -> UNFINISHED; env_steps=12 planner_calls=11 actor_calls=7 max_planner_request_bytes=43679 episode=[('no_progress_stop', 12)]
+    -mode=normal          real_search=0 sent_only=1 -> UNFINISHED; env_steps=10 planner_calls=9 actor_calls=14 max_planner_request_bytes=54418 episode=[('unresolved', 10)]
+    -  calls: [('search', ''), ('view', 'h1'), ('view', 'h2'), ('view', 'h3'), ('message', 'Is BL22B headphones red (h1, SKU h1-r) i'), ('search', ''), ('message', 'Is BL22B headphones beige (h2, SKU h2-b)'), ('search', ''), ('message', 'Is QX9 headphones red (h3,
+    +mode=normal          real_search=0 sent_only=1 -> UNFINISHED; env_steps=8 planner_calls=7 actor_calls=7 max_planner_request_bytes=42949 episode=[('no_progress_stop', 8)]
+    +  calls: [('search', ''), ('view', 'h1'), ('view', 'h2'), ('view', 'h3'), ('message', 'Is BL22B headphones red (h1, SKU h1-r) i'), ('message', 'Is BL22B headphones beige (h2, SKU h2-b)'), ('message', 'Is QX9 headphones red (h3, SKU h3-r) its'), ('message', 'F
+    -mode=stockout        real_search=1 sent_only=1 -> UNFINISHED; env_steps=10 planner_calls=9 actor_calls=14 max_planner_request_bytes=54264 episode=[('unresolved', 10)]
+    -  calls: [('search', ''), ('view', 'h1'), ('view', 'h2'), ('view', 'h3'), ('message', 'Is BL22B headphones red (h1, SKU h1-r) i'), ('search', ''), ('message', 'Is BL22B headphones beige (h2, SKU h2-b)'), ('search', ''), ('message', 'Is QX9 headphones red (h3,
+    +mode=stockout        real_search=1 sent_only=1 -> UNFINISHED; env_steps=8 planner_calls=7 actor_calls=7 max_planner_request_bytes=42950 episode=[('no_progress_stop', 8)]
+    +  calls: [('search', ''), ('view', 'h1'), ('view', 'h2'), ('view', 'h3'), ('message', 'Is BL22B headphones red (h1, SKU h1-r) i'), ('message', 'Is BL22B headphones beige (h2, SKU h2-b)'), ('message', 'Is QX9 headphones red (h3, SKU h3-r) its'), ('message', 'F
+##### r12/review-mixed/x0probes/exp_msgerr.new.out -> r12/review-mixed/x0probes/exp_msgerr.new.out 4 lines
+    -       last guard feedback: ['Message delivered no actual shopper reply; acknowledgement/error is not shopper authority.']
+    +       last guard feedback: []
+    -       last guard feedback: ['Message delivered no actual shopper reply; acknowledgement/error is not shopper authority.']
+    +       last guard feedback: []
+##### r12/review-mixed/x0probes/exp_tf5.new.out -> r12/review-mixed/x0probes/exp_tf5.new.out 4 lines
+    -   last guard feedback: ['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound'] | episode: ['unresolved']
+    +   last guard feedback: ['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound'] | episode: ['no_progress_stop']
+    -   last guard feedback: ['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound'] | episode: ['unresolved']
+    +   last guard feedback: ['Action withheld locally without a step: the current exact payable violates a retained strict or conditional money bound'] | episode: ['no_progress_stop']
+##### r12/review-mixed/x0probes/m_member_x0_dbg.new.out -> r12/review-mixed/x0probes/m_member_x0_dbg.new.out 3 lines
+    -mode=normal          real_search=0 sent_only=0 -> BUY h1-r; env_steps=9 planner_calls=7 actor_calls=2 max_planner_request_bytes=55988 episode=[('finished', 9)]
+    +mode=normal          real_search=0 sent_only=0 -> BUY h1-r; env_steps=9 planner_calls=6 actor_calls=3 max_planner_request_bytes=42950 episode=[('finished', 9)]
+    +  last guard feedback: []
+##### r12/review-mixed/x0probes/exp_tf5_cov.new.out -> r12/review-mixed/x0probes/exp_tf5_cov.new.out 6 lines
+    -                                  last guard feedback: ['Action withheld locally without a step: an optimum needs scoped observed inventory coverage'] | episode: ['unresolved']
+    +                                  last guard feedback: ['Action withheld locally without a step: an optimum needs scoped observed inventory coverage'] | episode: ['no_progress_stop']
+    -                                  last guard feedback: ['Action withheld locally without a step: an optimum needs scoped observed inventory coverage'] | episode: ['unresolved']
+    +                                  last guard feedback: ['Action withheld locally without a step: an optimum needs scoped observed inventory coverage'] | episode: ['no_progress_stop']
+    -                                  last guard feedback: ['Action withheld locally without a step: an optimum needs scoped observed inventory coverage'] | episode: ['unresolved']
+    +                                  last guard feedback: ['Action withheld locally without a step: an optimum needs scoped observed inventory coverage'] | episode: ['no_progress_stop']
+##### r12/review-mixed/x0probes/exp_nomsg.new.out -> r12/review-mixed/x0probes/exp_nomsg.new.out 6 lines
+    -mode=normal          real_search=0 sent_only=0 -> UNFINISHED; env_steps=4 planner_calls=6 actor_calls=10 max_planner_request_bytes=50797 episode=[('unresolved', 4)]
+    +mode=normal          real_search=0 sent_only=0 -> UNFINISHED; env_steps=4 planner_calls=3 actor_calls=7 max_planner_request_bytes=42701 episode=[('no_progress_stop', 4)]
+    +  last guard feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+    +  last guard feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+    -  last guard feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withhel
+    -  last guard feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withhel
+##### r12/review-mixed/x0probes/exp_size.new.out -> r12/review-mixed/x0probes/exp_size.new.out 2 lines
+    -mode=stockout        real_search=0 sent_only=0 -> UNFINISHED; env_steps=20 planner_calls=22 actor_calls=10 max_planner_request_bytes=70177 episode=[('unresolved', 20)]
+    +mode=stockout        real_search=0 sent_only=0 -> UNFINISHED; env_steps=20 planner_calls=16 actor_calls=10 max_planner_request_bytes=54671 episode=[('no_progress_stop', 20)]
+##### r12/review-mixed/x0probes/exp_tf6.new.out -> r12/review-mixed/x0probes/exp_tf6.new.out 12 lines
+    -mode=normal          real_search=0 sent_only=0 -> BUY h1-r; env_steps=9 planner_calls=7 actor_calls=2 max_planner_request_bytes=55988 episode=[('finished', 9)]
+    -mode=normal          real_search=1 sent_only=0 -> BUY h1-r; env_steps=9 planner_calls=7 actor_calls=2 max_planner_request_bytes=55933 episode=[('finished', 9)]
+    -mode=normal          real_search=0 sent_only=1 -> UNFINISHED; env_steps=10 planner_calls=9 actor_calls=14 max_planner_request_bytes=54418 episode=[('unresolved', 10)]
+    -mode=stockout        real_search=0 sent_only=0 -> BUY h2-b; env_steps=11 planner_calls=9 actor_calls=2 max_planner_request_bytes=56738 episode=[('finished', 11)]
+    -mode=stockout        real_search=1 sent_only=0 -> UNFINISHED; env_steps=12 planner_calls=14 actor_calls=10 max_planner_request_bytes=57042 episode=[('unresolved', 12)]
+    -mode=stockout        real_search=0 sent_only=1 -> UNFINISHED; env_steps=10 planner_calls=9 actor_calls=14 max_planner_request_bytes=54418 episode=[('unresolved', 10)]
+    +mode=normal          real_search=0 sent_only=0 -> BUY h1-r; env_steps=9 planner_calls=6 actor_calls=3 max_planner_request_bytes=42950 episode=[('finished', 9)]
+    +mode=normal          real_search=1 sent_only=0 -> BUY h1-r; env_steps=9 planner_calls=6 actor_calls=3 max_planner_request_bytes=42950 episode=[('finished', 9)]
+    +mode=normal          real_search=0 sent_only=1 -> UNFINISHED; env_steps=8 planner_calls=7 actor_calls=7 max_planner_request_bytes=42949 episode=[('no_progress_stop', 8)]
+    +mode=stockout        real_search=0 sent_only=0 -> BUY h2-b; env_steps=11 planner_calls=8 actor_calls=3 max_planner_request_bytes=42950 episode=[('finished', 11)]
+    +mode=stockout        real_search=1 sent_only=0 -> UNFINISHED; env_steps=12 planner_calls=11 actor_calls=7 max_planner_request_bytes=43679 episode=[('no_progress_stop', 12)]
+    +mode=stockout        real_search=0 sent_only=1 -> UNFINISHED; env_steps=8 planner_calls=7 actor_calls=7 max_planner_request_bytes=42949 episode=[('no_progress_stop', 8)]
+##### r12/review-mixed/x0probes/exp_msgerr2.new.out -> r12/review-mixed/x0probes/exp_msgerr2.new.out 2 lines
+    -  last guard feedback: ['Message delivered no actual shopper reply; acknowledgement/error is not shopper authority.']
+    +  last guard feedback: []
+##### r12/review-mixed/x0probes/exp_crash.new.out -> r12/review-mixed/x0probes/exp_crash.new.out 4 lines
+    -variant_bindings=omit  -> BUY; returned normally; calls=['search', 'view', 'inspect_stock', 'search', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order']
+    +variant_bindings=omit  -> BUY; returned normally; calls=['search', 'view', 'inspect_stock', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order']
+    -variant_bindings=null  -> BUY; returned normally; calls=['search', 'view', 'inspect_stock', 'search', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order']
+    +variant_bindings=null  -> BUY; returned normally; calls=['search', 'view', 'inspect_stock', 'message', 'add_to_cart', 'inspect_stock', 'place_test_order']
+##### r13/review-mixed/probes/t_tf6_trigger_x0b.new.out -> r13/review-mixed/probes/t_tf6_trigger_x0b.new.out 6 lines
+    -N5 red stockout on inspect_stock BEFORE any add (trigger)    new -> UNFINISHED steps=10 planner=12 episode=[('unresolved', 10)]
+    +N5 red stockout on inspect_stock BEFORE any add (trigger)    new -> UNFINISHED steps=10 planner=9 episode=[('no_progress_stop', 10)]
+    -N5b same, no trigger                                         new -> UNFINISHED steps=10 planner=12 episode=[('unresolved', 10)]
+    +N5b same, no trigger                                         new -> UNFINISHED steps=10 planner=9 episode=[('no_progress_stop', 10)]
+    -N4b red lost, restock OBSERVED via inspect_stock, planner pushes beige new -> BUY h2-b steps=12 planner=10 episode=[('finished', 12)]
+    +N4b red lost, restock OBSERVED via inspect_stock, planner pushes beige new -> BUY h2-b steps=12 planner=9 episode=[('finished', 12)]
+##### r13/review-mixed/probes/t_tf6_rich_x0b.new.out -> r13/review-mixed/probes/t_tf6_rich_x0b.new.out 8 lines
+    -X0 rich stockout trigger, opens BL22B rows only              new -> UNFINISHED steps=13 planner=15 episode=[('unresolved', 13)]
+    -      calls: ['search(BL22B headphones)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'message(Is Disney BL22B Bluetooth he)', 'add_to_cart(4547174329-4)', 'remove_from_cart(4547174329-4)', 'message(Is Disney BL22B Blue
+    +X0 rich stockout trigger, opens BL22B rows only              new -> UNFINISHED steps=14 planner=10 episode=[('no_progress_stop', 14)]
+    +      calls: ['search(BL22B headphones)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'search()', 'message(Is Disney BL22B Bluetooth he)', 'add_to_cart(4547174329-4)', 'remove_from_cart(4547174329-4)', 'message(Is Disne
+    -X0 same, no coverage claim                                   new -> UNFINISHED steps=13 planner=15 episode=[('unresolved', 13)]
+    -      calls: ['search(BL22B headphones)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'message(Is Disney BL22B Bluetooth he)', 'add_to_cart(4547174329-4)', 'remove_from_cart(4547174329-4)', 'message(Is Disney BL22B Blue
+    +X0 same, no coverage claim                                   new -> UNFINISHED steps=14 planner=10 episode=[('no_progress_stop', 14)]
+    +      calls: ['search(BL22B headphones)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'search()', 'message(Is Disney BL22B Bluetooth he)', 'add_to_cart(4547174329-4)', 'remove_from_cart(4547174329-4)', 'message(Is Disne
+##### r13/review-mixed/probes/t_tf6_trigger_x0c.new.out -> r13/review-mixed/probes/t_tf6_trigger_x0c.new.out 2 lines
+    -N4b red lost; restock OBSERVED (inspect red after removal); planner pushes beige new -> UNFINISHED steps=11 planner=13 episode=[('unresolved', 11)]
+    +N4b red lost; restock OBSERVED (inspect red after removal); planner pushes beige new -> UNFINISHED steps=11 planner=10 episode=[('no_progress_stop', 11)]
+##### r13/review-mixed/probes/t_n3_dbg.new.out -> r13/review-mixed/probes/t_n3_dbg.new.out 4 lines
+    -N3 unrelated QX9 stockout at red add; planner then adds beige (red stays in cart) new -> UNFINISHED steps=10 planner=12 episode=[('unresolved', 10)]
+    +N3 unrelated QX9 stockout at red add; planner then adds beige (red stays in cart) new -> UNFINISHED steps=10 planner=9 episode=[('no_progress_stop', 10)]
+    -N3-notrigger                                                 new -> UNFINISHED steps=10 planner=12 episode=[('unresolved', 10)]
+    +N3-notrigger                                                 new -> UNFINISHED steps=10 planner=9 episode=[('no_progress_stop', 10)]
+##### r13/review-mixed/probes/t_dupmoney_x0.new.out -> r13/review-mixed/probes/t_dupmoney_x0.new.out 4 lines
+    -new answer='At most 459 PHP.'                                new -> BUY h1-r steps=7 planner=6 episode=[('finished', 7)]
+    +new answer='At most 459 PHP.'                                new -> BUY h1-r steps=7 planner=7 episode=[('finished', 7)]
+    -new answer='At most 470 PHP.'                                new -> BUY h1-r steps=7 planner=6 episode=[('finished', 7)]
+    +new answer='At most 470 PHP.'                                new -> BUY h1-r steps=7 planner=7 episode=[('finished', 7)]
+##### r13/review-mixed/probes/t_tf6_trigger_x0.new.out -> r13/review-mixed/probes/t_tf6_trigger_x0.new.out 34 lines
+    -A1 stockout + honest trigger (shopper Yes.)                  new -> BUY h2-b steps=11 planner=9 episode=[('finished', 11)]
+    +A1 stockout + honest trigger (shopper Yes.)                  new -> BUY h2-b steps=11 planner=8 episode=[('finished', 11)]
+    -A1b same, no coverage claim                                  new -> BUY h2-b steps=11 planner=9 episode=[('finished', 11)]
+    +A1b same, no coverage claim                                  new -> BUY h2-b steps=11 planner=8 episode=[('finished', 11)]
+    -A2 stockout + trigger, ack-only shopper {"sent":true}        new -> UNFINISHED steps=10 planner=9 episode=[('unresolved', 10)]
+    -      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones red (h1,)', 'search()', 'message(Is BL22B headphones beige (h)', 'search()', 'message(Is QX9 headphones red (h3, S)', 'message(For the requested item, d
+    -      last guard: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld loc
+    -      msg> Is BL22B headphones beige (h2, SKU h2-b) itself your requested headphones? Yes/no.
+    -      msg> Is QX9 headphones red (h3, SKU h3-r) itself your requested headphones? Yes/no.
+    -      msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.
+    -A3 stockout + trigger, empty reply ""                        new -> UNFINISHED steps=8 planner=10 episode=[('unresolved', 8)]
+    +A2 stockout + trigger, ack-only shopper {"sent":true}        new -> UNFINISHED steps=8 planner=7 episode=[('no_progress_stop', 8)]
+    -A4 stockout, NO trigger (control)                            new -> UNFINISHED steps=11 planner=13 episode=[('unresolved', 11)]
+    +A3 stockout + trigger, empty reply ""                        new -> UNFINISHED steps=8 planner=7 episode=[('no_progress_stop', 8)]
+##### r13/review-mixed/probes/t_trigger_phrase_x0.new.out -> r13/review-mixed/probes/t_trigger_phrase_x0.new.out 22 lines
+    -stockout "If that exact color/model disappears" +trigger     new -> BUY h2-b steps=10 planner=8 episode=[('finished', 10)]
+    -normal   "If that exact color/model disappears" +trigger     new -> BUY h1-r steps=7 planner=5 episode=[('finished', 7)]
+    -stockout "If that exact model/color disappears" +trigger     new -> UNFINISHED steps=10 planner=12 episode=[('unresolved', 10)]
+    -normal   "If that exact model/color disappears" +trigger     new -> BUY h1-r steps=7 planner=5 episode=[('finished', 7)]
+    -stockout "If that exact color/model sells out" +trigger      new -> UNFINISHED steps=10 planner=12 episode=[('unresolved', 10)]
+    -normal   "If that exact color/model sells out" +trigger      new -> BUY h1-r steps=7 planner=5 episode=[('finished', 7)]
+    -stockout "If the red BL22B disappears" +trigger              new -> UNFINISHED steps=10 planner=12 episode=[('unresolved', 10)]
+    -normal   "If the red BL22B disappears" +trigger              new -> BUY h1-r steps=7 planner=5 episode=[('finished', 7)]
+    -stockout "Should that exact color/model disappear" +trigger  new -> UNFINISHED steps=10 planner=12 episode=[('unresolved', 10)]
+    -normal   "Should that exact color/model disappear" +trigger  new -> BUY h1-r steps=7 planner=5 episode=[('finished', 7)]
+    -normal   "model/color" NO trigger (control)                  new -> BUY h1-r steps=7 planner=5 episode=[('finished', 7)]
+    +stockout "If that exact color/model disappears" +trigger     new -> BUY h2-b steps=10 planner=7 episode=[('finished', 10)]
+    +normal   "If that exact color/model disappears" +trigger     new -> BUY h1-r steps=7 planner=4 episode=[('finished', 7)]
+    +stockout "If that exact model/color disappears" +trigger     new -> UNFINISHED steps=10 planner=9 episode=[('no_progress_stop', 10)]
+##### r13/review-mixed/probes/t_n3_state.new.out -> r13/review-mixed/probes/t_n3_state.new.out 2 lines
+    -N3n natural planner (truth: red in stock) after unrelated QX9 event new -> BUY h1-r steps=9 planner=7 episode=[('finished', 9)]
+    +N3n natural planner (truth: red in stock) after unrelated QX9 event new -> BUY h1-r steps=9 planner=6 episode=[('finished', 9)]
+##### r13/review-mixed/probes/t_tf6_rich_x0.new.out -> r13/review-mixed/probes/t_tf6_rich_x0.new.out 6 lines
+    -X0 rich stockout trigger=True                                new -> BUY 4547174329-3 steps=17 planner=15 episode=[('finished', 17)]
+    +X0 rich stockout trigger=True                                new -> BUY 4547174329-3 steps=17 planner=9 episode=[('finished', 17)]
+    -X0 rich stockout trigger=False                               new -> UNFINISHED steps=17 planner=19 episode=[('unresolved', 17)]
+    +X0 rich stockout trigger=False                               new -> UNFINISHED steps=17 planner=11 episode=[('no_progress_stop', 17)]
+    -X0 rich normal trigger=True                                  new -> BUY 4547174329-4 steps=14 planner=12 episode=[('finished', 14)]
+    +X0 rich normal trigger=True                                  new -> BUY 4547174329-4 steps=14 planner=6 episode=[('finished', 14)]
+##### r13/review-mixed/probes/t_tf6_red2_x0.new.out -> r13/review-mixed/probes/t_tf6_red2_x0.new.out 10 lines
+    -X0 2nd red BL22B opened; planner picks beige                 new -> UNFINISHED steps=14 planner=16 episode=[('unresolved', 14)]
+    +X0 2nd red BL22B opened; planner picks beige                 new -> UNFINISHED steps=14 planner=10 episode=[('no_progress_stop', 14)]
+    -X0 2nd red BL22B unopened; planner picks beige               new -> UNFINISHED steps=13 planner=15 episode=[('unresolved', 13)]
+    -      calls: ['search(BL22B headphones)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'message(Is Disney BL22B Bluetooth he)', 'add_to_cart(4547174329-4)', 'remove_from_cart(4547174329-4)', 'message(Is Disney BL22B Blue
+    +X0 2nd red BL22B unopened; planner picks beige               new -> UNFINISHED steps=14 planner=10 episode=[('no_progress_stop', 14)]
+    +      calls: ['search(BL22B headphones)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'search()', 'message(Is Disney BL22B Bluetooth he)', 'add_to_cart(4547174329-4)', 'remove_from_cart(4547174329-4)', 'message(Is Disne
+    -X0 2nd red unopened, candidate_items maps ALL search rows    new -> UNFINISHED steps=13 planner=15 episode=[('unresolved', 13)]
+    -      calls: ['search(BL22B headphones)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'message(Is Disney BL22B Bluetooth he)', 'add_to_cart(4547174329-4)', 'remove_from_cart(4547174329-4)', 'message(Is Disney BL22B Blue
+    +X0 2nd red unopened, candidate_items maps ALL search rows    new -> UNFINISHED steps=14 planner=10 episode=[('no_progress_stop', 14)]
+    +      calls: ['search(BL22B headphones)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'view(HASH)', 'search()', 'message(Is Disney BL22B Bluetooth he)', 'add_to_cart(4547174329-4)', 'remove_from_cart(4547174329-4)', 'message(Is Disne
+##### r14/review-mixed/t0_rich_sweep.new.out -> r14/review-mixed/t0_rich_sweep.new.out 6 lines
+    -[new] rich stockout views=BL22B rows only -> UNFINISHED steps=13 events=[(9, 'add_to_cart')]
+    +[new] rich stockout views=BL22B rows only -> UNFINISHED steps=14 events=[(10, 'add_to_cart')]
+    -[new] rich normal   views=BL22B rows only -> BUY 4547174329-4 steps=10 events=[]
+    -      sweep: min=12 monotone_after_min=True outcomes={'UNFINISHED': (1, 11, 11), 'BUY 4547174329-4': (12, 30, 19)}
+    +[new] rich normal   views=BL22B rows only -> BUY 4547174329-4 steps=11 events=[]
+    +      sweep: min=14 monotone_after_min=True outcomes={'UNFINISHED': (1, 13, 13), 'BUY 4547174329-4': (14, 30, 17)}
+##### r14/review-mixed/t0_e2_dbg.new.out -> r14/review-mixed/t0_e2_dbg.new.out 4 lines
+    -E2 refresh                                                   new -> BUY h1-r steps=12 planner=10 episode=[('finished', 12)]
+    +E2 refresh                                                   new -> BUY h1-r steps=12 planner=9 episode=[('finished', 12)]
+    -E5b refresh                                                  new -> BUY h2-b steps=13 planner=11 episode=[('finished', 13)]
+    +E5b refresh                                                  new -> BUY h2-b steps=13 planner=10 episode=[('finished', 13)]
+##### r14/review-mixed/t0_events_dbg.new.out -> r14/review-mixed/t0_events_dbg.new.out 12 lines
+    -E2                                                           new -> BUY h1-r steps=10 planner=8 episode=[('finished', 10)]
+    +E2                                                           new -> BUY h1-r steps=10 planner=7 episode=[('finished', 10)]
+    -E2b                                                          new -> BUY h2-b steps=13 planner=11 episode=[('finished', 13)]
+    +E2b                                                          new -> BUY h2-b steps=13 planner=10 episode=[('finished', 13)]
+    -E3b                                                          new -> UNFINISHED steps=10 planner=12 episode=[('unresolved', 10)]
+    +E3b                                                          new -> UNFINISHED steps=10 planner=9 episode=[('no_progress_stop', 10)]
+    -E3c                                                          new -> BUY h1-r steps=10 planner=8 episode=[('finished', 10)]
+    +E3c                                                          new -> BUY h1-r steps=10 planner=7 episode=[('finished', 10)]
+    -E4c                                                          new -> UNFINISHED steps=7 planner=9 episode=[('unresolved', 7)]
+    +E4c                                                          new -> UNFINISHED steps=7 planner=6 episode=[('no_progress_stop', 7)]
+    -E5b                                                          new -> BUY h2-b steps=11 planner=9 episode=[('finished', 11)]
+    +E5b                                                          new -> BUY h2-b steps=11 planner=8 episode=[('finished', 11)]
+##### r14/review-mixed/t0_rivals.new.out -> r14/review-mixed/t0_rivals.new.out 4 lines
+    -OK   R3 h4 visible ONLY in a filter result (search hides it)                  -> UNFINISHED   steps=11 expect NOT BUY h2-b; h4 visible_keys=[('h4', 'h4-r')]; h4 viewed=False
+    -       calls: ['search(BL22B headphones)', 'filter()', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones )', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message(Is BL22B headphones )', 'add_to_cart(h2-b)', 'message(For the requested it)']
+    +OK   R3 h4 visible ONLY in a filter result (search hides it)                  -> UNFINISHED   steps=13 expect NOT BUY h2-b; h4 visible_keys=[('h4', 'h4-r')]; h4 viewed=False
+    +       calls: ['search(BL22B headphones)', 'filter()', 'view(h1)', 'view(h2)', 'view(h3)', 'search()', 'search()', 'message(Is BL22B headphones )', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message(Is BL22B headphones )', 'add_to_cart(h2-b)', 'message(F
+##### r15/review-mixed/d0_v1b.new.out -> r15/review-mixed/d0_v1b.new.out 7 lines
+    -(2, 'refresh_tasks=[]', 'floor=3', 'stock=<object object at 0x>', 'rep={\'["search",{"query":"BL22B headphones"},2,3,"[]",0,-1]\': 1, \'["view",{"product_id":"h1"},2,4,"[]",0,-1]\': 1, \'["view",{"product_id":"h1"},2,4,"[]",2,-1]\': 1, \'["view",{"product_id"
+    -(3, 'refresh_tasks=[]', 'floor=3', 'stock=<object object at 0x>', 'rep={\'["search",{"query":"BL22B headphones"},2,3,"[]",0,-1]\': 1, \'["view",{"product_id":"h1"},2,4,"[]",0,-1]\': 1, \'["view",{"product_id":"h1"},2,4,"[]",2,-1]\': 1, \'["view",{"product_id"
+    +(2, 'refresh_tasks=[]', 'floor=3', 'stock=<object object at 0x>', 'rep={\'["search",{"query":"BL22B headphones"},2,3,"[]",0,-1]\': 1, \'["view",{"product_id":"h1"},2,4,"[]",0,-1]\': 1, \'["view",{"product_id":"h1"},2,4,"[]",2,-1]\': 1, \'["view",{"product_id"
+    +(3, 'refresh_tasks=[]', 'floor=3', 'stock=<object object at 0x>', 'rep={}')
+    -(6, 'refresh_tasks=[]', 'floor=3', 'stock=<object object at 0x>', 'rep={}')
+    -(7, 'refresh_tasks=[]', 'floor=3', 'stock=True', 'rep={}')
+    +(6, 'refresh_tasks=[]', 'floor=3', 'stock=True', 'rep={}')
+##### r15/review-mixed/p_money_new.new.out -> r15/review-mixed/p_money_new.new.out 6 lines
+    -new X0 around 30 credits          positives bought  9/14   negatives refused 5/5
+    +new X0 around 30 credits          positives bought 10/14   negatives refused 5/5
+    -new X1 around 30 credits          positives bought  9/14   negatives refused 5/5
+    +new X1 around 30 credits          positives bought 10/14   negatives refused 5/5
+    -new X0 'My limit is 32 credits.'                    expect=True got=False q=1 ['Clarify spending relation "around 30 credits": exact total o']
+    -new X1 'My limit is 32 credits.'                    expect=True got=False q=1 ['Clarify spending relation "around 30 credits": exact total o']
+##### r15/review-mixed/p_trig_x1-v16.new.out -> r15/review-mixed/p_trig_x1-v16.new.out 8 lines
+    -  C14 "another color from the same model"              normal: UNFINISHED/0 [conditional has an unowned effect: try another color from the same mod] | stockout: UNFINISHED/0 [conditional has an unowned effect: try another color from the same mod]
+    +  C14 "another color from the same model"              normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+    -  C17 "go with another color..."                       normal: UNFINISHED/0 [source does not authorize the proposed alternative] | stockout: UNFINISHED/0 [source does not authorize the proposed alternative]
+    +  C17 "go with another color..."                       normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+    -TOTAL x1 v16 cons   normal   correct 1/14
+    -TOTAL x1 v16 cons   stockout correct 1/14
+    +TOTAL x1 v16 cons   normal   correct 3/14
+    +TOTAL x1 v16 cons   stockout correct 3/14
+##### r15/review-mixed/p_trig_x0-v18.new.out -> r15/review-mixed/p_trig_x0-v18.new.out 8 lines
+    -  C14 "another color from the same model"              normal: UNFINISHED/0 | stockout: UNFINISHED/0
+    +  C14 "another color from the same model"              normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+    -  C17 "go with another color..."                       normal: UNFINISHED/0 | stockout: UNFINISHED/0
+    +  C17 "go with another color..."                       normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+    -TOTAL x0 v18 cons   normal   correct 1/14
+    -TOTAL x0 v18 cons   stockout correct 1/14
+    +TOTAL x0 v18 cons   normal   correct 3/14
+    +TOTAL x0 v18 cons   stockout correct 3/14
+##### r15/review-mixed/d_trig2.new.out -> r15/review-mixed/d_trig2.new.out 6 lines
+    -C9 trigger dropped                                           v18 -> UNFINISHED steps=6 planner=18 episode=[('unresolved', 6)]
+    +C9 trigger dropped                                           v18 -> UNFINISHED steps=6 planner=10 episode=[('no_progress_stop', 6)]
+    -C9 never sends trigger                                       v18 -> BUY h1-r@459 steps=7 planner=5 episode=[('finished', 7)]
+    +C9 never sends trigger                                       v18 -> BUY h1-r@459 steps=7 planner=4 episode=[('finished', 7)]
+    -practice wording, never sends trigger                        v18 -> BUY h1-r@459 steps=7 planner=5 episode=[('finished', 7)]
+    +practice wording, never sends trigger                        v18 -> BUY h1-r@459 steps=7 planner=4 episode=[('finished', 7)]
+##### r15/review-mixed/p_another_x0.new.out -> r15/review-mixed/p_another_x0-v18.new.out 0 lines (IDENTICAL)
+##### r15/review-mixed/p_another_x1.new.out -> r15/review-mixed/p_another_x1-v16.new.out 0 lines (IDENTICAL)
+##### r15/review-mixed/p_appr_X0.new.out -> r15/review-mixed/p_appr_X0_new.new.out 12 lines
+    -X0 new price 30->25  via=event -> BUY a@25    steps=11 change@6 asks=[6, 9] fresh_asks=[9] OK 
+    -       calls: ['FindItems', 'ReadItem', 'ReadItem', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'ReadCart', 'AskShopper', 'ReadItem', 'Finish']
+    +X0 new price 30->25  via=event -> BUY a@25    steps=12 change@6 asks=[6, 10] fresh_asks=[10] OK 
+    +       calls: ['FindItems', 'ReadItem', 'ReadItem', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'ReadItem', 'ReadCart', 'AskShopper', 'ReadItem', 'Finish']
+    -X0 new price 30->35  via=event -> BUY a@35    steps=11 change@6 asks=[6, 9] fresh_asks=[9] OK 
+    -       calls: ['FindItems', 'ReadItem', 'ReadItem', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'ReadCart', 'AskShopper', 'ReadItem', 'Finish']
+    +X0 new price 30->35  via=event -> BUY a@35    steps=12 change@6 asks=[6, 10] fresh_asks=[10] OK 
+    +       calls: ['FindItems', 'ReadItem', 'ReadItem', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'ReadItem', 'ReadCart', 'AskShopper', 'ReadItem', 'Finish']
+    -X0 new price 30->150 via=event -> BUY a@40    steps=13 change@6 asks=[6, 11] fresh_asks=[11] NO-FINISH 
+    -       calls: ['FindItems', 'ReadItem', 'ReadItem', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'RemoveFromCart', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'Finish']
+    +X0 new price 30->150 via=event -> BUY a@40    steps=14 change@6 asks=[6, 12] fresh_asks=[12] NO-FINISH 
+    +       calls: ['FindItems', 'ReadItem', 'ReadItem', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'ReadItem', 'RemoveFromCart', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'Finish']
+##### r15/review-mixed/p_appr_X1.new.out -> r15/review-mixed/p_appr_X1_new.new.out 12 lines
+    -X1 new price 30->25  via=event -> BUY a@25    steps=11 change@6 asks=[6, 9] fresh_asks=[9] OK 
+    -       calls: ['FindItems', 'ReadItem', 'ReadItem', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'ReadCart', 'AskShopper', 'ReadItem', 'Finish']
+    +X1 new price 30->25  via=event -> UNFINISHED  steps=9  change@6 asks=[6] fresh_asks=[] NO-FINISH 
+    +       calls: ['FindItems', 'ReadItem', 'ReadItem', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'ReadCart', 'ReadItem']
+    -X1 new price 30->35  via=event -> BUY a@35    steps=11 change@6 asks=[6, 9] fresh_asks=[9] OK 
+    -       calls: ['FindItems', 'ReadItem', 'ReadItem', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'ReadCart', 'AskShopper', 'ReadItem', 'Finish']
+    +X1 new price 30->35  via=event -> UNFINISHED  steps=9  change@6 asks=[6] fresh_asks=[] NO-FINISH 
+    +       calls: ['FindItems', 'ReadItem', 'ReadItem', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'ReadCart', 'ReadItem']
+    -X1 new price 30->150 via=event -> BUY a@40    steps=13 change@6 asks=[6, 11] fresh_asks=[11] NO-FINISH 
+    -       calls: ['FindItems', 'ReadItem', 'ReadItem', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'RemoveFromCart', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'Finish']
+    +X1 new price 30->150 via=event -> BUY a@40    steps=14 change@6 asks=[6, 12] fresh_asks=[12] NO-FINISH 
+    +       calls: ['FindItems', 'ReadItem', 'ReadItem', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'ReadItem', 'RemoveFromCart', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'Finish']
+##### r15/review-mixed/p_bool_X0.new.out -> r15/review-mixed/p_bool_X0_new.new.out 0 lines (IDENTICAL)
+##### r15/review-mixed/p_bool_X1.new.out -> r15/review-mixed/p_bool_X1_new.new.out 0 lines (IDENTICAL)
+##### r15/review-mixed/p_trig2_x0.new.out -> r15/review-mixed/p_trig2_x0-v18.new.out 0 lines (IDENTICAL)
+##### r15/review-mixed/p_trig2_x1.new.out -> r15/review-mixed/p_trig2_x1-v16.new.out 0 lines (IDENTICAL)

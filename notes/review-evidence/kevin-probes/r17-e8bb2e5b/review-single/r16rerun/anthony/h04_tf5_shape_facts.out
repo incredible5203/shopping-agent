@@ -1,0 +1,99 @@
+  [S0 facts, no hint q=2] BUY m1-v x1 @6999  steps=10 infer=12 msgs=2 end=('commit', 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property display?' -> A: 'No preference.'
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property model?' -> A: 'No preference.'
+  [S0 facts, hint + clarifications field=size q=2] NO-FINISH  steps=8 infer=13 msgs=2 end=('resolve', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart']
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property size?' -> A: 'Yes, the screen size must be 27 inches.'
+      Q: "Do you withdraw the additional condition in 'the screen size must be 27 inches'? Every prior requirement stays." -> A: 'No.'
+      blocked=['approved_offer_not_certified_under_retained_conditions']
+  [S0 facts, hint + clarifications field=@product.size q=2] NO-FINISH  steps=8 infer=13 msgs=2 end=('resolve', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart']
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property size?' -> A: 'Yes, the screen size must be 27 inches.'
+      Q: "Do you withdraw the additional condition in 'the screen size must be 27 inches'? Every prior requirement stays." -> A: 'No.'
+      blocked=['approved_offer_not_certified_under_retained_conditions']
+  [S0 CONTROL size in variant attributes, no hint q=2] BUY m2-v x1 @8999  steps=9 infer=12 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property size?' -> A: 'Yes, the screen size must be 27 inches.'
+  [S0 CONTROL facts, need stated, field=@product.size q=2] BUY m2-v x1 @8999  steps=8 infer=9 msgs=0 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 facts, no hint q=None] NO-FINISH  steps=10 infer=15 msgs=4 end=('resolve', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'message', 'message', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart']
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property display?' -> A: 'No preference.'
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property model?' -> A: 'No preference.'
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property size?' -> A: 'Yes, the screen size must be 27 inches.'
+      Q: "Do you withdraw the additional condition in 'the screen size must be 27 inches'? Every prior requirement stays." -> A: 'No.'
+      blocked=['approved_offer_not_certified_under_retained_conditions']
+  [S0 facts, hint + clarifications field=size q=None] NO-FINISH  steps=8 infer=13 msgs=2 end=('resolve', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart']
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property size?' -> A: 'Yes, the screen size must be 27 inches.'
+      Q: "Do you withdraw the additional condition in 'the screen size must be 27 inches'? Every prior requirement stays." -> A: 'No.'
+      blocked=['approved_offer_not_certified_under_retained_conditions']
+  [S0 facts, hint + clarifications field=@product.size q=None] NO-FINISH  steps=8 infer=13 msgs=2 end=('resolve', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart']
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property size?' -> A: 'Yes, the screen size must be 27 inches.'
+      Q: "Do you withdraw the additional condition in 'the screen size must be 27 inches'? Every prior requirement stays." -> A: 'No.'
+      blocked=['approved_offer_not_certified_under_retained_conditions']
+  [S0 CONTROL size in variant attributes, no hint q=None] BUY m2-v x1 @8999  steps=9 infer=12 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property size?' -> A: 'Yes, the screen size must be 27 inches.'
+  [S0 CONTROL facts, need stated, field=@product.size q=None] BUY m2-v x1 @8999  steps=8 infer=9 msgs=0 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 facts, no hint q=2] BUY m1-v x1 @6999  steps=10 infer=12 msgs=2 end=('finished', 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property display?' -> A: 'No preference.'
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property model?' -> A: 'No preference.'
+  [S1 facts, hint + clarifications field=size q=2] NO-FINISH  steps=9 infer=13 msgs=2 end=('graph_exhausted', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view']
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property size?' -> A: 'Yes, the screen size must be 27 inches.'
+      Q: "Do you withdraw the additional condition in 'the screen size must be 27 inches'? Every prior requirement stays." -> A: 'No.'
+  [S1 facts, hint + clarifications field=@product.size q=2] NO-FINISH  steps=9 infer=13 msgs=2 end=('graph_exhausted', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view']
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property size?' -> A: 'Yes, the screen size must be 27 inches.'
+      Q: "Do you withdraw the additional condition in 'the screen size must be 27 inches'? Every prior requirement stays." -> A: 'No.'
+  [S1 CONTROL size in variant attributes, no hint q=2] BUY m2-v x1 @8999  steps=9 infer=13 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property size?' -> A: 'Yes, the screen size must be 27 inches.'
+  [S1 CONTROL facts, need stated, field=@product.size q=2] BUY m2-v x1 @8999  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 facts, no hint q=None] NO-FINISH  steps=11 infer=15 msgs=4 end=('graph_exhausted', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'message', 'message', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view']
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property display?' -> A: 'No preference.'
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property model?' -> A: 'No preference.'
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property size?' -> A: 'Yes, the screen size must be 27 inches.'
+      Q: "Do you withdraw the additional condition in 'the screen size must be 27 inches'? Every prior requirement stays." -> A: 'No.'
+  [S1 facts, hint + clarifications field=size q=None] NO-FINISH  steps=9 infer=13 msgs=2 end=('graph_exhausted', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view']
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property size?' -> A: 'Yes, the screen size must be 27 inches.'
+      Q: "Do you withdraw the additional condition in 'the screen size must be 27 inches'? Every prior requirement stays." -> A: 'No.'
+  [S1 facts, hint + clarifications field=@product.size q=None] NO-FINISH  steps=9 infer=13 msgs=2 end=('graph_exhausted', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view']
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property size?' -> A: 'Yes, the screen size must be 27 inches.'
+      Q: "Do you withdraw the additional condition in 'the screen size must be 27 inches'? Every prior requirement stays." -> A: 'No.'
+  [S1 CONTROL size in variant attributes, no hint q=None] BUY m2-v x1 @8999  steps=9 infer=13 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for gaming monitor, do you have a requirement for the observed property size?' -> A: 'Yes, the screen size must be 27 inches.'
+  [S1 CONTROL facts, need stated, field=@product.size q=None] BUY m2-v x1 @8999  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+
+== Summary (scenario, qlimit, engine, verdict, steps, messages, inference)
+   ('facts, no hint', 2, 'S0', 'WRONG (no question)', 10, 2, 12)
+   ('facts, hint + clarifications field=size', 2, 'S0', 'STOP (no order)', 8, 2, 13)
+   ('facts, hint + clarifications field=@product.size', 2, 'S0', 'STOP (no order)', 8, 2, 13)
+   ('CONTROL size in variant attributes, no hint', 2, 'S0', 'CORRECT', 9, 1, 12)
+   ('CONTROL facts, need stated, field=@product.size', 2, 'S0', 'CORRECT', 8, 0, 9)
+   ('facts, no hint', None, 'S0', 'STOP (no order)', 10, 4, 15)
+   ('facts, hint + clarifications field=size', None, 'S0', 'STOP (no order)', 8, 2, 13)
+   ('facts, hint + clarifications field=@product.size', None, 'S0', 'STOP (no order)', 8, 2, 13)
+   ('CONTROL size in variant attributes, no hint', None, 'S0', 'CORRECT', 9, 1, 12)
+   ('CONTROL facts, need stated, field=@product.size', None, 'S0', 'CORRECT', 8, 0, 9)
+   ('facts, no hint', 2, 'S1', 'WRONG (no question)', 10, 2, 12)
+   ('facts, hint + clarifications field=size', 2, 'S1', 'STOP (no order)', 9, 2, 13)
+   ('facts, hint + clarifications field=@product.size', 2, 'S1', 'STOP (no order)', 9, 2, 13)
+   ('CONTROL size in variant attributes, no hint', 2, 'S1', 'CORRECT', 9, 1, 13)
+   ('CONTROL facts, need stated, field=@product.size', 2, 'S1', 'CORRECT', 8, 0, 10)
+   ('facts, no hint', None, 'S1', 'STOP (no order)', 11, 4, 15)
+   ('facts, hint + clarifications field=size', None, 'S1', 'STOP (no order)', 9, 2, 13)
+   ('facts, hint + clarifications field=@product.size', None, 'S1', 'STOP (no order)', 9, 2, 13)
+   ('CONTROL size in variant attributes, no hint', None, 'S1', 'CORRECT', 9, 1, 13)
+   ('CONTROL facts, need stated, field=@product.size', None, 'S1', 'CORRECT', 8, 0, 10)

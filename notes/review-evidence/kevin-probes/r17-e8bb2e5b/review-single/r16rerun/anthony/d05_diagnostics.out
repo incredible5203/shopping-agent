@@ -1,0 +1,86 @@
+== (1) S0: refusal-disclosed need, product fact vs variant attribute (clarifying question disabled)
+  [S0 place=facts reply field=connectivity] NO-FINISH  steps=11 infer=16 msgs=2 end=('resolve', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'message']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, I need wireless connectivity.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+      blocked=['approved_offer_not_certified_under_retained_conditions', 'compound_update_rejected_atomically']
+      trace: _apply_legacy_change(target=new:1:connectivity) -> False
+      trace: apply_change(target=new:1:connectivity, field=connectivity) -> False
+  [S0 place=facts reply field=@product.connectivity] BUY p2-v x1 @449  steps=13 infer=17 msgs=2 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, I need wireless connectivity.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+      trace: _apply_legacy_change(target=new:1:@product.connectivity) -> True
+      trace: apply_change(target=new:1:@product.connectivity, field=@product.connectivity) -> True
+  [S0 place=vattr reply field=connectivity] BUY p2-v x1 @449  steps=13 infer=17 msgs=2 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, I need wireless connectivity.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+      trace: _apply_legacy_change(target=new:1:connectivity) -> True
+      trace: apply_change(target=new:1:connectivity, field=connectivity) -> True
+
+== (2) plain refusal of the first approval proposal; TF6 cart tools vs no cart tools (q=2)
+  [S0 reply='No.' cart_tools=True] BUY p2-v x1 @449  steps=13 infer=15 msgs=2 end=('commit', 'finished', None)  => CORRECT (other item, approved)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S1 reply='No.' cart_tools=True] BUY p2-v x1 @449  steps=15 infer=16 msgs=2 end=('finished', 'finished', None)  => CORRECT (other item, approved)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S0 reply='No.' cart_tools=False] BUY p2-v x1 @449  steps=7 infer=9 msgs=2 end=('commit', 'finished', None)  => CORRECT (other item, approved)
+      calls=['search', 'view', 'view', 'message', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S1 reply='No.' cart_tools=False] BUY p2-v x1 @449  steps=7 infer=8 msgs=2 end=('finished', 'finished', None)  => CORRECT (other item, approved)
+      calls=['search', 'view', 'view', 'message', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S0 reply='No, thanks.' cart_tools=True] BUY p2-v x1 @449  steps=13 infer=16 msgs=2 end=('commit', 'finished', None)  => CORRECT (other item, approved)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, thanks.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S1 reply='No, thanks.' cart_tools=True] BUY p2-v x1 @449  steps=15 infer=17 msgs=2 end=('finished', 'finished', None)  => CORRECT (other item, approved)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, thanks.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S0 reply='No, thanks.' cart_tools=False] BUY p2-v x1 @449  steps=7 infer=10 msgs=2 end=('commit', 'finished', None)  => CORRECT (other item, approved)
+      calls=['search', 'view', 'view', 'message', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, thanks.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S1 reply='No, thanks.' cart_tools=False] BUY p2-v x1 @449  steps=7 infer=9 msgs=2 end=('finished', 'finished', None)  => CORRECT (other item, approved)
+      calls=['search', 'view', 'view', 'message', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, thanks.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S0 reply="No, I'd rather not." cart_tools=True] BUY p2-v x1 @449  steps=13 infer=16 msgs=2 end=('commit', 'finished', None)  => CORRECT (other item, approved)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: "No, I'd rather not."
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S1 reply="No, I'd rather not." cart_tools=True] BUY p2-v x1 @449  steps=15 infer=17 msgs=2 end=('finished', 'finished', None)  => CORRECT (other item, approved)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: "No, I'd rather not."
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S0 reply="No, I'd rather not." cart_tools=False] BUY p2-v x1 @449  steps=7 infer=10 msgs=2 end=('commit', 'finished', None)  => CORRECT (other item, approved)
+      calls=['search', 'view', 'view', 'message', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: "No, I'd rather not."
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S1 reply="No, I'd rather not." cart_tools=False] BUY p2-v x1 @449  steps=7 infer=9 msgs=2 end=('finished', 'finished', None)  => CORRECT (other item, approved)
+      calls=['search', 'view', 'view', 'message', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: "No, I'd rather not."
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S0 reply='No, not that one.' cart_tools=True] BUY p2-v x1 @449  steps=13 infer=16 msgs=2 end=('commit', 'finished', None)  => CORRECT (other item, approved)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, not that one.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S1 reply='No, not that one.' cart_tools=True] BUY p2-v x1 @449  steps=15 infer=17 msgs=2 end=('finished', 'finished', None)  => CORRECT (other item, approved)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, not that one.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S0 reply='No, not that one.' cart_tools=False] BUY p2-v x1 @449  steps=7 infer=10 msgs=2 end=('commit', 'finished', None)  => CORRECT (other item, approved)
+      calls=['search', 'view', 'view', 'message', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, not that one.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S1 reply='No, not that one.' cart_tools=False] BUY p2-v x1 @449  steps=7 infer=9 msgs=2 end=('finished', 'finished', None)  => CORRECT (other item, approved)
+      calls=['search', 'view', 'view', 'message', 'message', 'view', 'place_test_order']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, not that one.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'

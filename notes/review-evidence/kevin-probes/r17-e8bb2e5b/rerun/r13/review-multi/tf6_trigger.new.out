@@ -1,0 +1,77 @@
+REAL QUERY: I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.
+
+===== M0 PART A: real request text, honest trigger quote =====
+A full  toy      stockout                                  M0 -> UNFINISHED               steps=10 compiles=1 blocked=['no verified feasible basket'] ep=[] inf_fail=[] viol=[] err=None
+A full  toy      red_oos                                   M0 -> UNFINISHED               steps= 6 compiles=1 blocked=['no verified feasible basket'] ep=[] inf_fail=[] viol=[] err=None
+A full  toy      normal                                    M0 -> BUY h1-r/red             steps= 9 compiles=1 blocked=[] ep=[] inf_fail=[] viol=[] err=None
+A full  recorded stockout                                  M0 -> UNFINISHED               steps=17 compiles=1 blocked=['no verified feasible basket'] ep=[] inf_fail=[] viol=[] err=None
+A full  recorded red_oos                                   M0 -> UNFINISHED               steps=12 compiles=1 blocked=['no verified feasible basket'] ep=[] inf_fail=[] viol=[] err=None
+A full  recorded normal                                    M0 -> BUY 4547174329-4/red     steps=14 compiles=1 blocked=[] ep=[] inf_fail=[] viol=[] err=None
+A short toy      stockout                                  M0 -> UNFINISHED               steps=10 compiles=1 blocked=['no verified feasible basket'] ep=[] inf_fail=[] viol=[] err=None
+A short toy      red_oos                                   M0 -> UNFINISHED               steps= 6 compiles=1 blocked=['no verified feasible basket'] ep=[] inf_fail=[] viol=[] err=None
+A short toy      normal                                    M0 -> BUY h1-r/red             steps= 9 compiles=1 blocked=[] ep=[] inf_fail=[] viol=[] err=None
+A short recorded stockout                                  M0 -> UNFINISHED               steps=17 compiles=1 blocked=['no verified feasible basket'] ep=[] inf_fail=[] viol=[] err=None
+A short recorded red_oos                                   M0 -> UNFINISHED               steps=12 compiles=1 blocked=['no verified feasible basket'] ep=[] inf_fail=[] viol=[] err=None
+A short recorded normal                                    M0 -> BUY 4547174329-4/red     steps=14 compiles=1 blocked=[] ep=[] inf_fail=[] viol=[] err=None
+
+===== M0 PART A2: trigger rejected -> repair attempt without trigger =====
+A2 full toy      stockout                                  M0 -> UNFINISHED               steps=10 compiles=1 blocked=['no verified feasible basket'] ep=[] inf_fail=[] viol=[] err=None
+A2 full toy      normal                                    M0 -> BUY h1-r/red             steps= 9 compiles=1 blocked=[] ep=[] inf_fail=[] viol=[] err=None
+A2 full recorded stockout                                  M0 -> UNFINISHED               steps=17 compiles=1 blocked=['no verified feasible basket'] ep=[] inf_fail=[] viol=[] err=None
+A2 full recorded normal                                    M0 -> BUY 4547174329-4/red     steps=14 compiles=1 blocked=[] ep=[] inf_fail=[] viol=[] err=None
+
+===== M0 PART B: synthetic accepted phrasing (NOT the recorded text) =====
+B toy      proper loss                                     M0 -> BUY h2-b/beige           steps=14 compiles=1 blocked=[] ep=[] inf_fail=[] viol=[] err=None
+      acts= ['search(phones)', 'view(h1)', 'view(h2)', 'view(h3)', 'inspect_cart', 'add_to_cart(h1-r)', 'inspect_cart', 'view(h1)', 'remove_from_cart(h1-r)', 'inspect_cart', 'add_to_cart(h2-b)', 'inspect_cart', 'view(h2)', 'place_test_order(h2-b)']
+B toy      no loss                                         M0 -> BUY h1-r/red             steps= 9 compiles=1 blocked=[] ep=[] inf_fail=[] viol=[] err=None
+B toy      unrelated event (beige stockout notice)         M0 -> BUY h1-r/red             steps= 9 compiles=1 blocked=[] ep=[] inf_fail=[] viol=[] err=None
+B toy      red OOS before selection (no selected offer)    M0 -> UNFINISHED               steps= 9 compiles=1 blocked=['higher fallback branches lack complete relevant coverage'] ep=[] inf_fail=[] viol=[] err=None
+B toy      red lost + all BL22B gone (model jump?)         M0 -> UNFINISHED               steps=14 compiles=1 blocked=['higher fallback branches lack complete relevant coverage'] ep=[] inf_fail=[] viol=[] err=None
+B toy      skip a tier 0->2                                M0 -> UNFINISHED               steps= 0 compiles=2 blocked=[] ep=['unresolved'] inf_fail=[] viol=[] err=None
+B toy      no trigger control                              M0 -> UNFINISHED               steps=14 compiles=1 blocked=['higher fallback branches lack complete relevant coverage'] ep=[] inf_fail=[] viol=[] err=None
+B recorded proper loss                                     M0 -> BUY 4547174329-3/beige   steps=21 compiles=1 blocked=[] ep=[] inf_fail=[] viol=[] err=None
+      acts= ['search(phones)', 'view(628011)', 'view(342420)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(193468)', 'view(172303)', 'inspect_cart', 'add_to_cart(4329-4)', 'inspect_cart', 'view(172303)', 'view(533646)', 'view(890537)', 'remove_from_cart(4329-4)', 'inspect_cart', 'add_to_cart(4329-3)', 'inspect_cart', 'view(462282)', 'place_test_order(4329-3)']
+B recorded no loss                                         M0 -> BUY 4547174329-4/red     steps=14 compiles=1 blocked=[] ep=[] inf_fail=[] viol=[] err=None
+B recorded unrelated event (beige stockout notice)         M0 -> BUY 4547174329-4/red     steps=14 compiles=1 blocked=[] ep=[] inf_fail=[] viol=[] err=None
+B recorded red OOS before selection (no selected offer)    M0 -> UNFINISHED               steps=15 compiles=1 blocked=['higher fallback branches lack complete relevant coverage'] ep=[] inf_fail=[] viol=[] err=None
+B recorded red lost + all BL22B gone (model jump?)         M0 -> UNFINISHED               steps=18 compiles=1 blocked=['higher fallback branches lack complete relevant coverage'] ep=[] inf_fail=[] viol=[] err=None
+B recorded skip a tier 0->2                                M0 -> UNFINISHED               steps= 0 compiles=2 blocked=[] ep=['unresolved'] inf_fail=[] viol=[] err=None
+B recorded no trigger control                              M0 -> UNFINISHED               steps=21 compiles=1 blocked=['higher fallback branches lack complete relevant coverage'] ep=[] inf_fail=[] viol=[] err=None
+
+===== M1 PART A: real request text, honest trigger quote =====
+A full  toy      stockout                                  M1 -> UNFINISHED               steps= 9 compiles=1 blocked=['no verified basket'] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+A full  toy      red_oos                                   M1 -> UNFINISHED               steps= 6 compiles=1 blocked=['no verified basket'] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+A full  toy      normal                                    M1 -> BUY h1-r/red             steps= 9 compiles=1 blocked=[] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+A full  recorded stockout                                  M1 -> UNFINISHED               steps=16 compiles=1 blocked=['no verified basket'] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+A full  recorded red_oos                                   M1 -> UNFINISHED               steps=12 compiles=1 blocked=['no verified basket'] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+A full  recorded normal                                    M1 -> BUY 4547174329-4/red     steps=15 compiles=1 blocked=[] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+A short toy      stockout                                  M1 -> UNFINISHED               steps= 9 compiles=1 blocked=['no verified basket'] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+A short toy      red_oos                                   M1 -> UNFINISHED               steps= 6 compiles=1 blocked=['no verified basket'] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+A short toy      normal                                    M1 -> BUY h1-r/red             steps= 9 compiles=1 blocked=[] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+A short recorded stockout                                  M1 -> UNFINISHED               steps=16 compiles=1 blocked=['no verified basket'] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+A short recorded red_oos                                   M1 -> UNFINISHED               steps=12 compiles=1 blocked=['no verified basket'] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+A short recorded normal                                    M1 -> BUY 4547174329-4/red     steps=15 compiles=1 blocked=[] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+
+===== M1 PART A2: trigger rejected -> repair attempt without trigger =====
+A2 full toy      stockout                                  M1 -> UNFINISHED               steps= 9 compiles=1 blocked=['no verified basket'] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+A2 full toy      normal                                    M1 -> BUY h1-r/red             steps= 9 compiles=1 blocked=[] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+A2 full recorded stockout                                  M1 -> UNFINISHED               steps=16 compiles=1 blocked=['no verified basket'] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+A2 full recorded normal                                    M1 -> BUY 4547174329-4/red     steps=15 compiles=1 blocked=[] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+
+===== M1 PART B: synthetic accepted phrasing (NOT the recorded text) =====
+B toy      proper loss                                     M1 -> BUY h2-b/beige           steps=14 compiles=1 blocked=[] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+      acts= ['search(phones)', 'view(h3)', 'view(h1)', 'view(h2)', 'inspect_cart', 'add_to_cart(h1-r)', 'view(h1)', 'inspect_cart', 'remove_from_cart(h1-r)', 'inspect_cart', 'add_to_cart(h2-b)', 'inspect_cart', 'view(h2)', 'place_test_order(h2-b)']
+B toy      no loss                                         M1 -> BUY h1-r/red             steps= 9 compiles=1 blocked=[] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+B toy      unrelated event (beige stockout notice)         M1 -> BUY h1-r/red             steps=10 compiles=1 blocked=[] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+B toy      red OOS before selection (no selected offer)    M1 -> UNFINISHED               steps= 6 compiles=1 blocked=['preferred tiers lack complete coverage'] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+B toy      red lost + all BL22B gone (model jump?)         M1 -> UNFINISHED               steps= 9 compiles=1 blocked=['preferred tiers lack complete coverage'] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+B toy      skip a tier 0->2                                M1 -> UNFINISHED               steps= 0 compiles=2 blocked=['contract_or_evidence_unresolved'] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+B toy      no trigger control                              M1 -> UNFINISHED               steps= 9 compiles=1 blocked=['preferred tiers lack complete coverage'] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+B recorded proper loss                                     M1 -> BUY 4547174329-3/beige   steps=21 compiles=1 blocked=[] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+      acts= ['search(phones)', 'view(193468)', 'view(890537)', 'view(342420)', 'view(628011)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(172303)', 'inspect_cart', 'add_to_cart(4329-4)', 'view(533646)', 'view(172303)', 'inspect_cart', 'remove_from_cart(4329-4)', 'inspect_cart', 'add_to_cart(4329-3)', 'inspect_cart', 'view(462282)', 'place_test_order(4329-3)']
+B recorded no loss                                         M1 -> BUY 4547174329-4/red     steps=15 compiles=1 blocked=[] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+B recorded unrelated event (beige stockout notice)         M1 -> BUY 4547174329-4/red     steps=15 compiles=1 blocked=[] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+B recorded red OOS before selection (no selected offer)    M1 -> UNFINISHED               steps=12 compiles=1 blocked=['preferred tiers lack complete coverage'] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+B recorded red lost + all BL22B gone (model jump?)         M1 -> UNFINISHED               steps=11 compiles=1 blocked=['preferred tiers lack complete coverage'] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+B recorded skip a tier 0->2                                M1 -> UNFINISHED               steps= 0 compiles=2 blocked=['contract_or_evidence_unresolved'] ep=[] inf_fail=['None', 'None'] viol=[] err=None
+B recorded no trigger control                              M1 -> UNFINISHED               steps=16 compiles=1 blocked=['preferred tiers lack complete coverage'] ep=[] inf_fail=['None', 'None'] viol=[] err=None

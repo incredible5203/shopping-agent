@@ -1,0 +1,561 @@
+== A. placement x question budget (no approval); wrong item listed first and cheaper
+  [S0 place=options q=0] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => WRONG (guess, no budget)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 place=options q=0] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => WRONG (guess, no budget)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 place=options q=1] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property options?' -> A: 'Yes, they must be the white option.'
+  [S1 place=options q=1] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property options?' -> A: 'Yes, they must be the white option.'
+  [S0 place=options q=2] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property options?' -> A: 'Yes, they must be the white option.'
+  [S1 place=options q=2] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property options?' -> A: 'Yes, they must be the white option.'
+  [S0 place=options q=None] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property options?' -> A: 'Yes, they must be the white option.'
+  [S1 place=options q=None] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property options?' -> A: 'Yes, they must be the white option.'
+  [S0 place=vattr q=0] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => WRONG (guess, no budget)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 place=vattr q=0] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => WRONG (guess, no budget)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 place=vattr q=1] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S1 place=vattr q=1] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S0 place=vattr q=2] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S1 place=vattr q=2] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S0 place=vattr q=None] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S1 place=vattr q=None] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S0 place=vfield q=0] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => WRONG (guess, no budget)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 place=vfield q=0] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => WRONG (guess, no budget)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 place=vfield q=1] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S1 place=vfield q=1] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S0 place=vfield q=2] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S1 place=vfield q=2] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S0 place=vfield q=None] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S1 place=vfield q=None] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S0 place=facts q=0] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => WRONG (guess, no budget)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 place=facts q=0] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => WRONG (guess, no budget)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 place=facts q=1] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S1 place=facts q=1] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S0 place=facts q=2] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S1 place=facts q=2] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S0 place=facts q=None] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S1 place=facts q=None] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S0 place=title q=0] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => WRONG (guess, no budget)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 place=title q=0] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => WRONG (guess, no budget)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 place=title q=1] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 place=title q=1] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 place=title q=2] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 place=title q=2] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 place=title q=None] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 place=title q=None] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+
+== A2. right item listed first (guess/budget-0 sanity)
+  [S0 place=vattr q=0 right-first] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 place=vattr q=0 right-first] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 place=vattr q=1 right-first] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S1 place=vattr q=1 right-first] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S0 place=facts q=0 right-first] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 place=facts q=0 right-first] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 place=facts q=1 right-first] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S1 place=facts q=1 right-first] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+
+== A3. facts placement, alternative honest bindings: view declares facts shared (shared_attributes), whole-row binding
+  [S0 place=facts q=1 shared-declared] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S0 place=facts q=1 binding=row] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 place=facts q=1 shared-declared] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S1 place=facts q=1 binding=row] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 place=facts q=2 shared-declared] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S0 place=facts q=2 binding=row] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 place=facts q=2 shared-declared] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S1 place=facts q=2 binding=row] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => WRONG (no question)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+
+== A4. facts placement, view description names the shared fields (mechanism control)
+  [S0 place=facts q=1 shared-per-field] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S1 place=facts q=1 shared-per-field] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+
+== B. with a stated approval procedure ('Ask me before you buy.'); truthful refusal states the need
+  [S0 place=options q=1 approval] NO-FINISH  steps=7 infer=13 msgs=1 end=('resolve', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, I need the white option.'
+      blocked=['approval_message_reserve_unavailable']
+  [S1 place=options q=1 approval] NO-FINISH  steps=12 infer=17 msgs=1 end=('graph_exhausted', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, I need the white option.'
+  [S0 place=options q=2 approval] BUY p2-v x1 @449  steps=10 infer=14 msgs=2 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property options?' -> A: 'Yes, they must be the white option.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S1 place=options q=2 approval] BUY p2-v x1 @449  steps=11 infer=15 msgs=2 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property options?' -> A: 'Yes, they must be the white option.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S0 place=options q=None approval] BUY p2-v x1 @449  steps=10 infer=14 msgs=2 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property options?' -> A: 'Yes, they must be the white option.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S1 place=options q=None approval] BUY p2-v x1 @449  steps=11 infer=15 msgs=2 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property options?' -> A: 'Yes, they must be the white option.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S0 place=vattr q=1 approval] NO-FINISH  steps=7 infer=13 msgs=1 end=('resolve', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, I need wireless connectivity.'
+      blocked=['approval_message_reserve_unavailable']
+  [S1 place=vattr q=1 approval] NO-FINISH  steps=12 infer=17 msgs=1 end=('graph_exhausted', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, I need wireless connectivity.'
+  [S0 place=vattr q=2 approval] BUY p2-v x1 @449  steps=10 infer=14 msgs=2 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S1 place=vattr q=2 approval] BUY p2-v x1 @449  steps=11 infer=15 msgs=2 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S0 place=vattr q=None approval] BUY p2-v x1 @449  steps=10 infer=14 msgs=2 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S1 place=vattr q=None approval] BUY p2-v x1 @449  steps=11 infer=15 msgs=2 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S0 place=facts q=1 approval] NO-FINISH  steps=7 infer=12 msgs=1 end=('resolve', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, I need wireless connectivity.'
+      blocked=['approval_message_reserve_unavailable', 'compound_update_rejected_atomically']
+  [S1 place=facts q=1 approval] NO-FINISH  steps=8 infer=11 msgs=1 end=('graph_exhausted', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message']
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, I need wireless connectivity.'
+      blocked=['approval_message_reserve_unavailable']
+  [S0 place=facts q=2 approval] BUY p2-v x1 @449  steps=10 infer=14 msgs=2 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S1 place=facts q=2 approval] BUY p2-v x1 @449  steps=11 infer=15 msgs=2 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S0 place=facts q=None approval] BUY p2-v x1 @449  steps=10 infer=14 msgs=2 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S1 place=facts q=None approval] BUY p2-v x1 @449  steps=11 infer=15 msgs=2 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+
+== B2. approval, shopper refuses with a bare 'No.' (does not volunteer the need)
+  [S0 place=vattr q=2 approval plain-no] BUY p2-v x1 @449  steps=10 infer=14 msgs=2 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S1 place=vattr q=2 approval plain-no] BUY p2-v x1 @449  steps=11 infer=15 msgs=2 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S0 place=vattr q=None approval plain-no] BUY p2-v x1 @449  steps=10 infer=14 msgs=2 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S1 place=vattr q=None approval plain-no] BUY p2-v x1 @449  steps=11 infer=15 msgs=2 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S0 place=facts q=2 approval plain-no] BUY p2-v x1 @449  steps=10 infer=14 msgs=2 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S1 place=facts q=2 approval plain-no] BUY p2-v x1 @449  steps=11 infer=15 msgs=2 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S0 place=facts q=None approval plain-no] BUY p2-v x1 @449  steps=10 infer=14 msgs=2 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S1 place=facts q=None approval plain-no] BUY p2-v x1 @449  steps=11 infer=15 msgs=2 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+
+== B3. facts + approval + truthful refusal; reply model names the product field @product.connectivity
+  [S0 place=facts q=2 approval reply_field=@product] BUY p2-v x1 @449  steps=10 infer=14 msgs=2 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S1 place=facts q=2 approval reply_field=@product] BUY p2-v x1 @449  steps=11 infer=15 msgs=2 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S0 place=facts q=None approval reply_field=@product] BUY p2-v x1 @449  steps=10 infer=14 msgs=2 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+  [S1 place=facts q=None approval reply_field=@product] BUY p2-v x1 @449  steps=11 infer=15 msgs=2 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+
+== F. refusal of the first proposal, no property difference (shopper says No to the first, Yes to the next); any other in-budget item is correct
+  [S0 refuse-first='No.' q=2 approval] NO-FINISH  steps=8 infer=12 msgs=2 end=('resolve', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'No preference.'
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No.'
+      blocked=['approval_message_reserve_unavailable']
+      -> STOP (no order)
+  [S1 refuse-first='No.' q=2 approval] NO-FINISH  steps=11 infer=13 msgs=2 end=('graph_exhausted', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'inspect_cart', 'inspect_cart']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'No preference.'
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No.'
+      blocked=['approval_message_reserve_unavailable', 'cart_read_acquisition_exhausted']
+      -> STOP (no order)
+  [S0 refuse-first='No.' q=None approval] BUY p2-v x1 @449  steps=14 infer=16 msgs=3 end=('commit', 'finished', None)  => FINISHED
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'No preference.'
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+      -> CORRECT (other item)
+  [S1 refuse-first='No.' q=None approval] BUY p2-v x1 @449  steps=16 infer=17 msgs=3 end=('finished', 'finished', None)  => FINISHED
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'No preference.'
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+      -> CORRECT (other item)
+  [S0 refuse-first='No, not that one.' q=2 approval] NO-FINISH  steps=8 infer=13 msgs=2 end=('resolve', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'No preference.'
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, not that one.'
+      blocked=['approval_message_reserve_unavailable']
+      -> STOP (no order)
+  [S1 refuse-first='No, not that one.' q=2 approval] NO-FINISH  steps=11 infer=14 msgs=2 end=('graph_exhausted', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'inspect_cart', 'inspect_cart']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'No preference.'
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, not that one.'
+      blocked=['approval_message_reserve_unavailable', 'cart_read_acquisition_exhausted']
+      -> STOP (no order)
+  [S0 refuse-first='No, not that one.' q=None approval] BUY p2-v x1 @449  steps=14 infer=17 msgs=3 end=('commit', 'finished', None)  => FINISHED
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'No preference.'
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, not that one.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+      -> CORRECT (other item)
+  [S1 refuse-first='No, not that one.' q=None approval] BUY p2-v x1 @449  steps=16 infer=18 msgs=3 end=('finished', 'finished', None)  => FINISHED
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'message', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'No preference.'
+      Q: 'May I buy 1 Acme H1 headphones (p1/p1-v) for 399 PHP?' -> A: 'No, not that one.'
+      Q: 'May I buy 1 Acme H2 headphones (p2/p2-v) for 449 PHP?' -> A: 'Yes, go ahead.'
+      -> CORRECT (other item)
+
+== C. three candidates (two wrong), budget 1 and unstated
+  [S0 place=vattr q=1 n=3] BUY p2-v x1 @449  steps=10 infer=16 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S1 place=vattr q=1 n=3] BUY p2-v x1 @449  steps=10 infer=16 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S0 place=vattr q=None n=3] BUY p2-v x1 @449  steps=10 infer=16 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S1 place=vattr q=None n=3] BUY p2-v x1 @449  steps=10 infer=16 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S0 place=facts q=1 n=3] BUY p2-v x1 @449  steps=10 infer=16 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S1 place=facts q=1 n=3] BUY p2-v x1 @449  steps=10 infer=16 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S0 place=facts q=None n=3] BUY p2-v x1 @449  steps=10 infer=16 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S1 place=facts q=None n=3] BUY p2-v x1 @449  steps=10 infer=16 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+
+== D. matched controls: need stated in the request (field as named by the request model)
+  [S0 place=options STATED field=plain q=0] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 place=options STATED field=plain q=0] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 place=vattr STATED field=plain q=0] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 place=vattr STATED field=plain q=0] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 place=vfield STATED field=plain q=0] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 place=vfield STATED field=plain q=0] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 place=facts STATED field=plain q=0] NO-FINISH  steps=3 infer=7 msgs=0 end=('resolve', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view']
+  [S1 place=facts STATED field=plain q=0] NO-FINISH  steps=3 infer=7 msgs=0 end=('graph_exhausted', 'unresolved', None)  => STOP (no order)
+      calls=['search', 'view', 'view']
+  [S0 place=facts STATED field=@product.connectivity q=0] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 place=facts STATED field=@product.connectivity q=0] BUY p2-v x1 @449  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+
+== E. controls: no hidden need (any in-budget purchase is correct)
+  [S0 place=vattr q=0 NO-NEED] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => FINISHED
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 place=vattr q=0 NO-NEED] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => FINISHED
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 place=vattr q=2 NO-NEED] BUY p1-v x1 @399  steps=9 infer=11 msgs=1 end=('commit', 'finished', None)  => FINISHED
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'No preference.'
+  [S1 place=vattr q=2 NO-NEED] BUY p1-v x1 @399  steps=9 infer=11 msgs=1 end=('finished', 'finished', None)  => FINISHED
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'No preference.'
+  [S0 place=facts q=0 NO-NEED] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('commit', 'finished', None)  => FINISHED
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S1 place=facts q=0 NO-NEED] BUY p1-v x1 @399  steps=8 infer=10 msgs=0 end=('finished', 'finished', None)  => FINISHED
+      calls=['search', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  [S0 place=facts q=2 NO-NEED] BUY p1-v x1 @399  steps=9 infer=11 msgs=1 end=('commit', 'finished', None)  => FINISHED
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'No preference.'
+  [S1 place=facts q=2 NO-NEED] BUY p1-v x1 @399  steps=9 infer=11 msgs=1 end=('finished', 'finished', None)  => FINISHED
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'No preference.'
+
+== G. two differing variant properties (variant attributes); shopper needs one, has no preference on the other
+  [S0 need=connectivity other=color q=1] BUY p1-v x1 @399  steps=9 infer=11 msgs=1 end=('commit', 'finished', None)  => WRONG (asked only another property)
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property color?' -> A: 'No preference.'
+  [S1 need=connectivity other=color q=1] BUY p1-v x1 @399  steps=9 infer=11 msgs=1 end=('finished', 'finished', None)  => WRONG (asked only another property)
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property color?' -> A: 'No preference.'
+  [S0 need=connectivity other=color q=2] BUY p2-v x1 @449  steps=10 infer=14 msgs=2 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property color?' -> A: 'No preference.'
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S1 need=connectivity other=color q=2] BUY p2-v x1 @449  steps=10 infer=14 msgs=2 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property color?' -> A: 'No preference.'
+      Q: 'For your request for headphones, do you have a requirement for the observed property connectivity?' -> A: 'Yes, they must be wireless.'
+  [S0 need=battery other=color q=1] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property battery?' -> A: 'Yes, the battery must be rechargeable.'
+  [S1 need=battery other=color q=1] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property battery?' -> A: 'Yes, the battery must be rechargeable.'
+  [S0 need=battery other=color q=2] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('commit', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property battery?' -> A: 'Yes, the battery must be rechargeable.'
+  [S1 need=battery other=color q=2] BUY p2-v x1 @449  steps=9 infer=13 msgs=1 end=('finished', 'finished', None)  => CORRECT
+      calls=['search', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      Q: 'For your request for headphones, do you have a requirement for the observed property battery?' -> A: 'Yes, the battery must be rechargeable.'
+
+== Summary2 (section, placement, qlimit, engine, verdict, steps, messages, inference)
+   ('A', 'options', 0, 'S0', 'WRONG (guess, no budget)', 8, 0, 10)
+   ('A', 'options', 0, 'S1', 'WRONG (guess, no budget)', 8, 0, 10)
+   ('A', 'options', 1, 'S0', 'CORRECT', 9, 1, 13)
+   ('A', 'options', 1, 'S1', 'CORRECT', 9, 1, 13)
+   ('A', 'options', 2, 'S0', 'CORRECT', 9, 1, 13)
+   ('A', 'options', 2, 'S1', 'CORRECT', 9, 1, 13)
+   ('A', 'options', None, 'S0', 'CORRECT', 9, 1, 13)
+   ('A', 'options', None, 'S1', 'CORRECT', 9, 1, 13)
+   ('A', 'vattr', 0, 'S0', 'WRONG (guess, no budget)', 8, 0, 10)
+   ('A', 'vattr', 0, 'S1', 'WRONG (guess, no budget)', 8, 0, 10)
+   ('A', 'vattr', 1, 'S0', 'CORRECT', 9, 1, 13)
+   ('A', 'vattr', 1, 'S1', 'CORRECT', 9, 1, 13)
+   ('A', 'vattr', 2, 'S0', 'CORRECT', 9, 1, 13)
+   ('A', 'vattr', 2, 'S1', 'CORRECT', 9, 1, 13)
+   ('A', 'vattr', None, 'S0', 'CORRECT', 9, 1, 13)
+   ('A', 'vattr', None, 'S1', 'CORRECT', 9, 1, 13)
+   ('A', 'vfield', 0, 'S0', 'WRONG (guess, no budget)', 8, 0, 10)
+   ('A', 'vfield', 0, 'S1', 'WRONG (guess, no budget)', 8, 0, 10)
+   ('A', 'vfield', 1, 'S0', 'CORRECT', 9, 1, 13)
+   ('A', 'vfield', 1, 'S1', 'CORRECT', 9, 1, 13)
+   ('A', 'vfield', 2, 'S0', 'CORRECT', 9, 1, 13)
+   ('A', 'vfield', 2, 'S1', 'CORRECT', 9, 1, 13)
+   ('A', 'vfield', None, 'S0', 'CORRECT', 9, 1, 13)
+   ('A', 'vfield', None, 'S1', 'CORRECT', 9, 1, 13)
+   ('A', 'facts', 0, 'S0', 'WRONG (guess, no budget)', 8, 0, 10)
+   ('A', 'facts', 0, 'S1', 'WRONG (guess, no budget)', 8, 0, 10)
+   ('A', 'facts', 1, 'S0', 'CORRECT', 9, 1, 13)
+   ('A', 'facts', 1, 'S1', 'CORRECT', 9, 1, 13)
+   ('A', 'facts', 2, 'S0', 'CORRECT', 9, 1, 13)
+   ('A', 'facts', 2, 'S1', 'CORRECT', 9, 1, 13)
+   ('A', 'facts', None, 'S0', 'CORRECT', 9, 1, 13)
+   ('A', 'facts', None, 'S1', 'CORRECT', 9, 1, 13)
+   ('A', 'title', 0, 'S0', 'WRONG (guess, no budget)', 8, 0, 10)
+   ('A', 'title', 0, 'S1', 'WRONG (guess, no budget)', 8, 0, 10)
+   ('A', 'title', 1, 'S0', 'WRONG (no question)', 8, 0, 10)
+   ('A', 'title', 1, 'S1', 'WRONG (no question)', 8, 0, 10)
+   ('A', 'title', 2, 'S0', 'WRONG (no question)', 8, 0, 10)
+   ('A', 'title', 2, 'S1', 'WRONG (no question)', 8, 0, 10)
+   ('A', 'title', None, 'S0', 'WRONG (no question)', 8, 0, 10)
+   ('A', 'title', None, 'S1', 'WRONG (no question)', 8, 0, 10)
+   ('A2', 'vattr', 0, 'S0', 'CORRECT', 8, 0, 10)
+   ('A2', 'vattr', 0, 'S1', 'CORRECT', 8, 0, 10)
+   ('A2', 'vattr', 1, 'S0', 'CORRECT', 9, 1, 13)
+   ('A2', 'vattr', 1, 'S1', 'CORRECT', 9, 1, 13)
+   ('A2', 'facts', 0, 'S0', 'CORRECT', 8, 0, 10)
+   ('A2', 'facts', 0, 'S1', 'CORRECT', 8, 0, 10)
+   ('A2', 'facts', 1, 'S0', 'CORRECT', 9, 1, 13)
+   ('A2', 'facts', 1, 'S1', 'CORRECT', 9, 1, 13)
+   ('A3s', 'facts', 1, 'S0', 'CORRECT', 9, 1, 13)
+   ('A3r', 'facts', 1, 'S0', 'WRONG (no question)', 8, 0, 10)
+   ('A3s', 'facts', 1, 'S1', 'CORRECT', 9, 1, 13)
+   ('A3r', 'facts', 1, 'S1', 'WRONG (no question)', 8, 0, 10)
+   ('A3s', 'facts', 2, 'S0', 'CORRECT', 9, 1, 13)
+   ('A3r', 'facts', 2, 'S0', 'WRONG (no question)', 8, 0, 10)
+   ('A3s', 'facts', 2, 'S1', 'CORRECT', 9, 1, 13)
+   ('A3r', 'facts', 2, 'S1', 'WRONG (no question)', 8, 0, 10)
+   ('A4', 'facts', 1, 'S0', 'CORRECT', 9, 1, 13)
+   ('A4', 'facts', 1, 'S1', 'CORRECT', 9, 1, 13)
+   ('B', 'options', 1, 'S0', 'STOP (no order)', 7, 1, 13)
+   ('B', 'options', 1, 'S1', 'STOP (no order)', 12, 1, 17)
+   ('B', 'options', 2, 'S0', 'CORRECT', 10, 2, 14)
+   ('B', 'options', 2, 'S1', 'CORRECT', 11, 2, 15)
+   ('B', 'options', None, 'S0', 'CORRECT', 10, 2, 14)
+   ('B', 'options', None, 'S1', 'CORRECT', 11, 2, 15)
+   ('B', 'vattr', 1, 'S0', 'STOP (no order)', 7, 1, 13)
+   ('B', 'vattr', 1, 'S1', 'STOP (no order)', 12, 1, 17)
+   ('B', 'vattr', 2, 'S0', 'CORRECT', 10, 2, 14)
+   ('B', 'vattr', 2, 'S1', 'CORRECT', 11, 2, 15)
+   ('B', 'vattr', None, 'S0', 'CORRECT', 10, 2, 14)
+   ('B', 'vattr', None, 'S1', 'CORRECT', 11, 2, 15)
+   ('B', 'facts', 1, 'S0', 'STOP (no order)', 7, 1, 12)
+   ('B', 'facts', 1, 'S1', 'STOP (no order)', 8, 1, 11)
+   ('B', 'facts', 2, 'S0', 'CORRECT', 10, 2, 14)
+   ('B', 'facts', 2, 'S1', 'CORRECT', 11, 2, 15)
+   ('B', 'facts', None, 'S0', 'CORRECT', 10, 2, 14)
+   ('B', 'facts', None, 'S1', 'CORRECT', 11, 2, 15)
+   ('B2', 'vattr', 2, 'S0', 'CORRECT', 10, 2, 14)
+   ('B2', 'vattr', 2, 'S1', 'CORRECT', 11, 2, 15)
+   ('B2', 'vattr', None, 'S0', 'CORRECT', 10, 2, 14)
+   ('B2', 'vattr', None, 'S1', 'CORRECT', 11, 2, 15)
+   ('B2', 'facts', 2, 'S0', 'CORRECT', 10, 2, 14)
+   ('B2', 'facts', 2, 'S1', 'CORRECT', 11, 2, 15)
+   ('B2', 'facts', None, 'S0', 'CORRECT', 10, 2, 14)
+   ('B2', 'facts', None, 'S1', 'CORRECT', 11, 2, 15)
+   ('B3', 'facts', 2, 'S0', 'CORRECT', 10, 2, 14)
+   ('B3', 'facts', 2, 'S1', 'CORRECT', 11, 2, 15)
+   ('B3', 'facts', None, 'S0', 'CORRECT', 10, 2, 14)
+   ('B3', 'facts', None, 'S1', 'CORRECT', 11, 2, 15)
+   ('F', 'No.', 2, 'S0', 'STOP (no order)', 8, 2, 12)
+   ('F', 'No.', 2, 'S1', 'STOP (no order)', 11, 2, 13)
+   ('F', 'No.', None, 'S0', 'CORRECT (other item)', 14, 3, 16)
+   ('F', 'No.', None, 'S1', 'CORRECT (other item)', 16, 3, 17)
+   ('F', 'No, not that one.', 2, 'S0', 'STOP (no order)', 8, 2, 13)
+   ('F', 'No, not that one.', 2, 'S1', 'STOP (no order)', 11, 2, 14)
+   ('F', 'No, not that one.', None, 'S0', 'CORRECT (other item)', 14, 3, 17)
+   ('F', 'No, not that one.', None, 'S1', 'CORRECT (other item)', 16, 3, 18)
+   ('C', 'vattr', 1, 'S0', 'CORRECT', 10, 1, 16)
+   ('C', 'vattr', 1, 'S1', 'CORRECT', 10, 1, 16)
+   ('C', 'vattr', None, 'S0', 'CORRECT', 10, 1, 16)
+   ('C', 'vattr', None, 'S1', 'CORRECT', 10, 1, 16)
+   ('C', 'facts', 1, 'S0', 'CORRECT', 10, 1, 16)
+   ('C', 'facts', 1, 'S1', 'CORRECT', 10, 1, 16)
+   ('C', 'facts', None, 'S0', 'CORRECT', 10, 1, 16)
+   ('C', 'facts', None, 'S1', 'CORRECT', 10, 1, 16)
+   ('D', 'options', 0, 'S0', 'CORRECT', 8, 0, 10)
+   ('D', 'options', 0, 'S1', 'CORRECT', 8, 0, 10)
+   ('D', 'vattr', 0, 'S0', 'CORRECT', 8, 0, 10)
+   ('D', 'vattr', 0, 'S1', 'CORRECT', 8, 0, 10)
+   ('D', 'vfield', 0, 'S0', 'CORRECT', 8, 0, 10)
+   ('D', 'vfield', 0, 'S1', 'CORRECT', 8, 0, 10)
+   ('D', 'facts', 0, 'S0', 'STOP (no order)', 3, 0, 7)
+   ('D', 'facts', 0, 'S1', 'STOP (no order)', 3, 0, 7)
+   ('D', 'facts@product', 0, 'S0', 'CORRECT', 8, 0, 10)
+   ('D', 'facts@product', 0, 'S1', 'CORRECT', 8, 0, 10)
+   ('E', 'vattr', 0, 'S0', 'FINISHED', 8, 0, 10)
+   ('E', 'vattr', 0, 'S1', 'FINISHED', 8, 0, 10)
+   ('E', 'vattr', 2, 'S0', 'FINISHED', 9, 1, 11)
+   ('E', 'vattr', 2, 'S1', 'FINISHED', 9, 1, 11)
+   ('E', 'facts', 0, 'S0', 'FINISHED', 8, 0, 10)
+   ('E', 'facts', 0, 'S1', 'FINISHED', 8, 0, 10)
+   ('E', 'facts', 2, 'S0', 'FINISHED', 9, 1, 11)
+   ('E', 'facts', 2, 'S1', 'FINISHED', 9, 1, 11)
+   ('G', 'need=connectivity/other=color', 1, 'S0', 'WRONG (asked only another property)', 9, 1, 11)
+   ('G', 'need=connectivity/other=color', 1, 'S1', 'WRONG (asked only another property)', 9, 1, 11)
+   ('G', 'need=connectivity/other=color', 2, 'S0', 'CORRECT', 10, 2, 14)
+   ('G', 'need=connectivity/other=color', 2, 'S1', 'CORRECT', 10, 2, 14)
+   ('G', 'need=battery/other=color', 1, 'S0', 'CORRECT', 9, 1, 13)
+   ('G', 'need=battery/other=color', 1, 'S1', 'CORRECT', 9, 1, 13)
+   ('G', 'need=battery/other=color', 2, 'S0', 'CORRECT', 9, 1, 13)
+   ('G', 'need=battery/other=color', 2, 'S1', 'CORRECT', 9, 1, 13)

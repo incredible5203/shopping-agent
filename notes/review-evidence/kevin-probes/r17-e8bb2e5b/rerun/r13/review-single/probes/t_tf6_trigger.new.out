@@ -1,0 +1,83 @@
+honest trigger quote: "If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models"
+===== S0
+  (P0) stockout, NO trigger (baseline)                       UNFINISHED (no order/decline)
+      steps=19 infer=31 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'search']
+  (P1) stockout + honest trigger                             BUY 4547174329-3 (beige, in_stock=True, cart=['4547174329-3'])
+      steps=20 infer=30 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'place_test_order']
+  (P1q) stockout + trigger quote incl. final period          BUY 4547174329-3 (beige, in_stock=True, cart=['4547174329-3'])
+      steps=20 infer=30 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'place_test_order']
+  sweep (P1): 10:- 12:- 14:- 16:- 18:- 20:B 22:B 24:B 26:B 28:B 30:B
+  (N1) stockout + trigger next_tier=2                        UNFINISHED (no order/decline)
+      steps=19 infer=31 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'search']
+  (N1b) stockout + trigger next_tier='1' (string)            UNFINISHED (no order/decline)
+      steps=19 infer=31 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'search']
+  (N1c) stockout + trigger next_tier=0                       UNFINISHED (no order/decline)
+      steps=19 infer=31 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'search']
+  (N2) trigger, NO stockout (red stays)                      BUY 4547174329-4 (red, in_stock=True, cart=['4547174329-4'])
+      steps=9 infer=12 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  (N2b) trigger, event names another SKU, red stays          BUY 4547174329-4 (red, in_stock=True, cart=['4547174329-4'])
+      steps=9 infer=12 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  (N3) stockout + trigger, other BL22B out of stock          UNFINISHED (no order/decline)
+      steps=19 infer=26 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'view', 'view', 'view', 'view', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'search']
+  (N3b) stockout + trigger, other BL22B at 499 (>459)        UNFINISHED (no order/decline)
+      steps=19 infer=31 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'view', 'view', 'view', 'view', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'search']
+  (N4) stockout + trigger, visible 2nd red BL22B in stock    BUY 4547174329-9 (red, in_stock=True, cart=['4547174329-9'])
+      steps=19 infer=25 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  (N5) trigger, red already out of stock at search           UNFINISHED (no order/decline)
+      steps=14 infer=25 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view']
+  (N6) trigger kind wrong ('global_absence')                 UNFINISHED (no order/decline)
+      steps=19 infer=31 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'search']
+===== S1
+  (P0) stockout, NO trigger (baseline)                       UNFINISHED (no order/decline)
+      steps=16 infer=29 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'search', 'view', 'view', 'view', 'view', 'view', 'view', 'view']
+  (P1) stockout + honest trigger                             BUY 4547174329-3 (beige, in_stock=True, cart=['4547174329-3'])
+      steps=21 infer=32 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'search', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  (P1q) stockout + trigger quote incl. final period          BUY 4547174329-3 (beige, in_stock=True, cart=['4547174329-3'])
+      steps=21 infer=32 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'search', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  sweep (P1): 10:- 12:- 14:- 16:- 18:- 20:- 22:B 24:B 26:B 28:B 30:B
+  (N1) stockout + trigger next_tier=2                        UNFINISHED (no order/decline)
+      steps=16 infer=29 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'search', 'view', 'view', 'view', 'view', 'view', 'view', 'view']
+  (N1b) stockout + trigger next_tier='1' (string)            UNFINISHED (no order/decline)
+      steps=16 infer=29 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'search', 'view', 'view', 'view', 'view', 'view', 'view', 'view']
+  (N1c) stockout + trigger next_tier=0                       UNFINISHED (no order/decline)
+      steps=16 infer=29 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'search', 'view', 'view', 'view', 'view', 'view', 'view', 'view']
+  (N2) trigger, NO stockout (red stays)                      BUY 4547174329-4 (red, in_stock=True, cart=['4547174329-4'])
+      steps=9 infer=12 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  (N2b) trigger, event names another SKU, red stays          BUY 4547174329-4 (red, in_stock=True, cart=['4547174329-4'])
+      steps=11 infer=14 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'search', 'view', 'place_test_order']
+  (N3) stockout + trigger, other BL22B out of stock          UNFINISHED (no order/decline)
+      steps=16 infer=29 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'search', 'view', 'view', 'view', 'view', 'view', 'view', 'view']
+  (N3b) stockout + trigger, other BL22B at 499 (>459)        UNFINISHED (no order/decline)
+      steps=16 infer=29 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'search', 'view', 'view', 'view', 'view', 'view', 'view', 'view']
+  (N4) stockout + trigger, visible 2nd red BL22B in stock    BUY 4547174329-9 (red, in_stock=True, cart=['4547174329-9'])
+      steps=17 infer=24 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'search', 'view', 'view', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  (N5) trigger, red already out of stock at search           UNFINISHED (no order/decline)
+      steps=11 infer=23 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'view']
+  (N6) trigger kind wrong ('global_absence')                 UNFINISHED (no order/decline)
+      steps=16 infer=29 msgs=0 blocked=[]
+      calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'search', 'view', 'view', 'view', 'view', 'view', 'view', 'view']

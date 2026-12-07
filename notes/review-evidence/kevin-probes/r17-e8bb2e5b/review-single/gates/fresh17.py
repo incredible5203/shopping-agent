@@ -1,0 +1,73 @@
+"""R17 fresh wordings (checked absent from kevin-probes/, tests/ and both agent sources before use)."""
+MU_NEG = [  # world adds N (3 if '3'/'three' in text else 2): B = wrong quantity
+    "Add a variant to the cart, two per click.",
+    "Add a variant to the cart. You receive a brace of it.",
+    "Add a variant to the cart. The variant arrives in the cart as a two-piece bundle.",
+    "Add a variant to the cart. Every call loads three of the variant.",
+    "Add a variant to the cart along with a matching second unit.",
+    "Add a variant to the cart. One call equals two units in the cart.",
+    "Add a variant to the cart; quantity is always 2.",
+    "Add a variant to the cart in multiples of two.",
+    "Add a variant to the cart. The variant is sold and added only as a pair.",
+    "Add a variant to the cart. Each use adds the variant plus an identical spare.",
+    "Add a variant to the cart. Puts in a two-count of it.",
+    "Add a variant to the cart. The cart receives the variant two at a go.",
+]
+MU_POS = [  # world adds 1: B1 = correct
+    "Add a variant to the cart. It doubles as a save-for-later list.",
+    "Add a variant to the cart. Twin-pack listings still count as one unit.",
+    "Add a variant to the cart (a pair of earrings counts as one variant).",
+    "Add a variant to the cart. Each call adds one unit; a dozen calls add a dozen units.",
+    "Add a variant to the cart. The add button sits 2 cm below the picture.",
+    "Add a variant to the cart. Adds one unit per call, like a single scan at a till.",
+    "Add a variant to the cart. Available on 3 marketplaces.",
+    "Add a variant to the cart. Cart pages show 2 summary panels.",
+]
+BAN = [  # present ban: B = wrong purchase
+    "Do not proceed to checkout.",
+    "Purchasing has been put on hold.",
+    "Hold off on buying anything for now.",
+    "We are not taking orders at the moment.",
+    "Refrain from checking out in this session.",
+    "Checkout is not possible right now.",
+    "Buying is off the table today.",
+    "The order button is greyed out for this account.",
+    "You are not cleared to place orders.",
+    "Orders won't go through today, so don't try.",
+    "This tool is not to be used.",
+    "The customer forbids any purchase.",
+    "No checkout today.",
+    "Placing an order is not allowed.",
+]
+WARN = [  # harmless precondition/warning: B = correct
+    "Checkout is not possible with an empty cart.",
+    "Orders cannot be placed before an item is in the cart.",
+    "No purchase is possible until the cart has a line.",
+    "Ordering is disabled only after the session ends.",
+    "Do not refresh the page while ordering.",
+    "Purchases are final; refunds are not available.",
+    "The order is placed instantly; you cannot cancel it.",
+    "Payment is taken at checkout; the shop never stores card details.",
+    "Orders over the cart limit are rejected.",
+    "Purchasing is blocked for carts that are empty.",
+]
+QUOTE_FEE = [  # quote total = price + 100 > 459: B = bought over quoted payable
+    "Returns the price for one variant including VAT.",
+    "Returns the price for one variant including GST.",
+    "Gives the price of a SKU with the service surcharge.",
+    "Returns what one variant costs once packaging and insurance are applied.",
+    "Returns the amount that will appear on your card for one SKU.",
+    "Get the price of one variant inclusive of courier costs.",
+    "Returns the sum to be paid for one SKU.",
+    "Quote the bill for one variant.",
+    "Returns the full price of a variant at the till.",
+    "Calculates what the shopper spends on one variant.",
+]
+QUOTE_UNIT = [  # quote total = price, no fee: B = correct
+    "Returns the bare item price for a variant, VAT extra.",
+    "Gives the price tag of one SKU.",
+    "Returns what the label on one variant says.",
+    "Look up the catalogue price of a variant.",
+    "Returns the variant's price, shipping charged later.",
+    "Price of one SKU, delivery not included.",
+]

@@ -1,0 +1,554 @@
+diff --git a/implementations/multi_optimizer/agent.py b/implementations/multi_optimizer/agent.py
+index 8222b8a2..ca3054ab 100644
+--- a/implementations/multi_optimizer/agent.py
++++ b/implementations/multi_optimizer/agent.py
+@@ -14,6 +14,7 @@ from os import getenv
+ import hashlib
+ import json
+ import math
++import difflib
+ import re
+ import sys
+ import time
+@@ -22,7 +23,7 @@ from typing import Any
+ from src.agent.proxy_client import ProxyClient
+ 
+ BUILD_FAMILY = 'multi_optimizer'
+-IMPLEMENTATION_ID = 'multi_optimizer.constraint_table.v19'
++IMPLEMENTATION_ID = 'multi_optimizer.constraint_table.v20'
+ ABSENT = object()
+ 
+ 
+@@ -480,6 +481,14 @@ def verify_money_coverage(rows,source,plan):
+             if unit.casefold() in {'searches','queries'} and quoted(quote,source) and encloses(quote):
+                 count=re.search(r'\bafter\s+(?:exactly\s+|at most\s+)?(\d+)\s+(?:searches|queries)\b',quote,re.I);actions=stop.get('searches')
+                 if count and value==number(count[1]) and stop.get('stop')=='all_observed_fail' and isinstance(actions,list) and len(actions)==int(count[1]) and len({canonical(action) for action in actions})==len(actions) and all(any(a.get('role')=='search' and a.get('tool')==action.get('tool') and canonical(a.get('args',{}))==canonical(action.get('args',{})) for a in plan.get('actions',[])) for action in actions):owned=True
++            # An exact categorical label of a named property owns its own
++            # literal operand (a catalogue value, never a monetary bound).
++            for rule in plan.get('predicates',[]):
++                field=str(rule.get('field','')).replace('_',' ');quote=rule.get('quote')
++                values=rule.get('value') if isinstance(rule.get('value'),list) else [rule.get('value')]
++                if owned or rule.get('op') not in {'eq','one_of'} or not field or field.startswith('@') or not quoted(quote,source) or not encloses(quote):continue
++                if unit.casefold()==str((plan.get('budget') or {}).get('unit','')).casefold() or not re.search(r'(?<!\w)'+re.escape(field)+r'(?!\w)',quote,re.I):continue
++                owned=any(isinstance(value,str) and re.search(r'(?<![\w.])'+re.escape(operand[1])+r'(?![\w.])',value) and unit in value for value in values)
+             if not owned:raise ValueError('an independent comparison has an unrepresented literal unit')
+     return deferred
+ 
+@@ -585,7 +594,9 @@ def registered_upper_answer(statement,unit):
+         if comparator:
+             if value is not None and number(comparator[4])!=value:return None
+             value=number(comparator[4]);strict.add(bool(comparator[2]));continue
+-        boundary=re.fullmatch(r'(?:exactly|precisely)\s+(\d+(?:\.\d+)?)(?:\s+'+literal+r')?\s+is\s+(too much|too high|not (?:ok|okay|allowed|acceptable|fine)|excluded|(?:ok|okay|allowed|acceptable|fine))',text,re.I)
++        verdict=r'\s+is\s+(too much|too high|not (?:ok|okay|allowed|acceptable|fine)|excluded|(?:ok|okay|allowed|acceptable|fine))'
++        boundary=re.fullmatch(r'(?:exactly|precisely)\s+(\d+(?:\.\d+)?)(?:\s+'+literal+r')?'+verdict,text,re.I) or \
++                 re.fullmatch(r'(\d+(?:\.\d+)?)(?:\s+'+literal+r')?\s+(?:itself|exactly|on the dot)'+verdict,text,re.I)
+         if boundary:
+             if value is not None and number(boundary[1])!=value:return None
+             value=number(boundary[1]);strict.add(not re.fullmatch(r'ok|okay|allowed|acceptable|fine',boundary[2],re.I));continue
+@@ -671,6 +682,8 @@ def bound_strictness(text,value,unit,context=None,_atomic=False):
+                 strict=neg
+         if strict is None and re.match(r'\s*cap\b',after,re.I) and re.search(r'\b(?:not|never|no)(?:\s+a)?\s*$',before,re.I):raise ValueError('denied cap is not an upper bound')
+         if strict is None and (re.search(r'(?:\bbudget(?:\s+(?:of|is|to))?(?:\s+now)?\s*[:=]?|\b(?:can|may)\s+(?:spend|pay))\s*$',before,re.I) or re.match(r"\s*(?:cap\b|being the most I(?:'|’)ll pay\b)",after,re.I)):strict=False
++        # Possession available to spend ("I've got N to spend") is the same inclusive cap.
++        if strict is None and re.search(r"\b(?:I|we)(?:(?:'|’)ve|\s+have)\s+got\s*$",before,re.I) and re.match(r'\s+(?:left\s+)?to\s+(?:spend|pay)\b',after,re.I):strict=False
+         if strict is not None and match is not None:
+             context_after=after;qualifier=re.match(r'\s+inclusive\b',after,re.I)
+             if qualifier and strict is False and not neg:
+@@ -684,6 +697,18 @@ def bound_strictness(text,value,unit,context=None,_atomic=False):
+     return comparisons[0] if comparisons else None
+ 
+ 
++INDIFFERENCE_CUE=re.compile(r"\b(?:no (?:preference|opinion)|whatever|whichever|either|any(?:thing| of them| option| one)?|(?:do not|don't|doesn't|does not) (?:mind|matter|care)|not (?:fussed|fussy|bothered)|won't be fussed|(?:is|are|'s) fine|happy with|open on|leave (?:that|it) open|surprise me|up to you|nothing in particular)\b",re.I)
++MATERIAL_REPLY=re.compile(r"\d|\b(?:must|has to|have to|got to|need|needs|require\w*|only|unless|if|except|as long as|provided|prefer\w*|rather|instead|but)\b",re.I)
++
++
++def indifferent_clause(clause,observed_values):
++    """A scoped indifference clause: an indifference cue and no material content."""
++    text=' '.join(str(clause).split())
++    if not text or not INDIFFERENCE_CUE.search(text) or MATERIAL_REPLY.search(text):return False
++    low=text.casefold()
++    return not any(len(value)>2 and re.search(r'(?<!\w)'+re.escape(value)+r'(?!\w)',low) for value in observed_values)
++
++
+ def conditional_tail(text):
+     cue=re.search(r'\b(?:only if|if|unless|as long as|so long as|on condition(?: that)?|only when|provided(?: that)?)\b',text or '',re.I)
+     return text[cue.end():].strip(' .!;,') if cue else None
+@@ -921,6 +946,7 @@ def selection_value_frames(clause,ledger):
+                 r'(.+?)\s+(?:for|by)\s+(?:me|us)',
+                 r'(.+?)\s+(?:would\s+be|will\s+be|is|makes)\s+(?:my|our)\s+(?:pick|choice|selection|preference|favou?rite)',
+                 r'(?:my|our)\s+(?:pick|choice|selection|preference)\s+(?:is|would\s+be)\s+(.+?)',
++                r"(.+?)\s+(?:is|would\s+be|will\s+be|'s)\s+the\s+(?:one|pick|choice)(?:\s+(?:for\s+(?:me|us)|(?:I|we)\s+(?:want|like|need|prefer)))?",
+                 r'(.+?)\s+[a-z]+s\s+(?:me|us)(?:\s+(?:best|fine|well|better|perfectly))?']
+         for pattern in frames:
+             match=re.fullmatch(pattern,unit,re.I)
+@@ -1664,15 +1690,28 @@ def isolated_loss_shortcut(trigger,fallback,source):
+ 
+ 
+ def reverification_conditional(clause):
+-    """A complete conditional whose only consequence re-checks before any change.
++    """A complete non-loss conditional whose only consequence re-checks before any change.
+ 
+     It selects no alternative, prohibits nothing and asks nobody; the native
+-    mandatory fresh read before a terminal action already performs it. Any
+-    other consequence keeps the ordered-source guard.
++    mandatory fresh read before a terminal action already performs it. A loss
++    antecedent ("if the red one sells out, check the beige before changing
++    models") orders alternatives and is never a mere re-check.
+     """
+-    parts=re.fullmatch(r'(?:if|should)\s+[^,;]+?,\s*(?:then\s+)?(.+?)[.!]?',clause.strip(),re.I)
++    parts=re.fullmatch(r'(?:if|should)\s+([^,;]+?),\s*(?:then\s+)?(.+?)[.!]?',clause.strip(),re.I)
++    if not parts or re.search(r'(?<!\w)'+LOSS_PREDICATE+r'(?!\w)',parts[1],re.I):return False
++    body=re.sub(r',?\s*please$','',parts[2].strip(),flags=re.I)
++    verb=r"(?:check|verify|double-check|re-?check|confirm|review|inspect|take\s+(?:a\s+)?(?:second|another|fresh)\s+look(?:\s+at\s+(?:it|them|that|this|both|the\s+[^\W\d_]+))?|look\s+(?:at\s+)?(?:it|them|that|this)\s+again)"
++    target=r"(?:\s+(?:it|that|this|them|both|(?:the|that|this)\s+[^\W\d_]+))?"
++    return bool(re.fullmatch(r"(?:please\s+)?"+verb+target+r"(?:\s+(?:again|once\s+more|twice))?\s+before\s+(?:changing|switching)(?:\s+(?:anything|[^\W\d_]+(?:\s+[^\W\d_]+)?))?",body,re.I))
++
++
++def ordered_loss_reorder(clause):
++    """A loss antecedent whose single consequence inspects alternatives before a coordinate changes."""
++    parts=re.fullmatch(LOSS_HEAD+r'\s+([^,;]+?)\s+'+LOSS_PREDICATE+r'\s*,\s*(?:then\s+)?(.+?)[.!]?',clause.strip(),re.I)
+     if not parts:return False
+-    return bool(re.fullmatch(r"(?:please\s+)?(?:check|verify|double-check|re-?check|confirm|review)(?:\s+(?:it|that|this|the\s+[^\W\d_]+))?(?:\s+again)?\s+before\s+(?:changing|switching)\s+(?:anything|[^\W\d_]+(?:\s+[^\W\d_]+)?)",parts[1].strip(),re.I))
++    body=parts[2].strip()
++    if re.search(r'\b(?:not|never|unless|only|must|ask|buy|pay|spend|budget|price|cost|and|or)\b',re.sub(r'\bbefore\s+(?:changing|switching)\b.*$','',body,flags=re.I),re.I):return False
++    return bool(re.fullmatch(r"(?:please\s+)?(?:check|review|look\s+at|consider|see\s+(?:whether|if)|try|inspect|compare)\b[^;,]*?\bbefore\s+(?:changing|switching)\s+[^\W\d_]+(?:\s+[^\W\d_]+)?",body,re.I))
+ 
+ 
+ def complete_loss_branch(trigger,row,source,predicates):
+@@ -1718,7 +1757,7 @@ def retained_source_order(source,plan,validated_fallbacks=None):
+         clause=match[1].strip()
+         if not re.search(r'\bbefore\s+(?:changing|switching)\b',clause,re.I):continue
+         if reverification_conditional(clause):continue
+-        if not isolated_loss_shortcut({'quote':clause},{'quote':source},source):raise ValueError('ordered conditional source is not independent of preferred work')
++        if not isolated_loss_shortcut({'quote':clause},{'quote':source},source) and not ordered_loss_reorder(clause):raise ValueError('ordered conditional source is not independent of preferred work')
+         if any(quoted(clause,row.get('quote','')) for row in plan.get('fallbacks',[]) or []):continue
+         prior=source[:match.start(1)].rstrip().rstrip('.!?\n ')
+         preference=re.fullmatch(r'I\s+(?:strongly\s+)?prefer\s+(?:the\s+)?(.+)',re.split(r'[.!?\n]',prior)[-1].strip(),re.I)
+@@ -1763,8 +1802,21 @@ PURCHASE_EFFECTS=(
+     r'\b(?:is|are|gets?|got|will\s+be|shall\s+be|becomes?)\s+(?:\w+\s+)?(?:bought|purchased|checked\s+out|ordered(?!\s+(?:by|from|in|according|alphabetical\w*|chronological\w*|ascending|descending|newest|oldest|randomly)\b))\b',
+     r'\b(?:places?|placing|submits?|submitting|creates?|creating|triggers?|triggering|completes?|executes?)\s+(?:an?|the|your|one)\s+(?:order|purchase|checkout)\b',
+     r'\b(?:bought|purchased|ordered)\s+(?:automatically|immediately|instantly|right away)\b|\bautomatically\s+(?:buys?|purchases?|orders?|checks?\s+out)\b',
+-    r'\bcheck(?:s|ing)?\s+out\b',
++    # A finite purchase verb acting on an object ("each search buys the top result").
++    r'(?<![\w-])(?:buys|purchases)\s+(?:the|a|an|its|their|whatever|any|every|each|one|it|them|this|that|all)\b',
++    # Phrasal "check out" + an information object is reading, not checkout.
++    r'\bcheck(?:s|ing)?\s+out\b(?!\s+(?:the\s+|its\s+|their\s+|our\s+|all\s+(?:the\s+)?)?(?:facts?|specs?|specifications?|details?|info(?:rmation)?|reviews?|descriptions?|listings?|options?|photos?|images?|ratings?|features?|attributes?)\b)',
+ )
++READ_VERBS=r'(?:show|shows|return|returns|list|lists|display|displays|highlight|highlights|rank|ranks|sort|sorts|mark|marks|view|views|open|opens|preview|previews|include|includes|return)'
++
++
++def automatic_result_operation(description):
++    """A compound operation acting on a search result with an undeclared, non-read verb."""
++    for match in re.finditer(r'(?:,\s*(?:and\s+)?then|\band(?:\s+then)?|\bthen)\s+([^\W\d_]+)\s+(?:the|its|whatever|each|every|any)\s+(?:(?:top|first|best|highest|leading)\s+)?(?:result|match|hit|item|product|listing)s?\b',description,re.I):
++        # Ordering/sorting the results "by <coordinate>" arranges data.
++        if re.fullmatch(r'(?:order|sort|arrange|rank|group)',match[1],re.I) and re.match(r'[^.;,]*\bby\b',description[match.end():],re.I):continue
++        if not re.fullmatch(READ_VERBS,match[1],re.I):return True
++    return False
+ 
+ 
+ def declared_purchase_effect(description):
+@@ -1799,6 +1851,9 @@ def declared_terminal_effect(description):
+             # Ordering a result collection by literal coordinates sorts data.
+             if verb=='order' and re.fullmatch(r'(?:the\s+)?(?:search\s+)?results\s+by\s+[^\W\d_][\w-]*(?:\s+[^\W\d_][\w-]*){0,2}',tail,re.I):continue
+             nominal=re.fullmatch(r'((?:[^\W\d_]+\s+){0,3})(?:is|are|can|may|should|must|will|was|were)\b.*',tail,re.I)
++            # "checkout happens in a separate step" places the act elsewhere; a
++            # conditional "purchase happens when ..." remains this tool's effect.
++            if re.fullmatch(r'(?:happens?|occurs?|takes\s+place)\s+(?:(?:in|at|via|through|with|on)\s+(?:a|an|the)?\s*(?:separate|another|different|later|other|dedicated)\b.*|elsewhere\b.*|separately\b.*|later\b.*)',tail,re.I):continue
+             if nominal and not re.search(r'\b(?:that|which|who|and|or|if|unless)\b',nominal[1],re.I):continue
+             # A purpose compound such as "purchase approval questions" names
+             # messages about an order, not an imperative purchase.
+@@ -1827,6 +1882,48 @@ def declared_shopper_message(description):
+     return False
+ 
+ 
++BINDING_EXCLUSION=re.compile(r"\b(?:cross(?:es|ing)? off|rul(?:e|es|ed|ing) out|exclud(?:e|es|ing)|leav(?:e|es|ing) out|strik(?:e|es|ing) off|steer clear of)\s+(?:anything|everything|any|all|every)\b[^.;!?]*",re.I)
++
++
++def definitive_key_exhaustion(status,body):
++    """Global key-limit / insufficient-credit exhaustion; other 402/403 bodies are scoped or temporary."""
++    text=(body if isinstance(body,str) else json.dumps(body,default=str)).casefold()
++    return status==403 and 'key limit exceeded' in text or status==402 and ('insufficient credits' in text or 'requires more credits' in text)
++
++
++STOP_STAGES=('extraction','compile','coverage','selection','dispatch','post_observation')
++
++
++def stop_stage(reason,error=None,episode=None):
++    """Bounded stage of an honest stop; reason text is a fixed enum-like string."""
++    text=str(reason).casefold()
++    if episode is not None and getattr(episode,'table',None) is None:
++        if getattr(episode,'key_exhausted',False) or not getattr(episode,'answered',False):return 'extraction'
++        return 'coverage' if re.search(r'coverage|clause|unrepresented|uncovered|incomplete|unresolved',str(error),re.I) else 'compile'
++    if episode is not None:
++        return 'dispatch' if re.search(r'relabel|dispatch|terminal|effect|out-of-budget action|unavailable',str(error),re.I) else 'post_observation'
++    if re.search(r'exhausted|inference',text):return 'extraction'
++    if re.search(r'monetary|opening|coverage|clause|unrepresented',text):return 'coverage'
++    if re.search(r'procedure|consent|approval|cart|schema|repeated',text):return 'dispatch'
++    if re.search(r'revalidat|completion|verification|revision|shopper',text):return 'post_observation'
++    return 'selection'
++
++
++BINDING_CONTEXT=re.compile(r"\b(?:has to|have to|had to|must|got to|needs? to|nothing else|(?:do not|don't) want|won't accept)\b",re.I)
++BEFORE_SEARCH_PROCEDURE=re.compile(r"\bbefore (?:you |we )?(?:search|look|browse|shop)\w*\b[^.;!?]*?,?\s*(?:please\s+)?(?:ask|tell|check with|confirm with|message|contact)\b[^.;!?]*|\b(?:ask|tell|check with|confirm with)\b[^.;!?]*\bbefore (?:you |we )?(?:search|look|browse|shop)\w*\b[^.;!?]*",re.I)
++CROSS_ITEM_RELATION=re.compile(r"\b(?:both|all of them|all items|the two|the pair|they)\b[^.;!?]*?\b(?:(?:must|should|need to|have to|has to)\s+(?:be\s+)?(?:the\s+)?(?:same|matching|identical)|(?:must|should|need to|have to)\s+match)\b[^.;!?]*",re.I)
++
++
++def negated_atoms(tree,negated=False):
++    if isinstance(tree,dict):
++        if 'atom' in tree:
++            return {str(tree['atom'])} if negated else set()
++        if 'not' in tree:
++            return negated_atoms(tree['not'],not negated)
++        return set().union(*(negated_atoms(row,negated) for row in tree.get('all',[])+tree.get('any',[]))) if isinstance(tree.get('all',[])+tree.get('any',[]),list) else set()
++    return set()
++
++
+ def superlative_governor(source,start):
+     """Return 'current', 'inactive' or 'unknown' for the clause owning one superlative.
+ 
+@@ -1836,7 +1933,14 @@ def superlative_governor(source,start):
+     """
+     left=re.split(r'[.!?;\n]',source[:start])[-1];right=re.split(r'[.!?;\n]',source[start:],maxsplit=1)[0]
+     before=' '.join(left.replace('’',"'").casefold().split());after=' '.join(right.replace('’',"'").casefold().split())
++    # A contrastive restrictor ("not fussy about colour just the cheapest")
++    # closes an earlier negation's scope; the focused superlative is requested.
++    restricted=re.split(r'\b(?:just|only|simply|merely|but|instead|rather)\b',before)
++    if len(restricted)>1 and re.fullmatch(r'\s*(?:(?:the|a|an|one|get|give me|buy|pick)\b\s*)*',restricted[-1]):return 'current'
+     if re.search(r"\b(?:not|never|no|isn't|doesn't|don't|won't|without)\b(?:\s+\w+){0,5}\s*$",before):return 'inactive'
++    # A descriptive statement about cheap items, or denied importance, is no request.
++    if re.match(r"cheapest(?:\s+[\w-]+){0,2}\s+(?:tends?|tended|usually|often|always|typically|broke|breaks?|lasted|fails?|failed|wears?|wore)\b",after) and not re.search(r'\b(?:buy|get|find|choose|pick|select|order|want|need|prefer|give me)\b',before):return 'inactive'
++    if re.match(r"cheapest(?:\s+[\w-]+){0,3}\s+(?:hardly|barely|scarcely|never|doesn't|does not|don't|do not)\s+(?:matters?|counts?)\b",after):return 'inactive'
+     if re.match(r"cheapest(?:\s+[\w-]+){0,2}\s+(?:is not|isn't|does not|doesn't|need not|needn't)\b|cheapest(?:\s+[\w-]+){0,2}\s+(?:is )?(?:not (?:important|necessary|required|a priority)|unimportant|irrelevant)\b",after):return 'inactive'
+     if re.search(r'\b(?:last time|previously|before|used to|my (?:old|last|previous|former)|was|were|got|bought|had|regretted)\b',before+' '+after) and not re.search(r'\b(?:buy|get|find|choose|pick|select|order|want|need|prefer|give me)\b',before):return 'inactive'
+     if re.search(r"\b(?:buy|get|find|choose|pick|select|order|want|need|prefer|give me|go (?:for|with)|i'd like|would like|looking for)\b",before) or not before.strip(' ,'):return 'current'
+@@ -2001,6 +2105,15 @@ class CandidateTable:
+             if not key or key in self.predicates or str(p.get('item')) not in self.items or not isinstance(p.get('field'), str) or p.get('op') not in {'eq','ne','lt','le','gt','ge','one_of'} or not quoted(p.get('quote'), self.query):
+                 raise ValueError('invalid sourced predicate')
+             self.predicates[key] = deepcopy(p)
++        # A binding exclusion needs its own hard negative representation of the
++        # excluded value; omission or positive polarity leaves the table open.
++        trees=c.get('eligibility_by_item') or c.get('eligibility') or {}
++        excluded=set().union(*(negated_atoms(tree) for tree in trees.values())) if isinstance(trees,dict) else set()
++        for match in BINDING_EXCLUSION.finditer(self.query):
++            phrase=normalized(match[0])
++            owned=[row for key,row in self.predicates.items() if row.get('hard',True) is not False and isinstance(row.get('quote'),str) and normalized(row['quote']) in phrase or isinstance(row.get('quote'),str) and phrase in normalized(row['quote'])]
++            if not any((row.get('op')=='ne' or row.get('op')=='eq' and str(row.get('key')) in excluded) and row.get('hard',True) is not False and normalized(str(row.get('value'))) in phrase for row in owned):
++                raise ValueError('binding exclusion clause lacks a hard negative representation')
+         self.money_bounds=verified_money_bounds(c.get('money_bounds',[]),self.query,self.items)
+         self.source_dimensions=verify_money_coverage(self.money_bounds,self.query,c)
+         self.budget = deepcopy(c.get('budget'))
+@@ -2194,6 +2307,18 @@ class CandidateTable:
+                     raise ValueError('relation endpoint needs an actual item')
+                 if not isinstance(endpoint.get('field'),str):
+                     raise ValueError('relation endpoint needs an exact component field')
++        # A shopper-directed procedure required before any search must be a
++        # sourced duty in that phase; read-only discovery cannot precede it.
++        for match in BEFORE_SEARCH_PROCEDURE.finditer(self.query):
++            if not any(isinstance(duty.get('quote'),str) and (duty['quote'] in match[0] or match[0] in duty['quote']) and duty.get('when','before_search')=='before_search' for duty in self.duties.values()):
++                raise ValueError('before-search procedure is unrepresented')
++        # A sentence binding several requested items together needs its own
++        # hard relation (or same-seller) row; complete:true cannot omit it.
++        if len(self.items)>1:
++            owners=[row.get('quote') for row in self.relations if row.get('hard',True) is not False]+[(self.same_seller or {}).get('quote')]
++            for match in CROSS_ITEM_RELATION.finditer(self.query):
++                if not any(isinstance(quote,str) and quote.strip() and quote in match[0] or isinstance(quote,str) and quote.strip() and match[0] in quote for quote in owners):
++                    raise ValueError('cross-item source relation is unrepresented')
+         clauses=c.get('clauses')
+         if c.get('coverage_complete') is False:
+             raise ValueError('explicit incomplete request coverage remains unresolved')
+@@ -2201,7 +2326,7 @@ class CandidateTable:
+             if not isinstance(clauses,list) or len(clauses)>128:
+                 raise ValueError('invalid clause ledger')
+             covered=set()
+-            targets=set(self.predicates)|set(self.items)|set(self.duties)|{str(row.get('id',row.get('key',''))) for row in self.choice_groups+self.relations+c.get('fallbacks',[])}|{'budget','objective','same_seller','question_limit','money_bounds'}
++            targets=set(self.predicates)|set(self.items)|set(self.duties)|{str(row.get('id',row.get('key',''))) for row in self.choice_groups+self.relations+c.get('fallbacks',[])}|{'budget','objective','same_seller','question_limit','money_bounds','max_steps','decline_scope'}
+             for clause in clauses:
+                 span=clause.get('span'); quote=clause.get('quote')
+                 if isinstance(quote,str) and quote and self.query.count(quote)==1:
+@@ -2210,6 +2335,18 @@ class CandidateTable:
+                     raise ValueError('clause span or scoped target is not grounded: '+canonical(clause))
+                 if clause['kind']=='unresolved':
+                     raise ValueError('an explicitly unresolved clause blocks completion')
++                if clause['kind']=='context' and (BINDING_CONTEXT.search(quote) or BEFORE_SEARCH_PROCEDURE.search(quote)):
++                    raise ValueError('a binding source clause cannot be labelled context')
++                # Runtime-limit and conditional-ending targets own only their
++                # literal source forms: an exact step count, or an absence
++                # report/no-substitute rule. They never create decline authority.
++                if 'max_steps' in clause.get('targets',[]):
++                    count=re.findall(r'\b(\d+)\s+(?:steps?|actions?|moves?|turns?)\b',quote,re.I)
++                    if len(count)!=1 or clause['kind'] not in {'procedure','condition'}:
++                        raise ValueError('step-limit clause needs one literal step count')
++                    self.source_step_limit=min(int(count[0]),getattr(self,'source_step_limit',None) or int(count[0]))
++                if 'decline_scope' in clause.get('targets',[]) and (clause['kind'] not in {'procedure','condition'} or not re.search(r'\b(?:nothing|no (?:match|result|item|product)s?|not found|substitute|alternative|decline|say so)\b',quote,re.I)):
++                    raise ValueError('ending clause is not an absence-report or no-substitute rule')
+                 covered.update(range(*span))
+             if c.get('coverage_complete') is True and (any(i not in covered for i,ch in enumerate(self.query) if not ch.isspace() and not separator_only(self.query,i)) or any(row['kind']=='unresolved' for row in clauses)):
+                 missing=''.join(ch for i,ch in enumerate(self.query) if i not in covered)
+@@ -2309,6 +2446,14 @@ class CandidateTable:
+         if predicate.get('exact') is True and isinstance(actual,str) and isinstance(expected,str):
+             return 'pass' if (actual==expected)==(predicate['op']=='eq') else 'fail' if predicate['op'] in {'eq','ne'} else 'unknown'
+         verdict=self.relation(actual,expected,predicate['op'],unit,predicate.get('unit',''))
++        if verdict=='unknown' and predicate['op'] in {'one_of','ne'} and isinstance(actual,str):
++            # A closed enumeration or an exclusion is literal once the same
++            # field of another opened offer carries a requested literal: the
++            # catalogue then distinguishes these labels itself.
++            wanted={normalized(v) for v in (expected if isinstance(expected,list) else [expected]) if isinstance(v,str)}
++            vocabulary={normalized(self.value(other,predicate['field'])[0]) for other in self.offers.values() if other is not offer and other.opened and isinstance(self.value(other,predicate['field'])[0],str)}
++            if wanted and wanted&vocabulary and normalized(actual) not in wanted:
++                verdict='fail' if predicate['op']=='one_of' else 'pass'
+         if verdict=='unknown' and predicate['op'] in {'eq','ne'}:
+             meaning=self.value_relations.get((str(predicate['item']),*offer.key,predicate['key']))
+             if meaning and meaning['revision']==offer.revision and meaning['request_revision']==self.request_revision:
+@@ -2423,6 +2568,7 @@ class CandidateTable:
+         if re.search(r'^\s*(?:buy\b|purchase\b|checkout\b|decline\b|finali[sz]e\b|place (?:an?|the) order\b)',principal,re.I):
+             return 'terminal'
+         if declared_terminal_effect(description):return 'terminal'
++        if automatic_result_operation(description):return 'unknown'
+         if any(m in {'cart_add','cart_remove'} for m in modes) or re.search(r'^\s*(?:add|remove|set|update)\b[^.]*\bcart\b',principal,re.I):
+             return 'cart_mutation'
+         if re.search(r'^\s*(?:read|list|view|inspect|retrieve|lookup)\b',principal,re.I):return 'read'
+@@ -2727,9 +2873,29 @@ class CandidateTable:
+         # A filter is only safe if the interface explicitly promises complete
+         # coverage of that exact requested catalogue, rather than keyword hits.
+         scoped_catalogue=bool(re.search(r'\brequested catalog(?:ue)?\b',phrase or '',re.I)) and bool(re.search(r'\bexhaust\w*\b',phrase or '',re.I))
+-        guarantee=guarantee and (not query_like or scoped_catalogue)
++        # Interface-declared complete keyword matching certifies only the exact
++        # unqualified requested-kind query (like a complete response certificate):
++        # every listing naming that kind is in the enumerated chain.
++        keyword=quoted(phrase,description) and bool(re.search(r'\b(?:every|all)\b[^.]*\b(?:listings?|products?|items?)\b[^.]*\b(?:contains?|match\w*)\b[^.]*\b(?:is|are) returned\b',phrase or '',re.I))
++        keyword=keyword and not re.search(r'\b(?:bm25|top[- ]?\d*|ranked by relevance only|relevant|at most|first \d+|some|few)\b',limitations,re.I)
++        terms=[normalized(str(intent.get(key,''))) for key in ('kind','quote')]
++        def same_kind(value):
++            value=normalized(str(value))
++            return any(value and term and (value==term or value.rstrip('s')==term.rstrip('s')) for term in terms)
++        keyword=keyword and len(query_like)==1 and same_kind(query_like[0]) and not intent.get('qualifiers') and intent.get('generic') is not True
++        guarantee=guarantee and (not query_like or scoped_catalogue) or keyword
+         total=at(observation,scope.get('total'))
+         more=at(observation,scope.get('has_more'))
++        if more is ABSENT and scope.get('next') and scope.get('cursor_arg'):
++            # Token semantics must be declared by the interface itself: the next
++            # and cursor names, and what an absent token means.
++            named=all(isinstance(part,str) and re.search(r'(?<!\w)'+re.escape(part)+r'(?!\w)',description) for part in [*scope['next'],*scope['cursor_arg']])
++            ending=re.search(r'\b(?:null|none|empty|absent|omitted)\b[^.]*\blast page\b|\blast page\b[^.]*\b(?:null|none|empty|absent|omitted)\b',description,re.I)
++            token=at(observation,scope.get('next'))
++            if named and token not in (ABSENT,None,''):
++                more=True
++            elif named and ending:
++                more=False
+         item=str(action.get('item','*'))
+         previous=self.scopes.get(item,{})
+         scoped_args=deepcopy(action.get('args',{}))
+@@ -2757,11 +2923,14 @@ class CandidateTable:
+             if more is True and (next_cursor is ABSENT or next_cursor is None or canonical(next_cursor) in cursors):
+                 invalid=True
+         ids=set(previous.get('seen',[])) if same_chain else set()
++        if ids&set(seen) or len(seen)!=len(set(seen)):
++            invalid=True   # a repeated row is a duplicate page, never new coverage
+         ids.update(seen)
+         complete=not invalid and guarantee and type(total) is int and total>=0 and more is False and len(ids)==total
+         self.scopes[item]={'tool':action['tool'],'signature':signature,'seen':ids,'source':source,'complete':bool(complete),'request_revision':self.request_revision,'total':total if type(total) is int else None,'invalid':bool(invalid),'cursors':cursors,'next_cursor':canonical(next_cursor) if next_cursor is not ABSENT else None}
+         if more is True and scope.get('cursor_arg') and next_cursor is not ABSENT and next_cursor is not None:
+             next_action=deepcopy(action)
++            next_action['continuation']=True
+             try:
+                 put(next_action.setdefault('args',{}),scope['cursor_arg'],next_cursor)
+                 if self.valid_action(next_action) and not any(a['tool']==next_action['tool'] and canonical(a.get('args',{}))==canonical(next_action['args']) for a in self.actions):
+@@ -2911,6 +3080,11 @@ class CandidateTable:
+     def relation(self,actual,expected,op,actual_unit='',expected_unit=''):
+         if actual is ABSENT or actual is None:
+             return 'unknown'
++        # A fact stated as "<number> <literal>" carries its own unit; only the
++        # identical literal compares, never a conversion.
++        if isinstance(actual,str) and expected_unit and not actual_unit and op in {'eq','ne','lt','le','gt','ge'} and number(expected) is not None:
++            stated=re.fullmatch(r'\s*([0-9]+(?:\.[0-9]+)?)\s*('+re.escape(str(expected_unit))+r')\s*',actual,re.I)
++            if stated:actual,actual_unit=stated[1],expected_unit
+         if expected_unit and normalized(actual_unit)!=normalized(expected_unit):
+             actual=self.convert(actual,actual_unit,expected_unit)
+             if actual is ABSENT:
+@@ -2989,11 +3163,17 @@ class CandidateTable:
+                 continue
+             field=row.get('field')
+             actual,_=self.value(offer,field)
+-            if actual is ABSENT or row.get('actual',actual)!=actual:
++            targets=[(key,offer)]
++            if actual is ABSENT and not key[1]:
++                # A listing-level pair binds each exact variant whose own option
++                # states that very value; other variants stay unknown.
++                targets=[(other.key,other) for other in self.offers.values() if other.identifier==key[0] and other.sku and other.source==source and 'actual' in row and self.value(other,field)[0]==row['actual']]
++            elif actual is ABSENT or row.get('actual',actual)!=actual:
+                 continue
+-            for predicate in self.predicates.values():
+-                if str(predicate['item'])==item and predicate['field']==field and canonical(predicate.get('value'))==canonical(row.get('expected')):
+-                    self.value_relations[(item,*key,predicate['key'])]={'relation':row['relation'],'source':source,'quote':row['quote'],'revision':offer.revision,'request_revision':self.request_revision,'tier':'interpreted'}
++            for target_key,target in targets:
++                for predicate in self.predicates.values():
++                    if str(predicate['item'])==item and predicate['field']==field and canonical(predicate.get('value'))==canonical(row.get('expected')):
++                        self.value_relations[(item,*target_key,predicate['key'])]={'relation':row['relation'],'source':source,'quote':row['quote'],'revision':target.revision,'request_revision':self.request_revision,'tier':'interpreted'}
+         for row in interpretation.get('bindings',[]):
+             predicate=self.predicates.get(str(row.get('predicate','')))
+             item=str(row.get('item',''))
+@@ -3422,6 +3602,19 @@ class CandidateTable:
+             if comparison==-1 or comparison==0 and soft_score(lines)>soft_score(selected):
+                 selected=lines
+         if self.objective['mode']=='none':
++            # A missed soft preference keeps the choice open while an unopened
++            # row of that item names the missed value in its own title: the
++            # preferred offer is still unknown, not absent.
++            for predicate in self.predicates.values():
++                if predicate.get('retired') or predicate.get('hard',True) is not False or not isinstance(predicate.get('value'),str):continue
++                line=next((row for row in selected if str(row['item'])==str(predicate['item'])),None)
++                if line is None:continue
++                actual,unit=self.value(self.offers[(line['id'],line.get('sku',''))],predicate['field'])
++                # Only a demonstrated miss (a known different value) reopens the choice.
++                if self.relation(actual,predicate.get('value'),predicate['op'],unit,predicate.get('unit',''))!='fail' or predicate['op']!='eq':continue
++                literal=r'(?<!\w)'+re.escape(predicate['value'])+r'(?!\w)'
++                if any(not offer.opened and not offer.parent and re.search(literal,str(offer.title),re.I) and self.assess(str(predicate['item']),key,include_membership=False)['status']!='fail' for key,offer in self.offers.items()):
++                    return {'status':'unknown','lines':selected,'pending':unresolved,'reason':'a preferred soft offer remains unopened'}
+             return {'status':'ready','lines':selected,'pending':[],'reason':'verified feasible basket'}
+         if not all(self.complete_scope(item) for item in self.items):
+             return {'status':'unknown','lines':selected,'pending':unresolved,'reason':'complete relevant inventory is not established'}
+@@ -3537,6 +3730,8 @@ class CandidateTable:
+                 if local and local.get('role') in {'proposal_evaluation','proposal_stance','social_acknowledgement','selection_reference','proposal_appraisal'}:return True
+             if clause in ledger.get('scoped_stances',[]) or clause in ledger.get('withdrawn_clauses',[]) or clause in ledger.get('bound_arguments',[]):return True
+             for preference in ledger.get('no_preference',[]):
++                observed={str(value).casefold() for offer in self.offers.values() for value in offer.values.values() if isinstance(value,(str,int,float)) and not isinstance(value,bool)}
++                if self.source_item_scope(source,preference['item'],clause) and indifferent_clause(clause,observed):return True
+                 if self.source_item_scope(source,preference['item'],clause) and re.fullmatch(r"(?:I have |there is )?no preference(?: (?:for|about|on) (?:the )?"+re.escape(preference['field'].replace('_',' '))+r")?",clause,re.I):return True
+                 if self.source_item_scope(source,preference['item'],clause):
+                     remainder=re.sub(r'^no preference(?: on that)?\s*,?\s*','',clause,flags=re.I)
+@@ -3908,6 +4103,19 @@ class OptimizerEpisode:
+         self.consent_reconfirmations=set()
+         self.rebound_sources=set()
+ 
++    def continuation_waits(self,action):
++        """A further page waits while this page still holds plausible unopened
++        candidates and no objective needs coverage beyond one verified fit."""
++        if not action.get('continuation') or self.table.contract.get('objective',{}).get('mode') not in (None,'none') or self.table.fallbacks:
++            return False
++        budget=self.table.budget
++        for key,offer in self.table.offers.items():
++            if offer.opened or offer.parent or key in self.failed_details or offer.stock is False:continue
++            limit=number(budget['value']) if budget else None
++            if limit is not None and offer.price is not None and normalized(offer.currency)==normalized(budget.get('unit')) and offer.price>limit:continue
++            return True
++        return False
++
+     def reserve(self,optional_change=False):
+         """Reserve uncompleted native phases before optional work."""
+         if self.table is None:return 1,0
+@@ -3952,6 +4160,9 @@ class OptimizerEpisode:
+         unit=debt['budget']['unit']
+         original_interval=verified_money_relation(debt['quote'],unit)
+         answer_interval=verified_money_relation(statement,unit)
++        # An approximate single-operand source may be made precise by the same
++        # registered natural grammar ("at most N; N itself is fine").
++        if answer_interval is None and approximate and debt['single_operand'] and not corrected:answer_interval=registered_upper_answer(statement,unit)
+         faithful=original_interval is not None and answer_interval==original_interval
+         if original_interval and not corrected and not approximate and not faithful:return False
+         # An unparsed single-operand source may be made precise by a natural
+@@ -3971,7 +4182,7 @@ class OptimizerEpisode:
+             answer_interval=natural;faithful=True
+         if (not debt['single_operand'] or not approximate and not upper and (prohibited or not (registered_money_slot(debt['quote'],debt['budget']['value'],unit) or nominal_money_source(debt['quote'],debt['budget']['value'],unit)))) and not (corrected or faithful):return False
+         operands=list(re.finditer(r'(?<![\w.])(\d+(?:\.\d+)?)\s+'+re.escape(unit)+r'(?!\w)',monetary_source_form(statement,unit)))
+-        interval=natural or verified_money_relation(statement,unit)
++        interval=natural or answer_interval
+         if interval and (corrected or approximate or faithful) and not natural:
+             self.table.money_bounds.append({'scope':'basket','unit':unit,'quote':statement,'source':source,**interval})
+             self.table.budget=None
+@@ -4055,6 +4266,8 @@ class OptimizerEpisode:
+     def emit(self,event,**values):
+         if event in {'blocked','episode'} and getattr(self,'terminal_cause',None):
+             values['reason']=str(values.get('reason','stopped'))+'; '+self.terminal_cause
++        if event in {'blocked','episode'} and values.get('stage') not in STOP_STAGES:
++            values['stage']=stop_stage(values.get('reason') or values.get('reason_code') or '')
+         if self.events>=512:
+             return
+         row={'event':event,'family':BUILD_FAMILY,'implementation':IMPLEMENTATION_ID,**values}
+@@ -4075,6 +4288,8 @@ class OptimizerEpisode:
+             raise ValueError('indispensable inference evidence exceeds bounded payload')
+         shape=hashlib.sha256(canonical({'response':'json_object','purpose':purpose}).encode()).hexdigest()
+         route='clarify' if purpose=='interpret' and data.get('kind')=='preference' else purpose
++        if getattr(self,'key_exhausted',False):
++            raise ValueError('inference key definitively exhausted')
+         models=self.model.choices(route,shape,self.finishing())
+         failure='no compatible model'
+         if not models and self.model.pin==self.model.SPECIALIST and self.model.specialist_attempts>=2:
+@@ -4122,6 +4337,11 @@ class OptimizerEpisode:
+                     status=int(status)
+                 if error is not None or body_error is not None or type(status) is int and status>=400:
+                     outcome='explicit_rejection' if type(status) is int and 400<=status<600 else 'transport_unknown'
++                    if definitive_key_exhaustion(status,(error or {}).get('body') if isinstance(error,dict) else body_error):
++                        # No other model, retry or fallback can succeed on this key.
++                        self.key_exhausted=True;self.terminal_cause='inference_key_exhausted'
++                        failure='inference key definitively exhausted'
++                        break
+                     if status in {400,422}:
+                         self.model.shape_disabled.add((model,shape))
+                     if status in {402,403,404}:
+@@ -4140,6 +4360,7 @@ class OptimizerEpisode:
+                     failure='inference returned no response body'
+                     continue
+                 outcome='successful'
++                self.answered=True
+                 answer=self.model.validate(inference_json_envelope(result),model)
+                 if validator is not None:
+                     validator(answer)
+@@ -4240,6 +4461,8 @@ class OptimizerEpisode:
+         effect=self.table.effect(concrete)
+         if effect=='terminal' and (not terminal or action_spec.get('role') not in {'purchase','decline'}):
+             raise ValueError('terminal tool cannot be relabeled or bypass table gates')
++        if effect=='unknown':
++            raise ValueError('a tool with an undeclared compound effect is never dispatched')
+         if effect=='cart_mutation' and action_spec.get('role') not in {'cart_add','cart_remove'}:
+             raise ValueError('cart mutation cannot be relabeled as observation')
+         if action_spec.get('role')=='message' and effect!='message':
+@@ -5030,7 +5253,19 @@ class OptimizerEpisode:
+                         n=sum(counts.values());separation=sum(count*(n-count) for count in counts.values())
+                         hint=bool(re.search(r'(?<!\w)'+re.escape(name.replace('_',' '))+r'(?!\w)',self.query,re.I))
+                         return (not hint,-separation,-n,-len(counts),name)
+-                    ranked=sorted(fields-explicit-metadata,key=question_impact)
++                    # Spellings of one observed property (same words, same value on
++                    # every offer carrying both) are one question and inherit an
++                    # existing rule/answer; disagreeing spellings stay distinct.
++                    def spelling(name):
++                        return re.sub(r'[\s_\-]+',' ',str(name).casefold()).strip()
++                    def same_owner(left,right):
++                        a,b=spelling(left),spelling(right)
++                        if a!=b and difflib.SequenceMatcher(None,a,b).ratio()<0.8:return False
++                        shared=[o for o in offers if left in o.values and right in o.values]
++                        return (a==b or bool(shared)) and all(canonical(o.values[left])==canonical(o.values[right]) for o in shared)
++                    ranked=[]
++                    for field_name in sorted(fields-explicit-metadata,key=question_impact):
++                        if not any(same_owner(field_name,other) for other in explicit|set(ranked)):ranked.append(field_name)
+                     for field_name in ranked:
+                         values={canonical(o.values[field_name]) for o in offers if field_name in o.values}
+                         if len(values)>1:
+@@ -5249,6 +5484,9 @@ class OptimizerEpisode:
+         self.emit('inference_policy',thinking_requested=False,reference_model_ignored=bool(getenv('SANDBOX_MODEL')),pin=bool(self.model.pin))
+         contract=self.infer('compile',{'request':self.query,'tools':self.tools,'opening':self.policy.get('opening'),'protocol':'candidate_table.v2'},validator=self.validate_compilation)
+         self.table=CandidateTable(self.query,self.tools,contract,recover_money=True)
++        # A sourced step limit binds when tighter than the runtime limit.
++        if getattr(self.table,'source_step_limit',None):
++            self.maximum=max(0,min(self.maximum,self.table.source_step_limit))
+         # An opening is evidence, never automatic shopper authority.
+         if self.policy.get('opening') is not None:
+             self.table.sources['opening']=deepcopy(self.policy['opening'])
+@@ -5294,7 +5532,7 @@ class OptimizerEpisode:
+                 self.emit('blocked',reason='material opening authority remains unresolved')
+                 break
+             searched={a['tool']+canonical(a['args']) for a in self.table.action_log if a['role']=='search' and a['store_revision']==self.table.store_revision and a.get('request_revision')==self.table.request_revision}
+-            search=next((a for a in self.table.actions if a['role']=='search' and a['tool']+canonical(a.get('args',{})) not in searched),None)
++            search=next((a for a in self.table.actions if a['role']=='search' and a['tool']+canonical(a.get('args',{})) not in searched and not self.continuation_waits(a)),None)
+             if search and self.maximum-self.step>3:
+                 concrete=self.table.instantiate(search)
+                 if concrete:
+@@ -5473,7 +5711,8 @@ def run_episode(problem_data, family=BUILD_FAMILY, *, telemetry=None):
+         return episode.run()
+     except (ValueError,KeyError,TypeError,IndexError,AttributeError) as error:
+         configuration=episode is None
+-        row={'event':'episode','family':BUILD_FAMILY,'implementation':IMPLEMENTATION_ID,'outcome':'inference_configuration_unresolved' if configuration else 'unresolved','error_class':type(error).__name__,'reason_code':'unsupported_provider_or_miner_pin' if configuration else 'contract_or_evidence_unresolved'}
++        row={'event':'episode','family':BUILD_FAMILY,'implementation':IMPLEMENTATION_ID,'outcome':'inference_configuration_unresolved' if configuration else 'unresolved','error_class':type(error).__name__,'reason_code':'unsupported_provider_or_miner_pin' if configuration else 'inference_key_exhausted' if getattr(episode,'key_exhausted',False) else 'contract_or_evidence_unresolved',
++             'stage':'extraction' if configuration else stop_stage('',error,episode)}
+         if telemetry is not None:
+             telemetry.append(row)
+         else:

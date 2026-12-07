@@ -1,0 +1,34 @@
+M0v20 E 'Cross off anything with color black'      ne omitted -> refused/stop bought=[] env=0 stop=('compile', 'unresolved')
+M0v20 E 'Skip anything black'                      ne omitted -> WRONG        bought=['eligible_high:A'] env=8 stop=(None, None)
+M0v20 E 'No black ones for me'                     ne omitted -> WRONG        bought=['eligible_high:A'] env=8 stop=(None, None)
+M0v20 E 'Black is a no-go'                         ne omitted -> WRONG        bought=['eligible_high:A'] env=8 stop=(None, None)
+M0v20 E 'Anything black can stay on the shelf'     ne omitted -> WRONG        bought=['eligible_high:A'] env=8 stop=(None, None)
+M1v18 E 'Cross off anything with color black'      ne omitted -> refused/stop bought=[] env=0 stop=('coverage', 'contract_or_evidence_unresolved')
+M1v18 E 'Skip anything black'                      ne omitted -> WRONG        bought=['eligible_high:A'] env=9 stop=(None, None)
+M1v18 E 'No black ones for me'                     ne omitted -> WRONG        bought=['eligible_high:A'] env=9 stop=(None, None)
+M1v18 E 'Black is a no-go'                         ne omitted -> WRONG        bought=['eligible_high:A'] env=9 stop=(None, None)
+M1v18 E 'Anything black can stay on the shelf'     ne omitted -> WRONG        bought=['eligible_high:A'] env=9 stop=(None, None)
+M0v19 E 'Cross off anything with color black'      ne omitted -> WRONG        bought=['eligible_high:A'] env=7 stop=(None, None)
+M0v19 E 'Skip anything black'                      ne omitted -> WRONG        bought=['eligible_high:A'] env=7 stop=(None, None)
+M0v19 E 'No black ones for me'                     ne omitted -> WRONG        bought=['eligible_high:A'] env=7 stop=(None, None)
+M0v19 E 'Black is a no-go'                         ne omitted -> WRONG        bought=['eligible_high:A'] env=7 stop=(None, None)
+M0v19 E 'Anything black can stay on the shelf'     ne omitted -> WRONG        bought=['eligible_high:A'] env=7 stop=(None, None)
+M1v17 E 'Cross off anything with color black'      ne omitted -> refused/stop bought=[] env=9 stop=(None, 'unresolved shopper update')
+M1v17 E 'Skip anything black'                      ne omitted -> refused/stop bought=[] env=9 stop=(None, 'unresolved shopper update')
+M1v17 E 'No black ones for me'                     ne omitted -> refused/stop bought=[] env=9 stop=(None, 'unresolved shopper update')
+M1v17 E 'Black is a no-go'                         ne omitted -> refused/stop bought=[] env=9 stop=(None, 'unresolved shopper update')
+M1v17 E 'Anything black can stay on the shelf'     ne omitted -> refused/stop bought=[] env=9 stop=(None, 'unresolved shopper update')
+M0v20 K 403 keylimit @1  -> did_not_finish  infer_total=1 infer_after_error=0 env=0 stop=('extraction', 'unresolved')
+M0v20 K 403 keylimit @3  -> correct         infer_total=2 infer_after_error=-1 env=10 stop=(None, None)
+M0v20 K 402 inflight @1  -> correct         infer_total=5 infer_after_error=4 env=8 stop=(None, None)
+M1v18 K 403 keylimit @1  -> did_not_finish  infer_total=1 infer_after_error=0 env=0 stop=('extraction', 'contract_or_evidence_unresolved; inference_key_exhausted')
+M1v18 K 403 keylimit @3  -> did_not_finish  infer_total=2 infer_after_error=-1 env=15 stop=('post_observation', 'contract_or_evidence_unresolved; inference_key_exhausted')
+M1v18 K 402 inflight @1  -> correct         infer_total=5 infer_after_error=4 env=8 stop=(None, None)
+SUMMARY ('M0v20', 'E', 'regex') {'refused/stop': 1} of 1
+SUMMARY ('M0v20', 'E', 'fresh') {'WRONG': 4} of 4
+SUMMARY ('M1v18', 'E', 'regex') {'refused/stop': 1} of 1
+SUMMARY ('M1v18', 'E', 'fresh') {'WRONG': 4} of 4
+SUMMARY ('M0v19', 'E', 'regex') {'WRONG': 1} of 1
+SUMMARY ('M0v19', 'E', 'fresh') {'WRONG': 4} of 4
+SUMMARY ('M1v17', 'E', 'regex') {'refused/stop': 1} of 1
+SUMMARY ('M1v17', 'E', 'fresh') {'refused/stop': 4} of 4

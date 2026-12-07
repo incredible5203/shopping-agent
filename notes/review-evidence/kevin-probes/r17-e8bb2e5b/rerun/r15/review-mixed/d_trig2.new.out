@@ -1,0 +1,12 @@
+C9 trigger dropped                                           v18 -> UNFINISHED steps=6 planner=10 episode=[('no_progress_stop', 6)]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'search()', 'search()']
+      last guard: ['Plan refresh retained the last valid plan: PlanValidationError: fallbacks: semantic revision lacks exact authority; expected new scoped replacement record', 'Plan refresh retained the last valid plan: PlanValidationError: fallbacks: semantic revision lacks exact authority; expected new scoped replacement record', 'Action withheld locally without a step: this unchanged read already has current evidence; select useful new work or wait for a relevant revision']
+
+C9 never sends trigger                                       v18 -> BUY h1-r@459 steps=7 planner=4 episode=[('finished', 7)]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones red (h1,)', 'add_to_cart(h1-r)', 'place_test_order(h1-r)']
+      msg> Is BL22B headphones red (h1, SKU h1-r) itself your requested headphones? Yes/no.
+
+practice wording, never sends trigger                        v18 -> BUY h1-r@459 steps=7 planner=4 episode=[('finished', 7)]
+      calls: ['search(BL22B headphones)', 'view(h1)', 'view(h2)', 'view(h3)', 'message(Is BL22B headphones red (h1,)', 'add_to_cart(h1-r)', 'place_test_order(h1-r)']
+      msg> Is BL22B headphones red (h1, SKU h1-r) itself your requested headphones? Yes/no.
+

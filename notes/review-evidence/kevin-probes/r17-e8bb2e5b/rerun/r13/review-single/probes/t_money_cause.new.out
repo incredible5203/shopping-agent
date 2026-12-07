@@ -1,0 +1,22 @@
+S0 'I can spend about 100 credits' 'At most 100 credits.' -> BUY []
+    MSG(178 chars): Budget meaning only. For 'I can spend about 100 credits', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy.
+    MSG(43 chars): May I buy 1 Red widget (a) for 100 credits?
+S0 'I can spend about 100 credits' None -> BUY []
+    MSG(178 chars): Budget meaning only. For 'I can spend about 100 credits', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy.
+    MSG(43 chars): May I buy 1 Red widget (a) for 100 credits?
+S0 'Want a gaming monitor around 100 credits, in stock' 'At most 100 credits.' -> no ['monetary_clarification_unresolved']
+    MSG(319 chars): Budget meaning only. For 'Want a gaming monitor around 100 credits, in stock', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy. To correct the whole source, say Replace "Want a gaming monitor around 100 credits, in stock" with the full comparison.
+S0 'Want a gaming monitor around 100 credits, in stock' None -> BUY []
+    MSG(319 chars): Budget meaning only. For 'Want a gaming monitor around 100 credits, in stock', state the complete allowed total and literal unit, not Yes. Other bounds and duties stay. This is not permission to buy. To correct the whole source, say Replace "Want a gaming monitor around 100 credits, in stock" with the full comparison.
+    MSG(43 chars): May I buy 1 Red widget (a) for 100 credits?
+S1 'I can spend about 100 credits' 'At most 100 credits.' -> BUY []
+    MSG(179 chars): Budget meaning only. Give the complete spending comparison for 'I can spend about 100 credits' and its literal unit. Other bounds and duties remain. This is not permission to buy.
+    MSG(43 chars): May I buy 1 Red widget (a) for 100 credits?
+S1 'I can spend about 100 credits' None -> BUY []
+    MSG(179 chars): Budget meaning only. Give the complete spending comparison for 'I can spend about 100 credits' and its literal unit. Other bounds and duties remain. This is not permission to buy.
+    MSG(43 chars): May I buy 1 Red widget (a) for 100 credits?
+S1 'Want a gaming monitor around 100 credits, in stock' 'At most 100 credits.' -> no ['monetary_clarification_unresolved']
+    MSG(316 chars): Budget meaning only. Give the complete spending comparison for 'Want a gaming monitor around 100 credits, in stock' and its literal unit. Other bounds and duties remain. This is not permission to buy. To correct the source, write Replace "Want a gaming monitor around 100 credits, in stock" with the full comparison.
+S1 'Want a gaming monitor around 100 credits, in stock' None -> BUY []
+    MSG(316 chars): Budget meaning only. Give the complete spending comparison for 'Want a gaming monitor around 100 credits, in stock' and its literal unit. Other bounds and duties remain. This is not permission to buy. To correct the source, write Replace "Want a gaming monitor around 100 credits, in stock" with the full comparison.
+    MSG(43 chars): May I buy 1 Red widget (a) for 100 credits?

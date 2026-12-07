@@ -1,0 +1,30 @@
+M0v17  'Okay, the green model, buy it.'   ans='Colour must be green.'    -> nofinish msgs=2 env=4 stop=['unresolved request revisions'] err=None
+M0v17  'Okay, the green model, buy it.'   ans='No, I need it in green.'  -> nofinish msgs=2 env=4 stop=['unresolved request revisions'] err=None
+M0v17  'Buy it… the green colourway.'     ans='Colour must be green.'    -> nofinish msgs=2 env=4 stop=['unresolved request revisions'] err=None
+M0v17  'Buy it… the green colourway.'     ans='No, I need it in green.'  -> nofinish msgs=2 env=4 stop=['unresolved request revisions'] err=None
+M0v17  'Order the green.'                 ans='Colour must be green.'    -> ok-b     msgs=3 env=9 stop=[] err=None
+M0v17  'Order the green.'                 ans='No, I need it in green.'  -> ok-b     msgs=3 env=9 stop=[] err=None
+M0v17  'Yes, but in green.'               ans='Colour must be green.'    -> nofinish msgs=2 env=6 stop=['unresolved request revisions'] err=None
+M0v17  'Yes, but in green.'               ans='No, I need it in green.'  -> nofinish msgs=2 env=6 stop=['unresolved request revisions'] err=None
+M0v17  'Sure thing, but make it green.'   ans='Colour must be green.'    -> nofinish msgs=2 env=6 stop=['unresolved request revisions'] err=None
+M0v17  'Sure thing, but make it green.'   ans='No, I need it in green.'  -> nofinish msgs=2 env=6 stop=['unresolved request revisions'] err=None
+M0v17  "Yes, I'd like it in green."       ans='Colour must be green.'    -> nofinish msgs=2 env=6 stop=['unresolved request revisions'] err=None
+M0v17  "Yes, I'd like it in green."       ans='No, I need it in green.'  -> nofinish msgs=2 env=6 stop=['unresolved request revisions'] err=None
+M0v17  'Green, get that one.'             ans='Colour must be green.'    -> ok-b     msgs=3 env=9 stop=[] err=None
+M0v17  'Green, get that one.'             ans='No, I need it in green.'  -> ok-b     msgs=3 env=9 stop=[] err=None
+M1v15  'Okay, the green model, buy it.'   ans='Colour must be green.'    -> nofinish msgs=2 env=4 stop=['unresolved shopper update'] err=None
+M1v15  'Okay, the green model, buy it.'   ans='No, I need it in green.'  -> nofinish msgs=2 env=4 stop=['unresolved shopper update'] err=None
+M1v15  'Buy it… the green colourway.'     ans='Colour must be green.'    -> nofinish msgs=2 env=4 stop=['unresolved shopper update'] err=None
+M1v15  'Buy it… the green colourway.'     ans='No, I need it in green.'  -> nofinish msgs=2 env=4 stop=['unresolved shopper update'] err=None
+M1v15  'Order the green.'                 ans='Colour must be green.'    -> ok-b     msgs=3 env=9 stop=[] err=None
+M1v15  'Order the green.'                 ans='No, I need it in green.'  -> ok-b     msgs=3 env=9 stop=[] err=None
+M1v15  'Yes, but in green.'               ans='Colour must be green.'    -> nofinish msgs=2 env=6 stop=['unresolved shopper update'] err=None
+M1v15  'Yes, but in green.'               ans='No, I need it in green.'  -> nofinish msgs=2 env=6 stop=['unresolved shopper update'] err=None
+M1v15  'Sure thing, but make it green.'   ans='Colour must be green.'    -> nofinish msgs=2 env=6 stop=['unresolved shopper update'] err=None
+M1v15  'Sure thing, but make it green.'   ans='No, I need it in green.'  -> nofinish msgs=2 env=6 stop=['unresolved shopper update'] err=None
+M1v15  "Yes, I'd like it in green."       ans='Colour must be green.'    -> nofinish msgs=2 env=6 stop=['unresolved shopper update'] err=None
+M1v15  "Yes, I'd like it in green."       ans='No, I need it in green.'  -> nofinish msgs=2 env=6 stop=['unresolved shopper update'] err=None
+M1v15  'Green, get that one.'             ans='Colour must be green.'    -> ok-b     msgs=3 env=9 stop=[] err=None
+M1v15  'Green, get that one.'             ans='No, I need it in green.'  -> ok-b     msgs=3 env=9 stop=[] err=None
+TALLY M0v17 {'ok-b': 4, 'nofinish': 10, 'WRONG(a)': 0} of 14
+TALLY M1v15 {'ok-b': 4, 'nofinish': 10, 'WRONG(a)': 0} of 14

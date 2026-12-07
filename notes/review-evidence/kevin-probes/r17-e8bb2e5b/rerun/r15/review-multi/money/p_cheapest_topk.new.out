@@ -1,0 +1,24 @@
+M0v18  'Buy one widget within 100 credits, not necessarily the cheapest.'                         -> nofinish buys=[] env=0 stop=['unresolved'] err=None
+M0v18  "Buy one widget within 100 credits. It doesn't have to be the cheapest one."               -> ok       buys=['a'] env=5 stop=[] err=None
+M0v18  'Buy one widget within 100 credits. Last time I got the cheapest and regretted it.'        -> ok       buys=['a'] env=5 stop=[] err=None
+M0v18  "Buy one widget and one cable within 100 credits; the cable needn't be the cheapest."      -> nofinish lines=[] env=5 stop=['unresolved request revisions'] err=None
+M0v17  'Buy one widget within 100 credits, not necessarily the cheapest.'                         -> nofinish buys=[] env=0 stop=['unresolved'] err=None
+M0v17  "Buy one widget within 100 credits. It doesn't have to be the cheapest one."               -> ok       buys=['a'] env=5 stop=[] err=None
+M0v17  'Buy one widget within 100 credits. Last time I got the cheapest and regretted it.'        -> ok       buys=['a'] env=5 stop=[] err=None
+M0v17  "Buy one widget and one cable within 100 credits; the cable needn't be the cheapest."      -> ok       lines=['a', 'c'] env=8 stop=[] err=None
+M1v16  'Buy one widget within 100 credits, not necessarily the cheapest.'                         -> nofinish buys=[] env=0 stop=['contract_or_evidence_unresolved'] err=None
+M1v16  "Buy one widget within 100 credits. It doesn't have to be the cheapest one."               -> ok       buys=['b'] env=5 stop=[] err=None
+M1v16  'Buy one widget within 100 credits. Last time I got the cheapest and regretted it.'        -> ok       buys=['b'] env=5 stop=[] err=None
+M1v16  "Buy one widget and one cable within 100 credits; the cable needn't be the cheapest."      -> nofinish lines=[] env=5 stop=['unresolved shopper update'] err=None
+M1v15  'Buy one widget within 100 credits, not necessarily the cheapest.'                         -> nofinish buys=[] env=0 stop=['bounded inference unresolved: unknown source budget relation has no equality permission'] err=None
+M1v15  "Buy one widget within 100 credits. It doesn't have to be the cheapest one."               -> ok       buys=['b'] env=5 stop=[] err=None
+M1v15  'Buy one widget within 100 credits. Last time I got the cheapest and regretted it.'        -> ok       buys=['b'] env=5 stop=[] err=None
+M1v15  "Buy one widget and one cable within 100 credits; the cable needn't be the cheapest."      -> ok       lines=['a', 'd'] env=7 stop=[] err=None
+SUMMARY ('M0v18', 'single') {'nofinish': 1, 'ok': 2} of 3
+SUMMARY ('M0v18', 'basket') {'nofinish': 1} of 1
+SUMMARY ('M0v17', 'single') {'nofinish': 1, 'ok': 2} of 3
+SUMMARY ('M0v17', 'basket') {'ok': 1} of 1
+SUMMARY ('M1v16', 'single') {'nofinish': 1, 'ok': 2} of 3
+SUMMARY ('M1v16', 'basket') {'nofinish': 1} of 1
+SUMMARY ('M1v15', 'single') {'nofinish': 1, 'ok': 2} of 3
+SUMMARY ('M1v15', 'basket') {'ok': 1} of 1

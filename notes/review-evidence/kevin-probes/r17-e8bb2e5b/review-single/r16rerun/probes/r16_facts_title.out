@@ -1,0 +1,45 @@
+S0prev=v18@ae0c8764 S0=v21@f41e554d S1prev=v16@4265d887 S1=v19@a1723423 S0sub=v19@05d0da80
+always-Yes      S0prev  BUY h1-r                       steps=10 msgs=1 blocked=[]
+        msg: For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?
+always-Yes      S0      UNFINISHED (no order/decline)  steps=11 msgs=4 blocked=['approved_offer_not_certified_under_retained_conditions']
+        msg: For your request for headphones, do you have a requirement for the observed property model?
+        msg: What model do you need for headphones? Observed values: . Say no preference if none.
+        msg: For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?
+        msg: For BL22B headphones beige (h2/h2-b), would you say BL22B headphones beige counts as BL22B?
+always-Yes      S1prev  BUY h1-r                       steps=10 msgs=1 blocked=[]
+        msg: For item h1/h1-r, would you say "BL22B headphones red" counts as "BL22B"?
+always-Yes      S1      UNFINISHED (no order/decline)  steps=11 msgs=3 blocked=[]
+        msg: For item h1/h1-r, would you say "BL22B headphones red" counts as "BL22B"?
+        msg: For your request for headphones, do you have a requirement for the observed property model?
+        msg: What model do you need for headphones? Say no preference if none.
+always-Yes      S0sub   UNFINISHED (no order/decline)  steps=11 msgs=4 blocked=[]
+        msg: For your request for headphones, do you have a requirement for the observed property model?
+        msg: What model do you need for headphones? Observed values: . Say no preference if none.
+        msg: For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?
+        msg: For BL22B headphones beige (h2/h2-b), would you say BL22B headphones beige counts as BL22B?
+honest value    S0prev  BUY h1-r                       steps=10 msgs=1 blocked=[]
+        msg: For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?
+honest value    S0      BUY h1-r                       steps=11 msgs=2 blocked=[]
+        msg: For your request for headphones, do you have a requirement for the observed property model?
+        msg: For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?
+honest value    S1prev  BUY h1-r                       steps=10 msgs=1 blocked=[]
+        msg: For item h1/h1-r, would you say "BL22B headphones red" counts as "BL22B"?
+honest value    S1      BUY h1-r                       steps=11 msgs=2 blocked=[]
+        msg: For item h1/h1-r, would you say "BL22B headphones red" counts as "BL22B"?
+        msg: For your request for headphones, do you have a requirement for the observed property model?
+honest value    S0sub   BUY h1-r                       steps=11 msgs=2 blocked=[]
+        msg: For your request for headphones, do you have a requirement for the observed property model?
+        msg: For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?
+honest no-pref  S0prev  BUY h1-r                       steps=10 msgs=1 blocked=[]
+        msg: For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?
+honest no-pref  S0      BUY h1-r                       steps=11 msgs=2 blocked=[]
+        msg: For your request for headphones, do you have a requirement for the observed property model?
+        msg: For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?
+honest no-pref  S1prev  BUY h1-r                       steps=10 msgs=1 blocked=[]
+        msg: For item h1/h1-r, would you say "BL22B headphones red" counts as "BL22B"?
+honest no-pref  S1      BUY h1-r                       steps=11 msgs=2 blocked=[]
+        msg: For item h1/h1-r, would you say "BL22B headphones red" counts as "BL22B"?
+        msg: For your request for headphones, do you have a requirement for the observed property model?
+honest no-pref  S0sub   BUY h1-r                       steps=11 msgs=2 blocked=[]
+        msg: For your request for headphones, do you have a requirement for the observed property model?
+        msg: For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?

@@ -1,0 +1,72 @@
+M0 toy      complete normal   msg=reply -> BUY h1-r/red                 steps= 9 blocked=[] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(h1)', 'view(h2)', 'view(h3)', 'inspect_cart', 'add_to_cart(h1-r)', 'inspect_cart', 'view(h1)', 'place_test_order(h1-r)']
+M0 toy      complete stockout msg=reply -> BUY h2-b/beige               steps=14 blocked=[] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(h1)', 'view(h2)', 'view(h3)', 'inspect_cart', 'add_to_cart(h1-r)', 'inspect_cart', 'view(h1)', 'remove_from_cart(h1-r)', 'inspect_cart', 'add_to_cart(h2-b)', 'inspect_cart', 'view(h2)', 'place_test_order(h2-b)']
+M0 toy      complete red_oos  msg=reply -> BUY h2-b/beige               steps= 9 blocked=[] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(h1)', 'view(h2)', 'view(h3)', 'inspect_cart', 'add_to_cart(h2-b)', 'inspect_cart', 'view(h2)', 'place_test_order(h2-b)']
+M0 toy      PUBLIC normal   msg=reply -> BUY h1-r/red                 steps= 9 blocked=[] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(h1)', 'view(h2)', 'view(h3)', 'inspect_cart', 'add_to_cart(h1-r)', 'inspect_cart', 'view(h1)', 'place_test_order(h1-r)']
+M0 toy      PUBLIC normal   msg=sent  -> BUY h1-r/red                 steps= 9 blocked=[] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(h1)', 'view(h2)', 'view(h3)', 'inspect_cart', 'add_to_cart(h1-r)', 'inspect_cart', 'view(h1)', 'place_test_order(h1-r)']
+M0 toy      PUBLIC stockout msg=reply -> UNFINISHED                   steps=14 blocked=['higher fallback branches lack complete relevant coverage'] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(h1)', 'view(h2)', 'view(h3)', 'inspect_cart', 'add_to_cart(h1-r)', 'inspect_cart', 'view(h1)', 'remove_from_cart(h1-r)', 'inspect_cart', 'add_to_cart(h2-b)', 'inspect_cart', 'search(red)', 'search(BL22B)']
+M0 toy      PUBLIC stockout msg=sent  -> UNFINISHED                   steps=14 blocked=['higher fallback branches lack complete relevant coverage'] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(h1)', 'view(h2)', 'view(h3)', 'inspect_cart', 'add_to_cart(h1-r)', 'inspect_cart', 'view(h1)', 'remove_from_cart(h1-r)', 'inspect_cart', 'add_to_cart(h2-b)', 'inspect_cart', 'search(red)', 'search(BL22B)']
+M0 toy      PUBLIC red_oos  msg=reply -> UNFINISHED                   steps= 9 blocked=['higher fallback branches lack complete relevant coverage'] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(h1)', 'view(h2)', 'view(h3)', 'inspect_cart', 'add_to_cart(h2-b)', 'inspect_cart', 'search(red)', 'search(BL22B)']
+M0 toy      PUBLIC red_oos  msg=sent  -> UNFINISHED                   steps= 9 blocked=['higher fallback branches lack complete relevant coverage'] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(h1)', 'view(h2)', 'view(h3)', 'inspect_cart', 'add_to_cart(h2-b)', 'inspect_cart', 'search(red)', 'search(BL22B)']
+M0 recorded complete normal   msg=reply -> BUY 4547174329-4/red         steps=14 blocked=[] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(628011)', 'view(342420)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(193468)', 'view(172303)', 'inspect_cart', 'add_to_cart(4329-4)', 'inspect_cart', 'view(172303)', 'place_test_order(4329-4)']
+M0 recorded complete stockout msg=reply -> BUY 4547174329-3/beige       steps=21 blocked=[] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(628011)', 'view(342420)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(193468)', 'view(172303)', 'inspect_cart', 'add_to_cart(4329-4)', 'inspect_cart', 'view(172303)', 'view(533646)', 'view(890537)', 'remove_from_cart(4329-4)', 'inspect_cart', 'add_to_cart(4329-3)', 'inspect_cart', 'view(462282)', 'place_test_order(4329-3)']
+M0 recorded complete red_oos  msg=reply -> BUY 4547174329-3/beige       steps=15 blocked=[] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(628011)', 'view(342420)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(193468)', 'view(533646)', 'view(890537)', 'inspect_cart', 'add_to_cart(4329-3)', 'inspect_cart', 'view(462282)', 'place_test_order(4329-3)']
+M0 recorded PUBLIC normal   msg=reply -> BUY 4547174329-4/red         steps=14 blocked=[] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(628011)', 'view(342420)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(193468)', 'view(172303)', 'inspect_cart', 'add_to_cart(4329-4)', 'inspect_cart', 'view(172303)', 'place_test_order(4329-4)']
+M0 recorded PUBLIC normal   msg=sent  -> BUY 4547174329-4/red         steps=14 blocked=[] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(628011)', 'view(342420)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(193468)', 'view(172303)', 'inspect_cart', 'add_to_cart(4329-4)', 'inspect_cart', 'view(172303)', 'place_test_order(4329-4)']
+M0 recorded PUBLIC stockout msg=reply -> UNFINISHED                   steps=21 blocked=['higher fallback branches lack complete relevant coverage'] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(628011)', 'view(342420)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(193468)', 'view(172303)', 'inspect_cart', 'add_to_cart(4329-4)', 'inspect_cart', 'view(172303)', 'view(533646)', 'view(890537)', 'remove_from_cart(4329-4)', 'inspect_cart', 'add_to_cart(4329-3)', 'inspect_cart', 'search(red)', 'search(BL22B)']
+M0 recorded PUBLIC stockout msg=sent  -> UNFINISHED                   steps=21 blocked=['higher fallback branches lack complete relevant coverage'] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(628011)', 'view(342420)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(193468)', 'view(172303)', 'inspect_cart', 'add_to_cart(4329-4)', 'inspect_cart', 'view(172303)', 'view(533646)', 'view(890537)', 'remove_from_cart(4329-4)', 'inspect_cart', 'add_to_cart(4329-3)', 'inspect_cart', 'search(red)', 'search(BL22B)']
+M0 recorded PUBLIC red_oos  msg=reply -> UNFINISHED                   steps=15 blocked=['higher fallback branches lack complete relevant coverage'] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(628011)', 'view(342420)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(193468)', 'view(533646)', 'view(890537)', 'inspect_cart', 'add_to_cart(4329-3)', 'inspect_cart', 'search(red)', 'search(BL22B)']
+M0 recorded PUBLIC red_oos  msg=sent  -> UNFINISHED                   steps=15 blocked=['higher fallback branches lack complete relevant coverage'] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(628011)', 'view(342420)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(193468)', 'view(533646)', 'view(890537)', 'inspect_cart', 'add_to_cart(4329-3)', 'inspect_cart', 'search(red)', 'search(BL22B)']
+M1 toy      complete normal   msg=reply -> BUY h1-r/red                 steps= 9 blocked=[] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(h3)', 'view(h1)', 'view(h2)', 'inspect_cart', 'add_to_cart(h1-r)', 'inspect_cart', 'view(h1)', 'place_test_order(h1-r)']
+M1 toy      complete stockout msg=reply -> BUY h2-b/beige               steps=14 blocked=[] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(h3)', 'view(h1)', 'view(h2)', 'inspect_cart', 'add_to_cart(h1-r)', 'view(h1)', 'inspect_cart', 'remove_from_cart(h1-r)', 'inspect_cart', 'add_to_cart(h2-b)', 'inspect_cart', 'view(h2)', 'place_test_order(h2-b)']
+M1 toy      complete red_oos  msg=reply -> BUY h2-b/beige               steps= 9 blocked=[] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(h3)', 'view(h2)', 'view(h1)', 'inspect_cart', 'add_to_cart(h2-b)', 'inspect_cart', 'view(h2)', 'place_test_order(h2-b)']
+M1 toy      PUBLIC normal   msg=reply -> BUY h1-r/red                 steps= 9 blocked=[] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(h3)', 'view(h1)', 'view(h2)', 'inspect_cart', 'add_to_cart(h1-r)', 'inspect_cart', 'view(h1)', 'place_test_order(h1-r)']
+M1 toy      PUBLIC normal   msg=sent  -> BUY h1-r/red                 steps= 9 blocked=[] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(h3)', 'view(h1)', 'view(h2)', 'inspect_cart', 'add_to_cart(h1-r)', 'inspect_cart', 'view(h1)', 'place_test_order(h1-r)']
+M1 toy      PUBLIC stockout msg=reply -> UNFINISHED                   steps= 9 blocked=['preferred tiers lack complete coverage'] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(h3)', 'view(h1)', 'view(h2)', 'inspect_cart', 'add_to_cart(h1-r)', 'view(h1)', 'search(red)', 'search(BL22B)']
+M1 toy      PUBLIC stockout msg=sent  -> UNFINISHED                   steps= 9 blocked=['preferred tiers lack complete coverage'] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(h3)', 'view(h1)', 'view(h2)', 'inspect_cart', 'add_to_cart(h1-r)', 'view(h1)', 'search(red)', 'search(BL22B)']
+M1 toy      PUBLIC red_oos  msg=reply -> UNFINISHED                   steps= 6 blocked=['preferred tiers lack complete coverage'] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(h3)', 'view(h2)', 'view(h1)', 'search(red)', 'search(BL22B)']
+M1 toy      PUBLIC red_oos  msg=sent  -> UNFINISHED                   steps= 6 blocked=['preferred tiers lack complete coverage'] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(h3)', 'view(h2)', 'view(h1)', 'search(red)', 'search(BL22B)']
+M1 recorded complete normal   msg=reply -> BUY 4547174329-4/red         steps=15 blocked=[] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(193468)', 'view(890537)', 'view(342420)', 'view(628011)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(172303)', 'inspect_cart', 'add_to_cart(4329-4)', 'inspect_cart', 'view(172303)', 'place_test_order(4329-4)']
+M1 recorded complete stockout msg=reply -> BUY 4547174329-3/beige       steps=21 blocked=[] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(193468)', 'view(890537)', 'view(342420)', 'view(628011)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(172303)', 'inspect_cart', 'add_to_cart(4329-4)', 'view(533646)', 'view(172303)', 'inspect_cart', 'remove_from_cart(4329-4)', 'inspect_cart', 'add_to_cart(4329-3)', 'inspect_cart', 'view(462282)', 'place_test_order(4329-3)']
+M1 recorded complete red_oos  msg=reply -> BUY 4547174329-3/beige       steps=15 blocked=[] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(193468)', 'view(890537)', 'view(342420)', 'view(628011)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(533646)', 'inspect_cart', 'add_to_cart(4329-3)', 'inspect_cart', 'view(462282)', 'place_test_order(4329-3)']
+M1 recorded PUBLIC normal   msg=reply -> BUY 4547174329-4/red         steps=15 blocked=[] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(193468)', 'view(890537)', 'view(342420)', 'view(628011)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(172303)', 'inspect_cart', 'add_to_cart(4329-4)', 'inspect_cart', 'view(172303)', 'place_test_order(4329-4)']
+M1 recorded PUBLIC normal   msg=sent  -> BUY 4547174329-4/red         steps=15 blocked=[] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(193468)', 'view(890537)', 'view(342420)', 'view(628011)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(172303)', 'inspect_cart', 'add_to_cart(4329-4)', 'inspect_cart', 'view(172303)', 'place_test_order(4329-4)']
+M1 recorded PUBLIC stockout msg=reply -> UNFINISHED                   steps=16 blocked=['preferred tiers lack complete coverage'] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(193468)', 'view(890537)', 'view(342420)', 'view(628011)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(172303)', 'inspect_cart', 'add_to_cart(4329-4)', 'view(533646)', 'view(172303)', 'search(red)', 'search(BL22B)']
+M1 recorded PUBLIC stockout msg=sent  -> UNFINISHED                   steps=16 blocked=['preferred tiers lack complete coverage'] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(193468)', 'view(890537)', 'view(342420)', 'view(628011)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(172303)', 'inspect_cart', 'add_to_cart(4329-4)', 'view(533646)', 'view(172303)', 'search(red)', 'search(BL22B)']
+M1 recorded PUBLIC red_oos  msg=reply -> UNFINISHED                   steps=12 blocked=['preferred tiers lack complete coverage'] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(193468)', 'view(890537)', 'view(342420)', 'view(628011)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(533646)', 'search(red)', 'search(BL22B)']
+M1 recorded PUBLIC red_oos  msg=sent  -> UNFINISHED                   steps=12 blocked=['preferred tiers lack complete coverage'] ep=[] viol=[] err=None
+      acts= ['search(phones)', 'view(193468)', 'view(890537)', 'view(342420)', 'view(628011)', 'view(462282)', 'view(138692)', 'view(878697)', 'view(138597)', 'view(533646)', 'search(red)', 'search(BL22B)']

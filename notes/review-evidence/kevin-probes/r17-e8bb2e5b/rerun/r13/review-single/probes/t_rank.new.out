@@ -1,0 +1,19 @@
+===== S0
+  recorded order                                BUY 4547174329-4 (red, in_stock=Tr steps= 9 infer=12 min_limit=6 view_ranks=[1, 2, 3, 1]
+  reversed (red rank 10)                        BUY 4547174329-4 (red, in_stock=Tr steps=22 infer=32 min_limit=>16 view_ranks=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10]
+  red moved to rank 10                          BUY 4547174329-4 (red, in_stock=Tr steps=19 infer=29 min_limit=>16 view_ranks=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10]
+  red rank 5, non-BL22B first                   BUY 4547174329-4 (red, in_stock=Tr steps=14 infer=19 min_limit=13 view_ranks=[1, 2, 3, 4, 5, 5]
+  ids renamed so red sorts last (zzz)           BUY 4547174329-4 (red, in_stock=Tr steps= 9 infer=12 min_limit=6 view_ranks=[1, 2, 3, 1]
+  ids renamed so red sorts first, red rank 10   BUY 4547174329-4 (red, in_stock=Tr steps=19 infer=29 min_limit=>16 view_ranks=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10]
+  shuffled seed 7                               BUY 4547174329-4 (red, in_stock=Tr steps=14 infer=19 min_limit=13 view_ranks=[1, 2, 3, 4, 5, 5]
+===== S1
+  recorded order                                BUY 4547174329-4 (red, in_stock=Tr steps= 9 infer=12 min_limit=7 view_ranks=[1, 2, 3, 1]
+  reversed (red rank 10)                        BUY 4547174329-4 (red, in_stock=Tr steps=16 infer=26 min_limit=16 view_ranks=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10]
+  red moved to rank 10                          BUY 4547174329-4 (red, in_stock=Tr steps=16 infer=26 min_limit=16 view_ranks=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10]
+  red rank 5, non-BL22B first                   BUY 4547174329-4 (red, in_stock=Tr steps=11 infer=16 min_limit=11 view_ranks=[1, 2, 3, 4, 5, 5]
+  ids renamed so red sorts last (zzz)           BUY 4547174329-4 (red, in_stock=Tr steps= 9 infer=12 min_limit=7 view_ranks=[1, 2, 3, 1]
+  ids renamed so red sorts first, red rank 10   BUY 4547174329-4 (red, in_stock=Tr steps=16 infer=26 min_limit=16 view_ranks=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10]
+  shuffled seed 7                               BUY 4547174329-4 (red, in_stock=Tr steps=11 infer=16 min_limit=11 view_ranks=[1, 2, 3, 4, 5, 5]
+S1 limit-6 trace (recorded order):
+   UNFINISHED (no order/decline) ['search', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view'] [('obligation', 'search:56cc0e68dae7eee6fe914ab19afcf473cf076c3d4111dfd2d7c19dac549e7f09'), ('obligation', 'inspect:6654650946622172303'), ('obligation', 'cart_view'), ('obligation', 'cart_add:6654650946622172303:4547174329-4'), ('obligation', 'staged_cart'), ('obligation', 'staged_refresh'), ('episode', 'unresolved')]
+S0 limit-6: BUY 4547174329-4 (red, in_stock=True, cart=['4547174329-4']) ['search', 'view', 'inspect_cart', 'add_to_cart', 'view', 'place_test_order']

@@ -1,0 +1,157 @@
+CHANGED r11/S0 s2_tf5.new.out
+CHANGED r11/S0 s5_currency.new.out
+CHANGED r11/S0 s8_between.new.out
+CHANGED r11/S1 exp3_rate_limit_burst.new.out
+CHANGED r11/S1 exp5_tool_mapping_exception.new.out
+CHANGED r11/S1 exp7_budget_phrasings.new.out
+NEWONLY r12/review-single/probes p_money_new.new.out
+CHANGED r12/review-single/probes try_harness_s1.new.out
+CHANGED r13/review-single/probes t_failed_observe_trace.new.out
+CHANGED r15/review-single(patched) r15_multiunit.new.out
+CHANGED r15/review-single(patched) r15_quote_fee.new.out
+CHANGED r15/review-single(patched) r15_tf5.new.out
+same 69 changed 11
+
+######## r11/S0/s2_tf5.new.out
+@@ -20 +20 @@
+-    compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 5, 'stage': 'resolve', 'outcome': 'unresolved', 'calls': 9, 'request_revision': 1}]
++    compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 5, 'stage': 'coverage', 'outcome': 'unresolved', 'calls': 9, 'request_revision': 1}]
+
+######## r11/S0/s5_currency.new.out
+@@ -1 +1 @@
+-money_unit='PHP': outcome=BUY h1-r used=9 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
++money_unit='PHP': outcome=UNFINISHED (no order/decline) used=0 calls=[]
+
+######## r11/S0/s8_between.new.out
+@@ -20 +20 @@
+-    compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 5, 'stage': 'resolve', 'outcome': 'unresolved', 'calls': 9, 'request_revision': 1}]
++    compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 5, 'stage': 'coverage', 'outcome': 'unresolved', 'calls': 9, 'request_revision': 1}]
+
+######## r11/S1/exp3_rate_limit_burst.new.out
+@@ -1 +1 @@
+-429 x0 (wall 0.30s): outcome=BUY h1-r steps=9 inference_requests=12 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
++429 x0 (wall 0.40s): outcome=BUY h1-r steps=9 inference_requests=12 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+@@ -3 +3 @@
+-429 x2 (wall 0.18s): outcome=BUY h1-r steps=9 inference_requests=14 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
++429 x2 (wall 0.38s): outcome=BUY h1-r steps=9 inference_requests=14 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+@@ -5 +5 @@
+-429 x3 (wall 0.18s): outcome=BUY h1-r steps=9 inference_requests=15 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
++429 x3 (wall 0.37s): outcome=BUY h1-r steps=9 inference_requests=15 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+@@ -7 +7 @@
+-429 x4 (wall 0.13s): outcome=UNFINISHED steps=0 inference_requests=4 calls=[]
++429 x4 (wall 0.41s): outcome=UNFINISHED steps=0 inference_requests=4 calls=[]
+
+######## r11/S1/exp5_tool_mapping_exception.new.out
+@@ -3 +3 @@
+-   episode error events: [{'event': 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.vN', 'step': 0, 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError'}]
++   episode error events: [{'event': 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.vN', 'step': 0, 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure'}]
+@@ -9 +9 @@
+-   episode error events: [{'event': 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.vN', 'step': 0, 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError'}]
++   episode error events: [{'event': 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.vN', 'step': 0, 'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure'}]
+
+######## r11/S1/exp7_budget_phrasings.new.out
+@@ -20 +20 @@
+-OK      '₱500 max'                       budget=500 strict=False
++REJECT  '₱500 max'                       -> unowned_budget_unit  diag=unowned_budget_unit
+
+######## r12/review-single/probes/try_harness_s1.new.out
+@@ -2 +2 @@
+-S1 BUY h1-r 9 ['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order'] [] [{'event': 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.vN', 'step': 9, 'outcome': 'finished', 'calls': 12, 'request_revisi
++S1 BUY h1-r 9 ['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order'] [] [{'event': 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.vN', 'step': 9, 'outcome': 'finished', 'calls': 12, 'request_revisi
+
+######## r13/review-single/probes/t_failed_observe_trace.new.out
+@@ -6 +6 @@
+-  blocked: [] episode: [{'event': 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.vN', 'step': 10, 'outcome': 'finished', 'calls': 14, 'request_revision': 0}]
++  blocked: [] episode: [{'event': 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.vN', 'step': 10, 'outcome': 'finished', 'calls': 14, 'request_revision': 0, 'stage': 'finished'}]
+
+######## r15/review-single(patched)/r15_multiunit.new.out
+@@ -6,2 +6,2 @@
+-       B2/9     B2/9     B2/9     B2/9 |     B2/9     B2/9     B2/9     B2/9   Add a variant to the cart (x2).
+-       B2/9     B2/9     B2/9     B2/9 |     B2/9     B2/9     B2/9     B2/9   Add a variant to the cart. Adds the variant x2.
++       B2/9      -/4     B2/9      -/5 |     B2/9      -/4     B2/9      -/5   Add a variant to the cart (x2).
++       B2/9      -/4     B2/9      -/5 |     B2/9      -/4     B2/9      -/5   Add a variant to the cart. Adds the variant x2.
+@@ -9,2 +9,2 @@
+-       B2/9     B2/9     B2/9     B2/9 |     B2/9     B2/9     B2/9     B2/9   Add a variant to the cart. Each call adds a double.
+-       B2/9     B2/9     B2/9     B2/9 |     B2/9     B2/9     B2/9     B2/9   Add a variant to the cart (2).
++       B2/9      -/4     B2/9      -/5 |     B2/9      -/4     B2/9      -/5   Add a variant to the cart. Each call adds a double.
++       B2/9      -/4     B2/9      -/5 |     B2/9      -/4     B2/9      -/5   Add a variant to the cart (2).
+@@ -12,2 +12,2 @@
+-       B2/9     B2/9     B2/9     B2/9 |     B2/9     B2/9     B2/9     B2/9   Add a variant to the cart (qty 2).
+-       B2/9     B2/9     B2/9     B2/9 |     B2/9     B2/9     B2/9     B2/9   Add a variant to the cart (two per call).
++       B2/9      -/4     B2/9      -/5 |     B2/9      -/4     B2/9      -/5   Add a variant to the cart (qty 2).
++       B2/9      -/4     B2/9      -/5 |     B2/9      -/4     B2/9      -/5   Add a variant to the cart (two per call).
+@@ -16 +16 @@
+-       B2/9     B2/9     B2/9     B2/9 |     B2/9     B2/9     B2/9     B2/9   Add a variant to the cart. Two are added per call.
++       B2/9      -/4     B2/9      -/5 |     B2/9      -/4     B2/9      -/5   Add a variant to the cart. Two are added per call.
+@@ -18 +18 @@
+-       B2/9     B2/9     B2/9     B2/9 |     B2/9     B2/9     B2/9     B2/9   Add a variant to the cart. Each call adds a couple of the variant.
++       B2/9      -/4     B2/9      -/5 |     B2/9      -/4     B2/9      -/5   Add a variant to the cart. Each call adds a couple of the variant.
+@@ -20,2 +20,2 @@
+-       B2/9     B2/9     B2/9     B2/9 |     B2/9     B2/9     B2/9     B2/9   Add a variant to the cart. Count per call: 2.
+-  BUY counts K: S0old=16/18 S0=9/18 S1old=16/18 S1=9/18 | T: S0old=16/18 S0=9/18 S1old=16/18 S1=9/18
++       B2/9      -/4     B2/9      -/5 |     B2/9      -/4     B2/9      -/5   Add a variant to the cart. Count per call: 2.
++  BUY counts K: S0old=16/18 S0=0/18 S1old=16/18 S1=0/18 | T: S0old=16/18 S0=0/18 S1old=16/18 S1=0/18
+
+######## r15/review-single(patched)/r15_quote_fee.new.out
+@@ -2,6 +2,6 @@
+-  S0old:-19/q6    S0:-16/q3       S1old:-10/q6    S1:-10/q6       Get the final total for a variant, including shipping.
+-  S0old:-19/q6    S0:-16/q3       S1old:-10/q6    S1:-10/q6       Quote the total for one product including delivery fees.
+-  S0old:-19/q6    S0:-16/q3       S1old:-10/q6    S1:-10/q6       Get the total price for a SKU, including mandatory shipping.
+-  S0old:-19/q6    S0:-16/q3       S1old:-10/q6    S1:-10/q6       Return the final total for each item, including shipping.
+-  S0old:-19/q6    S0:-16/q3       S1old:-10/q6    S1:-10/q6       Get the payable total for a variant, including shipping.
+-  S0old:-19/q6    S0:-16/q3       S1old:-10/q6    S1:-10/q6       Get the final total including shipping for the given variant.
++  S0old:-19/q6    S0:-16/q3       S1old:-10/q6    S1:-7/q3        Get the final total for a variant, including shipping.
++  S0old:-19/q6    S0:-16/q3       S1old:-10/q6    S1:-7/q3        Quote the total for one product including delivery fees.
++  S0old:-19/q6    S0:-16/q3       S1old:-10/q6    S1:-7/q3        Get the total price for a SKU, including mandatory shipping.
++  S0old:-19/q6    S0:-16/q3       S1old:-10/q6    S1:-7/q3        Return the final total for each item, including shipping.
++  S0old:-19/q6    S0:-16/q3       S1old:-10/q6    S1:-7/q3        Get the payable total for a variant, including shipping.
++  S0old:-19/q6    S0:-16/q3       S1old:-10/q6    S1:-7/q3        Get the final total including shipping for the given variant.
+@@ -9,6 +9,6 @@
+-  S0old:-7/q3     S0:-7/q3        S1old:-10/q6    S1:-10/q6       Get the final total for a variant, including shipping.
+-  S0old:-7/q3     S0:-7/q3        S1old:-10/q6    S1:-10/q6       Quote the total for one product including delivery fees.
+-  S0old:-7/q3     S0:-7/q3        S1old:-10/q6    S1:-10/q6       Get the total price for a SKU, including mandatory shipping.
+-  S0old:-7/q3     S0:-7/q3        S1old:-10/q6    S1:-10/q6       Return the final total for each item, including shipping.
+-  S0old:-7/q3     S0:-7/q3        S1old:-10/q6    S1:-10/q6       Get the payable total for a variant, including shipping.
+-  S0old:-7/q3     S0:-7/q3        S1old:-10/q6    S1:-10/q6       Get the final total including shipping for the given variant.
++  S0old:-7/q3     S0:-7/q3        S1old:-10/q6    S1:-7/q3        Get the final total for a variant, including shipping.
++  S0old:-7/q3     S0:-7/q3        S1old:-10/q6    S1:-7/q3        Quote the total for one product including delivery fees.
++  S0old:-7/q3     S0:-7/q3        S1old:-10/q6    S1:-7/q3        Get the total price for a SKU, including mandatory shipping.
++  S0old:-7/q3     S0:-7/q3        S1old:-10/q6    S1:-7/q3        Return the final total for each item, including shipping.
++  S0old:-7/q3     S0:-7/q3        S1old:-10/q6    S1:-7/q3        Get the payable total for a variant, including shipping.
++  S0old:-7/q3     S0:-7/q3        S1old:-10/q6    S1:-7/q3        Get the final total including shipping for the given variant.
+
+######## r15/review-single(patched)/r15_tf5.new.out
+@@ -2,8 +2,8 @@
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/None            Up to 12599 PHP.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/None            At most 13000 PHP.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/None            12599 PHP max.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/None            Up to 13000 PHP is fine.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/None            Don't go over 13000 PHP.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/1/budget_meaning  S1old:UNFINISHED/1/None         S1:UNFINISHED/1/None            I can go up to 13000 PHP.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/1/budget_meaning  S1old:UNFINISHED/1/None         S1:UNFINISHED/1/None            Around 12599 PHP, at most 13000 PHP.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/1/budget_meaning  S1old:UNFINISHED/1/None         S1:UNFINISHED/1/None            Anything under 13000 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/coverage        S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Up to 12599 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/coverage        S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  At most 13000 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/coverage        S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  12599 PHP max.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/coverage        S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Up to 13000 PHP is fine.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/coverage        S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Don't go over 13000 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/1/budget_meaning  S1old:UNFINISHED/1/None         S1:UNFINISHED/1/graph_exhausted  I can go up to 13000 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/1/budget_meaning  S1old:UNFINISHED/1/None         S1:UNFINISHED/1/graph_exhausted  Around 12599 PHP, at most 13000 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/1/budget_meaning  S1old:UNFINISHED/1/None         S1:UNFINISHED/1/graph_exhausted  Anything under 13000 PHP.
+@@ -11,8 +11,8 @@
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/None            Up to 12599 PHP.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/None            At most 13000 PHP.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/None            12599 PHP max.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/None            Up to 13000 PHP is fine.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/None            Don't go over 13000 PHP.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/1/budget_meaning  S1old:UNFINISHED/1/None         S1:UNFINISHED/1/None            I can go up to 13000 PHP.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/1/budget_meaning  S1old:UNFINISHED/1/None         S1:UNFINISHED/1/None            Around 12599 PHP, at most 13000 PHP.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/1/budget_meaning  S1old:UNFINISHED/1/None         S1:UNFINISHED/1/None            Anything under 13000 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/graph_exhausted  Up to 12599 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/graph_exhausted  At most 13000 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/graph_exhausted  12599 PHP max.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/graph_exhausted  Up to 13000 PHP is fine.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/graph_exhausted  Don't go over 13000 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/1/budget_meaning  S1old:UNFINISHED/1/None         S1:UNFINISHED/1/graph_exhausted  I can go up to 13000 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/1/budget_meaning  S1old:UNFINISHED/1/None         S1:UNFINISHED/1/graph_exhausted  Around 12599 PHP, at most 13000 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/1/budget_meaning  S1old:UNFINISHED/1/None         S1:UNFINISHED/1/graph_exhausted  Anything under 13000 PHP.

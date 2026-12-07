@@ -1,0 +1,4 @@
+all over budget, real_topk=False: outcome=BUY DECLINE steps=5 inference_requests=8 calls=['search', 'view', 'view', 'view', 'decline']
+   tail: [('inference', 'success'), ('obligation', 'inspect:h3'), ('inference', 'success'), ('inference', 'success'), ('obligation', 'goal'), ('episode', 'finished')]
+all over budget, real_topk=True: outcome=UNFINISHED steps=4 inference_requests=9 calls=['search', 'view', 'view', 'view']
+   tail: [('obligation', 'inspect:h3'), ('inference', 'success'), ('inference', 'success'), ('obligation', 'goal'), ('inference', 'success'), ('episode', 'unresolved')]

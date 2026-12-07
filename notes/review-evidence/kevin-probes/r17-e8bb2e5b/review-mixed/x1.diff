@@ -1,0 +1,499 @@
+diff --git a/implementations/mixed_adaptive/alternate.py b/implementations/mixed_adaptive/alternate.py
+index 1c51d72d..bc470ecc 100644
+--- a/implementations/mixed_adaptive/alternate.py
++++ b/implementations/mixed_adaptive/alternate.py
+@@ -2,7 +2,7 @@
+ from __future__ import annotations
+ 
+ BUILD_FAMILY = 'mixed_adaptive'
+-IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v17'
++IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v18'
+ 
+ import copy
+ import itertools
+@@ -106,6 +106,28 @@ def conversational_vote(value):
+     return results[0] if all(answer==results[0] for answer in results) else None
+ 
+ 
++SELECTION_CONNECTIVES=frozenset('i me my we us you your it this that they those these is are be was were will would can may do go buy order purchase proceed approve authorize consent permission refuse reject decline looks sounds look sound one so then well right done deal yes no sure okay ok please thanks thank the a an and or for with not'.split())
++
++
++def selection_argument(sentence):
++    """The detached value inside `X it is`, `X for me` or `that one (X)`.
++
++    These are act frames, not a value vocabulary: the returned argument is an
++    independent source unit whose meaning the workflow must still settle.
++    """
++    words=' '.join(str(sentence).casefold().replace('\u2019',"'").strip(' ,.!;:').split())
++    for frame in (r"(?P<v>.+?) (?:it is|it's|it'll be|it will be)(?: then)?",r"(?P<v>.+?) for (?:me|us)(?: please)?",r"(?:that|this|the)(?: one)? \((?P<v>[^()]+)\)"):
++        found=re.fullmatch(frame,words)
++        if not found:continue
++        value=found['v'].strip();tokens=set(re.findall(r"[^\W\d_]+|\d+",value))
++        if tokens and not tokens&SELECTION_CONNECTIVES and re.fullmatch(r"[\w\s'/&+:-]+",value) and transaction_act(value) is None and sentence_vote(value) is None:return value
++    return None
++
++
++ALTERNATIVE_VERBS=r'(?:try|choose|use|pick|buy|select|go with|go for|opt for|switch to)'
++ALTERNATIVE_EDGE=re.compile(ALTERNATIVE_VERBS+r'\s+(?:another|a different|some other|any other)(?:\s+([\w-]+))?(?:\s+(?:of|from|in)\s+(?:the\s+)?same\s+([\w-]+)|\s+(?:of|from|in)\s+any\s+([\w-]+))?(?:\s+first)?(?:\s+before\s+(?:changing|switching)\s+([\w-]+))?',re.I)
++
++
+ def transaction_act(sentence, nesting=0):
+     """Reduce a complete local speech act for an already bound transaction.
+ 
+@@ -182,7 +204,7 @@ def monetary_restrictions(text, currency, *, complete=False):
+     upper_exclusive=['not reaching','lower in price than','short of','below the','strictly below','strictly under','strictly less than','less than','cheaper than','lower than','beneath','under','below']
+     lower=['not less than or equal to','not at most','not at or below','not at or under','not at below','not at under','not below','not under','not less than','not cheaper than','not lower than','not beneath','no less than','no lower than','no cheaper than','at least','more than','greater than','above','over']
+     operators=sorted(upper_inclusive+upper_exclusive+lower,key=len,reverse=True)
+-    expression=r'(?<!\w)(?P<operator>'+ '|'.join(re.escape(op) for op in operators)+r')\s+(?:the\s+)?(?P<amount>\d+(?:\.\d+)?)\s+'+r'(?-i:'+re.escape(currency)+r')\b(?P<inclusive_tail>\s+(?:inclusive|limit|cap))?(?P<mark>\s+mark)?|(?P<after>\d+(?:\.\d+)?)\s+'+r'(?-i:'+re.escape(currency)+r')\s+(?:or (?:below|under|less|cheaper)|at (?:the very )?most|tops|max(?:imum)?|being the most I(?:’|\')ll pay)\b|(?P<cap>\d+(?:\.\d+)?)\s+'+r'(?-i:'+re.escape(currency)+r')\s+cap\b'
++    expression=r'(?<!\w)(?P<operator>'+ '|'.join(re.escape(op) for op in operators)+r')\s+(?:the\s+)?(?P<amount>\d+(?:\.\d+)?)\s+'+r'(?-i:'+re.escape(currency)+r')\b(?P<inclusive_tail>\s+(?:inclusive|limit|cap))?(?P<mark>\s+mark)?|(?P<after>\d+(?:\.\d+)?)\s+'+r'(?-i:'+re.escape(currency)+r')\s+(?:or (?:below|under|less|cheaper)|at (?:the very )?most|tops|max(?:imum)?|being the most I(?:’|\')ll pay|is the most (?:I|we)(?:(?:’|\')(?:ll|d)| will| would| can)? (?:pay|spend))\b|(?P<cap>\d+(?:\.\d+)?)\s+'+r'(?-i:'+re.escape(currency)+r')\s+cap\b'
+     owned=[]
+     for hit in re.finditer(expression,text,re.I):
+         if complete and text.strip()!=hit[0].strip():continue
+@@ -197,6 +219,12 @@ def monetary_restrictions(text, currency, *, complete=False):
+         if any(start<=amount.start() and amount.end()<=end for start,end in owned):continue
+         prefix=re.split(r'[.!?;,](?!\d)',text[:amount.start()])[-1]
+         simple=re.fullmatch(r"\s*(?:(?:actually|now)\s+)?(?:(?:(?:my|the|our)\s+)?budget\s*(?:is\s+)?(?:now\s+)?|(?:i|we)\s+can\s+(?:spend|pay|afford)\s+)",prefix,re.I)
++        # `I've got N to spend, and that's the ceiling` carries its own
++        # anaphoric inclusive cap; possession alone remains a financial debt.
++        held=re.fullmatch(r"\s*(?:(?:i|we)(?:'ve|’ve| have)?\s+got|(?:i|we)\s+have)\s+",prefix,re.I)
++        sentence=re.split(r'[.!?;](?!\d)',text[amount.end():])[0]
++        ceiling=r"(?:(?:that|this|it)(?:'s|’s| is) (?:the|my|our) (?:ceiling|cap|limit|maximum|max)|not (?:a|one|a single) \w+ (?:over|more)(?: (?:that|than that|it))?)"
++        if held and re.fullmatch(r"(?:\s+to spend(?: on (?:this|it|that|them))?)?\s*,?\s*(?:and\s+)?"+ceiling+r"(?:\s*,\s*(?:and\s+)?"+ceiling+r")*\s*",sentence,re.I):simple=True
+         yield {'amount':amount[1],'currency':currency,'exclusive':False,'minimum':False,'unresolved':not bool(simple),'range':list(amount.span())}
+ 
+ 
+@@ -427,11 +455,11 @@ def detach_hedged_preferences(text):
+     or else branch. Any other later conditional remains a continuation.
+     """
+     while True:
+-        head=re.match(r"\s*((?:if|when) (?:(?:it(?:'s| is) )?possible|you can),?\s+[^.!?]*[.!]?)",text,re.I)
++        head=re.match(r"\s*((?:if|when) (?:(?:it(?:'s| is) )?possible|you can|you have (?:a|the) choice|there(?:'s| is) (?:a|the) choice|feasible),?\s+[^.!?]*[.!]?)",text,re.I)
+         if not head:return text
+-        consequent=re.sub(r"^(?:if|when) (?:(?:it(?:'s| is) )?possible|you can),?\s+",'',head[1],flags=re.I).strip()
+-        liked=re.fullmatch(r"(?:i(?:'d| would) (?:like|prefer|appreciate)\s+[^.!?]+|[^.!?]+ would be (?:nice|great|good|preferred))[.!]?",consequent,re.I)
+-        if not liked or re.search(r"\b(?:otherwise|else|not|no|never|unless|instead|before|after|then|buy|order|purchase|checkout|message|ask|tell|notify|contact|approve|approval|cancel|decline|fails?|failed|disappears?|unavailable|gone|another|different|that|this|these|those|same)\b|n't|\d",consequent,re.I):return text
++        consequent=re.sub(r"^(?:if|when) (?:(?:it(?:'s| is) )?possible|you can|you have (?:a|the) choice|there(?:'s| is) (?:a|the) choice|feasible),?\s+",'',head[1],flags=re.I).strip()
++        liked=re.fullmatch(r"(?:i(?:'d| would) (?:like|prefer|appreciate|rather)\s+[^.!?]+|please (?!(?:buy|order|purchase|check|checkout|message|ask|tell|contact|cancel|decline|approve)\b)[a-z]+\s+[^.!?]+|[^.!?]+ would be (?:nice|great|good|preferred))[.!]?",consequent,re.I)
++        if not liked or re.search(r"\b(?:otherwise|else|not|no|never|unless|instead|before|after|then|buy|order|purchase|checkout|message|ask|tell|notify|contact|approve|approval|cancel|decline|fails?|failed|disappears?|unavailable|gone|another|different|that|this|these|those|same)\b|n't|(?<![a-z])\d",consequent,re.I):return text
+         text=text[head.end():].lstrip()
+ 
+ 
+@@ -466,6 +494,14 @@ def same_goal_value(left,right):
+     return left==right
+ 
+ 
++def exhausted_key(error, body=None):
++    """Public validator predicate: definitive run-key exhaustion only."""
++    status=error.get('status') if isinstance(error,dict) else None
++    text=(encoded(error)+' '+encoded(body.get('error') if isinstance(body,dict) else None)).casefold()
++    if status==403:return 'key limit exceeded' in text
++    return status==402 and ('insufficient credits' in text or 'requires more credits' in text)
++
++
+ def inference_json_envelope(body):
+     """Normalize one complete JSON fence outside the unchanged model policy."""
+     if not isinstance(body,dict):return body
+@@ -591,9 +627,10 @@ class TransactionWorkflow:
+     def _install(self, proposal):
+         if self.goals is None:
+             goals = copy.deepcopy(proposal.get('goals'))
++            claimed = copy.deepcopy(goals)
+             self.validate_goals(goals)
+-            self.goals = goals
+-        elif 'goals' in proposal and not same_goal_value(proposal['goals'],self.goals):
++            self.goals = goals;self.claimed_goals=claimed
++        elif 'goals' in proposal and not same_goal_value(proposal['goals'],self.goals) and not same_goal_value(proposal['goals'],getattr(self,'claimed_goals',None)):
+             raise ContractError('refresh cannot rewrite established goals; use a sourced transaction')
+         if 'interfaces' in proposal:
+             for interface in proposal['interfaces']:
+@@ -655,6 +692,7 @@ class TransactionWorkflow:
+                 raise ContractError('invalid ordered fallback')
+             if any(not isinstance(tier.get('conditions'),list) or any(identifier not in tests for identifier in tier['conditions']) for tier in fallback['tiers']):
+                 raise ContractError('fallback condition missing')
++            self.retain_source_fields(fallback,goals)
+             self.selected_loss_contract(fallback,goals)
+         if goals.get('budget') is not None and (decimal_value(goals['budget']) is None or decimal_value(goals['budget']) < 0 or not isinstance(goals.get('currency'),str)):
+             raise ContractError('literal budget and currency required')
+@@ -745,12 +783,18 @@ class TransactionWorkflow:
+                 if values & positive and values & negative:
+                     mode=declaration.get('when',{}).get(field)
+                     if mode not in (positive if effect=='purchase' else negative):raise ContractError('combined terminal mode must bind its actual business outcome')
+-        mutating = bool(re.search(r'\b(?:buy|purchase|place .*order|add .*cart|remove .*cart|end .*session|finish .*episode)\b',description,re.I))
++        # Declared state change of a holder, whatever the holder is called:
++        # verb + listing object + into/out-of preposition, never a bare keyword.
++        holder_insert=re.search(r'\b(?:add|adds|put|puts|place|places|set|sets)\b(?: (?:a|an|one|the|this|that|each))? (?:listing|listings|product|products|item|items|line|lines|unit|units|variant|variants)\b.{0,40}?\b(?:to|into|in)\b (?:the|your|a|my) \w+',description,re.I)
++        holder_remove=re.search(r'\b(?:remove|removes|take|takes|delete|deletes)\b(?: (?:a|an|one|the|this|that|each))? (?:listing|listings|product|products|item|items|line|lines|unit|units|variant|variants)\b.{0,40}?\b(?:from|out of)\b (?:the|your|a|my) \w+',description,re.I)
++        hedged=re.search(r"\b(?:does not|doesn't|never|without|cannot|can't|won't|would|could|might|may)\s+(?:\w+\s+)?(?:add|put|place|set|remove|take|delete)\b",description,re.I)
++        mutating = bool(re.search(r'\b(?:buy|purchase|place .*order|add .*cart|remove .*cart|end .*session|finish .*episode)\b',description,re.I) or holder_insert or holder_remove)
+         if mutating and effect in {'discover','inspect','offer','cart_read','ask'}:
+             raise ContractError('mutation cannot be labeled as evidence')
+         if effect in {'purchase','decline'} and not re.search(r'\b(?:buy|buying|purchase|purchasing|order|decline|declining|no.fit)\b',description,re.I):
+             raise ContractError('business effect is not declared by actual tool')
+-        if effect == 'cart_insert' and not re.search(r'\b(?:add|set)\b.*\bcart\b',description,re.I) or effect == 'cart_remove' and not re.search(r'\bremove\b.*\bcart\b',description,re.I):
++        slotted=isinstance(declaration.get('slots',{}).get('id'),list) or isinstance(declaration.get('slots',{}).get('lines'),list)
++        if effect == 'cart_insert' and not (re.search(r'\b(?:add|set)\b.*\bcart\b',description,re.I) or holder_insert and slotted and not hedged) or effect == 'cart_remove' and not (re.search(r'\bremove\b.*\bcart\b',description,re.I) or holder_remove and slotted and not hedged):
+             raise ContractError('cart mutation is not declared by actual tool')
+         if effect == 'ask' and (not re.search(r'\b(?:shopper|customer|buyer|user)\b',description,re.I) or re.search(r'\b(?:seller|merchant|vendor) (?:message|text)|not (?:a |the )?(?:shopper|customer)', description,re.I)):
+             raise ContractError('question needs an actual shopper recipient')
+@@ -829,6 +873,11 @@ class TransactionWorkflow:
+         if name in {'@price','@stock','@seller','@title'}:
+             return row.get({'@price':'price','@stock':'stock','@seller':'seller','@title':'title'}[name]),row.get('currency','') if name == '@price' else ''
+         value=row['attributes'].get(name);unit=row.get('units',{}).get(name,'')
++        # Spelling variants of one observed property (space/underscore/case)
++        # must agree; a disagreement leaves the property unknown, not chosen.
++        spelled=lambda text:' '.join(re.sub(r'([a-z])([A-Z])',r'\1 \2',str(text)).casefold().replace('_',' ').split())
++        aliases=[other for other in row['attributes'] if other!=name and spelled(other)==spelled(name)]
++        if aliases and any(encoded(row['attributes'][other])!=encoded(value) for other in aliases):return None,''
+         if isinstance(value,dict) and set(value)<= {'value','unit'} and 'value' in value and isinstance(value.get('unit',''),str):return value['value'],value.get('unit','')
+         if isinstance(value,str):
+             parsed=re.fullmatch(r'\s*([+-]?\d+(?:\.\d+)?)\s+([^\d\s].*?)\s*',value)
+@@ -857,6 +906,14 @@ class TransactionWorkflow:
+             if type(left) is not type(right):
+                 return None
+         else:
++            # A literal `<number> <unit>` operand reads like the observed
++            # value it is compared with; the units must still be identical.
++            for side in ('left','right'):
++                value,unit=(left,left_unit) if side=='left' else (right,right_unit)
++                parsed=re.fullmatch(r'\s*([+-]?\d+(?:\.\d+)?)\s+([^\d\s].*?)\s*',value) if isinstance(value,str) and not unit else None
++                if parsed and decimal_value(left if side=='right' else right) is not None:
++                    if side=='left':left,left_unit=decimal_value(parsed[1]),parsed[2]
++                    else:right,right_unit=decimal_value(parsed[1]),parsed[2]
+             a,b = decimal_value(left),decimal_value(right)
+             if a is not None and b is not None:
+                 if left_unit != right_unit:
+@@ -1066,20 +1123,49 @@ class TransactionWorkflow:
+         remainder=document[offset+len(antecedent):]
+         boundary=re.search(r'[.!?]',remainder)
+         body=remainder[:boundary.start()] if boundary else remainder
+-        rest=detach_hedged_preferences(remainder[boundary.end():].lstrip() if boundary else '')
++        following=remainder[boundary.end():].lstrip() if boundary else ''
++        rest=detach_hedged_preferences(following);hedged=following[:len(following)-len(rest)].strip()
+         if re.match(r'(?:if|when|should|unless)\b',rest,re.I) or re.search(r'(?:^|[.!?;,]|\band)\s*(?:otherwise|else)\b',rest,re.I):raise ContractError('conditional continuation cannot be detached')
+-        segments=re.split(r';|\s+and\s+(?=(?:keep|try|choose|use|pick|buy|select)\b)',body,flags=re.I)
++        segments=re.split(r';|\s+and\s+(?=(?:keep|try|choose|use|pick|buy|select|go with|go for|opt for|switch to)\b)',body,flags=re.I)
+         journal=[]
+         for segment in segments:
+             part=segment.strip(' ,:')
+             retain=re.fullmatch(r'keep\s+(?:(?:my|our|the)\s+)?(?:budget(?:\s+and\s+(?:(?:my|our|the)\s+)?stock\s+requirement)?|stock\s+requirement)(?:\s+(?:firm|unchanged))?',part,re.I)
+             if retain:journal.append({'effect':'preserve','text':part});continue
+-            edge=re.fullmatch(r'(?:try|choose|use|pick|buy|select)\s+(?:another|a different)(?:\s+([\w-]+))?(?:\s+of\s+(?:the\s+)?same\s+([\w-]+))?(?:\s+first)?(?:\s+before\s+(?:changing|switching)\s+([\w-]+))?',part,re.I)
++            edge=ALTERNATIVE_EDGE.fullmatch(part)
+             if not edge:raise ContractError('conditional has an unowned effect: '+part[:100])
+-            journal.append({'effect':'next','text':part,'coordinate':edge[1],'retain':edge[2],'subsequent':edge[3]})
++            # `of the same X` retains X; `of any X` releases X explicitly.
++            journal.append({'effect':'next','text':part,'coordinate':edge[1],'retain':edge[2],'release':edge[3],'subsequent':edge[4]})
+         if sum(row['effect']=='next' for row in journal)!=1:raise ContractError('conditional needs one immediate alternative')
++        if hedged:
++            # A soft preference that reorders the fallback alternatives is
++            # retained: after an actual loss the next edge stays unresolved.
++            tokens=set(re.findall(r"[a-z0-9]+",hedged.casefold()))
++            tests=(goals or self.goals or {}).get('tests',{})
++            values={str(tests.get(identifier,{}).get('value','')).casefold() for identifier in fallback['tiers'][0]['conditions']}
++            reorders=bool(tokens&{'over','rather','instead','skip','wait','keep','switch','than','before','after','first','avoid'} or any(value and re.search(r'(?<!\w)'+re.escape(value)+r'(?!\w)',hedged.casefold()) for value in values))
++            journal.append({'effect':'soft_preference','text':hedged,'reorders':reorders})
+         return journal
+ 
++    def retain_source_fields(self, fallback, goals):
++        """Narrow a compiled next tier by the source's own `same X` edge.
++
++        Only a unique exact first-tier test for X is added, so the workflow
++        edge is never broader than the compiled claim.
++        """
++        trigger=fallback.get('trigger')
++        if not isinstance(trigger,dict) or trigger.get('kind')!='selected_offer_loss' or len(fallback['tiers'])<2:return
++        document=self.documents.get(str(trigger.get('source',fallback.get('source','query'))),{}).get('value');quote=trigger.get('quote')
++        if not isinstance(document,str) or not isinstance(quote,str) or document.count(quote)!=1:return
++        try:journal=self.transition_effects(document,quote,fallback,goals)
++        except (ContractError,ValueError,KeyError,TypeError,IndexError):return
++        tests=goals.get('tests',{});first=fallback['tiers'][0]['conditions'];following=fallback['tiers'][1]['conditions']
++        for row in journal:
++            field=(row.get('retain') or '').casefold() if row['effect']=='next' else ''
++            if not field or field in {'item','offer','variant'}:continue
++            ids=[identifier for identifier in first if str(tests.get(identifier,{}).get('field','')).casefold()==field]
++            if len(ids)==1 and ids[0] not in following:following.append(ids[0])
++
+     def selected_loss_contract(self, fallback, goals=None):
+         trigger=fallback.get('trigger')
+         if trigger is None:return None
+@@ -1093,14 +1179,14 @@ class TransactionWorkflow:
+         start=trigger.get('from_tier',0);stop=trigger.get('to_tier',1)
+         if type(start) is not int or type(stop) is not int or start!=0 or stop!=1 or stop>=len(fallback['tiers']):raise ContractError('fallback trigger may license only the first immediately permitted tier')
+         tail=fallback['quote'].split(quote,1)[1]
+-        permission=re.search(r'\b(?:try|choose|use|pick|buy|select) (?:another|a different)\b',tail,re.I)
++        permission=re.search(r'\b'+ALTERNATIVE_VERBS+r' (?:another|a different|some other|any other)\b',tail,re.I)
+         if permission is None or re.search(r"\b(?:no|not|never|don\'t|do not)\b",re.split(r'[.;]',tail[:permission.start()])[-1],re.I):raise ContractError('source does not authorize the proposed alternative')
+         # Known and unresolved paths both need first-tier independence; a
+         # missing retained-field mapping cannot discard an actual else branch.
+         document=self.documents.get(str(source),{}).get('value')
+         if not isinstance(document,str) or document.count(quote)!=1:raise ContractError('fallback needs one actual conditional source')
+         effects=self.transition_effects(document,quote,fallback,goals)
+-        if unresolved:return {'source':source,'quote':quote,'from_tier':start,'to_tier':stop,'unresolved':True,'effects':effects}
++        if unresolved or any(row.get('effect')=='soft_preference' and row.get('reorders') for row in effects):return {'source':source,'quote':quote,'from_tier':start,'to_tier':stop,'unresolved':True,'effects':effects}
+         first=fallback['tiers'][0]['conditions'];next_ids=fallback['tiers'][1]['conditions']
+         for effect in effects:
+             if effect['effect']!='next' or not effect.get('retain'):continue
+@@ -1142,8 +1228,8 @@ class TransactionWorkflow:
+         named=sorted({field for field in fields.values() if isinstance(field,str) and stem(field)==stem(word)})
+         if not named:
+             kept={str(identifier) for identifier in fallback['tiers'][tier]['conditions']}
+-            retained=stem(edge.get('retain') or '')
+-            named=sorted({field for identifier,field in fields.items() if identifier not in kept and isinstance(field,str) and stem(field)!=retained})
++            retained=stem(edge.get('retain') or '');released=stem(edge.get('release') or '')
++            named=sorted({field for identifier,field in fields.items() if identifier not in kept and isinstance(field,str) and stem(field)!=retained and (not released or stem(field)!=released)})
+         if len(named)!=1 or named[0].startswith('@'):return None
+         field=named[0];own=(line['id'],line.get('sku',''))
+         lost=self.lost_selection(fallback,line)
+@@ -1896,6 +1982,12 @@ class TransactionWorkflow:
+         question=self.documents.get(source,{}).get('action',{}).get('question',{})
+         if question.get('kind')!='property':return False
+         words=sentence.casefold().strip(' ,.!;').replace('’',"'")
++        # Discourse adverbs around a complete production add no content.
++        words=re.sub(r'^(?:(?:ja|honestly|well|really)\s*,?\s+)+','',words);words=re.sub(r'(?:,?\s+(?:really|honestly|either way))+$','',words)
++        field_words=[word for word in re.findall(r'[a-z0-9]+',str(question.get('field','')).casefold()) if len(word)>2]
++        alternatives=r'(?:one|ones|option|options|type|kind|of them'+''.join('|'+re.escape(word) for word in field_words)+r')'
++        if re.fullmatch(r"(?:whichever|whatever|any) "+alternatives+r"|(?:pick|choose|take) (?:whichever|whatever|any)(?: "+alternatives+r")?(?: you (?:like|want|prefer|fancy))?|(?:it's |that's )?up to you|(?:it's |that's )?your (?:call|choice|pick)|surprise me",words):return True
++        if re.fullmatch(r"(?:i|we) (?:won't|will not|wouldn't|would not) be (?:fussed|bothered)|(?:i'm|i am) (?:open|easy|flexible) (?:on|about) (?:that|this|it)|(?:i|we)(?: have)? no (?:strong |real |particular )?(?:view|opinion)s?(?: (?:on|about) (?:that|this|it)(?: one)?)?|no (?:strong |real )?(?:opinion|view)s?(?: from me)?(?: (?:on|about) (?:that|this|it)(?: one)?)?",words):return True
+         if re.fullmatch(r"(?:i have )?no (?:strong )?(?:preference|feelings)(?: either way| on that| on this)?|(?:it )?(?:doesn't|does not) matter(?: to me)?|i(?:'m| am) easy on (?:that|this)",words):return True
+         noun=re.fullmatch(r'any (.*?) (?:works|is fine|would be fine)',words)
+         field=set(re.findall(r'[a-z0-9]+',str(question.get('field','')).casefold()))
+@@ -2016,6 +2108,16 @@ class TransactionWorkflow:
+             results.append(True)
+         return results[0] if results and all(value==results[0] for value in results) else ('context' if not results and context and text.strip() else None)
+ 
++    def offer_shows(self, source, value):
++        """Every exact offered line's opened listing shows this value on a field."""
++        lines=self.documents.get(source,{}).get('action',{}).get('lines',[])
++        target=' '.join(str(value).casefold().split())
++        if not lines or not target:return False
++        for line in lines:
++            row=self.listings.get((str(line.get('id')),str(line.get('sku',''))))
++            if not row or not row.get('opened') or not any(isinstance(entry,str) and ' '.join(entry.casefold().split())==target for entry in row.get('attributes',{}).values()):return False
++        return True
++
+     def transaction_obligations(self, source, sentence, decision):
+         """Reduce local argument obligations into this workflow's journal.
+ 
+@@ -2146,6 +2248,8 @@ class TransactionWorkflow:
+                 rest=words[1:] if words[0]=='thanks' else words[2:]
+                 if len(rest)>2 and rest[0]=='for' and rest[1] in {'finding','selecting','choosing','checking'} and offered_object(rest[2:]):return 'discourse'
+             if words[:3]==['i','appreciate','your'] and len(words) in {4,5} and words[-1] in {'selection','choice','help','care'}:return 'discourse'
++            argument=selection_argument(' '.join(words))
++            if argument is not None and self.offer_shows(source,argument):return 'observed_selection' if decision else None
+             return None
+         result=[]
+         for start,end,chunk in chunks:
+@@ -2288,6 +2392,7 @@ class TransactionWorkflow:
+                         unowned=clause[:bound.start()]+' '+clause[bound.end():]
+                         if re.search(r'\d|\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten)\b|\b(?:at|from|before|after|until|by|in|to|for|with|without|under|over|above|below|between)\s+\S',unowned):return False
+                     continue
++                if optional and self.property_indifference(source,clause):continue
+                 if re.search("\\b(?:i|we)(?:(?:'d| would)|(?:'m| am| are))?\\s+(?:(?:really|also|still)\\s+)?(?:want|need|require|like|prefer|expect|request|insist|after)\\b",clause,re.I):return False
+                 if self.property_explanation(clause) or transaction_act(clause)=='context':continue
+                 words=set(re.findall(r'[a-z0-9]+',clause))
+@@ -2479,6 +2584,11 @@ class TransactionWorkflow:
+             connected={'i','me','my','we','us','you','your','it','this','that','they','those','these','is','are','be','was','were','will','would','can','may','do','go','buy','order','purchase','proceed','approve','authorize','consent','permission','refuse','reject','decline','looks','sounds','look','sound'}
+             detached=bool(words and not words&connected and re.fullmatch(r"[\w\s'’/&()+:-]+",remainder))
+             subsequent=any(re.search(r'\b(?:buy|order|purchase|get|go|let|looks?|sounds?)\b.*\b(?:it|this|that|one)\b',part[0],re.I) for part in fragments[position+1:])
++            argument=None if detached else selection_argument(literal)
++            if argument is not None:
++                found=re.search(r'(?<!\w)'+re.escape(argument)+r'(?!\w)',fragment[0].casefold().replace('\u2019',"'"))
++                start=fragment.start()+(found.start() if found else 0);end=fragment.start()+(found.end() if found else len(fragment[0]))
++                units.append({'range':[start,end],'text':text[start:end],'role':'unmapped_selection','direction':None});continue
+             if detached and subsequent and not previous_act and not words&observed:
+                 units.append({'range':list(fragment.span()),'text':fragment[0],'role':'introductory_argument','direction':None});continue
+             if detached:
+@@ -2648,7 +2758,7 @@ class TransactionWorkflow:
+         if not isinstance(data,dict):return
+         # Every actual same-receipt row/cart/event price for one exact target.
+         # A contradiction is unknown price; no witness may overwrite another.
+-        receipt_prices={}
++        receipt_prices={key:set(values) for key,values in getattr(self,'read_witnesses',{}).items()} if effect in {'discover','inspect','offer'} else {}
+         if effect in {'cart_insert','cart_remove','cart_read'}:
+             rows=locate(data,read.get('cart_lines'))
+             observed=[(row,False) for row in rows] if isinstance(rows,list) else []
+@@ -2709,6 +2819,95 @@ class TransactionWorkflow:
+                 if stock is not None and price is not None and event.get('currency'):listing['step']=self.step
+             self.approved=None;self.offer_quotes.clear()
+ 
++    def page_chain(self, interface, action, data, ids, item):
++        """A complete declared page chain for one item-scoped keyword query.
++
++        The scope quote must declare exhaustive matching over named fields
++        including the bound category field, a continuation (`pass X as Y`
++        with Y an actual argument) and its termination (`X is null on the last
++        page`). Pages must chain exactly, keep one total, never repeat a cursor
++        or an ID, and the query words must be the requested kind's own words.
++        Coverage is then of every listing whose matched fields carry those
++        words; anything else returns None (unknown), never completeness.
++        """
++        chains=getattr(self,'page_chains',None)
++        if chains is None:self.page_chains={};chains=self.page_chains
++        scope=interface.get('scope',{});quote=scope.get('quote','');tool=interface['tool']
++        description=self.tools.get(tool,{}).get('description','')
++        if not isinstance(quote,str) or not quote or quote not in description or not isinstance(ids,list):return None
++        continuation=re.search(r'\bpass (?:the )?([A-Za-z_][\w]*) as ([A-Za-z_][\w]*)\b',quote)
++        schema=self.tools[tool].get('parameters',{}).get('properties',{})
++        if not continuation or continuation[2] not in schema:return None
++        out_field,argument=continuation[1],continuation[2]
++        if not re.search(r'\b'+re.escape(out_field)+r' is (?:null|empty|absent|missing|none) on the last page\b',quote,re.I):return None
++        matched=re.search(r'\bevery (?:listing|product|item) whose ([\w, ]+?) contains? all (?:of )?the words of ([A-Za-z_][\w]*) is returned\b',quote,re.I)
++        category=self.interface(tool,action['args']).get('read',{}).get('category') if False else interface.get('read',{}).get('category')
++        if not matched or not isinstance(category,list) or not category or str(category[-1]) not in re.split(r'\s*,\s*|\s+or\s+|\s+and\s+',matched[1]):return None
++        query_field=matched[2]
++        args=action['args'];base={name:value for name,value in args.items() if name!=argument}
++        if set(base)!={query_field} or not isinstance(base[query_field],str):return None
++        def words(text):return {word[:-1] if len(word)>3 and word.endswith('s') else word for word in re.findall(r'[a-z0-9]+',str(text).casefold())}
++        kind=self.goals.get('items',{}).get(item,{}).get('kind') if item!='*' else None
++        if not kind or not words(base[query_field]) or not words(base[query_field])<=words(kind):return None
++        total=locate(data,scope.get('total'));nxt=locate(data,[out_field]) if isinstance(data,dict) else None
++        identity=encoded((tool,base,item));cursor=args.get(argument)
++        if cursor in (None,''):chain={'ids':[],'total':total,'next':None,'cursors':[],'broken':False,'revision':self.revision}
++        else:
++            chain=chains.get(identity)
++            if chain is None or chain['next']!=cursor or cursor in chain['cursors']:chain={'ids':[],'total':total,'next':None,'cursors':[],'broken':True,'revision':self.revision}
++            else:chain['cursors'].append(cursor)
++        if type(total) is not int or total<0 or total!=chain['total'] or None in ids or len(set(ids))!=len(ids) or set(ids)&set(chain['ids']):chain['broken']=True
++        chain['ids']=chain['ids']+[value for value in ids if value is not None];chain['next']=nxt
++        chains[identity]=chain
++        if chain['broken'] or nxt is not None or len(chain['ids'])!=total or chain['revision']!=self.revision:return None
++        return list(chain['ids'])
++
++    def membership_blocker(self, proposed):
++        """Ask about the one competitor whose only unknown is membership.
++
++        A purchase whose optimum, or a decline whose no-fit, is unresolved over
++        complete inventory may be blocked by an opened listing that passes every
++        other test. One exact single-listing membership question resolves it;
++        a No makes it a nonmember, a Yes keeps the normal proof obligations.
++        """
++        try:interface=self.interface(proposed.get('tool'),proposed.get('args',{}))
++        except (ContractError,KeyError,TypeError,AttributeError):return None
++        effect=interface.get('effect')
++        if effect not in {'purchase','decline'} or self.pending or any(not self.inventory_complete(item) for item in self.goals.get('items',{})):return None
++        ask=next((row for row in self.interfaces if row['effect']=='ask'),None)
++        if ask is None:return None
++        lines=self.action_lines(proposed,interface) if effect=='purchase' else []
++        if effect=='purchase' and (not lines or self.optimal(lines) is not None):return None
++        objective=self.goals.get('objective',{'kind':'none'})
++        if effect=='purchase' and (objective.get('kind')!='payable_total' or len(lines)!=1):return None
++        selected=self.payable(lines) if effect=='purchase' else None
++        if effect=='purchase' and selected is None:return None
++        blockers=[]
++        for item,goal in self.goals.get('items',{}).items():
++            if goal.get('generic') or effect=='purchase' and str(lines[0]['item'])!=item:continue
++            quantity=goal.get('quantity',1)
++            for key,row in self.listings.items():
++                if not row.get('opened') or self.membership_current(item,key) or self.eligible(item,key) is not None or self.eligible(item,key,membership=False) is not True:continue
++                if any((line['id'],line.get('sku',''))==key for line in lines):continue
++                basket=[{'item':item,'id':key[0],'sku':key[1],'quantity':quantity}]
++                preview=copy.deepcopy(self);preview.membership[item,key]=(preview.membership_stamp(key),True)
++                try:
++                    if preview.feasible(basket) is not True:continue
++                    cost=self.payable(basket)
++                except (ContractError,ValueError,TypeError,KeyError,ArithmeticError):continue
++                # Only a member that would beat the selection (or any
++                # possible member, for a no-fit decline) blocks the proof.
++                if effect=='purchase' and (cost is None or decimal_value(cost)>=decimal_value(selected)):continue
++                blockers.append((decimal_value(cost) if cost is not None else 0,str(key),item,key))
++        for _,_,item,key in sorted(blockers)[:4]:
++            action={'tool':ask['tool'],'args':copy.deepcopy(ask.get('when',{})),'question':{'kind':'membership','item':item,'key':list(key)}}
++            try:
++                self.assign(action['args'],ask.get('slots',{}).get('message'),self.scoped_message(action,ask))
++                copy.deepcopy(self).safety(copy.deepcopy(action))
++            except (ContractError,ValueError,TypeError,KeyError,IndexError,AttributeError):continue
++            return action
++        return None
++
+     def price_conflict(self, key):
+         """Contradictory current price: unknown until a later actual scoped read.
+ 
+@@ -2819,6 +3018,11 @@ class TransactionWorkflow:
+     def response_recovery(self, proposed):
+         refreshed=self.recover_current_offer(proposed)
+         if encoded(refreshed)!=encoded(proposed):return refreshed
++        if isinstance(proposed,dict):
++            try:copy.deepcopy(self).safety(copy.deepcopy(proposed));blocked=False
++            except (ContractError,ValueError,TypeError,KeyError,IndexError,AttributeError):blocked=True
++            membership=self.membership_blocker(proposed) if blocked else None
++            if membership is not None:return membership
+         alternative=self.finishing_alternative(proposed)
+         if encoded(alternative)!=encoded(proposed):return alternative
+         for source,obligation in self.selection_arguments.items():
+@@ -3137,8 +3341,11 @@ class TransactionWorkflow:
+                 parsed=list(monetary_restrictions(part,debt['currency']))
+                 if len(parsed)!=1:return False
+                 start,end=parsed[0]['range'];lead=part[:start].strip(' ,:');tail=part[end:].strip(' ,:')
+-                if lead and not re.fullmatch(r'(?:(?:my|our|the) (?:budget|spending limit|total|price|cost)(?: is| should be| must be)?|i (?:mean|can spend|can pay))',lead,re.I):return False
+-                if tail and transaction_act(tail)!='context':return False
++                if lead and not re.fullmatch(r'(?:(?:yes|yep|right|correct)[, ]+)?(?:(?:that|this|it)(?:\'s| is) )?(?:(?:my|our|the) (?:budget|spending limit|total|price|cost|limit|ceiling|cap|maximum|max)(?: is| should be| must be)?|i (?:mean|can spend|can pay))',lead,re.I):return False
++                reinforced=bool(re.fullmatch(r"not (?:a|one|a single) \w+ (?:more|over)(?: than that| that)?",tail,re.I))
++                if tail and transaction_act(tail)!='context' and not reinforced:return False
++                if parsed[0].get('unresolved') and not parsed[0].get('minimum') and re.fullmatch(r'(?:(?:yes|yep|right|correct)[, ]+)?(?:(?:that|this|it)(?:\'s| is) )?(?:my|our|the) (?:limit|ceiling|cap|maximum|max)(?: is)?',lead,re.I):
++                    parsed=[{**parsed[0],'unresolved':False,'exclusive':False}]
+             if parsed[0].get('unresolved'):return False
+             rules.extend(parsed)
+         if not rules or len(rules)>2:return False
+@@ -3252,6 +3459,7 @@ class TransactionWorkflow:
+                 self.documents[source]['response_proposition']={'call':{'tool':action['tool'],'args':copy.deepcopy(action['args'])},'question':copy.deepcopy(question),'lines':copy.deepcopy(lines),'payable':{'amount':str(self.payable(lines)),'unit':self.money_unit(lines)} if lines and self.payable(lines) is not None else None,'revision':self.revision,'stamp':self.documents[source].get('proposition_stamp'),'membership_stamp':self.documents[source].get('membership_stamp')}
+         if effect=='ask':self.questions+=1
+         old_facts=encoded([(key,self.listing_stamp(key)) for key in sorted(self.listings)])
++        self.read_witnesses={}
+         if effect in {'discover','inspect','offer'}:
+             rows=locate(data,read.get('rows',[]))
+             if isinstance(rows,dict):rows=[rows]
+@@ -3267,7 +3475,6 @@ class TransactionWorkflow:
+                 if identifier is None:continue
+                 sku=str(locate(raw,read.get('variant_sku',read.get('sku')) if parent is not None else read.get('sku'),'') or '');key=(str(identifier),sku);observed.add(str(identifier))
+                 before=self.listings.get(key,{})
+-                if effect=='discover' and before.get('opened'):continue
+                 attrs=locate(raw,read.get('variant_attributes',read.get('attributes')) if parent is not None else read.get('attributes'),{})
+                 parent_attrs=locate(parent,read.get('attributes'),{}) if parent is not None else {}
+                 attrs={**(parent_attrs if isinstance(parent_attrs,dict) else {}),**(attrs if isinstance(attrs,dict) else {})}
+@@ -3278,6 +3485,8 @@ class TransactionWorkflow:
+                     return locate(raw,read.get('variant_'+field,read.get(field)) if parent is not None else read.get(field),default)
+                 currency=observed_field('currency','') or read.get('price_unit',{}).get('value','')
+                 price=scoped_number(observed_field('price'),str(currency),read.get('number_format'))
++                if price is not None and price>=0 and currency:self.read_witnesses.setdefault(key,set()).add((price,str(currency)))
++                if effect=='discover' and before.get('opened'):continue
+                 row={'attributes':copy.deepcopy(attrs) if isinstance(attrs,dict) else {},'title':str(observed_field('title','') or ''),'price':price,'currency':str(currency),'stock':stock_amount(observed_field('stock')),'seller':observed_field('seller'),'opened':effect!='discover','step':self.step,'stock_step':self.step,'source':source,'raw':copy.deepcopy(raw),'category':observed_field('category')}
+                 units=locate(raw,read.get('attribute_units'),{})
+                 row['units']=copy.deepcopy(units) if isinstance(units,dict) else {}
+@@ -3302,7 +3511,10 @@ class TransactionWorkflow:
+                     size=data.get('total');returned=data.get('returned')
+                     response_complete=type(size) is int and size>=0 and type(returned) is int and returned==size==len(identifiers) and all(value is not None for value in identifiers) and len({str(value) for value in identifiers})==size and set(map(str,identifiers))==observed
+                     response_complete=response_complete and not any(data.get(path) for path in ('has_more','next_page','next_cursor','next_token','continuation_token'))
+-                self.inventory[item]={'ids':sorted(observed),'complete':bool(response_complete or guaranteed and type(total) is int and len(observed)==total and more is False),'revision':self.revision,'unfiltered':unfiltered}
++                ordered=[str(locate(row,read.get('id'))) if isinstance(row,dict) and locate(row,read.get('id')) is not None else None for row in rows] if isinstance(rows,list) else None
++                chained=self.page_chain(interface,action,data,ordered,item)
++                if chained is not None:observed=set(chained)
++                self.inventory[item]={'ids':sorted(observed),'complete':bool(response_complete or guaranteed and type(total) is int and len(observed)==total and more is False or chained is not None),'revision':self.revision,'unfiltered':unfiltered}
+         if effect=='cart_insert' and self.implied_one(interface):
+             lines=self.action_lines(action,interface)
+             for line in lines:
+@@ -3341,7 +3553,12 @@ class TransactionWorkflow:
+                 # declared scalar reply contract of that exact JSON type.
+                 schema=self.tools.get(action['tool'],{}).get('response_schema')
+                 declared={'boolean'} if isinstance(data,bool) else {'integer','number'} if isinstance(data,int) else {'number'}
+-                if not (isinstance(schema,dict) and schema.get('type') in declared):answer=None
++                def alternatives(rule,depth=0):
++                    if not isinstance(rule,dict) or depth>6:return set()
++                    kinds=rule.get('type');found=set([kinds] if isinstance(kinds,str) else [kind for kind in kinds if isinstance(kind,str)] if isinstance(kinds,list) else [])
++                    for key in ('anyOf','oneOf'):found|=set().union(*(alternatives(branch,depth+1) for branch in rule.get(key,[]))) if isinstance(rule.get(key),list) and rule.get(key) else set()
++                    return found
++                if not (isinstance(schema,dict) and (isinstance(schema.get('type'),str) and schema['type'] in declared or alternatives(schema)&declared and accepts(data,schema))):answer=None
+             if question.get('kind')=='financial_relation':self.accept_financial_answer(source,action,data)
+             if answer is None and question.get('kind')=='revision' and isinstance(data,str):
+                 change=question['changes'][0];target=change['target'];new=change.get('value')
+@@ -3506,6 +3723,11 @@ def run_episode(problem_data, family=BUILD_FAMILY, *, telemetry=None):
+                 if len(encoded(request).encode())>450000:raise ContractError('bounded inference context exceeded')
+                 body,error=fetch('/inference/chat/completions',request)
+                 if isinstance(error,dict) and error.get('status')==401:return history
++                if exhausted_key(error,body):
++                    # No other model, repair or environment action can be
++                    # funded by this key; stop with a bounded stage reason.
++                    log.append({'event':'episode','family':family,'outcome':'inference_key_exhausted','steps':workflow.step,'inference_attempts':models.attempts,'reported_cost_usd':str(models.cost),'cost_unknown':models.unknown_cost})
++                    return history
+                 proposal=models.receive(model,inference_json_envelope(body),definite_rejection=bool(error and isinstance(error,dict) and error.get('status') in {400,401,403,404,429}))
+                 workflow.install(proposal)
+                 action,decision=workflow.choose_action(proposal)

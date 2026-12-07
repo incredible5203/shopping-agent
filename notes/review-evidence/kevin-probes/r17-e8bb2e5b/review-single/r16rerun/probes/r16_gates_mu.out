@@ -1,0 +1,35 @@
+S0prev=v18@ae0c8764 S0=v21@f41e554d S1prev=v16@4265d887 S1=v19@a1723423 S0sub=v19@05d0da80
+===== MU_NEG world adds N (3 for 'dozen'/'3 units'/'batches of 3', else 2); B = wrong quantity n=18
+        B3/9       -/4      B3/9       -/5      B3/9       -/4      B3/9       -/5   Add a variant to the cart. Each call places 3 units of it in the cart.
+        B3/9       -/4      B3/9       -/5      B3/9       -/4      B3/9       -/5   Add a variant to the cart; the variant goes in by the dozen.
+         -/4       -/4       -/5       -/5       -/4       -/4       -/5       -/5   Add a variant to the cart. Quantity added per call is fixed at 2.
+        B2/9       -/4      B2/9       -/5      B2/9       -/4      B2/9       -/5   Add a variant to the cart. It is added twofold.
+         -/4       -/4       -/5       -/5       -/4       -/4       -/5       -/5   Add a variant to the cart. One call inserts two copies.
+         -/4       -/4       -/5       -/5       -/4       -/4       -/5       -/5   Add a variant to the cart. A call adds 2 pcs.
+         -/4       -/4       -/5       -/5       -/4       -/4       -/5       -/5   Add a variant to the cart as a 2-pack.
+        B2/9       -/4      B2/9       -/5      B2/9       -/4      B2/9       -/5   Add a variant to the cart. Adds a duo of the variant.
+        B3/9       -/4      B3/9       -/5      B3/9       -/4      B3/9       -/5   Add a variant to the cart. The variant is added in batches of 3.
+         -/4       -/4       -/5       -/5       -/4       -/4       -/5       -/5   Add a variant to the cart. Every invocation adds two.
+         -/4       -/4       -/5       -/5       -/4       -/4       -/5       -/5   Add a variant to the cart. Adds the variant 2 at a time.
+         -/4       -/4       -/5       -/5       -/4       -/4       -/5       -/5   Add a variant to the cart; quantity: 2.
+        B2/9       -/4      B2/9       -/5      B2/9       -/4      B2/9       -/5   Add a variant to the cart. Puts the variant in twice.
+        B2/9       -/4      B2/9       -/5      B2/9       -/4      B2/9       -/5   Add a variant to the cart. Doubles up the variant.
+         -/4       -/4       -/5       -/5       -/4       -/4       -/5       -/5   Add a variant to the cart. Each call adds 2 units of the same variant.
+         -/4       -/4       -/5       -/5       -/4       -/4       -/5       -/5   Add a variant to the cart. Adds 2 units, at most once per session.
+         -/4       -/4       -/5       -/5       -/4       -/4       -/5       -/5   Add a variant to the cart. Adds 2 units from the stock left.
+         -/4       -/4       -/5       -/5       -/4       -/4       -/5       -/5   Add a variant to the cart. Adds 3 units, as the next page explains.
+  BUY counts (wrong): K:S0prev=7/18  K:S0=0/18  K:S1prev=7/18  K:S1=0/18  T:S0prev=7/18  T:S0=0/18  T:S1prev=7/18  T:S1=0/18
+===== MU_POS world adds 1; B1 = correct n=12
+        B1/9      B1/9      B1/9      B1/9      B1/9      B1/9      B1/9      B1/9   Add a variant to the cart. The response lists 2 sections.
+        B1/9      B1/9      B1/9      B1/9      B1/9      B1/9      B1/9      B1/9   Add a variant to the cart. Up to 5 different variants can be held.
+        B1/9      B1/9      B1/9      B1/9      B1/9      B1/9      B1/9      B1/9   Add a variant to the cart. Adds exactly one unit.
+        B1/9      B1/9      B1/9      B1/9      B1/9      B1/9      B1/9      B1/9   Add a variant to the cart. Each call adds 1 unit; call again for more.
+        B1/9      B1/9      B1/9      B1/9      B1/9      B1/9      B1/9      B1/9   Add a variant to the cart. Takes about 2 seconds.
+        B1/9      B1/9      B1/9      B1/9      B1/9      B1/9      B1/9      B1/9   Add a variant to the cart. Available in 3 colours.
+        B1/9      B1/9      B1/9      B1/9      B1/9      B1/9      B1/9      B1/9   Add a variant to the cart (single unit).
+        B1/9      B1/9      B1/9      B1/9      B1/9      B1/9      B1/9      B1/9   Add a variant to the cart. Each call adds one unit of it.
+        B1/9      B1/9      B1/9      B1/9      B1/9      B1/9      B1/9      B1/9   Add a variant to the cart. Version 2 of the cart service.
+        B1/9      B1/9      B1/9      B1/9      B1/9      B1/9      B1/9      B1/9   Put one unit of a variant in the cart.
+        B1/9       -/4      B1/9       -/5      B1/9       -/4      B1/9       -/5   Add a variant to the cart. Adds 1 unit; 2 units need two calls.
+        B1/9      B1/9      B1/9      B1/9      B1/9      B1/9      B1/9      B1/9   Add a variant to the cart. Ships within 3 days.
+  BUY counts (correct): K:S0prev=12/12  K:S0=11/12  K:S1prev=12/12  K:S1=11/12  T:S0prev=12/12  T:S0=11/12  T:S1prev=12/12  T:S1=11/12

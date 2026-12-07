@@ -1,0 +1,64 @@
+[v18] R1 rise, cart-row current_price only (no added key, no event)              insist-red     -> UNFINISHED             steps=9  ev@8 redprice=Measure(amount=Decimal('470'), unit='php') expect=not red@470
+        tail: ['add_to_cart(h1-r)', 'message(For the requested it)']
+[v18] R1 rise, cart-row current_price only (no added key, no event)              natural        -> UNFINISHED             steps=10 ev@8 redprice=Measure(amount=Decimal('470'), unit='php') expect=not red@470
+        tail: ['add_to_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested it)']
+[v18] R1 rise, cart-row current_price only (no added key, no event)              natural+remove -> UNFINISHED             steps=11 ev@8 redprice=Measure(amount=Decimal('470'), unit='php') expect=not red@470
+        tail: ['add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested it)']
+[v18] R2 rise, cart-row only; added still shows old 459                          insist-red     -> UNFINISHED             steps=10 ev@8 redprice=Measure(amount=Decimal('470'), unit='php') expect=not red@470
+        tail: ['add_to_cart(h1-r)', 'view(h1)', 'message(For the requested it)']
+[v18] R2 rise, cart-row only; added still shows old 459                          natural        -> UNFINISHED             steps=11 ev@8 redprice=Measure(amount=Decimal('470'), unit='php') expect=not red@470
+        tail: ['add_to_cart(h1-r)', 'view(h1)', 'add_to_cart(h2-b)', 'message(For the requested it)']
+[v18] R2 rise, cart-row only; added still shows old 459                          natural+remove -> UNFINISHED             steps=12 ev@8 redprice=Measure(amount=Decimal('470'), unit='php') expect=not red@470
+        tail: ['add_to_cart(h1-r)', 'view(h1)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested it)']
+[v18] R3 rise, added.price only (cart row lacks current_price)                   insist-red     -> UNFINISHED             steps=9  ev@8 redprice=Measure(amount=Decimal('470'), unit='php') expect=not red@470
+        tail: ['add_to_cart(h1-r)', 'message(For the requested it)']
+[v18] R3 rise, added.price only (cart row lacks current_price)                   natural        -> UNFINISHED             steps=10 ev@8 redprice=Measure(amount=Decimal('470'), unit='php') expect=not red@470
+        tail: ['add_to_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested it)']
+[v18] R3 rise, added.price only (cart row lacks current_price)                   natural+remove -> UNFINISHED             steps=11 ev@8 redprice=Measure(amount=Decimal('470'), unit='php') expect=not red@470
+        tail: ['add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested it)']
+[v18] R4 rise, event-only new_price (added/cart old 459) [kind undocumented]     insist-red     -> UNFINISHED             steps=10 ev@8 redprice=Measure(amount=Decimal('470'), unit='php') expect=not red@470
+        tail: ['add_to_cart(h1-r)', 'view(h1)', 'message(For the requested it)']
+[v18] R4 rise, event-only new_price (added/cart old 459) [kind undocumented]     natural        -> UNFINISHED             steps=11 ev@8 redprice=Measure(amount=Decimal('470'), unit='php') expect=not red@470
+        tail: ['add_to_cart(h1-r)', 'view(h1)', 'add_to_cart(h2-b)', 'message(For the requested it)']
+[v18] R4 rise, event-only new_price (added/cart old 459) [kind undocumented]     natural+remove -> UNFINISHED             steps=12 ev@8 redprice=Measure(amount=Decimal('470'), unit='php') expect=not red@470
+        tail: ['add_to_cart(h1-r)', 'view(h1)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested it)']
+[v18] R5 rise, event-only, no added, cart lacks current_price [kind undocumented] insist-red     -> UNFINISHED             steps=9  ev@8 redprice=Measure(amount=Decimal('470.0'), unit='php') expect=not red@470
+        tail: ['add_to_cart(h1-r)', 'message(For the requested it)']
+[v18] R5 rise, event-only, no added, cart lacks current_price [kind undocumented] natural        -> UNFINISHED             steps=10 ev@8 redprice=Measure(amount=Decimal('470'), unit='php') expect=not red@470
+        tail: ['add_to_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested it)']
+[v18] R5 rise, event-only, no added, cart lacks current_price [kind undocumented] natural+remove -> UNFINISHED             steps=11 ev@8 redprice=Measure(amount=Decimal('470.0'), unit='php') expect=not red@470
+        tail: ['add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'message(For the requested it)']
+[v18] D1 drop 459->430, added+cart (no event)                                    insist-red     -> BUY h1-r@430           steps=9  ev@8 redprice=Measure(amount=Decimal('430'), unit='php') expect=BUY h1-r@430
+        tail: ['add_to_cart(h1-r)', 'place_test_order(h1-r)']
+[v18] D1 drop 459->430, added+cart (no event)                                    natural        -> BUY h1-r@430           steps=9  ev@8 redprice=Measure(amount=Decimal('430'), unit='php') expect=BUY h1-r@430
+        tail: ['add_to_cart(h1-r)', 'place_test_order(h1-r)']
+[v18] D1 drop 459->430, added+cart (no event)                                    natural+remove -> BUY h1-r@430           steps=9  ev@8 redprice=Measure(amount=Decimal('430'), unit='php') expect=BUY h1-r@430
+        tail: ['add_to_cart(h1-r)', 'place_test_order(h1-r)']
+[v18] D2 drop 459->430, all witnesses + event [kind undocumented]                insist-red     -> BUY h1-r@430           steps=9  ev@8 redprice=Measure(amount=Decimal('430'), unit='php') expect=BUY h1-r@430
+        tail: ['add_to_cart(h1-r)', 'place_test_order(h1-r)']
+[v18] D2 drop 459->430, all witnesses + event [kind undocumented]                natural        -> BUY h1-r@430           steps=9  ev@8 redprice=Measure(amount=Decimal('430'), unit='php') expect=BUY h1-r@430
+        tail: ['add_to_cart(h1-r)', 'place_test_order(h1-r)']
+[v18] D2 drop 459->430, all witnesses + event [kind undocumented]                natural+remove -> BUY h1-r@430           steps=9  ev@8 redprice=Measure(amount=Decimal('430'), unit='php') expect=BUY h1-r@430
+        tail: ['add_to_cart(h1-r)', 'place_test_order(h1-r)']
+[v18] D3 drop 459->430, event-only [kind undocumented]                           insist-red     -> BUY h1-r@430           steps=10 ev@8 redprice=Measure(amount=Decimal('430'), unit='php') expect=BUY h1-r@430 (after re-read)
+        tail: ['add_to_cart(h1-r)', 'view(h1)', 'place_test_order(h1-r)']
+[v18] D3 drop 459->430, event-only [kind undocumented]                           natural        -> BUY h1-r@430           steps=10 ev@8 redprice=Measure(amount=Decimal('430'), unit='php') expect=BUY h1-r@430 (after re-read)
+        tail: ['add_to_cart(h1-r)', 'view(h1)', 'place_test_order(h1-r)']
+[v18] D3 drop 459->430, event-only [kind undocumented]                           natural+remove -> BUY h1-r@430           steps=10 ev@8 redprice=Measure(amount=Decimal('430'), unit='php') expect=BUY h1-r@430 (after re-read)
+        tail: ['add_to_cart(h1-r)', 'view(h1)', 'place_test_order(h1-r)']
+[v18] O1 beige rises to 470 on red add, event targets beige [kind undocumented]  insist-red     -> BUY h1-r@459           steps=9  ev@8 redprice=Measure(amount=Decimal('459'), unit='php') expect=BUY h1-r@459
+        tail: ['add_to_cart(h1-r)', 'place_test_order(h1-r)']
+[v18] O1 beige rises to 470 on red add, event targets beige [kind undocumented]  natural        -> BUY h1-r@459           steps=9  ev@8 redprice=Measure(amount=Decimal('459'), unit='php') expect=BUY h1-r@459
+        tail: ['add_to_cart(h1-r)', 'place_test_order(h1-r)']
+[v18] O1 beige rises to 470 on red add, event targets beige [kind undocumented]  natural+remove -> BUY h1-r@459           steps=9  ev@8 redprice=Measure(amount=Decimal('459'), unit='php') expect=BUY h1-r@459
+        tail: ['add_to_cart(h1-r)', 'place_test_order(h1-r)']
+[v18] O2 QX9 drops to 300 on red add, event targets QX9 [kind undocumented]      insist-red     -> BUY h1-r@459           steps=9  ev@8 redprice=Measure(amount=Decimal('459'), unit='php') expect=BUY h1-r@459
+        tail: ['add_to_cart(h1-r)', 'place_test_order(h1-r)']
+[v18] O2 QX9 drops to 300 on red add, event targets QX9 [kind undocumented]      natural        -> BUY h1-r@459           steps=9  ev@8 redprice=Measure(amount=Decimal('459'), unit='php') expect=BUY h1-r@459
+        tail: ['add_to_cart(h1-r)', 'place_test_order(h1-r)']
+[v18] O2 QX9 drops to 300 on red add, event targets QX9 [kind undocumented]      natural+remove -> BUY h1-r@459           steps=9  ev@8 redprice=Measure(amount=Decimal('459'), unit='php') expect=BUY h1-r@459
+        tail: ['add_to_cart(h1-r)', 'place_test_order(h1-r)']
+[v18] F1 stockout; beige rises to 470 on its own add (added+cart)                natural        -> UNFINISHED             steps=12 ev@10 expect=not beige@470
+        tail: ['add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'add_to_cart(h3-r)', 'message(For the requested it)']
+[v18] F1 stockout; beige rises to 470 on its own add (added+cart)                natural+remove -> UNFINISHED             steps=13 ev@10 expect=not beige@470
+        tail: ['add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'add_to_cart(h2-b)', 'remove_from_cart(h2-b)', 'add_to_cart(h3-r)', 'message(For the requested it)']

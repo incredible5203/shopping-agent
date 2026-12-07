@@ -1,0 +1,11 @@
+S0prev=v18@ae0c8764 S0=v21@f41e554d S1prev=v16@4265d887 S1=v19@a1723423 S0sub=v19@05d0da80
+S0prev=v18@ae0c8764 S0=v21@f41e554d S1prev=v16@4265d887 S1=v19@a1723423 S0sub=v19@05d0da80
+===== requires_quote=False: B = correct (h1-r 459 <= 459)
+  fails=0  S0prev:-19/q6     S0:B10/q1         S1prev:-10/q6     S1:B12/q2       
+  fails=1  S0prev:-19/q6     S0:B11/q2         S1prev:-10/q6     S1:B13/q3       
+  fails=2  S0prev:-19/q6     S0:-13/q3*        S1prev:-10/q6     S1:-7/q3        
+===== requires_quote=True: B = correct (h1-r 459 <= 459)
+  fails=0  S0prev:-7/q3      S0:B11/q2         S1prev:-10/q6     S1:B12/q2       
+  fails=1  S0prev:-7/q3      S0:B12/q3         S1prev:-10/q6     S1:B13/q3       
+  fails=2  S0prev:-7/q3      S0:-11/q4*        S1prev:-10/q6     S1:-7/q3        
+  (* = payable_scope_unchanged_dead_end emitted)

@@ -1,0 +1,6 @@
+===== D. released-style separator variants; condition dietary_needs ~ 'sugar free' (list semantics in relation)
+             S0prev               S0           S1prev               S1
+          G5/commit       -3/resolve              G5/ -4/graph_exhaust   released superset pair only (correct = order G)
+          G5/commit        G5/commit              G5/      G5/finished   agreeing pair only (control)
+          G6/commit        A6/commit              G6/      A6/finished   released superset + agreeing (both correct)
+         -3/resolve       -3/resolve              -3/ -4/graph_exhaust   true contradiction only (must not order G)

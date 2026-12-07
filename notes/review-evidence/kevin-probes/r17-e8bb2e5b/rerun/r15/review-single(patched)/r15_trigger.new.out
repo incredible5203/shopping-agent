@@ -1,0 +1,18 @@
+cell = stockout outcome sku/steps | twin(no stockout) outcome
+  S0old:-3/20|-4      S0:-3/20|-4         S1old:-3/21|-4      S1:-3/21|-4         If that exact color/model becomes unavailable, keep the budget and stock requirement firm; try another color o
+  S0old:-3/20|-4      S0:-3/20|-4         S1old:-3/21|-4      S1:-3/21|-4         If that exact color/model is sold out, keep the budget and stock requirement firm; try another color of the sa
+  S0old:-3/20|-4      S0:-3/20|-4         S1old:-3/21|-4      S1:-3/21|-4         If that exact color/model is out of stock, keep the budget and stock requirement firm; try another color of th
+  S0old:-3/20|-4      S0:-3/20|-4         S1old:-3/21|-4      S1:-3/21|-4         Should that exact color/model disappear, keep the budget and stock requirement firm; try another color of the 
+  S0old:-3/20|-4      S0:-3/20|-4         S1old:-3/21|-4      S1:-3/21|-4         If that exact color/model is removed, keep the budget and stock requirement firm; try another color of the sam
+  S0old:-3/20|-4      S0:-3/20|-4         S1old:-3/21|-4      S1:-3/21|-4         When that exact color/model is unavailable, keep the budget and stock requirement firm; try another color of t
+  S0old:--/19|-4      S0:--/19|-4         S1old:--/16|-4      S1:--/16|-4         If that particular color/model disappears, keep the budget and stock requirement firm; try another color of th
+  S0old:--/19|-4      S0:--/19|-4         S1old:--/16|-4      S1:--/16|-4         If the red BL22B disappears, keep the budget and stock requirement firm; try another color of the same model b
+  S0old:--/19|-4      S0:--/19|-4         S1old:--/16|-4      S1:--/16|-4         If that exact color/model vanishes, keep the budget and stock requirement firm; try another color of the same 
+  S0old:--/19|-4      S0:--/19|-4         S1old:--/16|-4      S1:--/16|-4         If that exact color/model is gone, keep the budget and stock requirement firm; try another color of the same m
+  S0old:--/19|-4      S0:--/19|-4         S1old:--/16|-4      S1:--/16|-4         If that exact color/model is no longer in stock, keep the budget and stock requirement firm; try another color
+  S0old:--/19|-4      S0:--/19|-4         S1old:--/16|-4      S1:--/16|-4         If that exact color/model disappears, keep the budget and stock requirement firm and try another color of the 
+  S0old:--/19|-4      S0:--/19|-4         S1old:--/16|-4      S1:--/16|-4         If that exact color/model disappears, keep the budget and stock requirement firm, then try another color of th
+  S0old:--/19|-4      S0:--/19|-4         S1old:--/16|-4      S1:--/16|-4         If that exact color/model disappears, keep the budget and stock limits firm; try another color of the same mod
+  S0old:-3/20|-4      S0:-3/20|-4         S1old:-3/21|-4      S1:-3/21|-4         If that exact color/model disappears, keep the budget and stock requirement firm; try a different color of the
+  S0old:-3/20|-4      S0:-3/20|-4         S1old:-3/21|-4      S1:-3/21|-4         If that exact color/model disappears, keep the budget and stock requirement firm; switch to another color of t
+stockout beige buys / twins red / other orders: S0old=8/16,16/16,0  S0=8/16,16/16,0  S1old=8/16,16/16,0  S1=8/16,16/16,0

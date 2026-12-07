@@ -1,0 +1,21 @@
+S0 'US cents' UNFINISHED 7 blocked []
+     ('convert', "''", "'us cents'", None) 10
+     ('payable_total', None) 8
+S0 '' BUY p-s2x1 11 blocked []
+     ('convert', "''", "''", 'ok') 15
+     ('payable_total', 'value') 15
+S1 'US cents' UNFINISHED 7 blocked []
+     ('aligned', "(Decimal('350'), '')", "'US cents'", None) 7
+     ('aligned', "(Decimal('450'), '')", "'US cents'", None) 6
+     ('cost', None) 11
+S1 '' BUY p-s2x1 11 blocked []
+     ('aligned', "(Decimal('0'), '')", "''", 'ok') 1
+     ('aligned', "(Decimal('350'), '')", "''", 'ok') 25
+     ('aligned', "(Decimal('450'), '')", "''", 'ok') 5
+     ('cost', 'value') 19
+S0sub 'US cents' UNFINISHED 7 blocked []
+     ('convert', "''", "'us cents'", None) 8
+     ('payable_total', None) 8
+S0sub '' BUY p-s2x1 11 blocked []
+     ('convert', "''", "''", 'ok') 15
+     ('payable_total', 'value') 15

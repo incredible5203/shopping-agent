@@ -1,0 +1,21 @@
+OK      'at or below 500 PHP'            budget=500 strict=False
+OK      'under 500 PHP'                  budget=500 strict=True
+REJECT  'around 500 PHP'                 -> unrepresented_money_relation  diag=monetary_relation_verification
+REJECT  'about 500 PHP'                  -> unrepresented_money_relation  diag=monetary_relation_verification
+OK      '500 PHP max'                    budget=500 strict=False
+REJECT  'max 500 PHP'                    -> unrepresented_money_relation  diag=monetary_relation_verification
+OK      'with a budget of 500 PHP'       budget=500 strict=False
+OK      'my budget is 500 PHP'           budget=500 strict=False
+OK      'budget: 500 PHP'                budget=500 strict=False
+OK      '500 PHP or less'                budget=500 strict=False
+OK      'no more than 500 PHP'           budget=500 strict=False
+OK      'for less than 500 PHP total'    budget=500 strict=True
+OK      'costing 500 PHP at most'        budget=500 strict=False
+REJECT  'I have 500 PHP'                 -> unrepresented_money_relation  diag=monetary_relation_verification
+OK      'up to 500 PHP'                  budget=500 strict=False
+REJECT  'for 500 PHP'                    -> unrepresented_money_relation  diag=monetary_relation_verification
+REJECT  'within my 500 PHP budget'       -> unrepresented_money_relation  diag=monetary_relation_verification
+OK      'not over 500 PHP'               budget=500 strict=False
+OK      'PHP 500 max'                    budget=500 strict=False
+REJECT  '₱500 max'                       -> unowned_budget_unit  diag=unowned_budget_unit
+OK      'below PHP 500'                  budget=500 strict=True

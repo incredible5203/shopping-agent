@@ -170,3 +170,21 @@ The restored copies were checked byte for byte. These probes were rerun from the
 - `review-multi/live/p1_dining`;
 - `review-mixed/fresh/f_conflict_read x0:new`;
 - `forensics/single/money_gate` (identical apart from its recorded artifact path).
+
+## Round 17: `r17-e8bb2e5b/`
+
+These probes back `miners/*/REVIEW_Kevin_six_candidates_r17.md`. The reviewed
+delivery is `e8bb2e5b` (S0 v21, S1 v19, M0/X0 v20, M1/X1 v18).
+
+- **`rerun/`**
+  - Every round-11 to round-15 script was run unchanged on `e8bb2e5b`: 380 runs, all exiting 0, with all earlier restore scripts applied. `rerun_all.py` lists every argument used.
+  - The round-16 probes were rerun by each family reviewer, under `review-*/`.
+- **`review-single/`, `review-multi/`, `review-mixed/`:** the new probes, including live-shape grids over all 30 real goals.
+  - The runs use our round-16 live harness and the team's live-world harness (commit `62f7f17c`).
+  - Mixed `fresh17/f_nopref17.py` takes `<x0|x1> <question budget|None>`, plus optional `--old` / `--submitted`.
+- **`restore_old_agents.sh`** recreates the 7 earlier copies listed in `old_copies_map.json`.
+- **Not committed:**
+  - 20 telemetry-only stderr files;
+  - `review-mixed/old/x0_noscoped.py`, a one-line diagnostic patch of X0 (`return False` at the start of `scoped_indifference`, agent.py:4474). It was used once to show causally that the new indifference path produces the webcam wrong order.
+
+These probes were rerun from the repository copies, and each reproduced its saved output: `review-multi/gates/g_vocab_live`, `review-mixed/fresh17/f_nopref17 x0 2` and `review-single/gates/claim_case`.

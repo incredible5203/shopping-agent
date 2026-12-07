@@ -1,0 +1,4 @@
+x0:v18 G search  rows470 no event           insist-red -> BUY h1-r@470       steps=8  fired@7 belief=Measure(amount=Decimal('459'), unit='php') WRONG tail=['search:', 'place_test_order:h1-r']
+x0:v18 G search  rows470 no event           natural    -> UNFINISHED         steps=10 fired@7 belief=Measure(amount=Decimal('470'), unit='php')  tail=['search:', 'message:', 'add_to_cart:h2-b', 'message:']
+x0:v18 H compare rows470 no event           insist-red -> UNFINISHED         steps=8  fired@7 belief=Measure(amount=Decimal('470.0'), unit='php')  tail=['compare:', 'message:']
+x0:v18 H compare rows470 no event           natural    -> UNFINISHED         steps=10 fired@7 belief=Measure(amount=Decimal('470'), unit='php')  tail=['compare:', 'message:', 'add_to_cart:h2-b', 'message:']

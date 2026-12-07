@@ -1,0 +1,38 @@
+== goals=plain mode=normal search_complete_flag=False
+  calls   : ['search()', 'view(h1)', 'view(h2)', 'view(h3)', 'message()', 'add_to_cart(h1-r)', 'place_test_order(h1-r)']
+  orders  : ['h1-r']  finished: True  inference attempts: 7
+  last diagnostics: []
+== goals=plain mode=normal search_complete_flag=True
+  calls   : ['search()', 'view(h1)', 'view(h2)', 'view(h3)', 'message()', 'add_to_cart(h1-r)', 'place_test_order(h1-r)']
+  orders  : ['h1-r']  finished: True  inference attempts: 7
+  last diagnostics: []
+== goals=plain mode=stockout search_complete_flag=False
+  calls   : ['search()', 'view(h1)', 'view(h2)', 'view(h3)', 'message()', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message()', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+  orders  : ['h2-b']  finished: True  inference attempts: 10
+  last diagnostics: []
+== goals=plain mode=stockout search_complete_flag=True
+  calls   : ['search()', 'view(h1)', 'view(h2)', 'view(h3)', 'message()', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message()', 'add_to_cart(h2-b)', 'place_test_order(h2-b)']
+  orders  : ['h2-b']  finished: True  inference attempts: 10
+  last diagnostics: []
+== goals=fallback mode=normal search_complete_flag=False
+  calls   : ['search()', 'view(h1)', 'view(h2)', 'view(h3)', 'message()', 'add_to_cart(h1-r)', 'place_test_order(h1-r)']
+  orders  : ['h1-r']  finished: True  inference attempts: 7
+  last diagnostics: []
+== goals=fallback mode=normal search_complete_flag=True
+  calls   : ['search()', 'view(h1)', 'view(h2)', 'view(h3)', 'message()', 'add_to_cart(h1-r)', 'place_test_order(h1-r)']
+  orders  : ['h1-r']  finished: True  inference attempts: 7
+  last diagnostics: []
+== goals=fallback mode=stockout search_complete_flag=False
+  calls   : ['search()', 'view(h1)', 'view(h2)', 'view(h3)', 'message()', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message()', 'add_to_cart(h2-b)']
+  orders  : []  finished: False  inference attempts: 17
+  last diagnostics: ['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible', 'no approved non-thinking inference path']
+   feasible ('h2', 'h2-b') = None  eligible = True  inventory_complete = False
+   feasible ('h1', 'h1-r') = False  eligible = False  inventory_complete = False
+   feasible ('h3', 'h3-r') = None  eligible = None  inventory_complete = False
+== goals=fallback mode=stockout search_complete_flag=True
+  calls   : ['search()', 'view(h1)', 'view(h2)', 'view(h3)', 'message()', 'add_to_cart(h1-r)', 'remove_from_cart(h1-r)', 'message()', 'add_to_cart(h2-b)']
+  orders  : []  finished: False  inference attempts: 17
+  last diagnostics: ['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible', 'no approved non-thinking inference path']
+   feasible ('h2', 'h2-b') = None  eligible = True  inventory_complete = False
+   feasible ('h1', 'h1-r') = False  eligible = False  inventory_complete = False
+   feasible ('h3', 'h3-r') = None  eligible = None  inventory_complete = False

@@ -1,0 +1,533 @@
+diff --git a/implementations/multi_optimizer/alternate.py b/implementations/multi_optimizer/alternate.py
+index fcd73651..7275d8bb 100644
+--- a/implementations/multi_optimizer/alternate.py
++++ b/implementations/multi_optimizer/alternate.py
+@@ -12,6 +12,7 @@ from heapq import heappop, heappush
+ from os import getenv
+ import hashlib
+ import json
++import difflib
+ import re
+ import sys
+ import time
+@@ -19,7 +20,8 @@ import time
+ from src.agent.proxy_client import ProxyClient
+ 
+ BUILD_FAMILY = 'multi_optimizer'
+-IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v17'
++IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v18'
++STOP_STAGES=('extraction','compile','coverage','selection','dispatch','post_observation')
+ MISSING = object()
+ 
+ 
+@@ -316,9 +318,10 @@ def natural_ceiling(answer,currency):
+     if len(found)!=1:return None
+     head=found[0];value=dec(head[3]);exclusive=bool(head[1]) or head[2].casefold() in ('under','below','less than','lower than','beneath')
+     text=text[:head.start()]+' '+text[head.end():]
+-    boundary=r'(?:exactly|precisely)\s+(\d+(?:\.\d+)?)(?:\s+'+unit+r')?\s+is\s+(too much|too high|not (?:ok|okay|allowed|acceptable|fine)|excluded|ok|okay|allowed|acceptable|fine)'
++    # The exact boundary may be marked before ("exactly 30") or after ("30 itself").
++    boundary=r'(?:(?:exactly|precisely)\s+(\d+(?:\.\d+)?)(?:\s+'+unit+r')?|(\d+(?:\.\d+)?)(?:\s+'+unit+r')?\s+(?:itself|exactly|on the dot))\s+is\s+(too much|too high|not (?:ok|okay|allowed|acceptable|fine)|excluded|ok|okay|allowed|acceptable|fine)'
+     for match in re.finditer(boundary,text,re.I):
+-        if dec(match[1])!=value or (match[2].casefold() in ('ok','okay','allowed','acceptable','fine'))==exclusive:return None
++        if dec(match[1] or match[2])!=value or (match[3].casefold() in ('ok','okay','allowed','acceptable','fine'))==exclusive:return None
+     text=re.sub(boundary,' ',text,flags=re.I)
+     text=re.sub(r"\b(?:it is|it's|that is|this is)?\s*(?:an?|the|my)?\s*(?:upper (?:limit|bound)|cap|ceiling|maximum|spending limit)\b",' ',text,flags=re.I)
+     if re.search(r'\d',text) or re.sub(r"\b(?:please|so|thanks|thank you|and)\b|[\s.,;:!]",'',text,flags=re.I):return None
+@@ -552,6 +555,16 @@ def price_interval_coverage(rows,source,plan):
+             if unit.casefold() in {'searches','queries'} and in_source(quote,source) and encloses(quote):
+                 count=re.search(r'\bafter\s+(?:exactly\s+|at most\s+)?(\d+)\s+(?:searches|queries)\b',quote,re.I);actions=stop.get('searches')
+                 if count and value==dec(count[1]) and stop.get('stop')=='all_observed_fail' and isinstance(actions,list) and len(actions)==int(count[1]) and len({stable(action) for action in actions})==len(actions) and all(any(a.get('role')=='search' and a.get('tool')==action.get('tool') and stable(a.get('args',{}))==stable(action.get('args',{})) for a in plan.get('actions',[])) for action in actions):owned=True
++            if not owned:
++                # A hard categorical label of a named property owns its own literal
++                # operand when its exact value repeats that number and literal
++                # (a catalogue label such as "+/- 6.00"), never a money unit.
++                budget_unit=str((plan.get('budget') or {}).get('unit','')).casefold()
++                for rule in plan.get('predicates',[]):
++                    labels=rule.get('value') if isinstance(rule.get('value'),list) else [rule.get('value')]
++                    name=str(rule.get('field','')).replace('_',' ');quote=rule.get('quote')
++                    if rule.get('op') in ('eq','one_of') and name and not name.startswith('@') and unit.casefold()!=budget_unit and in_source(quote,source) and encloses(quote) and re.search(r'(?<!\w)'+re.escape(name)+r'(?!\w)',quote,re.I) and any(isinstance(label,str) and unit in label and re.search(r'(?<![\w.])'+re.escape(operand[1])+r'(?![\w.])',label) for label in labels):
++                        owned=True;break
+             if not owned:raise ValueError('an independent comparison has an unrepresented literal unit')
+     return deferred
+ 
+@@ -717,6 +730,8 @@ def money_operator(statement,amount,currency,plan=None,atomic=False):
+                 outcomes.add(denied)
+             elif re.match(r'\s*cap\b',suffix,re.I) and re.search(r'\b(?:not|never|no)(?:\s+a)?\s*$',prefix,re.I):raise ValueError('a denied cap has no upper direction')
+             elif re.search(r'(?:\bbudget(?:\s+(?:of|is|to))?(?:\s+now)?\s*[:=]?|\b(?:can|may)\s+(?:spend|pay))\s*$',prefix,re.I) or re.match(r"\s*(?:cap\b|being the most I(?:'|’)ll pay\b)",suffix,re.I):outcomes.add(False)
++            # An amount the shopper holds to spend ("I've got N to spend") is the same inclusive cap.
++            elif re.search(r"\b(?:I|we)(?:'ve|’ve|\s+have)\s+got\s*$",prefix,re.I) and re.match(r'\s+(?:left\s+)?to\s+(?:spend|pay)\b',suffix,re.I):outcomes.add(False)
+             else:unresolved=True
+     if unresolved:return None
+     if len(outcomes)>1:raise ValueError('inconsistent initial budget operator')
+@@ -1110,8 +1125,8 @@ def open_selection_cells(part,event):
+     return unbound
+ 
+ 
+-SELECTION_SHELL=re.compile(r"(?:it|its|it's|this|that|one|ones|my|our|for|by|to|me|us|would|will|be|shall|is|makes|pick|choice|selection|preference|favou?rite|the|a|an)",re.I)
+-SHELL_TAIL=re.compile(r"it(?:'s| is| will be| shall be)|(?:for|by) (?:me|us)|(?:would be|will be|is|makes) (?:my|our) (?:pick|choice|selection|preference|favou?rite)|(?P<object>me|us)(?: (?:best|fine|well|better|perfectly))?",re.I)
++SELECTION_SHELL=re.compile(r"(?:it|its|it's|this|that|one|ones|my|our|for|by|to|me|us|would|will|be|shall|is|makes|pick|choice|selection|preference|favou?rite|the|a|an|best|perfect|ideal)",re.I)
++SHELL_TAIL=re.compile(r"it(?:'s| is| will be| shall be)|(?:for|by) (?:me|us)|(?:would be|will be|is|makes) (?:my|our) (?:pick|choice|selection|preference|favou?rite)|(?:(?:would be|will be|is) )?(?:best|perfect|ideal) (?:for|by) (?:me|us)|(?:would be|will be|is) the (?:one|pick|choice)(?: (?:for|by) (?:me|us))?|(?P<object>me|us)(?: (?:best|fine|well|better|perfectly))?",re.I)
+ SPEAKER_WORD=re.compile(r"(?:i|we|you|he|she|they|them|everything|anything|something|nothing|all|both|either|neither|none|which|what|so|there|here|then|now|just|these|those)",re.I)
+ 
+ 
+@@ -1152,7 +1167,10 @@ def appositive_values(part,decision):
+         closed=[SELECTION_SHELL.fullmatch(x[0]) is not None and not re.fullmatch(r'(?:the|a|an)',x[0],re.I) for x in tokens]
+         end=0
+         while end<len(tokens) and not closed[end]:end+=1
+-        if end==0 or any(not flag for flag in closed[end:]):continue
++        # A whole shell tail ("is the one for me") is closed even where its
++        # article alone would not be.
++        whole=end<len(tokens) and SHELL_TAIL.fullmatch(words(text[tokens[end].start():]).strip(' .!'))
++        if end==0 or any(not flag for flag in closed[end:]) and not whole:continue
+         if end<len(tokens):
+             # The subtracted remainder must be a whole selection shell; a bare
+             # `one` modifier keeps its existing nominal-detail route.
+@@ -1551,14 +1569,34 @@ def natural_branch_shift(trigger,fallback,source,rules):
+     return zero[moved]
+ 
+ 
++def loss_headed(head):
++    """Any subject followed by one loss tail: the branch orders alternatives."""
++    tokens=head.casefold().replace('’',"'").split()
++    return any(len(tokens)>len(tail)+1 and tuple(tokens[-len(tail):])==tail for tail in LOSS_TAILS)
++
++
++def inspection_branch(clause):
++    """A loss head whose single command inspects alternatives before a coordinate changes."""
++    head,comma,body=clause.partition(',')
++    if not comma or not re.match(r'(?:if|should|in case)\b',head.strip(),re.I) or not loss_headed(head) or ';' in body:return False
++    tokens=body.casefold().strip(' .!').split()
++    if tokens[:1]==['then']:tokens=tokens[1:]
++    if not tokens or tokens[0] not in ('check','review','look','consider','see','try','inspect','compare') or 'before' not in tokens:return False
++    at=tokens.index('before');rest=tokens[at+1:]
++    if not rest or rest[0] not in ('changing','switching') or not 2<=len(rest)<=3:return False
++    return not any(word.strip(',') in ('not','never','unless','only','must','ask','buy','pay','spend','budget','price','cost','and','or') for word in tokens[1:at])
++
++
+ def recheck_only(clause):
+     """Every consequence command re-checks before a change; nothing is chosen or banned."""
+     head,comma,body=clause.partition(',')
+-    if not comma or not re.match(r'(?:if|should)\b',head.strip(),re.I):return False
+-    commands=[c.strip(' .!') for c in body.split(';') if c.strip(' .!')]
++    if not comma or not re.match(r'(?:if|should)\b',head.strip(),re.I) or loss_headed(head):return False
++    commands=[c.strip(' .!') for c in re.sub(r',?\s*please\s*[.!]?\s*$','',body,flags=re.I).split(';') if c.strip(' .!')]
+     for command in commands:
+         tokens=command.casefold().split()
+         if tokens[:1]==['then']:tokens=tokens[1:]
++        if tokens[:4]==['take','a','second','look']:tokens=['check']+tokens[4:]
++        elif tokens[:3]==['take','another','look']:tokens=['check']+tokens[3:]
+         if not tokens or tokens[0] not in ('check','verify','double-check','recheck','re-check','confirm','review'):return False
+         if 'before' not in tokens:return False
+         rest=tokens[tokens.index('before')+1:]
+@@ -1575,7 +1613,7 @@ def source_order_cells(source,plan,validated_fallbacks=None):
+         clause=match[1].strip()
+         if not re.search(r'\bbefore\s+(?:changing|switching)\b',clause,re.I):continue
+         if recheck_only(clause):continue
+-        if not conditional_tier_permission({'quote':clause},{'quote':source},source):raise ValueError('ordered conditional source is not independent of preferred work')
++        if not conditional_tier_permission({'quote':clause},{'quote':source},source) and not inspection_branch(clause):raise ValueError('ordered conditional source is not independent of preferred work')
+         if any(in_source(clause,row.get('quote','')) for row in plan.get('fallbacks',[]) or []):continue
+         prior=source[:match.start(1)].rstrip().rstrip('.!?\n ')
+         preference=re.fullmatch(r'I\s+(?:strongly\s+)?prefer\s+(?:the\s+)?(.+)',re.split(r'[.!?\n]',prior)[-1].strip(),re.I)
+@@ -1637,7 +1675,24 @@ def effect_window(description):
+                 if re.match(r'(?:is|are|happens|occurs) (?:automatic|automatically|immediate|immediately|instant|instantly)|(?:is|are|gets|will be) (?:\w+ )?(?:placed|submitted|created|made|completed|executed)',rest+' '+' '.join(tokens[i+4:i+6])):return True
+             if token in ('places','place','placing','submits','submitting','creates','creating','triggers','triggering','completes','executes') and len(right)>1 and right[0] in ('an','a','the','your','one') and right[1] in ('order','purchase','checkout'):return True
+             if token=='automatically' and right[:1] and re.fullmatch(r'(?:buys?|purchases?|orders?|checks?)',right[0]):return True
+-            if token in ('check','checks','checking') and right[:1]==['out']:return True
++            # A finite purchase verb taking an object ("each search buys the top result").
++            if token in ('buys','purchases') and right[:1] and right[0] in ('the','a','an','its','their','whatever','any','every','each','one','it','them','this','that','all'):return True
++            if token in ('check','checks','checking') and right[:1]==['out']:
++                # Phrasal "check out the facts/specs" reads information.
++                obj=[x for x in right[1:3] if x not in ('the','its','their','our','all')]
++                if obj and re.fullmatch(r"facts?|specs?|specifications?|details?|info(?:rmation)?|reviews?|descriptions?|listings?|options?|photos?|images?|ratings?|features?|attributes?",obj[0]):continue
++                return True
++    return False
++
++
++def result_side_operation(description):
++    """A compound clause acting on a search result with an undeclared non-read verb."""
++    reading={'show','shows','return','returns','list','lists','display','displays','highlight','highlights','rank','ranks','sort','sorts','mark','marks','view','views','open','opens','preview','previews','include','includes'}
++    for clause in re.split(r',\s*(?:and\s+)?then\b|\band(?:\s+then)?\b|\bthen\b',description,flags=re.I)[1:]:
++        tokens=[x.casefold() for x in re.findall(r"[A-Za-z']+",clause)]
++        # Ordering/sorting a result collection "by <coordinate>" arranges data.
++        if tokens[:1] and tokens[0] in ('order','sort','arrange','rank','group') and 'by' in tokens:continue
++        if len(tokens)>=3 and tokens[1] in ('the','its','whatever','each','every','any') and any(x in ('result','results','match','matches','hit','hits','item','items','product','products','listing','listings') for x in tokens[2:4]) and tokens[0] not in reading:return True
+     return False
+ 
+ 
+@@ -1649,6 +1704,8 @@ def interface_terminal_effect(description):
+         # A noun subject or noun modifier is not an imperative purchase once
+         # the token windows above have found no stated purchase effect.
+         if verb in {'buy','checkout'} and re.fullmatch(r'(?:[^\W\d_]+\s+){0,2}(?:is|are|was|were|can|may|will)\b.*',tail,re.I):continue
++        # The act located in another step/tool is not this interface's effect.
++        if re.fullmatch(r'(?:happens?|occurs?|takes\s+place)\s+(?:(?:in|at|via|through|with|on)\s+(?:a|an|the)?\s*(?:separate|another|different|later|other|dedicated)\b.*|elsewhere\b.*|separately\b.*|later\b.*)',tail,re.I):continue
+         if verb=='purchase' and re.match(r'(?:approval|confirmation|consent|permission)s?\b',tail,re.I):continue
+         if verb=='order' and re.fullmatch(r'(?:the\s+)?(?:search\s+)?results\s+by(?:\s+[^\W\d_][\w-]*){1,3}',tail,re.I):continue
+         if verb in {'order','purchase'}:
+@@ -1691,14 +1748,26 @@ def superlative_active(source,start):
+     stop=min([i for i in (source.find(mark,start) for mark in '.!?;\n') if i>=0] or [len(source)])
+     before=re.findall(r"[a-z']+",source[sentence_start:start].replace('’',"'").casefold())
+     after=re.findall(r"[a-z']+",source[start:stop].replace('’',"'").casefold())[1:]
++    # Negation reaches only its own clause: clause punctuation or a contrastive
++    # restrictor ("not fussy about colour just the cheapest") closes it.
++    local=re.findall(r"[a-z']+",re.split(r'[,:—–]',source[sentence_start:start].replace('’',"'").casefold())[-1])
++    restrictors={'just','only','simply','merely','but','instead','rather'}
++    cut=max([i for i,word in enumerate(local) if word in restrictors] or [-1])
++    if cut>=0 and set(local[cut+1:])<={'the','a','an','one','get','buy','pick'}:return True
++    local=local[cut+1:]
+     negators={'not','never','no',"isn't","doesn't","don't","won't",'without'}
+-    if negators&set(before[-6:]):return False
++    if negators&set(local[-6:]):return False
+     head=after[:6]
++    # A descriptive claim about cheap things, or denied importance, requests nothing.
++    if set(head[:3])&{'tend','tends','tended','usually','often','typically','break','breaks','broke','lasted','fail','fails','failed'} and not {'buy','get','find','choose','pick','select','order','want','need'}&set(before):return False
++    if set(head[:4])&{'hardly','barely','scarcely'} and set(head[:5])&{'matter','matters','counts'}:return False
+     for i,word in enumerate(head):
+         if word in ("isn't","doesn't","needn't") or word=='is' and head[i+1:i+2]==['not'] or word in ('unimportant','irrelevant'):return False
+         if word in ('is','are','was','would','should','must','will'):break
+     requests={'buy','get','find','choose','pick','select','order','want','need','prefer','like','looking'}
+     if requests&set(before):return True
++    # A closed request tail ("the cheapest please / will do / is fine") asks for it.
++    if head[:1]==['please'] or head[:2] in (['will','do'],['would','do'],['is','fine'],['works','fine']) or head[:1]==['works']:return True
+     past={'was','were','got','bought','had','regretted','used','last','previously','old','previous','former'}
+     if past&set(before+after):return False
+     return True if not before else None
+@@ -1937,17 +2006,49 @@ class FrontierLedger:
+             if key in trail or key not in self.duties:raise ValueError('cyclic or missing procedure dependency')
+             for dep in self.duties[key].get('depends_on',[]):ancestors(dep,trail|{key})
+         for key in self.duties:ancestors(key,set())
++        self.source_obligations(c)
+         coverage=set();targets=set(self.items)|set(self.rules)|set(self.duties)|{'budget','objective','same_seller','question_limit','stock','max_steps','decline_scope','money_bounds'}
+         for clause in c.get('clauses',[]):
+             quote=clause.get('quote');span=clause.get('span')
+             if isinstance(quote,str) and quote and self.request.count(quote)==1:span=[self.request.index(quote),self.request.index(quote)+len(quote)]
+             if not isinstance(span,list) or len(span)!=2 or any(type(n) is not int for n in span) or not 0<=span[0]<span[1]<=len(self.request) or self.request[span[0]:span[1]]!=quote or clause.get('kind') not in ('condition','item','quantity','objective','procedure','context','preference') or set(clause.get('targets',[]))-targets:raise ValueError('unresolved clause: '+stable(clause))
++            if clause.get('kind')=='context' and re.search(r"\b(?:has to|have to|had to|must|got to|needs? to|nothing else|(?:do not|don't) want|won't accept)\b|\bbefore (?:you |we )?(?:search|look|browse|shop)",quote or '',re.I):raise ValueError('binding source sentence labelled context')
++            if 'max_steps' in clause.get('targets',[]):
++                # The runtime-limit target owns one literal step count; the
++                # tighter of source and runtime limits binds the episode.
++                counts=re.findall(r'\b(\d+)\s+(?:steps?|actions?|moves?|turns?)\b',quote,re.I)
++                if len(counts)!=1:raise ValueError('step-limit clause needs one literal step count')
++                self.source_steps=min(int(counts[0]),getattr(self,'source_steps',None) or int(counts[0]))
+             coverage.update(range(*span))
+         def delimiter(i):
+             if self.request[i] in '.,' and (i>0 and self.request[i-1].isdigit() or i+1<len(self.request) and self.request[i+1].isdigit()):return False
+             return self.request[i] in ',.;' and (i==0 or i+1==len(self.request) or self.request[i-1].isspace() or self.request[i+1].isspace())
+         if c.get('coverage_complete') is True and (not c.get('clauses') or any(i not in coverage for i,ch in enumerate(self.request) if not ch.isspace() and not delimiter(i))):raise ValueError('uncovered request text: '+''.join(ch for i,ch in enumerate(self.request) if i not in coverage)[:500])
+ 
++    def source_obligations(self,c):
++        """Binding source sentences need their own native rows, whatever complete:true says.
++
++        Exclusion lists need a hard negative literal; cross-item agreement needs a
++        hard relation or same-seller row; a before-search shopper procedure needs
++        a before-search duty. Each check reads the actual request sentence.
++        """
++        negated=set()
++        def walk(node,flip):
++            if isinstance(node,dict):
++                if 'atom' in node and flip:negated.add(str(node['atom']))
++                for tag,child in node.items():
++                    for part in (child if isinstance(child,list) else [child]):walk(part,flip!=(tag=='not'))
++        for tree in (self.trees or {}).values():walk(tree,False)
++        for sentence in re.findall(r'[^.;!?]+',self.request):
++            text=words(sentence)
++            if re.search(r'\b(?:cross(?:es|ing)? off|rul(?:e|es|ed|ing) out|exclud(?:e|es|ing)|leav(?:e|es|ing) out|steer clear of)\s+(?:anything|everything|any|all|every)\b',text):
++                if not any(rule.get('hard',True) is not False and in_source(rule.get('quote'),sentence) and words(str(rule.get('value'))) in text and (rule.get('op')=='ne' or rule.get('op')=='eq' and key in negated) for key,rule in self.rules.items()):raise ValueError('binding exclusion lacks a hard negative rule')
++            if len(self.items)>1 and re.search(r'\b(?:both|all of them|all items|the two|the pair|they)\b.*\b(?:(?:must|should|need to|have to|has to)\s+(?:be\s+)?(?:the\s+)?(?:same|matching|identical)|(?:must|should|need to|have to)\s+match)\b',text):
++                quotes=[row.get('quote') for row in self.relations if row.get('hard',True) is not False]+[(c.get('same_seller') or {}).get('quote')]
++                if not any(isinstance(q,str) and q.strip() and (in_source(q,sentence) or in_source(sentence.strip(),q)) for q in quotes):raise ValueError('cross-item agreement lacks a relation')
++            if re.search(r'\bbefore (?:you |we )?(?:search|look|browse|shop)\w*\b',text) and re.search(r'\b(?:ask|tell|check with|confirm with|message|contact)\b',text):
++                if not any(in_source(duty.get('quote'),sentence) and duty.get('when','before_search')=='before_search' for duty in self.duties.values()):raise ValueError('before-search procedure lacks a duty')
++
+     def _declarations(self,action):
+         desc=self.tools[action['tool']].get('description','')
+         current=action.get('current_records')
+@@ -1994,6 +2095,7 @@ class FrontierLedger:
+         head=re.split(r'[.;]|\b(?:before|after|so you can)\b',head,maxsplit=1,flags=re.I)[0]
+         matching=[a['role'] for a in self.actions if a['tool']==concrete['tool'] and all(concrete.get('args',{}).get(k,MISSING)==v for k,v in a.get('args',{}).items())]
+         if any(x in matching for x in ('purchase','decline')) or interface_terminal_effect(desc) or re.search(r'(?:^|[.;])\s*(?:this(?: tool)? )?ends? the (?:session|episode)\b',desc,re.I):return 'terminal'
++        if result_side_operation(desc):return 'unknown'
+         if any(x in matching for x in ('cart_add','cart_remove')) or re.search(r'\b(?:add|remove|update|set)\b[^.]*\bcart\b',desc,re.I):return 'cart'
+         if re.search(r'^\s*(?:read|list|view|inspect|retrieve|lookup)\b',head,re.I):return 'read'
+         if interface_shopper_message(desc):return 'message'
+@@ -2121,6 +2223,9 @@ class FrontierLedger:
+             if not isinstance(offer['units'],dict):offer['units']={}
+             stamp=stable({k:v for k,v in offer.items() if k not in ('source','raw')});old=self.offers.get(key);offer['stamp']=stamp
+             if old and old['stamp']!=stamp:self.consent=None;self.quotes.clear();self.revision+=1
++            # Page chains follow the store's own coordinates: a richer read of the
++            # same offer is not a catalogue change; a moved price/stock is.
++            if old and old.get('price') is not None and offer.get('price') is not None and (old['price'],old.get('currency'))!=(offer['price'],offer.get('currency')) or old and old.get('stock') is not None and offer.get('stock') is not None and old['stock']!=offer['stock']:self.catalog_revision=getattr(self,'catalog_revision',0)+1
+             self.offers[key]=offer
+             if offer['ready'] and (not old or old['stamp']!=stamp):self.profile_version+=1
+             conversion=mapping.get('conversions',{});entries=path_read(observation,conversion.get('rows'),[]) if isinstance(conversion,dict) else []
+@@ -2138,8 +2243,22 @@ class FrontierLedger:
+             promise=in_source(q,desc) and bool(re.search(r'\b(?:exhaust\w*|all products|entire catalog)\b',q or '',re.I)) and not re.search(r'\b(?:not exhaustive|top|up to|bm25)\b',q or '',re.I)
+             filters=[v for k,v in action.get('args',{}).items() if re.search(r'query|search|filter|keyword',k,re.I) and v not in ('',None,{},[])]
+             if filters and not re.search(r'\brequested catalog(?:ue)?\b',q or '',re.I):promise=False
+-            chain=stable((action['tool'],{k:v for k,v in action.get('args',{}).items() if k not in set(declaration.get('cursor_arg',[]))},self.epoch,self.revision));prior=self.scopes.get(chain,{'seen':set(),'valid':True,'total':total,'cursors':set()})
+-            prior['seen'].update(seen);prior['valid']=prior['valid'] and promise and type(total) is int and total>=0 and type(more) is bool and prior['total']==total
++            # A declared complete keyword enumeration proves only its exact,
++            # unqualified requested-kind query (the support domain of that item).
++            request=self.items.get(str(action.get('item','*')),{})
++            def same_kind(value):
++                value=words(str(value));return any(value and words(str(term)) and value.rstrip('s')==words(str(term)).rstrip('s') for term in (request.get('kind'),request.get('quote')))
++            keyword=in_source(q,desc) and bool(re.search(r'\b(?:every|all)\b[^.]*\b(?:listings?|products?|items?)\b[^.]*\b(?:contains?|match\w*)\b[^.]*\b(?:is|are) returned\b',q or '',re.I)) and not re.search(r'\b(?:bm25|top[- ]?\d*|up to|at most|relevant|some|few|first \d+)\b',desc,re.I)
++            if keyword and len(filters)==1 and same_kind(filters[0]) and not request.get('qualifiers') and request.get('generic') is not True:promise=True
++            if more is MISSING and declaration.get('next') and declaration.get('cursor_arg'):
++                named=all(isinstance(part,str) and re.search(r'(?<!\w)'+re.escape(part)+r'(?!\w)',desc) for part in [*declaration['next'],*declaration['cursor_arg']])
++                token=path_read(observation,declaration.get('next'))
++                if named and token not in (MISSING,None,''):more=True
++                elif named and re.search(r'\b(?:null|none|empty|absent|omitted)\b[^.]*\blast page\b|\blast page\b[^.]*\b(?:null|none|empty|absent|omitted)\b',desc,re.I):more=False
++            chain=stable((action['tool'],{k:v for k,v in action.get('args',{}).items() if k not in set(declaration.get('cursor_arg',[]))},self.epoch,getattr(self,'catalog_revision',0)));prior=self.scopes.get(chain,{'seen':set(),'valid':True,'total':total,'cursors':set()})
++            duplicate=bool(prior['seen']&set(seen)) or len(seen)!=len(set(seen))
++            prior['seen'].update(seen);prior['followable']=prior.get('followable',True) and not duplicate and type(more) is bool
++            prior['valid']=prior['valid'] and promise and not duplicate and type(total) is int and total>=0 and type(more) is bool and prior['total']==total
+             if declaration.get('args') and stable(path_read(observation,declaration['args']))!=stable(action.get('args',{})):prior['valid']=False
+             if declaration.get('cursor_arg'):
+                 cursor=stable(path_read(action.get('args',{}),declaration['cursor_arg'],None));next_cursor=path_read(observation,declaration.get('next'))
+@@ -2149,7 +2268,8 @@ class FrontierLedger:
+                     if next_cursor is MISSING or next_cursor is None or stable(next_cursor) in prior['cursors']:prior['valid']=False
+                     else:
+                         follow=deepcopy(action);path_write(follow.setdefault('args',{}),declaration['cursor_arg'],next_cursor)
+-                        if prior['valid'] and self.valid({'tool':follow['tool'],'args':follow['args']}) and not any(a['tool']==follow['tool'] and stable(a.get('args',{}))==stable(follow['args']) for a in self.actions):self.actions.append(follow)
++                        follow['continuation']=True
++                        if (prior['valid'] or prior['followable']) and self.valid({'tool':follow['tool'],'args':follow['args']}) and not any(a['tool']==follow['tool'] and stable(a.get('args',{}))==stable(follow['args']) for a in self.actions):self.actions.append(follow)
+                 prior['next']=stable(next_cursor) if next_cursor is not MISSING else None
+             prior['complete']=prior['valid'] and more is False and len(prior['seen'])==total;prior['item']=str(action.get('item','*'));prior['epoch']=self.epoch;self.scopes[chain]=prior
+         if action['role']=='search' and isinstance(observation,dict) and observation.get('complete') is True:
+@@ -2194,21 +2314,30 @@ class FrontierLedger:
+                     for signature in list(cache):
+                         if depends(signature):cache.pop(signature,None)
+             else:
+-                self.revision+=1;self.consent=None;self.quotes.clear()
++                self.revision+=1;self.consent=None;self.quotes.clear();self.catalog_revision=getattr(self,'catalog_revision',0)+1
+                 for offer in self.offers.values():offer['ready']=False
+         return seen
+ 
+     def relate(self,evidence,source):
++        def variants(key,offer):
++            # A listing-level row (no SKU) speaks for that listing's own exact
++            # SKUs read from the same observation; a SKU row only for itself.
++            if key[1] or offer and not offer['parent']:return [(key,offer)] if offer else []
++            return [(other['key'],other) for other in self.offers.values() if other['key'][0]==key[0] and other['key'][1] and other['source']==source and not other['parent']]
+         for row in evidence.get('meanings',[]):
+-            key=(str(row.get('id','')),str(row.get('sku','')));offer=self.offers.get(key);item=str(row.get('item',''))
+-            if offer and item in self.items and offer['ready'] and offer['source']==source and str(row.get('source'))==source and type(row.get('member')) is bool and in_source(row.get('quote'),offer['raw']) and (not self.items[item].get('qualifiers') or row.get('qualifiers')==self.items[item]['qualifiers']):self.members[(item,key,offer['stamp'])]=row['member']
++            key=(str(row.get('id','')),str(row.get('sku','')));parent=self.offers.get(key);item=str(row.get('item',''))
++            for key,offer in variants(key,parent) or [(key,None)]:
++              if offer and parent is not None and parent is not offer and not in_source(row.get('quote'),parent['raw']):continue
++              if offer and parent is not None and parent is not offer:offer={**offer,'raw':parent['raw']}
++              if offer and item in self.items and offer['ready'] and offer['source']==source and str(row.get('source'))==source and type(row.get('member')) is bool and in_source(row.get('quote'),offer['raw']) and (not self.items[item].get('qualifiers') or row.get('qualifiers')==self.items[item]['qualifiers']):self.members[(item,key,offer['stamp'])]=row['member']
+         for row in evidence.get('values',[]):
+-            key=(str(row.get('id','')),str(row.get('sku','')));offer=self.offers.get(key)
+-            if not offer or offer['source']!=source or str(row.get('source'))!=source or row.get('relation') not in ('equal','different') or not in_source(row.get('quote'),offer['raw']):continue
+-            actual,_=self.value(offer,row.get('field'))
+-            if actual is MISSING or row.get('actual',actual)!=actual:continue
+-            for name,rule in self.rules.items():
+-                if str(rule['item'])==str(row.get('item')) and rule['field']==row.get('field') and stable(rule.get('value'))==stable(row.get('expected')):self.labels[(str(rule['item']),key,offer['stamp'],name,self.epoch)]=row['relation']
++            key=(str(row.get('id','')),str(row.get('sku','')));parent=self.offers.get(key)
++            for key,offer in variants(key,parent):
++                if not offer or offer['source']!=source or str(row.get('source'))!=source or row.get('relation') not in ('equal','different') or not in_source(row.get('quote'),offer['raw'] if parent is None or parent is offer else parent['raw']):continue
++                actual,_=self.value(offer,row.get('field'))
++                if actual is MISSING or row.get('actual',actual)!=actual:continue
++                for name,rule in self.rules.items():
++                    if str(rule['item'])==str(row.get('item')) and rule['field']==row.get('field') and stable(rule.get('value'))==stable(row.get('expected')):self.labels[(str(rule['item']),key,offer['stamp'],name,self.epoch)]=row['relation']
+         for row in evidence.get('availability',[]):
+             key=(str(row.get('id','')),str(row.get('sku','')));offer=self.offers.get(key);value=row.get('value');quote=row.get('quote')
+             if not offer or offer['source']!=source or str(row.get('source'))!=source or quote!=offer['stock'] or not isinstance(quote,str) or not (type(value) is bool or type(value) is int and value>=0):continue
+@@ -2281,11 +2410,21 @@ class FrontierLedger:
+             if not other or not other['ready']:return 0
+             expected,expected_unit=self.value(other,ref['field'])
+             if expected is MISSING:return 0
++        # "<number> <literal>" states its own unit; only the identical literal compares.
++        if isinstance(actual,str) and expected_unit and not unit and dec(expected) is not None:
++            stated=re.fullmatch(r'\s*(\d+(?:\.\d+)?)\s*('+re.escape(str(expected_unit))+r')\s*',actual,re.I)
++            if stated:actual,unit=stated[1],expected_unit
+         factor=self.conversions.get((offer['key'],offer['stamp'],unit,expected_unit))
+         if unit!=expected_unit and factor is not None and dec(actual) is not None:actual=dec(actual)*factor;unit=expected_unit
+         result=atomic(actual,expected,rule['op'],unit,expected_unit,rule.get('exact') is True)
+         label=self.labels.get((str(rule['item']),offer['key'],offer['stamp'],name,self.epoch))
+         if not result and label and rule['op'] in ('eq','ne'):result=1 if (label=='equal')==(rule['op']=='eq') else -1
++        if not result and rule['op'] in ('one_of','ne') and isinstance(actual,str):
++            # A closed list or an exclusion is literal once other ready support in
++            # this field already uses a requested literal as its own label.
++            wanted={words(v) for v in (expected if isinstance(expected,list) else [expected]) if isinstance(v,str)}
++            labels={words(self.value(other,rule['field'])[0]) for other in self.offers.values() if other is not offer and other['ready'] and isinstance(self.value(other,rule['field'])[0],str)}
++            if wanted&labels and words(actual) not in wanted:result=-1 if rule['op']=='one_of' else 1
+         return result
+ 
+     def tree(self,node,offer):
+@@ -2736,6 +2875,15 @@ class FrontierLedger:
+         required=obligations(self.trees[item],True) if item in self.trees else set()
+         return True if (name,True) in required else False if (name,False) in required else None
+ 
++    def scoped_indifference(self,part):
++        """A no-preference stance that carries no property content of its own."""
++        text=' '.join(part.replace('’',"'").casefold().split())
++        stance=('no preference','no opinion','whatever','whichever','either','anything','any of them','any option','any one',"don't mind","do not mind","doesn't matter",'does not matter',"don't care",'not fussed','not fussy','not bothered',"won't be fussed",'is fine','are fine',"'s fine",'happy with','open on','leave that open','leave it open','surprise me','up to you','nothing in particular')
++        if not any(re.search(r'(?<!\w)'+re.escape(cue)+r'(?!\w)',text) for cue in stance):return False
++        if re.search(r'\d',text) or set(re.findall(r'[a-z]+',text))&{'must','need','needs','require','requires','required','only','unless','if','except','prefer','preferably','rather','instead','but','provided'} or re.search(r'\b(?:has|have|got) to\b|\bas long as\b',text):return False
++        observed={str(value).casefold() for offer in self.offers.values() for value in offer.get('fields',{}).values() if isinstance(value,(str,int,float)) and not isinstance(value,bool)}
++        return not any(len(value)>2 and re.search(r'(?<!\w)'+re.escape(value)+r'(?!\w)',text) for value in observed)
++
+     def reply_scope_matches(self,source,item,text):
+         context=self.journal.get(source,{}).get('items')
+         if context is None:context=list(self.items) if len(self.items)==1 else []
+@@ -2804,6 +2952,7 @@ class FrontierLedger:
+                 if cell and cell.get('frame') in {'proposal_appraisal','subjective_appraisal','subjective_stance','courtesy','selection_relative'}:return True
+             if part in report.get('attitudes_confirmed',[]) or part in report.get('withdrawn_clauses',[]) or part in report.get('bound_arguments',[]) or part in report.get('emptied_cells',[]):return True
+             for neutral in report.get('no_preference',[]):
++                if self.reply_scope_matches(source,neutral['item'],part) and self.scoped_indifference(part):return True
+                 if self.reply_scope_matches(source,neutral['item'],part) and re.fullmatch(r"(?:I have |there is )?no preference(?: (?:on|for|about) (?:the )?"+re.escape(neutral['field'].replace('_',' '))+r")?",part,re.I):return True
+                 if self.reply_scope_matches(source,neutral['item'],part):
+                     tail=re.sub(r'^no preference(?: on that)?\s*,?\s*','',part,flags=re.I)
+@@ -3035,11 +3184,27 @@ class BasketFrontierAgent:
+ 
+     def emit(self,event,**values):
+         if event in ('blocked','episode') and getattr(self,'route_stop',None):values['reason']=str(values.get('reason','stopped'))+'; '+self.route_stop
++        if event in ('blocked','episode'):values['stage']=values.get('stage') if values.get('stage') in STOP_STAGES else self.stop_stage(str(values.get('reason','')))
+         row={'event':event,'family':BUILD_FAMILY,'implementation':IMPLEMENTATION_ID,**values}
+         if self.telemetry is not None:self.telemetry.append(row)
+         else:print(json.dumps({'oro_telemetry':row},default=str),file=sys.stderr)
+ 
++    def stop_stage(self,reason):
++        """Which operation stopped: the reason is one of this engine's fixed stop strings."""
++        if self.state is None:return 'extraction' if getattr(self,'key_spent',False) or not getattr(self,'answered',False) else 'coverage' if 'coverage' in reason else 'compile'
++        for stage,cues in (('extraction',('exhausted','inference')),('coverage',('monetary','opening','coverage')),('dispatch',('procedure','consent','cart','purchase','order','dispatch')),('post_observation',('unavailable','unchanged','valid through','duties','shopper update'))):
++            if any(cue in reason for cue in cues):return stage
++        return 'selection'
++
++    @staticmethod
++    def spent_key(status,detail):
++        """Only a definitive key-limit / insufficient-credit answer exhausts the key."""
++        text=str(detail if isinstance(detail,str) else json.dumps(detail,default=str)).casefold()
++        if status==403:return 'key limit exceeded' in text
++        return status==402 and any(cue in text for cue in ('insufficient credits','requires more credits'))
++
+     def infer(self,purpose,data,validator=None):
++        if getattr(self,'key_spent',False):raise ValueError('inference key definitively exhausted')
+         prompt=COMPILE if purpose=='compile' else RELATE if purpose=='relate' else REPLY
+         shape=hashlib.sha256(stable((purpose,sorted(data),tuple((t['function']['name'],sorted(t['function'].get('parameters',{}).get('properties',{}))) for t in self.tools))).encode()).hexdigest()
+         role='preference' if purpose=='reply' and data.get('kind')=='preference' else purpose
+@@ -3065,10 +3230,16 @@ class BasketFrontierAgent:
+                 else:body=self.proxy.post('/inference/chat/completions',json_data=request);error=None
+                 err=body.get('error',{}) if isinstance(body,dict) else {};status=err.get('code') if isinstance(err,dict) else None
+                 if error is not None or err:
++                    if status is None and isinstance(error,dict):status=error.get('status')
+                     if isinstance(status,str) and status.isdigit():status=int(status)
+                     explicit=type(status) is int and 400<=status<600
++                    if self.spent_key(status,error.get('body') if isinstance(error,dict) else err):
++                        # No other model or retry can run on an exhausted key.
++                        self.key_spent=True;self.route_stop='inference_key_exhausted';last='inference key definitively exhausted'
++                        break
+                     if status in (400,422):self.policy.bad_shapes.add((model,shape))
+                     raise ValueError('provider result is not successful')
++                self.answered=True
+                 answer=self.policy.unpack(complete_object_content(body),model)
+                 if validator:validator(answer)
+                 return answer
+@@ -3156,6 +3327,7 @@ class BasketFrontierAgent:
+     def call(self,action,concrete,terminal=False):
+         if self.finished or self.step>=self.maximum or self.end-time.monotonic()<2 or not concrete or not self.state.valid(concrete):raise ValueError('action is unavailable')
+         effect=self.state.effect(concrete)
++        if effect=='unknown':raise ValueError('a tool with an undeclared compound effect is never dispatched')
+         if effect=='cart':
+             if self.cart_plan is None or any(self.phase(d)=='before_cart' and self.state.done.get(name)!=self.state.signature(self.cart_plan) for name,d in self.state.duties.items()):raise ValueError('before-cart authorization is unresolved')
+         if effect=='terminal' and (not terminal or action['role'] not in ('purchase','decline')) or effect=='cart' and action['role'] not in ('cart_add','cart_remove') or action['role']=='message' and effect!='message':raise ValueError('effect cannot be relabelled')
+@@ -3332,6 +3504,9 @@ class BasketFrontierAgent:
+         currency=gap['original']['unit']
+         source_interval=declared_money_interval(gap['quote'],currency)
+         reply_interval=declared_money_interval(answer,currency)
++        if reply_interval is None and approximate and replacement is None and gap['single_operand']:
++            # A roughly-stated source made precise by one natural ceiling answer.
++            reply_interval=natural_ceiling(answer,currency)
+         faithful=source_interval is not None and reply_interval==source_interval
+         if source_interval and replacement is None and not approximate and not faithful:return False
+         # An unparsed single-operand ceiling source may be made precise by a
+@@ -3349,7 +3524,7 @@ class BasketFrontierAgent:
+         if ceiling:reply_interval=ceiling;faithful=True
+         if (not gap['single_operand'] or not approximate and not upper_direction and (forbidden or not (registered_spending_slot(gap['quote'],gap['original']['value'],currency) or ordinary_spending_object(gap['quote'],gap['original']['value'],currency)))) and not (replacement is not None or faithful):return False
+         numbers=list(re.finditer(r'(?<![\w.])(\d+(?:\.\d+)?)\s+'+re.escape(currency)+r'(?!\w)',monetary_spelling(answer,currency)))
+-        interval=ceiling or declared_money_interval(answer,currency)
++        interval=ceiling or reply_interval
+         if interval and (replacement is not None or approximate or faithful) and not ceiling:
+             self.state.money_bounds.append({'scope':'basket','unit':currency,'quote':answer,'source':source,**interval})
+             self.state.budget=None
+@@ -3673,6 +3848,12 @@ class BasketFrontierAgent:
+             needed+=int(self.state.cart is None)+n+len(self.state.cart or {})+1
+         return needed
+ 
++    def page_waits(self,action):
++        """A followed page waits while unopened row-plausible support remains and
++        nothing (objective, fallback, relation) needs coverage beyond one verified fit."""
++        if not action.get('continuation') or (self.state.objective or {}).get('mode') not in (None,'none') or self.state.fallback or self.state.relations or len(self.state.items)>1:return False
++        return any(not offer['ready'] and not offer['parent'] and key not in self.state.read_failures and self.state.unary(item,key)[0]!=-1 for key,offer in self.state.offers.items() for item in self.state.items)
++
+     def optional_preference(self):
+         reserve=self.finishing_steps()
+         if self.allowance()<=0 or self.maximum-self.step<=reserve+2:return False
+@@ -3691,8 +3872,17 @@ class BasketFrontierAgent:
+             objective=self.state.objective or {}
+             ranking={str(row.get('field')) for row in objective.get('criteria',[]) if isinstance(row,dict)}
+             outside=self.request.replace(objective['quote'],' ') if objective.get('quote') and in_source(objective['quote'],self.request) else self.request
+-            for field in fields-explicit-metadata:
+-                if (item,field) in self.preference_fields:continue
++            # Spellings of one property (same words or a near spelling, agreeing on
++            # every offer carrying both) inherit its rule or its earlier question.
++            def spelled(name):return re.sub(r'[\s_\-]+',' ',str(name).casefold()).strip()
++            def owner(left,right):
++                a,b=spelled(left),spelled(right)
++                if a!=b and difflib.SequenceMatcher(None,a,b).ratio()<0.8:return False
++                both=[o for o in offers if left in o['fields'] and right in o['fields']]
++                return (a==b or bool(both)) and all(stable(o['fields'][left])==stable(o['fields'][right]) for o in both)
++            settled=explicit|{name for (owner_item,name) in self.preference_fields if owner_item==item}
++            for field in sorted(fields-explicit-metadata):
++                if (item,field) in self.preference_fields or any(owner(field,other) for other in settled if other!=field):continue
+                 hint=bool(re.search(r'(?<!\w)'+re.escape(field.replace('_',' '))+r'(?!\w)',outside,re.I))
+                 if field in ranking and not hint:continue
+                 values=list(dict.fromkeys(stable(offer['fields'][field]) for offer in offers if field in offer['fields']))
+@@ -3822,6 +4012,7 @@ class BasketFrontierAgent:
+     def run(self):
+         self.emit('inference_policy',thinking_requested=False,reference_model_ignored=bool(getenv('SANDBOX_MODEL')),pin=bool(self.policy.pin))
+         contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=self.validate_request);self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)
++        if getattr(self.state,'source_steps',None):self.maximum=max(0,min(self.maximum,self.state.source_steps))
+         # Opening facts do not receive shopper authority from a model label.
+         openings=[claim for claim in contract.get('opening_claims',[]) if in_source(claim.get('quote'),path_read(self.view.get('opening'),claim.get('path')))]
+         progress=None;idle=0
+@@ -3867,15 +4058,20 @@ class BasketFrontierAgent:
+             if gap:
+                 if self.settle_monetary_gap(gap):continue
+                 self.emit('blocked',reason='monetary source is still unresolved');break
+-            search=next((a for a in self.state.actions if a['role']=='search' and stable(self.state.concrete(a)) not in self.searches),None)
++            search=next((a for a in self.state.actions if a['role']=='search' and stable(self.state.concrete(a)) not in self.searches and not self.page_waits(a)),None)
+             if search and self.maximum-self.step>3:
+                 concrete=self.state.concrete(search)
+                 if concrete:self.searches.add(stable(concrete));self.call(search,concrete);continue
+             sample=[(key,offer) for key,offer in self.state.offers.items() if not offer['ready'] and not offer['parent'] and key not in self.state.read_failures]
++            # Rows whose own price/stock evidence already fails every item are
++            # not useful samples while row-plausible support remains unopened.
++            plausible=[pair for pair in sample if any(self.state.unary(item,pair[0])[0]!=-1 for item in self.state.items)]
++            sample=plausible or sample
+             opened=sum(o['ready'] and not o['parent'] for o in self.state.offers.values())
+             if sample and opened<4 and self.maximum-self.step>max(4,2+len(self.state.items)):
+                 known={field for o in self.state.offers.values() if o['ready'] for field in o['fields']};profile=self.state.profile();counts={name:len(rows) for name,rows in profile['categories'].items()};sample.sort(key=lambda pair:((counts.get(pair[1]['category'],0) if profile['outcome']=='mixed' else 0),-len(set(pair[1]['fields'])-known),pair[1]['price'] is None,pair[1]['price'] or Decimal(0),pair[0]))
+-                if self.read(sample[0][0],next(iter(self.state.items))):self.emit('store_profile',**self.state.profile());continue
++                if self.read(sample[0][0],next(iter(self.state.items))):
++                    profile=self.state.profile();self.emit('store_profile',confidence=profile.get('confidence'),category_count=len(profile.get('categories',{})),sample_count=sum(len(rows) for rows in profile.get('categories',{}).values()));continue
+             if not self.state.pending and self.optional_preference():continue
+             decision=self.state.frontier(self.step)
+             if decision['state']=='ready':
+@@ -3953,7 +4149,13 @@ def run_episode(problem_data,family=BUILD_FAMILY,*,telemetry=None):
+     try:
+         agent=BasketFrontierAgent(problem_data,telemetry);return agent.run()
+     except (ValueError,TypeError,KeyError,IndexError,AttributeError) as error:
+-        if agent:agent.emit('blocked',reason=str(error)[:500],error_class=type(error).__name__)
++        if agent:
++            # The raw error can quote source or product text: classify it, never emit it.
++            text=str(error);early=agent.state is None
++            if early and (getattr(agent,'key_spent',False) or not getattr(agent,'answered',False)):stage='extraction'
++            elif early:stage='coverage' if re.search(r'coverage|clause|uncovered|binding|lacks|unresolved',text,re.I) else 'compile'
++            else:stage='dispatch' if re.search(r'effect|terminal|relabel|dispatch|unavailable|action',text,re.I) else 'post_observation'
++            agent.emit('blocked',reason='contract_or_evidence_unresolved',error_class=type(error).__name__,stage=stage)
+         else:
+             row={'event':'inference_configuration_unresolved','family':BUILD_FAMILY,'implementation':IMPLEMENTATION_ID,'error_class':type(error).__name__}
+             if telemetry is not None:telemetry.append(row)

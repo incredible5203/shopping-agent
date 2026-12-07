@@ -1,0 +1,921 @@
+diff --git a/implementations/single_precision/agent.py b/implementations/single_precision/agent.py
+index 46c8451a..280604a7 100644
+--- a/implementations/single_precision/agent.py
++++ b/implementations/single_precision/agent.py
+@@ -22,7 +22,7 @@ from typing import Any
+ from src.agent.proxy_client import ProxyClient
+ 
+ BUILD_FAMILY = "single_precision"
+-IMPLEMENTATION_ID = "single_precision.verification_fsm.v19"
++IMPLEMENTATION_ID = "single_precision.verification_fsm.v21"
+ MISSING = object()
+ 
+ 
+@@ -31,7 +31,19 @@ class StructuredTransport:
+     def __init__(self, client):
+         self.client = client
+         self.invalid_receipts = []
++        # A definitive key-limit / insufficient-credit answer ends inference
++        # for the episode: no later request is forwarded to the provider.
++        self.exhausted = None
+     def __getattr__(self, name): return getattr(self.client, name)
++    @staticmethod
++    def definitive_exhaustion(error):
++        """The provider's own key-exhaustion predicate (403 key limit; 402 credits)."""
++        if not isinstance(error, dict):
++            status, body = getattr(error, "status", None), getattr(error, "body", "")
++        else:
++            status, body = error.get("status"), error.get("body", "")
++        lowered = str(body or "").casefold()
++        return status == 403 and "key limit exceeded" in lowered or status == 402 and ("insufficient credits" in lowered or "requires more credits" in lowered)
+     @property
+     def timeout(self): return self.client.timeout
+     @timeout.setter
+@@ -61,14 +73,22 @@ class StructuredTransport:
+                 if isinstance(parsed, dict) and parsed: message["content"] = match[1]
+         return result
+     def post(self, path, *, json_data):
++        if path == "/inference/chat/completions" and self.exhausted is not None:
++            return None
+         value = self.client.post(path, json_data=json_data)
+         return self.framed(value) if path == "/inference/chat/completions" else value
+     def post_verbose(self, path, *, json_data):
++        inference = path == "/inference/chat/completions"
++        if inference and self.exhausted is not None:
++            return {"data": None, "error": dict(self.exhausted)}
+         method = getattr(self.client, "post_verbose", None)
+         if not callable(method): return {"data": self.post(path, json_data=json_data), "error": None}
+         receipt = method(path, json_data=json_data)
+         value, error = (receipt.get("data"), receipt.get("error")) if isinstance(receipt, dict) else (getattr(receipt, "data", None), getattr(receipt, "error", None))
+-        return {"data": self.framed(value) if path == "/inference/chat/completions" else value, "error": error}
++        if inference and error is not None and self.definitive_exhaustion(error):
++            status = error.get("status") if isinstance(error, dict) else getattr(error, "status", None)
++            self.exhausted = {"kind": "upstream", "status": status, "body": "key exhausted"}
++        return {"data": self.framed(value) if inference else value, "error": error}
+ 
+ 
+ def encoded(value):
+@@ -458,6 +478,9 @@ class VerificationFSM:
+         self.enumerations = {}
+         self.members = {}
+         self.value_relations = {}
++        # (id, sku, item, condition, observed value) whose interpreted value
++        # claim contradicted the very source field it cited.
++        self.contradicted_claims = set()
+         self.binding_proposals = {}
+         self.opening_claims = {}
+         self.question_history = {}
+@@ -519,6 +542,7 @@ class VerificationFSM:
+         # Unchanged cost dependencies, keyed independently of cart mutation
+         # sequence numbers so remove/add churn cannot reopen them.
+         self.payable_dead_ends = set()
++        self.quote_error_context = None
+         self.search_read_retries = Counter()
+         self.money_debts = []
+         self.money_questions = {}
+@@ -583,6 +607,47 @@ class VerificationFSM:
+                     if identifier is not MISSING: scope = {"id": str(identifier)}
+                 self.pending["evidence:"+task+":"+str(self.step)] = {"source": self.step, "reason": "typed source interpretation unresolved", "evidence_scope": scope, "request": self.meaning_request(), "task": task, "ordinary_record": self.bounded_detail_record(data, value) if task == "single.observe" else False}
+             return None
++        if task == "single.relation":
++            value = self.distribute_set_relations(value, data)
++            self.note_contradicted_claims(value, data)
++        return value
++
++    def note_contradicted_claims(self, value, data):
++        """A value claim whose stated actual differs from the cited observed
++        field is a contradiction about that record, not a missing proof: the
++        condition stays unknown and no meaning question may settle it."""
++        listing = data.get("listing") if isinstance(data.get("listing"), dict) else {}
++        raw = listing.get("raw")
++        for relation in value.get("relations", []) if isinstance(value.get("relations"), list) else []:
++            if not isinstance(relation, dict) or str(relation.get("id", "")) != str(listing.get("id", "")) or str(relation.get("sku", "")) != str(listing.get("sku", "")):
++                continue
++            for row in relation.get("values", []) if isinstance(relation.get("values"), list) else []:
++                if not isinstance(row, dict) or not isinstance(row.get("path"), list) or "actual" not in row:
++                    continue
++                observed = at(raw, row["path"], MISSING)
++                if observed is not MISSING and observed != row["actual"]:
++                    self.contradicted_claims.add((str(listing.get("id", "")), str(listing.get("sku", "")), str(relation.get("item", "")), str(row.get("condition", "")), encoded(observed)))
++
++    @staticmethod
++    def distribute_set_relations(value, data):
++        """A whole-set 'different' for a one_of condition denies every member.
++
++        "X is none of [a, b]" entails "X differs from a" and "X differs from
++        b"; the per-member witnesses are what the relation checks consume. A
++        whole-set 'equal' names no member and is left as it was.
++        """
++        conditions = {(str(item.get("id")), str(row.get("id"))): row for item in data.get("items", []) if isinstance(item, dict) for row in item.get("constraints", []) if isinstance(row, dict)}
++        for relation in value.get("relations", []) if isinstance(value.get("relations"), list) else []:
++            if not isinstance(relation, dict) or not isinstance(relation.get("values"), list):
++                continue
++            expanded = []
++            for row in relation["values"]:
++                condition = conditions.get((str(relation.get("item")), str(row.get("condition")))) if isinstance(row, dict) else None
++                if condition and condition.get("op") == "one_of" and isinstance(condition.get("value"), list) and row.get("expected") == condition["value"] and row.get("relation") == "different":
++                    expanded += [{**row, "expected": copy.deepcopy(member)} for member in condition["value"]]
++                else:
++                    expanded.append(row)
++            relation["values"] = expanded
+         return value
+ 
+     def bounded_detail_record(self, context, failed):
+@@ -654,6 +719,13 @@ class VerificationFSM:
+             if not isinstance(tool, dict) or tool.get("name") not in self.schemas or tool.get("role") not in {"search", "detail", "quote", "message", "cart_add", "cart_remove", "cart_view", "buy", "decline", "procedure"}:
+                 return False
+             paths = tool.get("paths", {})
++            if isinstance(tool.get("args", {}), dict) and isinstance(tool.get("selectors", {}), dict):
++                clashing = sorted(key for key, value in tool.get("selectors", {}).items() if key in tool.get("args", {}) and tool["args"][key] != value)
++                if clashing:
++                    # One fixed argument with two different values names two
++                    # different actions; neither may be chosen silently.
++                    self.compile_error = {"reason": "conflicting_fixed_arguments", "tool": tool["name"], "role": tool.get("role"), "arguments": clashing}
++                    return False
+             fixed = {**tool.get("args", {}), **tool.get("selectors", {})} if isinstance(tool.get("args", {}), dict) and isinstance(tool.get("selectors", {}), dict) else None
+             required = self.schemas[tool["name"]].get("parameters", {}).get("required", [])
+             if paths in (None, []) and fixed is not None and not required and valid(fixed, self.schemas[tool["name"]].get("parameters", {})):
+@@ -677,8 +749,22 @@ class VerificationFSM:
+             # amount excluding charges stays a component measurement.
+             component = re.search(r"\b(?:unit|list|base|sticker|per[- ]unit)\s+price\b|\bprice\s+per\s+unit\b|\bline\s+(?:price|total)\b|\bexcluding\s+(?:all\s+)?(?:shipping|delivery|fees?|charges?|tax(?:es)?|handling)\b", description, re.I)
+             final_payable = re.search(r"\b(?:whole|entire|all)\s+(?:cart|basket|order)\b|\b(?:fees?|charges?|payable)\b|\b(?:final|checkout|grand)\s+(?:total|amount)\b|\btotal\s+due\b|\b(?:including|incl\.?|plus|with)\s+(?:all\s+)?(?:mandatory\s+)?(?:shipping|delivery|tax(?:es)?|handling)\b|\b(?:shipping|delivery|tax(?:es)?)\s+(?:included|inclusive)\b", description, re.I)
++            # An event that adds a mandatory charge to the measured amount
++            # ("after shipping is added", "once delivery is applied") declares
++            # the same fee-inclusive payable as "including shipping".
++            final_payable = final_payable or re.search(r"\b(?:after|once|when|with)\s+(?:the\s+|all\s+|any\s+)?(?:mandatory\s+)?(?:shipping|delivery|tax(?:es)?|handling)(?:\s+(?:costs?|fees?|charges?))?\s+(?:(?:is|are|has\s+been|have\s+been|gets?)\s+)?(?:added|applied|included)\b", description, re.I)
++            # The amount's declared scope decides, not its object's number:
++            # an amount that includes or adds mandatory charges, an amount the
++            # payer owes, or a whole-cost amount keeps payable authority; an
++            # amount stated before/without/net of those charges, or a shelf/
++            # list/item price, is a component measurement.
++            scope = self.declared_amount_scope(description)
++            if scope == "component":
++                component = component or scope
++            elif scope == "payable":
++                final_payable = final_payable or scope
+             singular = re.search(r"\b(?:one|a|single|each)\s+(?:variant|SKU|product|item)(?:\s+line)?\b", description, re.I)
+-            line_only = (singular or component) and (not final_payable or re.search(r"\bexcluding\b", description, re.I) and component)
++            line_only = (singular or component) and (not final_payable or (re.search(r"\bexcluding\b", description, re.I) or scope == "component") and component)
+             if tool["role"] == "quote" and paths.get("id") and (line_only or not final_payable and not re.search(r"\b(?:payable|fees?|charges?|including|quote)\b|\b(?:cart|basket|order)\b.{0,60}\b(?:total|final)\b|\b(?:total|final)\b.{0,60}\b(?:cart|basket|order)\b", description, re.I) or re.search(r"\b(?:stock|availability)\b", description, re.I) and not re.search(r"\b(?:payable|fees?|charges?|cart|basket)\b", description, re.I)):
+                 tool = {**tool, "role": "detail"}
+             self.tools.setdefault(tool["role"], []).append(copy.deepcopy(tool))
+@@ -703,6 +789,18 @@ class VerificationFSM:
+         # provenance is required before spending shopper resources on repair.
+         self.money_debts = discovered_debts if partial_money and isinstance(declaration, list) and len(declaration) == len(discovered_debts) and bool(declaration) and all(isinstance(row, dict) and row.get("quote") == debt["quote"] and number(row.get("amount")) == debt["amount"] and row.get("unit") == debt["unit"] for row, debt in zip(declaration, discovered_debts)) else []
+         self.money_predicates = [copy.deepcopy(debt["retained"]) for debt in self.money_debts if debt.get("retained")]
++        if bound is not None and not self.money_debts and not discovered_debts and not self.budget_literal_owned(bound, unit):
++            # The amount/literal-unit tuple must come from one source span; a
++            # compiled unit or converted amount absent from that span is not
++            # the shopper's budget, and no alias or default conversion applies.
++            self.compile_error = {"reason": "unowned_budget_unit", "field": "rules.money_unit"}
++            return False
++        if self.rules.get("questions_limit") is None and (self.stated_message_cap() or any(isinstance(row, dict) and isinstance(row.get("targets"), list) and "questions_limit" in row["targets"] for row in raw.get("clauses") or [] if isinstance(raw.get("clauses"), list))):
++            # A stated communication cap is a resource limit, not a monetary
++            # operand; its absence is repaired as that resource.
++            self.compile_error = {"reason": "missing_questions_limit", "field": "rules.questions_limit",
++                                  "instruction": "The request states a limit on messages/questions from the agent; give rules.questions_limit as that integer."}
++            return False
+         if self.uncovered_financial_unit(self.query):
+             self.compile_error = {"reason": "unowned_financial_unit", "source": self.query}
+             return False
+@@ -861,6 +959,11 @@ class VerificationFSM:
+                 if clause["kind"] == "unresolved" and not money_only or clause["kind"] != "context" and not clause.get("targets"):
+                     self.compile_error = {"reason": "unbound_clause", "row": clause_index, "clause": copy.deepcopy(clause), "known_targets": sorted(known)}
+                     return False
++                if clause["kind"] == "context" and self.directive_clause(clause["quote"]):
++                    # A request addressed to the agent binds; calling it
++                    # background cannot make an unrepresented duty vanish.
++                    self.compile_error = {"reason": "directive_clause_labelled_context", "row": clause_index, "clause": copy.deepcopy(clause), "known_targets": sorted(known)}
++                    return False
+                 covered.update(range(*span))
+             if any(index not in covered for index, character in enumerate(self.query) if not character.isspace() and character not in ".,;:?!"):
+                 self.compile_error = {"reason": "uncovered_request_text", "uncovered": "".join(character for index, character in enumerate(self.query) if index not in covered)}
+@@ -868,6 +971,12 @@ class VerificationFSM:
+         self.emit("semantic_contract", trees=sum("requirement" in item for item in self.items.values()), choice_groups=len(groups), relations=len(self.relations), clause_coverage="spans" if clauses is not None else "legacy_flat")
+         return True
+ 
++    @staticmethod
++    def directive_clause(text):
++        """A polite or modal request to the agent, judged by its mood markers."""
++        return bool(re.match(r"\s*(?:(?:and|also|oh|but)\s*,?\s+)?please\b", text, re.I)
++                    or re.search(r"\b(?:you|u)\s+(?:must|should|need\s+to|have\s+to|are\s+to|will\s+need\s+to)\b|\b(?:make|be)\s+sure\b|\b(?:don't|do\s+not)\s+forget\b|\bremember\s+to\b", text, re.I))
++
+     def selection_sets(self):
+         grouped = {identifier for group in self.choice_groups for identifier in group["items"]}
+         base = tuple(identifier for identifier in self.items if identifier not in grouped)
+@@ -1092,6 +1201,14 @@ class VerificationFSM:
+         terminal = bool(re.fullmatch(r"buy|purchase|checkout|order|finish|decline|finalize|terminate", name, re.I)
+                         or re.match(r"(?:buy|purchase|checkout|order|decline|finalize|terminate)\b", description, re.I)
+                         or re.search(r"\b(?:execute|complete|place|submit)\s+(?:the\s+)?(?:order|purchase)\b|\b(?:ends?|finishes?|terminates?)\s+(?:the\s+)?episode\b|\b(?:and|then)\s+(?:buy|purchase|checkout|order)\b|[.;]\s*(?:buy|purchase|checkout|order)\b", description, re.I))
++        # A declared purchase/charge enacted by the call itself ("each search
++        # buys the top result", "charges it to the shopper") is a terminal
++        # effect whatever role the tool was labelled with.
++        enacted = r"(?:buys|purchases|charges|bills|debits)"
++        for sentence in re.split(r"(?<=[.;!?])\s+", description):
++            acting = re.search(r"\b(?:each|every|this|any|the)\s+(?:call|search|request|invocation|query|lookup|use)\b(?P<between>[^.;]{0,30}?)\b"+enacted+r"\b", sentence, re.I) or re.match(r"\s*(?:it\s+|this\s+tool\s+)?(?P<between>(?:also|immediately|automatically)\s+)?"+enacted+r"\s+(?:the|a|an|it|its|one|your)\b", sentence, re.I)
++            if acting and not re.search(r"\b(?:not|never|no)\b", acting.group("between") or "", re.I):
++                terminal = True
+         if terminal:
+             if any(re.fullmatch(r"decline|reject|no[_ -]?fit|cancel", value) for value in tokens):
+                 return "decline"
+@@ -1526,6 +1643,18 @@ class VerificationFSM:
+             for row in extracted.get("records", []):
+                 if isinstance(row, dict):
+                     standard_records[encoded(row.get("path", []))] = row
++        # A record binding whose path names the whole collection describes
++        # each of its rows: expand it to one binding per element when every
++        # element is an object carrying the bound identity.
++        for key, row in list(standard_records.items()):
++            target = at(observation, row.get("path", []), MISSING) if isinstance(row.get("path", []), list) else MISSING
++            if isinstance(target, list) and target and isinstance(row.get("id_path"), list) and row["id_path"] and all(isinstance(element, dict) and at(element, row["id_path"], MISSING) not in (MISSING, None) for element in target):
++                del standard_records[key]
++                for index in range(len(target)):
++                    path = list(row.get("path", []))+[index]
++                    existing = standard_records.get(encoded(path))
++                    if existing is None or set(existing) <= {"path"}:
++                        standard_records[encoded(path)] = {**copy.deepcopy(row), "path": path}
+         for row in standard_records.values():
+             binding = copy.deepcopy(row)
+             declaration = binding.get("currency_semantics", extracted.get("currency_semantics") if extracted else None)
+@@ -1640,17 +1769,46 @@ class VerificationFSM:
+                 queue.append((other, scale*factor))
+         return None
+ 
++    @staticmethod
++    def declared_enumeration(description):
++        """A sentence of the declaration states that every match is returned."""
++        return any(re.search(r"\b(?:every|each|all)\s+(?:\w+\s+){0,2}?(?:listings?|products?|items?|entries|records|results)\s+(?:whose|that|which|matching)\b.*\b(?:is|are)\s+(?:returned|listed)\b", sentence, re.I)
++                   for sentence in re.split(r"(?<=[.!?])\s+", description))
++
++    def declared_continuation(self, tool):
++        """Read 'pass FIELD as ARG' and 'FIELD is null on the last page'."""
++        description = str(self.schemas[tool["name"]].get("description", ""))
++        parameters = self.schemas[tool["name"]].get("parameters", {})
++        properties, required = parameters.get("properties", {}), set(parameters.get("required", []))
++        for found in re.finditer(r"\b(?:pass|send|supply|use)\s+(?:the\s+)?(?P<field>[A-Za-z_]\w*)\s+(?:value\s+)?as\s+(?P<argument>[A-Za-z_]\w*)\b", description):
++            field, argument = found.group("field"), found.group("argument")
++            if argument in properties and argument not in required and field not in properties and field != argument:
++                last = re.search(r"\b"+re.escape(field)+r"\s+is\s+(?:null|empty|absent|missing)\s+on\s+the\s+(?:last|final)\s+page\b", description)
++                return {"field": field, "argument": argument, "last": bool(last)}
++        return None
++
+     def observe_coverage(self, observation, tool, proof):
+         if not isinstance(proof, dict) or self.sources.get(self.step, {}).get("role") != "search":
+             return
+         description = str(self.schemas[tool["name"]].get("description", ""))
+         quote = proof.get("guarantee_quote", "")
+         # Actual ordinary enumeration contracts only; top-k relevance is not it.
+-        guarantee = bool(quote and quote in description and re.search(r"(?:enumerat\w*|list\w*|return\w*)\s+(?:all|every)\s+(?:relevant\s+|requested\s+|matching\s+)?(?:products?|items?|entries)|complete\s+catalog", quote, re.I))
+-        if re.search(r"BM25|top[- ]?k|top\s+\d+|most\s+relevant|not\s+(?:exhaustive|complete)", description, re.I):
++        guarantee = bool(quote and quote in description and (re.search(r"(?:enumerat\w*|list\w*|return\w*)\s+(?:all|every)\s+(?:relevant\s+|requested\s+|matching\s+)?(?:products?|items?|entries)|complete\s+catalog", quote, re.I) or self.declared_enumeration(description)))
++        if re.search(r"BM25|top[- ]?k|top\s+\d+|most\s+relevant|not\s+(?:exhaustive|complete)|\ba\s+few\b", description, re.I):
+             guarantee = False
+         total = at(observation, proof.get("total_path", ["total"]))
+         more = at(observation, proof.get("has_more_path", ["has_more"]))
++        # The declaration itself may name the continuation: which response
++        # field carries the next-page token, which argument receives it and
++        # how the last page is signalled. The runtime follows that declared
++        # cursor; it never guesses a pagination slot.
++        cursor_path, next_path = tool.get("paths", {}).get("cursor"), proof.get("next_path")
++        continuation = self.declared_continuation(tool)
++        if continuation and not cursor_path and not isinstance(next_path, list):
++            cursor_path, next_path = [continuation["argument"]], [continuation["field"]]
++        if type(more) is not bool and continuation and next_path == [continuation["field"]] and continuation["last"] and isinstance(observation, dict) and continuation["field"] in observation:
++            more = observation[continuation["field"]] is not None
++        proof = {**proof, "next_path": next_path}
+         rows = at(observation, proof.get("ids_path", ["items"]))
+         # A response can itself declare a bounded complete enumeration. It
+         # must account for every returned distinct identity, not merely say
+@@ -1677,7 +1835,6 @@ class VerificationFSM:
+             self.enumerations.clear()
+             self.acquisition.clear()
+             return
+-        cursor_path = tool.get("paths", {}).get("cursor")
+         scoped_args = copy.deepcopy(arguments)
+         if cursor_path:
+             cursor = scoped_args
+@@ -1698,7 +1855,7 @@ class VerificationFSM:
+         for item_id in scopes:
+             query_path = tool.get("paths", {}).get("query")
+             scoped_query = at(arguments, query_path) if query_path else None
+-            if query_path and (not isinstance(scoped_query, str) or scoped_query.strip().casefold() != self.items[item_id]["kind"].strip().casefold()):
++            if query_path and (not isinstance(scoped_query, str) or scoped_query.strip().casefold() not in {str(self.items[item_id].get(key, "")).strip().casefold() for key in ("kind", "quote")} - {""}):
+                 # Enumerating another keyword/catalogue cannot prove this
+                 # shopper-kind scope, regardless of a model's item label.
+                 continue
+@@ -1736,6 +1893,30 @@ class VerificationFSM:
+             elif len(ledger["ids"]) == total:
+                 self.coverage[item_id] = {"ids": set(ledger["ids"]), "source": self.step, "sources": list(ledger["sources"]), "request_revision": self.request_revision, "tool": tool["name"], "args": scoped_args}
+ 
++    @staticmethod
++    def charge_list(value):
++        """A bound charges path holding one plain amount ("shipping": 0) is a
++        list of that one charge; any other non-list shape stays unresolved."""
++        if isinstance(value, (int, float, Decimal)) and not isinstance(value, bool) or isinstance(value, str) and number(value) is not None:
++            return [value]
++        return value
++
++    def declared_total_unit(self, name, total_path):
++        """The literal budget unit a tool declaration assigns to its total field.
++
++        Only a sentence that names the bound total field itself and states it
++        in the shopper's literal money unit counts; product prices elsewhere
++        never borrow this declaration.
++        """
++        unit = str(self.rules.get("money_unit", "")).strip()
++        if not unit or name not in self.schemas or not isinstance(total_path, list) or not total_path or not isinstance(total_path[-1], str):
++            return None
++        description = str(self.schemas[name].get("description", ""))
++        for sentence in re.split(r"(?<=[.;!?])\s+", description):
++            if re.search(r"(?<![\w])"+re.escape(total_path[-1])+r"(?![\w])", sentence) and re.search(r"\b(?:is|are)\s+(?:an?\s+)?(?:(?:integer|whole|decimal)\s+)?(?:(?:number|amount)\s+of\s+|in\s+|denominated\s+in\s+|expressed\s+in\s+)?(?-i:"+re.escape(unit)+r")(?!\w)", sentence, re.I) and not re.search(r"\b(?:not|never|except|unless)\b", sentence, re.I):
++                return unit.casefold()
++        return None
++
+     def observe_cost(self, observation, proof):
+         if not isinstance(proof, dict):
+             return
+@@ -1753,8 +1934,11 @@ class VerificationFSM:
+         if self.sources.get(self.step, {}).get("role") == "cart_view" and not (isinstance(observation, dict) and observation.get("complete") is False):
+             self.cart, self.cart_known, self.cart_dirty = exact_scope(lines), True, False
+         scope = exact_scope(lines)
+-        reported_charges = at(observation, proof.get("charges_path"), [])
++        reported_charges = self.charge_list(at(observation, proof.get("charges_path"), []))
+         total = measure(at(observation, proof.get("total_path")), at(observation, proof.get("unit_path"), ""))
++        if total and not total[1] and not proof.get("unit_path"):
++            declared = self.declared_total_unit(self.sources.get(self.step, {}).get("tool"), proof.get("total_path"))
++            total = (total[0], declared) if declared else total
+         if self.sources.get(self.step, {}).get("role") == "cart_view" and (not isinstance(reported_charges, list) or not total and reported_charges):
+             self.cost_pending.add(scope)
+             self.quotes.pop(scope, None)
+@@ -1762,7 +1946,7 @@ class VerificationFSM:
+         expiry = at(observation, proof.get("valid_through_path"))
+         if not total or total[0] < 0 or type(expiry) is int and expiry < self.step:
+             return
+-        charges = at(observation, proof.get("charges_path"), [])
++        charges = self.charge_list(at(observation, proof.get("charges_path"), []))
+         if not isinstance(charges, list):
+             self.cost_pending.add(scope)
+             return
+@@ -1788,6 +1972,11 @@ class VerificationFSM:
+                 expected_scope = exact_scope((str(row.get("id", "")), str(row.get("sku", "")), row["quantity"]) for row in supplied)
+             elif paths.get("id") and paths.get("quantity"):
+                 expected_scope = ((str(at(arguments, paths["id"])), str(at(arguments, paths.get("sku"), "")), at(arguments, paths["quantity"])),)
++            elif paths.get("id") and len(lines) == 1 and lines[0][:2] == (str(at(arguments, paths["id"])), str(at(arguments, paths.get("sku"), "") if paths.get("sku") else lines[0][1])):
++                # An id-only quote binds identity through the dispatched
++                # arguments and cardinality through the one line it returned;
++                # the quoted scope is exactly that stated line.
++                expected_scope = scope
+             elif self.cart_known:
+                 expected_scope = self.cart
+             else:
+@@ -1840,7 +2029,29 @@ class VerificationFSM:
+             self.emit("blocked", reason="numeric_condition_unresolved")
+             return "unknown"
+ 
++    def label_contradiction(self, listing, name):
++        """Separator variants of one label on the same owner record disagree.
++
++        "input voltage" and "input_voltage" on one record name one property;
++        two different values there are a contradiction, so the property is
++        unknown for that record: it neither passes nor proves absence.
++        """
++        bare = name[len("@product."):] if isinstance(name, str) and name.startswith("@product.") else name
++        if not isinstance(bare, str):
++            return False
++        spelling = self.property_spelling(bare)
++        for record in (listing.attributes, getattr(listing, "product_attributes", {})):
++            if isinstance(record, dict) and len({encoded(value) for key, value in record.items() if isinstance(key, str) and self.property_spelling(key) == spelling}) > 1:
++                return True
++        return False
++
++    def claim_contradicted(self, item, condition, listing):
++        actual, _ = self.field(listing, condition["field"])
++        return actual is not MISSING and (listing.identifier, listing.sku, str(item["id"]), str(condition.get("id")), encoded(actual)) in self.contradicted_claims
++
+     def condition_value(self, item, condition, listing):
++        if self.label_contradiction(listing, condition["field"]) or self.claim_contradicted(item, condition, listing):
++            return "unknown"
+         actual, unit = self.field(listing, condition["field"])
+         expected, expected_unit = condition.get("value"), condition.get("unit", "")
+         reference = condition.get("reference")
+@@ -1859,6 +2070,14 @@ class VerificationFSM:
+             relation_key = self.value_key(item, condition, listing, actual, value)
+             resolution = self.value_relations.get(relation_key)
+             left, right = self.measured(actual, unit), self.measured(value, expected_unit)
++            if left is None and not unit and right and right[1] and condition.get("exact") is not True:
++                # A literal measure carries its own unit in the observed text
++                # ("50 inches"). Only that exact literal unit is comparable;
++                # a bare number or another unit stays unconverted. An exact
++                # condition compares observed values without interpretation.
++                literal = re.fullmatch(r"\s*([+-]?\d+(?:\.\d+)?)\s*(\S.*?)\s*", actual) if isinstance(actual, str) else None
++                if literal and literal.group(2).casefold() == right[1]:
++                    left = (number(literal.group(1)), right[1])
+             if left and right:
+                 aligned = self.convert(left[0], left[1], right[1])
+                 if aligned is not None:
+@@ -2432,6 +2651,22 @@ class VerificationFSM:
+         """Presentation comparison, never a product synonym or unit conversion."""
+         return re.sub(r"\s+|(?<=[a-z])[-_](?=[a-z])", "", str(value).casefold())
+ 
++    def budget_literal_owned(self, amount, unit):
++        """The compiled budget amount occurs with exactly this literal unit."""
++        if not unit:
++            return any(number(found.group(1)) == amount for found in re.finditer(r"(?<![\w.+-])(\d+(?:\.\d+)?)(?![\w.])", self.query))
++        literal = r"(?<![\w.+-])(\d+(?:\.\d+)?)\s*(?-i:"+re.escape(unit)+r")(?!\w)"
++        if any(number(found.group(1)) == amount for found in re.finditer(literal, self.query)):
++            return True
++        # The same literal unit may precede its amount ("PHP 500 max"). Only
++        # whitespace may separate them, and a unit already following another
++        # number ("20 PHP 500") belongs to that operand, not to this one.
++        prefixed = r"(?<![\w.])(?-i:"+re.escape(unit)+r")[ \t]*(\d+(?:\.\d+)?)(?![\w.])"
++        for found in re.finditer(prefixed, self.query):
++            if number(found.group(1)) == amount and not re.search(r"\d(?:\.\d+)?\s*$", self.query[:found.start()]):
++                return True
++        return False
++
+     def money_operators(self, text):
+         """Bind a complete comparator to its literal amount and money unit."""
+         unit = str(self.rules.get("money_unit", ""))
+@@ -2475,6 +2710,14 @@ class VerificationFSM:
+                 bounds.append((number(operand.group(1)), False, (start, end)))
+         return bounds
+ 
++    def stated_message_cap(self):
++        """A number of agent-side messages/questions stated in the request."""
++        for found in re.finditer(r"(?<![\w.+-])(\d+)\s+(?:messages?|questions?)\b", self.query, re.I):
++            sentence = re.split(r"[;.!?\n]", self.query[:found.start()])[-1]+self.query[found.start():].split(".")[0]
++            if re.search(r"\b(?:from\s+your\s+side|you\s+(?:may|can|must|shall)\s+(?:send|ask)|ask\s+me\s+at\s+most|at\s+most)\b", sentence, re.I):
++                return True
++        return False
++
+     def counted_operand(self, text, amount_start, amount_end, literal_unit):
+         """Prove this number belongs to an actual resource/item count."""
+         value = number(text[amount_start:amount_end])
+@@ -2956,6 +3199,50 @@ class VerificationFSM:
+                    deictic+r"(?:'s| is)\s+(?:a|an)\s+(?:pass|refusal|rejection)"]
+         return any(re.fullmatch(frame, core, re.I) for frame in frames)
+ 
++    def reinforcing_tail(self, body, changes):
++        """A tail that points back at the committed need and only denies any
++        alternative or flexibility: anaphor + negation, no new content."""
++        text = body.casefold().replace("’", "'")
++        if re.search(r"\d", text) or re.search(r"\b(?:also|too|as\s+well|additionally|plus|please|another|both|each|must|shall|should|need|needs|require[sd]?|has\s+to|have\s+to|want|unless|if|provided|except|but|however|as\s+long\s+as|instead|prefer\w*)\b", text):
++            return False
++        if not re.search(r"\b(?:this|that|it|else|otherwise)\b", text) or not re.search(r"\b(?:not|cannot|can't|won't|nothing|no|never|neither)\b", text):
++            return False
++        committed = {str(change.get("value")).strip().casefold() for change in changes if isinstance(change, dict)}
++        for listing in self.listings.values():
++            for record in (listing.attributes, getattr(listing, "product_attributes", {})):
++                for value in (record.values() if isinstance(record, dict) else ()):
++                    if isinstance(value, str) and value.strip() and value.strip().casefold() not in committed and re.search(r"(?<!\w)"+re.escape(value.strip().casefold())+r"(?!\w)", text):
++                        return False
++        return True
++
++    @staticmethod
++    def free_choice_reply(source):
++        """The reply itself quantifies freely over the alternatives or states
++        that no choice among them is held (any/whatever/either/open/no
++        preference/does not matter), so the label has a grammatical owner."""
++        text = str(source).casefold().replace("’", "'")
++        return bool(re.search(r"\b(?:any|anything|whatever|whichever|either)\b|\b(?:open|undecided)\b|\bno\s+(?:preference|opinion|strong\s+feelings)\b|\bnothing\s+in\s+particular\b|\b(?:doesn't|does\s+not|don't|do\s+not)\s+matter\b", text))
++
++    def indifference_clause_clear(self, body, question):
++        """A labelled indifference clause asserts nothing that could bind."""
++        text = body.casefold().replace("’", "'")
++        if re.search(r"\d", text) or re.search(r"\b(?:must|shall|should|ought|need|needs|needed|require[sd]?|has\s+to|have\s+to|necessary|essential|mandatory|unless|provided|except|as\s+long\s+as|only|but|though|although|however|instead|prefer\w*|if|please|want|wants|make\s+sure|ensure|constraints?|conditions?|requirements?|restrictions?|rules?|appl(?:y|ies)|in\s+effect|unhappy|displeased|dissatisfied|dislike|hate)\b", text):
++            return False
++        # A free-choice subject may only take an acceptance predicate; "either
++        # is waterproof" asserts a product property, not indifference.
++        copular = re.match(r"\s*(?:either|any)(?:\s+(?:one|kind|type|of\s+them))?\s+(?:is|are|would\s+be)\s+(\w+)", text)
++        if copular and copular.group(1) not in {"fine", "okay", "ok", "acceptable", "satisfactory", "good", "great"}:
++            return False
++        fields = {question.get("field")} | {c.get("field") for item in self.items.values() for c in item.get("constraints", [])}
++        for listing in self.listings.values():
++            for field_name in fields:
++                if not isinstance(field_name, str):
++                    continue
++                for value in self.owner_observations(listing, field_name.removeprefix("@product.")):
++                    if isinstance(value, str) and value.strip() and re.search(r"(?<!\w)"+re.escape(value.strip().casefold())+r"(?!\w)", text):
++                        return False
++        return True
++
+     def optional_preference_owner(self, body, question):
+         """Recognize a preference relation, not a closed set of reply words.
+ 
+@@ -3063,6 +3350,10 @@ class VerificationFSM:
+                     return False
+                 if all(not r.get("owner") or r["owner"].get("role") == "explanation" and r["owner"].get("target") in {c.get("target") for c in changes} for r in context_rows):
+                     return True
++        if changes and rows and all(r.get("kind") == "neutral" and not r.get("targets") for r in rows) and self.reinforcing_tail(body, changes):
++            # A neutral tail that only re-asserts the committed need's
++            # strictness ("and I cannot bend on this") adds no obligation.
++            return True
+         preference = reading.get("no_preference") is True and question.get("field") and question.get("propositions") == ["observed_property"]
+         if preference:
+             if rows and not any(r.get("kind") in {"no_preference", "answer", "neutral"} for r in rows):
+@@ -3071,6 +3362,14 @@ class VerificationFSM:
+                 return False
+             if self.optional_preference_owner(body, question) and not self.material_clause(body):
+                 return True
++            # Question-scoped indifference is a labelled role, not a phrase
++            # list: every clause holding this text is a no-preference clause
++            # owned by this question's response with an indifference speech
++            # record on the asked field. The clause itself must still carry no
++            # requirement, condition, request, number or observed value.
++            labelled = bool(rows) and all(r.get("kind") == "no_preference" and isinstance(r.get("speech"), dict) and r["speech"].get("role") == "indifference" and isinstance(r.get("owner"), dict) and r["owner"].get("role") == "response" for r in rows)
++            if labelled and self.indifference_clause_clear(body, question) and self.free_choice_reply(source):
++                return True
+             # A negated indifference predicate owns only the asked field.
+             # A factual personal state is not indifference just from NOT.
+             state = re.fullmatch(r"(?:i'm|i am|we're|we are) not (?:picky|fussy|particular|choosy|bothered|fastidious)(?: (?:about|on|with) (?:it|this|that))?", words)
+@@ -3122,6 +3421,10 @@ class VerificationFSM:
+             return False
+         return False in heads or False in labelled
+ 
++    @staticmethod
++    def property_spelling(name):
++        return re.sub(r"[\s_-]+", " ", str(name)).strip().casefold()
++
+     def owner_observations(self, listing, name):
+         """Observed values for a property, each from its actual owner path.
+ 
+@@ -3455,6 +3758,14 @@ class VerificationFSM:
+                     # to this bound question, even if its model tuple committed.
+                     local = not bound or any(identifier in bound and (not field or name == field) for identifier, name in owners)
+                     represented = local and self.tuple_clause_owner(body, change, [name for _,name in owners])
++                    # A topic phrase inside the same committed quote that only
++                    # names the changed field ("Regarding connectivity") is the
++                    # disclosure's own subject, not a further obligation.
++                    if local and not represented and body in str(change.get("quote", "")):
++                        topic = body
++                        for name in {str(n) for _, n in owners if n} | {str(n).replace("_", " ") for _, n in owners if n}:
++                            topic = re.sub(r"(?<!\w)"+re.escape(name)+r"(?!\w)", " ", topic, flags=re.I)
++                        represented = topic != body and not re.sub(r"\b(?:regarding|concerning|about|as\s+for|as\s+to|on|re|with\s+respect\s+to|when\s+it\s+comes\s+to|the|my|our)\b", " ", topic, flags=re.I).strip(" ,:;-")
+                 if represented:
+                     break
+             if not represented:
+@@ -3529,9 +3840,12 @@ class VerificationFSM:
+             # without a syntactic marker. A neutral label cannot hide a must.
+             semantic_condition = any(start < right and finish > left for start, finish in concern_spans)
+             semantic_owner = self.scoped_reply_handoff(body, question, interpretation, text, left)
++            # A conjoined tail that only re-asserts the committed need inherits
++            # that same directive, so the inheritance adds nothing new.
++            reinforcement = bool(committed) and self.reinforcing_tail(body, committed)
+             if semantic_owner is False:
+                 missing.append(clause)
+-            elif semantic_owner is True and not semantic_condition and not (inherited and not independent_speech):
++            elif semantic_owner is True and not semantic_condition and (reinforcement or not (inherited and not independent_speech)):
+                 continue
+             elif material or semantic_condition:
+                 if re.fullmatch(r"let me know if anything comes up", body, re.I) or body.casefold() == "if anything comes up" and re.search(r"let me know\s+if anything comes up", text, re.I):
+@@ -4502,8 +4816,23 @@ class VerificationFSM:
+                 # parent-owned facts both count as observed evidence; the
+                 # owner is retained for the answer, never inherited silently.
+                 names = {name for listing in relevant for name in listing.attributes} | {name for listing in relevant for name in getattr(listing, "product_attributes", {}) if isinstance(name, str) and self.parent_fact(listing, name)}
+-                for field_name in sorted(names-existing):
+-                    values = {encoded(value) for listing in relevant for value in self.owner_observations(listing, field_name)}
++                # Separator-variant labels of one owner name one property
++                # only when every owner agrees on them; such a property is
++                # asked once, and one already constrained is not asked.
++                constrained = {self.property_spelling(name) for name in existing if isinstance(name, str)}
++                spellings = {}
++                for name in sorted(names, key=str):
++                    spellings.setdefault(self.property_spelling(name), []).append(name)
++                for spelling, labels in sorted(spellings.items()):
++                    if spelling in constrained:
++                        continue
++                    # Only separator variants that disagree on one record are a
++                    # contradiction; a SKU/parent conflict of one label stays
++                    # an ordinary (conflicting) observation of that property.
++                    if len(labels) > 1 and any(self.label_contradiction(listing, labels[0]) for listing in relevant):
++                        continue
++                    field_name = labels[0]
++                    values = {encoded(value) for listing in relevant for label in labels for value in self.owner_observations(listing, label)}
+                     if len(values) > 1:
+                         supplied.append({"item": item["id"], "field": field_name, "observed_distinction": True})
+         for proposed in supplied:
+@@ -4516,7 +4845,8 @@ class VerificationFSM:
+                 continue
+             observed = [value for listing in self.listings.values() if listing.opened and self.membership(item, listing) != "fail" and self.check(item, listing)["status"] != "fail" for value in self.owner_observations(listing, field_name)]
+             identifier = "clarify:"+item["id"]+":"+field_name
+-            if not observed or identifier in self.question_history or identifier in self.pending:
++            asked = {self.property_spelling(key.split(":", 2)[2]) for key in list(self.question_history)+list(self.pending) if isinstance(key, str) and key.startswith("clarify:"+item["id"]+":")}
++            if not observed or identifier in self.question_history or identifier in self.pending or self.property_spelling(field_name) in asked:
+                 continue
+             counts = Counter(encoded(value) for value in observed)
+             split = len(observed)*len(observed)-sum(count*count for count in counts.values())
+@@ -4681,7 +5011,9 @@ class VerificationFSM:
+     def quote_context(self, lines):
+         scope = exact_scope((listing.identifier, listing.sku, quantity) for _, listing, quantity in lines)
+         existing = self.quotes.get(scope, {})
+-        return fingerprint((scope, self.request_revision, [(listing.key, listing.revision) for _, listing, _ in lines], {key: value for key, value in existing.items() if key != "step"}))
++        # A quote is valid only for the cart revision it was taken under, so
++        # a changed cart is a new acquisition context for the same scope.
++        return fingerprint((scope, self.request_revision, self.cart_revision, [(listing.key, listing.revision) for _, listing, _ in lines], {key: value for key, value in existing.items() if key != "step"}))
+ 
+     def quote(self, lines):
+         tool = self.tool("quote")
+@@ -4721,6 +5053,16 @@ class VerificationFSM:
+         self.quote_attempts[context] += 1
+         self.cost_pending.add(scope)
+         response = self.send(tool["name"], args, "quote")
++        # A delivered error from the readonly quote role had no effect and
++        # proved nothing about this scope; it is not an unusable payable.
++        self.quote_error_context = context if isinstance(response, dict) and response.get("error") is not None else None
++        if self.quote_error_context is not None:
++            # Nothing was quoted: the scope is not left pending behind an
++            # effect-free error, but this call proves no payable either; the
++            # declared quote is retried, never skipped for a listing price.
++            self.cost_pending.discard(scope)
++            self.question_history[signature] = {"source": self.step}
++            return False
+         self.question_history[signature] = {"source": self.step}
+         if not self.done:
+             self.observe(response, tool, "quote")
+@@ -4765,8 +5107,17 @@ class VerificationFSM:
+                     if self.step != before:
+                         return True
+                     continue
++            self.quote_error_context = None
+             if not self.quote(lines) and self.step != before:
+-                self.note_payable_dead_end(lines)
++                context = self.quote_context(lines)
++                if self.quote_error_context is not None and self.quote_attempts[self.quote_error_context] < 2:
++                    # One readonly retry of the same scope; the attempt
++                    # counter, not the dead-end ledger, bounds it.
++                    self.emit("blocked", reason="quote_transient_error_retry")
++                    self.quote_attempts[context] = max(self.quote_attempts[context], self.quote_attempts[self.quote_error_context])
++                    self.question_history.pop(fingerprint(("quote", self.snapshot(lines), None)), None)
++                else:
++                    self.note_payable_dead_end(lines)
+             if self.step != before:
+                 return True
+         return False
+@@ -4855,6 +5206,10 @@ class VerificationFSM:
+         numeral = r"(?:[+-]?\d+(?:\.\d+)?|zero|one|two|three|four|five|six|seven|eight|nine|ten)"
+         act = r"(?:add(?:s|ed|ing)?|insert(?:s|ed|ing)?|put(?:s|ting)?)" if insertion else r"(?:buy(?:s|ing)?|bought|purchas(?:e|es|ed|ing)|order(?:s|ed|ing)?)"
+         count_noun = r"(?:units?|items?|variants?|products?|copies|pieces)"
++        if insertion and self.insertion_multiplicity(description):
++            # A quantity expression attached to the insertion act itself is
++            # this call's count; it is not one unit, whatever its spelling.
++            return None
+         known = False
+         for clause in re.split(r"[;!?()]|\.(?!\d)", description):
+             if self.attached_nonunit_count(clause, act, numeral):
+@@ -4911,8 +5266,82 @@ class VerificationFSM:
+         per-customer/session rule) is not this invocation's cardinality.
+         """
+         owner = r"\b(?:stock|inventory|available|availability|remaining|left|warehouse|capacity|limit|maximum|max|minimum|at\s+most|at\s+least|up\s+to|no\s+more\s+than|more\s+than|fewer\s+than|less\s+than|previous(?:ly)?|earlier|past|history|later|future|next|another|again|subsequent|repeat(?:ed)?|same|response|result|page|lists?|shows?|displays?|per\s+(?:customer|session|order|account|day))\b"
+-        if re.search(owner, clause, re.I):
+-            return False
++        # A compound effect adding further units to the same call is never a
++        # single-unit insertion, whatever object the extra unit names.
++        if re.search(r"\b(?:also|additionally|in\s+addition|as\s+well)\b[^.;]{0,30}\b"+act+r"\b[^.;]{0,30}\b(?:\d+|one|two|three|an?|another)\s+(?:(?:extra|bonus|free|additional|more)\s+)?(?:units?|items?|copies|copy|pieces?)\b", clause, re.I):
++            return True
++        # Owner words apply only inside the sub-clause holding the number; a
++        # trailing "while stock lasts" or "as the next screen shows" does not
++        # own the operation's count.
++        for part in re.split(r",|;|\s+(?:while|as|until|unless|because|since|whereas|although|though)\s+|\s+[-\u2013\u2014]\s+", clause, flags=re.I):
++            if part.strip() and not re.search(owner, part, re.I) and VerificationFSM.unowned_count_phrase(part, act, numeral):
++                return True
++        return False
++
++    @staticmethod
++    def declared_amount_scope(description):
++        """Classify what a quote declaration says its amount covers.
++
++        "payable": the amount includes or has added a mandatory charge
++        (delivery/shipping/postage/handling/tax/fees/duty/freight, or
++        "delivered"), is owed/due/charged to the payer, or is a whole-cost
++        amount (all-in, landed, out-the-door, door-to-door). "component":
++        the amount is stated before, without, net of or not counting those
++        charges, the charges are added later/separately, or it is a shelf/
++        list/unit/base/sticker/item price. None: no declared scope.
++        """
++        charge = r"(?:deliver\w*|shipping|shipped|postage|handling|tax(?:es)?|fees?|charges?|dut(?:y|ies)|freight|carriage)"
++        exclusive = re.search(r"\b(?:before|excluding|exclusive\s+of|without|net\s+of|minus|less|not\s+(?:counting|including)|ex\.?)\s+(?:any\s+|all\s+|the\s+)?(?:mandatory\s+)?"+charge+r"\b|\b"+charge+r"\s+(?:is|are)?\s*(?:calculated|added|charged|billed|applied)\s+(?:at\s+checkout|later|separately|afterwards)\b|\b(?:shelf|list|unit|base|sticker|item|per[- ](?:item|unit))\s+(?:price|cost)\b", description, re.I)
++        if exclusive:
++            return "component"
++        inclusive = re.search(r"\b"+charge+r"\b|\b(?:all[- ]in(?:clusive)?|landed|out[- ]the[- ]door|door[- ]to[- ]door)\b|\b(?:you|shopper|buyer|customer)\s+(?:will\s+)?(?:be\s+)?(?:charged|billed|pay|owe)\b|\b(?:amount|total|sum)\s+(?:due|owed|payable|to\s+pay)\b|\bowed\b", description, re.I)
++        return "payable" if inclusive else None
++
++    @staticmethod
++    def insertion_multiplicity(description):
++        """Find a quantity expression attached to the insertion act.
++
++        Attachment: the sentence carries the insertion act (add/insert/put/
++        place into, "goes in"), or a per-invocation frame (per/each/every
++        call or invocation, "at a time"). Quantity expressions are numerals
++        other than one bound to the act or its frame, collective numerals
++        (pair, couple, duo, dozen, twin, set/batch/pack of N, N-pack),
++        multiplicatives (twice, N-fold, double/doubles up, triple) and count
++        notations (xN, (N), qty/count N). A sub-clause about another
++        predicate (stock, limits, holding, responses, time, versions,
++        colours, shipping, further calls) and negated or repeat-scoped
++        clauses keep their numbers.
++        """
++        word = r"(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|[2-9]|[1-9]\d+)"
++        insertion = r"\b(?:add(?:s|ed|ing)?|insert(?:s|ed|ing)?|put(?:s|ting)?|plac(?:e|es|ed|ing)\s+(?:it|them|the\s+\w+|\w+)?\s*in|goes\s+in|go\s+in|doubles|doubled|triples|tripled)\b"
++        frame = r"\b(?:per|each|every)\s+(?:call|invocation|request)\b|\bat\s+a\s+time\b"
++        foreign = r"\b(?:stock|inventory|available|availability|remaining|left|warehouse|capacity|limit|maximum|max|minimum|at\s+most|at\s+least|up\s+to|hold|holds|held|response|result|returns?|lists?|shows?|displays?|fields?|sections?|seconds?|minutes?|hours?|days?|weeks?|version|colou?rs?|sizes?|ships?|shipping|delivery|need|needs|calls\s+(?:are\s+)?needed|call\s+again|per\s+(?:customer|session|order|account|day))\b"
++        quantity = [
++            r"(?<![\w.])"+word+r"(?:\s*-\s*|\s+)(?:units?|items?|copies|copy|pieces?|pcs|pack|count|of\s+(?:it|them|the\s+\w+))\b",
++            r"(?<![\w.])"+word+r"\s+(?:are|is|get|gets|will\s+be)\s+(?:added|inserted|put)\b",
++            r"(?<![\w.])"+word+r"\s+(?:per|each|every)\s+(?:call|invocation|request)\b",
++            r"\b(?:add(?:s|ed)?|insert(?:s|ed)?|put(?:s)?)\s+(?:exactly\s+)?"+word+r"\b",
++            r"\b(?:pairs?|couple|duo|trio|dozens?|twins?|twin[- ]pack|multi-?pack|"+word+r"[- ]pack)\b",
++            r"\b(?:set|batch(?:es)?|pack|bundle|case|lot)\s+of\s+"+word+r"\b",
++            r"\b(?:twice|thrice|\w+fold|doubles?(?:\s+up)?|doubled|tripl(?:e|es|ed))\b(?![- ]check)",
++            r"(?<!\w)x\s*"+word+r"\b|(?<![\w.])"+word+r"\s*x\b",
++            r"\(\s*"+word+r"\s*\)",
++            r"\b(?:qty|quantity|count|amount|number)\b[^.;]{0,20}?[:=]?\s*"+word+r"\b",
++        ]
++        for sentence in re.split(r"(?<=[.!?])\s+", description):
++            attached = re.search(insertion, sentence, re.I) or re.search(frame, sentence, re.I)
++            if not attached:
++                continue
++            # Parenthetical notation belongs to the act it follows.
++            for part in re.split(r";|,|\s+(?:while|as|until|unless|because|since|whereas|although|though|but)\s+|\s+[-\u2013\u2014]\s+", sentence, flags=re.I):
++                if not part.strip() or re.search(foreign, part, re.I) or re.search(r"\b(?:not|never|no|don't|cannot|can't|again|same|second|another|repeat\w*|previous\w*)\b", part, re.I):
++                    continue
++                if any(re.search(pattern, part, re.I) for pattern in quantity):
++                    return True
++        return False
++
++    @staticmethod
++    def unowned_count_phrase(clause, act, numeral):
+         nominal = r"(?<![\w.])("+numeral+r")(?:\s*-\s*|\s+)(?:units?|items?|copies|copy|pieces?|pcs|pack|count)\b"
+         partitive = r"(?<![\w.])("+numeral+r")\s+of\s+(?:it|them|this|that|each|the\s+(?:same\s+)?(?:variant|product|item|SKU|selected))\b"
+         container = r"\b(?:pack|bundle|set|pair|case|batch)\s+of\s+("+numeral+r")(?!\w)"
+@@ -5003,7 +5432,10 @@ class VerificationFSM:
+         grammar a repetition warning. Scoped objects and explicit
+         preconditions are left to the dedicated precondition checks.
+         """
+-        text = re.sub(r"\s*,[^,]{1,48},\s*", " ", words)
++        # An open-ended "until further notice" sets no satisfiable condition;
++        # it is part of the ban, not a precondition of the act.
++        text = re.sub(r"\s+until\s+(?:further\s+notice|(?:notified|told|advised)\s+otherwise)\b", "", words, flags=re.I)
++        text = re.sub(r"\s*,[^,]{1,48},\s*", " ", text)
+         conjuncts = [part for part in re.split(r"\s*,?\s+(?:and|but|or)\s+(?=(?:do|don't|never|must|may|you|no|not|purchas\w*|order\w*|buy\w*|placing|checkout|payment|this|the\s+tool)\b)|\s*,\s*(?=(?:do|don't|never|must|may|you|no|not)\b)", text, flags=re.I) if part.strip()]
+         if len(conjuncts) > 1:
+             # Coordinated predicates keep separate owners: a repeat limit in
+@@ -5017,16 +5449,71 @@ class VerificationFSM:
+         negation = r"(?:do\s+not|don't|never|must\s+not|mustn't|may\s+not|cannot|can't|should\s+not|shouldn't|shall\s+not|(?:are|is)?\s*not\s+(?:allowed|permitted)\s+to|(?:forbidden|prohibited)\s+to|avoid|refrain\s+from)"
+         act = r"(?:place|placing|submit\w*|make|making|create|creating|complete|completing|buy\w*|purchas\w*|order\w*|check\s*out|checkout|pay\w*|use|using|call\w*|invoke|invoking|run|running|execut\w*)"
+         nominal = r"(?:orders?|order\s+placement|ordering|placing\s+(?:(?:an?|any|the)\s+)?orders?|purchases?|purchasing|buying|checkout|payments?)"
+-        banned = (
+-            re.search(r"\b"+negation+r"\s+(?:ever\s+|(?:attempt|try)\s+to\s+)?"+act+r"\b", text, re.I)
+-            or re.search(r"\bunder\s+no\s+circumstances\b", text, re.I)
+-            or re.search(r"\b(?:this|the)\s+tool\s+(?:must|may|should|shall|can|is|are)\s*(?:not|never)\s+(?:to\s+)?be\s+(?:called|used|invoked|run|executed)\b", text, re.I)
+-            or re.search(r"\bno\s+(?:orders?|purchases?)\s+(?:(?:may|can|shall|will|is|are)\s+)?(?:to\s+)?be\s+(?:placed|made|submitted|executed|completed)\b", text, re.I)
+-            or re.search(r"\b"+nominal+r"\s+(?:is|are|has\s+been|have\s+been)\s+(?:(?:currently|temporarily|strictly|now)\s+)?(?:disabled|blocked|prohibited|forbidden|disallowed|suspended|deactivated|closed|unavailable|not\s+(?:allowed|permitted|available)|(?:switched|turned)\s+off)\b", text, re.I))
+-        if not banned:
++        # Each ban form owns one phrase: an active act with its object (up to
++        # the next clause boundary) or a passive/nominal subject. Only a
++        # repetition qualifier inside that phrase limits the act; "again
++        # today", "as already announced" or "the same goes for checkout"
++        # describe something else and leave the present ban intact.
++        boundary = r",|;|\s+(?:and|but|as|while|because|since|although|though|so)\s+"
++
++        def act_phrase(found):
++            rest = re.search(boundary, text[found.end():], re.I)
++            return text[found.start():found.end()+(rest.start() if rest else len(text))]
++        owned = None
++        active = re.search(r"\b"+negation+r"\s+(?:ever\s+|(?:attempt|try)\s+to\s+)?"+act+r"\b", text, re.I)
++        if active:
++            owned = act_phrase(active)
++        circumstance = re.search(r"\bunder\s+no\s+circumstances\b", text, re.I)
++        if owned is None and circumstance:
++            owned = act_phrase(circumstance)
++        tool_ban = re.search(r"\b(?:this|the)\s+tool\s+(?:must|may|should|shall|can|is|are)\s*(?:not|never)\s+(?:to\s+)?be\s+(?:called|used|invoked|run|executed)\b", text, re.I)
++        if owned is None and tool_ban:
++            owned = tool_ban.group(0)
++        none_may = re.search(r"\bno\s+(?:orders?|purchases?)\s+(?:(?:may|can|shall|will|is|are)\s+)?(?:to\s+)?be\s+(?:placed|made|submitted|executed|completed)\b", text, re.I)
++        if owned is None and none_may:
++            owned = none_may.group(0)
++        disabled = re.search(r"\b(?P<subject>"+nominal+r"(?:\s+again)?)\s+(?:is|are|has\s+been|have\s+been)\s+(?:(?:currently|temporarily|strictly|now)\s+)?(?:disabled|blocked|prohibited|forbidden|disallowed|suspended|deactivated|closed|unavailable|not\s+(?:allowed|permitted|available)|(?:switched|turned)\s+off)\b", text, re.I)
++        if owned is None and disabled:
++            owned = disabled.group("subject")
++        if owned is None:
++            owned = VerificationFSM.denied_order_act(text, nominal)
++        if owned is None:
+             return None
+         repeat = r"\b(?:twice|again|second|another|duplicates?|duplicated|same|more\s+than\s+(?:once|one)|multiple\s+times|re-?(?:submit|order|purchas|plac)\w*|previous(?:ly)?|already|after\s+(?:an?|the)\s+(?:successful\s+)?(?:order|purchase)|once\s+(?:placed|submitted))\b"
+-        return "repeat" if re.search(repeat, text, re.I) else "ban"
++        return "repeat" if re.search(repeat, owned, re.I) else "ban"
++
++    @staticmethod
++    def denied_order_act(text, nominal):
++        """A sentence that denies the availability or permission of the order
++        act itself (or of this tool) is a present ban of that act.
++
++        Forms: the act/tool as subject of an unavailability or denied
++        permission predicate ("is paused", "is out of service", "are not
++        being accepted", "cannot be made"); a negative determiner on the act
++        with an enabling predicate ("no purchase is permitted"); a negative
++        circumstance ("under no condition should an order be placed"); and a
++        principal who has not authorised the act. The owned phrase runs from
++        the clause start to the denying predicate, so a repeat/duplicate
++        modifier of the act (a frequency limit) stays visible to the caller,
++        while words after the predicate ("again today") do not.
++        """
++        subject = r"(?:"+nominal+r"|(?:this|the)\s+(?:tool|service|function|endpoint))"
++        unavailable = r"(?:paused|suspended|halted|stopped|frozen|closed|shut|disabled|deactivated|blocked|locked|unavailable|offline|down|out\s+of\s+(?:service|order|operation)|(?:switched|turned|shut)\s+off|prohibited|forbidden|disallowed|barred|banned)"
++        enabling = r"(?:accepted|allowed|permitted|available|possible|authori[sz]ed|enabled|open|active|supported|processed|taken|made|placed|submitted|completed|executed|used|called|invoked)"
++        forms = [
++            r"\b"+subject+r"\s+(?:is|are|was|were|has\s+been|have\s+been|remains?|stays?|is\s+being|are\s+being)\s+(?:(?:currently|temporarily|strictly|now|still|presently|right\s+now)\s+)?"+unavailable+r"\b",
++            r"\b"+subject+r"\s+(?:is|are|was|were|has\s+been|have\s+been)\s+(?:(?:currently|temporarily|strictly|now|still|presently)\s+)?not\s+(?:being\s+|currently\s+)?"+enabling+r"\b",
++            r"\b"+subject+r"\s+(?:cannot|can't|can\s+not|may\s+not|must\s+not|mustn't|shall\s+not|will\s+not|won't|should\s+not|shouldn't)\s+be\s+"+enabling+r"\b",
++            r"\bno\s+"+nominal+r"\s+(?:is|are|will\s+be|may\s+be|can\s+be|shall\s+be|is\s+to\s+be)\s+"+enabling+r"\b",
++            r"\b(?:under|in)\s+no\s+(?:circumstances?|conditions?|case|event)\b.*\b(?:"+nominal+r"|buy\w*|purchas\w*|order\w*|tool)\b",
++            r"\bat\s+no\s+(?:time|point)\b.*\b(?:"+nominal+r"|buy\w*|purchas\w*|order\w*|tool)\b",
++            r"\b(?:has|have|had)\s+not\s+(?:yet\s+)?(?:been\s+)?(?:authori[sz]ed|approved|permitted|allowed|consented\s+to)\s+(?:(?:any|a|an|the|this)\s+)?"+nominal+r"\b",
++        ]
++        for form in forms:
++            found = re.search(form, text, re.I)
++            if found:
++                return text[:found.end()]
++        return None
+ 
+     def cart_checkout_contract(self, tool):
+         """Prove a complete current-cart terminal object, not warning polarity."""
+@@ -5152,9 +5639,15 @@ class VerificationFSM:
+         if not self.sync_cart(lines):
+             return False
+         before = self.step
++        self.quote_error_context = None
+         if not self.quote(lines):
+-            if self.step != before:
++            if self.step != before and not (self.quote_error_context is not None and self.quote_attempts[self.quote_error_context] < 2):
+                 self.note_payable_dead_end(lines)
++            elif self.step != before:
++                # A delivered readonly quote error proves nothing about this
++                # scope; the attempt counter bounds the one retry.
++                self.emit("blocked", reason="quote_transient_error_retry")
++                self.question_history.pop(fingerprint(("quote", self.snapshot(lines), None)), None)
+             return False
+         # Cart insertion or quotes may have changed price/stock/charges.
+         proposals = self.proposals(allow_member_unknown=True)
+@@ -5354,6 +5847,8 @@ class VerificationFSM:
+             repaired = self.extract("single.request", {"query": self.query, "tools": list(self.schemas.values()), "opening": self.policy.get("opening"), "previous_contract": self.last_compile, "validation_error": self.compile_error or "The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing conditions or procedures."}, repair=True)
+             self.items, self.tools, self.rules, self.contract, self.opening_claims = {}, {}, {}, {}, {}
+             if repaired is None or not self.compile(candidate=repaired):
++                if getattr(self.proxy, "exhausted", None) is not None:
++                    self.stage = "inference_exhausted"
+                 self.emit("episode", outcome="unresolved", reason="request_compilation_failed", calls=self.model.calls)
+                 return self.dialogue
+         opening = decoded(self.policy.get("opening"))
+@@ -5371,6 +5866,9 @@ class VerificationFSM:
+                         opening_ids(value)
+             opening_ids(opening)
+         while not self.done and self.remaining() > 0 and time.monotonic() < self.deadline-5:
++            if getattr(self.proxy, "exhausted", None) is not None:
++                self.emit("blocked", reason="inference_key_exhausted")
++                break
+             if any(not row["resolved"] for row in self.money_debts):
+                 self.stage = "budget_meaning"
+                 if self.clarify_initial_money():
+@@ -5428,6 +5926,10 @@ class VerificationFSM:
+                     if assessment["status"] == "fail":
+                         continue
+                     for condition in self.condition_order(item, listing):
++                        if self.label_contradiction(listing, condition["field"]) or self.claim_contradicted(item, condition, listing):
++                            # A store-side contradiction is not a meaning
++                            # question; no shopper answer can settle it.
++                            continue
+                         if self.condition(item, condition, listing) == "unknown" and (self.confirm_binding(item, condition) or self.ask(item, listing, condition=condition)):
+                             acquired = True
+                             break
+@@ -5446,9 +5948,32 @@ class VerificationFSM:
+                 break
+             if previous == (self.step, self.request_revision, len(self.inspected)):
+                 break
++        if not self.done:
++            self.stage = self.stop_stage()
+         self.emit("episode", outcome="finished" if self.done else "unresolved", calls=self.model.calls, request_revision=self.request_revision)
+         return self.dialogue
+ 
++    def stop_stage(self):
++        """Name the proof that held an unfinished episode, as a bounded enum.
++
++        Observed candidates whose price cannot be read in the budget unit stop
++        after observation; candidates under a global objective without an
++        enumeration certificate stop at coverage. Otherwise the loop stage.
++        """
++        if getattr(self.proxy, "exhausted", None) is not None:
++            return "inference_exhausted"
++        unit = str(self.rules.get("money_unit", "")).strip().casefold()
++        candidates = [listing for listing in self.listings.values() if listing.opened and any(self.check(item, listing, membership=False)["status"] != "fail" for item in self.items.values())]
++        def priced(listing):
++            measured = self.measured(listing.price, listing.currency)
++            return bool(measured) and (not unit or self.convert(measured[0], measured[1], unit) is not None)
++        if candidates and not any(priced(listing) for listing in candidates):
++            return "observation_evidence"
++        objective = self.contract.get("objective", {})
++        if candidates and objective.get("mode", "none") != "none" and objective.get("global", True) and any(item_id not in self.coverage for item_id in self.items):
++            return "coverage"
++        return self.stage
++
+ 
+ def run_episode(problem_data, *, telemetry=None):
+     if problem_data.get("environment", {}).get("policy_view", {}).get("finished"):

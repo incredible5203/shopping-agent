@@ -1,0 +1,25 @@
+predicates: [('red', 'options', 'eq', 'red', False), ('model', '@title', 'eq', 'BL22B', False)]
+M0v20 pref-only normal -> BUY 1912750701-2/red steps 10 comp 1 [] [] ev False
+M0v20 pref-only stockout -> BUY 1912750701-2/red steps 10 comp 1 [] [] ev False
+M0v20 pref-only+fallback normal -> BUY 4547174329-4/red steps 14 comp 1 [] [] ev False
+M0v20 pref-only+fallback stockout -> UNFINISHED steps 21 comp 1 ['higher fallback branches lack complete relevant coverage'] [] ev True
+M0v20 real TF6 query nofb normal -> BUY 4547174329-4/red steps 14 comp 1 [] [] ev False
+M0v20 real TF6 query nofb stockout -> UNFINISHED steps 17 comp 1 ['no verified feasible basket'] [] ev True
+M1v18 pref-only normal -> BUY 1912750701-2/red steps 10 comp 1 [] [] ev False
+M1v18 pref-only stockout -> BUY 1912750701-2/red steps 10 comp 1 [] [] ev False
+M1v18 pref-only+fallback normal -> BUY 4547174329-4/red steps 15 comp 1 [] [] ev False
+M1v18 pref-only+fallback stockout -> UNFINISHED steps 16 comp 1 ['preferred tiers lack complete coverage'] [] ev True
+M1v18 real TF6 query nofb normal -> BUY 4547174329-4/red steps 15 comp 1 [] [] ev False
+M1v18 real TF6 query nofb stockout -> UNFINISHED steps 16 comp 1 ['no verified basket'] [] ev True
+M0v19 pref-only normal -> BUY 1912750701-2/red steps 10 comp 1 [] [] ev False
+M0v19 pref-only stockout -> BUY 1912750701-2/red steps 10 comp 1 [] [] ev False
+M0v19 pref-only+fallback normal -> BUY 4547174329-4/red steps 14 comp 1 [] [] ev False
+M0v19 pref-only+fallback stockout -> UNFINISHED steps 21 comp 1 ['higher fallback branches lack complete relevant coverage'] [] ev True
+M0v19 real TF6 query nofb normal -> BUY 4547174329-4/red steps 14 comp 1 [] [] ev False
+M0v19 real TF6 query nofb stockout -> UNFINISHED steps 17 comp 1 ['no verified feasible basket'] [] ev True
+M1v17 pref-only normal -> BUY 1912750701-2/red steps 10 comp 1 [] [] ev False
+M1v17 pref-only stockout -> BUY 1912750701-2/red steps 10 comp 1 [] [] ev False
+M1v17 pref-only+fallback normal -> BUY 4547174329-4/red steps 15 comp 1 [] [] ev False
+M1v17 pref-only+fallback stockout -> UNFINISHED steps 16 comp 1 ['preferred tiers lack complete coverage'] [] ev True
+M1v17 real TF6 query nofb normal -> BUY 4547174329-4/red steps 15 comp 1 [] [] ev False
+M1v17 real TF6 query nofb stockout -> UNFINISHED steps 16 comp 1 ['no verified basket'] [] ev True
