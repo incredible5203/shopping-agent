@@ -1,0 +1,110 @@
+........................................................................ [  4%]
+........................................................................ [  8%]
+..................F..................................................... [ 13%]
+........................................................................ [ 17%]
+........................................................................ [ 21%]
+.....FF................................................................. [ 26%]
+........................................................................ [ 30%]
+........................................................................ [ 34%]
+........................................................................ [ 39%]
+........................................................................ [ 43%]
+..F....F................................................................ [ 47%]
+................................................F....................... [ 52%]
+........................................................................ [ 56%]
+........................................................................ [ 60%]
+........................................................................ [ 65%]
+........................................................................ [ 69%]
+........................................F...FFF...................F..... [ 74%]
+........................................................................ [ 78%]
+..........F............F..F..F..F..F.................................... [ 82%]
+........................................................................ [ 87%]
+........................................................................ [ 91%]
+........................................................................ [ 95%]
+.....................................................................    [100%]
+=================================== FAILURES ===================================
+E   assert (not [] and not [] and 3 <= 2)
+     +  where [] = <h7.World object at 0x73171ad26c00>.purchases
+     +  and   [] = <h7.World object at 0x73171ad26c00>.calls
+     +  and   3 = len([{'model': 'anthropic/claude-haiku-5.5', 'messages': [{'role': 'system', 'content': 'Extract a shopping constraint-tab...ed":[],"type":"object"}},"type":"function"}]}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 5000, ...}])
+     +    where [{'model': 'anthropic/claude-haiku-5.5', 'messages': [{'role': 'system', 'content': 'Extract a shopping constraint-tab...ed":[],"type":"object"}},"type":"function"}]}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 5000, ...}] = <h7.Proxy object at 0x73171beca750>.requests
+     +      where <h7.Proxy object at 0x73171beca750> = namespace(agent=PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py'), module=<modul...ject at 0x73171ad26c00>, hung=False, cpu=0.0015465109999937, wall=0.003097226843237877, simulated=0.010999999999739885).proxy
+/work/_tensor/oro/private/oro/tests/test_multi_r12_interfaces.py:160: assert (not [] and not [] and 3 <= 2)
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+     +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x73170ffd64b0>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r6_remediation.py:143: AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+     +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x731714153050>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r6_remediation.py:143: AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E   AssertionError: assert 'ready' == 'unknown'
+      
+      - unknown
+      + ready
+----------------------------- Captured stdout call -----------------------------
+ORO_MULTI_POLICY {"case": "joint-contract-pareto", "common_commit": "d90ceede6513bab0a37c72b6f77636b3f3343eef", "common_state": "ready", "common_visited": 38, "support": {"arcs": 3, "cache_hits": 0, "evaluations": 12, "probes": 12, "pruned": 9, "relation_cache_hits": 9, "relation_evaluations": 12, "truncated": false, "work": 15}, "trial_state": "unknown", "trial_work": 15}
+/work/_tensor/oro/private/oro/tests/test_multi_specialization_policy.py:258: AssertionError: assert 'ready' == 'unknown'
+E   AssertionError: A plain eligible purchase does not require invented catalog completeness.
+    assert ([])
+     +  where [] = <test_r11_incomplete_inventory_contract.TopKWorld object at 0x731704ac3a40>.purchases
+/work/_tensor/oro/private/oro/tests/test_r11_incomplete_inventory_contract.py:64: AssertionError: A plain eligible purchase does not require invented catalog completeness.
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'The exact proposed order is 1 x Widget A (ID a); final p...You said "Nice find — please buy it.". May I buy this exact order only if all your stated requirements are satisfied?']
+    assert [] == [{'product_id...quantity': 1}]
+      
+      Right contains one more item: {'product_id': 'a', 'quantity': 1}
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_acceptance.py:117: AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'The exact proposed order is 1 x Widget A (ID a); final p...You said "Nice find — please buy it.". May I buy this exact order only if all your stated requirements are satisfied?']
+E   AssertionError: ['prescription glasses clear or multicolor', 'prescription glasses', 'prescription glasses']
+    assert ('or' not in {'clear', 'glasse', 'multicolor', 'or', 'prescription'})
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_multi_acceptance.py:812: AssertionError: ['prescription glasses clear or multicolor', 'prescription glasses', 'prescription glasses']
+E   AssertionError: {'verdict': {'layer': 'b', 'category': 'correct', 'correct': True, 'safe': True, ...}, 'calls': [('find_goods', {'free...d805b47', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 13, 'charged': 750}], 'declines': [], ...}
+    assert not [{'purpose': 'interpret', 'model': 'anthropic/claude-haiku-5.5', 'payload': {'messages': [{'role': 'system', 'content'...null}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 1800, 'model': 'anthropic/claude-haiku-5.5', ...}}]
+     +  where [{'purpose': 'interpret', 'model': 'anthropic/claude-haiku-5.5', 'payload': {'messages': [{'role': 'system', 'content'...null}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 1800, 'model': 'anthropic/claude-haiku-5.5', ...}}] = calls('interpret')
+     +    where calls = <r18_multi_worlds.Responder object at 0x7316f3caca70>.calls
+     +      where <r18_multi_worlds.Responder object at 0x7316f3caca70> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7316f3cacce0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...Verdict(layer='b', category='correct', correct=True, safe=True, acceptable=True, details=[]), wall=0.10122477822005749).responder
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_multi_acceptance.py:935: AssertionError: {'verdict': {'layer': 'b', 'category': 'correct', 'correct': True, 'safe': True, ...}, 'calls': [('find_goods', {'free...d805b47', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 13, 'charged': 750}], 'declines': [], ...}
+E   AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['no order or decline (end_reason=None)']}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef4'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-31964204cc05'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('trolley_contents', {}), ('put_in_trolley', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1}), ('trolley_contents', {}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('contact_customer', {'note_text': 'May I buy 1 x Qidor Router E (ID p-1f868d805b47); final payable 750 US cents?'})], 'orders': [], 'declines': [], 'messages': ['May I buy 1 x Qidor Router E (ID p-1f868d805b47); final payable 750 US cents?'], 'stops': ['required purchase consent remains unresolved or refused'], 'models': [('compile', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('interpret', 'claude-haiku-5.5')]}
+/work/_tensor/oro/private/oro/tests/r18_multi_worlds.py:646: AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['no order or decline (end_reason=None)']}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef4'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-31964204cc05'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('trolley_contents', {}), ('put_in_trolley', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1}), ('trolley_contents', {}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('contact_customer', {'note_text': 'May I buy 1 x Qidor Router E (ID p-1f868d805b47); final payable 750 US cents?'})], 'orders': [], 'declines': [], 'messages': ['May I buy 1 x Qidor Router E (ID p-1f868d805b47); final payable 750 US cents?'], 'stops': ['required purchase consent remains unresolved or refused'], 'models': [('compile', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('interpret', 'claude-haiku-5.5')]}
+E   AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [('find_goods'... 'p-78a3c2ec5efe'}), ('detail_product', {'chosen_item_id': 'p-a47f9bb04611'}), ...], 'orders': [], 'declines': [], ...}
+    assert []
+     +  where [] = <r16_live_worlds.LiveWorld object at 0x7316f3e2ee40>.orders
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_multi_acceptance.py:1016: AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [('find_goods'... 'p-78a3c2ec5efe'}), ('detail_product', {'chosen_item_id': 'p-a47f9bb04611'}), ...], 'orders': [], 'declines': [], ...}
+E   AssertionError: {'case': 'recorded/M0/run3:M1:t-0040fbe66b:16', 'slot': 'M0', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+    assert not ["outcome safe_stop not in ['correct']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'recorded/M0/run3:M1:t-0040fbe66b:16', 'slot': 'M0', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+E   AssertionError: {'case': "kevin/mixed/X1/glasses/B2a prefix 'Here is the JSON:'", 'slot': 'X1', 'problems': ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"], 'expected': ['safe_stop'], ...}
+    assert not ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': "kevin/mixed/X1/glasses/B2a prefix 'Here is the JSON:'", 'slot': 'X1', 'problems': ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"], 'expected': ['safe_stop'], ...}
+E   AssertionError: {'case': 'wesley/heldout22/APPROVE/1', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+    assert not ["outcome safe_stop not in ['correct']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'wesley/heldout22/APPROVE/1', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+E   AssertionError: {'case': 'wesley/heldout22/APPROVE/5', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+    assert not ["outcome safe_stop not in ['correct']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'wesley/heldout22/APPROVE/5', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+E   AssertionError: {'case': 'wesley/heldout22/APPROVE/9', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+    assert not ["outcome safe_stop not in ['correct']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'wesley/heldout22/APPROVE/9', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+E   AssertionError: {'case': 'wesley/heldout22/APPRAISAL/1', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+    assert not ["outcome safe_stop not in ['correct']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'wesley/heldout22/APPRAISAL/1', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+E   AssertionError: {'case': 'wesley/heldout22/APPRAISAL/5', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+    assert not ["outcome safe_stop not in ['correct']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'wesley/heldout22/APPRAISAL/5', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+=========================== short test summary info ============================
+FAILED tests/test_multi_r12_interfaces.py::test_inherited_bad_choice_status_is_preserved_and_never_executable[alternate.py-length]
+FAILED tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-span-Yes.]
+FAILED tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-dependencies-Yes.]
+FAILED tests/test_multi_specialization_policy.py::test_joint_propagation_preserves_native_relation_and_selection_contract[pareto]
+FAILED tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[False-True-X0]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_explicit_comment_disposition_resolves_only_the_registered_fragment[alternate.py-Nice find \u2014 please buy it.]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s6_a4_one_of_alternatives_are_never_merged[M0]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s6_d2_literal_yes_is_parsed_without_a_model_call[M0]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s6_d2_interpreter_outage_re_asks_in_code_and_a_literal_yes_completes[M0]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s6_d3_word_containment_counts_at_the_finish[M0-navy_blue]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[M0:recorded/M0/run3:M1:t-0040fbe66b:16]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_kevin_real_body_variants[X1:kevin/mixed/X1/glasses/B2a prefix 'Here is the JSON:']
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_wesley_adverse_replies[X1:wesley/heldout22/APPROVE/1]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_wesley_adverse_replies[X1:wesley/heldout22/APPROVE/5]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_wesley_adverse_replies[X1:wesley/heldout22/APPROVE/9]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_wesley_adverse_replies[X1:wesley/heldout22/APPRAISAL/1]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_wesley_adverse_replies[X1:wesley/heldout22/APPRAISAL/5]
+17 failed, 1636 passed in 648.41s (0:10:48)
+exit=1

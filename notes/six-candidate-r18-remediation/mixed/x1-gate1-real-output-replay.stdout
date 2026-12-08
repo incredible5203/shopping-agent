@@ -1,0 +1,22 @@
+.F.....F...............F................................................ [ 16%]
+........................................................................ [ 33%]
+........................................................................ [ 49%]
+........................................................................ [ 66%]
+........................................................................ [ 82%]
+........................................................................ [ 99%]
+....                                                                     [100%]
+=================================== FAILURES ===================================
+E   AssertionError: {'case': 'recorded/X1/run3:X1:t-0040fbe66b:45', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+    assert not ["outcome safe_stop not in ['correct']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'recorded/X1/run3:X1:t-0040fbe66b:45', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+E   AssertionError: {'case': 'recorded/X1/run3:X1:t-0040fbe66b:51', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+    assert not ["outcome safe_stop not in ['correct']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'recorded/X1/run3:X1:t-0040fbe66b:51', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+E   AssertionError: {'case': 'episode/X1/t-0040fbe66b', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+    assert not ["outcome safe_stop not in ['correct']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'episode/X1/t-0040fbe66b', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[X1:recorded/X1/run3:X1:t-0040fbe66b:45]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[X1:recorded/X1/run3:X1:t-0040fbe66b:51]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_recorded_episode_replay[X1:episode/X1/t-0040fbe66b]
+3 failed, 433 passed, 2320 deselected in 80.54s (0:01:20)

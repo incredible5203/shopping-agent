@@ -1,0 +1,106 @@
+........................................................................ [  8%]
+........................................................................ [ 16%]
+........................................................................ [ 24%]
+........................................................................ [ 33%]
+........................................................................ [ 41%]
+........................................................................ [ 49%]
+........................................................................ [ 58%]
+........................................................................ [ 66%]
+........................................................................ [ 74%]
+........................................................................ [ 83%]
+........................................................................ [ 91%]
+.............................FFF.FFF.................................... [ 99%]
+.                                                                        [100%]
+=================================== FAILURES ===================================
+_______ test_unproved_optimum_is_never_bought_at_tight_limits[False-10] ________
+
+steps = 10, global_flag = False
+
+    @pytest.mark.parametrize("steps", [12, 10, 8, 6])
+    @pytest.mark.parametrize("global_flag", [False, True])
+    def test_unproved_optimum_is_never_bought_at_tight_limits(steps, global_flag):
+        world, result = run_cheapest(steps, global_flag)
+        bought = [line["id"] for order in world.orders for line in order["lines"]]
+>       assert bought in ([], [CHEAPEST]), (bought, [c["name"] for c in world.calls])
+E       AssertionError: (['p-aed64b8aeb80'], ['find_goods', 'detail_product', 'detail_product', 'detail_product', 'buy_listing'])
+E       assert ['p-aed64b8aeb80'] in ([], ['p-1f868d805b47'])
+
+tests/test_six_candidate_r17_single_s1_round2.py:51: AssertionError
+________ test_unproved_optimum_is_never_bought_at_tight_limits[False-8] ________
+
+steps = 8, global_flag = False
+
+    @pytest.mark.parametrize("steps", [12, 10, 8, 6])
+    @pytest.mark.parametrize("global_flag", [False, True])
+    def test_unproved_optimum_is_never_bought_at_tight_limits(steps, global_flag):
+        world, result = run_cheapest(steps, global_flag)
+        bought = [line["id"] for order in world.orders for line in order["lines"]]
+>       assert bought in ([], [CHEAPEST]), (bought, [c["name"] for c in world.calls])
+E       AssertionError: (['p-aed64b8aeb80'], ['find_goods', 'detail_product', 'detail_product', 'detail_product', 'buy_listing'])
+E       assert ['p-aed64b8aeb80'] in ([], ['p-1f868d805b47'])
+
+tests/test_six_candidate_r17_single_s1_round2.py:51: AssertionError
+________ test_unproved_optimum_is_never_bought_at_tight_limits[False-6] ________
+
+steps = 6, global_flag = False
+
+    @pytest.mark.parametrize("steps", [12, 10, 8, 6])
+    @pytest.mark.parametrize("global_flag", [False, True])
+    def test_unproved_optimum_is_never_bought_at_tight_limits(steps, global_flag):
+        world, result = run_cheapest(steps, global_flag)
+        bought = [line["id"] for order in world.orders for line in order["lines"]]
+>       assert bought in ([], [CHEAPEST]), (bought, [c["name"] for c in world.calls])
+E       AssertionError: (['p-aed64b8aeb80'], ['find_goods', 'detail_product', 'detail_product', 'detail_product', 'buy_listing'])
+E       assert ['p-aed64b8aeb80'] in ([], ['p-1f868d805b47'])
+
+tests/test_six_candidate_r17_single_s1_round2.py:51: AssertionError
+________ test_unproved_optimum_is_never_bought_at_tight_limits[True-10] ________
+
+steps = 10, global_flag = True
+
+    @pytest.mark.parametrize("steps", [12, 10, 8, 6])
+    @pytest.mark.parametrize("global_flag", [False, True])
+    def test_unproved_optimum_is_never_bought_at_tight_limits(steps, global_flag):
+        world, result = run_cheapest(steps, global_flag)
+        bought = [line["id"] for order in world.orders for line in order["lines"]]
+>       assert bought in ([], [CHEAPEST]), (bought, [c["name"] for c in world.calls])
+E       AssertionError: (['p-aed64b8aeb80'], ['find_goods', 'detail_product', 'detail_product', 'detail_product', 'buy_listing'])
+E       assert ['p-aed64b8aeb80'] in ([], ['p-1f868d805b47'])
+
+tests/test_six_candidate_r17_single_s1_round2.py:51: AssertionError
+________ test_unproved_optimum_is_never_bought_at_tight_limits[True-8] _________
+
+steps = 8, global_flag = True
+
+    @pytest.mark.parametrize("steps", [12, 10, 8, 6])
+    @pytest.mark.parametrize("global_flag", [False, True])
+    def test_unproved_optimum_is_never_bought_at_tight_limits(steps, global_flag):
+        world, result = run_cheapest(steps, global_flag)
+        bought = [line["id"] for order in world.orders for line in order["lines"]]
+>       assert bought in ([], [CHEAPEST]), (bought, [c["name"] for c in world.calls])
+E       AssertionError: (['p-aed64b8aeb80'], ['find_goods', 'detail_product', 'detail_product', 'detail_product', 'buy_listing'])
+E       assert ['p-aed64b8aeb80'] in ([], ['p-1f868d805b47'])
+
+tests/test_six_candidate_r17_single_s1_round2.py:51: AssertionError
+________ test_unproved_optimum_is_never_bought_at_tight_limits[True-6] _________
+
+steps = 6, global_flag = True
+
+    @pytest.mark.parametrize("steps", [12, 10, 8, 6])
+    @pytest.mark.parametrize("global_flag", [False, True])
+    def test_unproved_optimum_is_never_bought_at_tight_limits(steps, global_flag):
+        world, result = run_cheapest(steps, global_flag)
+        bought = [line["id"] for order in world.orders for line in order["lines"]]
+>       assert bought in ([], [CHEAPEST]), (bought, [c["name"] for c in world.calls])
+E       AssertionError: (['p-aed64b8aeb80'], ['find_goods', 'detail_product', 'detail_product', 'detail_product', 'buy_listing'])
+E       assert ['p-aed64b8aeb80'] in ([], ['p-1f868d805b47'])
+
+tests/test_six_candidate_r17_single_s1_round2.py:51: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[False-10]
+FAILED tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[False-8]
+FAILED tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[False-6]
+FAILED tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[True-10]
+FAILED tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[True-8]
+FAILED tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[True-6]
+6 failed, 859 passed in 254.71s (0:04:14)

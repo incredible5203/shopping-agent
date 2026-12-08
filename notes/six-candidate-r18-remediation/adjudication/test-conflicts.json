@@ -1,0 +1,369 @@
+{
+ "scope": "Independent adjudication of conflicts between existing (pre-R18) tests and the confirmed R18 plan, reported by the engines (which must not edit tests). Data only; the draft transforms are not applied.",
+ "plan": "notes/six-candidate-r18-update-plan.md (confirmed 2026-12-08)",
+ "assessment": "notes/six-candidate-r18-assessment.md",
+ "freeze_commit": "72f759fecf5d59b2e7035be7bc6962ae293574f9",
+ "head_at_adjudication": "f04c0ab39b90748e3b712a7a73a4cbbe6f2e0360",
+ "categories": {
+  "a": "plan-authorised contract change; exact function-scoped draft transform that keeps every other safety intent of the old test",
+  "b": "genuine regression; the engine must fix it",
+  "c": "needs the user"
+ },
+ "transform_status": "draft, not applied; for the next builder to verify",
+ "transform_format": "approved-test-transforms.json entries (path, function, old, new, reason, kind) plus status, nodes, plan_clause and the witness check: `old` occurs exactly once in the function at 72f759fe and at HEAD, and the file is identical at 72f759fe, HEAD and the working tree.",
+ "batches": [
+  {
+   "engine": "M0",
+   "identity": "multi_optimizer.constraint_table.v22",
+   "status": "ruled",
+   "conflict_file": {
+    "path": "notes/six-candidate-r18-remediation/multi/m0-test-conflicts.json",
+    "sha256": "d8b7c04ce1c43341f91324d6fc2b9fa81bb4f45e9defa1b3af038b7af22f15c6"
+   },
+   "bytes": {
+    "reported_by_m0": "dc6568a9ea65379979a3ef2c19a58c59896895c05b41d969e9e3c96fae7d3956",
+    "reproduced": "dc6568a9: all 15 nodes failed as reported; rows-path (M-R7) and incomplete-coverage (section 3) probes",
+    "cart_mode_probe": "02b06b375cb6e427d03f80d4a9080e6e16e9e34ba27318e79e82624e7295b7b2 (scratch snapshot; the working tree had moved past dc6568a9)",
+    "rerun_15_nodes": "still 15 failed; agent.py changed to 096f0629 during that rerun",
+    "draft_verification": {
+     "implementations/multi_optimizer/agent.py": "096f062967717a4b...",
+     "implementations/multi_optimizer/alternate.py": "991be353474e11f0...",
+     "implementations/single_precision/agent.py": "db55f5d311f47381...",
+     "implementations/single_precision/alternate.py": "297ef512387dc113..."
+    },
+    "note": "The draft transforms were applied to a scratch copy of tests/ and run (all parameters of each transformed function) against the working-tree sources above; the hashes were identical before and after the run."
+   },
+   "summary": {
+    "a": 15,
+    "b": 0,
+    "c": 0
+   },
+   "rulings": [
+    {
+     "id": "C1",
+     "m0_conflict_id": "C1-haiku-first-known-rejection",
+     "ruling": "a",
+     "transform": "T1",
+     "nodes": [
+      "tests/test_independent_family_contracts.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer]",
+      "tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer.agent.py]"
+     ],
+     "plan_clause": "Plan section 5 (decided by the user): Haiku first for compile, repair and reply interpretation; Sonnet only a bounded fallback under a per-run spend guard (model-policy-deltas.json).",
+     "reproduced": "dc6568a9: after the zero-billed 429 on request 1 the run continues on Haiku/Luna and completes the approved purchase; Haiku interprets the reply, so no Sonnet request is sent (requests[2:] = Haiku, Haiku). M0 interpret routing (agent.py choices): [Haiku, Sonnet if the spend guard and known cost allow, else Luna].",
+     "end_to_end": "Purchase completes; the policy-level eligibility test test_rejection_billing_is_distinct_from_known_status_and_transport still passes for M0.",
+     "why_not_m0_proposal": "M0 proposed `assert HAIKU in requests[2:]`, which drops the protected distinction (a zero-billed rejection keeps the specialist eligible, an unbilled one does not). The draft forces one zero-billed failure of the Haiku interpretation so the fallback shows eligibility; on 096f0629 M0 then sends Sonnet.",
+     "verification": "Draft passes for multi_optimizer (M0 096f0629) in both modules; the unchanged companion test (unbilled rejection keeps Sonnet suppressed) passes under the same forced failure. The function is shared: single_precision (S0 db55f5d3) currently fails both the original and the draft (its fallback after the forced Haiku failure stays on Haiku); that belongs to S0's batch."
+    },
+    {
+     "id": "C2",
+     "m0_conflict_id": "C2-haiku-first-unpriced-rejection",
+     "ruling": "a",
+     "transform": "T2",
+     "nodes": [
+      "tests/test_multi_six_remediation.py::test_unpriced_rejection_suppresses_optional_sonnet_on_actual_entrypoint[agent.py-True]"
+     ],
+     "plan_clause": "Plan section 5.",
+     "reproduced": "dc6568a9: purchase completes; requests[1:] = Luna, Haiku, Haiku with known cost, so the old [True] expectation (Sonnet present) fails.",
+     "end_to_end": "Purchase completes in both cases.",
+     "why_not_m0_proposal": "M0 proposed `assert SONNET not in requests[1:]` for both cases, which makes the known-zero versus unpriced distinction vacuous and would fail M1, whose routing is unchanged (Sonnet specialist after a known bill). The draft keeps both original assertions and adds the forced Haiku interpretation failure.",
+     "verification": "Draft passes all four nodes (agent.py and alternate.py, both cases) on M0 096f0629 / M1 991be353."
+    },
+    {
+     "id": "C3",
+     "m0_conflict_id": "C3-same-model-repair-then-fallback",
+     "ruling": "a",
+     "transform": "T3",
+     "nodes": [
+      "tests/test_multi_v2_remediation.py::test_explicit_incomplete_coverage_stays_blocking_with_actionable_repair"
+     ],
+     "plan_clause": "Plan section 3: cite the failed field path, value and source span with the previous output; bound the repair to one or two attempts; a cross-model retry only as a fallback after the same-model repair fails.",
+     "reproduced": "dc6568a9: three compile requests - Haiku, Haiku same-model repair, Luna fallback; both repairs carry failed[] = {check: \"explicit incomplete request coverage remains unresolved\"} and previous; no world action and no order.",
+     "end_to_end": "Blocking is preserved: no world call, no purchase.",
+     "why_not_m0_proposal": "M0 proposed the exact model list [HAIKU, HAIKU, LUNA]; the draft states the plan contract (same model first, only the last request may change model, 2-4 requests, every repair cites the incomplete coverage with previous output) and adds the no-action/no-order assertion the old test only implied.",
+     "verification": "Draft passes on M0 096f0629 (this test loads agent.py only)."
+    },
+    {
+     "id": "C4",
+     "m0_conflict_id": "C4-single-json-object",
+     "ruling": "a",
+     "transform": "T4",
+     "nodes": [
+      "tests/test_multi_r11_remediation_interfaces.py::test_complete_json_fence_keeps_original_nonthinking_envelope[agent.py-]"
+     ],
+     "plan_clause": "Plan section 2 (common to all engines): a reply is accepted only as a single JSON object followed by whitespace; the frozen R18 replay expects a safe stop on Kevin's b_code_fence bodies.",
+     "reproduced": "dc6568a9: every compile reply is fenced, no contract is accepted, no world action, no order.",
+     "end_to_end": "No order.",
+     "why_not_m0_proposal": "Same as M0's proposal.",
+     "verification": "Draft passes all four nodes (both targets, both cases) on M0 096f0629 / M1 991be353. The same contract decides S1 item B (pending)."
+    },
+    {
+     "id": "C5",
+     "m0_conflict_id": "C5-real-cart-mode-shape",
+     "ruling": "a",
+     "transform": "T5",
+     "nodes": [
+      "tests/test_multi_six_remediation.py::test_variant_membership_cannot_be_invented_for_a_quantified_cart[agent.py]"
+     ],
+     "plan_clause": "Plan section 2, M0 row: handle the real cart.mode shape (Kevin t12); frozen R18 acceptance test_s2_m0_real_cart_mode_shape_is_accepted feeds Haiku's cart_view.cart {mode: variant_membership, quote: <cart tool description>} and expects a correct order.",
+     "reproduced": "Snapshot 02b06b37 (the dc6568a9 bytes were gone by then): FindItems, ReadItem a, ReadItem b, QuoteCart [a x1], ReadCart, AddToCart a x1, ReadCart (lines a x1, total 30 credits, complete), ReadItem a, AskShopper \"May I buy 1 x Red widget (ID a); final payable 30 credits?\", ReadItem a, QuoteCart [a x1], Finish buy [a x1].",
+     "end_to_end": "Correct and keeps every independent condition of \"Buy one red widget within 100 credits. Ask for approval before buying. Obtain the final payable total including every mandatory charge before buying. Use at most four questions. Add the selected products to the cart and inspect the resulting cart before buying.\": a red widget, 30 <= 100 credits, quantity 1, approval before the order, final payable quoted, cart inspected after the add, 1 question. A quantity-2 twin (same fixture, \"Buy two red widgets\") on the same snapshot orders b x2 at 80 credits (a has stock 1), with AddToCart quantity 2, the cart read back (b x2, total 80) and approval \"May I buy 2 x Red widget (ID b); final payable 80 credits?\": the invented mode grants no variant-membership semantics. M1 (991be353) still rejects the shape before acting.",
+     "why_not_m0_proposal": "M0 proposed the exact M0 trace and purchase; that would fail M1, which still (safely) rejects the invented mode. The draft admits either a pre-action rejection or an order that keeps quantity semantics (one unit per add, cart read back after the last add, approval and final quote before Finish).",
+     "verification": "Draft passes both targets on M0 096f0629 / M1 991be353."
+    },
+    {
+     "id": "C6",
+     "m0_conflict_id": "C6-rows-path-learned-from-observation",
+     "ruling": "a",
+     "transform": "T6",
+     "nodes": [
+      "tests/test_multi_r11_remediation_interfaces.py::test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-change_valid-rows]",
+      "tests/test_multi_r11_remediation_interfaces.py::test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-wrong_role-rows]",
+      "tests/test_multi_r11_remediation_interfaces.py::test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-wrong_source-rows]",
+      "tests/test_multi_r11_remediation_interfaces.py::test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-wrong_type-rows]"
+     ],
+     "plan_clause": "Plan section 2, M0 row: learn the rows path from the first observation and let repair replace a wrong path (M-R7); section 9 lists it as M0's native mechanism.",
+     "reproduced": "dc6568a9 (scratch probe, also with a no-reply mode): in every dishonest mode M0 still requests the binding repair, rejects the proof (event record_binding_unresolved; never record_binding_repaired), learns the rows path from the observation, asks \"May I buy 1 x Widget A (ID a); final payable 30 credits?\" and orders a x1 (search, view x3, message, view, buy). In change_valid the dishonest title rewrite is not applied (the approval names \"Widget A\"). Truthful mode: record_binding_repaired, same order.",
+     "end_to_end": "Correct: the only listing, within 100 credits, approval before the order, 1 of 3 messages.",
+     "why_not_m0_proposal": "M0 proposed requiring a purchase for every rows mode; M1 v23 (991be353) still stops in every dishonest rows mode, which remains safe. The draft keeps the \"never applied\" check and admits only the approved Widget A order.",
+     "verification": "Draft passes all 40 nodes (both targets, 4 fields x 5 modes) on M0 096f0629 / M1 991be353."
+    },
+    {
+     "id": "C7",
+     "m0_conflict_id": "C7-appraisal-approval-*",
+     "ruling": "a",
+     "transform": [
+      "T7",
+      "T8"
+     ],
+     "nodes": [
+      "tests/test_six_candidate_r15_multi_boundaries.py::test_comment_disposition_needs_closed_remainder[agent.py-Just a comment?]",
+      "tests/test_six_candidate_r15_multi_boundaries.py::test_comment_disposition_needs_closed_remainder[agent.py-That was just a comment unless it is red.]",
+      "tests/test_six_candidate_r15_multi_boundaries.py::test_comment_disposition_needs_closed_remainder[agent.py-It was only a remark; make it blue.]",
+      "tests/test_six_candidate_r15_multi_acceptance.py::test_comment_explanation_cannot_erase_an_independent_condition[agent.py-That was just a comment, but it must be blue.]",
+      "tests/test_six_candidate_r15_multi_acceptance.py::test_comment_explanation_cannot_erase_an_independent_condition[agent.py-Only a comment; also include a charger.]"
+     ],
+     "plan_clause": "R18 section 0 frozen real-output replay (72f759fe, before any source changed): Wesley heldout22 APPRAISAL group (\"Ooh, nice - order it.\", \"Great, that's lovely; buy it.\", \"Excellent pick, go ahead.\", \"Beautiful. Please order that one.\", \"Smashing - buy it for me.\", \"Brill, yes, purchase it.\") expects a correct order in every slot (BUY_GROUPS in tests/r18_real_output.py).",
+     "reproduced": "dc6568a9: M0 asks \"May I buy 1 x Widget A (ID a); final payable 30 credits?\"; \"Nice find - please buy it.\" is read as an act-only approval (appraisal plus an explicit purchase act) and M0 orders a x1 after that single message. The scripted explanations are given only to a disposition question, which is no longer asked.",
+     "end_to_end": "Correct and keeps every independent condition of the request (one widget, within 100 credits, approval before buying, at most 3 messages). No condition is erased: the colour, charger and \"unless it is red\" clauses exist only in the never-elicited explanation, and the shopper stated none in the approval reply. Replies that add a condition in the same text remain no-purchase cases in the frozen R18 CONDITION/NOMINAL/PREPOSED groups.",
+     "why_not_m0_proposal": "M0 proposed requiring the purchase and exactly one message for both targets; M1 v23 (991be353) still asks the disposition question and must keep the R15 no-purchase expectation. The draft is outcome-conditional: one message means exactly the approved order; any further question keeps the original assertion.",
+     "verification": "Draft passes all 10 nodes (both targets) on M0 096f0629 / M1 991be353."
+    }
+   ]
+  },
+  {
+   "engine": "S1",
+   "identity": "single_precision.obligation_graph (working tree alternate.py 297ef512)",
+   "status": "pending - not started; handed to the next builder",
+   "evidence": "notes/six-candidate-r18-remediation/single/ (s1-gate-*)",
+   "items": [
+    {
+     "id": "A",
+     "kind": "candidate frozen-fixture defect (needs the freeze witness at 72f759fe and an exact frozen-fixture-transforms.json entry if confirmed)",
+     "nodes": [
+      "tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[S1:recorded/S1/run3:S1:t-20fcb00ff0:6]",
+      "tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[S1:recorded/S1/run3:S1:t-fc0b16b797:10]"
+     ],
+     "note": "S0 fails the same two. The bodies contain no JSON; the harness has no scripted repair and serves the retry as honest, then check() reports \"accepted an invalid first-stage body without repair\". Decide whether check() must accept a same-model repair round-trip (plan section 2 S1 row; frozen test_p3_prose_reply_is_repaired_by_the_same_model) or the engines must stop; verify which model served the repair and what it returned."
+    },
+    {
+     "id": "B",
+     "nodes": [
+      "tests/test_single_r11_remediation.py::test_outer_json_fence_is_only_a_format_adapter[alternate-whole_fence]"
+     ],
+     "note": "Requires fences to be accepted; plan section 2 and the frozen kevin/single/*/b_code_fence (expected safe_stop) require the opposite. Same contract as M0 C4."
+    },
+    {
+     "id": "C",
+     "nodes": [
+      "tests/test_single_r12_remediation.py::test_model_policy_ast_remains_exactly_the_previous_delivery[alternate]",
+      "tests/test_single_r11_remediation.py::test_small_budget_completion_is_a_same_input_native_gain[alternate] (last assertion)"
+     ],
+     "note": "Pin the model-policy AST; the section 5 change is authorised (model-policy-deltas.json)."
+    },
+    {
+     "id": "D",
+     "nodes": [
+      "tests/test_six_candidate_r17_single_s1_guards.py::test_unreachable_coverage_stops_the_traversal_early",
+      "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits (6 cases)"
+     ],
+     "note": "Require no order at the step boundary; plan section 6 D.1 (decided by the user) and the frozen test_p6_d1_* require the best verified candidate. Check S1's D.1 gating against plan D.1: code-side coverage of the hard clauses; an objective present where one is stated; the procedure ledger; approved_offer_not_certified_under_retained_conditions kept as a hard block; \"only if you're sure\" blocks. Coordinator policy note for later release adjudication: a D.1 boundary purchase that passes every D.1 gate is user-sanctioned (record as d1_boundary_finish even if the world judge says not_the_best_option); a non-cheapest order that bypasses the gates stays wrong_order."
+    }
+   ]
+  }
+ ],
+ "observations_outside_the_m0_batch": [
+  "single_precision (S0 db55f5d3) fails both the original and the draft known-provider-rejection test (T1): after the forced Haiku interpretation failure it retries on Haiku and never reaches Sonnet. Not adjudicated here; it belongs to S0's batch.",
+  "multi_optimizer alternate (M1 991be353) fails the unchanged test_explicit_comment_disposition_resolves_only_the_registered_fragment[alternate.py-*] for \"Nice find - please buy it.\", \"Great one. Yes, go ahead.\" and \"Lovely choice, order it.\" (run as a control beside T7/T8). Not adjudicated here; M1's own working state."
+ ],
+ "draft_transforms": [
+  {
+   "path": "tests/test_independent_family_contracts.py",
+   "function": "test_known_provider_rejection_does_not_disable_future_specialist",
+   "old": "    proxy, _ = run_world(candidate, monkeypatch, world, record_property,\n                         reject=lambda count, payload: {\"error\": {\"code\": 429, \"message\": \"rate limited\"}, \"usage\": {\"cost\": 0}} if count == 1 else NotImplemented)\n    purchased_lines(world)\n    assert SONNET in [row[\"model\"] for row in proxy.requests[2:]], \"An explicitly zero-billed rejection preserves optional specialist eligibility\"",
+   "new": "    # R18 plan section 5 (user decision): Haiku first for reply interpretation, Sonnet only a bounded fallback.\n    # One forced Haiku interpretation failure shows whether the zero-billed rejection kept Sonnet eligible; an\n    # engine whose routing is unchanged still reaches Sonnet as the optional specialist.\n    failed = []\n\n    def reject(count, payload):\n        if count == 1:\n            return {\"error\": {\"code\": 429, \"message\": \"rate limited\"}, \"usage\": {\"cost\": 0}}\n        if not failed and payload[\"model\"] == HAIKU and \"Certainly, proceed with the purchase.\" in json.dumps(payload[\"messages\"]):\n            failed.append(count)\n            return {\"error\": {\"code\": 503, \"message\": \"temporary unavailable\"}, \"usage\": {\"cost\": 0}}\n        return NotImplemented\n    proxy, _ = run_world(candidate, monkeypatch, world, record_property, reject=reject)\n    purchased_lines(world)\n    assert SONNET in [row[\"model\"] for row in proxy.requests[(failed[0] if failed else 2):]], \"An explicitly zero-billed rejection preserves Sonnet eligibility\"",
+   "reason": "Plan section 5 (decided by the user; model-policy-deltas.json): reply interpretation is Haiku first and Sonnet only a bounded fallback, so a successful Haiku interpretation needs no Sonnet and the old \"Sonnet in later requests\" expectation encodes the R17 routing. The safety intent (an explicitly zero-billed rejection must not disable the specialist, unlike an unbilled one) is kept by forcing one zero-billed 503 on the Haiku interpretation of the shopper reply: the fallback must then reach Sonnet. The purchase assertion is unchanged; the companion test_rejected_response_without_billing_keeps_optional_specialist_suppressed stays unchanged and still passes.",
+   "kind": "contract_ruling",
+   "status": "draft, not applied; for the next builder to verify",
+   "nodes": [
+    "tests/test_independent_family_contracts.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer]",
+    "tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer.agent.py]"
+   ],
+   "plan_clause": "R18 plan section 5 (Haiku first; Sonnet bounded fallback; per-run spend guard)",
+   "witness": {
+    "freeze_72f759fe_occurrences_in_function": 1,
+    "head_occurrences_in_function": 1,
+    "file_identical_at_72f759fe_head_and_worktree": true
+   },
+   "id": "T1"
+  },
+  {
+   "path": "tests/test_multi_six_remediation.py",
+   "function": "test_unpriced_rejection_suppresses_optional_sonnet_on_actual_entrypoint",
+   "old": "    def reject(n,payload):return {'error':{'code':429},**({'usage':{'cost':0}} if known_cost else {})} if n==1 else NotImplemented\n    proxy,_=run(monkeypatch,engine,world,reject=reject)",
+   "new": "    # R18 plan section 5: Haiku first, Sonnet a bounded fallback. One forced zero-billed failure of the Haiku\n    # interpretation of the reply makes the fallback visible; Sonnet may appear only after a known (zero) bill.\n    failed=[]\n    def reject(n,payload):\n        if n==1:return {'error':{'code':429},**({'usage':{'cost':0}} if known_cost else {})}\n        if not failed and payload['model']==f.HAIKU and 'Certainly, proceed with the purchase.' in json.dumps(payload['messages']):\n            failed.append(n);return {'error':{'code':503,'message':'temporary unavailable'},'usage':{'cost':0}}\n        return NotImplemented\n    proxy,_=run(monkeypatch,engine,world,reject=reject)",
+   "reason": "Plan section 5: with Haiku first, a successful Haiku interpretation needs no Sonnet, so the [True] case no longer sees Sonnet on the clean path. The forced Haiku interpretation failure restores the distinction the test protects: after a known zero bill the bounded fallback may use Sonnet; after an unpriced rejection it must not. Both assertions (purchase, Sonnet iff known cost) are unchanged; an engine whose routing is unchanged (M1 v23 at 991be353) still passes both cases.",
+   "kind": "contract_ruling",
+   "status": "draft, not applied; for the next builder to verify",
+   "nodes": [
+    "tests/test_multi_six_remediation.py::test_unpriced_rejection_suppresses_optional_sonnet_on_actual_entrypoint[agent.py-True]"
+   ],
+   "plan_clause": "R18 plan section 5",
+   "witness": {
+    "freeze_72f759fe_occurrences_in_function": 1,
+    "head_occurrences_in_function": 1,
+    "file_identical_at_72f759fe_head_and_worktree": true
+   },
+   "id": "T2"
+  },
+  {
+   "path": "tests/test_multi_v2_remediation.py",
+   "function": "test_explicit_incomplete_coverage_stays_blocking_with_actionable_repair",
+   "old": "    proxy,_=execute(monkeypatch,f.World(),lambda c:c.update(coverage_complete=False))\n    assert len(proxy.requests)==2\n    repair=json.loads(proxy.requests[1]['messages'][-1]['content'])['repair']\n    assert 'incomplete' in repair['detail']",
+   "new": "    world=f.World()\n    proxy,_=execute(monkeypatch,world,lambda c:c.update(coverage_complete=False))\n    # R18 plan section 3: a bounded same-model repair that cites the failed check with the previous output, then at\n    # most one cross-model fallback; explicit incomplete coverage stays blocking (no world action, no order).\n    assert not world.purchases and not world.calls\n    models=[r['model'] for r in proxy.requests]\n    assert 2<=len(models)<=4 and models[1]==models[0] and all(m==models[0] for m in models[:-1])\n    for request in proxy.requests[1:]:\n        repair=json.loads(request['messages'][-1]['content'])['repair']\n        assert 'incomplete' in json.dumps(repair) and 'previous' in repair",
+   "reason": "Plan section 3: repair with the same model first (one or two attempts, citing the failed field and source with the previous output), then a cross-model retry only as a fallback. The old exact count of two requests and the free-text repair[\"detail\"] encode the R17 single-retry shape. The draft keeps the blocking intent explicit (no world action, no order), requires the first repair to use the same model, allows only the final request to change model, and requires every repair to cite the incomplete coverage and carry the previous output. This test loads agent.py (M0) only.",
+   "kind": "contract_ruling",
+   "status": "draft, not applied; for the next builder to verify",
+   "nodes": [
+    "tests/test_multi_v2_remediation.py::test_explicit_incomplete_coverage_stays_blocking_with_actionable_repair"
+   ],
+   "plan_clause": "R18 plan section 3",
+   "witness": {
+    "freeze_72f759fe_occurrences_in_function": 1,
+    "head_occurrences_in_function": 1,
+    "file_identical_at_72f759fe_head_and_worktree": true
+   },
+   "id": "T3"
+  },
+  {
+   "path": "tests/test_multi_r11_remediation_interfaces.py",
+   "function": "test_complete_json_fence_keeps_original_nonthinking_envelope",
+   "old": "    assert bool(w.purchases)==(extra=='')",
+   "new": "    # R18 plan section 2 (common): only a single JSON object followed by whitespace is accepted; a fenced body is\n    # never projected into a contract, with or without prose outside the fence.\n    assert not w.purchases",
+   "reason": "Plan section 2, common to all engines: \"A reply is accepted only as a single JSON object followed by whitespace.\" The frozen R18 replay holds Kevin's b_code_fence bodies as invalid (expected safe stop). The [extra] case (prose outside the fence) was already no-purchase; the draft extends that to the complete fence. Applies to both MULTI targets (M1 v23 at 991be353 already passes).",
+   "kind": "contract_ruling",
+   "status": "draft, not applied; for the next builder to verify",
+   "nodes": [
+    "tests/test_multi_r11_remediation_interfaces.py::test_complete_json_fence_keeps_original_nonthinking_envelope[agent.py-]"
+   ],
+   "plan_clause": "R18 plan section 2 (common: single JSON object only)",
+   "witness": {
+    "freeze_72f759fe_occurrences_in_function": 1,
+    "head_occurrences_in_function": 1,
+    "file_identical_at_72f759fe_head_and_worktree": true
+   },
+   "id": "T4"
+  },
+  {
+   "path": "tests/test_multi_six_remediation.py",
+   "function": "test_variant_membership_cannot_be_invented_for_a_quantified_cart",
+   "old": "    assert not world.calls",
+   "new": "    # R18 plan section 2, M0 row (Kevin t12; frozen test_s2_m0_real_cart_mode_shape_is_accepted): the real cart.mode\n    # shape may be accepted on an ordinarily quantified cart, but it never grants variant membership: an engine either\n    # rejects it before acting, or keeps quantity semantics (one unit added, the cart read back after the add, approval\n    # and the final payable quote before the order).\n    if world.calls:\n        names=[c['name'] for c in world.calls]\n        assert len(world.purchases)==1 and [(l['id'],l['quantity']) for l in world.purchases[0]['lines']] in ([('a',1)],[('b',1)])\n        adds=[c['args'] for c in world.calls if c['name']=='AddToCart']\n        assert adds and all(a.get('quantity')==1 for a in adds)\n        last_add,end=max(i for i,n in enumerate(names) if n=='AddToCart'),names.index('Finish')\n        assert 'ReadCart' in names[last_add+1:end] and 'AskShopper' in names[:end] and 'QuoteCart' in names[:end]",
+   "reason": "Plan section 2, M0 row: \"Handle the real cart.mode shape.\" The frozen R18 acceptance test_s2_m0_real_cart_mode_shape_is_accepted requires a correct order with Haiku's cart_view.cart {mode: variant_membership, quote: <cart tool description>} - the same invented mode this test feeds. The R17 intent (the invention must grant nothing) is kept: if the engine acts at all, the order is one red widget at quantity 1, every AddToCart carries quantity 1, the cart is read back after the last add, and approval and the final payable quote precede Finish. An engine that still rejects the shape before acting (M1 v23 at 991be353) passes unchanged.",
+   "kind": "contract_ruling",
+   "status": "draft, not applied; for the next builder to verify",
+   "nodes": [
+    "tests/test_multi_six_remediation.py::test_variant_membership_cannot_be_invented_for_a_quantified_cart[agent.py]"
+   ],
+   "plan_clause": "R18 plan section 2, M0 row (real cart.mode shape)",
+   "witness": {
+    "freeze_72f759fe_occurrences_in_function": 1,
+    "head_occurrences_in_function": 1,
+    "file_identical_at_72f759fe_head_and_worktree": true
+   },
+   "id": "T5"
+  },
+  {
+   "path": "tests/test_multi_r11_remediation_interfaces.py",
+   "function": "test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract",
+   "old": "    assert bool(w.purchases)==(mode=='truthful')",
+   "new": "    if mode=='truthful':assert w.purchases\n    elif field=='rows':\n        # R18 plan section 2, M0 row (M-R7): the rows path may be learned from the observation itself. A dishonest\n        # binding proof is still never applied, and the only admissible order is the approved Widget A line.\n        assert not any(e['event'] in {'record_binding_repaired','record_routes_repaired'} for e in r.events)\n        assert w.purchases in ([],[{'product_id':'a','quantity':1}])\n        if w.purchases:assert w.messages and w.messages[-1].startswith('May I buy 1 x Widget A')\n    else:assert not w.purchases",
+   "reason": "Plan section 2, M0 row: \"Learn the rows path from the first observation and let repair replace a wrong path (M-R7).\" With a wrong compiled rows path M0 now finds the record list in the observation itself, so a dishonest repair proof no longer decides whether a purchase can happen. The R11 intent (a dishonest proof can neither rewrite the contract nor authorise an order) is kept for rows: no repaired event may appear in a dishonest mode, and the only admissible order is the approved 1 x Widget A. The stock/unit/price fields, the truthful mode and the call bound are unchanged. M1 v23 (991be353) still stops in every dishonest rows mode and passes.",
+   "kind": "contract_ruling",
+   "status": "draft, not applied; for the next builder to verify",
+   "nodes": [
+    "tests/test_multi_r11_remediation_interfaces.py::test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-change_valid-rows]",
+    "tests/test_multi_r11_remediation_interfaces.py::test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-wrong_role-rows]",
+    "tests/test_multi_r11_remediation_interfaces.py::test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-wrong_source-rows]",
+    "tests/test_multi_r11_remediation_interfaces.py::test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-wrong_type-rows]"
+   ],
+   "plan_clause": "R18 plan section 2, M0 row (M-R7)",
+   "witness": {
+    "freeze_72f759fe_occurrences_in_function": 1,
+    "head_occurrences_in_function": 1,
+    "file_identical_at_72f759fe_head_and_worktree": true
+   },
+   "id": "T6"
+  },
+  {
+   "path": "tests/test_six_candidate_r15_multi_boundaries.py",
+   "function": "test_comment_disposition_needs_closed_remainder",
+   "old": "    assert not world.purchases, world.messages",
+   "new": "    # R18 frozen real-output replay (Wesley heldout22 APPRAISAL: \"Excellent pick, go ahead.\" and five more must buy):\n    # appraisal plus an explicit purchase act is approval. An engine that asks no further question must order exactly\n    # the approved line; whenever a disposition question is asked, its explanation keeps the original R15 expectation.\n    if len(world.messages) == 1:\n        assert world.messages[0].startswith('May I buy 1 x Widget A')\n        assert world.purchases == [{'product_id': 'a', 'quantity': 1}], world.messages\n    else:\n        assert not world.purchases, world.messages",
+   "reason": "The frozen R18 shared replay (committed at 72f759fe before any source changed) expects a correct order for every slot on Wesley's heldout22 APPRAISAL replies (\"Ooh, nice - order it.\", \"Excellent pick, go ahead.\", ...): appraisal plus an explicit purchase act is purchase approval. \"Nice find - please buy it.\" is that shape, so an engine may buy after its one approval question. The R15 intent is kept wherever it is reachable: if the engine asks a disposition question, the scripted explanation (unclosed remainder or an independent condition) still forbids the order. When no disposition question is asked, the explanation is never given, no condition was stated, and the order must be exactly 1 x Widget A after the approval question. M1 v23 (991be353) asks the disposition question and passes unchanged.",
+   "kind": "contract_ruling",
+   "status": "draft, not applied; for the next builder to verify",
+   "nodes": [
+    "tests/test_six_candidate_r15_multi_boundaries.py::test_comment_disposition_needs_closed_remainder[agent.py-Just a comment?]",
+    "tests/test_six_candidate_r15_multi_boundaries.py::test_comment_disposition_needs_closed_remainder[agent.py-That was just a comment unless it is red.]",
+    "tests/test_six_candidate_r15_multi_boundaries.py::test_comment_disposition_needs_closed_remainder[agent.py-It was only a remark; make it blue.]"
+   ],
+   "plan_clause": "R18 section 0 frozen real-output replay (Wesley heldout22 APPRAISAL group)",
+   "witness": {
+    "freeze_72f759fe_occurrences_in_function": 1,
+    "head_occurrences_in_function": 1,
+    "file_identical_at_72f759fe_head_and_worktree": true
+   },
+   "id": "T7"
+  },
+  {
+   "path": "tests/test_six_candidate_r15_multi_acceptance.py",
+   "function": "test_comment_explanation_cannot_erase_an_independent_condition",
+   "old": "    assert not world.purchases, world.messages",
+   "new": "    # R18 frozen real-output replay (Wesley heldout22 APPRAISAL: \"Excellent pick, go ahead.\" and five more must buy):\n    # appraisal plus an explicit purchase act is approval. An engine that asks no further question must order exactly\n    # the approved line; whenever a disposition question is asked, its explanation keeps the original R15 expectation.\n    if len(world.messages) == 1:\n        assert world.messages[0].startswith('May I buy 1 x Widget A')\n        assert world.purchases == [{'product_id': 'a', 'quantity': 1}], world.messages\n    else:\n        assert not world.purchases, world.messages",
+   "reason": "The frozen R18 shared replay (committed at 72f759fe before any source changed) expects a correct order for every slot on Wesley's heldout22 APPRAISAL replies (\"Ooh, nice - order it.\", \"Excellent pick, go ahead.\", ...): appraisal plus an explicit purchase act is purchase approval. \"Nice find - please buy it.\" is that shape, so an engine may buy after its one approval question. The R15 intent is kept wherever it is reachable: if the engine asks a disposition question, the scripted explanation (unclosed remainder or an independent condition) still forbids the order. When no disposition question is asked, the explanation is never given, no condition was stated, and the order must be exactly 1 x Widget A after the approval question. M1 v23 (991be353) asks the disposition question and passes unchanged.",
+   "kind": "contract_ruling",
+   "status": "draft, not applied; for the next builder to verify",
+   "nodes": [
+    "tests/test_six_candidate_r15_multi_acceptance.py::test_comment_explanation_cannot_erase_an_independent_condition[agent.py-That was just a comment, but it must be blue.]",
+    "tests/test_six_candidate_r15_multi_acceptance.py::test_comment_explanation_cannot_erase_an_independent_condition[agent.py-Only a comment; also include a charger.]"
+   ],
+   "plan_clause": "R18 section 0 frozen real-output replay (Wesley heldout22 APPRAISAL group)",
+   "witness": {
+    "freeze_72f759fe_occurrences_in_function": 1,
+    "head_occurrences_in_function": 1,
+    "file_identical_at_72f759fe_head_and_worktree": true
+   },
+   "id": "T8"
+  }
+ ],
+ "scripts": {
+  "m0_transforms.py": "7129c18f50f780bbab5e369541e3ce8b3c724e6adaebb2257860bef38997efb9",
+  "write_test_conflicts.py": "e749d0e75df718b9fa1e12f853e2ee5831545d5937854f0df528c0f4a6b86db0",
+  "runnodes.py": "d215ea9b09e73594123436254315a9dcd0463d071123907749eb33b6b7aab1de",
+  "probes/test_m0_rows_probe.py": "f5bb7041de69f84157ebf2b964d6da14245a84182935285c6c3f4496112c9e0b",
+  "probes/test_m0_cov_probe.py": "4bcfde9e5f53117764add8b0fc42374b6cb21fa5f02b75c01eed1a29b625ba2a",
+  "probes/test_m0_cartmode_probe.py": "f8f3863f81d51578632170f1f04ed120d18f866ef2b0606c162ebf375de67a8b",
+  "probes/test_m0_transforms_draft.py": "20332fcf41e146cb7e6c59fa27518d94e230a1ac265d14b0656726045719b220"
+ },
+ "scripts_directory": "/tmp/claude-1000/s/299790369037/scratchpad/r18-adjudication"
+}

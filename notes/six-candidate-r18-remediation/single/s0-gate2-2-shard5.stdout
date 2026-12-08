@@ -1,0 +1,73 @@
+F....................................................................... [  4%]
+........................................................................ [  8%]
+........................................................................ [ 12%]
+........................................................................ [ 16%]
+........................................................................ [ 21%]
+........................................................................ [ 25%]
+........................................................................ [ 29%]
+........................................................................ [ 33%]
+........................................................................ [ 37%]
+........................................................................ [ 42%]
+........................................................................ [ 46%]
+........................................................................ [ 50%]
+........................................................................ [ 54%]
+........................................................................ [ 58%]
+........................................................................ [ 63%]
+........................................................................ [ 67%]
+........................................................................ [ 71%]
+........................................................................ [ 75%]
+........................................................................ [ 79%]
+........................................................................ [ 84%]
+........................................................................ [ 88%]
+........................................................................ [ 92%]
+..........F............................................................. [ 96%]
+.......................................................                  [100%]
+=================================== FAILURES ===================================
+_ test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Yes please \u2014 it's a birthday present for my niece.-False-agent.py] _
+
+filename = 'agent.py', semantic = False
+reply = "Yes please — it's a birthday present for my niece."
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f478d7501d0>
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('semantic',[False,True])
+    @pytest.mark.parametrize('reply',corpus.A+['I approve this purchase.','Please proceed with this exact purchase.'])
+    def test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask(filename,semantic,reply,monkeypatch):
+        world=cart(filename,monkeypatch,reply,semantic=semantic)
+>       assert world.finished and world.bought==['a']
+E       assert (False)
+E        +  where False = <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f478d750260>.finished
+
+tests/test_mixed_r3_remediation.py:68: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "mixed_adaptive", "provider": "openrouter", "override": null, "light_model": "anthropic/claude-haiku-5.5", "specialist_model": "anthropic/claude-sonnet-5", "fallback_model": "openai/gpt-6-luna", "specialist_limit": 2, "thinking_requested": false}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 0, "phase": "develop", "bytes": 4891, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 0, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 41894, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0009839078411459923, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 0, "phase": "develop", "bytes": 7115, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 0, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 9162, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0005232291296124458, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 0, "phase": "develop", "bytes": 7258, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 0, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "openai/gpt-6-luna", "thinking_requested": false, "payload_bytes": 9298, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0004946310073137283, "outcome": "success", "status": null, "served_model": "openai/gpt-6-luna", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 0, "phase": "develop", "bytes": 6488, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 0, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 22894, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0005421191453933716, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 0, "phase": "develop", "bytes": 7403, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 0, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "openai/gpt-6-luna", "thinking_requested": false, "payload_bytes": 9445, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0005032895132899284, "outcome": "success", "status": null, "served_model": "openai/gpt-6-luna", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 0, "phase": "develop", "bytes": 7548, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 0, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "openai/gpt-6-luna", "thinking_requested": false, "payload_bytes": 9592, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0005166670307517052, "outcome": "success", "status": null, "served_model": "openai/gpt-6-luna", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "episode", "family": "mixed_adaptive", "step": 0, "inference_calls": 6, "outcome": "no_progress_stop", "omitted_telemetry_events": 0}}
+_____________ test_unreachable_coverage_stops_the_traversal_early ______________
+
+    def test_unreachable_coverage_stops_the_traversal_early():
+        world = R.LiveWorld17(CHEAP, money=FIELD, terminal="direct", runtime_steps=10)
+        result = R.run_engine(L.load_engine(SLOT), world, honest_plus(world), watchdog=120)
+        names = [call["name"] for call in world.calls]
+>       assert result.error is None and not world.orders and not world.declines, names
+E       AssertionError: ['find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', ...]
+E       assert (None is None and not [{'lines': [{'id': 'p-aed64b8aeb80', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 7, 'charged': 1200, ...}])
+E        +  where None = EngineRun(world=<r17_live_worlds.LiveWorld17 object at 0x7f47872e26c0>, proxy=<r16_live_worlds.HarnessProxy object at ...fordable membership question resolves the decisive unresolved membership (plan section 4/5)"]), wall=0.070113031193614).error
+E        +  and   [{'lines': [{'id': 'p-aed64b8aeb80', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 7, 'charged': 1200, ...}] = <r17_live_worlds.LiveWorld17 object at 0x7f47872e26c0>.orders
+
+tests/test_six_candidate_r17_single_s1_guards.py:96: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Yes please \u2014 it's a birthday present for my niece.-False-agent.py]
+FAILED tests/test_six_candidate_r17_single_s1_guards.py::test_unreachable_coverage_stops_the_traversal_early
+2 failed, 1709 passed in 510.13s (0:08:30)

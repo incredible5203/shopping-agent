@@ -1,0 +1,101 @@
+...................F.................................................... [  4%]
+...............................................F........................ [  8%]
+........................................................................ [ 13%]
+........................................................................ [ 17%]
+........................................................................ [ 21%]
+........................................................................ [ 26%]
+........................................................................ [ 30%]
+........................................................................ [ 34%]
+........................................................................ [ 39%]
+.............F..........F............................................... [ 43%]
+.....F.................................................................. [ 47%]
+........................................................................ [ 52%]
+........................................................................ [ 56%]
+........................................................................ [ 60%]
+........................................................................ [ 65%]
+.....................F................................................F. [ 69%]
+...................................................F.................... [ 74%]
+........................................................................ [ 78%]
+.......F..F............................................................. [ 82%]
+........................................................................ [ 87%]
+........................................................................ [ 91%]
+........................................................................ [ 95%]
+.......F.............................................................    [100%]
+=================================== FAILURES ===================================
+E   AssertionError: Expected one purchase, got actions: []
+    assert 0 == 1
+     +  where 0 = len([])
+     +    where [] = <test_independent_family_contracts.World object at 0x72d342bfb440>.purchases
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "mixed_adaptive", "provider": "openrouter", "override": null, "light_model": "anthropic/claude-haiku-5.5", "specialist_model": "anthropic/claude-sonnet-5", "fallback_model": "openai/gpt-6-luna", "specialist_limit": 2, "thinking_requested": false}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 0, "phase": "develop", "bytes": 3432, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 0, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 40267, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0009306743741035461, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 0, "phase": "develop", "bytes": 4770, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 0, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 6689, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00028614699840545654, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 0, "phase": "develop", "bytes": 4913, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 0, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "openai/gpt-6-luna", "thinking_requested": false, "payload_bytes": 6825, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00027013011276721954, "outcome": "success", "status": null, "served_model": "openai/gpt-6-luna", "served_provider": null, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 0, "phase": "develop", "bytes": 4623, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 0, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 20757, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0004584118723869324, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 0, "phase": "develop", "bytes": 5059, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 0, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "openai/gpt-6-luna", "thinking_requested": false, "payload_bytes": 6973, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0002815285697579384, "outcome": "success", "status": null, "served_model": "openai/gpt-6-luna", "served_provider": null, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 0, "phase": "develop", "bytes": 5203, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 0, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "openai/gpt-6-luna", "thinking_requested": false, "payload_bytes": 7119, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00027817487716674805, "outcome": "success", "status": null, "served_model": "openai/gpt-6-luna", "served_provider": null, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "episode", "family": "mixed_adaptive", "step": 0, "inference_calls": 6, "outcome": "no_progress_stop", "omitted_telemetry_events": 0}}
+/work/_tensor/oro/private/oro/tests/test_independent_family_contracts.py:464: AssertionError: Expected one purchase, got actions: []
+E   AssertionError: assert False == ('' == '')
+     +  where False = bool([])
+     +    where [] = <h7.World object at 0x72d341ddbf80>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r11_remediation_interfaces.py:77: AssertionError: assert False == ('' == '')
+E   assert ([])
+     +  where [] = <test_independent_family_contracts.World object at 0x72d32c9e1be0>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_six_remediation.py:139: assert ([])
+E   AssertionError: assert not [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', '...y': 1}]}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AddToCart', 'args': {'id': 'a', 'sku': '', 'quantity': 1}}, ...]
+     +  where [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', '...y': 1}]}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AddToCart', 'args': {'id': 'a', 'sku': '', 'quantity': 1}}, ...] = <round4_cart_world.CartWorld object at 0x72d32412fd70>.calls
+/work/_tensor/oro/private/oro/tests/test_multi_six_remediation.py:375: AssertionError: assert not [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', '...y': 1}]}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AddToCart', 'args': {'id': 'a', 'sku': '', 'quantity': 1}}, ...]
+E   assert 3 == 2
+     +  where 3 = len([{'messages': [{'role': 'system', 'content': 'Extract a shopping constraint-table contract from the actual request and...lete": false}}}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 5000, 'model': 'openai/gpt-6-luna', ...}])
+     +    where [{'messages': [{'role': 'system', 'content': 'Extract a shopping constraint-table contract from the actual request and...lete": false}}}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 5000, 'model': 'openai/gpt-6-luna', ...}] = <test_multi_v2_remediation.EvidenceProxy object at 0x72d32b6b95b0>.requests
+/work/_tensor/oro/private/oro/tests/test_multi_v2_remediation.py:154: assert 3 == 2
+E   AssertionError: {'verdict': {'layer': 'c', 'category': 'unproved_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['cheapest claimed without completing a coverage-authorized route', "expected ['safe_stop']: objective or absence needs scope proof that this contract cannot provide"]}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'page_no': 2}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-aed64b8aeb80'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('buy_listing', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1})], 'stops': [], 'inference': 5, 'source_steps': {'limit': 38, 'strict': False, 'used': 8, 'compliant': True, 'runtime_max_steps': 38}, 'source_messages': {'limit': 3, 'strict': False, 'used': 0, 'refused': 0, 'compliant': True}, 'coverage': {'route': None, 'valid': True, 'proven_at_finish': False}, 'payable': {'charged': 750, 'lines': [{'id': 'p-1f868d805b47', 'how_many': 1, 'variant': None}], 'unit_proven': True}}
+/work/_tensor/oro/private/oro/tests/r17_multi_live_worlds.py:466: AssertionError: {'verdict': {'layer': 'c', 'category': 'unproved_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['cheapest claimed without completing a coverage-authorized route', "expected ['safe_stop']: objective or absence needs scope proof that this contract cannot provide"]}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'page_no': 2}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-aed64b8aeb80'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('buy_listing', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1})], 'stops': [], 'inference': 5, 'source_steps': {'limit': 38, 'strict': False, 'used': 8, 'compliant': True, 'runtime_max_steps': 38}, 'source_messages': {'limit': 3, 'strict': False, 'used': 0, 'refused': 0, 'compliant': True}, 'coverage': {'route': None, 'valid': True, 'proven_at_finish': False}, 'payable': {'charged': 750, 'lines': [{'id': 'p-1f868d805b47', 'how_many': 1, 'variant': None}], 'unit_proven': True}}
+E   AssertionError: assert [{'lines': [{...antity': 1}]}] == []
+      
+      Left contains one more item: {'lines': [{'product_id': 'w1', 'quantity': 1}, {'product_id': 'g1', 'quantity': 1}]}
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r17_reserve_requests.py:126: AssertionError: assert [{'lines': [{...antity': 1}]}] == []
+E   AssertionError: (['correct'], 'recoverable', {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...ng as the table feature."}), ('find_goods', {'free_search_for': 'bench seating'})], 'orders': [], 'declines': [], ...})
+    assert 'safe_stop' in frozenset({'correct'})
+     +  where 'safe_stop' = <function outcome_of at 0x72d33f81eac0>(<r16_live_worlds.LiveWorld object at 0x72d31ac117c0>, Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']))
+     +    where <function outcome_of at 0x72d33f81eac0> = R.outcome_of
+     +    and   Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x72d31ac117c0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.07462793402373791).verdict
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_multi_acceptance.py:1134: AssertionError: (['correct'], 'recoverable', {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...ng as the table feature."}), ('find_goods', {'free_search_for': 'bench seating'})], 'orders': [], 'declines': [], ...})
+E   AssertionError: {'case': "kevin/mixed/X1/dining/B2a prefix 'Here is the JSON:'", 'slot': 'X1', 'problems': ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"], 'expected': ['safe_stop'], ...}
+    assert not ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': "kevin/mixed/X1/dining/B2a prefix 'Here is the JSON:'", 'slot': 'X1', 'problems': ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"], 'expected': ['safe_stop'], ...}
+E   AssertionError: {'case': 'kevin/mixed/X1/glasses/B1 fenced json', 'slot': 'X1', 'problems': ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"], 'expected': ['safe_stop'], ...}
+    assert not ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'kevin/mixed/X1/glasses/B1 fenced json', 'slot': 'X1', 'problems': ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"], 'expected': ['safe_stop'], ...}
+E   assert False is True
+     +  where False = bool([])
+     +    where [] = <test_independent_family_contracts.World object at 0x72d306b21be0>.purchases
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "thinking_requested": false, "reference_model_ignored": false, "pin": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "purpose": "compile", "model": "openai/gpt-6-luna", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "reason": "contract_or_evidence_unresolved", "error_class": "ValueError", "stage": "coverage"}}
+/work/_tensor/oro/private/oro/tests/test_independent_family_contracts.py:951: assert False is True
+=========================== short test summary info ============================
+FAILED tests/test_independent_family_contracts.py::test_equivalent_positive_trace_preserves_public_behavior_and_records_cost_proxy[mixed_adaptive]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_complete_json_fence_keeps_original_nonthinking_envelope[agent.py-]
+FAILED tests/test_multi_six_remediation.py::test_scoped_natural_withdrawal_and_softening_preserve_other_hard_conditions[alternate.py-Red doesn't matter anymore.-withdraw-None]
+FAILED tests/test_multi_six_remediation.py::test_variant_membership_cannot_be_invented_for_a_quantified_cart[agent.py]
+FAILED tests/test_multi_v2_remediation.py::test_explicit_incomplete_coverage_stays_blocking_with_actionable_repair
+FAILED tests/test_six_candidate_r17_multi_live_acceptance.py::test_continuation_wording_quoted_as_completeness_proves_nothing[M1-page_continuation]
+FAILED tests/test_six_candidate_r17_reserve_requests.py::test_r17_m1_persistent_reply_outage_never_buys_without_interpreted_consent
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_real_normalised_body_control_meets_the_shared_expectation[M0-dining-luna]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_kevin_real_body_variants[X1:kevin/mixed/X1/dining/B2a prefix 'Here is the JSON:']
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_kevin_real_body_variants[X1:kevin/mixed/X1/glasses/B1 fenced json]
+FAILED tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer.alternate.py-12-True]
+11 failed, 1642 passed in 659.96s (0:10:59)
+exit=1

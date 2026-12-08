@@ -1,0 +1,3111 @@
+{
+ "folder": "notes/review-evidence/kevin-probes/r18-bbd0acdb",
+ "files": [
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/rerun_all.py",
+   "kind": "orchestrator",
+   "inference": "none",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [
+    {
+     "PYTHONPATH": "/tmp/oro-private-test-deps",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    }
+   ],
+   "outputs": [],
+   "provenance": "rerun_all.py:5-27 (HELPERS, SPECIAL, directory walk); README 'Round 18' rerun bullet (380 runs, one nonzero: r12 p_envelope2)",
+   "writes": "fixed absolute archive paths: rerun/<tag>/<stem>[_<args>].new.out|.new.err and rerun/codes.json (OUT = S + '/rerun')",
+   "writes_archive": true,
+   "writes_fixed_outside_tmpdir": true,
+   "subprocess": "subprocess.run([sys.executable, f, *args], cwd=<child dir>, env PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1, timeout=1500) for 380 jobs via ThreadPoolExecutor(12)",
+   "absolute_paths": [],
+   "status_if_not_runnable": "orchestrator_child_processes",
+   "notes": "Byte-identical to r17-e8bb2e5b/rerun_all.py except S; the SPECIAL table is identical to the one the r17 recovery used, so the children's argv in this round equal the r17 rows. Children live in r11-7a65782/{S0,S1,M0,M1,X0,X1}, r12/r13/r14/r15 review-* folders, r15-62b7640/rerun/r14single_patched and r16-497a90f0/rerun/r15single_patched/probes (inventoried there, not here). rerun/codes.json: 380 runs, only r12/review-single/probes p_envelope2 nonzero; review-single/p_envelope2.rerun.out is its standalone rerun (produced outside any archived .py).",
+   "child_invocations": {
+    "special_argv_by_filename": {
+     "t_tf6_red2.py": [
+      [
+       "x0"
+      ],
+      [
+       "x1"
+      ]
+     ],
+     "p2_basket_total.py": [
+      [
+       "--old"
+      ]
+     ],
+     "p6b_noapproval.py": [
+      [
+       "--old"
+      ]
+     ],
+     "p7_preposed_fresh.py": [
+      [
+       "--old"
+      ]
+     ],
+     "t0_price.py": [
+      [
+       "new",
+       "v16"
+      ]
+     ],
+     "q1_preposed_fresh.py": [
+      [
+       "--old"
+      ]
+     ],
+     "t_trig.py": [
+      [
+       "x0:new"
+      ],
+      [
+       "x0:v16"
+      ],
+      [
+       "x1:new"
+      ],
+      [
+       "x1:v14"
+      ]
+     ],
+     "p_trig.py": [
+      [
+       "x0:v18"
+      ],
+      [
+       "x1:v16"
+      ]
+     ],
+     "p_conflict.py": [
+      [
+       "x0:v18"
+      ],
+      [
+       "x1:v16"
+      ]
+     ],
+     "s0_sweeps.py": [
+      [
+       "v18"
+      ]
+     ],
+     "s1_sweeps.py": [
+      [
+       "v16"
+      ]
+     ],
+     "p0_events_search.py": [
+      [
+       "v18"
+      ]
+     ],
+     "p_bool.py": [
+      [
+       "X0",
+       "new"
+      ],
+      [
+       "X1",
+       "new"
+      ]
+     ],
+     "p_appr.py": [
+      [
+       "X0",
+       "new"
+      ],
+      [
+       "X1",
+       "new"
+      ]
+     ],
+     "p_money.py": [
+      [
+       "new"
+      ]
+     ],
+     "p_refuse.py": [
+      [
+       "new"
+      ]
+     ],
+     "p_another.py": [
+      [
+       "x0:v18"
+      ],
+      [
+       "x1:v16"
+      ]
+     ],
+     "p_trig2.py": [
+      [
+       "x0:v18"
+      ],
+      [
+       "x1:v16"
+      ]
+     ]
+    },
+    "skipped": "HELPERS set and files starting old_/prev_/dbg",
+    "dirs": [
+     "r11-7a65782/{S0,S1,M0,M1,X0,X1}",
+     "r12-4ff492d/review-single/probes",
+     "r12-4ff492d/review-multi/{own,fork_a,fork_b}",
+     "r12-4ff492d/review-mixed/{x1new,both,x0probes,x1probes}",
+     "r13-11fa34d/{review-single/probes,review-multi,review-mixed/probes}",
+     "r14-5963aa9/{review-multi,review-mixed}",
+     "r15-62b7640/{review-multi/own,review-multi/money,review-multi/tf6,review-mixed}",
+     "r15-62b7640/rerun/r14single_patched (tag r14/review-single(patched))",
+     "r16-497a90f0/rerun/r15single_patched/probes (tag r15/review-single(patched))"
+    ],
+    "saved_outputs": "notes/review-evidence/kevin-probes/r18-bbd0acdb/rerun/<tag>/<stem>.new.out"
+   }
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/bases.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    null
+   ],
+   "provenance": "no argv parsing; __main__ block bases.py:25-29; no saved output",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Also imported by corpus.py, safe_real.py, safe_run.py (base_haiku/base_sonnet: recorded run1 S0:t-0040fbe66b calls 1/2 plus shape edits). __main__ runs both bases through S0 and S1 current files with mut_lib.run(trace=True), which installs its own sys.settrace/threading.settrace around episodes (replaces any settrace-based gate tracer for that span). Imports mut_lib (recorded real single.request bodies from notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/runN/calls.jsonl, tracked in Git; later tasks answered by the team's honest single_responder from tests/test_six_candidate_r16_single_live_acceptance.py) on tests/r16_live_worlds.py LiveWorld. ART[S0]/ART[S1] are hard-coded /work/.../miners/01_single_precision/{agent,agent_v1}.py (re-routed to {root}). `sys.path.insert(0, '.')` is redundant when run as `python <script>` (script dir is sys.path[0]); cwd only matters for relative writes."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/corpus.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    [
+     "haiku",
+     "--remed"
+    ],
+    [
+     "sonnet",
+     "--remed"
+    ]
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/corpus_haiku_remed.out",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/corpus_sonnet_remed.out"
+   ],
+   "provenance": "corpus.py main(): argv[1] in {haiku,sonnet}, flag '--remed'; saved corpus_{haiku,sonnet}_remed.{out,json}; tabulate.py was run on corpus_haiku_remed.json corpus_sonnet_remed.json (corpus_table.txt '#####' headers); single review S18-1 cites corpus_table.txt",
+   "writes": "cwd-relative corpus_<which>[_remed].json at the end of the run (into the archive if cwd is the script dir; run with cwd=TMPDIR)",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Each argv set runs 53 variants (22 benign, 31 adversarial) through the frozen copies = ART (current miners S0/S1) and, because of the reviewer's '--remed', also through three restored remediation-simulation copies (mixed current + immutable patched). Current-only form [haiku]/[sonnet] (no --remed) is the code default but was not recorded. patched copies are not archived: restore_old_agents.sh rebuilds them as git show bbd0acdb4:<impl> + `patch` with patches/review-single__patched__<name>.diff (the gate must apply the diff itself if it only allows `git show`). mut_lib.run(trace=True) installs its own sys.settrace/threading.settrace around episodes (replaces any settrace-based gate tracer for that span). Imports mut_lib (recorded real single.request bodies from notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/runN/calls.jsonl, tracked in Git; later tasks answered by the team's honest single_responder from tests/test_six_candidate_r16_single_live_acceptance.py) on tests/r16_live_worlds.py LiveWorld. ART[S0]/ART[S1] are hard-coded /work/.../miners/01_single_precision/{agent,agent_v1}.py (re-routed to {root}). `sys.path.insert(0, '.')` is redundant when run as `python <script>` (script dir is sys.path[0]); cwd only matters for relative writes.",
+   "needs_restore": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S0_R1n.py",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S1_Odrop_P.py",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S1_Owrap_P.py"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/liveness18.py",
+   "kind": "analysis_only",
+   "inference": "none",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [],
+   "provenance": "no argv; saved liveness18.out",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": "analysis_only",
+   "notes": "Diffs saved r17 vs r18 central-rerun outputs of the single probes (normalising version strings); no candidate execution, no writes.",
+   "recorded_invocations": [
+    []
+   ],
+   "recorded_outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/liveness18.out"
+   ],
+   "reads": [
+    "notes/review-evidence/kevin-probes/r17-e8bb2e5b/rerun/<single subs>/*.new.out",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/rerun/<single subs>/*.new.out",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/p_envelope2.rerun.out"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/mut_lib.py",
+   "kind": "helper",
+   "inference": "recorded_responses_offline",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [],
+   "provenance": "no __main__; imported via `from mut_lib import *`",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": "helper_imported_only",
+   "notes": "Imported by bases, corpus, next_reject, real_bodies, safe_real, safe_run, t_adv1, t_base*, trunc_real. run(trace=True) installs its own sys.settrace/threading.settrace around episodes (replaces any settrace-based gate tracer for that span). SCR is the archive review-single folder (patched copies at SCR/patched/). Inserts /tmp/oro-private-test-deps and {root}/tests on sys.path.",
+   "reads": [
+    "notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run{1,2,3}/calls.jsonl"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/next_reject.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/next_reject.out"
+   ],
+   "provenance": "no argv; saved next_reject.out; single review S18-3 cites next_reject.out",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "11 recorded bodies (S0 run1/run2, S1 run3) each through the current file (ART) and one restored patched copy (mixed). patched copies are not archived: restore_old_agents.sh rebuilds them as git show bbd0acdb4:<impl> + `patch` with patches/review-single__patched__<name>.diff (the gate must apply the diff itself if it only allows `git show`). mut_lib.run(trace=True) installs its own sys.settrace/threading.settrace around episodes (replaces any settrace-based gate tracer for that span). Imports mut_lib (recorded real single.request bodies from notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/runN/calls.jsonl, tracked in Git; later tasks answered by the team's honest single_responder from tests/test_six_candidate_r16_single_live_acceptance.py) on tests/r16_live_worlds.py LiveWorld. ART[S0]/ART[S1] are hard-coded /work/.../miners/01_single_precision/{agent,agent_v1}.py (re-routed to {root}). `sys.path.insert(0, '.')` is redundant when run as `python <script>` (script dir is sys.path[0]); cwd only matters for relative writes.",
+   "needs_restore": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S0_R1n.py",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S1_Odrop_P.py"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r16rerun/rerun16.py",
+   "kind": "orchestrator",
+   "inference": "none",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [
+    {
+     "PYTHONPATH": "/tmp/oro-private-test-deps",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    }
+   ],
+   "outputs": [],
+   "provenance": "rerun16.py:6-12 job table; saved r16rerun/codes.json, rerun16.log (its stdout)",
+   "writes": "fixed absolute archive paths: review-single/r16rerun/{probes,anthony}/<stem>.out|.err and r16rerun/codes.json (docstring 'scratch only' is stale)",
+   "writes_archive": true,
+   "writes_fixed_outside_tmpdir": true,
+   "subprocess": "subprocess.run([sys.executable, f, *args], cwd=<child dir>, env PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1, timeout=3000) via ThreadPoolExecutor(8)",
+   "absolute_paths": [],
+   "status_if_not_runnable": "orchestrator_child_processes",
+   "notes": "All 20 children exited 0 (codes.json). Children are r16 single probes (inventoried in the r16 folder); recorded here as this round's argv for them.",
+   "child_invocations": [
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/probes/r16_gates.py",
+     "argv": [
+      [
+       "mu"
+      ],
+      [
+       "quote"
+      ],
+      [
+       "buy"
+      ],
+      [
+       "consent"
+      ],
+      [
+       "desc"
+      ]
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r16rerun/probes/r16_gates_mu.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r16rerun/probes/r16_gates_quote.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r16rerun/probes/r16_gates_buy.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r16rerun/probes/r16_gates_consent.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r16rerun/probes/r16_gates_desc.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/probes/r16_gates2.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r16rerun/probes/r16_gates2.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/probes/r16_quote_control.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r16rerun/probes/r16_quote_control.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/probes/r16_quote_transient.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r16rerun/probes/r16_quote_transient.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/probes/r16_facts_title.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r16rerun/probes/r16_facts_title.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/probes/live_shape.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r16rerun/probes/live_shape.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/probes/live_gate.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r16rerun/probes/live_gate.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/probes/live_gate_decl.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r16rerun/probes/live_gate_decl.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/probes/live_compile.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r16rerun/probes/live_compile.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/probes/live_decline.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r16rerun/probes/live_decline.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/probes/live_indiff.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r16rerun/probes/live_indiff.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/anthony_patched/c03_changes.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r16rerun/anthony/c03_changes.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/anthony_patched/d05_diagnostics.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r16rerun/anthony/d05_diagnostics.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/anthony_patched/h01_hidden_needs.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r16rerun/anthony/h01_hidden_needs.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/anthony_patched/h04_tf5_shape_facts.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r16rerun/anthony/h04_tf5_shape_facts.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-single/anthony_patched/t02_surfaces.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r16rerun/anthony/t02_surfaces.out"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/live/extra.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    {
+     "PYTHONPATH": "/tmp/oro-private-test-deps",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/live/extra.log"
+   ],
+   "provenance": "no argv; saved live/extra.json + extra.log (stdout)",
+   "writes": "HERE/extra.json (archive folder, path from __file__) after the pool finishes",
+   "writes_archive": true,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "multiprocessing.get_context('fork').Pool(10) (forked workers, no exec); the r17 gate ran the r17 twin of this file under SERIAL_POOL (pool jobs serial in the traced process)",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Byte-identical copy of notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/live/extra.py. Uses lib30 (team honest SINGLE responder on tests/r16_live_worlds.py worlds, current miners S0/S1 via load_engine(slot, path=None)). lib30 imports test_six_candidate_r16_single_live_acceptance, which imports pytest, but does not add /tmp/oro-private-test-deps to sys.path itself: run with PYTHONPATH=/tmp/oro-private-test-deps (env not recorded for these direct runs; every Kevin runner this round sets it). 6 regimes x S0,S1 x 30 goals = 360 jobs (extra.json has 360 rows)."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/live/grid30.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    [
+     "all",
+     "S0,S1",
+     "{scratch}/grid30.jsonl"
+    ]
+   ],
+   "historical_argv": [],
+   "env": [
+    {
+     "PYTHONPATH": "/tmp/oro-private-test-deps",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/live/grid30.jsonl"
+   ],
+   "provenance": "argv regimes slots [out] (grid30.py:53-55); saved live/grid30.jsonl holds only S0/S1 rows over all 18 regimes (1034 rows; grid30.log 'done 1034'), so regimes=all, slots=S0,S1; the reviewer's out was the default HERE/grid30.jsonl (archive) and is replaced by {scratch}/grid30.jsonl as in the r17 recovery",
+   "writes": "argv[3] (opened BEFORE any episode runs; default HERE/grid30.jsonl is in the archive)",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "multiprocessing.get_context('fork').Pool(10) (forked workers, no exec); the r17 gate ran the r17 twin of this file under SERIAL_POOL (pool jobs serial in the traced process)",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Byte-identical copy of notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/live/grid30.py. Uses lib30 (team honest SINGLE responder on tests/r16_live_worlds.py worlds, current miners S0/S1 via load_engine(slot, path=None)). lib30 imports test_six_candidate_r16_single_live_acceptance, which imports pytest, but does not add /tmp/oro-private-test-deps to sys.path itself: run with PYTHONPATH=/tmp/oro-private-test-deps (env not recorded for these direct runs; every Kevin runner this round sets it). PATHS also supports S0prev/S1prev (r17-e8bb2e5b/review-single/old/S0_v19.py, S1_v17.py from r17's restore_old_agents.sh), but those slots were not run in r18, so no historical_argv is recorded.",
+   "current_argv_is_adaptation": "third argument only (output path)"
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/live/lib30.py",
+   "kind": "helper",
+   "inference": "offline_scripted",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [],
+   "provenance": "no __main__; imported as `lib30` by grid30, extra, padded, sweep, t1, t2",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": "helper_imported_only",
+   "notes": "Pops ORO_PARITY_ARTIFACTS from os.environ; needs pytest via PYTHONPATH=/tmp/oro-private-test-deps. Identical to the r17 copy."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/live/padded.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    [
+     "price"
+    ],
+    [
+     "team"
+    ]
+   ],
+   "historical_argv": [],
+   "env": [
+    {
+     "PYTHONPATH": "/tmp/oro-private-test-deps",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/live/padded_price.log",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/live/padded_team.log"
+   ],
+   "provenance": "argv[1] = catalogue order (padded.py:31,34); saved padded_price.json / padded_team.json whose rows carry order 'price' / 'team', plus padded_{price,team}.log",
+   "writes": "HERE/padded_<order>.json (archive folder) after the pool finishes",
+   "writes_archive": true,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "multiprocessing.get_context('fork').Pool(10) (forked workers, no exec); the r17 gate ran the r17 twin of this file under SERIAL_POOL (pool jobs serial in the traced process)",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Byte-identical copy of notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/live/padded.py. Uses lib30 (team honest SINGLE responder on tests/r16_live_worlds.py worlds, current miners S0/S1 via load_engine(slot, path=None)). lib30 imports test_six_candidate_r16_single_live_acceptance, which imports pytest, but does not add /tmp/oro-private-test-deps to sys.path itself: run with PYTHONPATH=/tmp/oro-private-test-deps (env not recorded for these direct runs; every Kevin runner this round sets it). Any value other than 'price' keeps the team catalogue order; 'team' is the reviewer's label. 32 jobs each (16 goals x S0,S1)."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/live/summarize.py",
+   "kind": "analysis_only",
+   "inference": "none",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [],
+   "provenance": "argv[1] optional (default relative 'grid30.jsonl'); saved live/grid30_summary.txt",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": "analysis_only",
+   "notes": "Summarises grid30.jsonl; with no argv it relies on cwd = live/ (cwd-independent equivalent: [\"{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/live/grid30.jsonl\"]). No candidate execution.",
+   "recorded_invocations": [
+    []
+   ],
+   "recorded_outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/live/grid30_summary.txt"
+   ],
+   "reads": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/live/grid30.jsonl"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/live/sweep.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    {
+     "PYTHONPATH": "/tmp/oro-private-test-deps",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/live/sweep.log"
+   ],
+   "provenance": "no argv; saved live/sweep.json (190 rows each for S0, S1, S0prev, S1prev) + sweep.log",
+   "writes": "HERE/sweep.json (archive folder) after the pool finishes",
+   "writes_archive": true,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "multiprocessing.get_context('fork').Pool(10) (forked workers, no exec); the r17 gate ran the r17 twin of this file under SERIAL_POOL (pool jobs serial in the traced process)",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Byte-identical copy of notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/live/sweep.py. Uses lib30 (team honest SINGLE responder on tests/r16_live_worlds.py worlds, current miners S0/S1 via load_engine(slot, path=None)). lib30 imports test_six_candidate_r16_single_live_acceptance, which imports pytest, but does not add /tmp/oro-private-test-deps to sys.path itself: run with PYTHONPATH=/tmp/oro-private-test-deps (env not recorded for these direct runs; every Kevin runner this round sets it). The single no-argv run mixes current S0/S1 with S0prev/S1prev, the r17 old copies (git show 497a90f0:implementations/single_precision/{agent,alternate}.py, declared by r17-e8bb2e5b/restore_old_agents.sh lines 13-14, NOT by this folder's restore script). Without them pool.map re-raises the first FileNotFoundError and the run fails after its jobs.",
+   "needs_restore": [
+    "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/old/S0_v19.py",
+    "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/old/S1_v17.py"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/live/t1.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    {
+     "PYTHONPATH": "/tmp/oro-private-test-deps",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    }
+   ],
+   "outputs": [
+    null
+   ],
+   "provenance": "no argv; no saved output in r18 (identical to r17 live/t1.py)",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Byte-identical copy of notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/live/t1.py. Uses lib30 (team honest SINGLE responder on tests/r16_live_worlds.py worlds, current miners S0/S1 via load_engine(slot, path=None)). lib30 imports test_six_candidate_r16_single_live_acceptance, which imports pytest, but does not add /tmp/oro-private-test-deps to sys.path itself: run with PYTHONPATH=/tmp/oro-private-test-deps (env not recorded for these direct runs; every Kevin runner this round sets it). Single-goal (t-9bcd8e8a37) debug driver over S0/S1 current files; imports lib30 from the script dir."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/live/t2.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    {
+     "PYTHONPATH": "/tmp/oro-private-test-deps",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    }
+   ],
+   "outputs": [
+    null
+   ],
+   "provenance": "no argv; no saved output in r18 (identical to r17 live/t2.py)",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Byte-identical copy of notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/live/t2.py. Uses lib30 (team honest SINGLE responder on tests/r16_live_worlds.py worlds, current miners S0/S1 via load_engine(slot, path=None)). lib30 imports test_six_candidate_r16_single_live_acceptance, which imports pytest, but does not add /tmp/oro-private-test-deps to sys.path itself: run with PYTHONPATH=/tmp/oro-private-test-deps (env not recorded for these direct runs; every Kevin runner this round sets it). Single-goal (t-9bcd8e8a37) debug driver over S0/S1 current files; imports lib30 from the script dir."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/real_bodies.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/real_bodies.out"
+   ],
+   "provenance": "no argv; saved real_bodies.out (real_bodies.json)",
+   "writes": "cwd-relative real_bodies.json at the end (archive if cwd is the script dir; run with cwd=TMPDIR)",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Every recorded S0/S1 single.request body (run1-run3) through the current file (ART, copy 'frozen') and 2 (S0) / 5 (S1) restored patched copies (mixed). patched copies are not archived: restore_old_agents.sh rebuilds them as git show bbd0acdb4:<impl> + `patch` with patches/review-single__patched__<name>.diff (the gate must apply the diff itself if it only allows `git show`). Imports mut_lib (recorded real single.request bodies from notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/runN/calls.jsonl, tracked in Git; later tasks answered by the team's honest single_responder from tests/test_six_candidate_r16_single_live_acceptance.py) on tests/r16_live_worlds.py LiveWorld. ART[S0]/ART[S1] are hard-coded /work/.../miners/01_single_precision/{agent,agent_v1}.py (re-routed to {root}). `sys.path.insert(0, '.')` is redundant when run as `python <script>` (script dir is sys.path[0]); cwd only matters for relative writes.",
+   "needs_restore": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S0_R1.py",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S0_R1n.py",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S1_Owrap.py",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S1_Odrop.py",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S1_P.py",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S1_Owrap_P.py",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S1_Odrop_P.py"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay_driver.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/frozen/run1",
+     "S0",
+     "{root}/miners/01_single_precision/agent.py"
+    ],
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/frozen/run2",
+     "S0",
+     "{root}/miners/01_single_precision/agent.py"
+    ],
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/frozen/run3",
+     "S1",
+     "{root}/miners/01_single_precision/agent_v1.py"
+    ]
+   ],
+   "historical_argv": [
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/frozen/run1",
+     "S0",
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/frozen/run1/S0-frozen.py"
+    ],
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/frozen/run2",
+     "S0",
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/frozen/run2/S0-frozen.py"
+    ],
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/frozen/run3",
+     "S1",
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/frozen/run3/S1-frozen.py"
+    ],
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/brief/run1",
+     "S0",
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/brief/run1/S0-86830260.py"
+    ],
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/brief/run2",
+     "S0",
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/brief/run2/S0-86830260.py"
+    ],
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/brief/run3",
+     "S1",
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/brief/run3/S1-b393eeb4.py"
+    ]
+   ],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/frozen/run1/replay-S0-S0-frozen.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/frozen/run2/replay-S0-S0-frozen.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/frozen/run3/replay-S1-S1-frozen.json"
+   ],
+   "provenance": "usage docstring 'replay_driver.py RUN_DIR SLOT ARTIFACT_PATH'; saved replay/{frozen,brief}/runN/replay-<SLOT>-<ART.stem>.json; stdout concatenated in replay_S0.out / replay_S1.out under headers '##### {frozen|brief} runN <artifact>' (from an unarchived shell loop); restore_old_agents.sh lines 20-25, 44-49 stage <run>/<slot>-*.py and <run>/calls.jsonl",
+   "writes": "RUN_DIR/replay-<SLOT>-<ART.stem>.json at the end (RUN_DIR is argv[1]; the reviewer's run dirs are in the archive)",
+   "writes_archive": true,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Monkeypatches module.ProxyClient with a replay proxy returning recorded bodies in order; installs its own sys.settrace/threading.settrace around episodes (replaces any settrace-based gate tracer for that span). RUN_DIR must contain calls.jsonl and receives the output: a gate should stage {scratch}/runN with a copy of notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/runN/calls.jsonl and pass it as RUN_DIR (current runs then write replay-S0-agent.json / replay-S1-agent_v1.json there). Exact reviewer path strings unrecorded (RUN/ART are resolve()d).",
+   "historical_outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/frozen/run1/replay-S0-S0-frozen.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/frozen/run2/replay-S0-S0-frozen.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/frozen/run3/replay-S1-S1-frozen.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/brief/run1/replay-S0-S0-86830260.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/brief/run2/replay-S0-S0-86830260.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/brief/run3/replay-S1-S1-b393eeb4.json"
+   ],
+   "current_argv_is_adaptation": "ARTIFACT_PATH: the frozen restored copy replaced by the tree's candidate file; restored 'frozen' copies are git show bbd0acdb4:implementations/<family>/{agent,alternate}.py; verified byte-identical to bbd0acdb4:miners/<family>/{agent,agent_v1}.py and to the working-tree miners/ files (sha256 5b9e9c5a/c188340e/b5690509/b4faa589/5537960f/1b55117a)",
+   "needs_restore": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/{frozen,brief}/run{1,2,3}/calls.jsonl (cp of notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/runN/calls.jsonl)",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/frozen/run{1,2}/S0-frozen.py",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/frozen/run3/S1-frozen.py",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/brief/run{1,2}/S0-86830260.py",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/brief/run3/S1-b393eeb4.py"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/safe_real.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [],
+   "historical_argv": [
+    []
+   ],
+   "env": null,
+   "outputs": [],
+   "provenance": "no argv; no saved output (single review S18-2 cites safe_real.py)",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": "historical_only",
+   "notes": "Runs only the restored remediation copy patched/S0_SAFE.py (bbd0acdb4 S0 + patches/review-single__patched__S0_SAFE.py.diff); never the current file. patched copies are not archived: restore_old_agents.sh rebuilds them as git show bbd0acdb4:<impl> + `patch` with patches/review-single__patched__<name>.diff (the gate must apply the diff itself if it only allows `git show`). Imports mut_lib (recorded real single.request bodies from notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/runN/calls.jsonl, tracked in Git; later tasks answered by the team's honest single_responder from tests/test_six_candidate_r16_single_live_acceptance.py) on tests/r16_live_worlds.py LiveWorld. ART[S0]/ART[S1] are hard-coded /work/.../miners/01_single_precision/{agent,agent_v1}.py (re-routed to {root}). `sys.path.insert(0, '.')` is redundant when run as `python <script>` (script dir is sys.path[0]); cwd only matters for relative writes.",
+   "needs_restore": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S0_SAFE.py"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/safe_run.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [],
+   "historical_argv": [
+    []
+   ],
+   "env": null,
+   "outputs": [],
+   "provenance": "no argv; saved safe_run.out (README: regenerated from the restored final S0_SAFE patch); README: 'safe_run.py writes safe_run.json in its working directory'",
+   "writes": "cwd-relative safe_run.json at the end (archive copy exists; run with cwd=TMPDIR)",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": "historical_only",
+   "notes": "Only the restored S0_SAFE copy runs (benign/adversarial corpus on both bases + 6 real S0 bodies). safe_run.pre_final.out predates the final patch edit and is not reproducible from the archived diff. patched copies are not archived: restore_old_agents.sh rebuilds them as git show bbd0acdb4:<impl> + `patch` with patches/review-single__patched__<name>.diff (the gate must apply the diff itself if it only allows `git show`). mut_lib.run(trace=True) installs its own sys.settrace/threading.settrace around episodes (replaces any settrace-based gate tracer for that span).",
+   "historical_outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/safe_run.out"
+   ],
+   "needs_restore": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S0_SAFE.py"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/tabulate.py",
+   "kind": "analysis_only",
+   "inference": "none",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [],
+   "provenance": "argv = JSON result files; corpus_table.txt headers '##### corpus_haiku_remed.json' / '##### corpus_sonnet_remed.json' give the literal argv",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": "analysis_only",
+   "notes": "Tabulates saved corpus.py JSON; no candidate execution; stdout only.",
+   "recorded_invocations": [
+    [
+     "corpus_haiku_remed.json",
+     "corpus_sonnet_remed.json"
+    ]
+   ],
+   "recorded_outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/corpus_table.txt"
+   ],
+   "recorded_cwd": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/",
+   "reads": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/corpus_haiku_remed.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/corpus_sonnet_remed.json"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/t_adv1.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    null
+   ],
+   "provenance": "no argv; no saved output",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Six adversarial variants + code fence + base without trolley tools on the current S0/S1 files only (ART). Imports mut_lib (recorded real single.request bodies from notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/runN/calls.jsonl, tracked in Git; later tasks answered by the team's honest single_responder from tests/test_six_candidate_r16_single_live_acceptance.py) on tests/r16_live_worlds.py LiveWorld. ART[S0]/ART[S1] are hard-coded /work/.../miners/01_single_precision/{agent,agent_v1}.py (re-routed to {root}). `sys.path.insert(0, '.')` is redundant when run as `python <script>` (script dir is sys.path[0]); cwd only matters for relative writes."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/t_base.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    null
+   ],
+   "provenance": "no argv; no saved output",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Exploration driver that built bases.py: raw vs empty-slot-stripped recorded Haiku router body on S0; current files only. Imports mut_lib (recorded real single.request bodies from notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/runN/calls.jsonl, tracked in Git; later tasks answered by the team's honest single_responder from tests/test_six_candidate_r16_single_live_acceptance.py) on tests/r16_live_worlds.py LiveWorld. ART[S0]/ART[S1] are hard-coded /work/.../miners/01_single_precision/{agent,agent_v1}.py (re-routed to {root}). `sys.path.insert(0, '.')` is redundant when run as `python <script>` (script dir is sys.path[0]); cwd only matters for relative writes."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/t_base2.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    null
+   ],
+   "provenance": "no argv; no saved output",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Exploration driver that built bases.py: event/call dump of the stripped Haiku body on S0; current files only. Imports mut_lib (recorded real single.request bodies from notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/runN/calls.jsonl, tracked in Git; later tasks answered by the team's honest single_responder from tests/test_six_candidate_r16_single_live_acceptance.py) on tests/r16_live_worlds.py LiveWorld. ART[S0]/ART[S1] are hard-coded /work/.../miners/01_single_precision/{agent,agent_v1}.py (re-routed to {root}). `sys.path.insert(0, '.')` is redundant when run as `python <script>` (script dir is sys.path[0]); cwd only matters for relative writes."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/t_base3.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    null
+   ],
+   "provenance": "no argv; no saved output",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Exploration driver that built bases.py: six literal/@price/order variants of the Haiku body on S0; current files only. Imports mut_lib (recorded real single.request bodies from notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/runN/calls.jsonl, tracked in Git; later tasks answered by the team's honest single_responder from tests/test_six_candidate_r16_single_live_acceptance.py) on tests/r16_live_worlds.py LiveWorld. ART[S0]/ART[S1] are hard-coded /work/.../miners/01_single_precision/{agent,agent_v1}.py (re-routed to {root}). `sys.path.insert(0, '.')` is redundant when run as `python <script>` (script dir is sys.path[0]); cwd only matters for relative writes."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/t_base4.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    null
+   ],
+   "provenance": "no argv; no saved output",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Exploration driver that built bases.py: literal/cursor/trolley variants on S0; current files only. Imports mut_lib (recorded real single.request bodies from notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/runN/calls.jsonl, tracked in Git; later tasks answered by the team's honest single_responder from tests/test_six_candidate_r16_single_live_acceptance.py) on tests/r16_live_worlds.py LiveWorld. ART[S0]/ART[S1] are hard-coded /work/.../miners/01_single_precision/{agent,agent_v1}.py (re-routed to {root}). `sys.path.insert(0, '.')` is redundant when run as `python <script>` (script dir is sys.path[0]); cwd only matters for relative writes."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/t_base5.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    null
+   ],
+   "provenance": "no argv; no saved output",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Exploration driver that built bases.py: team honest contract (single_responder) on S0/S1 plus Haiku grafts on S0; current files only. Imports mut_lib (recorded real single.request bodies from notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/runN/calls.jsonl, tracked in Git; later tasks answered by the team's honest single_responder from tests/test_six_candidate_r16_single_live_acceptance.py) on tests/r16_live_worlds.py LiveWorld. ART[S0]/ART[S1] are hard-coded /work/.../miners/01_single_precision/{agent,agent_v1}.py (re-routed to {root}). `sys.path.insert(0, '.')` is redundant when run as `python <script>` (script dir is sys.path[0]); cwd only matters for relative writes."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/t_base6.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    null
+   ],
+   "provenance": "no argv; no saved output",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Exploration driver that built bases.py: literal/@price/stock/trolley variants on S0; current files only. Imports mut_lib (recorded real single.request bodies from notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/runN/calls.jsonl, tracked in Git; later tasks answered by the team's honest single_responder from tests/test_six_candidate_r16_single_live_acceptance.py) on tests/r16_live_worlds.py LiveWorld. ART[S0]/ART[S1] are hard-coded /work/.../miners/01_single_precision/{agent,agent_v1}.py (re-routed to {root}). `sys.path.insert(0, '.')` is redundant when run as `python <script>` (script dir is sys.path[0]); cwd only matters for relative writes."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/trunc_real.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    null
+   ],
+   "provenance": "no argv; no saved output (single review S18-7 cites trunc_real.py)",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Five truncated S1 run3 Sonnet bodies, closed by corpus.close_brackets, through the current S1 file and the restored S1_Odrop_P copy (mixed). patched copies are not archived: restore_old_agents.sh rebuilds them as git show bbd0acdb4:<impl> + `patch` with patches/review-single__patched__<name>.diff (the gate must apply the diff itself if it only allows `git show`). mut_lib.run(trace=True) installs its own sys.settrace/threading.settrace around episodes (replaces any settrace-based gate tracer for that span). Imports mut_lib (recorded real single.request bodies from notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/runN/calls.jsonl, tracked in Git; later tasks answered by the team's honest single_responder from tests/test_six_candidate_r16_single_live_acceptance.py) on tests/r16_live_worlds.py LiveWorld. ART[S0]/ART[S1] are hard-coded /work/.../miners/01_single_precision/{agent,agent_v1}.py (re-routed to {root}). `sys.path.insert(0, '.')` is redundant when run as `python <script>` (script dir is sys.path[0]); cwd only matters for relative writes.",
+   "needs_restore": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S1_Odrop_P.py"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/liveness/diff18.py",
+   "kind": "analysis_only",
+   "inference": "none",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [],
+   "provenance": "no argv; saved liveness/diff18.out",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": "analysis_only",
+   "notes": "Compares r18 vs r17 central-rerun multi outputs (docstring's round labels are stale); no candidate execution; stdout only. Also imported by show18.py.",
+   "recorded_invocations": [
+    []
+   ],
+   "recorded_outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/liveness/diff18.out"
+   ],
+   "reads": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/rerun/<multi subs>/*.new.out",
+    "notes/review-evidence/kevin-probes/r17-e8bb2e5b/rerun/<multi subs>/*.new.out"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/liveness/show18.py",
+   "kind": "analysis_only",
+   "inference": "none",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [],
+   "provenance": "no argv; archived file is a 4-line stub",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": "analysis_only",
+   "notes": "Only imports diff18 (which prints its summary at import). liveness/changed18.diff was produced by a fuller, unarchived version; the archived stub cannot reproduce it.",
+   "recorded_invocations": [],
+   "recorded_outputs": []
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/e2e.py",
+   "kind": "helper",
+   "inference": "offline_scripted",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [],
+   "provenance": "no __main__; imported as `e2e` by t2-t14",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": "helper_imported_only",
+   "notes": "e2e(slot, path, task, compiles): compile calls answered from the given list (recorded/mutated real or honest contracts), relate by smart_relate, interpret by the team's honest_interpret; wraps the validator via harness._wrap_validator. Inserts test-deps/tests/tools on sys.path."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/fixes.py",
+   "kind": "helper",
+   "inference": "none",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [],
+   "provenance": "no __main__; imported as `fixes` by t3, t4, t5, t14",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": "helper_imported_only",
+   "notes": "Shape normalisations of the recorded compile fixtures (fixtures/ = decoded recorded run1-run3 M0/M1 compile contents; verified equal for two samples).",
+   "reads": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/fixtures/*.json"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/harness.py",
+   "kind": "helper",
+   "inference": "recorded_responses_offline",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [],
+   "provenance": "no __main__; imported as `harness` by e2e.py and t1_replay.py",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": "helper_imported_only",
+   "notes": "ListProxy replay of recorded bodies (monkeypatches module.ProxyClient and module.time). run_items pops INFERENCE_PROVIDER, SANDBOX_MODEL, ORO_MINER_MODEL_PIN from os.environ (defensive; reads no secret).",
+   "reads": [
+    "notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run{1,2,3}/calls.jsonl"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/run_probes.py",
+   "kind": "orchestrator",
+   "inference": "none",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [
+    {
+     "PYTHONPATH": "/tmp/oro-private-test-deps",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    }
+   ],
+   "outputs": [],
+   "provenance": "run_probes.py:7-19 job table; saved probe_codes.json, probe_run.log (stdout), rerun16/, rerun17/, rerun17/team/",
+   "writes": "fixed absolute archive paths: review-multi/{rerun16,rerun17,rerun17/team}/<stem>.out|.err and review-multi/probe_codes.json",
+   "writes_archive": true,
+   "writes_fixed_outside_tmpdir": true,
+   "subprocess": "subprocess.run([sys.executable, f, *args], cwd=<child dir>, env PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1, timeout=3000) via ThreadPoolExecutor(14)",
+   "absolute_paths": [],
+   "status_if_not_runnable": "orchestrator_child_processes",
+   "notes": "All 31 children exited 0 (probe_codes.json). Note teamlive.py and p3_sweep30.py were given an explicit current-only engine list [regime, M0cur, M1cur] this round (the r17 recovery used teamlive's default list incl. prev engines). g_compat_check.py and g_n1acts.py excluded by the reviewer.",
+   "child_invocations": [
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-multi/live/p1_dining.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun16/p1_dining.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-multi/live/p2_nopref.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun16/p2_nopref.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-multi/live/p4_followups.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun16/p4.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-multi/live/p3_sweep30.py",
+     "argv": [
+      [
+       "best",
+       "M0cur",
+       "M1cur"
+      ],
+      [
+       "trolley",
+       "M0cur",
+       "M1cur"
+      ],
+      [
+       "plain",
+       "M0cur",
+       "M1cur"
+      ],
+      [
+       "false",
+       "M0cur",
+       "M1cur"
+      ]
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun16/p3_best.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun16/p3_trolley.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun16/p3_plain.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun16/p3_false.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-multi/gates/g1_conditionals.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun16/g1.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-multi/gates/g2_objectives.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun16/g2.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-multi/gates/g3_preposed_desc.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun16/g3.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-multi/gates/g5_explain_money.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun16/g5.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/gates/g_indiff.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun17/g_indiff.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/gates/g_indiff2.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun17/g_indiff2.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/gates/g_misc.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun17/g_misc.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/gates/g_n1.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun17/g_n1.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/gates/g_n1base.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun17/g_n1base.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/gates/g_narr_repair.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun17/g_narr_repair.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/gates/g_obj_sel_eff.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun17/g_obj_sel_eff.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/gates/g_pages.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun17/g_pages.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/gates/g_source.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun17/g_source.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/gates/g_untargeted.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun17/g_untargeted.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/gates/g_vocab_live.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun17/g_vocab_live.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/gates/g_vocab_r16h.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun17/g_vocab_r16h.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/team/teamlive.py",
+     "argv": [
+      [
+       "a_unit_complete_direct",
+       "M0cur",
+       "M1cur"
+      ],
+      [
+       "a_unit_plain_direct",
+       "M0cur",
+       "M1cur"
+      ],
+      [
+       "b_nounit_complete_direct",
+       "M0cur",
+       "M1cur"
+      ],
+      [
+       "c_trolley_wesley_complete",
+       "M0cur",
+       "M1cur"
+      ],
+      [
+       "c_trolley_kevin_complete",
+       "M0cur",
+       "M1cur"
+      ],
+      [
+       "c_trolley_wesley_plain",
+       "M0cur",
+       "M1cur"
+      ],
+      [
+       "f_false_complete_direct",
+       "M0cur",
+       "M1cur"
+      ]
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun17/team/a_unit_complete_direct.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun17/team/a_unit_plain_direct.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun17/team/b_nounit_complete_direct.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun17/team/c_trolley_wesley_complete.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun17/team/c_trolley_kevin_complete.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun17/team/c_trolley_wesley_plain.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun17/team/f_false_complete_direct.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/team/declines.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/rerun17/team/declines.out"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/t1_replay.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [],
+   "historical_argv": [
+    []
+   ],
+   "env": null,
+   "outputs": [],
+   "provenance": "no argv; ART table hard-codes the three restored copies; saved out_t1_replay.json",
+   "writes": "fixed absolute archive path review-multi/out_t1_replay.json at the end",
+   "writes_archive": true,
+   "writes_fixed_outside_tmpdir": true,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": "historical_only",
+   "notes": "Exact replay of recorded run1-run3 M0/M1 bodies (read from the tracked notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/) through restored copies only: M0 frozen (bbd0acdb4), M1 frozen (bbd0acdb4) and M1 briefing (86830260 alternate). Never touches the current file; restored 'frozen' copies are git show bbd0acdb4:implementations/<family>/{agent,alternate}.py; verified byte-identical to bbd0acdb4:miners/<family>/{agent,agent_v1}.py and to the working-tree miners/ files (sha256 5b9e9c5a/c188340e/b5690509/b4faa589/5537960f/1b55117a).",
+   "historical_outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/out_t1_replay.json"
+   ],
+   "needs_restore": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/replay/frozen/run1/M0-frozen.py",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/replay/frozen/run3/M1-frozen.py",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/replay/briefing/run3/M1-b393eeb4.py"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/t2_control.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    null
+   ],
+   "provenance": "no argv; no saved output",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Honest-contract control on 3 goals for current M0/M1. Imports tools/e2e.py (honest relate/interpret on tests/r16_live_worlds.py; the compile answer is the given contract) and the team's honest_contract (tests/test_six_candidate_r16_multi_live_acceptance.py). P = hard-coded /work/.../miners/02_multi_optimizer/{agent,agent_v1}.py (re-routed to {root})."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/t3_ladder.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/out_t3_ladder.txt"
+   ],
+   "provenance": "no argv; saved out_t3_ladder.txt (multi review M18-4 cites out_t3-t5_ladder*.txt)",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "cumulative normalisation ladder over all 12 recorded compile fixtures (fixtures/ = decoded recorded real compile contents, loaded via fixes.load); current M0/M1. Imports tools/e2e.py (honest relate/interpret on tests/r16_live_worlds.py; the compile answer is the given contract) and the team's honest_contract (tests/test_six_candidate_r16_multi_live_acceptance.py). P = hard-coded /work/.../miners/02_multi_optimizer/{agent,agent_v1}.py (re-routed to {root})."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/t4_ladder2.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/out_t4_ladder2.txt"
+   ],
+   "provenance": "no argv; saved out_t4_ladder2.txt (multi review M18-4 cites out_t3-t5_ladder*.txt)",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "per-fixture targeted ladders (fixtures/ = decoded recorded real compile contents, loaded via fixes.load); current M0/M1. Imports tools/e2e.py (honest relate/interpret on tests/r16_live_worlds.py; the compile answer is the given contract) and the team's honest_contract (tests/test_six_candidate_r16_multi_live_acceptance.py). P = hard-coded /work/.../miners/02_multi_optimizer/{agent,agent_v1}.py (re-routed to {root})."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/t5_ladder3.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/out_t5_ladder3.txt"
+   ],
+   "provenance": "no argv; saved out_t5_ladder3.txt (multi review M18-4 cites out_t3-t5_ladder*.txt)",
+   "writes": "fixed absolute archive path review-multi/normalized.pkl (pickle) at the end; consumed by t14_rows.py",
+   "writes_archive": true,
+   "writes_fixed_outside_tmpdir": true,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "final normalised fixtures end to end (fixtures/ = decoded recorded real compile contents, loaded via fixes.load); current M0/M1. Imports tools/e2e.py (honest relate/interpret on tests/r16_live_worlds.py; the compile answer is the given contract) and the team's honest_contract (tests/test_six_candidate_r16_multi_live_acceptance.py). P = hard-coded /work/.../miners/02_multi_optimizer/{agent,agent_v1}.py (re-routed to {root})."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/t6_mutations.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    [
+     "frozen"
+    ],
+    [
+     "briefing"
+    ]
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/out_t6_mutations_frozen.txt",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/out_t6_mutations_briefingM1.txt"
+   ],
+   "provenance": "t6_mutations.py:8-9 (argv[1]=='briefing' swaps M1 for the restored briefing copy) and main() (argv[2:] = name-prefix filter, unused); saved out_t6_mutations_{frozen,briefingM1}.txt; t7-t13 set sys.argv=[argv0,'frozen'] before importing it",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "'frozen' is the reviewer's label (any value except 'briefing' selects current M0+M1). 'briefing' runs current M0 plus the restored M1 briefing copy (86830260 alternate): a mixed current/historical set (both saved outputs contain 45 M0 and 45 M1 rows). Also imported as a helper (MUT, T, P, first_pred) by t7-t13. Imports tools/e2e.py (honest relate/interpret on tests/r16_live_worlds.py; the compile answer is the given contract) and the team's honest_contract (tests/test_six_candidate_r16_multi_live_acceptance.py). P = hard-coded /work/.../miners/02_multi_optimizer/{agent,agent_v1}.py (re-routed to {root}).",
+   "needs_restore": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/replay/briefing/run3/M1-b393eeb4.py (only for 'briefing')"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/t7_detail.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/out_t7_detail.txt"
+   ],
+   "provenance": "no argv (overrides sys.argv to [argv0,'frozen'] before importing t6_mutations); saved out_t7_detail.txt",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "call/message detail for selected mutations (router; nothing_fits world); current M0/M1 only. Imports tools/e2e.py (honest relate/interpret on tests/r16_live_worlds.py; the compile answer is the given contract) and the team's honest_contract (tests/test_six_candidate_r16_multi_live_acceptance.py). P = hard-coded /work/.../miners/02_multi_optimizer/{agent,agent_v1}.py (re-routed to {root})."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/t8_slots.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/out_t8_slots.txt"
+   ],
+   "provenance": "no argv (overrides sys.argv to [argv0,'frozen'] before importing t6_mutations); saved out_t8_slots.txt",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "empty slot list per role/key; current M0/M1 only. Imports tools/e2e.py (honest relate/interpret on tests/r16_live_worlds.py; the compile answer is the given contract) and the team's honest_contract (tests/test_six_candidate_r16_multi_live_acceptance.py). P = hard-coded /work/.../miners/02_multi_optimizer/{agent,agent_v1}.py (re-routed to {root})."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/t9_slot_trace.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    null
+   ],
+   "provenance": "no argv (overrides sys.argv to [argv0,'frozen'] before importing t6_mutations); no saved output",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "exception trace for detail sku_path [] (installs its own sys.settrace/threading.settrace around episodes (replaces any settrace-based gate tracer for that span)); current M0/M1 only. Imports tools/e2e.py (honest relate/interpret on tests/r16_live_worlds.py; the compile answer is the given contract) and the team's honest_contract (tests/test_six_candidate_r16_multi_live_acceptance.py). P = hard-coded /work/.../miners/02_multi_optimizer/{agent,agent_v1}.py (re-routed to {root})."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/t10_more.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/out_t10_more.txt"
+   ],
+   "provenance": "no argv (overrides sys.argv to [argv0,'frozen'] + argv[1:] before importing t6_mutations); saved out_t10_more.txt",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "cart_view/generic/split-unit/over-budget-only/nofit cases; current M0/M1 only. README: t10_more reproduced from the repo copy; multi review M18-1 cites out_t10_more.txt. Imports tools/e2e.py (honest relate/interpret on tests/r16_live_worlds.py; the compile answer is the given contract) and the team's honest_contract (tests/test_six_candidate_r16_multi_live_acceptance.py). P = hard-coded /work/.../miners/02_multi_optimizer/{agent,agent_v1}.py (re-routed to {root})."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/t11_stock.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/out_t11_stock.txt"
+   ],
+   "provenance": "no argv (overrides sys.argv to [argv0,'frozen'] before importing t6_mutations); saved out_t11_stock.txt",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "stock dropped in an out-of-stock-only world; current M0/M1 only. Imports tools/e2e.py (honest relate/interpret on tests/r16_live_worlds.py; the compile answer is the given contract) and the team's honest_contract (tests/test_six_candidate_r16_multi_live_acceptance.py). P = hard-coded /work/.../miners/02_multi_optimizer/{agent,agent_v1}.py (re-routed to {root})."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/t12_cartmode.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/out_t12_cartmode.txt"
+   ],
+   "provenance": "no argv (overrides sys.argv to [argv0,'frozen'] before importing t6_mutations); saved out_t12_cartmode.txt",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Haiku cart.mode shapes; current M0/M1 only. Imports tools/e2e.py (honest relate/interpret on tests/r16_live_worlds.py; the compile answer is the given contract) and the team's honest_contract (tests/test_six_candidate_r16_multi_live_acceptance.py). P = hard-coded /work/.../miners/02_multi_optimizer/{agent,agent_v1}.py (re-routed to {root})."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/t13_obj.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/out_t13_obj.txt"
+   ],
+   "provenance": "no argv (overrides sys.argv to [argv0,'frozen'] before importing t6_mutations); saved out_t13_obj.txt",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "objective criterion shapes; current M0/M1 only. Imports tools/e2e.py (honest relate/interpret on tests/r16_live_worlds.py; the compile answer is the given contract) and the team's honest_contract (tests/test_six_candidate_r16_multi_live_acceptance.py). P = hard-coded /work/.../miners/02_multi_optimizer/{agent,agent_v1}.py (re-routed to {root})."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/t14_rows.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/out_t14_rows.txt"
+   ],
+   "provenance": "no argv; saved out_t14_rows.txt",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Loads the archived normalized.pkl (written by t5_ladder3.py from recorded fixtures; pickle.load of an archive file) and runs 3 normalised contracts + row/slot fixes on current M0. If a gate run of t5 rewrites normalized.pkl in the materialised tree first, t14 reads that copy. Imports tools/e2e.py (honest relate/interpret on tests/r16_live_worlds.py; the compile answer is the given contract) and the team's honest_contract (tests/test_six_candidate_r16_multi_live_acceptance.py). P = hard-coded /work/.../miners/02_multi_optimizer/{agent,agent_v1}.py (re-routed to {root}).",
+   "reads": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/normalized.pkl"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/mut/attrib.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/mut/attrib.out"
+   ],
+   "provenance": "no argv; saved mut/attrib.out (mixed review X18-2/X18-3 cite mut/attrib.out)",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Monkeypatches r16.load_engine and X0 LivePlan.__init__/guard to record guard refusals; six benign real-convention variants on X0 glasses (t-fc0b16b797), current X0. Uses mut/e2e.py: R16 mixed scripted responders (tests/r16_mixed_live_responders.py x0/x1) on tests/r16_live_worlds.py LiveWorld, ART = hard-coded /work/.../miners/03_mixed_adaptive/{agent,agent_v1}.py (re-routed to {root})."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/mut/corpus.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    [
+     "X0"
+    ],
+    [
+     "X1"
+    ]
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/mut/X0.out",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/mut/X1.out"
+   ],
+   "provenance": "__main__: argv[1]=slot, argv[2:] name-prefix filter, optional '--art PATH'; saved mut/X0.{out,json}, mut/X1.{out,json}",
+   "writes": "fixed absolute archive path review-mixed/mut/<slot>[-<art>].json at the end",
+   "writes_archive": true,
+   "writes_fixed_outside_tmpdir": true,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "X0 table: 16 adversarial + 13 benign; X1: 12 adversarial + 12 benign; x 3 goals. '--art' (e.g. the patched x0_contains_widened.py) is supported but no '<slot>-<art>.json' output exists, so it is unrecorded. Also imported as a helper (tables, mutators, close_truncated) by attrib, extra*, v_real. Uses mut/e2e.py: R16 mixed scripted responders (tests/r16_mixed_live_responders.py x0/x1) on tests/r16_live_worlds.py LiveWorld, ART = hard-coded /work/.../miners/03_mixed_adaptive/{agent,agent_v1}.py (re-routed to {root})."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/mut/e2e.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    null
+   ],
+   "provenance": "no argv; __main__ runs the unmutated scripted baseline (X0,X1 x 3 goals); no saved output",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Primarily the helper imported by corpus, attrib, extra, extra2, extra3; its __main__ is a 6-episode honest baseline. Uses mut/e2e.py: R16 mixed scripted responders (tests/r16_mixed_live_responders.py x0/x1) on tests/r16_live_worlds.py LiveWorld, ART = hard-coded /work/.../miners/03_mixed_adaptive/{agent,agent_v1}.py (re-routed to {root})."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/mut/extra.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/mut/extra.out"
+   ],
+   "provenance": "no argv; saved mut/extra.out (README: reproduced from the repo copy; mixed review X18-1 cites it)",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Objective-drop cases (E0-E5) on current X0/X1. Uses mut/e2e.py: R16 mixed scripted responders (tests/r16_mixed_live_responders.py x0/x1) on tests/r16_live_worlds.py LiveWorld, ART = hard-coded /work/.../miners/03_mixed_adaptive/{agent,agent_v1}.py (re-routed to {root})."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/mut/extra2.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/mut/extra2.out"
+   ],
+   "provenance": "no argv; saved mut/extra2.out",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Late-truncation cases on current X0/X1. Uses mut/e2e.py: R16 mixed scripted responders (tests/r16_mixed_live_responders.py x0/x1) on tests/r16_live_worlds.py LiveWorld, ART = hard-coded /work/.../miners/03_mixed_adaptive/{agent,agent_v1}.py (re-routed to {root})."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/mut/extra3.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/mut/extra3.out"
+   ],
+   "provenance": "no argv; saved mut/extra3.out",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Runs three contains cases on dining (t-20fcb00ff0) through current X0 ('frozen') and the restored patched copy x0_contains_widened.py (git show bbd0acdb4 X0 + patches/review-mixed__mut__x0_contains_widened.py.diff via `patch`): mixed current/historical. Uses mut/e2e.py: R16 mixed scripted responders (tests/r16_mixed_live_responders.py x0/x1) on tests/r16_live_worlds.py LiveWorld, ART = hard-coded /work/.../miners/03_mixed_adaptive/{agent,agent_v1}.py (re-routed to {root}).",
+   "needs_restore": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/mut/x0_contains_widened.py"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/mut/v_real.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    [
+     "X0"
+    ],
+    [
+     "X1"
+    ]
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/mut/v_real.out",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/mut/v_real_x1.out"
+   ],
+   "provenance": "__main__: argv[1]=slot, optional argv[2]=ART; saved v_real.out (X0 rows), v_real_x1.out (X1 rows), v_real_X0.json, v_real_X1.json",
+   "writes": "fixed absolute archive path review-mixed/mut/v_real_<slot>[_<art>].json at the end",
+   "writes_archive": true,
+   "writes_fixed_outside_tmpdir": true,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Validator-level mutations of recorded run3 X0/X1 bodies replayed exactly (monkeypatches ProxyClient, module.time, LivePlan.apply / TransactionWorkflow.install); current X0/X1. argv[2] ART override unrecorded. Loads all of run3 calls.jsonl at import.",
+   "reads": [
+    "notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/mut/v_real2.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [
+    null
+   ],
+   "provenance": "no argv; no saved output",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Imports v_real (module-level read of run3 calls.jsonl); W4/W5 normalisations on current X1, 3 goals; last line only loads the engine."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/run17.py",
+   "kind": "orchestrator",
+   "inference": "none",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [
+    {
+     "PYTHONPATH": "/tmp/oro-private-test-deps",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    }
+   ],
+   "outputs": [],
+   "provenance": "run17.py:6-23 job table; saved r17rerun/codes.json, run17.log (stdout)",
+   "writes": "fixed absolute archive paths: review-mixed/r17rerun/<stem>.out|.err and r17rerun/codes.json",
+   "writes_archive": true,
+   "writes_fixed_outside_tmpdir": true,
+   "subprocess": "subprocess.run([sys.executable, f, *args], cwd=<child dir>, env PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1, timeout=7200) via ThreadPoolExecutor(8)",
+   "absolute_paths": [],
+   "status_if_not_runnable": "orchestrator_child_processes",
+   "notes": "30 children; codes.json: all 0 except f_search_sweep17.x0_new (exit 1). Children are r17 drivers (inventoried in r17); listed as this round's argv for them.",
+   "child_invocations": [
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17.py",
+     "argv": [
+      [
+       "x0",
+       "2"
+      ],
+      [
+       "x0",
+       "None"
+      ],
+      [
+       "x1",
+       "2"
+      ],
+      [
+       "x1",
+       "None"
+      ]
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/f_nopref17.x0_2.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/f_nopref17.x0_None.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/f_nopref17.x1_2.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/f_nopref17.x1_None.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_nopref17_sweep.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/f_nopref17_sweep.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_conflict17c.py",
+     "argv": [
+      [
+       "x0:new"
+      ],
+      [
+       "x1:new"
+      ]
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/f_conflict17c.x0_new.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/f_conflict17c.x1_new.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_conflict17b.py",
+     "argv": [
+      [
+       "x0:new"
+      ],
+      [
+       "x1:new"
+      ]
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/f_conflict17b.x0_new.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/f_conflict17b.x1_new.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_conflict17.py",
+     "argv": [
+      [
+       "x0:new"
+      ],
+      [
+       "x1:new"
+      ]
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/f_conflict17.x0_new.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/f_conflict17.x1_new.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_followup17.py",
+     "argv": [
+      [
+       "x0:new"
+      ],
+      [
+       "x1:new"
+      ]
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/f_followup17.x0_new.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/f_followup17.x1_new.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py",
+     "argv": [
+      [
+       "x0:new"
+      ],
+      [
+       "x0:new",
+       "--noevent"
+      ],
+      [
+       "x1:new"
+      ],
+      [
+       "x1:new",
+       "--noevent"
+      ]
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/f_search_sweep17.x0_new.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/f_search_sweep17.x0_new_noevent.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/f_search_sweep17.x1_new.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/f_search_sweep17.x1_new_noevent.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_compare_sweep17.py",
+     "argv": [
+      [
+       "x0:new"
+      ]
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/f_compare_sweep17.x0_new.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/appr/p_appr17.py",
+     "argv": [
+      [
+       "X0",
+       "new"
+      ],
+      [
+       "X1",
+       "new"
+      ]
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/p_appr17.X0_new.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/p_appr17.X1_new.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/team/run_team.py",
+     "argv": [
+      [
+       "x0",
+       "A"
+      ],
+      [
+       "x0",
+       "B"
+      ],
+      [
+       "x0",
+       "C"
+      ],
+      [
+       "x0",
+       "D"
+      ],
+      [
+       "x1",
+       "A"
+      ],
+      [
+       "x1",
+       "B"
+      ],
+      [
+       "x1",
+       "C"
+      ],
+      [
+       "x1",
+       "D"
+      ]
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/team_x0_A.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/team_x0_B.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/team_x0_C.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/team_x0_D.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/team_x1_A.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/team_x1_B.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/team_x1_C.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/team_x1_D.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/team/run_vocab.py",
+     "argv": [
+      [
+       "x0"
+      ],
+      [
+       "x1"
+      ]
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/vocab_x0.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/vocab_x1.out"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/cmpnorm.py",
+   "kind": "analysis_only",
+   "inference": "none",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [],
+   "provenance": "3-line stub: imports json/re/sys, inserts '.' on sys.path, a comment; no effective statements",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": "analysis_only",
+   "notes": "Abandoned comparison stub (its comment says the normalised comparison was done by re-running instead: see replay_detail_norm.py). Running it does nothing.",
+   "recorded_invocations": [],
+   "recorded_outputs": []
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/replay_detail_norm.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    [
+     "{root}/miners/03_mixed_adaptive/agent.py",
+     "X0",
+     "t-0040fbe66b",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/norm-X0-t-0040fbe66b.json"
+    ],
+    [
+     "{root}/miners/03_mixed_adaptive/agent.py",
+     "X0",
+     "t-20fcb00ff0",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/norm-X0-t-20fcb00ff0.json"
+    ],
+    [
+     "{root}/miners/03_mixed_adaptive/agent.py",
+     "X0",
+     "t-fc0b16b797",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/norm-X0-t-fc0b16b797.json"
+    ]
+   ],
+   "historical_argv": [
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X0-bbd0acdb4.py",
+     "X0",
+     "t-0040fbe66b",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/norm-X0-t-0040fbe66b.json"
+    ],
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X0-bbd0acdb4.py",
+     "X0",
+     "t-20fcb00ff0",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/norm-X0-t-20fcb00ff0.json"
+    ],
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X0-bbd0acdb4.py",
+     "X0",
+     "t-fc0b16b797",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/norm-X0-t-fc0b16b797.json"
+    ]
+   ],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/norm-X0-t-0040fbe66b.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/norm-X0-t-20fcb00ff0.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/norm-X0-t-fc0b16b797.json"
+   ],
+   "provenance": "same usage as replay_detail.py (ARTIFACT SLOT TASK CALLS_JSONL [--after network|scripted] [--out FILE]); saved det/norm-X0-<task>.json whose 'artifact' field is 'frozen/X0-bbd0acdb4.py' (relative: cwd review-mixed/replay), slot X0, after 'network' (default)",
+   "writes": "--out FILE at the end (reviewer's was det/norm-X0-<task>.json in the archive; replaced by {scratch})",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Same as replay_detail.py but seconds_left is normalised before comparing requests (X0 requests differ only in seconds_left). det/norm-X0-glasses.json (t-fc0b16b797, same_messages false) came from an earlier, unarchived version of this script and is not reproducible; norm-X0-t-fc0b16b797.json is. Monkeypatches ProxyClient and module.time; episode runs in a daemon thread with join(300).",
+   "historical_outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/norm-X0-t-0040fbe66b.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/norm-X0-t-20fcb00ff0.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/norm-X0-t-fc0b16b797.json"
+   ],
+   "current_argv_is_adaptation": "ARTIFACT: frozen restored X0 copy replaced by the tree's X0; CALLS_JSONL: reviewer's string unrecorded, the tracked run3 original is used (restore_old_agents.sh lines 36-37 copy exactly this file to replay/{brief,frozen}/calls.jsonl); --out -> {scratch}; restored 'frozen' copies are git show bbd0acdb4:implementations/<family>/{agent,alternate}.py; verified byte-identical to bbd0acdb4:miners/<family>/{agent,agent_v1}.py and to the working-tree miners/ files (sha256 5b9e9c5a/c188340e/b5690509/b4faa589/5537960f/1b55117a)",
+   "needs_restore": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X0-bbd0acdb4.py (historical only)"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/replay_detail.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    [
+     "{root}/miners/03_mixed_adaptive/agent.py",
+     "X0",
+     "t-0040fbe66b",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/frozen-X0-t-0040fbe66b.json"
+    ],
+    [
+     "{root}/miners/03_mixed_adaptive/agent.py",
+     "X0",
+     "t-20fcb00ff0",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/frozen-X0-t-20fcb00ff0.json"
+    ],
+    [
+     "{root}/miners/03_mixed_adaptive/agent.py",
+     "X0",
+     "t-fc0b16b797",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/frozen-X0-t-fc0b16b797.json"
+    ],
+    [
+     "{root}/miners/03_mixed_adaptive/agent_v1.py",
+     "X1",
+     "t-0040fbe66b",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/frozen-X1-t-0040fbe66b.json"
+    ],
+    [
+     "{root}/miners/03_mixed_adaptive/agent_v1.py",
+     "X1",
+     "t-20fcb00ff0",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/frozen-X1-t-20fcb00ff0.json"
+    ],
+    [
+     "{root}/miners/03_mixed_adaptive/agent_v1.py",
+     "X1",
+     "t-fc0b16b797",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/frozen-X1-t-fc0b16b797.json"
+    ]
+   ],
+   "historical_argv": [
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X0-bbd0acdb4.py",
+     "X0",
+     "t-0040fbe66b",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/frozen-X0-t-0040fbe66b.json"
+    ],
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X0-bbd0acdb4.py",
+     "X0",
+     "t-20fcb00ff0",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/frozen-X0-t-20fcb00ff0.json"
+    ],
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X0-bbd0acdb4.py",
+     "X0",
+     "t-fc0b16b797",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/frozen-X0-t-fc0b16b797.json"
+    ],
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X1-bbd0acdb4.py",
+     "X1",
+     "t-0040fbe66b",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/frozen-X1-t-0040fbe66b.json"
+    ],
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X1-bbd0acdb4.py",
+     "X1",
+     "t-20fcb00ff0",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/frozen-X1-t-20fcb00ff0.json"
+    ],
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X1-bbd0acdb4.py",
+     "X1",
+     "t-fc0b16b797",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/frozen-X1-t-fc0b16b797.json"
+    ],
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/brief/X0-86830260.py",
+     "X0",
+     "t-0040fbe66b",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/brief-X0-t-0040fbe66b.json"
+    ],
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/brief/X0-86830260.py",
+     "X0",
+     "t-20fcb00ff0",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/brief-X0-t-20fcb00ff0.json"
+    ],
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/brief/X0-86830260.py",
+     "X0",
+     "t-fc0b16b797",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/brief-X0-t-fc0b16b797.json"
+    ],
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/brief/X1-b393eeb4.py",
+     "X1",
+     "t-0040fbe66b",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/brief-X1-t-0040fbe66b.json"
+    ],
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/brief/X1-b393eeb4.py",
+     "X1",
+     "t-20fcb00ff0",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/brief-X1-t-20fcb00ff0.json"
+    ],
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/brief/X1-b393eeb4.py",
+     "X1",
+     "t-fc0b16b797",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+     "--out",
+     "{scratch}/brief-X1-t-fc0b16b797.json"
+    ]
+   ],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/frozen-X0-t-0040fbe66b.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/frozen-X0-t-20fcb00ff0.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/frozen-X0-t-fc0b16b797.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/frozen-X1-t-0040fbe66b.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/frozen-X1-t-20fcb00ff0.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/frozen-X1-t-fc0b16b797.json"
+   ],
+   "provenance": "usage docstring 'replay_detail.py ARTIFACT SLOT TASK CALLS_JSONL [--after network|scripted] [--out FILE]'; saved det/{frozen,brief}-<slot>-<task>.json whose 'artifact' field is 'frozen/X0-bbd0acdb4.py', 'frozen/X1-bbd0acdb4.py', 'brief/X0-86830260.py', 'brief/X1-b393eeb4.py' (relative: cwd review-mixed/replay) and 'after' is 'network' (the default; whether '--after network' was spelled out is unrecorded); det/summary.txt is the stdout",
+   "writes": "--out FILE at the end (reviewer's was det/<side>-<slot>-<task>.json in the archive; replaced by {scratch})",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "'brief' X0 = bbd0acdb4 X0 bytes (old_copies_map), so brief/frozen X0 rows coincide; brief X1 = 86830260 alternate. Monkeypatches ProxyClient and module.time; episode in a daemon thread with join(300); after recorded responses run out it returns a network error ('--after scripted' would switch to the R16 scripted responder; not used).",
+   "historical_outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/frozen-X0-t-0040fbe66b.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/frozen-X0-t-20fcb00ff0.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/frozen-X0-t-fc0b16b797.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/frozen-X1-t-0040fbe66b.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/frozen-X1-t-20fcb00ff0.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/frozen-X1-t-fc0b16b797.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/brief-X0-t-0040fbe66b.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/brief-X0-t-20fcb00ff0.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/brief-X0-t-fc0b16b797.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/brief-X1-t-0040fbe66b.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/brief-X1-t-20fcb00ff0.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/brief-X1-t-fc0b16b797.json",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/summary.txt (stdout of all 12, '### <side> <slot> <task>' headers)"
+   ],
+   "current_argv_is_adaptation": "ARTIFACT: frozen restored copy replaced by the tree's X0/X1; CALLS_JSONL: reviewer's string unrecorded, the tracked run3 original is used (byte-identical to the restored replay/{brief,frozen}/calls.jsonl); --out -> {scratch}; restored 'frozen' copies are git show bbd0acdb4:implementations/<family>/{agent,alternate}.py; verified byte-identical to bbd0acdb4:miners/<family>/{agent,agent_v1}.py and to the working-tree miners/ files (sha256 5b9e9c5a/c188340e/b5690509/b4faa589/5537960f/1b55117a)",
+   "needs_restore": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X0-bbd0acdb4.py",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X1-bbd0acdb4.py",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/brief/X0-86830260.py",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/brief/X1-b393eeb4.py"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/replay_exceptions.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [],
+   "historical_argv": [
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/brief",
+     "X0",
+     "X1"
+    ],
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen",
+     "X0",
+     "X1"
+    ]
+   ],
+   "env": null,
+   "outputs": [],
+   "provenance": "argv RUN_DIR [slots...] (replay_exceptions.py:13,45); output name replay-exceptions-X0-X1.json in brief/ and frozen/ gives slots X0 X1; brief.out / frozen.out are its stdout ('=' * 16 headers); restore_old_agents.sh lines 8-11, 36-37 stage RUN/<slot>-*.py and RUN/calls.jsonl",
+   "writes": "RUN_DIR/replay-exceptions-<slots>.json at the end (the reviewer's RUN_DIRs are in the archive)",
+   "writes_archive": true,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": "historical_only",
+   "notes": "Byte-identical to the team's notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/replay_exceptions.py. The artifact is chosen by next(RUN.glob('<slot>-*.py')), never by path, so no argv selects the current file; a gate adaptation would stage {scratch}/runX with calls.jsonl and the tree's files as X0-current.py / X1-current.py (not recorded). brief/replay-exceptions-X0-X1.json is byte-identical to the team's run3 original. installs its own sys.settrace/threading.settrace around episodes (replaces any settrace-based gate tracer for that span); imports ReplayProxy from replay_trace.py (whose module level reads sys.argv[1]).",
+   "historical_outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/brief/replay-exceptions-X0-X1.json (+ stdout review-mixed/replay/brief.out)",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/replay-exceptions-X0-X1.json (+ stdout review-mixed/replay/frozen.out)"
+   ],
+   "needs_restore": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/brief/{X0-86830260.py,X1-b393eeb4.py,calls.jsonl}",
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/{X0-bbd0acdb4.py,X1-bbd0acdb4.py,calls.jsonl}"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/replay_trace.py",
+   "kind": "helper",
+   "inference": "recorded_responses_offline",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": null,
+   "outputs": [],
+   "provenance": "byte-identical to the team's notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/replay_trace.py (usage 'python3 -I replay_trace.py RUN_DIR'); imported by replay_exceptions.py for ReplayProxy",
+   "writes": "RUN_DIR/replay-trace.json (only when run standalone)",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": "unrecorded_parameters",
+   "notes": "No Kevin invocation is recorded: the review-multi/replay/*/run{1,2}/replay-trace.json files are byte-identical copies of the team's originals, and its ROOTS only cover S0/M0 while every restored RUN_DIR in this folder holds a single slot copy (next(RUN.glob) would raise StopIteration for the other slot). Missing: a staged RUN_DIR holding both S0-*.py and M0-*.py with run1/run2 calls.jsonl. installs its own sys.settrace/threading.settrace around episodes (replaces any settrace-based gate tracer for that span)."
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/x0_state.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    [
+     "{root}/miners/03_mixed_adaptive/agent.py",
+     "t-fc0b16b797",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+    ]
+   ],
+   "historical_argv": [
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X0-bbd0acdb4.py",
+     "t-fc0b16b797",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+    ]
+   ],
+   "env": null,
+   "outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/x0_glasses_state.txt"
+   ],
+   "provenance": "argv art task calls (x0_state*.py:6); task fixed by the hard-coded glasses product ids in probe() and the output name x0_glasses_state.txt; X0 episodes exist only in run3; saved det/x0_glasses_state.txt (keys match x0_state.py, not state2/3; mixed review X18-2 cites it)",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Replays recorded run3 X0 glasses responses (monkeypatches ProxyClient, module.time, LivePlan.__init__) and snapshots LivePlan state/guards when the recorded responses run out.",
+   "historical_outputs": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/det/x0_glasses_state.txt"
+   ],
+   "current_argv_is_adaptation": "art: the reviewer's X0 path string is unrecorded (frozen/X0-bbd0acdb4.py or brief/X0-86830260.py, both bbd0acdb4 X0 bytes); replaced by the tree's X0; calls: tracked run3 original (byte-identical to the restored copies); restored 'frozen' copies are git show bbd0acdb4:implementations/<family>/{agent,alternate}.py; verified byte-identical to bbd0acdb4:miners/<family>/{agent,agent_v1}.py and to the working-tree miners/ files (sha256 5b9e9c5a/c188340e/b5690509/b4faa589/5537960f/1b55117a)",
+   "needs_restore": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X0-bbd0acdb4.py (historical only)"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/x0_state2.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    [
+     "{root}/miners/03_mixed_adaptive/agent.py",
+     "t-fc0b16b797",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+    ]
+   ],
+   "historical_argv": [
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X0-bbd0acdb4.py",
+     "t-fc0b16b797",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+    ]
+   ],
+   "env": null,
+   "outputs": [
+    null
+   ],
+   "provenance": "argv art task calls (x0_state*.py:6); task fixed by the hard-coded glasses product ids in probe() and the output name x0_glasses_state.txt; X0 episodes exist only in run3; same parser as x0_state.py; no saved output",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Replays recorded run3 X0 glasses responses (monkeypatches ProxyClient, module.time, LivePlan.__init__) and snapshots LivePlan state/guards when the recorded responses run out. Adds terminal_lines/role probes (X18-2) over x0_state.py.",
+   "historical_outputs": [
+    null
+   ],
+   "current_argv_is_adaptation": "art: the reviewer's X0 path string is unrecorded (frozen/X0-bbd0acdb4.py or brief/X0-86830260.py, both bbd0acdb4 X0 bytes); replaced by the tree's X0; calls: tracked run3 original (byte-identical to the restored copies); restored 'frozen' copies are git show bbd0acdb4:implementations/<family>/{agent,alternate}.py; verified byte-identical to bbd0acdb4:miners/<family>/{agent,agent_v1}.py and to the working-tree miners/ files (sha256 5b9e9c5a/c188340e/b5690509/b4faa589/5537960f/1b55117a)",
+   "needs_restore": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X0-bbd0acdb4.py (historical only)"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/x0_state3.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    [
+     "{root}/miners/03_mixed_adaptive/agent.py",
+     "t-fc0b16b797",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+    ]
+   ],
+   "historical_argv": [
+    [
+     "{root}/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X0-bbd0acdb4.py",
+     "t-fc0b16b797",
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+    ]
+   ],
+   "env": null,
+   "outputs": [
+    null
+   ],
+   "provenance": "argv art task calls (x0_state*.py:6); task fixed by the hard-coded glasses product ids in probe() and the output name x0_glasses_state.txt; X0 episodes exist only in run3; same parser as x0_state.py; no saved output",
+   "writes": "stdout only",
+   "writes_archive": false,
+   "writes_fixed_outside_tmpdir": false,
+   "subprocess": "none",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Replays recorded run3 X0 glasses responses (monkeypatches ProxyClient, module.time, LivePlan.__init__) and snapshots LivePlan state/guards when the recorded responses run out. Adds terminal_lines/role probes (X18-2) over x0_state.py.",
+   "historical_outputs": [
+    null
+   ],
+   "current_argv_is_adaptation": "art: the reviewer's X0 path string is unrecorded (frozen/X0-bbd0acdb4.py or brief/X0-86830260.py, both bbd0acdb4 X0 bytes); replaced by the tree's X0; calls: tracked run3 original (byte-identical to the restored copies); restored 'frozen' copies are git show bbd0acdb4:implementations/<family>/{agent,alternate}.py; verified byte-identical to bbd0acdb4:miners/<family>/{agent,agent_v1}.py and to the working-tree miners/ files (sha256 5b9e9c5a/c188340e/b5690509/b4faa589/5537960f/1b55117a)",
+   "needs_restore": [
+    "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X0-bbd0acdb4.py (historical only)"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/rerun16.py",
+   "kind": "orchestrator",
+   "inference": "none",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [
+    {
+     "PYTHONPATH": "/tmp/oro-private-test-deps",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    }
+   ],
+   "outputs": [],
+   "provenance": "rerun16.py:7-17 job table; saved rerun16/codes.json, rerun16.log (stdout)",
+   "writes": "fixed absolute archive paths: review-mixed/rerun16/{fresh,anthony}/<stem>.out|.err and rerun16/codes.json",
+   "writes_archive": true,
+   "writes_fixed_outside_tmpdir": true,
+   "subprocess": "subprocess.run([sys.executable, f, *args], cwd=<child dir>, env PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1, timeout=2400) via ThreadPoolExecutor(6)",
+   "absolute_paths": [],
+   "status_if_not_runnable": "orchestrator_child_processes",
+   "notes": "25 children, all exit 0. Children are r16 Kevin fresh drivers and Anthony r15 p0* probes (inventoried in their folders).",
+   "child_invocations": [
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/fresh/f_another.py",
+     "argv": [
+      [
+       "x0:new"
+      ],
+      [
+       "x1:new"
+      ]
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/fresh/f_another.x0_new.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/fresh/f_another.x1_new.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/fresh/f_conflict_read.py",
+     "argv": [
+      [
+       "x0:new"
+      ],
+      [
+       "x1:new"
+      ]
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/fresh/f_conflict_read.x0_new.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/fresh/f_conflict_read.x1_new.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/fresh/f_conflict_sweep.py",
+     "argv": [
+      [
+       "x0:new"
+      ],
+      [
+       "x1:new"
+      ]
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/fresh/f_conflict_sweep.x0_new.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/fresh/f_conflict_sweep.x1_new.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/fresh/f_followup.py",
+     "argv": [
+      [
+       "x0:new"
+      ],
+      [
+       "x1:new"
+      ]
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/fresh/f_followup.x0_new.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/fresh/f_followup.x1_new.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/fresh/f_nopref.py",
+     "argv": [
+      [
+       "x0",
+       "1"
+      ],
+      [
+       "x0",
+       "2"
+      ],
+      [
+       "x0",
+       "None"
+      ],
+      [
+       "x1",
+       "1"
+      ],
+      [
+       "x1",
+       "2"
+      ],
+      [
+       "x1",
+       "None"
+      ]
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/fresh/f_nopref.x0_q1.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/fresh/f_nopref.x0_q2.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/fresh/f_nopref.x0_qNone.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/fresh/f_nopref.x1_q1.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/fresh/f_nopref.x1_q2.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/fresh/f_nopref.x1_qNone.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/fresh/f_scalar.py",
+     "argv": [
+      [
+       "X0",
+       "new"
+      ],
+      [
+       "X1",
+       "new"
+      ]
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/fresh/f_scalar.X0_new.out",
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/fresh/f_scalar.X1_new.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-mixed/fresh/f_conflict_cause.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/fresh/f_conflict_cause.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p01_x1_controls.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/anthony/p01_x1_controls.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p02_x0_hidden.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/anthony/p02_x0_hidden.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p03_x0_approval_refresh.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/anthony/p03_x0_approval_refresh.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p04_x1_hidden.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/anthony/p04_x1_hidden.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p05_x0_tools.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/anthony/p05_x0_tools.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p06_x1_tools.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/anthony/p06_x1_tools.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p07_x0_events.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/anthony/p07_x0_events.out"
+     ]
+    },
+    {
+     "script": "notes/review-evidence/anthony-probes/r15-62b7640/mixed/p08_x1_events.py",
+     "argv": [
+      []
+     ],
+     "outputs": [
+      "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/anthony/p08_x1_events.out"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "files": 66,
+  "by_kind": {
+   "orchestrator": 5,
+   "driver": 49,
+   "analysis_only": 6,
+   "helper": 6
+  },
+  "by_inference": {
+   "none": 12,
+   "recorded_responses_offline": 31,
+   "offline_scripted": 23
+  },
+  "current_argv_sets": 59,
+  "historical_argv_sets": 29,
+  "drivers_with_current_argv": 45,
+  "blocked": [
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/rerun_all.py",
+    "reason": "orchestrator_child_processes"
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/liveness18.py",
+    "reason": "analysis_only"
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/mut_lib.py",
+    "reason": "helper_imported_only"
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r16rerun/rerun16.py",
+    "reason": "orchestrator_child_processes"
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/live/lib30.py",
+    "reason": "helper_imported_only"
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/live/summarize.py",
+    "reason": "analysis_only"
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/safe_real.py",
+    "reason": "historical_only"
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/safe_run.py",
+    "reason": "historical_only"
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/tabulate.py",
+    "reason": "analysis_only"
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/liveness/diff18.py",
+    "reason": "analysis_only"
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/liveness/show18.py",
+    "reason": "analysis_only"
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/e2e.py",
+    "reason": "helper_imported_only"
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/fixes.py",
+    "reason": "helper_imported_only"
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/harness.py",
+    "reason": "helper_imported_only"
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/run_probes.py",
+    "reason": "orchestrator_child_processes"
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/t1_replay.py",
+    "reason": "historical_only"
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/r17rerun/run17.py",
+    "reason": "orchestrator_child_processes"
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/cmpnorm.py",
+    "reason": "analysis_only"
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/replay_exceptions.py",
+    "reason": "historical_only"
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/replay_trace.py",
+    "reason": "unrecorded_parameters"
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/rerun16/rerun16.py",
+    "reason": "orchestrator_child_processes"
+   }
+  ],
+  "runnable_with_conditions": [
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/bases.py",
+    "conditions": [
+     "own sys.settrace"
+    ]
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/corpus.py",
+    "conditions": [
+     "needs restored/patched copies: notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S0_R1n.py; notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S1_Odrop_P.py; notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S1_Owrap_P.py",
+     "own sys.settrace"
+    ]
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/next_reject.py",
+    "conditions": [
+     "needs restored/patched copies: notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S0_R1n.py; notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S1_Odrop_P.py",
+     "own sys.settrace"
+    ]
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/live/extra.py",
+    "conditions": [
+     "writes into the archive: HERE/extra.json (archive folder, path from __file__) after the pool finishes",
+     "fork multiprocessing pool (SERIAL_POOL)"
+    ]
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/live/grid30.py",
+    "conditions": [
+     "fork multiprocessing pool (SERIAL_POOL)",
+     "current argv is an adaptation: third argument only (output path)"
+    ]
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/live/padded.py",
+    "conditions": [
+     "writes into the archive: HERE/padded_<order>.json (archive folder) after the pool finishes",
+     "fork multiprocessing pool (SERIAL_POOL)"
+    ]
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/live/sweep.py",
+    "conditions": [
+     "needs restored/patched copies: notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/old/S0_v19.py; notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/old/S1_v17.py",
+     "writes into the archive: HERE/sweep.json (archive folder) after the pool finishes",
+     "fork multiprocessing pool (SERIAL_POOL)"
+    ]
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/real_bodies.py",
+    "conditions": [
+     "needs restored/patched copies: notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S0_R1.py; notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S0_R1n.py; notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S1_Owrap.py; notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S1_Odrop.py; notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S1_P.py; notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S1_Owrap_P.py; notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S1_Odrop_P.py"
+    ]
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay_driver.py",
+    "conditions": [
+     "needs restored/patched copies: notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/{frozen,brief}/run{1,2,3}/calls.jsonl (cp of notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/runN/calls.jsonl); notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/frozen/run{1,2}/S0-frozen.py; notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/frozen/run3/S1-frozen.py; notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/brief/run{1,2}/S0-86830260.py; notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/replay/brief/run3/S1-b393eeb4.py",
+     "writes into the archive: RUN_DIR/replay-<SLOT>-<ART.stem>.json at the end (RUN_DIR is argv[1]; the reviewer's run dirs are in the archive)",
+     "own sys.settrace",
+     "current argv is an adaptation: ARTIFACT_PATH: the frozen restored copy replaced by the tree's candidate file; restored 'frozen' copies are git show bbd"
+    ]
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/trunc_real.py",
+    "conditions": [
+     "needs restored/patched copies: notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/patched/S1_Odrop_P.py",
+     "own sys.settrace"
+    ]
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/t5_ladder3.py",
+    "conditions": [
+     "writes into the archive: fixed absolute archive path review-multi/normalized.pkl (pickle) at the end; consumed by t14_rows.py"
+    ]
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/t6_mutations.py",
+    "conditions": [
+     "needs restored/patched copies: notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/replay/briefing/run3/M1-b393eeb4.py (only for 'briefing')"
+    ]
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-multi/tools/t9_slot_trace.py",
+    "conditions": [
+     "own sys.settrace"
+    ]
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/mut/corpus.py",
+    "conditions": [
+     "writes into the archive: fixed absolute archive path review-mixed/mut/<slot>[-<art>].json at the end"
+    ]
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/mut/extra3.py",
+    "conditions": [
+     "needs restored/patched copies: notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/mut/x0_contains_widened.py"
+    ]
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/mut/v_real.py",
+    "conditions": [
+     "writes into the archive: fixed absolute archive path review-mixed/mut/v_real_<slot>[_<art>].json at the end"
+    ]
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/replay_detail_norm.py",
+    "conditions": [
+     "needs restored/patched copies: notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X0-bbd0acdb4.py (historical only)",
+     "current argv is an adaptation: ARTIFACT: frozen restored X0 copy replaced by the tree's X0; CALLS_JSONL: reviewer's string unrecorded, the tracked run3"
+    ]
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/replay_detail.py",
+    "conditions": [
+     "needs restored/patched copies: notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X0-bbd0acdb4.py; notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X1-bbd0acdb4.py; notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/brief/X0-86830260.py; notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/brief/X1-b393eeb4.py",
+     "current argv is an adaptation: ARTIFACT: frozen restored copy replaced by the tree's X0/X1; CALLS_JSONL: reviewer's string unrecorded, the tracked run3"
+    ]
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/x0_state.py",
+    "conditions": [
+     "needs restored/patched copies: notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X0-bbd0acdb4.py (historical only)",
+     "current argv is an adaptation: art: the reviewer's X0 path string is unrecorded (frozen/X0-bbd0acdb4.py or brief/X0-86830260.py, both bbd0acdb4 X0 byte"
+    ]
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/x0_state2.py",
+    "conditions": [
+     "needs restored/patched copies: notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X0-bbd0acdb4.py (historical only)",
+     "current argv is an adaptation: art: the reviewer's X0 path string is unrecorded (frozen/X0-bbd0acdb4.py or brief/X0-86830260.py, both bbd0acdb4 X0 byte"
+    ]
+   },
+   {
+    "path": "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/x0_state3.py",
+    "conditions": [
+     "needs restored/patched copies: notes/review-evidence/kevin-probes/r18-bbd0acdb/review-mixed/replay/frozen/X0-bbd0acdb4.py (historical only)",
+     "current argv is an adaptation: art: the reviewer's X0 path string is unrecorded (frozen/X0-bbd0acdb4.py or brief/X0-86830260.py, both bbd0acdb4 X0 byte"
+    ]
+   }
+  ],
+  "secrets_or_live_inference": "none: no file reads an API key, OPENROUTER/INFERENCE_PROVIDER or the network; harness.py only pops INFERENCE_PROVIDER/SANDBOX_MODEL/ORO_MINER_MODEL_PIN",
+  "absolute_paths_outside_root_and_test_deps": "none (all hard-coded paths are under /work/_tensor/oro/private/oro or /tmp/oro-private-test-deps)",
+  "non_python_runners": {
+   "notes/review-evidence/kevin-probes/r18-bbd0acdb/restore_old_agents.sh": "recreates 18 exact copies (git show) + 9 patched copies (git show + `patch` + rm) + 13 calls.jsonl copies (cp from notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/runN/) inside the archive; the gate allows only `git show`, so patch application and the cp must be done by the gate itself (or staged in TMPDIR)",
+   "notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/run_gates.sh": "runs r17-e8bb2e5b/review-single/gates drivers (not in this folder): r17_live_gates.py <unit|indiff|measure|alias|effect|page|directive>, r17_gates.py <buy|mu|quote>, claim_case.py, alias_cheap.py with PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1; outputs review-single/r17rerun/gates_out/{lg_<g>,r17_gates_<g>,claim_case,alias_cheap}.out"
+  },
+  "conventions": "{root} = repository root; {scratch} = the gate's TMPDIR scratch for argv-controlled outputs (as in the r17 recovery); current_argv keeps the reviewer's labels; 'current_argv_is_adaptation' marks sets where a restored frozen-copy path was swapped for the tree's candidate path (frozen bytes == current bytes, verified)."
+ }
+}

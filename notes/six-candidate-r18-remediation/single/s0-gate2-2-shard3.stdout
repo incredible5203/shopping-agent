@@ -1,0 +1,33 @@
+........................................................................ [ 10%]
+........................................................................ [ 21%]
+........................................................................ [ 31%]
+F....................................................................... [ 42%]
+........................................................................ [ 52%]
+........................................................................ [ 63%]
+........................................................................ [ 73%]
+........................................................................ [ 84%]
+........................................................................ [ 95%]
+..................................                                       [100%]
+=================================== FAILURES ===================================
+____________ test_compound_not_differs_from_neither[red-linen-True] ____________
+
+agent = <module 'single_semantic_update' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x793677f25b50>
+color = 'red', material = 'linen', allowed = True
+
+    @pytest.mark.parametrize("color,material,allowed", [("red", "linen", True), ("red", "cotton", False)])
+    def test_compound_not_differs_from_neither(agent, monkeypatch, color, material, allowed):
+        row = product(color=color)
+        row["attributes"]["material"] = material
+        world = World(products=[row], constraints=[condition("red", "color", "red", "red"), condition("cotton", "material", "cotton", "cotton")], query_extra="Not both red and cotton.")
+        world.query = "Buy one widget within 100 credits. Not both red and cotton. Use at most four questions."
+        run(agent, monkeypatch, world, lambda c: c["items"][0].update(requirement={"not": {"all": [{"atom": "red"}, {"atom": "cotton"}]}}))
+>       assert bool(world.purchases) is allowed
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x793677f25e20>.purchases
+
+tests/test_single_semantic_update.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_single_semantic_update.py::test_compound_not_differs_from_neither[red-linen-True]
+1 failed, 681 passed in 221.08s (0:03:41)

@@ -1,0 +1,92 @@
+X0 gate 2, final run (g2c)
+Source: implementations/mixed_adaptive/agent.py sha256 a8911339d0d24cf808249d48369d9f1fed97f111c133fae9e7b7dcba328b3360, 719368 bytes
+Mode: source (PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0), pytest -q -p no:cacheprovider --tb=no -rfE, 15 shards, whole files (all parametrizations)
+Files (45): every mixed-loading file plus parity, active model contract, Ken routing and R13:
+  tests/test_active_model_contract.py
+  tests/test_mixed_r10_remediation.py
+  tests/test_independent_build.py
+  tests/test_mixed_round4_remediation.py
+  tests/test_ken_model_routing.py
+  tests/test_live_candidate_updates.py
+  tests/test_mixed_r12_remediation.py
+  tests/test_independent_family_contracts.py
+  tests/test_mining_runtime.py
+  tests/test_mixed_r3_remediation.py
+  tests/test_mixed_specialization_policy.py
+  tests/test_mixed_r2_remediation.py
+  tests/test_mixed_v2_remediation.py
+  tests/test_review_candidate_build.py
+  tests/test_r3_recorded_tf6.py
+  tests/test_review_profile.py
+  tests/test_six_candidate_r16_mixed_acceptance.py
+  tests/test_six_candidate_build.py
+  tests/test_six_candidate_r15_mixed_boundaries.py
+  tests/test_six_candidate_r14_mixed_protocol.py
+  tests/test_six_candidate_r13_mixed_contracts.py
+  tests/test_six_candidate_r15_mixed_historical_regressions.py
+  tests/test_wesley_runner.py
+  tests/test_strategy_engine.py
+  tests/test_clarification.py
+  tests/test_wesley_budgeted_trace.py
+  tests/test_mixed_r11_remediation.py
+  tests/test_mixed_alternate_contracts.py
+  tests/test_mixed_six_remediation.py
+  tests/test_mixed_candidate_parity.py
+  tests/test_mixed_semantic_update.py
+  tests/test_review_runtime.py
+  tests/test_six_candidate_r13_mixed_delivery.py
+  tests/test_six_candidate_r13_mixed_protocol.py
+  tests/test_six_candidate_r15_mixed_acceptance.py
+  tests/test_six_candidate_r16_mixed_fresh_witnesses.py
+  tests/test_six_candidate_r16_mixed_live_acceptance.py
+  tests/test_wesley_delivery.py
+  tests/test_wesley_evidence_questions.py
+  tests/test_wesley_ledger.py
+  tests/test_specialist_candidate_parity.py
+  tests/test_r13_independent_safety_audit.py
+  tests/test_six_candidate_r17_mixed_acceptance.py
+  tests/test_six_candidate_r17_mixed_live_acceptance.py
+  tests/test_six_candidate_r17_mixed_x0_repairs.py
+
+Totals: 4586 nodes, 4566 passed, 16 failed, 4 errors
+
+X0-relevant failures and errors (15):
+ERROR tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-110-True-False]
+ERROR tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-None-False]
+ERROR tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-True-True]
+ERROR tests/test_wesley_delivery.py::test_generated_candidate_rejects_unresolved_actual_store_change[active_v2]
+FAILED tests/test_independent_family_contracts.py::test_equivalent_positive_trace_preserves_public_behavior_and_records_cost_proxy[mixed_adaptive]
+FAILED tests/test_mixed_r10_remediation.py::test_omitted_money_metadata_is_not_an_escape_from_other_request_validation[incomplete-agent.py-X0]
+FAILED tests/test_mixed_r10_remediation.py::test_recorded_model_policy_ast_matches_exact_pre_repair_git_control[agent.py-X0]
+FAILED tests/test_mixed_r11_remediation.py::test_model_and_optional_policy_ast_unchanged_from_exact_reviewed_checkpoint[agent.py-X0]
+FAILED tests/test_mixed_r12_remediation.py::test_fixed_native_specialization_and_model_policy_asts_are_preserved[agent.py-methods0]
+FAILED tests/test_mixed_r12_remediation.py::test_x0_null_noop_procedure_patch_cannot_invent_missing_initial_approval_proof[True]
+FAILED tests/test_six_candidate_r13_mixed_contracts.py::test_frozen_model_policy_and_native_scheduler_asts[agent.py-X0]
+FAILED tests/test_six_candidate_r14_mixed_protocol.py::test_frozen_policy_and_native_specialization_body_preserved[agent.py-X0]
+FAILED tests/test_six_candidate_r17_mixed_live_acceptance.py::test_s4_catalog_shapes[X0-cheapest-large-count]
+FAILED tests/test_six_candidate_r17_mixed_live_acceptance.py::test_s4_coverage_authorized_route_completes[X0-cheapest-structured-aisle]
+FAILED tests/test_six_candidate_r17_mixed_live_acceptance.py::test_s4_coverage_authorized_route_completes[X0-no-fit-structured-aisle]
+
+Failures outside X0 (5). These nodes load single_precision / multi_optimizer, which other builders were editing in the shared tree at the time:
+FAILED tests/test_independent_family_contracts.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer]
+FAILED tests/test_independent_family_contracts.py::test_known_provider_rejection_does_not_disable_future_specialist[single_precision]
+FAILED tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer.agent.py]
+FAILED tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[single_precision.agent.py]
+FAILED tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer.alternate.py-12-True]
+
+Per-shard summary:
+shard-0.log: 3 failed, 210 passed in 39.55s
+shard-1.log: 75 passed, 4 errors in 46.07s
+shard-2.log: 122 passed in 51.81s
+shard-3.log: 3 failed, 580 passed in 485.10s (0:08:05)
+shard-4.log: 1 failed, 240 passed in 105.45s (0:01:45)
+shard-5.log: 136 passed in 32.37s
+shard-6.log: 3 failed, 874 passed in 327.06s (0:05:27)
+shard-7.log: 192 passed in 107.43s (0:01:47)
+shard-8.log: 104 passed in 2.59s
+shard-9.log: 2 failed, 291 passed in 111.49s (0:01:51)
+shard-10.log: 1 failed, 519 passed in 292.62s (0:04:52)
+shard-11.log: 257 passed in 112.31s (0:01:52)
+shard-12.log: 578 passed in 232.31s (0:03:52)
+shard-13.log: 83 passed in 16.72s
+shard-14.log: 3 failed, 305 passed in 143.18s (0:02:23)

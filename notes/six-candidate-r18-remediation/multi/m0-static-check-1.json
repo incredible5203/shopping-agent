@@ -1,0 +1,49 @@
+{
+  "targets": [
+    {
+      "source": "implementations/multi_optimizer/agent.py",
+      "identity": "multi_optimizer.constraint_table.v22",
+      "previous_identity": "multi_optimizer.constraint_table.v21",
+      "bytes": 526696,
+      "previous_bytes": 487905,
+      "sha256": "63e5c3f6eded5f4f1d0cf445e3de4b6f1050e6431678f4eebe31301c24d1f82b",
+      "below_900000": true,
+      "readable_utf8": true,
+      "model_policy_ast_unchanged": false,
+      "native_policy_asts_unchanged": {
+        "CandidateTable.acquisition_priority": true,
+        "CandidateTable.competitive": true,
+        "CandidateTable.bounded_baskets": true,
+        "OptimizerEpisode.ordered_proof_priority": true
+      }
+    },
+    {
+      "source": "implementations/multi_optimizer/alternate.py",
+      "identity": "multi_optimizer.basket_frontier.v23",
+      "previous_identity": "multi_optimizer.basket_frontier.v22",
+      "bytes": 468345,
+      "previous_bytes": 415195,
+      "sha256": "78ee04f6488508dfa574d0b7f2f7c1bbe7d3497b4c59e4a55dac4c58c14c3965",
+      "below_900000": true,
+      "readable_utf8": true,
+      "model_policy_ast_unchanged": true,
+      "native_policy_asts_unchanged": {
+        "FrontierLedger.support_domains": true,
+        "FrontierLedger.frontier": true
+      }
+    }
+  ],
+  "m0_m1_structure": {
+    "starting_commit": {
+      "structural_jaccard": 0.1078,
+      "identical_normalized_function_pairs": 26,
+      "prompt_word_shingle_jaccard": 0.051392
+    },
+    "current": {
+      "structural_jaccard": 0.09537,
+      "identical_normalized_function_pairs": 24,
+      "prompt_word_shingle_jaccard": 0.04547
+    }
+  },
+  "scope": "Local source checks only; not a server originality or acceptance verdict."
+}

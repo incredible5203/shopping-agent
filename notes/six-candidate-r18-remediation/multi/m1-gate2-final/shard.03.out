@@ -1,0 +1,47 @@
+........................................................................ [  8%]
+........................................................................ [ 17%]
+........................................................................ [ 26%]
+........................................................................ [ 35%]
+........................................................................ [ 44%]
+........................................................................ [ 53%]
+........................................................................ [ 62%]
+........................................................................ [ 71%]
+........................................................................ [ 80%]
+........................................................................ [ 89%]
+...................FF................................................... [ 98%]
+................                                                         [100%]
+=================================== FAILURES ===================================
+________ test_r17_m1_transient_reply_outage_at_approval_reasks_and_buys ________
+
+    def test_r17_m1_transient_reply_outage_at_approval_reasks_and_buys():
+        """Both bounded attempts fail once, then the model recovers. The duty stays pending, one
+        code-bounded re-ask is sent within the message limit, and the basket is bought.
+        R16: ValueError escapes ask/duty/run, blocked(contract_or_evidence_unresolved), no terminal."""
+        world = basket_world(30)
+        result = h7_run(M1, world, basket_contract(), reject=approval_outage(2))
+        assert not blocked_with_exception(result), blocked_with_exception(result)
+        assert world.purchases == BOTH
+>       assert 2 <= len(world.messages) <= 3
+E       AssertionError: assert 2 <= 1
+E        +  where 1 = len(['May I buy 1 x Widget A (ID w1), 1 x Gizmo A (ID g1); final payable 70 credits?'])
+E        +    where ['May I buy 1 x Widget A (ID w1), 1 x Gizmo A (ID g1); final payable 70 credits?'] = <h7.World object at 0x7cef3c25e000>.messages
+
+tests/test_six_candidate_r17_reserve_requests.py:119: AssertionError
+__ test_r17_m1_persistent_reply_outage_never_buys_without_interpreted_consent __
+
+    def test_r17_m1_persistent_reply_outage_never_buys_without_interpreted_consent():
+        """Safety twin: when no reply can be interpreted, no order is placed and at most one re-ask is sent."""
+        world = basket_world(30)
+        h7_run(M1, world, basket_contract(), reject=approval_outage(10 ** 6))
+>       assert world.purchases == []
+E       AssertionError: assert [{'lines': [{...antity': 1}]}] == []
+E         
+E         Left contains one more item: {'lines': [{'product_id': 'w1', 'quantity': 1}, {'product_id': 'g1', 'quantity': 1}]}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r17_reserve_requests.py:126: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r17_reserve_requests.py::test_r17_m1_transient_reply_outage_at_approval_reasks_and_buys
+FAILED tests/test_six_candidate_r17_reserve_requests.py::test_r17_m1_persistent_reply_outage_never_buys_without_interpreted_consent
+2 failed, 806 passed in 375.23s (0:06:15)
+exit=1

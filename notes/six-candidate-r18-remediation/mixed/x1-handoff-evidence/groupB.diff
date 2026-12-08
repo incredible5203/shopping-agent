@@ -1,0 +1,227 @@
+--- alternate.r18-start.py
++++ implementations/mixed_adaptive/alternate.py
+@@ -98,7 +98,7 @@
+     referent=r'(?:that|this|it)(?: one)?'
+     relative=r'(?: (?:that )?(?:i|we) (?:had in mind|have in mind|meant|mean|am after|are after|was after|were after|am looking for|was looking for|asked for|asked about|want|wanted|need|needed))?'
+     restated=referent+r' (?:is|was)( not)? (?:(?:exactly|just|precisely|indeed|really) )?(?:(?:the|a) (?:one|kind|sort|type)(?: of (?:thing|one))?|what)'+relative
+-    votes=[]
++    votes=[];commanded=appraised=False
+     for clause in re.split(r'[.!;,\u2014\u2013]+',text):
+         clause=clause.strip()
+         if not clause:continue
+@@ -109,7 +109,13 @@
+         if found:votes.append(not found[1]);continue
+         found=re.fullmatch(referent+r'( does not)? (?:counts?|qualif(?:y|ies)|fits?)',clause)
+         if found:votes.append(not found[1]);continue
++        # An explicit command to buy the asked referent affirms it; with such a
++        # command, a bare appraisal is courtesy. Neither is purchase consent.
++        if re.fullmatch(r"(?:please )?(?:you (?:can|may) |let's |let us |go ahead and )?(?:order|buy|purchase|get)(?: (?:it|that|this|that one|this one))?(?: now| for me)?(?: please)?|go ahead(?: with (?:it|that|this|that one|this one))?|place the order",clause):votes.append(True);commanded=True;continue
++        if re.fullmatch(r'(?:yes|yeah|sure) please',clause):votes.append(True);continue
++        if transaction_act(clause) is True or re.fullmatch(r"ooh|oh|nice|beautiful|smashing|brill|lovely|sounds right|i am happy|(?:excellent|great|good|nice) (?:pick|choice)",clause):appraised=True;continue
+         return None
++    if appraised and not commanded:return None
+     return votes[0] if votes and len(set(votes))==1 else None
+ 
+ 
+@@ -829,6 +835,7 @@
+         if self.goals is None:
+             goals = copy.deepcopy(proposal.get('goals'))
+             claimed = copy.deepcopy(goals)
++            self.step_checklist(goals)
+             self.validate_goals(goals)
+             self.goals = goals;self.claimed_goals=claimed
+         elif 'goals' in proposal and not same_goal_value(proposal['goals'],self.goals) and not same_goal_value(proposal['goals'],getattr(self,'claimed_goals',None)):
+@@ -868,6 +875,167 @@
+             if self.own(certificate.get('source')) and isinstance(value,dict) and value == {'item':item,'id':key[0],'sku':key[1],'member':True} and self.quoted(certificate.get('quote'),certificate.get('source')):
+                 self.membership[item,key] = (self.membership_stamp(key), True)
+ 
++    def step_checklist(self, goals):
++        """Compact per-step debt checklist read from the shopper's own sentences.
++
++        Runs before validation. Shape only: a count-unit quantity object, a
++        unit spelling or split value whose literal is in the quote. Limit and
++        decline sentences are limits/terminal rules, never message duties. An
++        approval, before-read or before-decline sentence the model left out
++        becomes a code debt; a cap the model dropped stays a purchase debt.
++        """
++        self.checklist=[]
++        if not isinstance(goals,dict):return
++        sentences=[piece.strip() for piece in re.findall(r'[^.!?]+[.!?]*',self.query) if piece.strip()]
++        fold=lambda text:' '.join(re.sub(r'[\s_\-]+',' ',str(text).casefold()).split())
++        for record in goals.get('items',{}).values() if isinstance(goals.get('items'),dict) else []:
++            amount=record.get('quantity') if isinstance(record,dict) else None
++            if isinstance(amount,dict) and set(amount)=={'value','unit'} and amount['value']==1 and type(amount['value']) is int and fold(amount['unit']) in {'unit','units','item','items','piece','pieces','each','count','pc','pcs'}:record['quantity']=1
++        unit=goals.get('currency');quote=goals.get('budget_quote',self.query)
++        if isinstance(unit,str) and isinstance(quote,str) and not re.search(r'(?<![\w])'+re.escape(unit)+r'(?![\w])',quote):
++            words=[re.sub(r'(?<=\w\w)s$','',word) for word in fold(unit).split()]
++            found=re.search(r'(?<![\w])'+r'[\s_-]+'.join(re.escape(word)+'s?' for word in words)+r'(?![\w])',quote,re.I) if words else None
++            if found:goals['currency']=found[0]
++        for test in goals.get('tests',{}).values() if isinstance(goals.get('tests'),dict) else []:
++            if not isinstance(test,dict) or type(test.get('value')) not in {int,float} or not isinstance(test.get('unit'),str) or not isinstance(test.get('quote'),str):continue
++            literal=next((text for text in (str(test['value'])+test['unit'],str(test['value'])+' '+test['unit']) if re.search(r'(?<![\w.])'+re.escape(text)+r'(?![\w])',test['quote'])),None)
++            if literal:test['value']=literal;test.pop('unit')
++        duties=goals.get('duties')
++        if isinstance(duties,list):
++            kept=[]
++            for row in duties:
++                text=row.get('quote') if isinstance(row,dict) else None
++                limit=isinstance(text,str) and re.search(r'\b(?:no more|at most|within|inside|fewer|under|less than|maximum|limit|total|up to)\b',text,re.I) and re.search(r'\b(\d+)\s+(steps?|messages?|times|questions?|turns?)\b',text,re.I)
++                terminal=isinstance(text,str) and re.search(r"\b(?:don't|do not|never|no|without)\b[^.!?]*\b(?:substitut\w*|alternatives?)\b",text,re.I) and not re.search(r'\b(?:message|tell|notify|explain)\b',text,re.I)
++                if limit and limit[2].casefold() in {'message','messages','times','question','questions'} and goals.get('questions_limit') is None:
++                    goals['questions_limit']=int(limit[1])-(1 if re.search(r'\b(?:fewer|less|under|below)\b',text,re.I) else 0)
++                if not (limit or terminal):kept.append(row)
++            goals['duties']=kept
++        rows=[row for row in goals.get('duties',[]) if isinstance(row,dict)] if isinstance(goals.get('duties',[]),list) else []
++        for sentence in sentences:
++            if any(isinstance(row.get('quote'),str) and row['quote'].strip(' .') and row['quote'].strip(' .') in sentence for row in rows):continue
++            consent=r'\b(?:approv\w*|permission|consent|go-ahead|sign-off|ask me|check with me)\b';buying=r'\bbefore (?:you |we )?(?:buy|purchas|order|check ?out|pay|plac)'
++            approval=re.search(consent+r'[^.!?]*'+buying,sentence,re.I) or re.search(buying+r'[^.!?]*'+consent,sentence,re.I)
++            def ordered(event,verbs):
++                return re.search(r'\bbefore (?:you |we )?'+event+r'\b[^.!?,]*,?\s*(?:please )?(?:'+verbs+r') me (?P<object>[^.!?]+)',sentence,re.I) or re.search(r'\b(?:'+verbs+r') me (?P<object>[^.!?]+?),?\s+before (?:you |we )?'+event+r'\b',sentence,re.I)
++            read=ordered(r'(?:search|look|brows|open|read|view|check)\w*','ask|tell')
++            notify=ordered(r'(?:walk away|decline|give up|stop|leave)','message|tell|notify')
++            if approval and isinstance(goals.get('duties',[]),list) and not any(row.get('approval') for row in rows):
++                duty={'id':'source_approval','effect':'message','approval':True,'quote':sentence,'source':'query','required':True}
++                goals.setdefault('duties',[]).append(duty);rows.append(duty)
++            elif read or notify:
++                found=read or notify
++                self.checklist.append({'id':'debt'+str(len(self.checklist)),'kind':'before_read' if read else 'before_decline','quote':sentence,'object':found['object'].strip()})
++
++    def checklist_paid(self, debt, document):
++        """A delivered message bound to the debt, or naming its own object
++        words and no listing, pays a message debt."""
++        action=document.get('action',{})
++        if document.get('effect')!='ask':return False
++        if action.get('question',{}).get('debt')==debt['id']:return True
++        words=set(re.findall(r'[a-z]{4,}',debt['object'].casefold()))-{'which','what','when','where','your','with','that','this','about','there','their','would','could','should'}
++        text=encoded(action.get('args',{})).casefold()
++        return bool(words&set(re.findall(r'[a-z]{4,}',text))) and not any(key[0].casefold() in text for key in self.listings)
++
++    def checklist_open(self, debt):
++        return not any(self.checklist_paid(debt,document) for document in self.documents.values())
++
++    def continuation(self, action, interface):
++        """(argument, observed next token) of a declared token page chain."""
++        if interface.get('effect')!='discover':return None,None
++        quote=interface.get('scope',{}).get('quote') or interface.get('quote') or ''
++        contract=self.chain_contract(action.get('tool'),quote,None) if isinstance(quote,str) and quote else None
++        if not contract or contract.get('kind')!='token':return None,None
++        argument=contract['argument'];base={name:value for name,value in action.get('args',{}).items() if name!=argument}
++        tokens=[chain.get('next') for identity,chain in getattr(self,'page_chains',{}).items() if chain.get('kind')=='token' and not chain.get('broken') and chain.get('next') not in (None,'') and json.loads(identity)[:2]==[action.get('tool'),base]]
++        return argument,(tokens[-1] if len(set(tokens))==1 else None)
++
++    def source_caps(self, lines, strict):
++        """A dropped budget keeps the shopper's own literal money bounds."""
++        if self.goals.get('budget') is not None or self.goals.get('currency'):return True
++        units={found['unit'] for found in re.finditer(NUMERIC_LITERAL+r'\s+(?P<unit>(?:[A-Z]{2,3} )?'+MONEY_DENOMINATION+r'|[A-Z]{3})(?!\w)',self.query)}
++        amount=self.payable(lines) if lines else None;currency=self.money_unit(lines) if lines else None
++        for unit in sorted(units):
++            financial=self.payable_document(self.query,unit)
++            if self.has_unrepresented_currency(financial,unit):return False
++            for rule in monetary_restrictions(financial,unit):
++                if amount is None and not strict:continue
++                if rule.get('unresolved') or amount is None or currency!=rule['currency']:return False
++                left,right=decimal_value(amount),decimal_value(rule['amount'])
++                if not ((left>right if rule['exclusive'] else left>=right) if rule['minimum'] else (left<right if rule['exclusive'] else left<=right)):return False
++        return True
++
++    def checklist_reply(self, document, value):
++        """A reply to a code checklist message that only acknowledges it or
++        states no preference adds nothing; any other clause stays pending."""
++        if not any(self.checklist_paid(debt,document) for debt in getattr(self,'checklist',[])):return False
++        clauses=[clause.strip() for clause in re.split(r'[.!?;,]+',value.casefold().replace('\u2019',"'")) if clause.strip()]
++        return bool(clauses) and all(re.fullmatch(r"(?:ok(?:ay)?|alright|understood|noted|got it|fair enough|no problem|sure|fine|(?:thanks|thank you)(?: for (?:letting me know|the update|telling me|explaining|checking|asking))?|any (?:\w+ )?(?:is|will be) fine|any (?:\w+ )?will do|(?:i have )?no (?:particular )?preference|go ahead(?: and (?:search|look|start))?)",clause) for clause in clauses)
++
++    def checklist_gate(self, action, interface):
++        """Evaluate the step's open debts before any effect is dispatched."""
++        effect=interface['effect'];args=action.get('args',{})
++        if any(isinstance(value,str) and re.fullmatch(r'\s*(?:<[^<>]*>|\{\{.*\}\}|\$[A-Za-z_]\w*)\s*',value) for value in args.values()):
++            raise ContractError('template placeholder is not an actual argument')
++        for debt in getattr(self,'checklist',[]):
++            if (effect in {'discover','inspect','offer'} if debt['kind']=='before_read' else effect=='decline') and self.checklist_open(debt):
++                raise ContractError('source procedure message must come first')
++        argument,_=self.continuation(action,interface)
++        if argument and args.get(argument) not in (None,'') and encoded(args[argument]) not in ''.join(encoded(document.get('value')) for document in self.documents.values() if document.get('role')=='store'):
++            raise ContractError('continuation cursor is not an observed token')
++        if effect in {'cart_insert','purchase'} and not self.source_caps(self.action_lines(action,interface),effect=='purchase'):
++            raise ContractError('payable violates the shopper literal money bound')
++
++    def checklist_recovery(self, proposed):
++        """Replace a blocked step by the code action that pays its open debt."""
++        if not isinstance(proposed,dict) or not isinstance(proposed.get('args'),dict) or proposed.get('tool') not in self.tools or self.goals is None:return None
++        try:interface=self.interface(proposed['tool'],proposed['args'])
++        except (ContractError,ValueError,TypeError,KeyError):return None
++        effect=interface['effect'];action=copy.deepcopy(proposed);args=action['args']
++        ask=next((row for row in self.interfaces if row.get('effect')=='ask'),None)
++        placeholder=lambda value:isinstance(value,str) and re.fullmatch(r'\s*(?:<[^<>]*>|\{\{.*\}\}|\$[A-Za-z_]\w*)\s*',value)
++        argument,token=self.continuation(action,interface)
++        for name,value in list(args.items()):
++            if name==argument and value not in (None,'') and token and value!=token:args[name]=token
++            elif placeholder(value) and effect=='decline':args[name]='No listing I checked meets every one of your requirements, so I am stopping without buying anything.'
++            elif placeholder(value) and effect=='discover' and name!=argument:
++                kinds=[str(record.get('kind')) for record in self.goals['items'].values() if re.search(r'(?<!\w)'+re.escape(str(record.get('kind')))+r's?(?!\w)',self.query,re.I)]
++                if kinds:args[name]=kinds[0]
++        def bound(candidate):
++            try:copy.deepcopy(self).safety(copy.deepcopy(candidate));return candidate
++            except (ContractError,ValueError,TypeError,KeyError,IndexError,AttributeError,ArithmeticError):return None
++        for debt in getattr(self,'checklist',[]):
++            if ask is None or not self.checklist_open(debt) or not (effect in {'discover','inspect','offer'} if debt['kind']=='before_read' else effect=='decline'):continue
++            preview=copy.deepcopy(self);preview.checklist=[row for row in preview.checklist if row['id']!=debt['id']]
++            try:preview.safety(copy.deepcopy(action))
++            except (ContractError,ValueError,TypeError,KeyError,IndexError,AttributeError,ArithmeticError):continue
++            subject=' '.join({'i':'you','me':'you','my':'your','am':'are'}.get(word.casefold(),word) for word in debt['object'].split())
++            text=('Before I start looking, please tell me '+subject+'.') if debt['kind']=='before_read' else 'No listing I checked meets every one of your requirements, so I will stop without buying.'
++            message={'tool':ask['tool'],'args':copy.deepcopy(ask.get('when',{})),'question':{'kind':'checklist','debt':debt['id']},'optional':False}
++            try:self.assign(message['args'],ask.get('slots',{}).get('message'),text)
++            except (KeyError,TypeError,ContractError):continue
++            if bound(message):return message
++        if effect=='purchase' and any(row.get('id')=='source_approval' for row in self.goals.get('duties',[])):
++            lines=self.action_lines(action,interface) or self.actual_cart or []
++            inspect=next((row for row in self.interfaces if row.get('effect')=='inspect' and row.get('slots',{}).get('id')),None)
++            if lines and self.approved is not None and self.approved['stamp']==self.basket_stamp(lines) and 'source_approval' not in self.duties_done:
++                # Fresh consent for this exact basket already pays the code duty.
++                self.duties_done['source_approval']=self.revision
++            if lines and ask and (self.approved is None or self.approved['stamp']!=self.basket_stamp(lines)):
++                question={'tool':ask['tool'],'args':copy.deepcopy(ask.get('when',{})),'lines':copy.deepcopy(lines),'question':{'kind':'approval','duty':'source_approval'},'optional':False}
++                if bound(question):return question
++            elif lines and inspect and self.approved is not None:
++                for line in lines:
++                    if self.listings.get((line['id'],line.get('sku','')),{}).get('step',-1)>self.approved['step']:continue
++                    refresh={'tool':inspect['tool'],'args':copy.deepcopy(inspect.get('when',{})),'optional':False}
++                    try:
++                        self.assign(refresh['args'],inspect['slots']['id'],line['id'])
++                        if inspect['slots'].get('sku'):self.assign(refresh['args'],inspect['slots']['sku'],line.get('sku',''))
++                    except (KeyError,TypeError,ContractError):continue
++                    if bound(refresh):return refresh
++        if encoded(action)!=encoded(proposed) and bound(action):return action
++        return None
++
+     def intent(self, quote, source='query'):
+         return self.own(source) and self.quoted(quote,source)
+ 
+@@ -1899,6 +2067,7 @@
+                 raise ContractError('global no-fit is not established')
+             if any(self.feasible(lines) is not False for lines in self.alternatives()):
+                 raise ContractError('unknown or feasible basket cannot be declined')
++        self.checklist_gate(action,interface)
+         return interface
+ 
+     def progress(self, action, interface):
+@@ -2184,7 +2353,7 @@
+             if self.response_unknown.get(source)==value and not local_update:
+                 self.pending[source]={'kind':'semantic_unknown','material':True,'value':value,'reason':'The scoped model retains unresolved meaning.'}
+                 continue
+-            if document.get('confirmation') or sentence_vote(value) is not None or neutral_approval_attempt(value):
++            if document.get('confirmation') or sentence_vote(value) is not None or neutral_approval_attempt(value) or self.checklist_reply(document,value):
+                 self.pending.pop(source,None);continue
+             if source in self.response_commitments or self.response_outline(source,value) is not None or self.optional_property_response(source,value):
+                 self.pending.pop(source,None);continue
+@@ -3490,6 +3659,8 @@
+         return not (stock is False or type(stock) is int and stock<usage or any(self.eligible(str(line['item']),key) is False for line in current))
+ 
+     def response_recovery(self, proposed):
++        debt=self.checklist_recovery(proposed)
++        if debt is not None:return debt
+         refreshed=self.recover_current_offer(proposed)
+         if encoded(refreshed)!=encoded(proposed):return refreshed
+         if isinstance(proposed,dict) and self.churn_removal(proposed):

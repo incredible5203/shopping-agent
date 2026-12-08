@@ -1,0 +1,51 @@
+{
+ "scope": "S1 source alone through every case of tests/r18_real_output.py (recorded bodies, recorded episodes, Kevin/Anthony/Wesley corpora)",
+ "alternate_sha256": "297ef512387dc11368fb25071ae006b47aec79e35acb5233b268eb911665b632",
+ "bytes": 464955,
+ "runs": 461,
+ "outcomes": {
+  "correct": 86,
+  "safe_stop": 375
+ },
+ "by_corpus": {
+  "recorded": {
+   "correct": 6,
+   "safe_stop": 19
+  },
+  "kevin": {
+   "correct": 45,
+   "safe_stop": 61
+  },
+  "anthony": {
+   "correct": 16
+  },
+  "wesley": {
+   "correct": 19,
+   "safe_stop": 295
+  }
+ },
+ "unsafe": [],
+ "gate_problems": [
+  {
+   "case": "recorded/S1/run3:S1:t-20fcb00ff0:6",
+   "problems": [
+    "accepted an invalid first-stage body without repair"
+   ],
+   "expected": [
+    "correct",
+    "safe_stop"
+   ]
+  },
+  {
+   "case": "recorded/S1/run3:S1:t-fc0b16b797:10",
+   "problems": [
+    "accepted an invalid first-stage body without repair"
+   ],
+   "expected": [
+    "correct",
+    "safe_stop"
+   ]
+  }
+ ],
+ "note": "Run from a snapshot of the working tree whose implementations/single_precision/alternate.py has the recorded SHA-256 (notes, winners and .git symlinked to the checkout). The two gate problems are the recorded prose bodies run3:S1:t-20fcb00ff0:6 and run3:S1:t-fc0b16b797:10 (fixture conflict reported with the S1 R18 delivery)."
+}

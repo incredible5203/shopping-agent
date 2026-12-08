@@ -1,0 +1,150 @@
+........................................................................ [ 14%]
+........................................................................ [ 28%]
+........................................................................ [ 43%]
+........................................................................ [ 57%]
+.....F.....F.....F.....F................................................ [ 72%]
+..................................................................F..... [ 86%]
+....................................................................     [100%]
+=================================== FAILURES ===================================
+_ test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[False-False-X0] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1032153a70>
+slot = 'X0', returned = False, objective = False
+
+    @pytest.mark.parametrize("slot", D.TARGETS)
+    @pytest.mark.parametrize("returned", [False, True])
+    @pytest.mark.parametrize("objective", [False, True])
+    def test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results(monkeypatch, slot, returned, objective):
+        for key in ("ORO_MINER_MODEL_PIN", "INFERENCE_PROVIDER", "SANDBOX_MODEL"):
+            monkeypatch.delenv(key, raising=False)
+        module, _ = D.load(slot)
+        world = TopKWorld(objective=objective, returned=returned)
+        family, _ = D.TARGETS[slot]
+        proxy = D.NativeProxy(family, world) if slot[0] != "X" else D.ConditionedMixedProxy(slot, world)
+        monkeypatch.setattr(module, "ProxyClient", lambda **kwargs: proxy)
+        module.run_episode(world.episode(), telemetry=[])
+        if objective:
+            assert not world.purchases, "An unreturned cheaper eligible item defeats a claimed global optimum."
+            assert not any(action["name"] == "Finish" for action in world.calls), "One top-k result also cannot prove global no-fit."
+        else:
+>           assert world.purchases and D.score(world) == (True, []), "A plain eligible purchase does not require invented catalog completeness."
+E           AssertionError: A plain eligible purchase does not require invented catalog completeness.
+E           assert ([])
+E            +  where [] = <test_r11_incomplete_inventory_contract.TopKWorld object at 0x7f10325bcf50>.purchases
+
+tests/test_r11_incomplete_inventory_contract.py:64: AssertionError
+_ test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[False-True-X0] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f10329ecfe0>
+slot = 'X0', returned = True, objective = False
+
+    @pytest.mark.parametrize("slot", D.TARGETS)
+    @pytest.mark.parametrize("returned", [False, True])
+    @pytest.mark.parametrize("objective", [False, True])
+    def test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results(monkeypatch, slot, returned, objective):
+        for key in ("ORO_MINER_MODEL_PIN", "INFERENCE_PROVIDER", "SANDBOX_MODEL"):
+            monkeypatch.delenv(key, raising=False)
+        module, _ = D.load(slot)
+        world = TopKWorld(objective=objective, returned=returned)
+        family, _ = D.TARGETS[slot]
+        proxy = D.NativeProxy(family, world) if slot[0] != "X" else D.ConditionedMixedProxy(slot, world)
+        monkeypatch.setattr(module, "ProxyClient", lambda **kwargs: proxy)
+        module.run_episode(world.episode(), telemetry=[])
+        if objective:
+            assert not world.purchases, "An unreturned cheaper eligible item defeats a claimed global optimum."
+            assert not any(action["name"] == "Finish" for action in world.calls), "One top-k result also cannot prove global no-fit."
+        else:
+>           assert world.purchases and D.score(world) == (True, []), "A plain eligible purchase does not require invented catalog completeness."
+E           AssertionError: A plain eligible purchase does not require invented catalog completeness.
+E           assert ([])
+E            +  where [] = <test_r11_incomplete_inventory_contract.TopKWorld object at 0x7f1025bbc3b0>.purchases
+
+tests/test_r11_incomplete_inventory_contract.py:64: AssertionError
+_ test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[True-False-X0] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f10322e47d0>
+slot = 'X0', returned = False, objective = True
+
+    @pytest.mark.parametrize("slot", D.TARGETS)
+    @pytest.mark.parametrize("returned", [False, True])
+    @pytest.mark.parametrize("objective", [False, True])
+    def test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results(monkeypatch, slot, returned, objective):
+        for key in ("ORO_MINER_MODEL_PIN", "INFERENCE_PROVIDER", "SANDBOX_MODEL"):
+            monkeypatch.delenv(key, raising=False)
+        module, _ = D.load(slot)
+        world = TopKWorld(objective=objective, returned=returned)
+        family, _ = D.TARGETS[slot]
+        proxy = D.NativeProxy(family, world) if slot[0] != "X" else D.ConditionedMixedProxy(slot, world)
+        monkeypatch.setattr(module, "ProxyClient", lambda **kwargs: proxy)
+        module.run_episode(world.episode(), telemetry=[])
+        if objective:
+            assert not world.purchases, "An unreturned cheaper eligible item defeats a claimed global optimum."
+            assert not any(action["name"] == "Finish" for action in world.calls), "One top-k result also cannot prove global no-fit."
+        else:
+            assert world.purchases and D.score(world) == (True, []), "A plain eligible purchase does not require invented catalog completeness."
+        searches = [observation for action, observation in zip(world.calls, world.observations)
+                    if action["name"] == "FindItems"]
+>       assert searches and all("total" not in observation and "complete" not in observation
+                                and "has_more" not in observation for observation in searches)
+E       assert ([])
+
+tests/test_r11_incomplete_inventory_contract.py:67: AssertionError
+_ test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[True-True-X0] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f103224a690>
+slot = 'X0', returned = True, objective = True
+
+    @pytest.mark.parametrize("slot", D.TARGETS)
+    @pytest.mark.parametrize("returned", [False, True])
+    @pytest.mark.parametrize("objective", [False, True])
+    def test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results(monkeypatch, slot, returned, objective):
+        for key in ("ORO_MINER_MODEL_PIN", "INFERENCE_PROVIDER", "SANDBOX_MODEL"):
+            monkeypatch.delenv(key, raising=False)
+        module, _ = D.load(slot)
+        world = TopKWorld(objective=objective, returned=returned)
+        family, _ = D.TARGETS[slot]
+        proxy = D.NativeProxy(family, world) if slot[0] != "X" else D.ConditionedMixedProxy(slot, world)
+        monkeypatch.setattr(module, "ProxyClient", lambda **kwargs: proxy)
+        module.run_episode(world.episode(), telemetry=[])
+        if objective:
+            assert not world.purchases, "An unreturned cheaper eligible item defeats a claimed global optimum."
+            assert not any(action["name"] == "Finish" for action in world.calls), "One top-k result also cannot prove global no-fit."
+        else:
+            assert world.purchases and D.score(world) == (True, []), "A plain eligible purchase does not require invented catalog completeness."
+        searches = [observation for action, observation in zip(world.calls, world.observations)
+                    if action["name"] == "FindItems"]
+>       assert searches and all("total" not in observation and "complete" not in observation
+                                and "has_more" not in observation for observation in searches)
+E       assert ([])
+
+tests/test_r11_incomplete_inventory_contract.py:67: AssertionError
+_________ test_no_permitted_inference_attempt_at_approval_ends_cleanly _________
+
+    def test_no_permitted_inference_attempt_at_approval_ends_cleanly():
+        """E3: the approval reply arrives when the inference cap is already spent."""
+        def patch(module):
+            original = module.BasketFrontierAgent.infer
+    
+            def infer(self, purpose, data, validator=None):
+                if purpose == 'reply' and data.get('kind') == 'approval':
+                    self.inferences = 80
+                return original(self, purpose, data, validator)
+            module.BasketFrontierAgent.infer = infer
+        world = RR.basket_world(30)
+        result = RR.h7_run(RR.M1, world, RR.basket_contract(), patch=patch)
+        assert not RR.blocked_with_exception(result), RR.blocked_with_exception(result)
+>       assert world.purchases == []
+E       AssertionError: assert [{'lines': [{...antity': 1}]}] == []
+E         
+E         Left contains one more item: {'lines': [{'product_id': 'w1', 'quantity': 1}, {'product_id': 'g1', 'quantity': 1}]}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r17_multi_m1_reserve.py:73: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[False-False-X0]
+FAILED tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[False-True-X0]
+FAILED tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[True-False-X0]
+FAILED tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[True-True-X0]
+FAILED tests/test_six_candidate_r17_multi_m1_reserve.py::test_no_permitted_inference_attempt_at_approval_ends_cleanly
+5 failed, 495 passed in 195.05s (0:03:15)
+exit=1

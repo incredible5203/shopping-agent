@@ -1,0 +1,101 @@
+........................................................................ [  9%]
+........................................................................ [ 18%]
+........................................................................ [ 27%]
+........................................................................ [ 36%]
+........................................................................ [ 46%]
+........................................................................ [ 55%]
+..........................FF............................................ [ 64%]
+..............F......................................................... [ 73%]
+........................................................................ [ 82%]
+........................................................................ [ 92%]
+.............................................................            [100%]
+=================================== FAILURES ===================================
+_ test_negated_natural_atom_needs_meaning_and_records_both_answer_polarities[primary-crimson-Yes, that is red.-False] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b1a52dc6db0>
+actual = 'crimson', answer = 'Yes, that is red.', expect_buy = False
+
+    @pytest.mark.parametrize("actual,answer,expect_buy", [("crimson", "Yes, that is red.", False), ("mauve", "No, that is not red.", True)])
+    def test_negated_natural_atom_needs_meaning_and_records_both_answer_polarities(candidate, monkeypatch, actual, answer, expect_buy):
+        predicate = {"id": "red_atom", "field": "color", "op": "eq", "value": "red", "unit": "", "hard": True, "quote": "red"}
+        world = World(products=[product(color=actual)], constraints=[predicate], replies=[answer])
+        world.query = "Buy one widget within 100 credits, anything but red. Use at most four questions."
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload["messages"][-1]["content"])
+                if "listing" in context:
+                    for relation in value["relations"]:
+                        relation["values"] = []
+                return value
+        run(candidate, monkeypatch, world, lambda c: c["items"][0].update(requirement={"not": {"atom": "red_atom"}}), Proxy)
+>       assert bool(world.purchases) is expect_buy and world.finished
+E       assert (False is False and False)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7b1a52dc5eb0>.purchases
+E        +  and   False = <test_independent_family_contracts.World object at 0x7b1a52dc5eb0>.finished
+
+tests/test_single_six_remediation.py:158: AssertionError
+_ test_negated_natural_atom_needs_meaning_and_records_both_answer_polarities[primary-mauve-No, that is not red.-True] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b1a52dc61e0>
+actual = 'mauve', answer = 'No, that is not red.', expect_buy = True
+
+    @pytest.mark.parametrize("actual,answer,expect_buy", [("crimson", "Yes, that is red.", False), ("mauve", "No, that is not red.", True)])
+    def test_negated_natural_atom_needs_meaning_and_records_both_answer_polarities(candidate, monkeypatch, actual, answer, expect_buy):
+        predicate = {"id": "red_atom", "field": "color", "op": "eq", "value": "red", "unit": "", "hard": True, "quote": "red"}
+        world = World(products=[product(color=actual)], constraints=[predicate], replies=[answer])
+        world.query = "Buy one widget within 100 credits, anything but red. Use at most four questions."
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload["messages"][-1]["content"])
+                if "listing" in context:
+                    for relation in value["relations"]:
+                        relation["values"] = []
+                return value
+        run(candidate, monkeypatch, world, lambda c: c["items"][0].update(requirement={"not": {"atom": "red_atom"}}), Proxy)
+>       assert bool(world.purchases) is expect_buy and world.finished
+E       assert (False is True)
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7b1a52a7a180>.purchases
+
+tests/test_single_six_remediation.py:158: AssertionError
+_ test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch[primary-fenced] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b1a52db88f0>
+failure = 'fenced'
+
+    @pytest.mark.parametrize("failure", [400, 429, "fenced"])
+    def test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch(candidate, monkeypatch, failure):
+        world = World(approval=True, replies=["Certainly, please proceed."])
+        class Proxy(TraceProxy):
+            def post_verbose(self, path, *, json_data):
+                if path == "/inference/chat/completions" and not getattr(self, "injected", False):
+                    self.injected = True
+                    self.requests.append(copy.deepcopy(json_data))
+                    if failure == "fenced":
+                        return SimpleNamespace(data={"model": json_data["model"], "usage": {"cost": 0}, "choices": [{"finish_reason": "stop", "message": {"content": "```json\n{}\n```"}}]}, error=None)
+                    return SimpleNamespace(data=None, error={"status": failure, "message": "Definite request rejection."})
+                return super().post_verbose(path, json_data=json_data)
+        client, events = run(candidate, monkeypatch, world, proxy=Proxy)
+        assert world.purchases
+        inference = [e for e in events if e.get("event") == "inference"]
+        assert inference[0]["outcome"] in {"explicit_rejection", "rejected", "invalid_json"}
+        assert not inference[0].get("transport_cost_unknown") and not inference[0].get("indeterminate_dispatches")
+        specialists = sum(p["model"] == candidate.InferenceModelPolicy.SPECIALIST for p in client.requests)
+>       assert bool(specialists) is (failure == "fenced")
+E       AssertionError: assert False is ('fenced' == 'fenced'
+E        +  where False = bool(0)
+E         
+E           fenced)
+
+tests/test_single_six_remediation.py:332: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_single_six_remediation.py::test_negated_natural_atom_needs_meaning_and_records_both_answer_polarities[primary-crimson-Yes, that is red.-False]
+FAILED tests/test_single_six_remediation.py::test_negated_natural_atom_needs_meaning_and_records_both_answer_polarities[primary-mauve-No, that is not red.-True]
+FAILED tests/test_single_six_remediation.py::test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch[primary-fenced]
+3 failed, 778 passed in 252.89s (0:04:12)

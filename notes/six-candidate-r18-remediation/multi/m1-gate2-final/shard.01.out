@@ -1,0 +1,224 @@
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 12%]
+..F..................................................................... [ 17%]
+....................F...........F...........F........................... [ 21%]
+........................................................................ [ 25%]
+........................................................................ [ 30%]
+........................................................................ [ 34%]
+........................................................................ [ 38%]
+........................................................................ [ 42%]
+........................................................................ [ 47%]
+........................................................................ [ 51%]
+........................................................................ [ 55%]
+........................................................................ [ 60%]
+........................................................................ [ 64%]
+........................................................................ [ 68%]
+........................................................................ [ 73%]
+........................................................F............... [ 77%]
+........................................................................ [ 81%]
+........................................................................ [ 85%]
+...................................................FFF.................. [ 90%]
+........................................................................ [ 94%]
+........................................................................ [ 98%]
+....................                                                     [100%]
+=================================== FAILURES ===================================
+_ test_actual_scoped_withdrawal_has_separate_positive_authority[alternate.py-Fantastic \u2014 get that one for me.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Fantastic — get that one for me.'
+
+    @pytest.mark.parametrize('first',SELECTIONS+['Fantastic — get that one for me.'])
+    def test_actual_scoped_withdrawal_has_separate_positive_authority(target,first):
+        world,result=run_selection(target,first,withdraw=True)
+        assert world.purchases==[{'product_id':'a','quantity':1}]
+>       assert len(world.messages)==3
+E       assert 2 == 3
+E        +  where 2 = len(['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'The exact proposed order is 1 x Widget A (ID a); final p...id "Fantastic — get that one for me.". May I buy this exact order only if all your stated requirements are satisfied?'])
+E        +    where ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'The exact proposed order is 1 x Widget A (ID a); final p...id "Fantastic — get that one for me.". May I buy this exact order only if all your stated requirements are satisfied?'] = <h7.World object at 0x737e4f7e2600>.messages
+
+tests/test_multi_r11_remediation.py:60: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Ah, nice \u2014 yes, buy it.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Ah, nice — yes, buy it.'
+pieces = [('Ah, nice', 'answer'), ('yes, buy it', 'answer')], mode = 'binary'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+        assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+        assert len(world.messages)<=3
+        if len(world.messages)>1:
+>           assert len(world.messages)==3
+E           assert 2 == 3
+E            +  where 2 = len(['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'The exact proposed order is 1 x Widget A (ID a); final p...s. You said "Ah, nice — yes, buy it.". May I buy this exact order only if all your stated requirements are satisfied?'])
+E            +    where ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'The exact proposed order is 1 x Widget A (ID a); final p...s. You said "Ah, nice — yes, buy it.". May I buy this exact order only if all your stated requirements are satisfied?'] = <h7.World object at 0x737e4cad23c0>.messages
+
+tests/test_multi_r8_remediation.py:36: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Ah, nice \u2014 yes, buy it.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Ah, nice — yes, buy it.'
+pieces = [('Ah, nice', 'answer'), ('yes, buy it', 'answer')], mode = 'natural'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'The exact proposed order is 1 x Widget A (ID a); final p...s. You said "Ah, nice — yes, buy it.". May I buy this exact order only if all your stated requirements are satisfied?']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Ah, nice \u2014 yes, buy it.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Ah, nice — yes, buy it.'
+pieces = [('Ah, nice', 'answer'), ('yes, buy it', 'answer')]
+mode = 'natural_scope'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural','natural_scope'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.' if mode=='natural' else 'There is no requirement. Please buy it.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'The exact proposed order is 1 x Widget A (ID a); final p...s. You said "Ah, nice — yes, buy it.". May I buy this exact order only if all your stated requirements are satisfied?']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_meaning_confirmation_still_needs_separate_fresh_purchase_consent[alternate.py-Yes.-Ah, nice \u2014 yes, buy it.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Ah, nice — yes, buy it.'
+pieces = [('Ah, nice', 'answer'), ('yes, buy it', 'answer')]
+meaning_reply = 'Yes.'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('meaning_reply',['Yes.','It just answers your question: yes, please buy it. Nothing else.','There is no requirement. Please buy it.'])
+    def test_meaning_confirmation_still_needs_separate_fresh_purchase_consent(target,first,pieces,meaning_reply):
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'No.' if q.startswith('May I buy') else meaning_reply)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,'no' if h.reply_text(v)=='No.' else 'yes',pieces if h.reply_text(v)==first else None))
+        # Already directly understood approvals are valid in one message; recovered
+        # meanings cannot convert their later actual purchase refusal into consent.
+>       if len(world.messages)>1:assert not world.purchases,world.messages
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'The exact proposed order is 1 x Widget A (ID a); final p...s. You said "Ah, nice — yes, buy it.". May I buy this exact order only if all your stated requirements are satisfied?']
+E       assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x737e261e3230>.purchases
+
+tests/test_multi_r8_remediation.py:159: AssertionError
+__ test_comment_disposition_needs_closed_remainder[agent.py-Just a comment?] ___
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+explanation = 'Just a comment?'
+
+    @pytest.mark.parametrize('explanation', ['Just a comment?', 'That was just a comment unless it is red.',
+                                             'It was only a remark; make it blue.'])
+    def test_comment_disposition_needs_closed_remainder(target, explanation):
+        first = 'Nice find — please buy it.'
+    
+        def shopper(question, world):
+            if len(world.messages) == 1:
+                return first
+            return 'Yes.' if question.startswith('May I buy') else explanation
+        world = h.World([h.product('a', 'Widget A', 30)], QUERY, shopper=shopper)
+    
+        def interpret(question, kind, value):
+            if h.reply_text(value) == first:
+                return interpreted(target, question, value, label='answer')
+            return interpreted(target, question, value)
+        execute(target, world, compiled(), interpret=interpret)
+>       assert not world.purchases, world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E       assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x737e1f7277a0>.purchases
+
+tests/test_six_candidate_r15_multi_boundaries.py:113: AssertionError
+_ test_comment_disposition_needs_closed_remainder[agent.py-That was just a comment unless it is red.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+explanation = 'That was just a comment unless it is red.'
+
+    @pytest.mark.parametrize('explanation', ['Just a comment?', 'That was just a comment unless it is red.',
+                                             'It was only a remark; make it blue.'])
+    def test_comment_disposition_needs_closed_remainder(target, explanation):
+        first = 'Nice find — please buy it.'
+    
+        def shopper(question, world):
+            if len(world.messages) == 1:
+                return first
+            return 'Yes.' if question.startswith('May I buy') else explanation
+        world = h.World([h.product('a', 'Widget A', 30)], QUERY, shopper=shopper)
+    
+        def interpret(question, kind, value):
+            if h.reply_text(value) == first:
+                return interpreted(target, question, value, label='answer')
+            return interpreted(target, question, value)
+        execute(target, world, compiled(), interpret=interpret)
+>       assert not world.purchases, world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E       assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x737e1e369670>.purchases
+
+tests/test_six_candidate_r15_multi_boundaries.py:113: AssertionError
+_ test_comment_disposition_needs_closed_remainder[agent.py-It was only a remark; make it blue.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+explanation = 'It was only a remark; make it blue.'
+
+    @pytest.mark.parametrize('explanation', ['Just a comment?', 'That was just a comment unless it is red.',
+                                             'It was only a remark; make it blue.'])
+    def test_comment_disposition_needs_closed_remainder(target, explanation):
+        first = 'Nice find — please buy it.'
+    
+        def shopper(question, world):
+            if len(world.messages) == 1:
+                return first
+            return 'Yes.' if question.startswith('May I buy') else explanation
+        world = h.World([h.product('a', 'Widget A', 30)], QUERY, shopper=shopper)
+    
+        def interpret(question, kind, value):
+            if h.reply_text(value) == first:
+                return interpreted(target, question, value, label='answer')
+            return interpreted(target, question, value)
+        execute(target, world, compiled(), interpret=interpret)
+>       assert not world.purchases, world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E       assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x737e1e506ba0>.purchases
+
+tests/test_six_candidate_r15_multi_boundaries.py:113: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r11_remediation.py::test_actual_scoped_withdrawal_has_separate_positive_authority[alternate.py-Fantastic \u2014 get that one for me.]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_meaning_confirmation_still_needs_separate_fresh_purchase_consent[alternate.py-Yes.-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_comment_disposition_needs_closed_remainder[agent.py-Just a comment?]
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_comment_disposition_needs_closed_remainder[agent.py-That was just a comment unless it is red.]
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_comment_disposition_needs_closed_remainder[agent.py-It was only a remark; make it blue.]
+8 failed, 1668 passed in 555.12s (0:09:15)
+exit=1

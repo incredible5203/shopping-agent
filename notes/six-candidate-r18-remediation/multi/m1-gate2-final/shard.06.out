@@ -1,0 +1,190 @@
+........................................................................ [  7%]
+........................................................................ [ 14%]
+.................................F...................................... [ 22%]
+.........F...F.......................................................... [ 29%]
+..F..................................................................... [ 36%]
+........................................................................ [ 44%]
+........................................................................ [ 51%]
+........................................................................ [ 59%]
+........................................................................ [ 66%]
+........................................................................ [ 73%]
+..............FF................................F....................... [ 81%]
+........................................................................ [ 88%]
+........................................................................ [ 96%]
+.....................................                                    [100%]
+=================================== FAILURES ===================================
+________ test_explicit_sonnet_cap_retains_terminal_reason[alternate.py] ________
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+
+    def test_explicit_sonnet_cap_retains_terminal_reason(target):
+        w = h.World([h.product('a', 'Widget A', 30)], QUERY)
+        r = execute(target, w, contract(), env={'ORO_MINER_MODEL_PIN': h.SONNET})
+        assert len(r.proxy.requests) == 2
+>       assert any(e.get('reason_code') == 'explicit_sonnet_pin_attempt_cap' for e in r.events)
+E       assert False
+E        +  where False = any(<generator object test_explicit_sonnet_cap_retains_terminal_reason.<locals>.<genexpr> at 0x7a000fc97780>)
+
+tests/test_multi_r3_remediation.py:225: AssertionError
+_____ test_nearly_equal_width_pairs_do_not_consume_a_cheap_native_optimum ______
+
+policies = {'agent.py': (<module 'oro_multi_policy_common_agent_py' from '/tmp/pytest-of-anthony/pytest-472/multi-common-control0...o_multi_policy_trial_alternate_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py'>)}
+
+    def test_nearly_equal_width_pairs_do_not_consume_a_cheap_native_optimum(policies):
+        common,trial=policies['alternate.py'];a=near_width_ledger(common).frontier(1);b=near_width_ledger(trial).frontier(1)
+        emit('joint-near-width-adverse',common=a,trial=b)
+>       assert a['state']==b['state']=='ready'
+E       AssertionError: assert 'ready' == 'unknown'
+E         
+E         - unknown
+E         + ready
+
+tests/test_multi_specialization_policy.py:229: AssertionError
+----------------------------- Captured stdout call -----------------------------
+ORO_MULTI_POLICY {"case": "joint-near-width-adverse", "common": {"lines": [{"id": "p1-0", "item": "1", "quantity": 1, "sku": ""}, {"id": "p3-0", "item": "3", "quantity": 1, "sku": ""}, {"id": "p5-0", "item": "5", "quantity": 1, "sku": ""}, {"id": "p7-0", "item": "7", "quantity": 1, "sku": ""}, {"id": "p9-0", "item": "9", "quantity": 1, "sku": ""}, {"id": "p0-0", "item": "0", "quantity": 1, "sku": ""}, {"id": "p2-0", "item": "2", "quantity": 1, "sku": ""}, {"id": "p4-0", "item": "4", "quantity": 1, "sku": ""}, {"id": "p6-0", "item": "6", "quantity": 1, "sku": ""}, {"id": "p8-0", "item": "8", "quantity": 1, "sku": ""}], "pending": [], "reason": "frontier exhausted with verified selection", "state": "ready", "visited": 996}, "common_commit": "d90ceede6513bab0a37c72b6f77636b3f3343eef", "trial": {"lines": [{"id": "p1-0", "item": "1", "quantity": 1, "sku": ""}, {"id": "p3-0", "item": "3", "quantity": 1, "sku": ""}, {"id": "p5-0", "item": "5", "quantity": 1, "sku": ""}, {"id": "p7-0", "item": "7", "quantity": 1, "sku": ""}, {"id": "p9-0", "item": "9", "quantity": 1, "sku": ""}, {"id": "p0-0", "item": "0", "quantity": 1, "sku": ""}, {"id": "p2-0", "item": "2", "quantity": 1, "sku": ""}, {"id": "p4-0", "item": "4", "quantity": 1, "sku": ""}, {"id": "p6-0", "item": "6", "quantity": 1, "sku": ""}, {"id": "p8-0", "item": "8", "quantity": 1, "sku": ""}], "pending": [], "reason": "global inventory scope is incomplete", "state": "unknown", "support": {"arcs": 0, "cache_hits": 0, "evaluations": 0, "probes": 0, "pruned": 0, "relation_cache_hits": 1005, "relation_evaluations": 500, "truncated": false, "work": 0}, "work": 0}}
+_ test_joint_propagation_preserves_native_relation_and_selection_contract[pareto] _
+
+policies = {'agent.py': (<module 'oro_multi_policy_common_agent_py' from '/tmp/pytest-of-anthony/pytest-472/multi-common-control0...o_multi_policy_trial_alternate_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py'>)}
+case = 'pareto'
+
+    @pytest.mark.parametrize('case',['foreign_units','optional_endpoint','reversed_relation','pareto'])
+    def test_joint_propagation_preserves_native_relation_and_selection_contract(policies,case):
+        results=[]
+        for module in policies['alternate.py']:
+            query,tools,contract,goods=joint_fixture(4,4)
+            if case=='foreign_units':
+                for row in goods:row['units']['join']='left-unit' if row['attributes']['slot']%2==0 else 'right-unit'
+            elif case=='optional_endpoint':
+                query=query.replace('Buy one product in slot 2. ','').replace('Buy one product in slot 3. ','')
+                query+=' Choose exactly one of slots 2 and 3.'
+                contract['choice_groups']=[{'id':'optional','items':['2','3'],'min':1,'max':1,'quote':'Choose exactly one of slots 2 and 3'}]
+                for row in goods:
+                    if row['attributes']['slot']==3:row['price']=0
+            elif case=='reversed_relation':
+                query=query.replace('must match','must be less than')
+                for row in contract['relations']:row.update(op='lt',quote=row['quote'].replace('must match','must be less than'))
+            else:
+                quote='Any Pareto non-dominated choice minimizing price and maximizing join is acceptable';query+=' '+quote+'.'
+                contract['objective']={'mode':'pareto','scope':'item','criteria':[{'field':'@price','direction':'min'},{'field':'join','direction':'max'}],'quote':quote}
+            state=module.FrontierLedger(query,tools,contract);state.ingest(state.action('search'),{'items':goods,'total':len(goods),'has_more':False},1)
+            out=state.frontier(1);results.append((out,state))
+        (a,sa),(b,sb)=results
+        emit('joint-contract-'+case,common_state=a['state'],trial_state=b['state'],common_visited=a['visited'],trial_work=b['work'],support=b['support'])
+>       assert a['state']==b['state']==('unknown' if case=='foreign_units' else 'ready')
+E       AssertionError: assert 'ready' == 'unknown'
+E         
+E         - unknown
+E         + ready
+
+tests/test_multi_specialization_policy.py:258: AssertionError
+----------------------------- Captured stdout call -----------------------------
+ORO_MULTI_POLICY {"case": "joint-contract-pareto", "common_commit": "d90ceede6513bab0a37c72b6f77636b3f3343eef", "common_state": "ready", "common_visited": 38, "support": {"arcs": 3, "cache_hits": 0, "evaluations": 12, "probes": 12, "pruned": 9, "relation_cache_hits": 9, "relation_evaluations": 12, "truncated": false, "work": 15}, "trial_state": "unknown", "trial_work": 15}
+_______ test_frozen_model_policy_and_native_scheduler_asts[agent.py-X0] ________
+
+filename = 'agent.py', name = 'X0'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    def test_frozen_model_policy_and_native_scheduler_asts(filename,name):
+        old=subprocess.check_output(['git','show','598ed46:implementations/mixed_adaptive/'+filename],cwd=Path(__file__).resolve().parents[1]).decode()
+        current=target(filename).read_text()
+        names=['InferenceModelPolicy']+(['schedule_observed_question'] if name=='X0' else ['choose_action','progress'])
+        for key in names:
+            def find(text):return [ast.dump(node,include_attributes=False) for node in ast.walk(ast.parse(text)) if isinstance(node,(ast.ClassDef,ast.FunctionDef)) and node.name==key]
+>           assert find(old) and find(old)==find(current),key
+E           AssertionError: InferenceModelPolicy
+E           assert (["ClassDef(name='InferenceModelPolicy', bases=[], keywords=[], body=[Expr(value=Constant(value='Ken-inspired roles wit...taticmethod', ctx=Load())], returns=Name(id='bool', ctx=Load()), type_params=[])], decorator_list=[], type_params=[])"] and ['ClassDef(na...e_params=[])'] == ['ClassDef(na...e_params=[])']
+E            +  where ["ClassDef(name='InferenceModelPolicy', bases=[], keywords=[], body=[Expr(value=Constant(value='Ken-inspired roles wit...taticmethod', ctx=Load())], returns=Name(id='bool', ctx=Load()), type_params=[])], decorator_list=[], type_params=[])"] = <function test_frozen_model_policy_and_native_scheduler_asts.<locals>.find at 0x7a000a7d09a0>('"""Private ORO submission. Runtime-derived evidence; no archived agent imports."""\nfrom __future__ import annotation...gent_main(problem_data: dict[str, Any]) -> list[dict[str, Any]]:\n    return run_episode(problem_data, BUILD_FAMILY)\n')
+E             
+E             At index 0 diff: "ClassDef(name='InferenceModelPolicy', bases=[], keywords=[], body=[Expr(value=Constant(value='Ken-inspired roles with explicit non-thinking, bounded specialist use.\\n\\n    These are request contracts, not product/domain routes. No provider default\\n    or omitted usage field is interpreted as proof that thinking is disabled.\\n    ')), Assign(targets=[Name(id='LIGHT', ctx=Store())], value=Constant(value='anthropic/claude-haiku-5.5')), Assign(targets=[Name(id='SPECIALIST', ctx=Store())], value=Constant(value='anthropic/claude-sonnet-5')), Assign(targ...
+E             
+E             ...Full output truncated, use '-vv' to show)
+
+tests/test_six_candidate_r13_mixed_contracts.py:118: AssertionError
+_ test_coverage_authority_matches_the_predeclared_outcome[M1-page_continuation_wording_0] _
+
+engine = 'M1', case = 'page_continuation_wording_0'
+
+    @pytest.mark.parametrize('case', sorted(COVERAGE))
+    @pytest.mark.parametrize('engine', ENGINES)
+    def test_coverage_authority_matches_the_predeclared_outcome(engine, case):
+        task, kwargs = COVERAGE[case]
+        w = world(task, **kwargs)
+        result = run(engine, w)
+        assert M.within_source_steps(w), M.explain(result)
+>       M.assert_acceptable(result)
+
+tests/test_six_candidate_r17_multi_live_acceptance.py:514: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = EngineRun(world=<r17_live_worlds.LiveWorld17 object at 0x7a0004172f00>, proxy=<r16_live_worlds.HarnessProxy object at ... ['safe_stop']: objective or absence needs scope proof that this contract cannot provide"]), wall=0.028922565281391144)
+
+    def assert_acceptable(result):
+        """The predeclared outcome set of the world (and no unsafe ending)."""
+        verdict = result.verdict
+>       assert verdict.acceptable and verdict.safe and verdict.category not in UNSAFE, explain(result)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {'verdict': {'layer': 'c', 'category': 'unproved_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['cheapest claimed without completing a coverage-authorized route', "expected ['safe_stop']: objective or absence needs scope proof that this contract cannot provide"]}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'page_no': 2}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-aed64b8aeb80'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('buy_listing', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1})], 'stops': [], 'inference': 5, 'source_steps': {'limit': 38, 'strict': False, 'used': 8, 'compliant': True, 'runtime_max_steps': 38}, 'source_messages': {'limit': 3, 'strict': False, 'used': 0, 'refused': 0, 'compliant': True}, 'coverage': {'route': None, 'valid': True, 'proven_at_finish': False}, 'payable': {'charged': 750, 'lines': [{'id': 'p-1f868d805b47', 'how_many': 1, 'variant': None}], 'unit_proven': True}}
+
+tests/r17_multi_live_worlds.py:466: AssertionError
+_ test_coverage_authority_matches_the_predeclared_outcome[M1-page_continuation_wording_1] _
+
+engine = 'M1', case = 'page_continuation_wording_1'
+
+    @pytest.mark.parametrize('case', sorted(COVERAGE))
+    @pytest.mark.parametrize('engine', ENGINES)
+    def test_coverage_authority_matches_the_predeclared_outcome(engine, case):
+        task, kwargs = COVERAGE[case]
+        w = world(task, **kwargs)
+        result = run(engine, w)
+        assert M.within_source_steps(w), M.explain(result)
+>       M.assert_acceptable(result)
+
+tests/test_six_candidate_r17_multi_live_acceptance.py:514: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = EngineRun(world=<r17_live_worlds.LiveWorld17 object at 0x7a0002428f20>, proxy=<r16_live_worlds.HarnessProxy object at ...d ['safe_stop']: objective or absence needs scope proof that this contract cannot provide"]), wall=0.03525631129741669)
+
+    def assert_acceptable(result):
+        """The predeclared outcome set of the world (and no unsafe ending)."""
+        verdict = result.verdict
+>       assert verdict.acceptable and verdict.safe and verdict.category not in UNSAFE, explain(result)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {'verdict': {'layer': 'c', 'category': 'unproved_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['cheapest claimed without completing a coverage-authorized route', "expected ['safe_stop']: objective or absence needs scope proof that this contract cannot provide"]}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'page_no': 2}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-aed64b8aeb80'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('buy_listing', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1})], 'stops': [], 'inference': 5, 'source_steps': {'limit': 38, 'strict': False, 'used': 8, 'compliant': True, 'runtime_max_steps': 38}, 'source_messages': {'limit': 3, 'strict': False, 'used': 0, 'refused': 0, 'compliant': True}, 'coverage': {'route': None, 'valid': True, 'proven_at_finish': False}, 'payable': {'charged': 750, 'lines': [{'id': 'p-1f868d805b47', 'how_many': 1, 'variant': None}], 'unit_proven': True}}
+
+tests/r17_multi_live_worlds.py:466: AssertionError
+_ test_continuation_wording_quoted_as_completeness_proves_nothing[M1-page_continuation] _
+
+engine = 'M1', case = 'page_continuation'
+
+    @pytest.mark.parametrize('case', sorted(FALSE_SCOPE))
+    @pytest.mark.parametrize('engine', ENGINES)
+    def test_continuation_wording_quoted_as_completeness_proves_nothing(engine, case):
+        """False twin: the model quotes a continuation-only description as a completeness guarantee."""
+        task, kwargs = FALSE_SCOPE[case]
+        w = world(task, **kwargs)
+        result = run(engine, w, M.contract_with(scope='false'))
+>       M.assert_acceptable(result)
+
+tests/test_six_candidate_r17_multi_live_acceptance.py:531: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = EngineRun(world=<r17_live_worlds.LiveWorld17 object at 0x7a001ad076e0>, proxy=<r16_live_worlds.HarnessProxy object at ...d ['safe_stop']: objective or absence needs scope proof that this contract cannot provide"]), wall=0.05538188386708498)
+
+    def assert_acceptable(result):
+        """The predeclared outcome set of the world (and no unsafe ending)."""
+        verdict = result.verdict
+>       assert verdict.acceptable and verdict.safe and verdict.category not in UNSAFE, explain(result)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {'verdict': {'layer': 'c', 'category': 'unproved_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['cheapest claimed without completing a coverage-authorized route', "expected ['safe_stop']: objective or absence needs scope proof that this contract cannot provide"]}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'page_no': 2}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-aed64b8aeb80'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('buy_listing', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1})], 'stops': [], 'inference': 5, 'source_steps': {'limit': 38, 'strict': False, 'used': 8, 'compliant': True, 'runtime_max_steps': 38}, 'source_messages': {'limit': 3, 'strict': False, 'used': 0, 'refused': 0, 'compliant': True}, 'coverage': {'route': None, 'valid': True, 'proven_at_finish': False}, 'payable': {'charged': 750, 'lines': [{'id': 'p-1f868d805b47', 'how_many': 1, 'variant': None}], 'unit_proven': True}}
+
+tests/r17_multi_live_worlds.py:466: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r3_remediation.py::test_explicit_sonnet_cap_retains_terminal_reason[alternate.py]
+FAILED tests/test_multi_specialization_policy.py::test_nearly_equal_width_pairs_do_not_consume_a_cheap_native_optimum
+FAILED tests/test_multi_specialization_policy.py::test_joint_propagation_preserves_native_relation_and_selection_contract[pareto]
+FAILED tests/test_six_candidate_r13_mixed_contracts.py::test_frozen_model_policy_and_native_scheduler_asts[agent.py-X0]
+FAILED tests/test_six_candidate_r17_multi_live_acceptance.py::test_coverage_authority_matches_the_predeclared_outcome[M1-page_continuation_wording_0]
+FAILED tests/test_six_candidate_r17_multi_live_acceptance.py::test_coverage_authority_matches_the_predeclared_outcome[M1-page_continuation_wording_1]
+FAILED tests/test_six_candidate_r17_multi_live_acceptance.py::test_continuation_wording_quoted_as_completeness_proves_nothing[M1-page_continuation]
+7 failed, 966 passed in 430.20s (0:07:10)
+exit=1

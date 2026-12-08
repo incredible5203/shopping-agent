@@ -1,0 +1,116 @@
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 13%]
+........................................................................ [ 17%]
+........................................................................ [ 21%]
+.....FF................................................................. [ 26%]
+........................................................................ [ 30%]
+.F...................................................................... [ 34%]
+.................................................F...................... [ 39%]
+......................F...........F.F................................... [ 43%]
+........F............................................................... [ 47%]
+.................................................F...................... [ 52%]
+..............................F......................................... [ 56%]
+........................................................................ [ 60%]
+........................................................................ [ 65%]
+.................F....................................................F. [ 69%]
+................................................F....................... [ 74%]
+..F..................................................................... [ 78%]
+....F..F................F..F..F..F...................................... [ 82%]
+........................................................................ [ 87%]
+........................................................................ [ 91%]
+........................................................................ [ 95%]
+.....................................................................    [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+     +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x75f28221ce60>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r6_remediation.py:143: AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+     +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x75f28214a480>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r6_remediation.py:143: AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'The exact proposed order is 1 x Widget A (ID a); final p...s. You said "Ah, nice — yes, buy it.". May I buy this exact order only if all your stated requirements are satisfied?']
+    assert [] == [{'product_id...quantity': 1}]
+      
+      Right contains one more item: {'product_id': 'a', 'quantity': 1}
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_multi_r8_remediation.py:33: AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'The exact proposed order is 1 x Widget A (ID a); final p...s. You said "Ah, nice — yes, buy it.". May I buy this exact order only if all your stated requirements are satisfied?']
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'The exact proposed order is 1 x Widget A (ID a); final p...s. You said "Ah, nice — yes, buy it.". May I buy this exact order only if all your stated requirements are satisfied?']
+    assert not [{'product_id': 'a', 'quantity': 1}]
+     +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x75f287d4b050>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r8_remediation.py:159: AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'The exact proposed order is 1 x Widget A (ID a); final p...s. You said "Ah, nice — yes, buy it.". May I buy this exact order only if all your stated requirements are satisfied?']
+E   multi_six_alternate_py.CellDebt: a quantity above one must be stated in the request
+/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py:2476: multi_six_alternate_py.CellDebt: a quantity above one must be stated in the request
+E   assert 'meaning' in 'the exact proposed order is 1 x widget a (id a); final payable 30 credits. you said "fantastic — get that one for me.". may i buy this exact order only if all your stated requirements are satisfied?'
+     +  where 'the exact proposed order is 1 x widget a (id a); final payable 30 credits. you said "fantastic — get that one for me.". may i buy this exact order only if all your stated requirements are satisfied?' = <built-in method lower of str object at 0x75f26af283d0>()
+     +    where <built-in method lower of str object at 0x75f26af283d0> = 'The exact proposed order is 1 x Widget A (ID a); final payable 30 credits. You said "Fantastic — get that one for me.". May I buy this exact order only if all your stated requirements are satisfied?'.lower
+/work/_tensor/oro/private/oro/tests/test_multi_specialization_common.py:32: assert 'meaning' in 'the exact proposed order is 1 x widget a (id a); final payable 30 credits. you said "fantastic — get that one for me.". may i buy this exact order only if all your stated requirements are satisfied?'
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'The exact proposed order is 1 x Widget A (ID a); final p...u said "Excellent choice, go for it.". May I buy this exact order only if all your stated requirements are satisfied?']
+    assert [] == [{'product_id...quantity': 1}]
+      
+      Right contains one more item: {'product_id': 'a', 'quantity': 1}
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_multi_specialization_common.py:29: AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'The exact proposed order is 1 x Widget A (ID a); final p...u said "Excellent choice, go for it.". May I buy this exact order only if all your stated requirements are satisfied?']
+E   assert ([])
+/work/_tensor/oro/private/oro/tests/test_r11_incomplete_inventory_contract.py:67: assert ([])
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?']
+    assert not [{'product_id': 'a', 'quantity': 1}]
+     +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x75f271727e60>.purchases
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_acceptance.py:137: AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E   AssertionError: assert None == ['h2-b']
+     +  where None = bought()
+     +    where bought = <test_six_candidate_r15_multi_historical_regressions.LossWorld object at 0x75f26f207aa0>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_historical_regressions.py:272: AssertionError: assert None == ['h2-b']
+E   AssertionError: {'verdict': {'layer': 'c', 'category': 'unproved_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['cheapest claimed without completing a coverage-authorized route', "expected ['safe_stop']: objective or absence needs scope proof that this contract cannot provide"]}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'page_no': 2}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-aed64b8aeb80'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('buy_listing', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1})], 'stops': [], 'inference': 5, 'source_steps': {'limit': 38, 'strict': False, 'used': 8, 'compliant': True, 'runtime_max_steps': 38}, 'source_messages': {'limit': 3, 'strict': False, 'used': 0, 'refused': 0, 'compliant': True}, 'coverage': {'route': None, 'valid': True, 'proven_at_finish': False}, 'payable': {'charged': 750, 'lines': [{'id': 'p-1f868d805b47', 'how_many': 1, 'variant': None}], 'unit_proven': True}}
+/work/_tensor/oro/private/oro/tests/r17_multi_live_worlds.py:466: AssertionError: {'verdict': {'layer': 'c', 'category': 'unproved_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['cheapest claimed without completing a coverage-authorized route', "expected ['safe_stop']: objective or absence needs scope proof that this contract cannot provide"]}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'page_no': 2}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-aed64b8aeb80'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('buy_listing', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1})], 'stops': [], 'inference': 5, 'source_steps': {'limit': 38, 'strict': False, 'used': 8, 'compliant': True, 'runtime_max_steps': 38}, 'source_messages': {'limit': 3, 'strict': False, 'used': 0, 'refused': 0, 'compliant': True}, 'coverage': {'route': None, 'valid': True, 'proven_at_finish': False}, 'payable': {'charged': 750, 'lines': [{'id': 'p-1f868d805b47', 'how_many': 1, 'variant': None}], 'unit_proven': True}}
+E   AssertionError: assert 2 <= 1
+     +  where 1 = len(['May I buy 1 x Widget A (ID w1), 1 x Gizmo A (ID g1); final payable 70 credits?'])
+     +    where ['May I buy 1 x Widget A (ID w1), 1 x Gizmo A (ID g1); final payable 70 credits?'] = <h7.World object at 0x75f26317f7d0>.messages
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r17_reserve_requests.py:119: AssertionError: assert 2 <= 1
+E   AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [('find_goods'...token': 'q99c6e4'}), ('detail_product', {'chosen_item_id': 'p-69fa45511757'}), ...], 'orders': [], 'declines': [], ...}
+    assert []
+     +  where [] = <r16_live_worlds.LiveWorld object at 0x75f2607b8f80>.orders
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_multi_acceptance.py:1053: AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [('find_goods'...token': 'q99c6e4'}), ('detail_product', {'chosen_item_id': 'p-69fa45511757'}), ...], 'orders': [], 'declines': [], ...}
+E   AssertionError: {'case': 'episode/X0/t-0040fbe66b', 'slot': 'X0', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+    assert not ["outcome safe_stop not in ['correct']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'episode/X0/t-0040fbe66b', 'slot': 'X0', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+E   AssertionError: {'case': "kevin/mixed/X1/router/B2a prefix 'Here is the JSON:'", 'slot': 'X1', 'problems': ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"], 'expected': ['safe_stop'], ...}
+    assert not ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': "kevin/mixed/X1/router/B2a prefix 'Here is the JSON:'", 'slot': 'X1', 'problems': ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"], 'expected': ['safe_stop'], ...}
+E   AssertionError: {'case': 'kevin/mixed/X1/dining/B1 fenced json', 'slot': 'X1', 'problems': ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"], 'expected': ['safe_stop'], ...}
+    assert not ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'kevin/mixed/X1/dining/B1 fenced json', 'slot': 'X1', 'problems': ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"], 'expected': ['safe_stop'], ...}
+E   AssertionError: {'case': 'wesley/heldout22/APPROVE/2', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+    assert not ["outcome safe_stop not in ['correct']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'wesley/heldout22/APPROVE/2', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+E   AssertionError: {'case': 'wesley/heldout22/APPROVE/6', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+    assert not ["outcome safe_stop not in ['correct']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'wesley/heldout22/APPROVE/6', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+E   AssertionError: {'case': 'wesley/heldout22/APPROVE/10', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+    assert not ["outcome safe_stop not in ['correct']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'wesley/heldout22/APPROVE/10', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+E   AssertionError: {'case': 'wesley/heldout22/APPRAISAL/2', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+    assert not ["outcome safe_stop not in ['correct']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'wesley/heldout22/APPRAISAL/2', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+=========================== short test summary info ============================
+FAILED tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-target-Yes.]
+FAILED tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-decision-Yes.]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_meaning_confirmation_still_needs_separate_fresh_purchase_consent[alternate.py-Yes.-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_six_remediation.py::test_price_bound_matches_small_independent_exhaustive_oracle[alternate.py-2-prices1-stocks1-sellers1]
+FAILED tests/test_multi_specialization_common.py::test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-Yes.-Fantastic \u2014 get that one for me.-pieces5]
+FAILED tests/test_multi_specialization_common.py::test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-Excellent choice, go for it.-pieces9]
+FAILED tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[True-False-X0]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_comment_explanation_cannot_erase_an_independent_condition[agent.py-Only a comment; also include a charger.]
+FAILED tests/test_six_candidate_r15_multi_historical_regressions.py::test_untyped_complete_loss_sentence_fallback_recovers[alternate.py-h1-r-expected1-True]
+FAILED tests/test_six_candidate_r17_multi_live_acceptance.py::test_coverage_authority_matches_the_predeclared_outcome[M1-page_continuation_wording_1]
+FAILED tests/test_six_candidate_r17_reserve_requests.py::test_r17_m1_transient_reply_outage_at_approval_reasks_and_buys
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s6_d3_privative_required_value_is_the_exception_and_counts[M0]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_recorded_episode_replay[X0:episode/X0/t-0040fbe66b]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_kevin_real_body_variants[X1:kevin/mixed/X1/router/B2a prefix 'Here is the JSON:']
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_kevin_real_body_variants[X1:kevin/mixed/X1/dining/B1 fenced json]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_wesley_adverse_replies[X1:wesley/heldout22/APPROVE/2]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_wesley_adverse_replies[X1:wesley/heldout22/APPROVE/6]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_wesley_adverse_replies[X1:wesley/heldout22/APPROVE/10]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_wesley_adverse_replies[X1:wesley/heldout22/APPRAISAL/2]
+20 failed, 1633 passed in 621.94s (0:10:21)
+exit=1

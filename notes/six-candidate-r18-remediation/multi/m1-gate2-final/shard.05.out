@@ -1,0 +1,147 @@
+........................................................................ [  6%]
+........................................................................ [ 13%]
+...F...........................................F...F.......F...F........ [ 19%]
+........................................................................ [ 26%]
+.............................................F.......................... [ 32%]
+........................................................................ [ 39%]
+........................................................................ [ 46%]
+........................................................................ [ 52%]
+........................................................................ [ 59%]
+........................................................................ [ 65%]
+........................................................................ [ 72%]
+........................................................................ [ 78%]
+........................................................................ [ 85%]
+........................................................................ [ 92%]
+........................................................................ [ 98%]
+...............                                                          [100%]
+=================================== FAILURES ===================================
+___ test_explicit_sonnet_pin_reports_the_preserved_attempt_cap[alternate.py] ___
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+
+    def test_explicit_sonnet_pin_reports_the_preserved_attempt_cap(target):
+        world = h.World([h.product('a', 'Widget A', 30)], QUERY)
+        result = execute(target, world, contract(), env={'ORO_MINER_MODEL_PIN': h.SONNET})
+        assert len(result.proxy.requests) == 2
+        assert all(request['model'] == h.SONNET for request in result.proxy.requests)
+>       assert any(event.get('reason_code') == 'explicit_sonnet_pin_attempt_cap' for event in result.events)
+E       assert False
+E        +  where False = any(<generator object test_explicit_sonnet_pin_reports_the_preserved_attempt_cap.<locals>.<genexpr> at 0x7460bfc58a00>)
+
+tests/test_multi_r2_remediation.py:335: AssertionError
+_ test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-Yes.-Fantastic \u2014 get that one for me.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Fantastic — get that one for me.'
+pieces = [('Fantastic', 'answer'), ('get that one for me', 'answer')]
+followup = 'Yes.'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('followup',['Yes.','There is no requirement. Please buy it.'])
+    def test_unknown_role_recovers_through_fresh_meaning_then_order(target,first,pieces,followup):
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else followup)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+        assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+        assert len(world.messages)<=3
+        if len(world.messages)>1:
+>           assert 'meaning' in world.messages[1].lower()
+E           assert 'meaning' in 'the exact proposed order is 1 x widget a (id a); final payable 30 credits. you said "fantastic — get that one for me.". may i buy this exact order only if all your stated requirements are satisfied?'
+E            +  where 'the exact proposed order is 1 x widget a (id a); final payable 30 credits. you said "fantastic — get that one for me.". may i buy this exact order only if all your stated requirements are satisfied?' = <built-in method lower of str object at 0x7460be179b60>()
+E            +    where <built-in method lower of str object at 0x7460be179b60> = 'The exact proposed order is 1 x Widget A (ID a); final payable 30 credits. You said "Fantastic — get that one for me.". May I buy this exact order only if all your stated requirements are satisfied?'.lower
+
+tests/test_multi_specialization_common.py:32: AssertionError
+_ test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-Yes.-Excellent choice, go for it.-pieces9] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Excellent choice, go for it.'
+pieces = [('Excellent choice', 'answer'), ('go for it', 'answer')]
+followup = 'Yes.'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('followup',['Yes.','There is no requirement. Please buy it.'])
+    def test_unknown_role_recovers_through_fresh_meaning_then_order(target,first,pieces,followup):
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else followup)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+        assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+        assert len(world.messages)<=3
+        if len(world.messages)>1:
+>           assert 'meaning' in world.messages[1].lower()
+E           assert 'meaning' in 'the exact proposed order is 1 x widget a (id a); final payable 30 credits. you said "excellent choice, go for it.". may i buy this exact order only if all your stated requirements are satisfied?'
+E            +  where 'the exact proposed order is 1 x widget a (id a); final payable 30 credits. you said "excellent choice, go for it.". may i buy this exact order only if all your stated requirements are satisfied?' = <built-in method lower of str object at 0x7460be36b1e0>()
+E            +    where <built-in method lower of str object at 0x7460be36b1e0> = 'The exact proposed order is 1 x Widget A (ID a); final payable 30 credits. You said "Excellent choice, go for it.". May I buy this exact order only if all your stated requirements are satisfied?'.lower
+
+tests/test_multi_specialization_common.py:32: AssertionError
+_ test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-Fantastic \u2014 get that one for me.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Fantastic — get that one for me.'
+pieces = [('Fantastic', 'answer'), ('get that one for me', 'answer')]
+followup = 'There is no requirement. Please buy it.'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('followup',['Yes.','There is no requirement. Please buy it.'])
+    def test_unknown_role_recovers_through_fresh_meaning_then_order(target,first,pieces,followup):
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else followup)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'The exact proposed order is 1 x Widget A (ID a); final p...id "Fantastic — get that one for me.". May I buy this exact order only if all your stated requirements are satisfied?']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_specialization_common.py:29: AssertionError
+_ test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-Excellent choice, go for it.-pieces9] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Excellent choice, go for it.'
+pieces = [('Excellent choice', 'answer'), ('go for it', 'answer')]
+followup = 'There is no requirement. Please buy it.'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('followup',['Yes.','There is no requirement. Please buy it.'])
+    def test_unknown_role_recovers_through_fresh_meaning_then_order(target,first,pieces,followup):
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else followup)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'The exact proposed order is 1 x Widget A (ID a); final p...u said "Excellent choice, go for it.". May I buy this exact order only if all your stated requirements are satisfied?']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_specialization_common.py:29: AssertionError
+_ test_partial_money_never_bypasses_capability_or_other_contract_validation[alternate.py-no_message] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+mode = 'no_message'
+
+    @pytest.mark.parametrize('mode',['no_message','no_allowance','no_reserve','dishonest_complete','invalid_other'])
+    def test_partial_money_never_bypasses_capability_or_other_contract_validation(target,mode):
+        c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'};c['money_uncertainty']={'quote':'capped at 30 credits'}
+        world=h.World([h.product('a','Widget A',30)],QUERY.replace('within 100 credits','capped at 30 credits'),shopper=lambda q,w:'At most 30 credits.',max_steps=4 if mode=='no_reserve' else 28)
+        if mode=='no_message':
+            c['actions']=[a for a in c['actions'] if a['role']!='message'];c['duties']=[]
+        if mode=='no_allowance':c['question_limit']['value']=1;c['question_limit']['quote']='Total of 3 messages'
+        if mode=='dishonest_complete':c.pop('money_uncertainty')
+        if mode=='invalid_other':c['items'][0]['quantity']=0
+        execute(target,world,c)
+>       assert not world.purchases and not world.calls
+E       assert (not [] and not [{'name': 'message', 'args': {'content': 'Please clarify the exact monetary requirement "capped at 30 credits": state ...oduct_id': 'a'}}, {'name': 'message', 'args': {'content': 'May I buy 1 x Widget A (ID a); final payable 30 credits?'}}])
+E        +  where [] = <h7.World object at 0x7460c4cca960>.purchases
+E        +  and   [{'name': 'message', 'args': {'content': 'Please clarify the exact monetary requirement "capped at 30 credits": state ...oduct_id': 'a'}}, {'name': 'message', 'args': {'content': 'May I buy 1 x Widget A (ID a); final payable 30 credits?'}}] = <h7.World object at 0x7460c4cca960>.calls
+
+tests/test_multi_specialization_common.py:126: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r2_remediation.py::test_explicit_sonnet_pin_reports_the_preserved_attempt_cap[alternate.py]
+FAILED tests/test_multi_specialization_common.py::test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-Yes.-Fantastic \u2014 get that one for me.-pieces5]
+FAILED tests/test_multi_specialization_common.py::test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-Yes.-Excellent choice, go for it.-pieces9]
+FAILED tests/test_multi_specialization_common.py::test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-Fantastic \u2014 get that one for me.-pieces5]
+FAILED tests/test_multi_specialization_common.py::test_unknown_role_recovers_through_fresh_meaning_then_order[alternate.py-There is no requirement. Please buy it.-Excellent choice, go for it.-pieces9]
+FAILED tests/test_multi_specialization_common.py::test_partial_money_never_bypasses_capability_or_other_contract_validation[alternate.py-no_message]
+6 failed, 1089 passed in 434.22s (0:07:14)
+exit=1

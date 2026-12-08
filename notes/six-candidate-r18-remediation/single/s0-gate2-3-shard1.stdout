@@ -1,0 +1,130 @@
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 14%]
+.....................F...F.............................................. [ 19%]
+...................FF................................................... [ 24%]
+........................................................................ [ 29%]
+........................................................................ [ 34%]
+........................................................................ [ 39%]
+........................................................................ [ 44%]
+........................................................................ [ 49%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 64%]
+........................................................................ [ 69%]
+........................................................................ [ 74%]
+........................................................................ [ 79%]
+........................................................................ [ 84%]
+........................................................................ [ 89%]
+........................................................................ [ 94%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+=================================== FAILURES ===================================
+_____ test_outer_json_fence_is_only_a_format_adapter[primary-whole_fence] ______
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x786b4c5a7020>
+formatting = 'whole_fence'
+
+    @pytest.mark.parametrize('formatting', ['whole_fence', 'prose_fence', 'two_objects', 'thinking'])
+    def test_outer_json_fence_is_only_a_format_adapter(candidate, monkeypatch, formatting):
+        world = World(approval=True)
+        class Framed(TraceProxy):
+            def post(self, path, *, json_data):
+                value = super().post(path, json_data=json_data)
+                if path != '/environment/call' and isinstance(value, dict):
+                    content = value['choices'][0]['message']['content']
+                    value['choices'][0]['message']['content'] = {'whole_fence': '```json\n'+content+'\n```', 'prose_fence': 'Here is JSON\n```json\n'+content+'\n```', 'two_objects': '```json\n'+content+'\n{}\n```', 'thinking': '<think>analysis</think>\n```json\n'+content+'\n```'}[formatting]
+                return value
+        _, events = run(candidate, monkeypatch, world, proxy=Framed)
+>       assert bool(world.purchases) is (formatting == 'whole_fence'), events
+E       AssertionError: [{'event': 'context_budget', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, {'event': 'inference',...stage': 'compile', ...}, {'event': 'inference', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...]
+E       assert False is ('whole_fence' == 'whole_fence'
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x786b4d2991f0>.purchases
+E         
+E           whole_fence)
+
+tests/test_single_r11_remediation.py:167: AssertionError
+____ test_outer_json_fence_is_only_a_format_adapter[alternate-whole_fence] _____
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x786b4d29a270>
+formatting = 'whole_fence'
+
+    @pytest.mark.parametrize('formatting', ['whole_fence', 'prose_fence', 'two_objects', 'thinking'])
+    def test_outer_json_fence_is_only_a_format_adapter(candidate, monkeypatch, formatting):
+        world = World(approval=True)
+        class Framed(TraceProxy):
+            def post(self, path, *, json_data):
+                value = super().post(path, json_data=json_data)
+                if path != '/environment/call' and isinstance(value, dict):
+                    content = value['choices'][0]['message']['content']
+                    value['choices'][0]['message']['content'] = {'whole_fence': '```json\n'+content+'\n```', 'prose_fence': 'Here is JSON\n```json\n'+content+'\n```', 'two_objects': '```json\n'+content+'\n{}\n```', 'thinking': '<think>analysis</think>\n```json\n'+content+'\n```'}[formatting]
+                return value
+        _, events = run(candidate, monkeypatch, world, proxy=Framed)
+>       assert bool(world.purchases) is (formatting == 'whole_fence'), events
+E       AssertionError: [{'event': 'inference', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v22', 'step...erence', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v22', 'step': 0, ...}, ...]
+E       assert False is ('whole_fence' == 'whole_fence'
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x786b4d29a930>.purchases
+E         
+E           whole_fence)
+
+tests/test_single_r11_remediation.py:167: AssertionError
+______ test_small_budget_completion_is_a_same_input_native_gain[primary] _______
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x786b4ceaa6f0>
+tmp_path = PosixPath('/tmp/pytest-of-anthony/pytest-458/test_small_budget_completion_i0')
+
+    def test_small_budget_completion_is_a_same_input_native_gain(candidate, monkeypatch, tmp_path):
+        control = load_control(candidate, tmp_path)
+        limit = 7 if hasattr(candidate, 'VerificationFSM') else 9
+        old, _ = tf6(control, monkeypatch, limit=limit)
+        current, events = tf6(candidate, monkeypatch, limit=limit)
+        assert not old.orders and current.orders, (old.calls, current.calls, events)
+        assert current.orders[-1]['sku'] == 'h1-r'
+        assert sum(c['name'] == 'view' for c in current.calls) >= 2
+        before = ast.dump(next(n for n in ast.parse(Path(control.__file__).read_text()).body if isinstance(n, ast.ClassDef) and n.name == 'InferenceModelPolicy'), include_attributes=False)
+        after = ast.dump(next(n for n in ast.parse(Path(candidate.__file__).read_text()).body if isinstance(n, ast.ClassDef) and n.name == 'InferenceModelPolicy'), include_attributes=False)
+>       assert before == after
+E       AssertionError: assert 'ClassDef(nam...pe_params=[])' == 'ClassDef(nam...pe_params=[])'
+E         
+E         Skipping 3801 identical leading characters in diff, use -v to show
+E         - words=[])), Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='estimated_spend', ctx=Store())], value=Call(func=Name(id='Decimal', ctx=Load()), args=[Constant(value=0)], keywords=[]))], decorator_list=[], type_params=[]), Assign(targets=[Name(id='CALL_PRICE', ctx=Store())], value=Dict(keys=[Name(id='LIGHT', ctx=Load()), Name(id='SPECIALIST', ctx=Load()), Name(id='FALLBACK', ctx=Load())], values=[Call(func=Name(id='Decimal', ctx=Load()), args=[Constant(value='0.0012')], keywords=[]), Call...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_single_r11_remediation.py:332: AssertionError
+_____ test_small_budget_completion_is_a_same_input_native_gain[alternate] ______
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x786b4ca4c830>
+tmp_path = PosixPath('/tmp/pytest-of-anthony/pytest-458/test_small_budget_completion_i1')
+
+    def test_small_budget_completion_is_a_same_input_native_gain(candidate, monkeypatch, tmp_path):
+        control = load_control(candidate, tmp_path)
+        limit = 7 if hasattr(candidate, 'VerificationFSM') else 9
+        old, _ = tf6(control, monkeypatch, limit=limit)
+        current, events = tf6(candidate, monkeypatch, limit=limit)
+        assert not old.orders and current.orders, (old.calls, current.calls, events)
+        assert current.orders[-1]['sku'] == 'h1-r'
+        assert sum(c['name'] == 'view' for c in current.calls) >= 2
+        before = ast.dump(next(n for n in ast.parse(Path(control.__file__).read_text()).body if isinstance(n, ast.ClassDef) and n.name == 'InferenceModelPolicy'), include_attributes=False)
+        after = ast.dump(next(n for n in ast.parse(Path(candidate.__file__).read_text()).body if isinstance(n, ast.ClassDef) and n.name == 'InferenceModelPolicy'), include_attributes=False)
+>       assert before == after
+E       AssertionError: assert 'ClassDef(nam...pe_params=[])' == 'ClassDef(nam...pe_params=[])'
+E         
+E         Skipping 2733 identical leading characters in diff, use -v to show
+E         - )), attr='rejection', ctx=Store()), Attribute(value=Name(id='self', ctx=Load()), attr='served_model', ctx=Store())], value=Constant(value=None)), Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='cost', ctx=Store())], value=Call(func=Name(id='Decimal', ctx=Load()), args=[Constant(value=0)], keywords=[])), Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='unpriced', ctx=Store()), Attribute(value=Name(id='self', ctx=Load()), attr='uncertain', ctx=Store())], value=Constant...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_single_r11_remediation.py:332: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_single_r11_remediation.py::test_outer_json_fence_is_only_a_format_adapter[primary-whole_fence]
+FAILED tests/test_single_r11_remediation.py::test_outer_json_fence_is_only_a_format_adapter[alternate-whole_fence]
+FAILED tests/test_single_r11_remediation.py::test_small_budget_completion_is_a_same_input_native_gain[primary]
+FAILED tests/test_single_r11_remediation.py::test_small_budget_completion_is_a_same_input_native_gain[alternate]
+4 failed, 1447 passed in 501.27s (0:08:21)

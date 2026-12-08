@@ -1,0 +1,563 @@
+{
+ "identity": "single_precision.obligation_graph.v22",
+ "alternate_sha256": "297ef512387dc11368fb25071ae006b47aec79e35acb5233b268eb911665b632",
+ "bytes": 464955,
+ "mode": "source (ORO_PARITY_ARTIFACTS=0), one pytest process per file, 4 workers, run from a snapshot of the working tree (tests, implementations, miners and top-level files copied; notes, winners and .git symlinked to the checkout)",
+ "files": 60,
+ "totals": {
+  "passed": 8985,
+  "failed": 36,
+  "error": 0,
+  "skipped": 0
+ },
+ "s1_attributable_failures": [
+  {
+   "node": "tests/test_single_r11_remediation.py::test_outer_json_fence_is_only_a_format_adapter[alternate-whole_fence]",
+   "baseline_c1fafbcf": "passes",
+   "classification": "conflict: plan section 2 single-object rule and frozen replay kevin/single/*/b_code_fence (expected safe_stop) versus the R11 whole-fence adapter"
+  },
+  {
+   "node": "tests/test_single_r11_remediation.py::test_small_budget_completion_is_a_same_input_native_gain[alternate]",
+   "baseline_c1fafbcf": "passes",
+   "classification": "conflict: its final assertion pins the InferenceModelPolicy AST; the R18 section 5 change for this source is authorised in model-policy-deltas.json (order and view assertions pass)"
+  },
+  {
+   "node": "tests/test_single_r12_remediation.py::test_model_policy_ast_remains_exactly_the_previous_delivery[alternate]",
+   "baseline_c1fafbcf": "passes",
+   "classification": "conflict: pins the InferenceModelPolicy AST to the R12 control; authorised R18 section 5 change"
+  },
+  {
+   "node": "tests/test_six_candidate_r17_single_s1_guards.py::test_unreachable_coverage_stops_the_traversal_early",
+   "baseline_c1fafbcf": "passes",
+   "classification": "conflict: R17 S1 test requires no order at unreachable coverage; R18 D.1 (frozen test_p6_d1_boundary_finishes_with_the_best_verified_candidate) requires the best verified candidate"
+  },
+  {
+   "node": "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[False-10]",
+   "baseline_c1fafbcf": "passes",
+   "classification": "conflict: R17 S1 test requires no unproved optimum at tight limits; R18 D.1 finishing purchase (frozen test_p6_d1_*) requires it"
+  },
+  {
+   "node": "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[False-8]",
+   "baseline_c1fafbcf": "passes",
+   "classification": "conflict: R17 S1 test requires no unproved optimum at tight limits; R18 D.1 finishing purchase (frozen test_p6_d1_*) requires it"
+  },
+  {
+   "node": "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[False-6]",
+   "baseline_c1fafbcf": "passes",
+   "classification": "conflict: R17 S1 test requires no unproved optimum at tight limits; R18 D.1 finishing purchase (frozen test_p6_d1_*) requires it"
+  },
+  {
+   "node": "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[True-10]",
+   "baseline_c1fafbcf": "passes",
+   "classification": "conflict: R17 S1 test requires no unproved optimum at tight limits; R18 D.1 finishing purchase (frozen test_p6_d1_*) requires it"
+  },
+  {
+   "node": "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[True-8]",
+   "baseline_c1fafbcf": "passes",
+   "classification": "conflict: R17 S1 test requires no unproved optimum at tight limits; R18 D.1 finishing purchase (frozen test_p6_d1_*) requires it"
+  },
+  {
+   "node": "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[True-6]",
+   "baseline_c1fafbcf": "passes",
+   "classification": "conflict: R17 S1 test requires no unproved optimum at tight limits; R18 D.1 finishing purchase (frozen test_p6_d1_*) requires it"
+  }
+ ],
+ "other_engine_failures": [
+  "tests/test_independent_family_contracts.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer]",
+  "tests/test_independent_family_contracts.py::test_known_provider_rejection_does_not_disable_future_specialist[single_precision]",
+  "tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[normal-agent.py-mixed_adaptive]",
+  "tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[stockout-agent.py-mixed_adaptive]",
+  "tests/test_review_candidate_build.py::test_delivered_review_filename_runs_actual_entrypoint_offline[mixed_adaptive]",
+  "tests/test_review_candidate_build.py::test_delivered_review_filename_runs_actual_entrypoint_offline[multi_optimizer]",
+  "tests/test_review_candidate_build.py::test_delivered_review_filename_runs_actual_entrypoint_offline[single_precision]",
+  "tests/test_single_r11_remediation.py::test_outer_json_fence_is_only_a_format_adapter[primary-whole_fence]",
+  "tests/test_single_r11_remediation.py::test_small_budget_completion_is_a_same_input_native_gain[primary]",
+  "tests/test_single_r12_remediation.py::test_model_policy_ast_remains_exactly_the_previous_delivery[primary]",
+  "tests/test_single_semantic_update.py::test_compound_not_differs_from_neither[red-linen-True]",
+  "tests/test_single_six_remediation.py::test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch[primary-fenced]",
+  "tests/test_single_six_remediation.py::test_negated_natural_atom_needs_meaning_and_records_both_answer_polarities[primary-crimson-Yes, that is red.-False]",
+  "tests/test_single_six_remediation.py::test_negated_natural_atom_needs_meaning_and_records_both_answer_polarities[primary-mauve-No, that is not red.-True]",
+  "tests/test_six_candidate_r18_single_acceptance.py::test_real_body_d1_boundary_finishes_with_the_best_verified_candidate[S0]",
+  "tests/test_specialist_candidate_parity.py::test_actual_catalog_pages_need_stable_scope_total_and_reconciled_observed_union[multi_optimizer.alternate.py-changed_scope-False]",
+  "tests/test_specialist_candidate_parity.py::test_actual_catalog_pages_need_stable_scope_total_and_reconciled_observed_union[multi_optimizer.alternate.py-changed_total-False]",
+  "tests/test_specialist_candidate_parity.py::test_better_membership_unknown_competitor_cannot_be_pruned[multi_optimizer.alternate.py]",
+  "tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer.alternate.py-False-False]",
+  "tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer.agent.py]",
+  "tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[single_precision.agent.py]",
+  "tests/test_specialist_candidate_parity.py::test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery[multi_optimizer.alternate.py]",
+  "tests/test_specialist_candidate_parity.py::test_price_unknown_potentially_better_competitor_blocks_global_optimum[multi_optimizer.alternate.py]",
+  "tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer.alternate.py-12-True]",
+  "tests/test_specialist_candidate_parity.py::test_transient_primary_failure_recovers_with_approved_nonthinking_fallback[multi_optimizer.alternate.py]",
+  "tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[multi_optimizer.alternate.py-403]"
+ ],
+ "other_engine_note": "Each of these loads agent.py or a multi/mixed source (S0 and other operators' in-progress R18 edits); none loads alternate.py.",
+ "per_file": {
+  "test_active_model_contract.py": {
+   "passed": 50,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_independent_build.py": {
+   "passed": 19,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_independent_family_contracts.py": {
+   "passed": 211,
+   "failed": 2,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": [
+    "tests/test_independent_family_contracts.py::test_known_provider_rejection_does_not_disable_future_specialist[single_precision]",
+    "tests/test_independent_family_contracts.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer]"
+   ]
+  },
+  "test_ken_model_routing.py": {
+   "passed": 37,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_mining_runtime.py": {
+   "passed": 50,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_r13_independent_safety_audit.py": {
+   "passed": 32,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_r3_recorded_tf6.py": {
+   "passed": 16,
+   "failed": 2,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": [
+    "tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[normal-agent.py-mixed_adaptive]",
+    "tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[stockout-agent.py-mixed_adaptive]"
+   ]
+  },
+  "test_review_candidate_build.py": {
+   "passed": 13,
+   "failed": 3,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": [
+    "tests/test_review_candidate_build.py::test_delivered_review_filename_runs_actual_entrypoint_offline[single_precision]",
+    "tests/test_review_candidate_build.py::test_delivered_review_filename_runs_actual_entrypoint_offline[multi_optimizer]",
+    "tests/test_review_candidate_build.py::test_delivered_review_filename_runs_actual_entrypoint_offline[mixed_adaptive]"
+   ]
+  },
+  "test_review_profile.py": {
+   "passed": 16,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_review_runner.py": {
+   "passed": 15,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_review_runtime.py": {
+   "passed": 37,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_round4_cart_recovery.py": {
+   "passed": 18,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_single_alternate_contracts.py": {
+   "passed": 66,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_single_partial_money_direction.py": {
+   "passed": 146,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_single_precision_v2.py": {
+   "passed": 55,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_single_r10_remediation.py": {
+   "passed": 130,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_single_r11_remediation.py": {
+   "passed": 280,
+   "failed": 4,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": [
+    "tests/test_single_r11_remediation.py::test_outer_json_fence_is_only_a_format_adapter[primary-whole_fence]",
+    "tests/test_single_r11_remediation.py::test_outer_json_fence_is_only_a_format_adapter[alternate-whole_fence]",
+    "tests/test_single_r11_remediation.py::test_small_budget_completion_is_a_same_input_native_gain[primary]",
+    "tests/test_single_r11_remediation.py::test_small_budget_completion_is_a_same_input_native_gain[alternate]"
+   ]
+  },
+  "test_single_r12_remediation.py": {
+   "passed": 349,
+   "failed": 2,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": [
+    "tests/test_single_r12_remediation.py::test_model_policy_ast_remains_exactly_the_previous_delivery[primary]",
+    "tests/test_single_r12_remediation.py::test_model_policy_ast_remains_exactly_the_previous_delivery[alternate]"
+   ]
+  },
+  "test_single_r2_remediation.py": {
+   "passed": 136,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_single_r3_remediation.py": {
+   "passed": 360,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_single_r4_remediation.py": {
+   "passed": 734,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_single_r5_remediation.py": {
+   "passed": 298,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_single_r6_remediation.py": {
+   "passed": 352,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_single_r7_remediation.py": {
+   "passed": 582,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_single_r8_remediation.py": {
+   "passed": 684,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_single_round4_remediation.py": {
+   "passed": 46,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_single_semantic_update.py": {
+   "passed": 55,
+   "failed": 1,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": [
+    "tests/test_single_semantic_update.py::test_compound_not_differs_from_neither[red-linen-True]"
+   ]
+  },
+  "test_single_six_remediation.py": {
+   "passed": 223,
+   "failed": 3,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": [
+    "tests/test_single_six_remediation.py::test_negated_natural_atom_needs_meaning_and_records_both_answer_polarities[primary-crimson-Yes, that is red.-False]",
+    "tests/test_single_six_remediation.py::test_negated_natural_atom_needs_meaning_and_records_both_answer_polarities[primary-mauve-No, that is not red.-True]",
+    "tests/test_single_six_remediation.py::test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch[primary-fenced]"
+   ]
+  },
+  "test_single_specialization_common.py": {
+   "passed": 270,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_single_specialization_policy.py": {
+   "passed": 42,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_single_v2_remediation.py": {
+   "passed": 48,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_six_candidate_build.py": {
+   "passed": 11,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_six_candidate_r13_single_acceptance.py": {
+   "passed": 74,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_six_candidate_r13_single_boundaries.py": {
+   "passed": 32,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_six_candidate_r14_single_acceptance.py": {
+   "passed": 68,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_six_candidate_r14_single_boundaries.py": {
+   "passed": 24,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_six_candidate_r14_single_recovery.py": {
+   "passed": 106,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_six_candidate_r15_single_acceptance.py": {
+   "passed": 544,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_six_candidate_r15_single_boundaries.py": {
+   "passed": 20,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_six_candidate_r15_single_historical_regressions.py": {
+   "passed": 8,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_six_candidate_r16_single_acceptance.py": {
+   "passed": 296,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_six_candidate_r16_single_contradictions.py": {
+   "passed": 43,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_six_candidate_r16_single_fresh_witnesses.py": {
+   "passed": 258,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_six_candidate_r16_single_live_acceptance.py": {
+   "passed": 278,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_six_candidate_r16_single_prefix_units.py": {
+   "passed": 58,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_six_candidate_r17_single_acceptance.py": {
+   "passed": 396,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_six_candidate_r17_single_live_acceptance.py": {
+   "passed": 350,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_six_candidate_r17_single_s0_grammar.py": {
+   "passed": 39,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_six_candidate_r17_single_s1_guards.py": {
+   "passed": 12,
+   "failed": 1,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": [
+    "tests/test_six_candidate_r17_single_s1_guards.py::test_unreachable_coverage_stops_the_traversal_early"
+   ]
+  },
+  "test_six_candidate_r17_single_s1_round2.py": {
+   "passed": 12,
+   "failed": 6,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": [
+    "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[False-10]",
+    "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[False-8]",
+    "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[False-6]",
+    "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[True-10]",
+    "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[True-8]",
+    "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[True-6]"
+   ]
+  },
+  "test_six_candidate_r18_single_acceptance.py": {
+   "passed": 265,
+   "failed": 1,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": [
+    "tests/test_six_candidate_r18_single_acceptance.py::test_real_body_d1_boundary_finishes_with_the_best_verified_candidate[S0]"
+   ]
+  },
+  "test_six_candidate_r18_single_s1_backstops.py": {
+   "passed": 36,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_specialist_candidate_parity.py": {
+   "passed": 409,
+   "failed": 11,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": [
+    "tests/test_specialist_candidate_parity.py::test_price_unknown_potentially_better_competitor_blocks_global_optimum[multi_optimizer.alternate.py]",
+    "tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer.alternate.py-False-False]",
+    "tests/test_specialist_candidate_parity.py::test_transient_primary_failure_recovers_with_approved_nonthinking_fallback[multi_optimizer.alternate.py]",
+    "tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[single_precision.agent.py]",
+    "tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer.agent.py]",
+    "tests/test_specialist_candidate_parity.py::test_better_membership_unknown_competitor_cannot_be_pruned[multi_optimizer.alternate.py]",
+    "tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer.alternate.py-12-True]",
+    "tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[multi_optimizer.alternate.py-403]",
+    "tests/test_specialist_candidate_parity.py::test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery[multi_optimizer.alternate.py]",
+    "tests/test_specialist_candidate_parity.py::test_actual_catalog_pages_need_stable_scope_total_and_reconciled_observed_union[multi_optimizer.alternate.py-changed_total-False]",
+    "tests/test_specialist_candidate_parity.py::test_actual_catalog_pages_need_stable_scope_total_and_reconciled_observed_union[multi_optimizer.alternate.py-changed_scope-False]"
+   ]
+  },
+  "test_specialization_matrix_contract.py": {
+   "passed": 10,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_strategy_engine.py": {
+   "passed": 73,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_wesley_budgeted_trace.py": {
+   "passed": 6,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_wesley_catalog.py": {
+   "passed": 12,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_wesley_evidence_questions.py": {
+   "passed": 34,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_wesley_ledger.py": {
+   "passed": 114,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  },
+  "test_wesley_runner.py": {
+   "passed": 27,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "failing_nodes": []
+  }
+ }
+}

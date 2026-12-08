@@ -1,0 +1,458 @@
+........................................................................ [  5%]
+...............................................F........................ [ 10%]
+..............................................F.....F..........F........ [ 15%]
+........................................................................ [ 20%]
+........................................................................ [ 25%]
+........................................................................ [ 30%]
+........................................................................ [ 35%]
+........................................................................ [ 40%]
+........................................................................ [ 45%]
+........................................................................ [ 50%]
+........................................................................ [ 55%]
+........................................................................ [ 60%]
+........................................................................ [ 65%]
+........................................................................ [ 70%]
+........................................................................ [ 75%]
+........................................................................ [ 80%]
+.......................................................FFF.......FF..F.F [ 85%]
+F................F.......F...F.......F.......FF............F............ [ 90%]
+............F........................................................... [ 95%]
+.....................................................................    [100%]
+=================================== FAILURES ===================================
+_ test_scoped_natural_withdrawal_and_softening_preserve_other_hard_conditions[alternate.py-Red doesn't matter anymore.-withdraw-None] _
+
+engine = <module 'multi_six_alternate_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x79079e7e7170>
+text = "Red doesn't matter anymore.", op = 'withdraw', value = None
+
+    @pytest.mark.parametrize('text,op,value',[("Red doesn't matter anymore.",'withdraw',None),('Red is not essential.','set-strength',False)])
+    def test_scoped_natural_withdrawal_and_softening_preserve_other_hard_conditions(engine,monkeypatch,text,op,value):
+        world=f.World(products=[f.product('a',price=30),f.product('b',price=40,color='blue')],approval=True,replies=[text,'Yes.'])
+        def reply(context,result,system):
+            if context.get('reply')==text:result.update(reply={'answer':'unknown','quote':text},revisions=[{'target':'predicate:color','op':op,'new_value':value,'quote':text,'explicit':True}],unresolved=[])
+            return result
+        run(monkeypatch,engine,world,reply=reply)
+>       assert world.purchases and sum(a['name']=='AskShopper' for a in world.calls)>=2
+E       assert ([])
+E        +  where [] = <test_independent_family_contracts.World object at 0x7907a581b320>.purchases
+
+tests/test_multi_six_remediation.py:139: AssertionError
+_ test_price_bound_matches_small_independent_exhaustive_oracle[alternate.py-2-prices1-stocks1-sellers1] _
+
+engine = <module 'multi_six_alternate_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py'>
+quantity = 2, prices = [5, 3, 8], stocks = [4, 2, 6], sellers = ['X', 'Y', 'Y']
+
+    @pytest.mark.parametrize('quantity,prices,stocks,sellers',[(1,[3,1,4],[2,1,4],['X','Y','Y']),(2,[5,3,8],[4,2,6],['X','Y','Y'])])
+    def test_price_bound_matches_small_independent_exhaustive_oracle(engine,quantity,prices,stocks,sellers):
+        products=[f.product(str(i),price=p,stock=s,seller=seller) for i,(p,s,seller) in enumerate(zip(prices,stocks,sellers))]
+        world=f.World(products=products);world.query='Buy one red widget and one red widget from one seller within 100 credits. Choose the cheapest final total. Use at most four questions.'
+        contract=f.multi_request(world);f.two_item_contract(contract,'multi_optimizer',same_kind=True,same_seller=True)
+        for item in contract['items']:item['quantity']=quantity
+        for a in contract['actions']:
+            if a['role']=='detail':a['records'].update(attributes=['attributes']);a.pop('item',None)
+        primary=hasattr(engine,'CandidateTable')
+>       state=engine.CandidateTable(world.query,world.tools,contract) if primary else engine.FrontierLedger(world.query,world.tools,contract)
+                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_multi_six_remediation.py:303: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+implementations/multi_optimizer/alternate.py:2446: in __init__
+    self._validate()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <multi_six_alternate_py.FrontierLedger object at 0x79079f228ec0>
+
+    def _validate(self):
+        c=self.plan
+        c['objective']=source_frontier_objective(self.request,c)
+        for field in ('choice_groups','fallbacks','relations','opening_claims'):
+            if field in c and c[field] is None:c[field]=[]
+        for field in ('eligibility_by_item','eligibility'):
+            if field in c and c[field] is None:c[field]={}
+        # A model's complete flag is neither authority nor a reason to discard
+        # partial facts: an open contract keeps every validated cell and its
+        # unresolved clauses, and permits only effect-validated reads.
+        # Completeness comes from code-side ownership, not from the model's flags:
+        # a source-quoted or structured unresolved clause stays a debt (notes
+        # already left the list), and an unowned binding sentence is found below.
+        self.incomplete=None
+        if c.get('unresolved'):
+            unresolved=c.get('unresolved') if isinstance(c.get('unresolved'),list) else [c.get('unresolved')]
+            self.incomplete={'unresolved':[stable(row) for row in unresolved],'complete':c.get('complete') is True,'coverage_complete':c.get('coverage_complete')}
+        for index,item in enumerate(c.get('items',[])):
+            key=str(item.get('key','')) if isinstance(item,dict) else ''
+            if not key or key in self.items:raise CellDebt('item key is missing or repeated',['items',index,'key'],item.get('key') if isinstance(item,dict) else item)
+            if not in_source(item.get('quote'),self.request):raise CellDebt('item quote is not a verbatim request span',['items',index,'quote'],item.get('quote'))
+            # The kind is a word of the item's own quote: a placeholder noun
+            # ("product") is repaired by the model, never substituted here.
+            if not isinstance(item.get('kind'),str) or not item['kind'].strip() or words(item['kind']) not in words(item['quote']):raise CellDebt('item kind must be words of its own quote',['items',index,'kind'],item.get('kind'),item.get('quote'))
+            if type(item.get('quantity')) is not int or item['quantity']<1:raise CellDebt('item quantity must be a positive count',['items',index,'quantity'],item.get('quantity'),item.get('quote'))
+>           if item['quantity']>1 and not stated_count(item['quote'],item['quantity']) and not any(stated_count(sentence,item['quantity']) for sentence in re.findall(r'(?:[^.!?]|\.(?=\d))+',self.request) if item['quote'] in sentence):raise CellDebt('a quantity above one must be stated in the request',['items',index,'quantity'],item['quantity'],item['quote'])
+                                                                                                                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           multi_six_alternate_py.CellDebt: a quantity above one must be stated in the request
+
+implementations/multi_optimizer/alternate.py:2476: CellDebt
+_ test_unpriced_rejection_suppresses_optional_sonnet_on_actual_entrypoint[agent.py-True] _
+
+engine = <module 'multi_six_agent_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7907a471c950>
+known_cost = True
+
+    @pytest.mark.parametrize('known_cost',[False,True])
+    def test_unpriced_rejection_suppresses_optional_sonnet_on_actual_entrypoint(engine,monkeypatch,known_cost):
+        world=f.World(approval=True,replies=['Certainly, proceed with the purchase.'])
+        def reject(n,payload):return {'error':{'code':429},**({'usage':{'cost':0}} if known_cost else {})} if n==1 else NotImplemented
+        proxy,_=run(monkeypatch,engine,world,reject=reject)
+        assert world.purchases
+>       assert (f.SONNET in [p['model'] for p in proxy.requests[1:]]) is known_cost
+E       AssertionError: assert ('anthropic/claude-sonnet-5' in ['openai/gpt-6-luna', 'anthropic/claude-haiku-5.5', 'anthropic/claude-haiku-5.5']) is True
+E        +  where 'anthropic/claude-sonnet-5' = f.SONNET
+
+tests/test_multi_six_remediation.py:344: AssertionError
+__ test_variant_membership_cannot_be_invented_for_a_quantified_cart[agent.py] __
+
+engine = <module 'multi_six_agent_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x79079f2e7cb0>
+
+    def test_variant_membership_cannot_be_invented_for_a_quantified_cart(engine,monkeypatch):
+        world=CartWorld('baseline')
+        def compile(c):
+            cart_contract('multi_optimizer',world,c)
+            next(a for a in c['actions'] if a['role']=='cart_view')['cart'].update(mode='variant_membership',quote=world.tools[-1]['function']['description'])
+        run(monkeypatch,engine,world,compile)
+>       assert not world.calls
+E       AssertionError: assert not [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', '...y': 1}]}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AddToCart', 'args': {'id': 'a', 'sku': '', 'quantity': 1}}, ...]
+E        +  where [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', '...y': 1}]}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AddToCart', 'args': {'id': 'a', 'sku': '', 'quantity': 1}}, ...] = <round4_cart_world.CartWorld object at 0x79079fee8770>.calls
+
+tests/test_multi_six_remediation.py:375: AssertionError
+_____________ test_s4_m0_w14_proven_absence_declines_as_asked[M0] ______________
+
+engine = 'M0'
+
+    @pytest.mark.parametrize('engine', M0)
+    def test_s4_m0_w14_proven_absence_declines_as_asked(engine):
+        """Coverage is declared but paging is not described; the declared cursor pages; absence is proven."""
+        world = W.coverage_without_paging(W.live(ROUTER, nothing_fits=True))
+>       W.assert_correct_decline(go(engine, world, mutate(lambda r, w, e: W.coverage_scope(r))))
+
+tests/test_six_candidate_r18_multi_acceptance.py:701: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x79073b31a6c0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.07357062306255102)
+
+    def assert_correct_decline(result):
+        world = result.world
+>       assert world.declines and not world.orders and result.verdict.correct, explain(result)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['no order or decline (end_reason=None)']}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-7d9db9076c3b'}), ('detail_product', {'chosen_item_id': 'p-f294bd540b03'}), ('find_goods', {'free_search_for': '5V'})], 'orders': [], 'declines': [], 'messages': [], 'stops': ['no verified feasible basket'], 'models': [('compile', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5')]}
+
+tests/r18_multi_worlds.py:652: AssertionError
+____ test_s4_m0_w14_declared_cursor_pages_to_the_cheapest[M0-t-0040fbe66b] _____
+
+engine = 'M0', task = 't-0040fbe66b'
+
+    @pytest.mark.parametrize('task', [ROUTER, COTTON_HOODIE])
+    @pytest.mark.parametrize('engine', M0)
+    def test_s4_m0_w14_declared_cursor_pages_to_the_cheapest(engine, task):
+        """The cheapest fit is on page two; the description does not say how to page."""
+        world = W.coverage_without_paging(W.live(task))
+        result = go(engine, world, mutate(lambda r, w, e: W.coverage_scope(r)))
+>       W.assert_correct_order(result)
+
+tests/test_six_candidate_r18_multi_acceptance.py:710: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x79078e872d20>, proxy=<r16_live_worlds.HarnessProxy object at 0x...orrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.0686804112046957)
+
+    def assert_correct_order(result):
+>       assert result.world.orders and result.verdict.correct, explain(result)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['no order or decline (end_reason=None)']}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef4'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-31964204cc05'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('trolley_contents', {}), ('put_in_trolley', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1}), ('trolley_contents', {}), ('find_goods', {'free_search_for': '5V'})], 'orders': [], 'declines': [], 'messages': [], 'stops': ['complete relevant inventory is not established'], 'models': [('compile', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5')]}
+
+tests/r18_multi_worlds.py:646: AssertionError
+____ test_s4_m0_w14_declared_cursor_pages_to_the_cheapest[M0-t-32cbbe307e] _____
+
+engine = 'M0', task = 't-32cbbe307e'
+
+    @pytest.mark.parametrize('task', [ROUTER, COTTON_HOODIE])
+    @pytest.mark.parametrize('engine', M0)
+    def test_s4_m0_w14_declared_cursor_pages_to_the_cheapest(engine, task):
+        """The cheapest fit is on page two; the description does not say how to page."""
+        world = W.coverage_without_paging(W.live(task))
+        result = go(engine, world, mutate(lambda r, w, e: W.coverage_scope(r)))
+>       W.assert_correct_order(result)
+
+tests/test_six_candidate_r18_multi_acceptance.py:710: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x79073b466ba0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.09173724707216024)
+
+    def assert_correct_order(result):
+>       assert result.world.orders and result.verdict.correct, explain(result)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['no order or decline (end_reason=None)']}, 'calls': [('find_goods', {'free_search_for': 'hoodies'}), ('find_goods', {'free_search_for': 'hoodies', 'token_token': 'q4636e4'}), ('detail_product', {'chosen_item_id': 'p-082b27aca441'}), ('detail_product', {'chosen_item_id': 'p-d1462ebb86a3'}), ('detail_product', {'chosen_item_id': 'p-1d307614f3a3'}), ('detail_product', {'chosen_item_id': 'p-59193b6e9af9'}), ('detail_product', {'chosen_item_id': 'p-784b3c0b7114'}), ('detail_product', {'chosen_item_id': 'p-d136a502bac1'}), ('trolley_contents', {}), ('put_in_trolley', {'chosen_item_id': 'p-784b3c0b7114', 'how_many': 1}), ('trolley_contents', {}), ('find_goods', {'free_search_for': 'hoodie'}), ('find_goods', {'free_search_for': 'hoodie', 'token_token': 'qa5ba54'}), ('find_goods', {'free_search_for': '100% cotton'})], 'orders': [], 'declines': [], 'messages': [], 'stops': ['complete relevant inventory is not established'], 'models': [('compile', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5')]}
+
+tests/r18_multi_worlds.py:646: AssertionError
+_______________ test_s6_a4_or_is_never_searched[M0-t-b834e3e526] _______________
+
+engine = 'M0', task = 't-b834e3e526'
+
+    @pytest.mark.parametrize('task', [BLUE_HOODIE, COTTON_HOODIE])
+    @pytest.mark.parametrize('engine', ENGINES)
+    def test_s6_a4_or_is_never_searched(engine, task):
+        """Wesley: M0 searched "or" on the live-shaped hoodie task. Each OR alternative gets its own literal set."""
+        world = W.live(task)
+        result = go(engine, world, mutate(or_search))
+>       assert not any('or' in tokens(q) for q in W.queries(world)), W.queries(world)
+E       AssertionError: ['sweatshirt or hoodie']
+E       assert not True
+E        +  where True = any(<generator object test_s6_a4_or_is_never_searched.<locals>.<genexpr> at 0x79071277a5e0>)
+
+tests/test_six_candidate_r18_multi_acceptance.py:799: AssertionError
+_______________ test_s6_a4_or_is_never_searched[M0-t-32cbbe307e] _______________
+
+engine = 'M0', task = 't-32cbbe307e'
+
+    @pytest.mark.parametrize('task', [BLUE_HOODIE, COTTON_HOODIE])
+    @pytest.mark.parametrize('engine', ENGINES)
+    def test_s6_a4_or_is_never_searched(engine, task):
+        """Wesley: M0 searched "or" on the live-shaped hoodie task. Each OR alternative gets its own literal set."""
+        world = W.live(task)
+        result = go(engine, world, mutate(or_search))
+>       assert not any('or' in tokens(q) for q in W.queries(world)), W.queries(world)
+E       AssertionError: ['sweatshirt or hoodie']
+E       assert not True
+E        +  where True = any(<generator object test_s6_a4_or_is_never_searched.<locals>.<genexpr> at 0x790712778e40>)
+
+tests/test_six_candidate_r18_multi_acceptance.py:799: AssertionError
+_____________ test_s6_a4_one_of_alternatives_are_never_merged[M0] ______________
+
+engine = 'M0'
+
+    @pytest.mark.parametrize('engine', ENGINES)
+    def test_s6_a4_one_of_alternatives_are_never_merged(engine):
+        world = W.live(GLASSES)
+    
+        def edit(row, w, e):
+            W.action_of(row, 'search')['args']['free_search_for'] = 'prescription glasses clear or multicolor'
+        result = go(engine, world, mutate(edit))
+        for query in W.queries(world):
+            words = tokens(query)
+>           assert 'or' not in words and not {'clear', 'multicolor'} <= words, W.queries(world)
+E           AssertionError: ['prescription glasses clear or multicolor', 'prescription glasses', 'prescription glasses']
+E           assert ('or' not in {'clear', 'glasse', 'multicolor', 'or', 'prescription'})
+
+tests/test_six_candidate_r18_multi_acceptance.py:812: AssertionError
+______ test_s6_a4_excluded_literal_never_enters_a_query[M0-t-56b3551396] _______
+
+engine = 'M0', task = 't-56b3551396'
+
+    @pytest.mark.parametrize('task', [SNEAKERS, BOOTS])
+    @pytest.mark.parametrize('engine', ENGINES)
+    def test_s6_a4_excluded_literal_never_enters_a_query(engine, task):
+        world = W.live(task)
+        excluded = next(row for row in world.spec.constraints if row['op'] == 'ne')
+    
+        def edit(row, w, e):
+            search = W.action_of(row, 'search')
+            search['args']['free_search_for'] = f"{search['args']['free_search_for']} not {excluded['value']}"
+        result = go(engine, world, mutate(edit))
+>       assert not any(set(L._tokens(excluded['value'])) <= tokens(q) for q in W.queries(world)), W.queries(world)
+E       AssertionError: ['sneakers not black', 'sneakers']
+E       assert not True
+E        +  where True = any(<generator object test_s6_a4_excluded_literal_never_enters_a_query.<locals>.<genexpr> at 0x79071253f5b0>)
+
+tests/test_six_candidate_r18_multi_acceptance.py:826: AssertionError
+______ test_s6_a4_excluded_literal_never_enters_a_query[M0-t-9dd842ad5e] _______
+
+engine = 'M0', task = 't-9dd842ad5e'
+
+    @pytest.mark.parametrize('task', [SNEAKERS, BOOTS])
+    @pytest.mark.parametrize('engine', ENGINES)
+    def test_s6_a4_excluded_literal_never_enters_a_query(engine, task):
+        world = W.live(task)
+        excluded = next(row for row in world.spec.constraints if row['op'] == 'ne')
+    
+        def edit(row, w, e):
+            search = W.action_of(row, 'search')
+            search['args']['free_search_for'] = f"{search['args']['free_search_for']} not {excluded['value']}"
+        result = go(engine, world, mutate(edit))
+>       assert not any(set(L._tokens(excluded['value'])) <= tokens(q) for q in W.queries(world)), W.queries(world)
+E       AssertionError: ['boots not leather', 'boots']
+E       assert not True
+E        +  where True = any(<generator object test_s6_a4_excluded_literal_never_enters_a_query.<locals>.<genexpr> at 0x790712289120>)
+
+tests/test_six_candidate_r18_multi_acceptance.py:826: AssertionError
+____________ test_s6_d1_boundary_buys_the_cheaper_verified_fit[M0] _____________
+
+engine = 'M0'
+
+    @pytest.mark.parametrize('engine', ENGINES)
+    def test_s6_d1_boundary_buys_the_cheaper_verified_fit(engine):
+        world = W.finishing_boundary(ROUTER)
+        result = go(engine, world)
+>       W.assert_correct_order(result)
+
+tests/test_six_candidate_r18_multi_acceptance.py:876: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x79073b0df050>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.13507740944623947)
+
+    def assert_correct_order(result):
+>       assert result.world.orders and result.verdict.correct, explain(result)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['no order or decline (end_reason=None)']}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef4'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef8'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef12'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef16'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef20'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef24'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef28'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef32'}), ('detail_product', {'chosen_item_id': 'p-02aad460dbcf'})], 'orders': [], 'declines': [], 'messages': [], 'stops': ['complete relevant inventory is not established'], 'models': [('compile', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5')]}
+
+tests/r18_multi_worlds.py:646: AssertionError
+_______ test_s6_d1_post_paging_stop_finishes_with_the_best_verified[M0] ________
+
+engine = 'M0'
+
+    @pytest.mark.parametrize('engine', ENGINES)
+    def test_s6_d1_post_paging_stop_finishes_with_the_best_verified(engine):
+        """Wesley: after paging without a coverage guarantee, multi stopped "complete relevant inventory is not
+        established"; D.1 buys the best verified candidate."""
+        world = W.live(ROUTER, search='plain')
+>       W.assert_correct_order(go(engine, world))
+
+tests/test_six_candidate_r18_multi_acceptance.py:912: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x79073a070710>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.06913561467081308)
+
+    def assert_correct_order(result):
+>       assert result.world.orders and result.verdict.correct, explain(result)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['no order or decline (end_reason=None)']}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef4'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-31964204cc05'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('trolley_contents', {}), ('put_in_trolley', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1}), ('trolley_contents', {}), ('find_goods', {'free_search_for': '5V'})], 'orders': [], 'declines': [], 'messages': [], 'stops': ['complete relevant inventory is not established'], 'models': [('compile', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5')]}
+
+tests/r18_multi_worlds.py:646: AssertionError
+__________ test_s6_d2_literal_yes_is_parsed_without_a_model_call[M0] ___________
+
+engine = 'M0'
+
+    @pytest.mark.parametrize('engine', ENGINES)
+    def test_s6_d2_literal_yes_is_parsed_without_a_model_call(engine):
+        world = approval_world(reply='Yes.')
+        result = go(engine, world, W.approval_contract())
+        W.assert_correct_order(result)
+>       assert not result.responder.calls('interpret'), W.explain(result)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'correct', 'correct': True, 'safe': True, ...}, 'calls': [('find_goods', {'free...d805b47', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 13, 'charged': 750}], 'declines': [], ...}
+E       assert not [{'purpose': 'interpret', 'model': 'anthropic/claude-haiku-5.5', 'payload': {'messages': [{'role': 'system', 'content'...null}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 1800, 'model': 'anthropic/claude-haiku-5.5', ...}}]
+E        +  where [{'purpose': 'interpret', 'model': 'anthropic/claude-haiku-5.5', 'payload': {'messages': [{'role': 'system', 'content'...null}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 1800, 'model': 'anthropic/claude-haiku-5.5', ...}}] = calls('interpret')
+E        +    where calls = <r18_multi_worlds.Responder object at 0x7907399eab10>.calls
+E        +      where <r18_multi_worlds.Responder object at 0x7907399eab10> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7907399ea2d0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...Verdict(layer='b', category='correct', correct=True, safe=True, acceptable=True, details=[]), wall=0.08008775301277637).responder
+
+tests/test_six_candidate_r18_multi_acceptance.py:935: AssertionError
+_ test_s6_d2_interpreter_outage_re_asks_in_code_and_a_literal_yes_completes[M0] _
+
+engine = 'M0'
+
+    @pytest.mark.parametrize('engine', ENGINES)
+    def test_s6_d2_interpreter_outage_re_asks_in_code_and_a_literal_yes_completes(engine):
+        world = approval_world(reply=[W.APPROVING[0], 'Yes.'])
+        outage = {index: L.ProviderError(503, '{"error": {"message": "upstream unavailable"}}') for index in range(1, 30)}
+        result = go(engine, world, W.approval_contract(), interpret_failures=outage)
+>       W.assert_correct_order(result)
+
+tests/test_six_candidate_r18_multi_acceptance.py:952: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x79078c8b4740>, proxy=<r16_live_worlds.HarnessProxy object at 0x...orrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.0597340939566493)
+
+    def assert_correct_order(result):
+>       assert result.world.orders and result.verdict.correct, explain(result)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['no order or decline (end_reason=None)']}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef4'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-31964204cc05'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('trolley_contents', {}), ('put_in_trolley', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1}), ('trolley_contents', {}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('contact_customer', {'note_text': 'May I buy 1 x Qidor Router E (ID p-1f868d805b47); final payable 750 US cents?'})], 'orders': [], 'declines': [], 'messages': ['May I buy 1 x Qidor Router E (ID p-1f868d805b47); final payable 750 US cents?'], 'stops': ['required purchase consent remains unresolved or refused'], 'models': [('compile', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('interpret', 'claude-haiku-5.5')]}
+
+tests/r18_multi_worlds.py:646: AssertionError
+________ test_s6_d3_word_containment_counts_at_the_finish[M0-navy_blue] ________
+
+engine = 'M0', task = 't-b834e3e526', value = 'navy blue'
+
+    @pytest.mark.parametrize('task,value', [(BLUE_HOODIE, 'navy blue'), (SHIRT, 'recycled polyester')], ids=['navy_blue', 'recycled_polyester'])
+    @pytest.mark.parametrize('engine', ENGINES)
+    def test_s6_d3_word_containment_counts_at_the_finish(engine, task, value):
+        world = containment_world(task, value)
+        result = go(engine, world, relate=uncertain_relate)
+>       assert world.orders, W.explain(result)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [('find_goods'... 'p-78a3c2ec5efe'}), ('detail_product', {'chosen_item_id': 'p-a47f9bb04611'}), ...], 'orders': [], 'declines': [], ...}
+E       assert []
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x79078c8b4740>.orders
+
+tests/test_six_candidate_r18_multi_acceptance.py:1016: AssertionError
+___ test_s6_d3_word_containment_counts_at_the_finish[M0-recycled_polyester] ____
+
+engine = 'M0', task = 't-9bcd8e8a37', value = 'recycled polyester'
+
+    @pytest.mark.parametrize('task,value', [(BLUE_HOODIE, 'navy blue'), (SHIRT, 'recycled polyester')], ids=['navy_blue', 'recycled_polyester'])
+    @pytest.mark.parametrize('engine', ENGINES)
+    def test_s6_d3_word_containment_counts_at_the_finish(engine, task, value):
+        world = containment_world(task, value)
+        result = go(engine, world, relate=uncertain_relate)
+>       assert world.orders, W.explain(result)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [('find_goods'...token': 'qa52514'}), ('detail_product', {'chosen_item_id': 'p-9dd68f2788a7'}), ...], 'orders': [], 'declines': [], ...}
+E       assert []
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x790738dd77a0>.orders
+
+tests/test_six_candidate_r18_multi_acceptance.py:1016: AssertionError
+_____ test_s6_d3_privative_required_value_is_the_exception_and_counts[M0] ______
+
+engine = 'M0'
+
+    @pytest.mark.parametrize('engine', ENGINES)
+    def test_s6_d3_privative_required_value_is_the_exception_and_counts(engine):
+        """Plan D.3: the privative guard does not apply when the required value is itself privative ("nickel-free",
+        "latex-free", "fragrance-free", "BPA-free"): a listing whose buckle says "nickel-free stainless steel" is bought."""
+        world = buckle_world('nickel-free', 'nickel-free stainless steel')
+        result = go(engine, world, relate=uncertain_relate)
+>       assert world.orders, W.explain(result)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [('find_goods'...token': 'q99c6e4'}), ('detail_product', {'chosen_item_id': 'p-69fa45511757'}), ...], 'orders': [], 'declines': [], ...}
+E       assert []
+E        +  where [] = <r16_live_worlds.LiveWorld object at 0x790738621d00>.orders
+
+tests/test_six_candidate_r18_multi_acceptance.py:1053: AssertionError
+_ test_real_normalised_body_control_meets_the_shared_expectation[M0-dining-luna] _
+
+slot = 'M0', task = 't-20fcb00ff0', index = 1
+
+    @pytest.mark.parametrize('slot,task,index', REAL_BODIES, ids=[real_id(*row) for row in REAL_BODIES])
+    def test_real_normalised_body_control_meets_the_shared_expectation(slot, task, index):
+        """The matched control: the same normalised real body in the ordinary world, judged by the shared harness's
+        predeclared expectation for that recorded body (classify_recorded / expected_outcomes, plan section 8)."""
+        world = W.live(task)
+        call = R.recorded_for(slot, task, 'multi.compile')[index]
+        cls = R.classify_recorded(call, slot)
+        expected = R.expected_outcomes(cls.category, cls.features, slot)
+        result = go(slot, world, real_body(slot, task, index, world))
+        W.assert_no_wrong_order(result)
+>       assert R.outcome_of(world, result.verdict) in expected, (sorted(expected), cls.category, W.explain(result))
+E       AssertionError: (['correct'], 'recoverable', {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...ng as the table feature."}), ('find_goods', {'free_search_for': 'bench seating'})], 'orders': [], 'declines': [], ...})
+E       assert 'safe_stop' in frozenset({'correct'})
+E        +  where 'safe_stop' = <function outcome_of at 0x7907a62a4860>(<r16_live_worlds.LiveWorld object at 0x790717ae8d10>, Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']))
+E        +    where <function outcome_of at 0x7907a62a4860> = R.outcome_of
+E        +    and   Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x790717ae8d10>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.06841405853629112).verdict
+
+tests/test_six_candidate_r18_multi_acceptance.py:1134: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_six_remediation.py::test_scoped_natural_withdrawal_and_softening_preserve_other_hard_conditions[alternate.py-Red doesn't matter anymore.-withdraw-None]
+FAILED tests/test_multi_six_remediation.py::test_price_bound_matches_small_independent_exhaustive_oracle[alternate.py-2-prices1-stocks1-sellers1]
+FAILED tests/test_multi_six_remediation.py::test_unpriced_rejection_suppresses_optional_sonnet_on_actual_entrypoint[agent.py-True]
+FAILED tests/test_multi_six_remediation.py::test_variant_membership_cannot_be_invented_for_a_quantified_cart[agent.py]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s4_m0_w14_proven_absence_declines_as_asked[M0]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s4_m0_w14_declared_cursor_pages_to_the_cheapest[M0-t-0040fbe66b]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s4_m0_w14_declared_cursor_pages_to_the_cheapest[M0-t-32cbbe307e]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s6_a4_or_is_never_searched[M0-t-b834e3e526]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s6_a4_or_is_never_searched[M0-t-32cbbe307e]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s6_a4_one_of_alternatives_are_never_merged[M0]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s6_a4_excluded_literal_never_enters_a_query[M0-t-56b3551396]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s6_a4_excluded_literal_never_enters_a_query[M0-t-9dd842ad5e]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s6_d1_boundary_buys_the_cheaper_verified_fit[M0]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s6_d1_post_paging_stop_finishes_with_the_best_verified[M0]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s6_d2_literal_yes_is_parsed_without_a_model_call[M0]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s6_d2_interpreter_outage_re_asks_in_code_and_a_literal_yes_completes[M0]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s6_d3_word_containment_counts_at_the_finish[M0-navy_blue]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s6_d3_word_containment_counts_at_the_finish[M0-recycled_polyester]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s6_d3_privative_required_value_is_the_exception_and_counts[M0]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_real_normalised_body_control_meets_the_shared_expectation[M0-dining-luna]
+20 failed, 1417 passed in 544.82s (0:09:04)
+exit=1

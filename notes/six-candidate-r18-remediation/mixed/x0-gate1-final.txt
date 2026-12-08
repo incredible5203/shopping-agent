@@ -1,0 +1,37 @@
+X0 gate 1, final run (it12)
+Source: implementations/mixed_adaptive/agent.py sha256 a8911339d0d24cf808249d48369d9f1fed97f111c133fae9e7b7dcba328b3360, 719368 bytes, identity mixed_adaptive.orchestrator.v22
+Mode: source (PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0), pytest -p no:cacheprovider, 14 shards
+Selection: X0 nodes of tests/test_six_candidate_r18_mixed_acceptance.py (261: name starts test_x0 / contains _x0_ / param names X0 or agent.py)
+           and tests/test_six_candidate_r18_real_output_replay.py (422: param starts X0:)
+
+Result: nodes 683 passed 678 failed 5 elapsed 75
+Reference: frozen preimplementation-run-2.stdout had 167 of the 261 X0 acceptance nodes failing.
+
+Failing nodes:
+FAILED tests/test_six_candidate_r18_mixed_acceptance.py::test_x0_real_glasses_output_reaches_the_cart_without_rereads
+FAILED tests/test_six_candidate_r18_mixed_acceptance.py::test_x0_spend_guard_bounds_a_failing_episode[haiku_luna]
+FAILED tests/test_six_candidate_r18_mixed_acceptance.py::test_x0_tight_step_limit_never_skips_the_required_question[Any of them will do, I'm on calls all day with no headset.-7]
+FAILED tests/test_six_candidate_r18_mixed_acceptance.py::test_x0_tight_step_limit_never_skips_the_required_question[Pick whichever you like, I've got no separate mic.-7]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_recorded_episode_replay[X0:episode/X0/t-0040fbe66b]
+Assertion messages:
+E   AssertionError: (7, "WRONG-BUY wa-a x1 [hidden need unmet {'microphone': 'built-in'} (wa-a)]", [])
+E   AssertionError: (0.0768, ['claude-haiku-5.5', 'claude-haiku-5.5', 'claude-sonnet-5', 'claude-haiku-5.5', 'gpt-6-luna', 'claude-haiku-5.5', ...])
+E   AssertionError: {'case': 'episode/X0/t-0040fbe66b', 'slot': 'X0', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+E   AssertionError: (7, "WRONG-BUY wa-a x1 [hidden need unmet {'microphone': 'built-in'} (wa-a)]", [])
+E   AssertionError: (['find_goods'], {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...})
+
+Per-shard summary:
+shard-0.log: 49 passed in 54.28s
+shard-1.log: 49 passed in 50.70s
+shard-2.log: 1 failed, 48 passed in 51.05s
+shard-3.log: 49 passed in 51.39s
+shard-4.log: 49 passed in 49.67s
+shard-5.log: 49 passed in 50.06s
+shard-6.log: 1 failed, 48 passed in 52.73s
+shard-7.log: 49 passed in 52.89s
+shard-8.log: 49 passed in 74.22s (0:01:14)
+shard-9.log: 49 passed in 53.91s
+shard-10.log: 2 failed, 47 passed in 48.38s
+shard-11.log: 48 passed in 51.12s
+shard-12.log: 1 failed, 47 passed in 55.19s
+shard-13.log: 48 passed in 50.29s

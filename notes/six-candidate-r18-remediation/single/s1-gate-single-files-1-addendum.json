@@ -1,0 +1,4 @@
+{
+ "amends": "s1-gate-single-files-1.json (other_engine_note)",
+ "correction": "tests/test_review_candidate_build.py::test_delivered_review_filename_runs_actual_entrypoint_offline[single_precision|multi_optimizer|mixed_adaptive] do not load implementations/*/alternate.py. They fail because the gate ran from a snapshot whose notes/ directory is a symlink to the checkout, which the review builder rejects ('unsafe generated output destination'). The same three nodes fail on the baseline snapshot with the pre-change S1 bytes (c1fafbcf). They were not run in the checkout itself, because the builder writes under notes/."
+}

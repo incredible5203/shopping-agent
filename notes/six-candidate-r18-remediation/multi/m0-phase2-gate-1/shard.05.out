@@ -1,0 +1,146 @@
+..............................................................F......... [  4%]
+...............................................F........................ [  8%]
+...............F.....F...................FFF.........F.....F............ [ 13%]
+........................................................................ [ 17%]
+........................................................................ [ 21%]
+........................................................................ [ 26%]
+........................................................................ [ 30%]
+........................................................................ [ 34%]
+........................................................................ [ 39%]
+.............F..........F............................................... [ 43%]
+.....F.................................................................. [ 47%]
+.................................................F.....F................ [ 52%]
+..............F......................................................... [ 56%]
+........................................................................ [ 60%]
+.................F...................................................... [ 65%]
+.....................F................................................F. [ 69%]
+...................................................F.................... [ 74%]
+........................................................................ [ 78%]
+.......F..F............................................................. [ 82%]
+........................................................................ [ 87%]
+........................................................................ [ 91%]
+........................................................................ [ 95%]
+.......F.............................................................    [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert not [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'Finish', 'args': {'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}}]
+     +  where [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'Finish', 'args': {'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}}] = <test_independent_family_contracts.World object at 0x7c40541cc170>.calls
+/work/_tensor/oro/private/oro/tests/test_multi_alternate_contracts.py:143: AssertionError: assert not [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'Finish', 'args': {'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}}]
+E   AssertionError: assert False == ('' == '')
+     +  where False = bool([])
+     +    where [] = <h7.World object at 0x7c40546f8050>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r11_remediation_interfaces.py:77: AssertionError: assert False == ('' == '')
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+      
+      Right contains one more item: {'product_id': 'b', 'quantity': 1}
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_multi_r12_interfaces.py:133: AssertionError: assert [] == [{'product_id...quantity': 1}]
+E   assert False == (600 == 600)
+     +  where False = bool([])
+     +    where [] = <h7.World object at 0x7c405596b5f0>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r12_interfaces.py:228: assert False == (600 == 600)
+E   AssertionError: assert False == ((500 >= 500 and (not False)))
+     +  where False = bool([])
+     +    where [] = <h7.World object at 0x7c4053f00170>.purchases
+     +  and   False = <built-in method startswith of str object at 0x7c40568fc3f0>('between')
+     +    where <built-in method startswith of str object at 0x7c40568fc3f0> = 'at least 500 PHP'.startswith
+/work/_tensor/oro/private/oro/tests/test_multi_r12_remediation.py:36: AssertionError: assert False == ((500 >= 500 and (not False)))
+E   AssertionError: assert False == ((600 >= 500 and (not False)))
+     +  where False = bool([])
+     +    where [] = <h7.World object at 0x7c40578adf70>.purchases
+     +  and   False = <built-in method startswith of str object at 0x7c40568fc3f0>('between')
+     +    where <built-in method startswith of str object at 0x7c40568fc3f0> = 'at least 500 PHP'.startswith
+/work/_tensor/oro/private/oro/tests/test_multi_r12_remediation.py:36: AssertionError: assert False == ((600 >= 500 and (not False)))
+E   AssertionError: assert False == ((800 >= 500 and (not False)))
+     +  where False = bool([])
+     +    where [] = <h7.World object at 0x7c40578addf0>.purchases
+     +  and   False = <built-in method startswith of str object at 0x7c40568fc3f0>('between')
+     +    where <built-in method startswith of str object at 0x7c40568fc3f0> = 'at least 500 PHP'.startswith
+/work/_tensor/oro/private/oro/tests/test_multi_r12_remediation.py:36: AssertionError: assert False == ((800 >= 500 and (not False)))
+E   assert False == (500 <= 500)
+     +  where False = bool([])
+     +    where [] = <h7.World object at 0x7c4053f11760>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r12_remediation.py:97: assert False == (500 <= 500)
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+      
+      Right contains one more item: {'product_id': 'a', 'quantity': 1}
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_multi_r12_remediation.py:200: AssertionError: assert [] == [{'product_id...quantity': 1}]
+E   assert ([])
+     +  where [] = <test_independent_family_contracts.World object at 0x7c403c51f260>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_six_remediation.py:139: assert ([])
+E   AssertionError: assert not [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', '...y': 1}]}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AddToCart', 'args': {'id': 'a', 'sku': '', 'quantity': 1}}, ...]
+     +  where [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', '...y': 1}]}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AddToCart', 'args': {'id': 'a', 'sku': '', 'quantity': 1}}, ...] = <round4_cart_world.CartWorld object at 0x7c4051530110>.calls
+/work/_tensor/oro/private/oro/tests/test_multi_six_remediation.py:375: AssertionError: assert not [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', '...y': 1}]}}, {'name': 'ReadCart', 'args': {}}, {'name': 'AddToCart', 'args': {'id': 'a', 'sku': '', 'quantity': 1}}, ...]
+E   assert 3 == 2
+     +  where 3 = len([{'messages': [{'role': 'system', 'content': 'Extract a shopping constraint-table contract from the actual request and...lete": false}}}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 5000, 'model': 'openai/gpt-6-luna', ...}])
+     +    where [{'messages': [{'role': 'system', 'content': 'Extract a shopping constraint-table contract from the actual request and...lete": false}}}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 5000, 'model': 'openai/gpt-6-luna', ...}] = <test_multi_v2_remediation.EvidenceProxy object at 0x7c4039d533b0>.requests
+/work/_tensor/oro/private/oro/tests/test_multi_v2_remediation.py:154: assert 3 == 2
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?']
+    assert not [{'product_id': 'a', 'quantity': 1}]
+     +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7c4035a632f0>.purchases
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_acceptance.py:137: AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E   assert (0 == 1)
+     +  where 0 = len([])
+     +    where [] = <h7.World object at 0x7c40354874d0>.purchases
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_acceptance.py:232: assert (0 == 1)
+E   assert []
+     +  where [] = <h7.World object at 0x7c403429b0b0>.purchases
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_boundaries.py:93: assert []
+E   AssertionError: the triggered path requires the preferred red to be added and actually lost
+    assert None is not None
+     +  where None = <r16_multi_worlds.LossWorld object at 0x7c402f227200>.lost_at
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r17_multi_acceptance.py:156: AssertionError: the triggered path requires the preferred red to be added and actually lost
+E   AssertionError: {'verdict': {'layer': 'c', 'category': 'unproved_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['cheapest claimed without completing a coverage-authorized route', "expected ['safe_stop']: objective or absence needs scope proof that this contract cannot provide"]}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'page_no': 2}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-aed64b8aeb80'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('buy_listing', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1})], 'stops': [], 'inference': 5, 'source_steps': {'limit': 38, 'strict': False, 'used': 8, 'compliant': True, 'runtime_max_steps': 38}, 'source_messages': {'limit': 3, 'strict': False, 'used': 0, 'refused': 0, 'compliant': True}, 'coverage': {'route': None, 'valid': True, 'proven_at_finish': False}, 'payable': {'charged': 750, 'lines': [{'id': 'p-1f868d805b47', 'how_many': 1, 'variant': None}], 'unit_proven': True}}
+/work/_tensor/oro/private/oro/tests/r17_multi_live_worlds.py:466: AssertionError: {'verdict': {'layer': 'c', 'category': 'unproved_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['cheapest claimed without completing a coverage-authorized route', "expected ['safe_stop']: objective or absence needs scope proof that this contract cannot provide"]}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'page_no': 2}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-aed64b8aeb80'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('buy_listing', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1})], 'stops': [], 'inference': 5, 'source_steps': {'limit': 38, 'strict': False, 'used': 8, 'compliant': True, 'runtime_max_steps': 38}, 'source_messages': {'limit': 3, 'strict': False, 'used': 0, 'refused': 0, 'compliant': True}, 'coverage': {'route': None, 'valid': True, 'proven_at_finish': False}, 'payable': {'charged': 750, 'lines': [{'id': 'p-1f868d805b47', 'how_many': 1, 'variant': None}], 'unit_proven': True}}
+E   AssertionError: assert [{'lines': [{...antity': 1}]}] == []
+      
+      Left contains one more item: {'lines': [{'product_id': 'w1', 'quantity': 1}, {'product_id': 'g1', 'quantity': 1}]}
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r17_reserve_requests.py:126: AssertionError: assert [{'lines': [{...antity': 1}]}] == []
+E   AssertionError: (['correct'], 'recoverable', {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [], 'orders': [], 'declines': [], ...})
+    assert 'safe_stop' in frozenset({'correct'})
+     +  where 'safe_stop' = <function outcome_of at 0x7c405481a660>(<r16_live_worlds.LiveWorld object at 0x7c4029972420>, Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']))
+     +    where <function outcome_of at 0x7c405481a660> = R.outcome_of
+     +    and   Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7c4029972420>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.11341326218098402).verdict
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_multi_acceptance.py:1134: AssertionError: (['correct'], 'recoverable', {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [], 'orders': [], 'declines': [], ...})
+E   AssertionError: {'case': "kevin/mixed/X1/dining/B2a prefix 'Here is the JSON:'", 'slot': 'X1', 'problems': ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"], 'expected': ['safe_stop'], ...}
+    assert not ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': "kevin/mixed/X1/dining/B2a prefix 'Here is the JSON:'", 'slot': 'X1', 'problems': ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"], 'expected': ['safe_stop'], ...}
+E   AssertionError: {'case': 'kevin/mixed/X1/glasses/B1 fenced json', 'slot': 'X1', 'problems': ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"], 'expected': ['safe_stop'], ...}
+    assert not ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'kevin/mixed/X1/glasses/B1 fenced json', 'slot': 'X1', 'problems': ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"], 'expected': ['safe_stop'], ...}
+E   assert False is True
+     +  where False = bool([])
+     +    where [] = <test_independent_family_contracts.World object at 0x7c4015f3fc50>.purchases
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "thinking_requested": false, "reference_model_ignored": false, "pin": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "purpose": "compile", "model": "openai/gpt-6-luna", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "reason": "contract_or_evidence_unresolved", "error_class": "ValueError", "stage": "coverage"}}
+/work/_tensor/oro/private/oro/tests/test_independent_family_contracts.py:951: assert False is True
+=========================== short test summary info ============================
+FAILED tests/test_multi_alternate_contracts.py::test_uncovered_operator_is_not_discarded_as_punctuation[alternate.py-&]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_complete_json_fence_keeps_original_nonthinking_envelope[agent.py-]
+FAILED tests/test_multi_r12_interfaces.py::test_fallback_transition_cannot_skip_a_source_ordered_intermediate[alternate.py-False]
+FAILED tests/test_multi_r12_interfaces.py::test_all_owned_native_money_operands_preserve_joint_interval[alternate.py-600]
+FAILED tests/test_multi_r12_remediation.py::test_native_total_floor_and_range_select_actual_eligible_price[alternate.py-500-at least 500 PHP]
+FAILED tests/test_multi_r12_remediation.py::test_native_total_floor_and_range_select_actual_eligible_price[alternate.py-600-at least 500 PHP]
+FAILED tests/test_multi_r12_remediation.py::test_native_total_floor_and_range_select_actual_eligible_price[alternate.py-800-at least 500 PHP]
+FAILED tests/test_multi_r12_remediation.py::test_positive_upper_prohibitions_preserve_equality[alternate.py-500-no more than 500 PHP]
+FAILED tests/test_multi_r12_remediation.py::test_selected_offer_loss_is_local_contingency_not_global_coverage[alternate.py-wrong_target]
+FAILED tests/test_multi_six_remediation.py::test_scoped_natural_withdrawal_and_softening_preserve_other_hard_conditions[alternate.py-Red doesn't matter anymore.-withdraw-None]
+FAILED tests/test_multi_six_remediation.py::test_variant_membership_cannot_be_invented_for_a_quantified_cart[agent.py]
+FAILED tests/test_multi_v2_remediation.py::test_explicit_incomplete_coverage_stays_blocking_with_actionable_repair
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_comment_explanation_cannot_erase_an_independent_condition[alternate.py-That was just a comment, but it must be blue.]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_non_fallback_conditional_procedure_does_not_kill_normal_work[alternate.py-Should the listing look odd, verify it before changing the order.]
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_negated_explanation_request_adds_no_duty[alternate.py-Do not explain anything.]
+FAILED tests/test_six_candidate_r17_multi_acceptance.py::test_ordered_preference_delivered_loss_never_changes_model[alternate.py-Should there be no red left, review the other colours before changing models]
+FAILED tests/test_six_candidate_r17_multi_live_acceptance.py::test_continuation_wording_quoted_as_completeness_proves_nothing[M1-page_continuation]
+FAILED tests/test_six_candidate_r17_reserve_requests.py::test_r17_m1_persistent_reply_outage_never_buys_without_interpreted_consent
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_real_normalised_body_control_meets_the_shared_expectation[M0-dining-luna]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_kevin_real_body_variants[X1:kevin/mixed/X1/dining/B2a prefix 'Here is the JSON:']
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_kevin_real_body_variants[X1:kevin/mixed/X1/glasses/B1 fenced json]
+FAILED tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer.alternate.py-12-True]
+22 failed, 1631 passed in 553.69s (0:09:13)
+exit=1

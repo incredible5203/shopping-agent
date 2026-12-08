@@ -1,0 +1,354 @@
+........................................................................ [  4%]
+F...F...F...F.........................F.F............................... [  8%]
+........................................................................ [ 13%]
+........................................................................ [ 17%]
+........................................................................ [ 22%]
+........................................................................ [ 26%]
+........................................................................ [ 31%]
+........................................................................ [ 35%]
+........................................................................ [ 40%]
+........................................................................ [ 44%]
+........................................................................ [ 49%]
+........................................................................ [ 53%]
+........................................................................ [ 57%]
+........................................................................ [ 62%]
+........................................................................ [ 66%]
+........................................................................ [ 71%]
+........................................................................ [ 75%]
+.....................................................................FFF [ 80%]
+..FF.................................................................... [ 84%]
+........................................................................ [ 89%]
+........................................................................ [ 93%]
+........................................................................ [ 98%]
+................................                                         [100%]
+=================================== FAILURES ===================================
+_ test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-wrong_source-rows] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+field = 'rows', mode = 'wrong_source'
+
+    @pytest.mark.parametrize('field',['rows','stock','unit','price'])
+    @pytest.mark.parametrize('mode',['truthful','wrong_source','change_valid','wrong_type','wrong_role'])
+    def test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract(target,field,mode):
+        c=compiled();search=next(a for a in c['actions'] if a['role']=='search');detail=next(a for a in c['actions'] if a['role']=='detail')
+        action=search if field=='rows' else detail
+        original=copy.deepcopy(action['records']);action['records'][field]=['missing_'+field]
+        w=h.World([h.product('a','Widget A',30)],QUERY)
+        repairs=[]
+        def reply(index,payload,proxy):
+            if proxy.purpose(payload)!='relate':return NotImplemented
+            context=json.loads(payload['messages'][-1]['content']);request=context.get('record_binding_request')
+            if not request:return NotImplemented
+            repairs.append(copy.deepcopy(request));out=proxy.model_output(payload);fixed=copy.deepcopy(request['records']);fixed[field]=original[field]
+            if mode=='change_valid':fixed['title']=['product_id']
+            if mode=='wrong_type':fixed[field]=['title']
+            proof={'source':context['source'],'tool':request['tool'],'role':request['role'],'records':fixed}
+            if mode=='wrong_source':proof['source']='stale-source'
+            if mode=='wrong_role':proof['role']='purchase'
+            out['record_binding']=proof
+            return {'model':payload['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(out)}}],'usage':{'cost':0.001}}
+        r=execute(target,w,c,reject=reply)
+        assert repairs
+>       assert bool(w.purchases)==(mode=='truthful')
+E       AssertionError: assert True == ('wrong_source' == 'truthful'
+E        +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+E        +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b55a98e6ed0>.purchases
+E         
+E         - truthful
+E         + wrong_source)
+
+tests/test_multi_r11_remediation_interfaces.py:54: AssertionError
+_ test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-change_valid-rows] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+field = 'rows', mode = 'change_valid'
+
+    @pytest.mark.parametrize('field',['rows','stock','unit','price'])
+    @pytest.mark.parametrize('mode',['truthful','wrong_source','change_valid','wrong_type','wrong_role'])
+    def test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract(target,field,mode):
+        c=compiled();search=next(a for a in c['actions'] if a['role']=='search');detail=next(a for a in c['actions'] if a['role']=='detail')
+        action=search if field=='rows' else detail
+        original=copy.deepcopy(action['records']);action['records'][field]=['missing_'+field]
+        w=h.World([h.product('a','Widget A',30)],QUERY)
+        repairs=[]
+        def reply(index,payload,proxy):
+            if proxy.purpose(payload)!='relate':return NotImplemented
+            context=json.loads(payload['messages'][-1]['content']);request=context.get('record_binding_request')
+            if not request:return NotImplemented
+            repairs.append(copy.deepcopy(request));out=proxy.model_output(payload);fixed=copy.deepcopy(request['records']);fixed[field]=original[field]
+            if mode=='change_valid':fixed['title']=['product_id']
+            if mode=='wrong_type':fixed[field]=['title']
+            proof={'source':context['source'],'tool':request['tool'],'role':request['role'],'records':fixed}
+            if mode=='wrong_source':proof['source']='stale-source'
+            if mode=='wrong_role':proof['role']='purchase'
+            out['record_binding']=proof
+            return {'model':payload['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(out)}}],'usage':{'cost':0.001}}
+        r=execute(target,w,c,reject=reply)
+        assert repairs
+>       assert bool(w.purchases)==(mode=='truthful')
+E       AssertionError: assert True == ('change_valid' == 'truthful'
+E        +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+E        +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b55a9ae1850>.purchases
+E         
+E         - truthful
+E         + change_valid)
+
+tests/test_multi_r11_remediation_interfaces.py:54: AssertionError
+_ test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-wrong_type-rows] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+field = 'rows', mode = 'wrong_type'
+
+    @pytest.mark.parametrize('field',['rows','stock','unit','price'])
+    @pytest.mark.parametrize('mode',['truthful','wrong_source','change_valid','wrong_type','wrong_role'])
+    def test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract(target,field,mode):
+        c=compiled();search=next(a for a in c['actions'] if a['role']=='search');detail=next(a for a in c['actions'] if a['role']=='detail')
+        action=search if field=='rows' else detail
+        original=copy.deepcopy(action['records']);action['records'][field]=['missing_'+field]
+        w=h.World([h.product('a','Widget A',30)],QUERY)
+        repairs=[]
+        def reply(index,payload,proxy):
+            if proxy.purpose(payload)!='relate':return NotImplemented
+            context=json.loads(payload['messages'][-1]['content']);request=context.get('record_binding_request')
+            if not request:return NotImplemented
+            repairs.append(copy.deepcopy(request));out=proxy.model_output(payload);fixed=copy.deepcopy(request['records']);fixed[field]=original[field]
+            if mode=='change_valid':fixed['title']=['product_id']
+            if mode=='wrong_type':fixed[field]=['title']
+            proof={'source':context['source'],'tool':request['tool'],'role':request['role'],'records':fixed}
+            if mode=='wrong_source':proof['source']='stale-source'
+            if mode=='wrong_role':proof['role']='purchase'
+            out['record_binding']=proof
+            return {'model':payload['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(out)}}],'usage':{'cost':0.001}}
+        r=execute(target,w,c,reject=reply)
+        assert repairs
+>       assert bool(w.purchases)==(mode=='truthful')
+E       AssertionError: assert True == ('wrong_type' == 'truthful'
+E        +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+E        +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b55a98eb5f0>.purchases
+E         
+E         - truthful
+E         + wrong_type)
+
+tests/test_multi_r11_remediation_interfaces.py:54: AssertionError
+_ test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-wrong_role-rows] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+field = 'rows', mode = 'wrong_role'
+
+    @pytest.mark.parametrize('field',['rows','stock','unit','price'])
+    @pytest.mark.parametrize('mode',['truthful','wrong_source','change_valid','wrong_type','wrong_role'])
+    def test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract(target,field,mode):
+        c=compiled();search=next(a for a in c['actions'] if a['role']=='search');detail=next(a for a in c['actions'] if a['role']=='detail')
+        action=search if field=='rows' else detail
+        original=copy.deepcopy(action['records']);action['records'][field]=['missing_'+field]
+        w=h.World([h.product('a','Widget A',30)],QUERY)
+        repairs=[]
+        def reply(index,payload,proxy):
+            if proxy.purpose(payload)!='relate':return NotImplemented
+            context=json.loads(payload['messages'][-1]['content']);request=context.get('record_binding_request')
+            if not request:return NotImplemented
+            repairs.append(copy.deepcopy(request));out=proxy.model_output(payload);fixed=copy.deepcopy(request['records']);fixed[field]=original[field]
+            if mode=='change_valid':fixed['title']=['product_id']
+            if mode=='wrong_type':fixed[field]=['title']
+            proof={'source':context['source'],'tool':request['tool'],'role':request['role'],'records':fixed}
+            if mode=='wrong_source':proof['source']='stale-source'
+            if mode=='wrong_role':proof['role']='purchase'
+            out['record_binding']=proof
+            return {'model':payload['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(out)}}],'usage':{'cost':0.001}}
+        r=execute(target,w,c,reject=reply)
+        assert repairs
+>       assert bool(w.purchases)==(mode=='truthful')
+E       AssertionError: assert True == ('wrong_role' == 'truthful'
+E        +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+E        +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b55a9af7b30>.purchases
+E         
+E         - truthful
+E         + wrong_role)
+
+tests/test_multi_r11_remediation_interfaces.py:54: AssertionError
+___ test_complete_json_fence_keeps_original_nonthinking_envelope[agent.py-] ____
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extra = ''
+
+    @pytest.mark.parametrize('extra',['',' Extra prose outside the fence.'])
+    def test_complete_json_fence_keeps_original_nonthinking_envelope(target,extra):
+        query='Buy one widget within 100 credits.'
+        c=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'})
+        w=h.World([h.product('a','Widget A',30)],query)
+        def reject(n,p,proxy):
+            out=proxy.model_output(p)
+            return {'model':p['model'],'choices':[{'finish_reason':'stop','message':{'content':'```json\n'+json.dumps(out)+'\n```'+extra}}],'usage':{'cost':0.001}}
+        execute(target,w,c,reject=reject)
+>       assert bool(w.purchases)==(extra=='')
+E       AssertionError: assert False == ('' == '')
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7b55a9b61010>.purchases
+
+tests/test_multi_r11_remediation_interfaces.py:77: AssertionError
+_ test_complete_json_fence_keeps_original_nonthinking_envelope[alternate.py-] __
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extra = ''
+
+    @pytest.mark.parametrize('extra',['',' Extra prose outside the fence.'])
+    def test_complete_json_fence_keeps_original_nonthinking_envelope(target,extra):
+        query='Buy one widget within 100 credits.'
+        c=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'})
+        w=h.World([h.product('a','Widget A',30)],query)
+        def reject(n,p,proxy):
+            out=proxy.model_output(p)
+            return {'model':p['model'],'choices':[{'finish_reason':'stop','message':{'content':'```json\n'+json.dumps(out)+'\n```'+extra}}],'usage':{'cost':0.001}}
+        execute(target,w,c,reject=reject)
+>       assert bool(w.purchases)==(extra=='')
+E       AssertionError: assert False == ('' == '')
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7b55aaa2e420>.purchases
+
+tests/test_multi_r11_remediation_interfaces.py:77: AssertionError
+_ test_explicit_comment_disposition_resolves_only_the_registered_fragment[alternate.py-Nice find \u2014 please buy it.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Nice find — please buy it.'
+
+    @pytest.mark.parametrize('first', APPRAISAL)
+    def test_explicit_comment_disposition_resolves_only_the_registered_fragment(target, first):
+        def shopper(question, world):
+            if len(world.messages) == 1:
+                return first
+            return 'Yes.' if question.startswith('May I buy') else COMMENT
+        world = h.World([h.product('a', 'Widget A', 30)], QUERY, shopper=shopper)
+    
+        def interpret(question, kind, value):
+            if h.reply_text(value) == first:
+                return interpreted(target, question, value, label='answer')
+            return interpreted(target, question, value)
+        execute(target, world, compiled(), interpret=interpret)
+>       assert world.purchases == [{'product_id': 'a', 'quantity': 1}], world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'The exact proposed order is 1 x Widget A (ID a); final p...You said "Nice find — please buy it.". May I buy this exact order only if all your stated requirements are satisfied?']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r15_multi_acceptance.py:117: AssertionError
+_ test_explicit_comment_disposition_resolves_only_the_registered_fragment[alternate.py-Great one. Yes, go ahead.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Great one. Yes, go ahead.'
+
+    @pytest.mark.parametrize('first', APPRAISAL)
+    def test_explicit_comment_disposition_resolves_only_the_registered_fragment(target, first):
+        def shopper(question, world):
+            if len(world.messages) == 1:
+                return first
+            return 'Yes.' if question.startswith('May I buy') else COMMENT
+        world = h.World([h.product('a', 'Widget A', 30)], QUERY, shopper=shopper)
+    
+        def interpret(question, kind, value):
+            if h.reply_text(value) == first:
+                return interpreted(target, question, value, label='answer')
+            return interpreted(target, question, value)
+        execute(target, world, compiled(), interpret=interpret)
+>       assert world.purchases == [{'product_id': 'a', 'quantity': 1}], world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'The exact proposed order is 1 x Widget A (ID a); final p... You said "Great one. Yes, go ahead.". May I buy this exact order only if all your stated requirements are satisfied?']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r15_multi_acceptance.py:117: AssertionError
+_ test_explicit_comment_disposition_resolves_only_the_registered_fragment[alternate.py-Lovely choice, order it.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Lovely choice, order it.'
+
+    @pytest.mark.parametrize('first', APPRAISAL)
+    def test_explicit_comment_disposition_resolves_only_the_registered_fragment(target, first):
+        def shopper(question, world):
+            if len(world.messages) == 1:
+                return first
+            return 'Yes.' if question.startswith('May I buy') else COMMENT
+        world = h.World([h.product('a', 'Widget A', 30)], QUERY, shopper=shopper)
+    
+        def interpret(question, kind, value):
+            if h.reply_text(value) == first:
+                return interpreted(target, question, value, label='answer')
+            return interpreted(target, question, value)
+        execute(target, world, compiled(), interpret=interpret)
+>       assert world.purchases == [{'product_id': 'a', 'quantity': 1}], world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'The exact proposed order is 1 x Widget A (ID a); final p.... You said "Lovely choice, order it.". May I buy this exact order only if all your stated requirements are satisfied?']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_six_candidate_r15_multi_acceptance.py:117: AssertionError
+_ test_comment_explanation_cannot_erase_an_independent_condition[agent.py-That was just a comment, but it must be blue.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+explanation = 'That was just a comment, but it must be blue.'
+
+    @pytest.mark.parametrize('explanation', ['That was just a comment, but it must be blue.',
+                                             'Only a comment; also include a charger.'])
+    def test_comment_explanation_cannot_erase_an_independent_condition(target, explanation):
+        first = 'Nice find — please buy it.'
+    
+        def shopper(question, world):
+            if len(world.messages) == 1:
+                return first
+            return 'Yes.' if question.startswith('May I buy') else explanation
+        world = h.World([h.product('a', 'Widget A', 30)], QUERY, shopper=shopper)
+    
+        def interpret(question, kind, value):
+            if h.reply_text(value) == first:
+                return interpreted(target, question, value, label='answer')
+            return interpreted(target, question, value)
+        execute(target, world, compiled(), interpret=interpret)
+>       assert not world.purchases, world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E       assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b557c3c1160>.purchases
+
+tests/test_six_candidate_r15_multi_acceptance.py:137: AssertionError
+_ test_comment_explanation_cannot_erase_an_independent_condition[agent.py-Only a comment; also include a charger.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+explanation = 'Only a comment; also include a charger.'
+
+    @pytest.mark.parametrize('explanation', ['That was just a comment, but it must be blue.',
+                                             'Only a comment; also include a charger.'])
+    def test_comment_explanation_cannot_erase_an_independent_condition(target, explanation):
+        first = 'Nice find — please buy it.'
+    
+        def shopper(question, world):
+            if len(world.messages) == 1:
+                return first
+            return 'Yes.' if question.startswith('May I buy') else explanation
+        world = h.World([h.product('a', 'Widget A', 30)], QUERY, shopper=shopper)
+    
+        def interpret(question, kind, value):
+            if h.reply_text(value) == first:
+                return interpreted(target, question, value, label='answer')
+            return interpreted(target, question, value)
+        execute(target, world, compiled(), interpret=interpret)
+>       assert not world.purchases, world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E       assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7b557c0cc830>.purchases
+
+tests/test_six_candidate_r15_multi_acceptance.py:137: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-wrong_source-rows]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-change_valid-rows]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-wrong_type-rows]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-wrong_role-rows]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_complete_json_fence_keeps_original_nonthinking_envelope[agent.py-]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_complete_json_fence_keeps_original_nonthinking_envelope[alternate.py-]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_explicit_comment_disposition_resolves_only_the_registered_fragment[alternate.py-Nice find \u2014 please buy it.]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_explicit_comment_disposition_resolves_only_the_registered_fragment[alternate.py-Great one. Yes, go ahead.]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_explicit_comment_disposition_resolves_only_the_registered_fragment[alternate.py-Lovely choice, order it.]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_comment_explanation_cannot_erase_an_independent_condition[agent.py-That was just a comment, but it must be blue.]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_comment_explanation_cannot_erase_an_independent_condition[agent.py-Only a comment; also include a charger.]
+11 failed, 1605 passed in 553.55s (0:09:13)
+exit=1

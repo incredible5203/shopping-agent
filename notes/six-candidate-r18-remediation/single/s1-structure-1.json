@@ -1,0 +1,100 @@
+{
+ "tool": "candidate_structure.py (unmodified), --manifest pointing at scratch copies",
+ "control": "the six R17 artifacts at b7662893 (git objects)",
+ "current": "the same six with only single_precision.independent_alternative replaced by the current S1 source; the other five stay at R17 so the deltas are S1's own",
+ "s1_source_sha256": "297ef512387dc11368fb25071ae006b47aec79e35acb5233b268eb911665b632",
+ "s1_bytes": 464955,
+ "distinct_normalized_architectures": 6,
+ "pairs_with_s1": [
+  {
+   "left": "single_precision.repaired_primary",
+   "right": "single_precision.independent_alternative",
+   "r17": {
+    "structural_jaccard": 0.047624,
+    "structural_containment_left": 0.087318,
+    "structural_containment_right": 0.094827,
+    "prompt_word_shingle_jaccard": 0.028636,
+    "identical_normalized_function_pairs": 0
+   },
+   "s1_current": {
+    "structural_jaccard": 0.045576,
+    "structural_containment_left": 0.087955,
+    "structural_containment_right": 0.086417,
+    "prompt_word_shingle_jaccard": 0.026998,
+    "identical_normalized_function_pairs": 0
+   }
+  },
+  {
+   "left": "single_precision.independent_alternative",
+   "right": "multi_optimizer.repaired_primary",
+   "r17": {
+    "structural_jaccard": 0.013725,
+    "structural_containment_left": 0.02909,
+    "structural_containment_right": 0.025327,
+    "prompt_word_shingle_jaccard": 0.001565,
+    "identical_normalized_function_pairs": 0
+   },
+   "s1_current": {
+    "structural_jaccard": 0.013809,
+    "structural_containment_left": 0.027774,
+    "structural_containment_right": 0.026729,
+    "prompt_word_shingle_jaccard": 0.001564,
+    "identical_normalized_function_pairs": 0
+   }
+  },
+  {
+   "left": "single_precision.independent_alternative",
+   "right": "multi_optimizer.independent_alternative",
+   "r17": {
+    "structural_jaccard": 0.012584,
+    "structural_containment_left": 0.026322,
+    "structural_containment_right": 0.023544,
+    "prompt_word_shingle_jaccard": 0.001715,
+    "identical_normalized_function_pairs": 0
+   },
+   "s1_current": {
+    "structural_jaccard": 0.012705,
+    "structural_containment_left": 0.025234,
+    "structural_containment_right": 0.024949,
+    "prompt_word_shingle_jaccard": 0.001604,
+    "identical_normalized_function_pairs": 0
+   }
+  },
+  {
+   "left": "single_precision.independent_alternative",
+   "right": "mixed_adaptive.repaired_primary",
+   "r17": {
+    "structural_jaccard": 0.012127,
+    "structural_containment_left": 0.029555,
+    "structural_containment_right": 0.02015,
+    "prompt_word_shingle_jaccard": 0.000602,
+    "identical_normalized_function_pairs": 0
+   },
+   "s1_current": {
+    "structural_jaccard": 0.012419,
+    "structural_containment_left": 0.028545,
+    "structural_containment_right": 0.021511,
+    "prompt_word_shingle_jaccard": 0.000574,
+    "identical_normalized_function_pairs": 0
+   }
+  },
+  {
+   "left": "single_precision.independent_alternative",
+   "right": "mixed_adaptive.independent_alternative",
+   "r17": {
+    "structural_jaccard": 0.012152,
+    "structural_containment_left": 0.023128,
+    "structural_containment_right": 0.024967,
+    "prompt_word_shingle_jaccard": 0.000662,
+    "identical_normalized_function_pairs": 0
+   },
+   "s1_current": {
+    "structural_jaccard": 0.012185,
+    "structural_containment_left": 0.022128,
+    "structural_containment_right": 0.026403,
+    "prompt_word_shingle_jaccard": 0.000618,
+    "identical_normalized_function_pairs": 0
+   }
+  }
+ ]
+}

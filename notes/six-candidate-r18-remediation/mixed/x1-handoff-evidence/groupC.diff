@@ -1,0 +1,267 @@
+--- alternate.r18-start.py	2026-12-08 05:22:53.359665145 +0100
++++ forkC/private/oro/implementations/mixed_adaptive/alternate.py	2026-12-08 06:45:19.495277776 +0100
+@@ -1171,7 +1171,35 @@
+         if record['field']=='@title' and record.get('op')=='contains':
+             if not isinstance(value,str) or not isinstance(expected,str) or not expected.strip():return None
+             return bool(re.search(r'(?<!\w)'+re.escape(' '.join(expected.casefold().split()))+r'(?!\w)',' '.join(value.casefold().split())))
+-        return self.relation(value,expected,record.get('op','eq'),unit,expected_unit)
++        verdict=self.relation(value,expected,record.get('op','eq'),unit,expected_unit)
++        if verdict is not True and not record.get('reference') and record.get('op','eq') in {'eq','contains'} and self.word_containment(record,value,unit,expected_unit):return True
++        return verdict
++
++    def word_containment(self, record, value, unit, expected_unit):
++        """Finish containment of one quoted text property (plan D.3).
++
++        The required value must be a plain word literal quoted by its own
++        shopper clause; the observed listing value must contain its words, in
++        order, with no negating or privative word beyond the value's own.
++        Numbers, signs and units are never bridged, and a pseudo-field or an
++        unobserved field is never read through this rule.
++        """
++        expected=record.get('value');field=record.get('field')
++        if not isinstance(expected,str) or not isinstance(value,str) or unit or expected_unit or record.get('unit'):return False
++        if not isinstance(field,str) or field.startswith('@'):return False
++        plain=r"[^\W\d_]+(?:[ '-][^\W\d_]+)*"
++        if not re.fullmatch(plain,expected.strip()) or not re.fullmatch(r"[^\W\d_]+(?:(?:[ '/,-]|, )[^\W\d_]+)*",value.strip()):return False
++        def words(text):
++            tokens=re.findall(r'[^\W\d_]+',text.casefold())
++            return [token[:-1] if len(token)>3 and token.endswith('s') and not token.endswith('ss') else token for token in tokens]
++        need,have,said=words(expected),words(value),words(str(record.get('quote','')))
++        if not need or len(need)>4 or not self.intent(record.get('quote'),record.get('source','query')):return False
++        within=lambda part,whole:any(whole[index:index+len(part)]==part for index in range(len(whole)-len(part)+1))
++        if not within(need,said) or not within(need,have):return False
++        start=next(index for index in range(len(have)-len(need)+1) if have[index:index+len(need)]==need)
++        rest=have[:start]+have[start+len(need):]
++        blockers={'no','not','non','without','free','faux','anti','fake','imitation','mock','pseudo','zero','except','minus','lacking','or','either','nor'}
++        return not any(word in blockers or len(word)>4 and word.endswith('less') for word in rest)
+ 
+     def expression(self, tree, key):
+         operator,payload = next(iter(tree.items()))
+@@ -1568,6 +1596,37 @@
+             if better:return False if feasible is True else None
+         return True
+ 
++    def finish_optimal(self, lines):
++        """The purchase gate's objective proof, with the boundary finish (D.1).
++
++        Proven optimality always decides first. Only in a direct-purchase
++        world (the finish is one commit step) and only when no step beyond
++        the actual finishing reserve remains, a price objective accepts the
++        cheapest verified feasible basket among the opened listings, unless a
++        shopper sentence asked for certainty about the optimum. A cheaper
++        verified basket still refuses; unopened listings stay unknown.
++        """
++        verdict=self.optimal(lines)
++        if verdict is not None or self.goals.get('objective',{}).get('kind')!='payable_total' or self.goals.get('requires_cart'):return verdict
++        if self.limit-self.step>self.reserve()['steps'] or self.certainty_demanded() or self.feasible(lines) is not True:return None
++        selected=self.payable(lines)
++        if selected is None:return None
++        for alternative in self.alternatives():
++            if not all(self.listings.get((line['id'],line.get('sku','')),{}).get('opened') for line in alternative) or self.feasible(alternative) is not True:continue
++            cost=self.payable(alternative)
++            if cost is None:return None
++            if cost<selected:return False
++        return True
++
++    def certainty_demanded(self):
++        """A shopper sentence that conditions the order on certainty about the
++        optimum ("Only buy it if you're sure it's the cheapest")."""
++        for document in self.documents.values():
++            if document.get('role')!='shopper' or not isinstance(document.get('value'),str):continue
++            for sentence in re.split(r'(?<=[.!?;])\s+',document['value'].casefold().replace('\u2019',"'")):
++                if re.search(r"\b(?:sure|certain|certainty|confirm|confirmed|guarantee|guaranteed|definitely|verified|proven|positive)\b",sentence) and re.search(r"\b(?:cheapest|lowest|least expensive|cheaper|best price|best deal)\b",sentence):return True
++        return False
++
+     def reserve(self):
+         """Count the actual pending transaction chain, sharing exact refreshes."""
+         duties=[row for row in self.goals.get('duties',[]) if row.get('required',True)]
+@@ -1884,7 +1943,7 @@
+             lines = self.action_lines(action,interface)
+             if not self.cart_offer_current(lines):raise ContractError('selected exact SKU needs current stock and price after cart mutation')
+             if not self.payable_bounds(lines):raise ContractError('exact payable violates a retained strict or conditional money bound')
+-            if self.pending or not lines or self.feasible(lines,require_cart=self.goals.get('requires_cart',False)) is not True or self.optimal(lines) is not True:
++            if self.pending or not lines or self.feasible(lines,require_cart=self.goals.get('requires_cart',False)) is not True or self.finish_optimal(lines) is not True:
+                 raise ContractError('purchase proof is incomplete or infeasible')
+             for duty in self.goals.get('duties',[]):
+                 if duty.get('required',True) and duty['id'] not in self.duties_done:
+@@ -2253,6 +2312,7 @@
+         words=sentence.casefold().strip(' ,.!;').replace('’',"'")
+         # Discourse adverbs around a complete production add no content.
+         words=re.sub(r'^(?:(?:ja|honestly|well|really)\s*,?\s+)+','',words);words=re.sub(r'(?:,?\s+(?:really|honestly|either way|sorry|thanks|thank you|cheers|[a-z]+ly))+$','',words)
++        if self.fresh_indifference(source,words):return True
+         field_words=[word for word in re.findall(r'[a-z0-9]+',str(question.get('field','')).casefold()) if len(word)>2]
+         alternatives=r'(?:one|ones|option|options|type|kind|of them'+''.join('|'+re.escape(word) for word in field_words)+r')'
+         if re.fullmatch(r"(?:whichever|whatever|any) "+alternatives+r"|(?:pick|choose|take) (?:whichever|whatever|any)(?: "+alternatives+r")?(?: you (?:like|want|prefer|fancy))?|(?:it's |that's )?up to you|(?:it's |that's )?your (?:call|choice|pick)|surprise me",words):return True
+@@ -2279,6 +2339,30 @@
+         if rest in ([],['either','way']):return True
+         return bool(rest[:1]==['about'] and rest[1:] and set(rest[1:])<=field|{'the','it','this','that','property','kind','type'})
+ 
++    def fresh_indifference(self, source, words):
++        """Fresh complete indifference productions about the asked property (W18).
++
++        A sentence joining such clauses counts only when each clause is one of
++        them or a bare go-ahead. A bare go-ahead clause counts only beside an
++        indifference clause of the same reply. Any other clause (a stated
++        situation, a need, a condition) is never absorbed here.
++        """
++        core=re.compile(r"(?:that|this|it)(?: (?:bit|part|one|detail|side|aspect|feature))?(?:'s| is) not (?:important|a priority|a big deal|a concern)(?: (?:to|for) (?:me|us))?"
++            r"|not something (?:i|we) care about|(?:i'm|i am|we're|we are) not (?:particular|fussy|fussed|bothered|picky)(?: (?:about|on) (?:that|this|it))?"
++            r"|(?:i've|i have|we've|we have)(?: got)? no (?:strong |real |particular )?(?:opinion|view|preference|feeling)s?(?: (?:there|here|either way|(?:on|about) (?:that|this|it)))?"
++            r"|(?:whichever|whatever)(?: one)? you (?:reckon|think|like|prefer|choose|pick|decide|fancy)"
++            r"|(?:it's|it is|that's|that is|they're|they are)(?: all)? the same to (?:me|us)|(?:it's|that's|it is|that is) your (?:call|choice|pick)"
++            r"|(?:so )?(?:any|either)(?: one| of them)? (?:will|would) do")
++        bare=re.compile(r"(?:so |and )?(?:just )?(?:go ahead|pick (?:one|any(?: one)?)|you pick|you choose|take your pick)")
++        def clauses(text):
++            text=' '.join(str(text).casefold().replace('\u2019',"'").split())
++            return [part.strip(' .!?') for part in re.split(r'\s*[,;.!?]\s*',text) if part.strip(' .!?')]
++        parts=clauses(words)
++        if not parts or not all(core.fullmatch(part) or bare.fullmatch(part) for part in parts):return False
++        if any(core.fullmatch(part) for part in parts):return True
++        reply=self.documents.get(source,{}).get('value')
++        return isinstance(reply,str) and any(core.fullmatch(part) for part in clauses(reply))
++
+     def optional_property_response(self, source, text):
+         """Account only for the delivered property and its committed decisions.
+ 
+@@ -3392,7 +3476,9 @@
+         if self.unknown_order or self.accepted_order or self.pending:return proposed
+         try:copy.deepcopy(self).safety(copy.deepcopy(proposed));return proposed
+         except ContractError as error:
+-            if 'reserve' not in str(error):return proposed
++            # A model that proposes nothing, beside a verified basket, leaves
++            # the finish to this proof (D.1); otherwise nothing is dispatched.
++            if 'reserve' not in str(error) and (proposed is not None or not self.goals or not self.verified_finish_basket()):return proposed
+         except (ValueError,TypeError,KeyError,AttributeError):return proposed
+         options=[];checks=0
+         def offer(interface,lines=None,question=None,membership_lines=None):
+@@ -3447,15 +3533,30 @@
+                 for duty in self.goals.get('duties',[]):
+                     if duty.get('approval') and duty['id'] not in self.duties_done:offer(interface,current,{'kind':'approval','duty':duty['id']})
+         if not current and not self.cart_stale:
+-            baskets=list(itertools.islice(self.alternatives(),32))
++            opened=lambda lines:all(self.listings.get((line['id'],line.get('sku','')),{}).get('opened') for line in lines)
++            baskets=list(itertools.islice((lines for lines in self.alternatives() if opened(lines)),32))
++            if self.goals.get('objective',{}).get('kind')=='payable_total':
++                # Spend the bounded checks on the cheapest verified baskets.
++                def cost(lines):
++                    try:total=self.payable(lines) if self.feasible(lines) is True else None
++                    except (ContractError,ValueError,TypeError,KeyError,ArithmeticError):total=None
++                    return (total is None,total if total is not None else 0)
++                baskets.sort(key=cost)
+             complete_available=any(self.feasible(lines) is True for lines in baskets)
+             for index,lines in enumerate(baskets):
+                 if index>=32 or len(options)>=4:break
+                 if any(not self.listings.get((line['id'],line.get('sku','')),{}).get('opened') for line in lines):continue
+                 feasible=self.feasible(lines)
++                direct=feasible is True and not self.goals.get('requires_cart') and len(lines)==1
+                 for interface in self.interfaces:
+                     if feasible is True and interface['effect']=='cart_insert' and self.goals.get('requires_cart'):
+                         for line in lines:offer(interface,[line])
++                    # Direct-purchase worlds: the exact single line itself,
++                    # preceded by its own consent where a duty requires one.
++                    if direct and interface['effect']=='purchase' and interface.get('slots',{}).get('id'):offer(interface,lines)
++                    if direct and interface['effect']=='ask':
++                        for duty in self.goals.get('duties',[]):
++                            if duty.get('approval') and duty['id'] not in self.duties_done:offer(interface,lines,{'kind':'approval','duty':duty['id']})
+                     if interface['effect']=='ask' and feasible is None and not complete_available:
+                         for line in lines:
+                             item=str(line['item']);key=(line['id'],line.get('sku',''))
+@@ -3463,6 +3564,16 @@
+                             offer(interface,question={'kind':'membership','item':item,'key':list(key)},membership_lines=lines)
+         return min(enumerate(options),key=lambda pair:(-pair[1][0],pair[0]))[1][2] if options else proposed
+ 
++    def verified_finish_basket(self):
++        """Whether the actual cart or an opened basket is feasible with every
++        hard value checked: the only state in which the runtime finishes for
++        a model that proposed no action."""
++        opened=lambda lines:all(self.listings.get((line['id'],line.get('sku','')),{}).get('opened') for line in lines)
++        try:
++            if self.actual_cart and not self.cart_stale and self.feasible(self.actual_cart) is True:return True
++            return any(self.feasible(lines) is True for lines in itertools.islice((lines for lines in self.alternatives() if opened(lines)),32))
++        except (ContractError,ValueError,TypeError,KeyError,IndexError,ArithmeticError):return False
++
+     def dialogue_recovery_root(self, source, purpose):
+         seen=set();document=self.documents.get(source,{})
+         while source not in seen:
+@@ -3489,7 +3600,81 @@
+         stock=self.listings.get(key,{}).get('stock');usage=sum(line['quantity'] for line in current)
+         return not (stock is False or type(stock) is int and stock<usage or any(self.eligible(str(line['item']),key) is False for line in current))
+ 
++    def search_tokens(self):
++        """Whole source tokens: shopper text and delivered records, case folded."""
++        found=set()
++        def take(text):
++            for piece in str(text).casefold().replace('\u2019',"'").split():
++                piece=piece.strip('.,;:!?"\'()[]{}<>')
++                if piece:found.add(piece);found.update(part for part in re.split(r'[-/]',piece) if part)
++        def walk(data,depth=0):
++            if depth>8:return
++            if isinstance(data,dict):
++                for key,value in data.items():take(key);walk(value,depth+1)
++            elif isinstance(data,list):
++                for value in data[:200]:walk(value,depth+1)
++            elif isinstance(data,(str,int,float)) and not isinstance(data,bool):take(data)
++        for document in self.documents.values():walk(document.get('value'))
++        return found
++
++    def literal_problem(self, literal, tokens):
++        """Why a search literal is not a checked source literal, or None."""
++        if not isinstance(literal,str) or re.search(r'[<>{}\[\]|]',literal):return 'template'
++        words=[piece.strip('.,;:!?"\'()') for piece in literal.casefold().replace('\u2019',"'").split()]
++        words=[word for word in words if word]
++        if not words or len(words)>4:return 'length'
++        if {'or','nor'}&set(words):return 'or'
++        if not any(re.search(r'[^\W\d_]',word) for word in words):return 'numeric'
++        if set(words)<={'product','products','item','items','goods','thing','things','stuff','anything','something','query','keyword','keywords','search','term','terms'}:return 'placeholder'
++        known=lambda word:word in tokens or word+'s' in tokens or word+'es' in tokens or word.endswith('s') and word[:-1] in tokens
++        return None if all(known(word) for word in words) else 'invented'
++
++    def checked_search(self, proposed):
++        """Check-only search literals with a mode hint (plan A.4).
++
++        Only a fresh query (every present free-text argument is a required
++        schema argument) is checked; a continuation call is cursor mode and
++        stays with its own checks, and an empty value is the unfiltered mode. A literal that is not made of source tokens
++        (at most four, no "or", not numeric-only, not a template or a bare
++        placeholder kind) is replaced by the code ladder: the searched item's
++        own kind literal, one OR alternative at a time, singular head noun
++        first and then as quoted. Without a checked literal nothing changes.
++        """
++        if not isinstance(proposed,dict) or not isinstance(proposed.get('args'),dict) or not self.goals:return proposed
++        try:interface=self.interface(proposed.get('tool'),proposed['args'])
++        except (ContractError,KeyError,TypeError,AttributeError):return proposed
++        if interface.get('effect')!='discover':return proposed
++        parameters=self.tools.get(proposed['tool'],{}).get('parameters',{})
++        schema=parameters.get('properties',{}) if isinstance(parameters,dict) else {}
++        required=parameters.get('required',[]) if isinstance(parameters,dict) else []
++        fixed=interface.get('when',{}) if isinstance(interface.get('when'),dict) else {}
++        free=[name for name,value in proposed['args'].items() if isinstance(value,str) and name not in fixed]
++        if not isinstance(schema,dict) or not isinstance(required,list) or len(free)!=1 or free[0] not in required or not isinstance(schema.get(free[0]),dict) or schema[free[0]].get('type')!='string':return proposed
++        name=free[0]
++        if not proposed['args'][name].strip():return proposed
++        tokens=self.search_tokens()
++        if self.literal_problem(proposed['args'][name],tokens) is None:return proposed
++        items=self.goals.get('items',{})
++        item=str(interface.get('item')) if str(interface.get('item')) in items else next((key for key in items if not self.inventory_complete(key)),next(iter(items),None))
++        record=items.get(item,{})
++        if record.get('generic') or not isinstance(record.get('kind'),str):return proposed
++        sent={encoded((document['action'].get('args') or {}).get(name)) for document in self.documents.values() if isinstance(document.get('action'),dict) and document['action'].get('tool')==proposed['tool']}
++        ladder=[]
++        for alternative in re.split(r'\s+or\s+|\s*/\s*|\s*,\s*',record['kind'].casefold()):
++            words=alternative.split()
++            if not words:continue
++            head=words[-1]
++            if len(head)>3 and head.endswith('s') and head[-2] not in 'seiu':ladder.append(' '.join(words[:-1]+[head[:-1]]))
++            ladder.append(' '.join(words))
++        ladder=[literal for literal in dict.fromkeys(ladder) if self.literal_problem(literal,tokens) is None]
++        if not ladder:return proposed
++        literal=next((literal for literal in ladder if encoded(literal) not in sent),ladder[0])
++        action=copy.deepcopy(proposed);action['args'][name]=literal
++        return action
++
+     def response_recovery(self, proposed):
++        checked=self.checked_search(proposed)
++        if encoded(checked)!=encoded(proposed):return checked
+         refreshed=self.recover_current_offer(proposed)
+         if encoded(refreshed)!=encoded(proposed):return refreshed
+         if isinstance(proposed,dict) and self.churn_removal(proposed):

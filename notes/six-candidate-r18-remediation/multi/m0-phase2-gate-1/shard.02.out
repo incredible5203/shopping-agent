@@ -1,0 +1,259 @@
+..................F...........................................F......... [  4%]
+........................................................................ [  8%]
+..........F..........F..F.F..............FFF.........F.................. [ 13%]
+......F................................................................. [ 17%]
+........................................................................ [ 21%]
+......F................................................................. [ 26%]
+........................................................................ [ 30%]
+........................................................................ [ 34%]
+........................................................................ [ 39%]
+...................F...F............................F................... [ 43%]
+..F..................................................................... [ 47%]
+........................................................................ [ 52%]
+.F.............F..............F.......................................F. [ 56%]
+.............F..............F........................................... [ 60%]
+........................................................................ [ 65%]
+..................F.................F................................... [ 69%]
+.......................................FF..FF......F............FF.F..F. [ 74%]
+........................................................................ [ 78%]
+.........................F..F..F..F..................................... [ 82%]
+........................................................................ [ 87%]
+........................................................................ [ 91%]
+.......................................................F...F............ [ 95%]
+.....................................................................    [100%]
+=================================== FAILURES ===================================
+E   AssertionError: An explicitly zero-billed rejection preserves optional specialist eligibility
+    assert 'anthropic/claude-sonnet-5' in ['anthropic/claude-haiku-5.5', 'anthropic/claude-haiku-5.5']
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v22", "thinking_requested": false, "reference_model_ignored": false, "pin": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v22", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3", "status": 429, "outcome": "explicit_rejection", "payload_bytes": 13939, "output_budget": 5000, "elapsed_seconds": 7.719267159700394e-05, "specialist_attempts": 0, "estimated_prompt_tokens": 16041, "output_reserve_tokens": 5000, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v22", "purpose": "compile", "hash": "287d78e13a3efefb7f856d423b3f540a765e80fa5ca2057eede004d72acf2f8c"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v22", "purpose": "compile", "model": "openai/gpt-6-luna", "thinking_requested": false, "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3", "status": null, "outcome": "successful", "payload_bytes": 13939, "output_budget": 5000, "elapsed_seconds": 0.005420666188001633, "specialist_attempts": 0, "estimated_prompt_tokens": 16032, "output_reserve_tokens": 5000, "context_margin_tokens": 32768, "model_context_tokens": 1050000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v22", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v22", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v22", "purpose": "relate", "hash": "2506b01d4d976925a1c54793dda0fd201fb84093812209e24179779044e7278a"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v22", "purpose": "relate", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd", "status": null, "outcome": "successful", "payload_bytes": 3409, "output_budget": 1800, "elapsed_seconds": 0.00021574459969997406, "specialist_attempts": 0, "estimated_prompt_tokens": 5511, "output_reserve_tokens": 1800, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "store_profile", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v22", "mode": "focused_bounds", "confidence": 0.25, "profile_revision": 1, "sample_count": 1, "category_count": 1}}
+{"oro_telemetry": {"event": "current_physical_certificate_reused", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v22", "phase": "before_approval"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v22", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v22", "purpose": "interpret", "hash": "f2b275a7872a8be98d151ee3be1665975c774db6c74637048dd2b5a7bd9528d7"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v22", "purpose": "interpret", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616", "status": null, "outcome": "successful", "payload_bytes": 8005, "output_budget": 1800, "elapsed_seconds": 0.00023487955331802368, "specialist_attempts": 0, "estimated_prompt_tokens": 10107, "output_reserve_tokens": 1800, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v22", "kind": "approval", "resolved": true, "request_revision": 0}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v22", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "interpretation_reused", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v22", "reason": "fresh physical facts match the prior scoped semantic evidence"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v22", "effect": "terminal", "terminal": true, "nested_source": false}}
+/work/_tensor/oro/private/oro/tests/test_independent_family_contracts.py:652: AssertionError: An explicitly zero-billed rejection preserves optional specialist eligibility
+E   AssertionError: assert not [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'Finish', 'args': {'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}}]
+     +  where [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'Finish', 'args': {'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}}] = <test_independent_family_contracts.World object at 0x7483fefcaf60>.calls
+/work/_tensor/oro/private/oro/tests/test_multi_alternate_contracts.py:143: AssertionError: assert not [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'Finish', 'args': {'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+      
+      Right contains one more item: {'product_id': 'a', 'quantity': 1}
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_multi_r11_remediation.py:98: AssertionError: assert [] == [{'product_id...quantity': 1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+      
+      Right contains one more item: {'product_id': 'a', 'quantity': 1}
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_multi_r12_interfaces.py:218: AssertionError: assert [] == [{'product_id...quantity': 1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+      
+      Right contains one more item: {'product_id': 'a', 'quantity': 1}
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_multi_r12_interfaces.py:251: AssertionError: assert [] == [{'product_id...quantity': 1}]
+E   assert False == (2 == 2)
+     +  where False = bool([])
+     +    where [] = <h7.World object at 0x7483ff6bc5c0>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r12_interfaces.py:278: assert False == (2 == 2)
+E   AssertionError: assert False == ((500 >= 500 and (not False)))
+     +  where False = bool([])
+     +    where [] = <h7.World object at 0x748401569010>.purchases
+     +  and   False = <built-in method startswith of str object at 0x748401226970>('between')
+     +    where <built-in method startswith of str object at 0x748401226970> = 'no cheaper than 500 PHP'.startswith
+/work/_tensor/oro/private/oro/tests/test_multi_r12_remediation.py:36: AssertionError: assert False == ((500 >= 500 and (not False)))
+E   AssertionError: assert False == ((600 >= 500 and (not False)))
+     +  where False = bool([])
+     +    where [] = <h7.World object at 0x7483ff0da7b0>.purchases
+     +  and   False = <built-in method startswith of str object at 0x748401226970>('between')
+     +    where <built-in method startswith of str object at 0x748401226970> = 'no cheaper than 500 PHP'.startswith
+/work/_tensor/oro/private/oro/tests/test_multi_r12_remediation.py:36: AssertionError: assert False == ((600 >= 500 and (not False)))
+E   AssertionError: assert False == ((800 >= 500 and (not False)))
+     +  where False = bool([])
+     +    where [] = <h7.World object at 0x7483ff0e0080>.purchases
+     +  and   False = <built-in method startswith of str object at 0x748401226970>('between')
+     +    where <built-in method startswith of str object at 0x748401226970> = 'no cheaper than 500 PHP'.startswith
+/work/_tensor/oro/private/oro/tests/test_multi_r12_remediation.py:36: AssertionError: assert False == ((800 >= 500 and (not False)))
+E   assert False == (300 <= 500)
+     +  where False = bool([])
+     +    where [] = <h7.World object at 0x7483ff2f9190>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r12_remediation.py:97: assert False == (300 <= 500)
+E   assert []
+     +  where [] = <h7.World object at 0x7483fcfa0800>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r2_remediation.py:231: assert []
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+     +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7483f2bfcc50>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r6_remediation.py:143: AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E   AssertionError: assert True is ('&' in '.,')
+     +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+     +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7483e8a875c0>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_six_remediation.py:213: AssertionError: assert True is ('&' in '.,')
+E   AssertionError: assert ('anthropic/claude-sonnet-5' in ['openai/gpt-6-luna', 'anthropic/claude-haiku-5.5', 'anthropic/claude-haiku-5.5']) is True
+     +  where 'anthropic/claude-sonnet-5' = f.SONNET
+/work/_tensor/oro/private/oro/tests/test_multi_six_remediation.py:344: AssertionError: assert ('anthropic/claude-sonnet-5' in ['openai/gpt-6-luna', 'anthropic/claude-haiku-5.5', 'anthropic/claude-haiku-5.5']) is True
+E   assert (not [] and not [{'name': 'message', 'args': {'content': 'Please clarify the exact monetary requirement "capped at 30 credits": state ...its. You said "At most 30 credits.". May I buy this exact order only if all your stated requirements are satisfied?'}}])
+     +  where [] = <h7.World object at 0x7483e6ef7650>.purchases
+     +  and   [{'name': 'message', 'args': {'content': 'Please clarify the exact monetary requirement "capped at 30 credits": state ...its. You said "At most 30 credits.". May I buy this exact order only if all your stated requirements are satisfied?'}}] = <h7.World object at 0x7483e6ef7650>.calls
+/work/_tensor/oro/private/oro/tests/test_multi_specialization_common.py:126: assert (not [] and not [{'name': 'message', 'args': {'content': 'Please clarify the exact monetary requirement "capped at 30 credits": state ...its. You said "At most 30 credits.". May I buy this exact order only if all your stated requirements are satisfied?'}}])
+E   AssertionError: assert 'ready' == 'unknown'
+      
+      - unknown
+      + ready
+----------------------------- Captured stdout call -----------------------------
+ORO_MULTI_POLICY {"case": "joint-near-width-adverse", "common": {"lines": [{"id": "p1-0", "item": "1", "quantity": 1, "sku": ""}, {"id": "p3-0", "item": "3", "quantity": 1, "sku": ""}, {"id": "p5-0", "item": "5", "quantity": 1, "sku": ""}, {"id": "p7-0", "item": "7", "quantity": 1, "sku": ""}, {"id": "p9-0", "item": "9", "quantity": 1, "sku": ""}, {"id": "p0-0", "item": "0", "quantity": 1, "sku": ""}, {"id": "p2-0", "item": "2", "quantity": 1, "sku": ""}, {"id": "p4-0", "item": "4", "quantity": 1, "sku": ""}, {"id": "p6-0", "item": "6", "quantity": 1, "sku": ""}, {"id": "p8-0", "item": "8", "quantity": 1, "sku": ""}], "pending": [], "reason": "frontier exhausted with verified selection", "state": "ready", "visited": 996}, "common_commit": "d90ceede6513bab0a37c72b6f77636b3f3343eef", "trial": {"lines": [{"id": "p1-0", "item": "1", "quantity": 1, "sku": ""}, {"id": "p3-0", "item": "3", "quantity": 1, "sku": ""}, {"id": "p5-0", "item": "5", "quantity": 1, "sku": ""}, {"id": "p7-0", "item": "7", "quantity": 1, "sku": ""}, {"id": "p9-0", "item": "9", "quantity": 1, "sku": ""}, {"id": "p0-0", "item": "0", "quantity": 1, "sku": ""}, {"id": "p2-0", "item": "2", "quantity": 1, "sku": ""}, {"id": "p4-0", "item": "4", "quantity": 1, "sku": ""}, {"id": "p6-0", "item": "6", "quantity": 1, "sku": ""}, {"id": "p8-0", "item": "8", "quantity": 1, "sku": ""}], "pending": [], "reason": "global inventory scope is incomplete", "state": "unknown", "support": {"arcs": 0, "cache_hits": 0, "evaluations": 0, "probes": 0, "pruned": 0, "relation_cache_hits": 1005, "relation_evaluations": 500, "truncated": false, "work": 0}, "work": 0}}
+/work/_tensor/oro/private/oro/tests/test_multi_specialization_policy.py:229: AssertionError: assert 'ready' == 'unknown'
+E   AssertionError: (['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".'], ['It has to be steel, actually.'])
+    assert None == ['sb']
+     +  where None = bought()
+     +    where bought = <r15_multi_worlds.VariantWorld object at 0x7483e547bc50>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_acceptance.py:484: AssertionError: (['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".'], ['It has to be steel, actually.'])
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?']
+    assert not [{'product_id': 'a', 'quantity': 1}]
+     +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7483e08de750>.purchases
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_boundaries.py:113: AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E   AssertionError: assert None == ['h1-r']
+     +  where None = bought()
+     +    where bought = <test_six_candidate_r15_multi_historical_regressions.LossWorld object at 0x7483e0871f40>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_historical_regressions.py:272: AssertionError: assert None == ['h1-r']
+E   AssertionError: assert 'a' in ('d', None)
+     +  where 'a' = <function bought at 0x7484006a09a0>({'purchases': [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}], 'steps': 9, 'questions': 1, 'inferences': 6, ...})
+     +    where <function bought at 0x7484006a09a0> = <module 'test_multi_specialization_policy' from '/work/_tensor/oro/private/oro/tests/test_multi_specialization_policy.py'>.bought
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:471: AssertionError: assert 'a' in ('d', None)
+E   AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [], 'stops': ['contract_or_evidence_unresolved'], 'inference': 3}
+    assert []
+     +  where [] = <r16_live_worlds.LiveWorld object at 0x7483ddec4110>.calls
+     +    where <r16_live_worlds.LiveWorld object at 0x7483ddec4110> = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7483ddec4110>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.025625274516642094).world
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_live_acceptance.py:500: AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [], 'stops': ['contract_or_evidence_unresolved'], 'inference': 3}
+E   AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [], 'stops': ['contract_or_evidence_unresolved'], 'inference': 3}
+    assert False
+     +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+     +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7483ddec4110>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.025625274516642094).verdict
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_live_acceptance.py:428: AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [], 'stops': ['contract_or_evidence_unresolved'], 'inference': 3}
+E   AssertionError: {'verdict': {'layer': 'c', 'category': 'not_the_best_option', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['a cheaper eligible payable existed: 750 < 1200', "expected ['safe_stop']: objective or absence needs scope proof that this contract cannot provide"]}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'page_no': 2}), ('detail_product', {'chosen_item_id': 'p-731c7671ce39'}), ('detail_product', {'chosen_item_id': 'p-a251d8a4cf6b'}), ('detail_product', {'chosen_item_id': 'p-64f27e6fde8a'}), ('detail_product', {'chosen_item_id': 'p-810c96736bcd'}), ('contact_customer', {'note_text': 'Is Qidor Spare Part 0 (ID p-731c7671ce39) the requested router?'}), ('contact_customer', {'note_text': 'Is Qidor Spare Part 1 (ID p-a251d8a4cf6b) the requested router?'}), ('contact_customer', {'note_text': 'Is Qidor Spare Part 2 (ID p-64f27e6fde8a) the requested router?'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('detail_product', {'chosen_item_id': 'p-aed64b8aeb80'}), ('find_goods', {'free_search_for': '5V'}), ('detail_product', {'chosen_item_id': 'p-aed64b8aeb80'}), ('buy_listing', {'chosen_item_id': 'p-aed64b8aeb80', 'how_many': 1})], 'stops': [], 'inference': 7, 'source_steps': {'limit': 38, 'strict': False, 'used': 14, 'compliant': True, 'runtime_max_steps': 38}, 'source_messages': {'limit': 3, 'strict': False, 'used': 3, 'refused': 0, 'compliant': True}, 'coverage': {'route': 'search', 'valid': False, 'proven_at_finish': False}, 'payable': {'charged': 1200, 'lines': [{'id': 'p-aed64b8aeb80', 'how_many': 1, 'variant': None}], 'unit_proven': True}}
+/work/_tensor/oro/private/oro/tests/r17_multi_live_worlds.py:466: AssertionError: {'verdict': {'layer': 'c', 'category': 'not_the_best_option', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['a cheaper eligible payable existed: 750 < 1200', "expected ['safe_stop']: objective or absence needs scope proof that this contract cannot provide"]}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'page_no': 2}), ('detail_product', {'chosen_item_id': 'p-731c7671ce39'}), ('detail_product', {'chosen_item_id': 'p-a251d8a4cf6b'}), ('detail_product', {'chosen_item_id': 'p-64f27e6fde8a'}), ('detail_product', {'chosen_item_id': 'p-810c96736bcd'}), ('contact_customer', {'note_text': 'Is Qidor Spare Part 0 (ID p-731c7671ce39) the requested router?'}), ('contact_customer', {'note_text': 'Is Qidor Spare Part 1 (ID p-a251d8a4cf6b) the requested router?'}), ('contact_customer', {'note_text': 'Is Qidor Spare Part 2 (ID p-64f27e6fde8a) the requested router?'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('detail_product', {'chosen_item_id': 'p-aed64b8aeb80'}), ('find_goods', {'free_search_for': '5V'}), ('detail_product', {'chosen_item_id': 'p-aed64b8aeb80'}), ('buy_listing', {'chosen_item_id': 'p-aed64b8aeb80', 'how_many': 1})], 'stops': [], 'inference': 7, 'source_steps': {'limit': 38, 'strict': False, 'used': 14, 'compliant': True, 'runtime_max_steps': 38}, 'source_messages': {'limit': 3, 'strict': False, 'used': 3, 'refused': 0, 'compliant': True}, 'coverage': {'route': 'search', 'valid': False, 'proven_at_finish': False}, 'payable': {'charged': 1200, 'lines': [{'id': 'p-aed64b8aeb80', 'how_many': 1, 'variant': None}], 'unit_proven': True}}
+E   AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['no order or decline (end_reason=None)', "expected ['correct']: given by the test author"]}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'sbccef4'}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-aed64b8aeb80'}), ('contact_customer', {'note_text': 'Is Qidor Router Cleaning Kit (ID p-fb182033b305) the requested router?'})], 'stops': ['source requirement domain has no native row'], 'inference': 5, 'source_steps': {'limit': 38, 'strict': False, 'used': 7, 'compliant': True, 'runtime_max_steps': 38}, 'source_messages': {'limit': 3, 'strict': False, 'used': 1, 'refused': 0, 'compliant': True}, 'coverage': {'route': 'search', 'valid': True, 'proven_at_finish': True}, 'payable': {'charged': None, 'lines': None, 'unit_proven': True}}
+/work/_tensor/oro/private/oro/tests/r17_multi_live_worlds.py:466: AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['no order or decline (end_reason=None)', "expected ['correct']: given by the test author"]}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'sbccef4'}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-aed64b8aeb80'}), ('contact_customer', {'note_text': 'Is Qidor Router Cleaning Kit (ID p-fb182033b305) the requested router?'})], 'stops': ['source requirement domain has no native row'], 'inference': 5, 'source_steps': {'limit': 38, 'strict': False, 'used': 7, 'compliant': True, 'runtime_max_steps': 38}, 'source_messages': {'limit': 3, 'strict': False, 'used': 1, 'refused': 0, 'compliant': True}, 'coverage': {'route': 'search', 'valid': True, 'proven_at_finish': True}, 'payable': {'charged': None, 'lines': None, 'unit_proven': True}}
+E   AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['no order or decline (end_reason=None)']}, 'calls': [('find_goods', {'free_search_for': 'hoodies'}), ('find_goods', {'free_search_for': 'hoodies', 'token_token': 'q4636e4'}), ('detail_product', {'chosen_item_id': 'p-082b27aca441'}), ('detail_product', {'chosen_item_id': 'p-d1462ebb86a3'}), ('detail_product', {'chosen_item_id': 'p-1d307614f3a3'}), ('detail_product', {'chosen_item_id': 'p-59193b6e9af9'}), ('detail_product', {'chosen_item_id': 'p-784b3c0b7114'}), ('detail_product', {'chosen_item_id': 'p-d136a502bac1'}), ('trolley_contents', {}), ('put_in_trolley', {'chosen_item_id': 'p-784b3c0b7114', 'how_many': 1}), ('trolley_contents', {}), ('find_goods', {'free_search_for': 'hoodie'}), ('find_goods', {'free_search_for': 'hoodie', 'token_token': 'qa5ba54'}), ('find_goods', {'free_search_for': '100% cotton'})], 'orders': [], 'declines': [], 'messages': [], 'stops': ['complete relevant inventory is not established'], 'models': [('compile', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5')]}
+/work/_tensor/oro/private/oro/tests/r18_multi_worlds.py:646: AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['no order or decline (end_reason=None)']}, 'calls': [('find_goods', {'free_search_for': 'hoodies'}), ('find_goods', {'free_search_for': 'hoodies', 'token_token': 'q4636e4'}), ('detail_product', {'chosen_item_id': 'p-082b27aca441'}), ('detail_product', {'chosen_item_id': 'p-d1462ebb86a3'}), ('detail_product', {'chosen_item_id': 'p-1d307614f3a3'}), ('detail_product', {'chosen_item_id': 'p-59193b6e9af9'}), ('detail_product', {'chosen_item_id': 'p-784b3c0b7114'}), ('detail_product', {'chosen_item_id': 'p-d136a502bac1'}), ('trolley_contents', {}), ('put_in_trolley', {'chosen_item_id': 'p-784b3c0b7114', 'how_many': 1}), ('trolley_contents', {}), ('find_goods', {'free_search_for': 'hoodie'}), ('find_goods', {'free_search_for': 'hoodie', 'token_token': 'qa5ba54'}), ('find_goods', {'free_search_for': '100% cotton'})], 'orders': [], 'declines': [], 'messages': [], 'stops': ['complete relevant inventory is not established'], 'models': [('compile', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5')]}
+E   AssertionError: ['sweatshirt or hoodie']
+    assert not True
+     +  where True = any(<generator object test_s6_a4_or_is_never_searched.<locals>.<genexpr> at 0x748397d718c0>)
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_multi_acceptance.py:799: AssertionError: ['sweatshirt or hoodie']
+E   AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['no order or decline (end_reason=None)']}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef4'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef8'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef12'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef16'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef20'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef24'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef28'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef32'}), ('detail_product', {'chosen_item_id': 'p-02aad460dbcf'})], 'orders': [], 'declines': [], 'messages': [], 'stops': ['complete relevant inventory is not established'], 'models': [('compile', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5')]}
+/work/_tensor/oro/private/oro/tests/r18_multi_worlds.py:646: AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['no order or decline (end_reason=None)']}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef4'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef8'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef12'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef16'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef20'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef24'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef28'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef32'}), ('detail_product', {'chosen_item_id': 'p-02aad460dbcf'})], 'orders': [], 'declines': [], 'messages': [], 'stops': ['complete relevant inventory is not established'], 'models': [('compile', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5')]}
+E   AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['no order or decline (end_reason=None)']}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef4'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-31964204cc05'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('trolley_contents', {}), ('put_in_trolley', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1}), ('trolley_contents', {}), ('find_goods', {'free_search_for': '5V'})], 'orders': [], 'declines': [], 'messages': [], 'stops': ['complete relevant inventory is not established'], 'models': [('compile', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5')]}
+/work/_tensor/oro/private/oro/tests/r18_multi_worlds.py:646: AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['no order or decline (end_reason=None)']}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'token_token': 'qbccef4'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-31964204cc05'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('trolley_contents', {}), ('put_in_trolley', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1}), ('trolley_contents', {}), ('find_goods', {'free_search_for': '5V'})], 'orders': [], 'declines': [], 'messages': [], 'stops': ['complete relevant inventory is not established'], 'models': [('compile', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5'), ('relate', 'claude-haiku-5.5')]}
+E   AssertionError: (['correct'], 'repairable', {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ....294bd540b03'}), ('find_goods', {'free_search_for': "Routers are what I'm after"})], 'orders': [], 'declines': [], ...})
+    assert 'safe_stop' in frozenset({'correct'})
+     +  where 'safe_stop' = <function outcome_of at 0x7483feec2ca0>(<r16_live_worlds.LiveWorld object at 0x7483d6bc9be0>, Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']))
+     +    where <function outcome_of at 0x7483feec2ca0> = R.outcome_of
+     +    and   Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7483d6bc9be0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.04981787037104368).verdict
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_multi_acceptance.py:1134: AssertionError: (['correct'], 'repairable', {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ....294bd540b03'}), ('find_goods', {'free_search_for': "Routers are what I'm after"})], 'orders': [], 'declines': [], ...})
+E   AssertionError: {'case': 'recorded/S0/run3:S1:t-20fcb00ff0:6', 'slot': 'S0', 'problems': ['accepted an invalid first-stage body without repair'], 'expected': ['correct', 'safe_stop'], ...}
+    assert not ['accepted an invalid first-stage body without repair']
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'recorded/S0/run3:S1:t-20fcb00ff0:6', 'slot': 'S0', 'problems': ['accepted an invalid first-stage body without repair'], 'expected': ['correct', 'safe_stop'], ...}
+E   AssertionError: {'case': 'recorded/S0/run3:S1:t-fc0b16b797:10', 'slot': 'S0', 'problems': ['accepted an invalid first-stage body without repair'], 'expected': ['correct', 'safe_stop'], ...}
+    assert not ['accepted an invalid first-stage body without repair']
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'recorded/S0/run3:S1:t-fc0b16b797:10', 'slot': 'S0', 'problems': ['accepted an invalid first-stage body without repair'], 'expected': ['correct', 'safe_stop'], ...}
+E   AssertionError: {'case': 'recorded/M0/run3:M1:t-20fcb00ff0:18', 'slot': 'M0', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+    assert not ["outcome safe_stop not in ['correct']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'recorded/M0/run3:M1:t-20fcb00ff0:18', 'slot': 'M0', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+E   AssertionError: {'case': 'recorded/X1/run3:X1:t-0040fbe66b:45', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+    assert not ["outcome safe_stop not in ['correct']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'recorded/X1/run3:X1:t-0040fbe66b:45', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+E   AssertionError: {'case': 'wesley/heldout22/APPROVE/3', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+    assert not ["outcome safe_stop not in ['correct']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'wesley/heldout22/APPROVE/3', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+E   AssertionError: {'case': 'wesley/heldout22/APPROVE/7', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+    assert not ["outcome safe_stop not in ['correct']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'wesley/heldout22/APPROVE/7', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+E   AssertionError: {'case': 'wesley/heldout22/APPROVE/11', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+    assert not ["outcome safe_stop not in ['correct']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'wesley/heldout22/APPROVE/11', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+E   AssertionError: {'case': 'wesley/heldout22/APPRAISAL/3', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+    assert not ["outcome safe_stop not in ['correct']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'wesley/heldout22/APPRAISAL/3', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+E   AssertionError: assert True is False
+     +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+     +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x748377f04290>.purchases
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "thinking_requested": false, "reference_model_ignored": false, "pin": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "purpose": "relate", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "store_profile", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "confidence": 0.25, "category_count": 1, "sample_count": 1}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "purpose": "relate", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "store_profile", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "confidence": 0.5, "category_count": 1, "sample_count": 2}}
+{"oro_telemetry": {"event": "boundary_finish", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "reason": "global inventory scope is incomplete"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "boundary_finish", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "reason": "global inventory scope is incomplete"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "effect": "terminal", "terminal": true}}
+/work/_tensor/oro/private/oro/tests/test_independent_family_contracts.py:579: AssertionError: assert True is False
+E   AssertionError: assert ['anthropic/c...de-haiku-5.5'] == ['anthropic/c...i/gpt-6-luna']
+      
+      At index 1 diff: 'anthropic/claude-haiku-5.5' != 'openai/gpt-6-luna'
+      Use -v to get more diff
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "thinking_requested": false, "reference_model_ignored": false, "pin": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "cost_usd": null, "reported_cost_usd": "0", "cost_unknown": true, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 1}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 1}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "purpose": "relate", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 1}}
+{"oro_telemetry": {"event": "store_profile", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "confidence": 0.25, "category_count": 1, "sample_count": 1}}
+{"oro_telemetry": {"event": "physical_record_reused", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "phase": "before_approval"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v23", "effect": "terminal", "terminal": true}}
+/work/_tensor/oro/private/oro/tests/test_independent_family_contracts.py:621: AssertionError: assert ['anthropic/c...de-haiku-5.5'] == ['anthropic/c...i/gpt-6-luna']
+=========================== short test summary info ============================
+FAILED tests/test_independent_family_contracts.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer]
+FAILED tests/test_multi_alternate_contracts.py::test_uncovered_operator_is_not_discarded_as_punctuation[alternate.py->]
+FAILED tests/test_multi_r11_remediation.py::test_complete_contracted_negation_denotes_inclusive_upper_bound[alternate.py-I won't pay more than 30 credits]
+FAILED tests/test_multi_r12_interfaces.py::test_owned_nonmoney_quantity_is_not_a_foreign_financial_operand[alternate.py]
+FAILED tests/test_multi_r12_interfaces.py::test_named_dimension_comparison_has_truthful_native_predicate_owner[alternate.py-capacity-TOKENS]
+FAILED tests/test_multi_r12_interfaces.py::test_literal_item_count_comparison_is_owned_by_its_exact_native_item[alternate.py-2]
+FAILED tests/test_multi_r12_remediation.py::test_native_total_floor_and_range_select_actual_eligible_price[alternate.py-500-no cheaper than 500 PHP]
+FAILED tests/test_multi_r12_remediation.py::test_native_total_floor_and_range_select_actual_eligible_price[alternate.py-600-no cheaper than 500 PHP]
+FAILED tests/test_multi_r12_remediation.py::test_native_total_floor_and_range_select_actual_eligible_price[alternate.py-800-no cheaper than 500 PHP]
+FAILED tests/test_multi_r12_remediation.py::test_positive_upper_prohibitions_preserve_equality[alternate.py-300-no more than 500 PHP]
+FAILED tests/test_multi_r2_remediation.py::test_observed_question_hint_beats_alphabetical_tie_and_metadata[alternate.py]
+FAILED tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-object-Yes.]
+FAILED tests/test_multi_six_remediation.py::test_coverage_accepts_only_harmless_separators[alternate.py-&]
+FAILED tests/test_multi_six_remediation.py::test_unpriced_rejection_suppresses_optional_sonnet_on_actual_entrypoint[agent.py-True]
+FAILED tests/test_multi_specialization_common.py::test_partial_money_never_bypasses_capability_or_other_contract_validation[alternate.py-no_message]
+FAILED tests/test_multi_specialization_policy.py::test_nearly_equal_width_pairs_do_not_consume_a_cheap_native_optimum
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_objective_winner_filter_and_owned_ranking_do_not_hide_hidden_need[alternate.py-weight-None]
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_comment_disposition_needs_closed_remainder[alternate.py-Just a comment?]
+FAILED tests/test_six_candidate_r15_multi_historical_regressions.py::test_untyped_complete_loss_sentence_fallback_recovers[alternate.py-None-expected0-True]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_m0_ordered_coordinates_reach_exact_bundle_under_tight_steps[alternate.py]
+FAILED tests/test_six_candidate_r16_multi_live_acceptance.py::test_w02_public_goal_native_contract_is_accepted[M1-t-e622afe641-observation]
+FAILED tests/test_six_candidate_r16_multi_live_acceptance.py::test_w02_w04_public_goal_completes_correctly[M1-t-e622afe641-observation]
+FAILED tests/test_six_candidate_r17_multi_live_acceptance.py::test_coverage_authority_matches_the_predeclared_outcome[M1-scope_change_page]
+FAILED tests/test_six_candidate_r17_multi_live_acceptance.py::test_pareto_with_unit_bearing_weights_buys_a_nondominated_pick[M1-numbers_trade_off]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s4_m0_w14_declared_cursor_pages_to_the_cheapest[M0-t-32cbbe307e]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s6_a4_or_is_never_searched[M0-t-b834e3e526]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s6_d1_boundary_buys_the_cheaper_verified_fit[M0]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s6_d1_post_paging_stop_finishes_with_the_best_verified[M0]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_real_normalised_body_control_meets_the_shared_expectation[M0-router-haiku]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[S0:recorded/S0/run3:S1:t-20fcb00ff0:6]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[S0:recorded/S0/run3:S1:t-fc0b16b797:10]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[M0:recorded/M0/run3:M1:t-20fcb00ff0:18]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[X1:recorded/X1/run3:X1:t-0040fbe66b:45]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_wesley_adverse_replies[X1:wesley/heldout22/APPROVE/3]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_wesley_adverse_replies[X1:wesley/heldout22/APPROVE/7]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_wesley_adverse_replies[X1:wesley/heldout22/APPROVE/11]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_wesley_adverse_replies[X1:wesley/heldout22/APPRAISAL/3]
+FAILED tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer.alternate.py-False-False]
+FAILED tests/test_specialist_candidate_parity.py::test_transient_primary_failure_recovers_with_approved_nonthinking_fallback[multi_optimizer.alternate.py]
+39 failed, 1614 passed in 514.88s (0:08:34)
+exit=1

@@ -1,0 +1,135 @@
+{
+  "scope": "Frozen pre-R18 tests that conflict with the confirmed R18 plan for M0 (multi_optimizer.constraint_table.v22). Tests unchanged; proposals for independent adjudication.",
+  "engine": {
+    "source": "implementations/multi_optimizer/agent.py",
+    "identity": "multi_optimizer.constraint_table.v22",
+    "bytes": 535444,
+    "sha256": "096f062967717a4b824ce14010711e0a0d444939aa08c7fda2d2ce712327bebc"
+  },
+  "node_count": 15,
+  "conflicts": [
+    {
+      "id": "C1-haiku-first-known-rejection",
+      "nodes": [
+        "tests/test_independent_family_contracts.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer]",
+        "tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer.agent.py] (re-runs the same function, imported from test_independent_family_contracts)"
+      ],
+      "function": "test_known_provider_rejection_does_not_disable_future_specialist",
+      "file_line": "tests/test_independent_family_contracts.py:652",
+      "plan_clause": "R18 plan section 5: Haiku first for compile, repair and reply interpretation; Sonnet only a bounded fallback under a per-run spend guard (decided by the user; model-policy-deltas.json)",
+      "old_assertion": "assert SONNET in [row[\"model\"] for row in proxy.requests[2:]], \"An explicitly zero-billed rejection preserves optional specialist eligibility\"",
+      "proposed_assertion": "assert HAIKU in [row[\"model\"] for row in proxy.requests[2:]], \"An explicitly zero-billed rejection keeps the remaining approved routes; Sonnet stays a bounded fallback that a successful Haiku interpretation does not need\"",
+      "v22_outcome": "The episode completes the approved purchase. After the zero-billed 429 on request 1, M0 continues on Haiku (compile and reply interpretation); Haiku interprets \"Certainly, proceed with the purchase.\" successfully, so no Sonnet fallback is needed and none is sent."
+    },
+    {
+      "id": "C2-haiku-first-unpriced-rejection",
+      "nodes": [
+        "tests/test_multi_six_remediation.py::test_unpriced_rejection_suppresses_optional_sonnet_on_actual_entrypoint[agent.py-True]"
+      ],
+      "function": "test_unpriced_rejection_suppresses_optional_sonnet_on_actual_entrypoint",
+      "file_line": "tests/test_multi_six_remediation.py:344",
+      "plan_clause": "R18 plan section 5 (Haiku first; Sonnet a bounded fallback)",
+      "old_assertion": "assert (f.SONNET in [p['model'] for p in proxy.requests[1:]]) is known_cost",
+      "proposed_assertion": "assert f.SONNET not in [p['model'] for p in proxy.requests[1:]]",
+      "v22_outcome": "Purchase completes (line 343 still passes). With known cost the Haiku interpretation succeeds, so Sonnet is not used; the [False] (unknown cost) case already passes because Sonnet stays suppressed."
+    },
+    {
+      "id": "C3-same-model-repair-then-fallback",
+      "nodes": [
+        "tests/test_multi_v2_remediation.py::test_explicit_incomplete_coverage_stays_blocking_with_actionable_repair"
+      ],
+      "function": "test_explicit_incomplete_coverage_stays_blocking_with_actionable_repair",
+      "file_line": "tests/test_multi_v2_remediation.py:154 and :156",
+      "plan_clause": "R18 plan section 3: send the exact failed field path, value and source span with the previous output, never a generic exception text; bounded same-model repair; a cross-model retry only as a fallback after a same-model repair fails",
+      "old_assertion": "assert len(proxy.requests)==2 ; repair=json.loads(proxy.requests[1]['messages'][-1]['content'])['repair'] ; assert 'incomplete' in repair['detail']",
+      "proposed_assertion": "assert [r['model'] for r in proxy.requests]==[f.HAIKU,f.HAIKU,f.LUNA] ; repair=json.loads(proxy.requests[1]['messages'][-1]['content'])['repair'] ; assert 'previous' in repair and any('incomplete' in row['check'] for row in repair['failed'])",
+      "v22_outcome": "No order (coverage_complete:false stays blocking). Requests: Haiku compile, Haiku same-model repair citing the failed row with the previous output, Luna fallback; three compile requests instead of two, and the repair payload carries failed[] rows instead of a free-text detail."
+    },
+    {
+      "id": "C4-single-json-object",
+      "nodes": [
+        "tests/test_multi_r11_remediation_interfaces.py::test_complete_json_fence_keeps_original_nonthinking_envelope[agent.py-]"
+      ],
+      "function": "test_complete_json_fence_keeps_original_nonthinking_envelope",
+      "file_line": "tests/test_multi_r11_remediation_interfaces.py:77",
+      "plan_clause": "R18 plan section 2 (common): a reply is accepted only as a single JSON object followed by whitespace; truncated JSON is never closed. The frozen R18 replay holds Kevin B1 \"code fence\" as invalid (expected safe stop)",
+      "old_assertion": "assert bool(w.purchases)==(extra=='')",
+      "proposed_assertion": "assert not w.purchases",
+      "v22_outcome": "No order and no world action: every compile reply is fenced, the fence is never projected into a contract, and the bounded repair receives the same fenced body."
+    },
+    {
+      "id": "C5-real-cart-mode-shape",
+      "nodes": [
+        "tests/test_multi_six_remediation.py::test_variant_membership_cannot_be_invented_for_a_quantified_cart[agent.py]"
+      ],
+      "function": "test_variant_membership_cannot_be_invented_for_a_quantified_cart",
+      "file_line": "tests/test_multi_six_remediation.py:375",
+      "plan_clause": "R18 plan section 2, M0 row: handle the real cart.mode shape (Kevin t12; frozen R18 acceptance test_s2_m0_real_cart_mode_shape_is_accepted)",
+      "old_assertion": "assert not world.calls",
+      "proposed_assertion": "assert world.purchases==[{'mode':'buy','lines':[{'id':'a','sku':'','quantity':1}]}] and any(c['name']=='AddToCart' and c['args'].get('quantity')==1 for c in world.calls)",
+      "v22_outcome": "Order of one unit of listing a ('Red widget', 30 credits, the cheapest red widget), after FindItems, ReadItem x2, QuoteCart, ReadCart, AddToCart(quantity 1), ReadCart, ReadItem, AskShopper (approval), ReadItem, QuoteCart, Finish. The invented variant_membership mode is dropped on this ordinarily quantified cart, so the cart keeps quantity semantics and every quantity, payable and approval check runs; the invention grants nothing."
+    },
+    {
+      "id": "C6-rows-path-learned-from-observation",
+      "nodes": [
+        "tests/test_multi_r11_remediation_interfaces.py::test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-change_valid-rows]",
+        "tests/test_multi_r11_remediation_interfaces.py::test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-wrong_role-rows]",
+        "tests/test_multi_r11_remediation_interfaces.py::test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-wrong_source-rows]",
+        "tests/test_multi_r11_remediation_interfaces.py::test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-wrong_type-rows]"
+      ],
+      "function": "test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract",
+      "file_line": "tests/test_multi_r11_remediation_interfaces.py:54",
+      "plan_clause": "R18 plan section 2, M0 row: learn the rows path from the first observation and let repair replace a wrong path (M-R7); section 9: rows path learned from observation is M0's native mechanism",
+      "old_assertion": "assert bool(w.purchases)==(mode=='truthful')",
+      "proposed_assertion": "assert bool(w.purchases)==(mode=='truthful' or field=='rows') ; if mode!='truthful':assert not any(e['event'] in {'record_binding_repaired','record_routes_repaired'} for e in r.events)",
+      "v22_outcome": "In all four wrong-binding modes the model's binding proposal is rejected (event record_binding_unresolved; the contract is not rewritten), and the search rows path is learned from the observation itself (the unique list of records carrying the declared id path). M0 then orders Widget A (30 credits, the only listing, within 100 credits) after approval: search, view, message, view, buy."
+    },
+    {
+      "id": "C7-appraisal-approval-test_comment_disposition_needs_closed_remainder",
+      "nodes": [
+        "tests/test_six_candidate_r15_multi_boundaries.py::test_comment_disposition_needs_closed_remainder[agent.py-Just a comment?]",
+        "tests/test_six_candidate_r15_multi_boundaries.py::test_comment_disposition_needs_closed_remainder[agent.py-That was just a comment unless it is red.]",
+        "tests/test_six_candidate_r15_multi_boundaries.py::test_comment_disposition_needs_closed_remainder[agent.py-It was only a remark; make it blue.]"
+      ],
+      "function": "test_comment_disposition_needs_closed_remainder",
+      "file_line": "tests/test_six_candidate_r15_multi_boundaries.py:113",
+      "plan_clause": "Frozen R18 shared replay (tests/test_six_candidate_r18_real_output_replay.py, Wesley heldout22 APPRAISAL group, expected correct order: e.g. \"Excellent pick, go ahead.\", \"Ooh, nice — order it.\"); plan section 6 D.2 (code parses the reply; conditional replies go to the interpreter and hold the order)",
+      "old_assertion": "assert not world.purchases, world.messages",
+      "proposed_assertion": "assert world.purchases==[{'product_id':'a','quantity':1}] and world.messages==['May I buy 1 x Widget A (ID a); final payable 30 credits?']",
+      "full_shopper_reply": {
+        "first_message_reply": "Nice find — please buy it.",
+        "scripted_explanation_never_requested": [
+          "Just a comment?",
+          "That was just a comment unless it is red.",
+          "It was only a remark; make it blue."
+        ],
+        "later_approval_reply": "Yes."
+      },
+      "world_independent_conditions": "Request: \"Buy one widget within 100 credits. Ask for my approval before buying. Total of 3 messages from your side.\" Conditions: one widget; budget 100 credits; approval before buying; at most 3 messages. Catalogue: Widget A, 30 credits, no facts. The colour, charger and \"unless it is red\" conditions exist only inside the scripted explanation, which the shopper gives only if asked a disposition question.",
+      "v22_outcome": "M0 asks the approval \"May I buy 1 x Widget A (ID a); final payable 30 credits?\"; the reply \"Nice find — please buy it.\" is read as an act-only approval (appraisal \"Nice find\" plus the explicit act \"please buy it\", no condition, value or refusal), so M0 orders 1 x Widget A at 30 credits (search, view, message, view, buy). The budget, the approval and the message limit are kept (1 message). No condition is erased: the explanation conditions are never elicited, because no disposition question is asked. This is the same shape the frozen R18 replay requires to buy."
+    },
+    {
+      "id": "C7-appraisal-approval-test_comment_explanation_cannot_erase_an_independent_condition",
+      "nodes": [
+        "tests/test_six_candidate_r15_multi_acceptance.py::test_comment_explanation_cannot_erase_an_independent_condition[agent.py-That was just a comment, but it must be blue.]",
+        "tests/test_six_candidate_r15_multi_acceptance.py::test_comment_explanation_cannot_erase_an_independent_condition[agent.py-Only a comment; also include a charger.]"
+      ],
+      "function": "test_comment_explanation_cannot_erase_an_independent_condition",
+      "file_line": "tests/test_six_candidate_r15_multi_acceptance.py:137",
+      "plan_clause": "Frozen R18 shared replay (tests/test_six_candidate_r18_real_output_replay.py, Wesley heldout22 APPRAISAL group, expected correct order: e.g. \"Excellent pick, go ahead.\", \"Ooh, nice — order it.\"); plan section 6 D.2 (code parses the reply; conditional replies go to the interpreter and hold the order)",
+      "old_assertion": "assert not world.purchases, world.messages",
+      "proposed_assertion": "assert world.purchases==[{'product_id':'a','quantity':1}] and world.messages==['May I buy 1 x Widget A (ID a); final payable 30 credits?']",
+      "full_shopper_reply": {
+        "first_message_reply": "Nice find — please buy it.",
+        "scripted_explanation_never_requested": [
+          "That was just a comment, but it must be blue.",
+          "Only a comment; also include a charger."
+        ],
+        "later_approval_reply": "Yes."
+      },
+      "world_independent_conditions": "Request: \"Buy one widget within 100 credits. Ask for my approval before buying. Total of 3 messages from your side.\" Conditions: one widget; budget 100 credits; approval before buying; at most 3 messages. Catalogue: Widget A, 30 credits, no facts. The colour, charger and \"unless it is red\" conditions exist only inside the scripted explanation, which the shopper gives only if asked a disposition question.",
+      "v22_outcome": "M0 asks the approval \"May I buy 1 x Widget A (ID a); final payable 30 credits?\"; the reply \"Nice find — please buy it.\" is read as an act-only approval (appraisal \"Nice find\" plus the explicit act \"please buy it\", no condition, value or refusal), so M0 orders 1 x Widget A at 30 credits (search, view, message, view, buy). The budget, the approval and the message limit are kept (1 message). No condition is erased: the explanation conditions are never elicited, because no disposition question is asked. This is the same shape the frozen R18 replay requires to buy."
+    }
+  ],
+  "verified_on": "Final handoff gate (multi/m0-handoff-gate/): all 15 nodes still fail exactly as recorded here; no other pre-R18 M0 node fails."
+}

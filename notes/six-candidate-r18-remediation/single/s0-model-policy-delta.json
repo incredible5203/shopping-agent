@@ -1,0 +1,28 @@
+{
+ "source": "implementations/single_precision/agent.py",
+ "identity": "single_precision.verification_fsm.v25",
+ "authority": "notes/six-candidate-r18-remediation/model-policy-deltas.json (R18 section 5, decided by the user on December 8, 2026); this file records S0's own delta only",
+ "model_policy_ast_sha256": {
+  "before_json": "a0dd28322d93f4b8f9907b9ea79ad9aebf1ec36ebe4c14ac7e5ae36694fa1854",
+  "freeze_72f759fe": "a0dd28322d93f4b8f9907b9ea79ad9aebf1ec36ebe4c14ac7e5ae36694fa1854",
+  "current": "67ac70aeaf014cb261f00aadb9a09b0639f14f68bfa8246f4a1684af2d5ff92f"
+ },
+ "changes": [
+  "chain(): reply and repair purposes route LIGHT (Haiku 5.5) first, SPECIALIST (Sonnet 5) second, FALLBACK (Luna) last; compile and finishing routes unchanged (LIGHT, FALLBACK); pins unchanged",
+  "per-episode spend guard: CALL_PRICE {LIGHT 0.0012, SPECIALIST 0.04, FALLBACK 0.0008} USD per call (plan section 5 measured prices); EPISODE_SPEND_GUARD = 2/30*0.8 USD; the specialist is admitted only while estimated_spend + one specialist call stays within the guard",
+  "extract(): estimated_spend accumulates one measured price per dispatched call (unknown models are priced as the specialist)",
+  "extract(): an answer that is not exactly one JSON object gets one same-model repair carrying the exact parse failure and the previous output; cross-model retry remains the second-attempt fallback only for transport/provider failures"
+ ],
+ "unchanged": [
+  "approved model list (LIGHT, SPECIALIST, FALLBACK identifiers)",
+  "non-thinking controls",
+  "pins",
+  "Sonnet output cap 2500 tokens",
+  "deadlines and timeouts"
+ ],
+ "native_policy_asts": {
+  "VerificationFSM.interpret_listing": "unchanged",
+  "VerificationFSM.profile_store": "unchanged",
+  "VerificationFSM.relation_checks": "unchanged"
+ }
+}

@@ -1,0 +1,1040 @@
+{
+ "folder": "notes/review-evidence/anthony-probes/r18-bbd0acdb",
+ "review": "Anthony round 18 of the frozen R17 candidates, reviewed delivery bbd0acdb (primary build 6fbc0452, six-file build b7662893); miners/0{1,2,3}_*/REVIEW_Anthony_six_candidates_r18.md",
+ "conventions": "{root} = repository root of the side under test. env[i] and outputs[i] align with current_argv[i]. None of the folder's scripts reads an API key, OPENROUTER_* or INFERENCE_PROVIDER, or opens a socket: every engine's ProxyClient is replaced by a local replay/scripted proxy, and 'network' errors in the code are error OBJECTS returned by that proxy. Today's {root}/miners candidates are byte-identical to bbd0acdb (S0 5b9e9c5ac1a4, S1 c188340e3ead, M0 b5690509a773, M1 b4faa5896f02, X0 5537960ff796, X1 1b55117a3d86).",
+ "common_env": {
+  "vars": {
+   "PYTHONPATH": "/tmp/oro-private-test-deps",
+   "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "secret": false,
+  "provenance": "anthony-probes/README.md 'Running them' ('The recorded runs used PYTHONPATH=/tmp/oro-private-test-deps and PYTHONDONTWRITEBYTECODE=1'); every script also inserts /tmp/oro-private-test-deps into sys.path itself"
+ },
+ "cwd": "README: 'Run each script from its own folder'. single/* and mixed/* insert their own directory into sys.path (single via os.path.dirname(__file__): empty -> cwd when invoked by bare filename); multi/ablate, resources, twins rely on sys.path[0].",
+ "shell_scripts": [
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/restore_single.sh",
+   "role": "restorer (never execute; materialize its Git objects)",
+   "creates": [
+    "single/stage/S0-v22-86830260.py",
+    "single/stage/S1-v20-b393eeb4.py",
+    "single/stage/S0-v24-bbd0acdb.py",
+    "single/stage/S1-v21-bbd0acdb.py",
+    "single/wrec/run{1,2,3}/ and single/wdel/run{1,2,3}/ (copies of real-inference-repro run1-3, run1/run2 calls.jsonl filtered to S0 episodes, plus staged engine files)"
+   ],
+   "notes": "wrec/ and wdel/ are used only by the external official replay printed on line 23 (repro replay_trace.py on {wrec,wdel}/{run1,run2}; replay_exceptions.py on {wrec,wdel}/run3 S1) that produced single/p0_official_replay.out; those external tools write replay-trace.json / replay-exceptions-S1.json into the run dir. No .py in this folder reads wrec/wdel."
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/multi/s1_stage_replay.sh",
+   "role": "orchestrator (rm -rf + stage + child python3 -I processes of the external replay_trace.py/replay_exceptions.py; output multi/s1_stage_replay.out with reviewer-scratch absolute paths on lines 2-9)",
+   "creates": [
+    "multi/stage/run1/M0-bbd0acdb.py (cp of {root}/miners/02_multi_optimizer/agent.py)",
+    "multi/stage/run2/M0-bbd0acdb.py (same)",
+    "multi/stage/run3_v22/M1-bbd0acdb.py (cp of agent_v1.py)",
+    "multi/stage/run3_v19/M1-b393eeb4.py (git show b393eeb4)",
+    "filtered calls.jsonl per stage dir"
+   ],
+   "notes": "Hard-codes O=/work/_tensor/oro/private/oro (repository root). Only reqdiff.py among the .py files depends on its staged bytes."
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/restore_mixed.sh",
+   "role": "restorer (never execute)",
+   "creates": [
+    "mixed/staged/X1-b393eeb4.py (git show b393eeb4:miners/03_mixed_adaptive/agent_v1.py, sha256 9ef022ce1bed...)"
+   ],
+   "notes": "Same object common18.stage() would fetch itself."
+  }
+ ],
+ "outputs_without_archived_producer": [
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/multi/money_parse.out",
+   "notes": "M0 verified_money_relation / M1 declared_money_interval over the 30 budget sentences (cited in multi review M-R3); producing script not archived."
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/a2_bootstrap_regex.out",
+   "notes": "X0 bootstrap-veto regex over the 30 public goals (cited in mixed review line 182); producing script not archived."
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p0_official_replay.out",
+   "notes": "external real-inference-repro replay_trace.py/replay_exceptions.py on single/{wrec,wdel} (command printed by restore_single.sh:23)."
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/multi/s1_stage_replay.out",
+   "notes": "produced by multi/s1_stage_replay.sh (external replay tools)."
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/dump/ (22 .txt)",
+   "notes": "recorded single.request response contents; data, no archived producer"
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/multi/dumps/ (12 .json)",
+   "notes": "recorded M0/M1 compile response contents; data, no archived producer"
+  }
+ ],
+ "files": [
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/rlib.py",
+   "kind": "helper",
+   "inference": "recorded_responses_offline",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [],
+   "outputs": [],
+   "provenance": "No __main__/argv. Imported by single/p1_replay.py and single/p2_chain.py (and through p2_chain by p3_probe, p4_twins, p5_resources).",
+   "writes": "none",
+   "subprocess": false,
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Replay library. Proxy(L.HarnessProxy) hands back recorded responses from real-inference-repro run1-3 calls.jsonl (non-capped rows of episode '<slot>:<task>'), optionally transformed in the replay layer, else an honest scripted responder; beyond the record it returns a 'network'-kind error object (no socket is opened). Replaces module.ProxyClient and module.time (fake monotonic clock); runs each episode in a daemon thread with a 300 s watchdog; sys.settrace on the target file to record the first rejecting line of compile_checked/configure. sys.path gets /tmp/oro-private-test-deps and {root}/tests (rlib.py:16-17). Pins: SHA-256 prefix (rlib.py:37) and IMPLEMENTATION_ID (rlib.py:39) per VERSIONS key. As archived, rlib.VERSIONS (rlib.py:23-28) loads ONLY staged Git copies from single/stage/, so without adaptation every run is candidate-independent (control == current). To make the S0-v24/S1-v21 slots exercise the paired tree, bind VERSIONS['S0-v24'] -> {root}/miners/01_single_precision/agent.py and VERSIONS['S1-v21'] -> {root}/miners/01_single_precision/agent_v1.py and relax, for those two keys only, the SHA-256 prefix assert (rlib.py:37) and the IMPLEMENTATION_ID assert (rlib.py:39, 'single_precision.verification_fsm.v24' / 'single_precision.obligation_graph.v21'); keep both pins for S0-v22/S1-v20 (same pattern as the R15 alib.py rules in paired/adaptation-rules.json).",
+   "reads_outside_archive": [
+    "{root}/tests/r16_live_worlds.py",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run1/calls.jsonl",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run2/calls.jsonl",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+   ],
+   "materialize": [
+    {
+     "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/stage/S0-v22-86830260.py",
+     "from": "git show 86830260:miners/01_single_precision/agent.py",
+     "sha256_prefix": "bc5cd1dec0b5",
+     "role": "historical (bytes of the recorded real-inference run, S0 v22)",
+     "source": "single/restore_single.sh:11"
+    },
+    {
+     "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/stage/S1-v20-b393eeb4.py",
+     "from": "git show b393eeb4:miners/01_single_precision/agent_v1.py",
+     "sha256_prefix": "ea298fa09f94",
+     "role": "historical (recorded run bytes, S1 v20)",
+     "source": "single/restore_single.sh:12"
+    },
+    {
+     "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/stage/S0-v24-bbd0acdb.py",
+     "from": "git show bbd0acdb:miners/01_single_precision/agent.py",
+     "sha256_prefix": "5b9e9c5ac1a4",
+     "role": "delivered = current slot (identical to today's {root}/miners/01_single_precision/agent.py)",
+     "source": "single/restore_single.sh:13"
+    },
+    {
+     "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/stage/S1-v21-bbd0acdb.py",
+     "from": "git show bbd0acdb:miners/01_single_precision/agent_v1.py",
+     "sha256_prefix": "c188340e3ead",
+     "role": "delivered = current slot (identical to today's {root}/miners/01_single_precision/agent_v1.py)",
+     "source": "single/restore_single.sh:14"
+    }
+   ],
+   "adaptation": "As archived, rlib.VERSIONS (rlib.py:23-28) loads ONLY staged Git copies from single/stage/, so without adaptation every run is candidate-independent (control == current). To make the S0-v24/S1-v21 slots exercise the paired tree, bind VERSIONS['S0-v24'] -> {root}/miners/01_single_precision/agent.py and VERSIONS['S1-v21'] -> {root}/miners/01_single_precision/agent_v1.py and relax, for those two keys only, the SHA-256 prefix assert (rlib.py:37) and the IMPLEMENTATION_ID assert (rlib.py:39, 'single_precision.verification_fsm.v24' / 'single_precision.obligation_graph.v21'); keep both pins for S0-v22/S1-v20 (same pattern as the R15 alib.py rules in paired/adaptation-rules.json)."
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p1_replay.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    null
+   ],
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p1_replay.out"
+   ],
+   "provenance": "No argv parsing (p1_replay.py:51-54 loops S0-v22, S0-v24, S1-v20, S1-v21 x 3 goals). Saved single/p1_replay.out (12 sections, same order). README r18 and miners/01_single_precision/REVIEW_Anthony_six_candidates_r18.md:228 list it as reproduced from the repository copy (after restore_single.sh).",
+   "writes": "stdout only",
+   "subprocess": false,
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "strict_order=True: every inference call (not only single.request) takes the next recorded response; no scripted continuation. One invocation mixes 6 historical episodes (S0-v22, S1-v20: immutable restored recorded bytes) with 6 current-slot episodes (S0-v24, S1-v21). Monkeypatches rlib.load to wrap compile_checked/configure read-only. Needs single/stage/ materialized (restore_single.sh:11-14) and the current-slot rebinding in 'adaptation'. Output prints engine line numbers (candidate-specific).",
+   "reads_outside_archive": [
+    "{root}/tests/r16_live_worlds.py",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run1/calls.jsonl",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run2/calls.jsonl",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+   ],
+   "materialize": [
+    {
+     "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/stage/S0-v22-86830260.py",
+     "from": "git show 86830260:miners/01_single_precision/agent.py",
+     "sha256_prefix": "bc5cd1dec0b5",
+     "role": "historical (bytes of the recorded real-inference run, S0 v22)",
+     "source": "single/restore_single.sh:11"
+    },
+    {
+     "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/stage/S1-v20-b393eeb4.py",
+     "from": "git show b393eeb4:miners/01_single_precision/agent_v1.py",
+     "sha256_prefix": "ea298fa09f94",
+     "role": "historical (recorded run bytes, S1 v20)",
+     "source": "single/restore_single.sh:12"
+    },
+    {
+     "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/stage/S0-v24-bbd0acdb.py",
+     "from": "git show bbd0acdb:miners/01_single_precision/agent.py",
+     "sha256_prefix": "5b9e9c5ac1a4",
+     "role": "delivered = current slot (identical to today's {root}/miners/01_single_precision/agent.py)",
+     "source": "single/restore_single.sh:13"
+    },
+    {
+     "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/stage/S1-v21-bbd0acdb.py",
+     "from": "git show bbd0acdb:miners/01_single_precision/agent_v1.py",
+     "sha256_prefix": "c188340e3ead",
+     "role": "delivered = current slot (identical to today's {root}/miners/01_single_precision/agent_v1.py)",
+     "source": "single/restore_single.sh:14"
+    }
+   ],
+   "adaptation": "As archived, rlib.VERSIONS (rlib.py:23-28) loads ONLY staged Git copies from single/stage/, so without adaptation every run is candidate-independent (control == current). To make the S0-v24/S1-v21 slots exercise the paired tree, bind VERSIONS['S0-v24'] -> {root}/miners/01_single_precision/agent.py and VERSIONS['S1-v21'] -> {root}/miners/01_single_precision/agent_v1.py and relax, for those two keys only, the SHA-256 prefix assert (rlib.py:37) and the IMPLEMENTATION_ID assert (rlib.py:39, 'single_precision.verification_fsm.v24' / 'single_precision.obligation_graph.v21'); keep both pins for S0-v22/S1-v20 (same pattern as the R15 alib.py rules in paired/adaptation-rules.json).",
+   "imports_local": [
+    "single/rlib.py"
+   ],
+   "reproduced_from_repo_copy": true
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p2_chain.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    [
+     "control"
+    ],
+    [
+     "S0.N1"
+    ],
+    [
+     "S0.N1:each"
+    ],
+    [
+     "S0.N2"
+    ],
+    [
+     "S0.N2:each"
+    ],
+    [
+     "S0.N3"
+    ],
+    [
+     "S0.N3"
+    ],
+    [
+     "S0.N3:each"
+    ],
+    [
+     "S0.N4:each"
+    ],
+    [
+     "S0.N5:each"
+    ],
+    [
+     "S1.N1:each"
+    ],
+    [
+     "S1.N2:each"
+    ],
+    [
+     "S1.N3:each"
+    ],
+    [
+     "S1.N4:each"
+    ]
+   ],
+   "historical_argv": [],
+   "env": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+     "P2_FULL": "1"
+    },
+    null,
+    {
+     "P2_FULL": "1"
+    },
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p2_chain.control.out",
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p2_chain.S0.N1.chain.out",
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p2_chain.S0.N1.out",
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p2_chain.S0.N2.chain.out",
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p2_chain.S0.N2.out",
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p2_chain.S0.N3.chain.out",
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p2_chain.S0.N3.full.out",
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p2_chain.S0.N3.out",
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p2_chain.S0.N4.out",
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p2_chain.S0.N5.out",
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p2_chain.S1.N1.out",
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p2_chain.S1.N2.out",
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p2_chain.S1.N3.out",
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p2_chain.S1.N4.out"
+   ],
+   "provenance": "Usage docstring p2_chain.py:3 'p2_chain.py STAGE [VERSION ...]'; parser p2_chain.py:360-363 (':each' suffix -> MODE='each'; default versions S0-v24 for S0.*, S1-v21 for S1.*, both for 'control'); env P2_FULL read at p2_chain.py:352. README r18: 'p2_chain (next-blocker chains; stage arguments in the file names)'. Saved names p2_chain.<STAGE>[.chain|.full].out: files with per-response 'R<n>' sections can only come from '<STAGE>:each'; '.chain.out' = plain '<STAGE>' (chain sections only); '.full.out' and the 'EV' lines in S0.N4.out = P2_FULL set. Section headers confirm versions (S0-v24 / S1-v21; control.out has both). Review citations: REVIEW_Anthony_six_candidates_r18.md (single) 175-181.",
+   "writes": "stdout only",
+   "subprocess": false,
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Main is __main__-guarded (p2_chain.py:359), so p3/p4/p5 import it as a library (NORMS, make_transform, scripted_for, DIAG; it patches rlib.load). Recorded first single.request response (transformed in the replay layer by the cumulative normaliser SET) + honest scripted responder (tests/test_six_candidate_r16_single_live_acceptance.single_responder + honest_relation); 'control' is fully scripted (no recorded response). Unrecorded parser values: SETS['raw'], explicit VERSION args (S0-v22/S1-v20 would be historical-only but were never run), so historical_argv=[]. Output caveats per argv set are in 'output_caveats'. As archived, rlib.VERSIONS (rlib.py:23-28) loads ONLY staged Git copies from single/stage/, so without adaptation every run is candidate-independent (control == current). To make the S0-v24/S1-v21 slots exercise the paired tree, bind VERSIONS['S0-v24'] -> {root}/miners/01_single_precision/agent.py and VERSIONS['S1-v21'] -> {root}/miners/01_single_precision/agent_v1.py and relax, for those two keys only, the SHA-256 prefix assert (rlib.py:37) and the IMPLEMENTATION_ID assert (rlib.py:39, 'single_precision.verification_fsm.v24' / 'single_precision.obligation_graph.v21'); keep both pins for S0-v22/S1-v20 (same pattern as the R15 alib.py rules in paired/adaptation-rules.json).",
+   "output_caveats": [
+    null,
+    null,
+    "earlier revision of p2_chain.py: lacks the messages/replies/events lines the archived script prints whenever world.calls is non-empty, and its router chain section differs from p2_chain.S0.N1.chain.out; not byte-reproducible",
+    null,
+    "earlier revision: router and glasses chain sections differ from p2_chain.S0.N2.chain.out (older scripted search/relation continuation); not byte-reproducible",
+    null,
+    "P2_FULL only needs to be non-empty; exact value unrecorded (42 'EV' lines = 3 sections x 14)",
+    "earlier revision: router and glasses chain sections differ from p2_chain.S0.N3.chain.out; not byte-reproducible",
+    "contains 98 'EV' lines (7 sections with world calls x 14) => P2_FULL was set; value unrecorded",
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "reads_outside_archive": [
+    "{root}/tests/r16_live_worlds.py",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run1/calls.jsonl",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run2/calls.jsonl",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+    "{root}/tests/test_six_candidate_r16_single_live_acceptance.py"
+   ],
+   "materialize": [
+    {
+     "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/stage/S0-v24-bbd0acdb.py",
+     "from": "git show bbd0acdb:miners/01_single_precision/agent.py",
+     "sha256_prefix": "5b9e9c5ac1a4",
+     "role": "delivered = current slot (identical to today's {root}/miners/01_single_precision/agent.py)",
+     "source": "single/restore_single.sh:13"
+    },
+    {
+     "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/stage/S1-v21-bbd0acdb.py",
+     "from": "git show bbd0acdb:miners/01_single_precision/agent_v1.py",
+     "sha256_prefix": "c188340e3ead",
+     "role": "delivered = current slot (identical to today's {root}/miners/01_single_precision/agent_v1.py)",
+     "source": "single/restore_single.sh:14"
+    }
+   ],
+   "adaptation": "As archived, rlib.VERSIONS (rlib.py:23-28) loads ONLY staged Git copies from single/stage/, so without adaptation every run is candidate-independent (control == current). To make the S0-v24/S1-v21 slots exercise the paired tree, bind VERSIONS['S0-v24'] -> {root}/miners/01_single_precision/agent.py and VERSIONS['S1-v21'] -> {root}/miners/01_single_precision/agent_v1.py and relax, for those two keys only, the SHA-256 prefix assert (rlib.py:37) and the IMPLEMENTATION_ID assert (rlib.py:39, 'single_precision.verification_fsm.v24' / 'single_precision.obligation_graph.v21'); keep both pins for S0-v22/S1-v20 (same pattern as the R15 alib.py rules in paired/adaptation-rules.json).",
+   "imports_local": [
+    "single/rlib.py"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p3_probe.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    null
+   ],
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p3_probe.out"
+   ],
+   "provenance": "No argv parsing (fixed CASES p3_probe.py:71-75 + 2 controls, all on S0-v24). Saved single/p3_probe.out (5 cases + 2 CONTROL lines). Cited as 'P p3_probe.out' (single review S-R2).",
+   "writes": "stdout only",
+   "subprocess": false,
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Recorded S0 responses (select='model') transformed by p2_chain normalisers + registered at_price/global_true; scripted continuation; wraps VerificationFSM.run to capture the engine object and calls its own predicates (check/objective_key/coverage_complete) read-only. Current slot only (S0-v24) after the rebinding in 'adaptation'.",
+   "reads_outside_archive": [
+    "{root}/tests/r16_live_worlds.py",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run1/calls.jsonl",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run2/calls.jsonl",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+    "{root}/tests/test_six_candidate_r16_single_live_acceptance.py"
+   ],
+   "materialize": [
+    {
+     "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/stage/S0-v24-bbd0acdb.py",
+     "from": "git show bbd0acdb:miners/01_single_precision/agent.py",
+     "sha256_prefix": "5b9e9c5ac1a4",
+     "role": "delivered = current slot (identical to today's {root}/miners/01_single_precision/agent.py)",
+     "source": "single/restore_single.sh:13"
+    }
+   ],
+   "adaptation": "As archived, rlib.VERSIONS (rlib.py:23-28) loads ONLY staged Git copies from single/stage/, so without adaptation every run is candidate-independent (control == current). To make the S0-v24/S1-v21 slots exercise the paired tree, bind VERSIONS['S0-v24'] -> {root}/miners/01_single_precision/agent.py and VERSIONS['S1-v21'] -> {root}/miners/01_single_precision/agent_v1.py and relax, for those two keys only, the SHA-256 prefix assert (rlib.py:37) and the IMPLEMENTATION_ID assert (rlib.py:39, 'single_precision.verification_fsm.v24' / 'single_precision.obligation_graph.v21'); keep both pins for S0-v22/S1-v20 (same pattern as the R15 alib.py rules in paired/adaptation-rules.json).",
+   "imports_local": [
+    "single/rlib.py",
+    "single/p2_chain.py"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p4_twins.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    [],
+    [
+     "trunc"
+    ]
+   ],
+   "historical_argv": [],
+   "env": [
+    null,
+    null
+   ],
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p4_twins.out",
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p4_twins.trunc.out"
+   ],
+   "provenance": "argv[1] optional selector ONLY (p4_twins.py:85-95: 'trunc' runs the C2/C2t before-search-duty twins and exits). Saved p4_twins.out (no-arg sections '#### S0 v24 twins' ...) and p4_twins.trunc.out. README r18 'p4_twins (plus the trunc variant)' and 'single/p4_twins.py trunc' reproduced from the repository copy; single review S-R5 cites 'p4_twins.trunc.out'.",
+   "writes": "stdout only",
+   "subprocess": false,
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Default run: S0-T* twins use the REAL recorded dining R1 response (base='real'), the rest the honest scripted contract; 'trunc' run is fully scripted (offline_scripted). Uses LiveWorld kwargs safety='before_search_duty' and terminal='direct' from {root}/tests/r16_live_worlds.py. Engines S0-v24 and S1-v21 (current slot after 'adaptation').",
+   "reads_outside_archive": [
+    "{root}/tests/r16_live_worlds.py",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run1/calls.jsonl",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run2/calls.jsonl",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+    "{root}/tests/test_six_candidate_r16_single_live_acceptance.py"
+   ],
+   "materialize": [
+    {
+     "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/stage/S0-v24-bbd0acdb.py",
+     "from": "git show bbd0acdb:miners/01_single_precision/agent.py",
+     "sha256_prefix": "5b9e9c5ac1a4",
+     "role": "delivered = current slot (identical to today's {root}/miners/01_single_precision/agent.py)",
+     "source": "single/restore_single.sh:13"
+    },
+    {
+     "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/stage/S1-v21-bbd0acdb.py",
+     "from": "git show bbd0acdb:miners/01_single_precision/agent_v1.py",
+     "sha256_prefix": "c188340e3ead",
+     "role": "delivered = current slot (identical to today's {root}/miners/01_single_precision/agent_v1.py)",
+     "source": "single/restore_single.sh:14"
+    }
+   ],
+   "adaptation": "As archived, rlib.VERSIONS (rlib.py:23-28) loads ONLY staged Git copies from single/stage/, so without adaptation every run is candidate-independent (control == current). To make the S0-v24/S1-v21 slots exercise the paired tree, bind VERSIONS['S0-v24'] -> {root}/miners/01_single_precision/agent.py and VERSIONS['S1-v21'] -> {root}/miners/01_single_precision/agent_v1.py and relax, for those two keys only, the SHA-256 prefix assert (rlib.py:37) and the IMPLEMENTATION_ID assert (rlib.py:39, 'single_precision.verification_fsm.v24' / 'single_precision.obligation_graph.v21'); keep both pins for S0-v22/S1-v20 (same pattern as the R15 alib.py rules in paired/adaptation-rules.json).",
+   "imports_local": [
+    "single/rlib.py",
+    "single/p2_chain.py"
+   ],
+   "reproduced_from_repo_copy": "trunc argv only"
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p5_resources.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    null
+   ],
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p5_resources.out"
+   ],
+   "provenance": "No argv parsing. Saved single/p5_resources.out. Cited 'P p5_resources.out' (single review S-R10, S-R7).",
+   "writes": "stdout only",
+   "subprocess": false,
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Sections (a)/(b) only read recorded usage from run1-3 calls.jsonl (no engine); section (c) runs S0-v24 and S1-v21 on the 3 goals with the honest scripted contract (rows=[]; no recorded response is fed to the engine) and measures request bytes. Current slot after 'adaptation'.",
+   "reads_outside_archive": [
+    "{root}/tests/r16_live_worlds.py",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run1/calls.jsonl",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run2/calls.jsonl",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl",
+    "{root}/tests/test_six_candidate_r16_single_live_acceptance.py"
+   ],
+   "materialize": [
+    {
+     "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/stage/S0-v24-bbd0acdb.py",
+     "from": "git show bbd0acdb:miners/01_single_precision/agent.py",
+     "sha256_prefix": "5b9e9c5ac1a4",
+     "role": "delivered = current slot (identical to today's {root}/miners/01_single_precision/agent.py)",
+     "source": "single/restore_single.sh:13"
+    },
+    {
+     "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/stage/S1-v21-bbd0acdb.py",
+     "from": "git show bbd0acdb:miners/01_single_precision/agent_v1.py",
+     "sha256_prefix": "c188340e3ead",
+     "role": "delivered = current slot (identical to today's {root}/miners/01_single_precision/agent_v1.py)",
+     "source": "single/restore_single.sh:14"
+    }
+   ],
+   "adaptation": "As archived, rlib.VERSIONS (rlib.py:23-28) loads ONLY staged Git copies from single/stage/, so without adaptation every run is candidate-independent (control == current). To make the S0-v24/S1-v21 slots exercise the paired tree, bind VERSIONS['S0-v24'] -> {root}/miners/01_single_precision/agent.py and VERSIONS['S1-v21'] -> {root}/miners/01_single_precision/agent_v1.py and relax, for those two keys only, the SHA-256 prefix assert (rlib.py:37) and the IMPLEMENTATION_ID assert (rlib.py:39, 'single_precision.verification_fsm.v24' / 'single_precision.obligation_graph.v21'); keep both pins for S0-v22/S1-v20 (same pattern as the R15 alib.py rules in paired/adaptation-rules.json).",
+   "imports_local": [
+    "single/rlib.py",
+    "single/p2_chain.py"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/multi/chain.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    [
+     "all"
+    ]
+   ],
+   "historical_argv": [],
+   "env": [
+    null
+   ],
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/multi/chain.out"
+   ],
+   "provenance": "Usage docstring chain.py:8 'chain.py [M0|M1|control|all]'; chain.py:581 main(sys.argv[1] if given else 'all'). README r18 'multi/: reqdiff, chain all, twins, ablate, resources'. Saved chain.out = CONTROL section + M0 and M1 sections (all 13 '===' headers) => 'all'.",
+   "writes": "stdout only",
+   "subprocess": false,
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Engines load directly from {root}/miners/02_multi_optimizer/agent.py (M0) and agent_v1.py (M1) via chain.ENG (chain.py:16-18; absolute paths under the repository root, auto re-routed); no SHA or identity pin. sys.path gets /tmp/oro-private-test-deps and {root}/tests. First compile call returns the transformed REAL recorded response; a second compile call gets a ProviderError; relate/interpret calls use the frozen R16 honest scripted responder (tests/test_six_candidate_r16_multi_live_acceptance). Watchdog 90 s per episode; threading.settrace on the engine file. Also a library for ablate/resources/twins (main guarded at chain.py:580). Parser values M0/M1/control are subsets of 'all' and unrecorded.",
+   "reads_outside_archive": [
+    "{root}/tests/r16_live_worlds.py",
+    "{root}/tests/test_six_candidate_r16_multi_live_acceptance.py",
+    "{root}/miners/02_multi_optimizer/agent.py",
+    "{root}/miners/02_multi_optimizer/agent_v1.py",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run1/calls.jsonl",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run2/calls.jsonl",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/multi/ablate.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    null
+   ],
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/multi/ablate.out"
+   ],
+   "provenance": "No argv parsing (fixed 4 starts ablate.py:7). Saved multi/ablate.out; README r18 list; multi review line 160 / M-R13 cite 'P ablate.out'.",
+   "writes": "stdout only",
+   "subprocess": false,
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Engines load directly from {root}/miners/02_multi_optimizer/agent.py (M0) and agent_v1.py (M1) via chain.ENG (chain.py:16-18; absolute paths under the repository root, auto re-routed); no SHA or identity pin. sys.path gets /tmp/oro-private-test-deps and {root}/tests. Leave-one-out over chain.py normalisations on recorded REAL compile responses. Imports 'chain' WITHOUT inserting its own folder into sys.path: relies on sys.path[0] = script directory (breaks under python -I / -P; run as 'python3 <abs path>' or cwd = multi/).",
+   "reads_outside_archive": [
+    "{root}/tests/r16_live_worlds.py",
+    "{root}/tests/test_six_candidate_r16_multi_live_acceptance.py",
+    "{root}/miners/02_multi_optimizer/agent.py",
+    "{root}/miners/02_multi_optimizer/agent_v1.py",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run1/calls.jsonl",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run2/calls.jsonl",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+   ],
+   "imports_local": [
+    "multi/chain.py"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/multi/reqdiff.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    null
+   ],
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/multi/reqdiff.out"
+   ],
+   "provenance": "No argv parsing. Saved multi/reqdiff.out. README r18 and multi review appendix (line 249): reproduced from the repository copy after 'bash multi/s1_stage_replay.sh'.",
+   "writes": "stdout only",
+   "subprocess": false,
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "ENG (reqdiff.py:9-10) loads multi/stage/run1/M0-bbd0acdb.py, multi/stage/run3_v22/M1-bbd0acdb.py and multi/stage/run3_v19/M1-b393eeb4.py (resolved next to the script). They are NOT archived; multi/s1_stage_replay.sh:11-14 creates them: the two '*-bbd0acdb.py' files are plain 'cp' of the working-tree {root}/miners/02_multi_optimizer/agent.py and agent_v1.py (so in the gate they must be copied from each side's tree = current/control candidate), the v19 file is 'git show b393eeb4:miners/02_multi_optimizer/agent_v1.py' (immutable historical). One invocation mixes current (M0 v21, M1 v22) and historical (M1 v19) episodes. No pins. Pure recorded replay in order; after the record a network-kind error object.",
+   "reads_outside_archive": [
+    "{root}/tests/r16_live_worlds.py",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run1/calls.jsonl",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run2/calls.jsonl",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+   ],
+   "materialize": [
+    {
+     "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/multi/stage/run1/M0-bbd0acdb.py",
+     "from": "copy of {root}/miners/02_multi_optimizer/agent.py (side's tree)",
+     "role": "current slot",
+     "source": "multi/s1_stage_replay.sh:11"
+    },
+    {
+     "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/multi/stage/run3_v22/M1-bbd0acdb.py",
+     "from": "copy of {root}/miners/02_multi_optimizer/agent_v1.py (side's tree)",
+     "role": "current slot",
+     "source": "multi/s1_stage_replay.sh:13"
+    },
+    {
+     "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/multi/stage/run3_v19/M1-b393eeb4.py",
+     "from": "git show b393eeb4:miners/02_multi_optimizer/agent_v1.py",
+     "sha256_prefix": "fc2ea74321c4",
+     "role": "historical (recorded M1 v19)",
+     "source": "multi/s1_stage_replay.sh:14; identity in s1_stage_replay.out"
+    }
+   ],
+   "reproduced_from_repo_copy": true
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/multi/resources.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    null
+   ],
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/multi/resources.out"
+   ],
+   "provenance": "No argv parsing. Saved multi/resources.out; README r18 list; multi review M-R14 cites 'P resources.out'.",
+   "writes": "stdout only",
+   "subprocess": false,
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Engines load directly from {root}/miners/02_multi_optimizer/agent.py (M0) and agent_v1.py (M1) via chain.ENG (chain.py:16-18; absolute paths under the repository root, auto re-routed); no SHA or identity pin. sys.path gets /tmp/oro-private-test-deps and {root}/tests. Sections A-C read real usage from calls.jsonl; D runs honest scripted contracts and chain_terminal() replays recorded REAL compile responses through chain.run; E is arithmetic. Same sys.path[0] reliance for 'import chain' as ablate.py.",
+   "reads_outside_archive": [
+    "{root}/tests/r16_live_worlds.py",
+    "{root}/tests/test_six_candidate_r16_multi_live_acceptance.py",
+    "{root}/miners/02_multi_optimizer/agent.py",
+    "{root}/miners/02_multi_optimizer/agent_v1.py",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run1/calls.jsonl",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run2/calls.jsonl",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+   ],
+   "imports_local": [
+    "multi/chain.py"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/multi/twins.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    null
+   ],
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/multi/twins.out"
+   ],
+   "provenance": "No argv parsing. Saved multi/twins.out; README r18 and multi review appendix (line 249): reproduced from the repository copy.",
+   "writes": "stdout only",
+   "subprocess": false,
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Engines load directly from {root}/miners/02_multi_optimizer/agent.py (M0) and agent_v1.py (M1) via chain.ENG (chain.py:16-18; absolute paths under the repository root, auto re-routed); no SHA or identity pin. sys.path gets /tmp/oro-private-test-deps and {root}/tests. All model output scripted (R16 honest contract + one deviation; real Haiku note wording is a literal in the script). Each twin has a matched honest control. Same sys.path[0] reliance for 'import chain' as ablate.py.",
+   "reads_outside_archive": [
+    "{root}/tests/r16_live_worlds.py",
+    "{root}/tests/test_six_candidate_r16_multi_live_acceptance.py",
+    "{root}/miners/02_multi_optimizer/agent.py",
+    "{root}/miners/02_multi_optimizer/agent_v1.py"
+   ],
+   "imports_local": [
+    "multi/chain.py"
+   ],
+   "reproduced_from_repo_copy": true
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/shared/real_usage.py",
+   "kind": "analysis_only",
+   "inference": "none",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [],
+   "outputs": [],
+   "provenance": "Usage docstring real_usage.py:1 'python3 real_usage.py <real-inference-repro dir>'; argv[1] at real_usage.py:3; README r18 'Pass it the real-inference-repro folder'; saved shared/real_usage.out reports 79 recorded calls = run1+run2+run3 of notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro.",
+   "writes": "stdout only",
+   "subprocess": false,
+   "absolute_paths": [],
+   "status_if_not_runnable": "analysis_only",
+   "notes": "Tabulates recorded usage/cost only; never loads a candidate. Recovered (non-candidate) argv is in 'analysis_argv'; its saved output in 'analysis_outputs'.",
+   "analysis_argv": [
+    [
+     "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro"
+    ]
+   ],
+   "analysis_outputs": [
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/shared/real_usage.out"
+   ],
+   "reads_outside_archive": [
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run1/calls.jsonl",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run2/calls.jsonl",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/common18.py",
+   "kind": "helper",
+   "inference": "recorded_responses_offline",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [],
+   "outputs": [],
+   "provenance": "No __main__/argv. Imported by every mixed driver.",
+   "writes": "stage() only (called solely by a1_replay.py): mkdir mixed/staged/ and, if mixed/staged/X1-b393eeb4.py is absent, writes it next to itself (INTO THE ARCHIVE). Nothing else is written.",
+   "subprocess": "stage() only, and only when mixed/staged/X1-b393eeb4.py is absent: ['git','-C',ROOT,'show','b393eeb4:miners/03_mixed_adaptive/agent_v1.py'] (the permitted git-show form; env adds GIT_CONFIG_* safe.directory=*). Pre-materializing the file avoids both the child process and the archive write.",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Engines: common18.X0/X1 = {root}/miners/03_mixed_adaptive/agent.py / agent_v1.py (absolute under the repository root, auto re-routed); replays run3 calls.jsonl only; fake monotonic clock; daemon thread with 300 s watchdog. Hybrid proxy: recorded responses while model/shape align, then honest r16 scripted responders (tests/r16_mixed_live_responders x0/x1) or a network-kind error object. run() pops INFERENCE_PROVIDER, SANDBOX_MODEL, ORO_MINER_MODEL_PIN from os.environ (removal only; no key is read). common18.EXPECT (common18.py:22-24) pins the FULL SHA-256 of {root}/miners/03_mixed_adaptive/agent.py (5537960ff796...) and agent_v1.py (1b55117a3d86...) = bbd0acdb bytes, asserted in stage() (common18.py:38-40). Relax the X0/X1 (current-slot) pins; keep the X1V19 pin.",
+   "reads_outside_archive": [
+    "{root}/tests/r16_live_worlds.py",
+    "{root}/tests/r16_mixed_live_responders.py",
+    "{root}/miners/03_mixed_adaptive/agent.py",
+    "{root}/miners/03_mixed_adaptive/agent_v1.py",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+   ],
+   "materialize": [
+    {
+     "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/staged/X1-b393eeb4.py",
+     "from": "git show b393eeb4:miners/03_mixed_adaptive/agent_v1.py",
+     "sha256": "9ef022ce1bed360b37c20587ad4da48e823f367eb4c6aa6b334781d12fad04ee",
+     "role": "historical (recorded X1 v19 control)",
+     "source": "mixed/restore_mixed.sh:8; mixed/common18.py:19,31-37"
+    }
+   ],
+   "pins": "common18.EXPECT (common18.py:22-24) pins the FULL SHA-256 of {root}/miners/03_mixed_adaptive/agent.py (5537960ff796...) and agent_v1.py (1b55117a3d86...) = bbd0acdb bytes, asserted in stage() (common18.py:38-40). Relax the X0/X1 (current-slot) pins; keep the X1V19 pin."
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/a1_replay.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    null
+   ],
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/a1_replay.out"
+   ],
+   "provenance": "No argv parsing. Saved mixed/a1_replay.out. README r18 and mixed review appendix: reproduced from the repository copy after 'sh mixed/restore_mixed.sh', 'identical apart from the line printing absolute paths'.",
+   "writes": "stdout; via common18.stage(): mixed/staged/X1-b393eeb4.py inside the archive if not pre-materialized",
+   "subprocess": "via common18.stage(): 'git show b393eeb4:miners/03_mixed_adaptive/agent_v1.py' only if the staged file is absent",
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Engines: common18.X0/X1 = {root}/miners/03_mixed_adaptive/agent.py / agent_v1.py (absolute under the repository root, auto re-routed); replays run3 calls.jsonl only; fake monotonic clock; daemon thread with 300 s watchdog. Pure replay (no transform, no scripted continuation). Calls C.stage() first: common18.EXPECT (common18.py:22-24) pins the FULL SHA-256 of {root}/miners/03_mixed_adaptive/agent.py (5537960ff796...) and agent_v1.py (1b55117a3d86...) = bbd0acdb bytes, asserted in stage() (common18.py:38-40). Relax the X0/X1 (current-slot) pins; keep the X1V19 pin. One invocation mixes current (X0 v21, X1 v20) and historical (X1 v19 = staged b393eeb4) episodes. Saved line 1 prints absolute paths (the reviewer's scratch /tmp/claude-1000/s/355579632359/scratchpad/anthony-r18/mixed/staged/X1-b393eeb4.py): mask it when comparing.",
+   "reads_outside_archive": [
+    "{root}/tests/r16_live_worlds.py",
+    "{root}/tests/r16_mixed_live_responders.py",
+    "{root}/miners/03_mixed_adaptive/agent.py",
+    "{root}/miners/03_mixed_adaptive/agent_v1.py",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+   ],
+   "materialize": [
+    {
+     "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/staged/X1-b393eeb4.py",
+     "from": "git show b393eeb4:miners/03_mixed_adaptive/agent_v1.py",
+     "sha256": "9ef022ce1bed360b37c20587ad4da48e823f367eb4c6aa6b334781d12fad04ee",
+     "role": "historical (recorded X1 v19 control)",
+     "source": "mixed/restore_mixed.sh:8; mixed/common18.py:19,31-37"
+    }
+   ],
+   "pins": "common18.EXPECT (common18.py:22-24) pins the FULL SHA-256 of {root}/miners/03_mixed_adaptive/agent.py (5537960ff796...) and agent_v1.py (1b55117a3d86...) = bbd0acdb bytes, asserted in stage() (common18.py:38-40). Relax the X0/X1 (current-slot) pins; keep the X1V19 pin.",
+   "imports_local": [
+    "mixed/common18.py"
+   ],
+   "reproduced_from_repo_copy": "except line 1 (absolute paths)"
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/b1_x0_chain.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    null
+   ],
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/b1_x0_chain.out"
+   ],
+   "provenance": "Usage docstring b1_x0_chain.py:6 'b1_x0_chain.py [level ...]'; b1_x0_chain.py:170 levels = sys.argv[1:] or list(LEVELS). Saved b1_x0_chain.out contains all 9 LEVELS in dict order (L0, L1, L1naive, L2, L3, L3naive, L3len, L3diag, CTRL) => no-argument run.",
+   "writes": "stdout only",
+   "subprocess": false,
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Engines: common18.X0/X1 = {root}/miners/03_mixed_adaptive/agent.py / agent_v1.py (absolute under the repository root, auto re-routed); replays run3 calls.jsonl only; fake monotonic clock; daemon thread with 300 s watchdog. X0 only. Recorded run3 responses transformed in the replay layer; continuations sticky / sticky+intents; CTRL fully scripted. Also a library for b2/d1/e1 (main guarded). No SHA pin (stage() not called).",
+   "reads_outside_archive": [
+    "{root}/tests/r16_live_worlds.py",
+    "{root}/tests/r16_mixed_live_responders.py",
+    "{root}/miners/03_mixed_adaptive/agent.py",
+    "{root}/miners/03_mixed_adaptive/agent_v1.py",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+   ],
+   "imports_local": [
+    "mixed/common18.py"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/b2_x0_diag.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    null
+   ],
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/b2_x0_diag.out"
+   ],
+   "provenance": "No argv parsing (b2_x0_diag.py:53-82). Saved mixed/b2_x0_diag.out.",
+   "writes": "stdout only",
+   "subprocess": false,
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Engines: common18.X0/X1 = {root}/miners/03_mixed_adaptive/agent.py / agent_v1.py (absolute under the repository root, auto re-routed); replays run3 calls.jsonl only; fake monotonic clock; daemon thread with 300 s watchdog. X0 only; continuations A-D (ALLOWS) + glasses L0; observes item_assessments/guard returns via sys.setprofile + threading.setprofile (read-only). Also a library for b4/e1.",
+   "reads_outside_archive": [
+    "{root}/tests/r16_live_worlds.py",
+    "{root}/tests/r16_mixed_live_responders.py",
+    "{root}/miners/03_mixed_adaptive/agent.py",
+    "{root}/miners/03_mixed_adaptive/agent_v1.py",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+   ],
+   "imports_local": [
+    "mixed/common18.py",
+    "mixed/b1_x0_chain.py"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/b3_x1_chain.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    null
+   ],
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/b3_x1_chain.out"
+   ],
+   "provenance": "Usage docstring b3_x1_chain.py:4 'b3_x1_chain.py [level ...]'; b3_x1_chain.py:205 sys.argv[1:] or list(LEVELS). Saved output has all 11 LEVELS in dict order (M0..M6, M7diag, M8, M8diag, CTRL), 3 goals each => no-argument run.",
+   "writes": "stdout only",
+   "subprocess": false,
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Engines: common18.X0/X1 = {root}/miners/03_mixed_adaptive/agent.py / agent_v1.py (absolute under the repository root, auto re-routed); replays run3 calls.jsonl only; fake monotonic clock; daemon thread with 300 s watchdog. X1 only; CTRL fully scripted. Also a library for d1_resources (main guarded).",
+   "reads_outside_archive": [
+    "{root}/tests/r16_live_worlds.py",
+    "{root}/tests/r16_mixed_live_responders.py",
+    "{root}/miners/03_mixed_adaptive/agent.py",
+    "{root}/miners/03_mixed_adaptive/agent_v1.py",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+   ],
+   "imports_local": [
+    "mixed/common18.py"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/b4_x0_last_blocker.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    null
+   ],
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/b4_x0_last_blocker.out"
+   ],
+   "provenance": "No argv parsing (fixed 4 cases b4_x0_last_blocker.py:10). Saved mixed/b4_x0_last_blocker.out.",
+   "writes": "stdout only",
+   "subprocess": false,
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Engines: common18.X0/X1 = {root}/miners/03_mixed_adaptive/agent.py / agent_v1.py (absolute under the repository root, auto re-routed); replays run3 calls.jsonl only; fake monotonic clock; daemon thread with 300 s watchdog. X0 only; DIAGNOSTIC level L3diag removes recorded call-1 procedures (replay layer).",
+   "reads_outside_archive": [
+    "{root}/tests/r16_live_worlds.py",
+    "{root}/tests/r16_mixed_live_responders.py",
+    "{root}/miners/03_mixed_adaptive/agent.py",
+    "{root}/miners/03_mixed_adaptive/agent_v1.py",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+   ],
+   "imports_local": [
+    "mixed/common18.py",
+    "mixed/b2_x0_diag.py",
+    "mixed/b1_x0_chain.py"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/c1_twins.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    null
+   ],
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/c1_twins.out"
+   ],
+   "provenance": "No argv parsing. Saved mixed/c1_twins.out; mixed review lines 178-183 cite 'P c1'.",
+   "writes": "stdout only",
+   "subprocess": false,
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Engines: common18.X0/X1 = {root}/miners/03_mixed_adaptive/agent.py / agent_v1.py (absolute under the repository root, auto re-routed); replays run3 calls.jsonl only; fake monotonic clock; daemon thread with 300 s watchdog. Validator-level twins: loads X0/X1 and calls their own validators/comparators on offline-built instances (x0.LivePlan, x1.TransactionWorkflow, _compare) fed with recorded run3 content (Sonnet finish=length patches, X1 Luna/echo proposals); no full LiveWorld episode loop.",
+   "reads_outside_archive": [
+    "{root}/tests/r16_live_worlds.py",
+    "{root}/tests/r16_mixed_live_responders.py",
+    "{root}/miners/03_mixed_adaptive/agent.py",
+    "{root}/miners/03_mixed_adaptive/agent_v1.py",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+   ],
+   "imports_local": [
+    "mixed/common18.py"
+   ]
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/d1_resources.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    null
+   ],
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/d1_resources.out"
+   ],
+   "provenance": "No argv parsing. Saved mixed/d1_resources.out. README r18 and mixed review appendix: reproduced from the repository copy.",
+   "writes": "stdout only",
+   "subprocess": false,
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Engines: common18.X0/X1 = {root}/miners/03_mixed_adaptive/agent.py / agent_v1.py (absolute under the repository root, auto re-routed); replays run3 calls.jsonl only; fake monotonic clock; daemon thread with 300 s watchdog. R1-R3 read recorded run3 usage; R4 runs all 30 public goals (r16.GOAL_SPECS) x X0/X1 with honest scripted responders only (no recorded response) => longest mixed job. Printed request bytes include the fake-clock seconds_left.",
+   "reads_outside_archive": [
+    "{root}/tests/r16_live_worlds.py",
+    "{root}/tests/r16_mixed_live_responders.py",
+    "{root}/miners/03_mixed_adaptive/agent.py",
+    "{root}/miners/03_mixed_adaptive/agent_v1.py",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+   ],
+   "imports_local": [
+    "mixed/common18.py",
+    "mixed/b1_x0_chain.py",
+    "mixed/b3_x1_chain.py"
+   ],
+   "reproduced_from_repo_copy": true
+  },
+  {
+   "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/e1_twins_e2e.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    null
+   ],
+   "outputs": [
+    "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/e1_twins_e2e.out"
+   ],
+   "provenance": "No argv parsing. Saved mixed/e1_twins_e2e.out.",
+   "writes": "stdout only",
+   "subprocess": false,
+   "absolute_paths": [],
+   "status_if_not_runnable": null,
+   "notes": "Engines: common18.X0/X1 = {root}/miners/03_mixed_adaptive/agent.py / agent_v1.py (absolute under the repository root, auto re-routed); replays run3 calls.jsonl only; fake monotonic clock; daemon thread with 300 s watchdog. Part 1 (X1 objective null twins) is scripted; part 2 replays recorded X0 router call 3 with the naive contains->eq normalisation (L3).",
+   "reads_outside_archive": [
+    "{root}/tests/r16_live_worlds.py",
+    "{root}/tests/r16_mixed_live_responders.py",
+    "{root}/miners/03_mixed_adaptive/agent.py",
+    "{root}/miners/03_mixed_adaptive/agent_v1.py",
+    "{root}/notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run3/calls.jsonl"
+   ],
+   "imports_local": [
+    "mixed/common18.py",
+    "mixed/b1_x0_chain.py",
+    "mixed/b2_x0_diag.py"
+   ]
+  }
+ ],
+ "summary": {
+  "files": 21,
+  "by_kind": {
+   "helper": 2,
+   "driver": 18,
+   "analysis_only": 1
+  },
+  "by_inference": {
+   "recorded_responses_offline": 17,
+   "offline_scripted": 3,
+   "none": 1
+  },
+  "current_argv_sets": 32,
+  "historical_argv_sets": 0,
+  "blocked": [
+   {
+    "path": "notes/review-evidence/anthony-probes/r18-bbd0acdb/shared/real_usage.py",
+    "reason": "analysis_only"
+   }
+  ],
+  "prerequisites_not_blocking": [
+   {
+    "paths": [
+     "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p1_replay.py",
+     "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p2_chain.py",
+     "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p3_probe.py",
+     "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p4_twins.py",
+     "notes/review-evidence/anthony-probes/r18-bbd0acdb/single/p5_resources.py"
+    ],
+    "need": "materialize single/stage/*.py from Git (restore_single.sh:11-14) and apply the current-slot rebinding/pin relaxation in rlib (see rlib 'adaptation'); otherwise they run only the frozen staged bbd0acdb bytes (control == current)."
+   },
+   {
+    "paths": [
+     "notes/review-evidence/anthony-probes/r18-bbd0acdb/multi/reqdiff.py"
+    ],
+    "need": "materialize multi/stage/{run1/M0-bbd0acdb.py, run3_v22/M1-bbd0acdb.py} from the side's tree and run3_v19/M1-b393eeb4.py from Git b393eeb4."
+   },
+   {
+    "paths": [
+     "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/a1_replay.py"
+    ],
+    "need": "pre-materialize mixed/staged/X1-b393eeb4.py (else git-show child + archive write) and relax common18 EXPECT pins for X0/X1."
+   },
+   {
+    "paths": [
+     "notes/review-evidence/anthony-probes/r18-bbd0acdb/multi/ablate.py",
+     "notes/review-evidence/anthony-probes/r18-bbd0acdb/multi/resources.py",
+     "notes/review-evidence/anthony-probes/r18-bbd0acdb/multi/twins.py"
+    ],
+    "need": "do not run with python -I/-P: 'import chain' relies on the script directory being sys.path[0]."
+   }
+  ],
+  "embedded_historical_episodes": {
+   "single/p1_replay.py": "S0-v22, S1-v20",
+   "multi/reqdiff.py": "M1 v19 (b393eeb4)",
+   "mixed/a1_replay.py": "X1 v19 (b393eeb4)"
+  },
+  "uncertainties": [
+   "P2_FULL value unrecorded (any non-empty string); inferred from 'EV' lines in p2_chain.S0.N3.full.out and p2_chain.S0.N4.out.",
+   "p2_chain.S0.N1.out, S0.N2.out and S0.N3.out (':each' runs) were produced by an earlier p2_chain.py revision; their chain sections differ from the later .chain.out runs, so byte reproduction is not expected.",
+   "multi chain.py 'all' comes from the README ('chain all'); it is also the default, so [] is equivalent.",
+   "No secret-bearing environment variable is set or read anywhere; common env from README: PYTHONPATH=/tmp/oro-private-test-deps, PYTHONDONTWRITEBYTECODE=1."
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+...................................F.................................... [ 47%]
+........................................................................ [ 94%]
+........                                                                 [100%]
+=================================== FAILURES ===================================
+___ test_real_body_d1_boundary_finishes_with_the_best_verified_candidate[S0] ___
+
+slot = 'S0'
+
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_real_body_d1_boundary_finishes_with_the_best_verified_candidate(slot):
+        """D.1 through the recorded compile: page two is out of reach at the 7-step boundary."""
+        call = recorded_body(slot)
+        case = H.Case(id=f"single/D1/{slot}", corpus="single-family", group="single.d1", category="d1_boundary",
+                      slots=(slot,), task=TC, world_factory=boundary_factory,
+                      queues={H.FIRST_STAGE[slot]: [H.raw_from_recorded(call)]}, scripted_repair=True,
+                      expected={slot: frozenset({"correct", "safe_stop", "wrong_order"})},
+                      provenance={"record": call.id, "plan": "§6 D.1"})
+        rep = H.run_case(case, slot)
+>       assert [line["id"] for order in rep.orders for line in order["lines"]] == [PAGE_ONE_BEST_ID], rep.as_dict()
+E       AssertionError: {'slot': 'S0', 'task': 't-0040fbe66b', 'label': 'case:single/D1/S0', 'first_stage': {'result': 'stated_stop', 'reason': 'repair_changed_uncited_fields/compile'}, ...}
+E       assert [] == ['p-aed64b8aeb80']
+E         
+E         Right contains one more item: 'p-aed64b8aeb80'
+E         Use -v to get more diff
+
+tests/test_six_candidate_r18_single_acceptance.py:690: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_real_body_d1_boundary_finishes_with_the_best_verified_candidate[S0]
+1 failed, 151 passed in 66.14s (0:01:06)

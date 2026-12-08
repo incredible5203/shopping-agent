@@ -1,0 +1,194 @@
+--- alternate.r18-start.py
++++ implementations/mixed_adaptive/alternate.py
+@@ -704,7 +704,10 @@
+ 
+ 
+ def inference_json_envelope(body):
+-    """Normalize one complete JSON fence outside the unchanged model policy."""
++    """Admit only a reply that is one JSON object followed by whitespace, outside the unchanged model policy.
++
++    A fence, a lead-in sentence, a second object or trailing text marks the choice as an error, so the policy
++    still accounts for the receipt and checks its reasoning metadata before rejecting it for repair."""
+     if not isinstance(body,dict):return body
+     body=copy.deepcopy(body)
+     choices=body.get('choices')
+@@ -725,8 +728,11 @@
+             continue
+         text=message.get('content')
+         if isinstance(text,str):
+-            match=re.fullmatch(r'\s*```(?:json)?\s*\n(.*?)\n```\s*',text,re.S)
+-            if match:message['content']=match[1].strip()
++            try:value,end=json.JSONDecoder().raw_decode(text.lstrip())
++            except ValueError:value,end=None,0
++            if not isinstance(value,dict) or text.lstrip()[end:].strip():
++                choice['finish_reason']='error'
++                choice['framing']='fenced' if text.lstrip().startswith('```') else 'not_one_object' if value is None else 'trailing_text'
+     return body
+ 
+ 
+@@ -797,6 +803,7 @@
+         if isinstance(proposal, dict):
+             for name in ('updates','profile','members','dispositions'):
+                 if proposal.get(name, False) is None:proposal[name] = []
++            if 'goals' in proposal:proposal['goals']=self.normalise_goal_shape(proposal['goals'])
+         self.protocol_shape(proposal)
+         staged=copy.deepcopy(self)
+         staged._installing_batch = True
+@@ -871,6 +878,70 @@
+     def intent(self, quote, source='query'):
+         return self.own(source) and self.quoted(quote,source)
+ 
++    def normalise_goal_shape(self, goals):
++        """Fold recorded reply shapes of goals onto the native grammar without changing their meaning.
++
++        Symbolic comparison operators name the native relations one to one. ``budget_source`` is only a source
++        id: a role label becomes the id of the shopper source that actually holds ``budget_quote``; amount and
++        currency stay as written. ``complete`` is the model's claim, never the authority: acceptance rests on
++        the code-side checks of the install path. An objective is folded only from a canonical minimum-price
++        synonym. When the request itself asks for the cheapest fitting offer, a missing, empty, ``none`` or
++        unknown objective is a debt returned for repair, never ``none``; without such a clause, a shape that
++        names no ordering acquires no objective.
++        """
++        if not isinstance(goals,dict):return goals
++        goals=copy.deepcopy(goals)
++        symbols={'==':'eq','=':'eq','equals':'eq','equal':'eq','!=':'ne','<':'lt','<=':'le','lte':'le','>':'gt','>=':'ge','gte':'ge','in':'one_of'}
++        rows=list(goals['tests'].values()) if isinstance(goals.get('tests'),dict) else []
++        rows+=goals['relations'] if isinstance(goals.get('relations'),list) else []
++        for row in rows:
++            if isinstance(row,dict) and isinstance(row.get('op'),str) and row['op'].strip() in symbols:row['op']=symbols[row['op'].strip()]
++        # A quote that closes on punctuation the source does not have there is the same span.
++        records=[value for name in ('items','tests') if isinstance(goals.get(name),dict) for value in goals[name].values()]
++        records+=[value for name in ('choices','relations','fallbacks','duties') if isinstance(goals.get(name),list) for value in goals[name]]
++        records+=[goals[name] for name in ('objective','voucher') if isinstance(goals.get(name),dict)]
++        budget_source=goals.get('budget_source','query') if self.own(goals.get('budget_source','query')) else 'query'
++        for record,key,source in [(row,'quote',row.get('source','query')) for row in records if isinstance(row,dict)]+[(goals,'budget_quote',budget_source)]:
++            quote=record.get(key)
++            if isinstance(quote,str) and not self.quoted(quote,source) and self.quoted(quote.strip().rstrip('.!?,;:').rstrip(),source):record[key]=quote.strip().rstrip('.!?,;:').rstrip()
++        if goals.get('budget_source') is not None and not self.own(goals['budget_source']) and self.quoted(goals.get('budget_quote'),'query'):
++            goals['budget_source']='query'
++        if goals.get('complete') is False:
++            # The flag is not the authority: code-side ownership decides. A money clause of the request whose
++            # relation stays unresolved is not owned by a goal, so the model's own incompleteness claim stands.
++            currency=goals.get('currency')
++            if not isinstance(currency,str) or not currency or not any(rule.get('unresolved') for rule in monetary_restrictions(self.query,currency)):goals['complete']=True
++        def cheapest(text):
++            text=re.sub(r'[\s_-]+',' ',str(text).casefold())
++            found=re.search(r'\b(?:cheapest|least expensive|lowest(?: priced?| cost)|minimi[sz]e (?:the )?(?:price|cost)|min(?:imum)? price)\b',text)
++            return found is not None and not re.search(r"\b(?:not|never|no|without)\b|n't",text[max(0,found.start()-30):found.start()])
++        clause=next(((part.start()+len(part.group(0))-len(part.group(0).lstrip()),part.group(0).strip()) for part in re.finditer(r'[^.!?]+[.!?]*',self.query) if cheapest(part.group(0))),None)
++        objective=goals.get('objective')
++        kind=objective.get('kind') if isinstance(objective,dict) else None
++        if isinstance(objective,dict) and kind in {'payable_total','lexicographic','pareto'}:return goals
++        if isinstance(objective,str):
++            synonym=cheapest(objective);quote=objective
++        elif isinstance(objective,dict):
++            names=[re.sub(r'[\s_-]+',' ',value.casefold()).strip() for value in (objective.get(key) for key in ('kind','type','select','mode')) if isinstance(value,str)]
++            synonym=any(name in {'minimize price','minimise price','cheapest fitting','cheapest','min price','minimum price','lowest price'} for name in names) or any(name in {'minimize','minimise','min'} for name in names) and str(objective.get('field','')).lstrip('@').casefold() in {'price','payable total'}
++            quote=objective.get('quote')
++        else:
++            synonym=False;quote=None
++        if synonym and clause:
++            text=clause[1]
++            goals['objective']={'kind':'payable_total','quote':next((value for value in (quote,quote.rstrip('.')) if value and value in text),text) if isinstance(quote,str) else text,'source':'query'}
++        elif clause:
++            error=ContractError('objective debt: the request asks for the cheapest fitting offer')
++            error.repair={'path':['goals','objective'],'value':objective,'source':{'id':'query','start':clause[0],'end':clause[0]+len(clause[1]),'text':clause[1]}}
++            raise error
++        elif synonym:
++            raise ContractError('objective lacks source intent')
++        else:
++            named=objective if isinstance(objective,str) else ' '.join(str(objective.get(key,'')) for key in ('kind','type','select','mode')) if isinstance(objective,dict) else ''
++            if objective is None or isinstance(objective,(str,dict)) and kind!='none' and not (isinstance(objective,dict) and any(key in objective for key in ('criteria','field','direction'))) and not re.search(r'max|min|best|most|least|high|low|cheap|expens|rank|sort|top|price',named.casefold()):
++                goals['objective']={'kind':'none'}
++        return goals
++
+     def validate_goals(self, goals):
+         self.protocol_shape({'goals':goals})
+         if not isinstance(goals,dict) or goals.get('complete') is not True or not isinstance(goals.get('items'),dict) or not goals['items']:
+@@ -4283,17 +4354,27 @@
+             if isinstance(response,dict) and ('data' in response or 'error' in response):return response.get('data'),response.get('error')
+             return getattr(response,'data',None),getattr(response,'error',None)
+         return client.post(path,json_data=payload),None
+-    errors=0
++    errors=0;answered=0;share=Decimal(2)/30;streak=0
+     while workflow.step<workflow.limit and time.monotonic()<deadline-8 and models.attempts<80:
+         action=None
+-        attempted=set()
+-        for retry in range(3):
++        attempted={};primary=repair=None
++        for retry in range(4):
++            if models.attempts-streak>=9:break
++            proposal=reply=None
+             try:
+-                candidates=models.options(urgent=deadline-time.monotonic()<60,repair=retry>0)
+-                candidates=[model for model in candidates if model not in attempted]
+-                if not candidates:raise ContractError('no approved non-thinking inference path')
+-                model=candidates[0];attempted.add(model)
+-                request=models.request(model,{'messages':[{'role':'system','content':INSTRUCTIONS},{'role':'user','content':encoded(workflow.snapshot())}],'response_format':{'type':'json_object'},'max_tokens':3500})
++                eligible=models.options(urgent=deadline-time.monotonic()<60,repair=retry>0)
++                # Sections 3 and 5: Haiku first; the first model of this decision repairs its own reply once when
++                # the defect can be cited exactly. Otherwise the policy's cross-model fallback follows, with Sonnet
++                # bounded by its call limit and by this episode's share of the run cap at reported cost.
++                if repair and repair['model']==primary and attempted.get(primary)==1 and primary in eligible:model=primary
++                else:
++                    ranked=[model for model in eligible if model not in attempted and (model!=models.SPECIALIST or models.cost<share)]
++                    if not ranked:raise ContractError('no approved non-thinking inference path')
++                    model=ranked[0]
++                primary=primary or model;attempted[model]=attempted.get(model,0)+1
++                view=workflow.snapshot()
++                if repair:view['repair']={key:value for key,value in repair.items() if key not in {'model','baseline'}}
++                request=models.request(model,{'messages':[{'role':'system','content':INSTRUCTIONS},{'role':'user','content':encoded(view)}],'response_format':{'type':'json_object'},'max_tokens':3500})
+                 if len(encoded(request).encode())>450000:raise ContractError('bounded inference context exceeded')
+                 body,error=fetch('/inference/chat/completions',request)
+                 if isinstance(error,dict) and error.get('status')==401:return history
+@@ -4302,7 +4383,23 @@
+                     # funded by this key; stop with a bounded stage reason.
+                     log.append({'event':'episode','family':family,'outcome':'inference_key_exhausted','steps':workflow.step,'inference_attempts':models.attempts,'reported_cost_usd':str(models.cost),'cost_unknown':models.unknown_cost})
+                     return history
+-                proposal=models.receive(model,inference_json_envelope(body),definite_rejection=bool(error and isinstance(error,dict) and error.get('status') in {400,401,403,404,429}))
++                if isinstance(error,dict) and error.get('status')==400 and body is None and re.search(r'flagged|moderation|usage polic',encoded(error).casefold()):
++                    # A moderation 400 is a definite rejection with nothing billed, so it never makes the cost
++                    # unknown. Once an approved model has answered this episode the flag belongs to that provider
++                    # and the fallback continues; a flag on the episode's first answer rejects the request itself.
++                    if not answered:
++                        log.append({'event':'episode','family':family,'outcome':'request_rejected_by_moderation','steps':workflow.step,'inference_attempts':models.attempts,'reported_cost_usd':str(models.cost),'cost_unknown':models.unknown_cost})
++                        return history
++                    raise ContractError('provider moderation rejected this request')
++                checked=inference_json_envelope(body)
++                choice=checked.get('choices',[{}])[0] if isinstance(checked,dict) else {}
++                reply=choice.get('message',{}).get('content') if isinstance(choice,dict) and isinstance(choice.get('message'),dict) else None
++                proposal=models.receive(model,checked,definite_rejection=bool(error and isinstance(error,dict) and error.get('status') in {400,401,403,404,429}))
++                answered+=1
++                if repair and model==primary and repair.get('baseline') is not None and isinstance(proposal.get('goals'),dict):
++                    field=repair['path'][-1]
++                    if not same_goal_value({key:value for key,value in proposal['goals'].items() if key!=field},{key:value for key,value in repair['baseline'].items() if key!=field}):
++                        raise ContractError('repair changed goal fields outside the cited path')
+                 workflow.install(proposal)
+                 action,decision=workflow.choose_action(proposal)
+                 # Preview validation owns no effects. Recheck the selected
+@@ -4312,11 +4409,23 @@
+                 break
+             except (ContractError,ValueError,TypeError,KeyError,IndexError,AttributeError,ArithmeticError,RecursionError,OSError) as exc:
+                 workflow.diagnostics.append(str(exc)[:300]);action=None
++                # Section 3: cite the exact failed path, value and source span with the previous output; a
++                # failure without such a citation is retried without generic exception text.
++                cited=getattr(exc,'repair',None)
++                framing=choice.get('framing') if reply is not None and isinstance(choice,dict) else None
++                echo=isinstance(proposal,dict) and workflow.goals is None and proposal.get('goals') is None
++                copied=echo and bool({'request','tools','sources','listings','steps_left'}&set(proposal))
++                if cited:repair={**cited,'baseline':copy.deepcopy(proposal.get('goals')) if isinstance(proposal,dict) else None}
++                elif framing:repair={'path':[],'value':framing,'expected':'exactly one JSON object followed only by whitespace'}
++                elif echo:repair={'path':['goals'],'value':None,'expected':'your own proposal (goals, interfaces, next), never a copy of the input snapshot' if copied else 'the goals object of the request'}
++                else:repair=None
++                if repair:
++                    repair.update(model=model,instruction='Your previous reply was rejected at the cited path. Return the whole proposal again as one JSON object, changing only that path so it matches the cited source.',previous='(the input snapshot)' if copied else reply[:6000] if isinstance(reply,str) else None)
+         if action is None:
+             errors+=1
+-            if errors>=3:break
++            if errors>=3 or models.attempts-streak>=9:break
+             continue
+-        errors=0
++        errors=0;streak=models.attempts
+         envelope={**copy.deepcopy(environment['binding']),'step':workflow.step+1,'action':{'name':action['tool'],'args':copy.deepcopy(action['args'])}}
+         delivered=None
+         for retry in range(3):

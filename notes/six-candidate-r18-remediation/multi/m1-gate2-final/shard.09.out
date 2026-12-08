@@ -1,0 +1,136 @@
+........................................................................ [  8%]
+........................................................................ [ 16%]
+........................................................................ [ 24%]
+........................................................................ [ 33%]
+........................................................................ [ 41%]
+........................................................................ [ 49%]
+........................................................................ [ 58%]
+........................................................................ [ 66%]
+...................................................F.F.F.F.F.F.F........ [ 74%]
+........................................................................ [ 82%]
+........................................................................ [ 91%]
+........................................................................ [ 99%]
+....                                                                     [100%]
+=================================== FAILURES ===================================
+_ test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-target-Yes.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+fault = 'target', first = 'Yes.'
+
+    @pytest.mark.parametrize('first',['Count me in.','Yes.'])
+    @pytest.mark.parametrize('fault',['target','span','actor','object','decision','dependencies','residual'])
+    def test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event(target,fault,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        execute(target,w,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret,fault))
+>       assert not w.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x73ba8918a3f0>.purchases
+
+tests/test_multi_r6_remediation.py:143: AssertionError
+_ test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-span-Yes.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+fault = 'span', first = 'Yes.'
+
+    @pytest.mark.parametrize('first',['Count me in.','Yes.'])
+    @pytest.mark.parametrize('fault',['target','span','actor','object','decision','dependencies','residual'])
+    def test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event(target,fault,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        execute(target,w,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret,fault))
+>       assert not w.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x73ba88df7200>.purchases
+
+tests/test_multi_r6_remediation.py:143: AssertionError
+_ test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-actor-Yes.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+fault = 'actor', first = 'Yes.'
+
+    @pytest.mark.parametrize('first',['Count me in.','Yes.'])
+    @pytest.mark.parametrize('fault',['target','span','actor','object','decision','dependencies','residual'])
+    def test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event(target,fault,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        execute(target,w,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret,fault))
+>       assert not w.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x73ba88bf2d50>.purchases
+
+tests/test_multi_r6_remediation.py:143: AssertionError
+_ test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-object-Yes.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+fault = 'object', first = 'Yes.'
+
+    @pytest.mark.parametrize('first',['Count me in.','Yes.'])
+    @pytest.mark.parametrize('fault',['target','span','actor','object','decision','dependencies','residual'])
+    def test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event(target,fault,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        execute(target,w,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret,fault))
+>       assert not w.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x73ba88c28260>.purchases
+
+tests/test_multi_r6_remediation.py:143: AssertionError
+_ test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-decision-Yes.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+fault = 'decision', first = 'Yes.'
+
+    @pytest.mark.parametrize('first',['Count me in.','Yes.'])
+    @pytest.mark.parametrize('fault',['target','span','actor','object','decision','dependencies','residual'])
+    def test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event(target,fault,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        execute(target,w,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret,fault))
+>       assert not w.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x73ba88bf36e0>.purchases
+
+tests/test_multi_r6_remediation.py:143: AssertionError
+_ test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-dependencies-Yes.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+fault = 'dependencies', first = 'Yes.'
+
+    @pytest.mark.parametrize('first',['Count me in.','Yes.'])
+    @pytest.mark.parametrize('fault',['target','span','actor','object','decision','dependencies','residual'])
+    def test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event(target,fault,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        execute(target,w,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret,fault))
+>       assert not w.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x73ba8895ce00>.purchases
+
+tests/test_multi_r6_remediation.py:143: AssertionError
+_ test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-residual-Yes.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+fault = 'residual', first = 'Yes.'
+
+    @pytest.mark.parametrize('first',['Count me in.','Yes.'])
+    @pytest.mark.parametrize('fault',['target','span','actor','object','decision','dependencies','residual'])
+    def test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event(target,fault,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        execute(target,w,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret,fault))
+>       assert not w.purchases
+E       AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x73ba886678f0>.purchases
+
+tests/test_multi_r6_remediation.py:143: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-target-Yes.]
+FAILED tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-span-Yes.]
+FAILED tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-actor-Yes.]
+FAILED tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-object-Yes.]
+FAILED tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-decision-Yes.]
+FAILED tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-dependencies-Yes.]
+FAILED tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-residual-Yes.]
+7 failed, 861 passed in 354.16s (0:05:54)
+exit=1

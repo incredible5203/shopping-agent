@@ -1,0 +1,46 @@
+........................................................................ [  9%]
+........................................................................ [ 18%]
+........................................................................ [ 27%]
+........................................................................ [ 36%]
+........................................................................ [ 46%]
+........................................................................ [ 55%]
+........................................................................ [ 64%]
+..............F......................................................... [ 73%]
+........................................................................ [ 82%]
+........................................................................ [ 92%]
+.............................................................            [100%]
+=================================== FAILURES ===================================
+_ test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch[primary-fenced] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ded75e056a0>
+failure = 'fenced'
+
+    @pytest.mark.parametrize("failure", [400, 429, "fenced"])
+    def test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch(candidate, monkeypatch, failure):
+        world = World(approval=True, replies=["Certainly, please proceed."])
+        class Proxy(TraceProxy):
+            def post_verbose(self, path, *, json_data):
+                if path == "/inference/chat/completions" and not getattr(self, "injected", False):
+                    self.injected = True
+                    self.requests.append(copy.deepcopy(json_data))
+                    if failure == "fenced":
+                        return SimpleNamespace(data={"model": json_data["model"], "usage": {"cost": 0}, "choices": [{"finish_reason": "stop", "message": {"content": "```json\n{}\n```"}}]}, error=None)
+                    return SimpleNamespace(data=None, error={"status": failure, "message": "Definite request rejection."})
+                return super().post_verbose(path, json_data=json_data)
+        client, events = run(candidate, monkeypatch, world, proxy=Proxy)
+        assert world.purchases
+        inference = [e for e in events if e.get("event") == "inference"]
+        assert inference[0]["outcome"] in {"explicit_rejection", "rejected", "invalid_json"}
+        assert not inference[0].get("transport_cost_unknown") and not inference[0].get("indeterminate_dispatches")
+        specialists = sum(p["model"] == candidate.InferenceModelPolicy.SPECIALIST for p in client.requests)
+>       assert bool(specialists) is (failure == "fenced")
+E       AssertionError: assert False is ('fenced' == 'fenced'
+E        +  where False = bool(0)
+E         
+E           fenced)
+
+tests/test_single_six_remediation.py:332: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_single_six_remediation.py::test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch[primary-fenced]
+1 failed, 780 passed in 221.49s (0:03:41)

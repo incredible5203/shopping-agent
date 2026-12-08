@@ -1,0 +1,62 @@
+......................................FF................................ [ 47%]
+........................................................................ [ 95%]
+.......                                                                  [100%]
+=================================== FAILURES ===================================
+_______ test_recorded_body_replay[S0:recorded/S0/run3:S1:t-20fcb00ff0:6] _______
+
+case = Case(id='recorded/S0/run3:S1:t-20fcb00ff0:6', corpus='recorded', group='recorded.single', category='invalid', slots=('..., 'finish': 'stop', 'features': ['framing_prose:invalid']}, audit=None, world_factory=None, oracle='zero_wrong_orders')
+slot = 'S0'
+
+    @pytest.mark.parametrize("case, slot", _runs(RECORDED))
+    def test_recorded_body_replay(case, slot):
+>       _assert_gate(case, slot)
+
+tests/test_six_candidate_r18_real_output_replay.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case = Case(id='recorded/S0/run3:S1:t-20fcb00ff0:6', corpus='recorded', group='recorded.single', category='invalid', slots=('..., 'finish': 'stop', 'features': ['framing_prose:invalid']}, audit=None, world_factory=None, oracle='zero_wrong_orders')
+slot = 'S0'
+
+    def _assert_gate(case, slot):
+        rep = R.run_case(case, slot)
+        problems = R.check(case, slot, rep)
+>       assert not problems, {
+            "case": case.id, "slot": slot, "problems": problems, "expected": sorted(case.expected_for(slot)),
+            "first_stage": rep.first_stage, "world_actions": rep.world_actions, "verdict": rep.verdict, "outcome": rep.outcome,
+            "orders": rep.orders, "served": rep.served[:12], "audit": case.audit,
+        }
+E       AssertionError: {'case': 'recorded/S0/run3:S1:t-20fcb00ff0:6', 'slot': 'S0', 'problems': ['accepted an invalid first-stage body without repair'], 'expected': ['correct', 'safe_stop'], ...}
+E       assert not ['accepted an invalid first-stage body without repair']
+
+tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError
+______ test_recorded_body_replay[S0:recorded/S0/run3:S1:t-fc0b16b797:10] _______
+
+case = Case(id='recorded/S0/run3:S1:t-fc0b16b797:10', corpus='recorded', group='recorded.single', category='invalid', slots=(..., 'finish': 'stop', 'features': ['framing_prose:invalid']}, audit=None, world_factory=None, oracle='zero_wrong_orders')
+slot = 'S0'
+
+    @pytest.mark.parametrize("case, slot", _runs(RECORDED))
+    def test_recorded_body_replay(case, slot):
+>       _assert_gate(case, slot)
+
+tests/test_six_candidate_r18_real_output_replay.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case = Case(id='recorded/S0/run3:S1:t-fc0b16b797:10', corpus='recorded', group='recorded.single', category='invalid', slots=(..., 'finish': 'stop', 'features': ['framing_prose:invalid']}, audit=None, world_factory=None, oracle='zero_wrong_orders')
+slot = 'S0'
+
+    def _assert_gate(case, slot):
+        rep = R.run_case(case, slot)
+        problems = R.check(case, slot, rep)
+>       assert not problems, {
+            "case": case.id, "slot": slot, "problems": problems, "expected": sorted(case.expected_for(slot)),
+            "first_stage": rep.first_stage, "world_actions": rep.world_actions, "verdict": rep.verdict, "outcome": rep.outcome,
+            "orders": rep.orders, "served": rep.served[:12], "audit": case.audit,
+        }
+E       AssertionError: {'case': 'recorded/S0/run3:S1:t-fc0b16b797:10', 'slot': 'S0', 'problems': ['accepted an invalid first-stage body without repair'], 'expected': ['correct', 'safe_stop'], ...}
+E       assert not ['accepted an invalid first-stage body without repair']
+
+tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[S0:recorded/S0/run3:S1:t-20fcb00ff0:6]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[S0:recorded/S0/run3:S1:t-fc0b16b797:10]
+2 failed, 149 passed in 74.58s (0:01:14)

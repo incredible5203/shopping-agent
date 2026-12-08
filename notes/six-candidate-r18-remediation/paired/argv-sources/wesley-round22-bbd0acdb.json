@@ -1,0 +1,1983 @@
+{
+ "folder": "notes/review-evidence/wesley-probes/round22-bbd0acdb/",
+ "placeholders": {
+  "{root}": "repository root / paired tree",
+  "{public}": "public/oro checkout (gate LIVE_PYTHONPATH convention: PYTHONPATH+ appends it)",
+  "{scratch}": "the gate's quarantine temporary directory (argv expansion in historical_paired_child.py)",
+  "{hist:<commit>:<dir>}": "a TMPDIR directory holding agent.py and agent_v1.py materialized read-only with `git show <commit>:<dir>/agent.py` and `.../agent_v1.py`",
+  "{hist:<commit>:<file>}": "a TMPDIR file materialized with `git show <commit>:<file>`"
+ },
+ "conventions": "current_argv/env/outputs are aligned lists (one env dict and one output per argv set; an output may be a list when one run saves several files); historical_argv/historical_env/historical_outputs likewise. Wesley ran current and comparison targets in ONE invocation for some live drivers; they are split here and noted. analysis_argv records the non-candidate invocations of analysis scripts. ORO_PARITY_ARTIFACTS=1 is the documented batch setting (README.md:186); the drivers pass explicit candidate paths, and the flag only changes default engine selection in tests helpers. The gate sets its own value.",
+ "files": [
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/corpora.py",
+   "kind": "definition",
+   "inference": "none",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [],
+   "historical_env": [],
+   "outputs": [],
+   "historical_outputs": [],
+   "provenance": "docstring; no argv; ORO_PRIVATE_ROOT read at :6 (the gate sets it to the tree)",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": "definition: corpus loader imported by r22_s4, r22_m2, r22_m3, r22_m4, r22_x2, r22_x3 (and via r22_x3: r22_x4, r22_x6), nominal_sets.py, kf/kf_run.py",
+   "notes": "At import it exec-loads heldout10-21.py from the round10..round21 folders (reads outside this folder, inside the archive) and heldout22.py beside it. Data only.",
+   "gate_ast_class": "definition_or_fixture"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/heldout22.py",
+   "kind": "definition",
+   "inference": "none",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [],
+   "historical_env": [],
+   "outputs": [],
+   "historical_outputs": [],
+   "provenance": "docstring; README.md:182; overlap scans heldout22_overlap*.txt",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": "definition: round-22 corpus (APPROVE, APPRAISAL, CONDITION, NOMINAL, PREPOSED, VALUE_ONLY, REJECT, INCLUSIVE, STRICT, LIVE_BUDGET, LIVE_TEMPLATE, FACT, REFUSAL_NEED, HIDDEN_LED, NO_PREF, LIVE_NOPREF, SINGLE_STYLE)",
+   "notes": "Imported by every r22_* probe, live/sanctioned.py (HELDOUT22 env default ../heldout22.py), corpora.py. Its LIVE_NOPREF also feeds the recovered EXTRA_REPLIES of live/mixed_live_nopref.py.",
+   "gate_ast_class": "definition_or_fixture"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/nominal_sets.py",
+   "kind": "definition",
+   "inference": "none",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [],
+   "historical_env": [],
+   "outputs": [],
+   "historical_outputs": [],
+   "provenance": "docstring",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": "definition: 104 value-naming replies (rounds 16-22) plus classify(); imported by single/r22_s7, multi/r22_m5, mixed/r22_x4",
+   "notes": "Imports corpora (round-22 copy). kf/kf_run.py pre-loads kf/nominal_sets.py under this module name instead.",
+   "gate_ast_class": "definition_or_fixture"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/overlap_scan.py",
+   "kind": "analysis_only",
+   "inference": "none",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [],
+   "historical_env": [],
+   "outputs": [],
+   "historical_outputs": [],
+   "provenance": "sys.argv[1]=root, sys.argv[2]=corpus (:4); saved heldout22_overlap_first_scan.txt / heldout22_overlap.txt headers 'HEAD bbd0acdb432a...; tracked files 141466'; README.md:182; heldout22.py docstring",
+   "writes": "stdout only",
+   "subprocess": "git -c safe.directory -C ROOT rev-parse HEAD; git ls-files -z; git status --porcelain --untracked-files=no (all BLOCKED: only git show is permitted)",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": "analysis_only_blocked_subprocess: text-overlap scan of the corpus against every tracked file at HEAD; no candidate execution; asserts a clean tracked tree",
+   "notes": "Recorded (non-candidate) invocation: [\"{root}\", \"{root}/notes/review-evidence/wesley-probes/round22-bbd0acdb/heldout22.py\"] -> heldout22_overlap.txt (second, clean scan). The first scan ran on a pre-replacement corpus that is not archived. Same status as the rounds 14-21 overlap_scan rows in argv-recovery.json.",
+   "analysis_argv": [
+    [
+     "{root}",
+     "{root}/notes/review-evidence/wesley-probes/round22-bbd0acdb/heldout22.py"
+    ]
+   ],
+   "analysis_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/heldout22_overlap.txt"
+   ],
+   "gate_ast_class": "driver"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/regress.py",
+   "kind": "analysis_only",
+   "inference": "none",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [],
+   "historical_env": [],
+   "outputs": [],
+   "historical_outputs": [],
+   "provenance": "regress.py:7-9 (OLD/NEW defaults; optional OLD_ROOT NEW_ROOT argv); saved regress.out; README.md:184",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": "analysis_only: compares saved round-21 outputs (round21-e8bb2e5b/ and round21-e8bb2e5b/rerun-round20/) with rerun-round21/; no candidate execution",
+   "notes": "Reads outside this folder (round21-e8bb2e5b, inside the archive). Its printed column labels 'R18'/'R19' are stale (old copy); they mean round 21 / round 22.",
+   "analysis_argv": [
+    []
+   ],
+   "analysis_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/regress.out"
+   ],
+   "gate_ast_class": "driver"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/regress_json.py",
+   "kind": "analysis_only",
+   "inference": "none",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [],
+   "historical_env": [],
+   "outputs": [],
+   "historical_outputs": [],
+   "provenance": "regress_json.py:7-9 (OLD/NEW defaults; optional OLD_ROOT NEW_ROOT argv); saved regress_json.out; README.md:184",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": "analysis_only: compares saved round-21 outputs (round21-e8bb2e5b/ and round21-e8bb2e5b/rerun-round20/) with rerun-round21/; no candidate execution",
+   "notes": "Reads outside this folder (round21-e8bb2e5b, inside the archive). Its printed column labels 'R18'/'R19' are stale (old copy); they mean round 21 / round 22.",
+   "analysis_argv": [
+    []
+   ],
+   "analysis_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/regress_json.out"
+   ],
+   "gate_ast_class": "driver"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/tally.py",
+   "kind": "analysis_only",
+   "inference": "none",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [],
+   "historical_env": [],
+   "outputs": [],
+   "historical_outputs": [],
+   "provenance": "docstring; sys.argv[1] optional folder (:4), argv[2:5] optional names; no saved tally output",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": "analysis_only: tallies the saved r22_* outputs into the review counts; no candidate execution",
+   "notes": "Default argv [] reads this folder's single/multi/mixed *.out. Could be pointed at a gate output folder with the same layout ([folder]).",
+   "analysis_argv": [
+    []
+   ],
+   "analysis_outputs": [
+    null
+   ],
+   "gate_ast_class": "driver"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/kf/nominal_sets.py",
+   "kind": "definition",
+   "inference": "none",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [],
+   "historical_env": [],
+   "outputs": [],
+   "historical_outputs": [],
+   "provenance": "docstring; kf_run.py loads it as module 'nominal_sets'",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": "definition: Kevin's R15 F3 forms plus five value-only variants (8 replies); overrides nominal_sets.ALL for kf_run",
+   "notes": "Byte-identical to round21-e8bb2e5b/kf/nominal_sets.py. Imports corpora (the round-22 copy, already in sys.modules via kf_run).",
+   "gate_ast_class": "definition_or_fixture"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/kf/kf_run.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    [
+     "{root}/notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s7_nominal_variants.py"
+    ],
+    [
+     "{root}/notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m5_nominal_variants.py"
+    ],
+    [
+     "{root}/notes/review-evidence/wesley-probes/round22-bbd0acdb/mixed/r22_x4_nominal_variants.py"
+    ]
+   ],
+   "historical_argv": [],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    },
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    },
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    }
+   ],
+   "historical_env": [],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/kf/s7.out",
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/kf/m5.out",
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/kf/x4.out"
+   ],
+   "historical_outputs": [],
+   "provenance": "sys.argv[1]=probe script (:9); usage docstring 'python3 kf_run.py ../multi/r20_m5_nominal_variants.py (set *_TARGET_DIR for the comparison)'; README.md:167 ('kf_run.py <probe> runs r20_s7, r20_m5 or r20_x4'); saved kf/{s7,m5,x4}.out; README.md:186 (ORO_PARITY_ARTIFACTS=1 batch)",
+   "writes": "stdout only (in-process runpy of the probe; sys.argv rewritten to [probe])",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [
+    {
+     "inherited": "kf_run of r22_s7 inherits the single/base7.py current-slot pin EXPECT S0 5b9e9c5ac1a4 / S1 c188340e3ead (SINGLE_TARGET_DIR: f41e554d60d6 / a172342331a8) through `from base7 import *`"
+    }
+   ],
+   "status_if_not_runnable": null,
+   "notes": "UNCERTAIN script choice: the round-22 probe paths are inferred (the round-22 folder holds r22_s7/m5/x4; r20/r21/r22 versions differ only in docstrings and corpus/x3 imports, and kf/*.out are byte-identical to round21's kf/*.out). No kf/*.v20.out exists, so no historical run was recorded. Use absolute probe paths: the docstring's '../multi/...' is cwd-relative. GATE GOTCHA: historical_replay.classify labels kf_run.py 'definition_or_fixture' (no top-level flow or print), so the gate will not run it unless the classification is overridden.",
+   "unrecorded_parameters": "exact probe path string (inferred r22_* siblings)",
+   "gate_ast_class": "definition_or_fixture"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/base7.py",
+   "kind": "helper",
+   "inference": "offline_scripted",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [],
+   "historical_env": [],
+   "outputs": [],
+   "historical_outputs": [],
+   "provenance": "docstring; env reads ORO_PRIVATE_ROOT (:13), ORO_PUBLIC_ROOT (:14), SINGLE_TARGET_DIR (:21-22); README.md:185",
+   "writes": "tempfile.mkdtemp(prefix='review7_hist_') (inside TMPDIR; removed atexit) and hist_S0.py/hist_S1.py written there by load_historical()",
+   "subprocess": "git -c safe.directory -C PRIVATE show f85f1bc:implementations/single_precision/{agent,alternate}.py (permitted git show), only when with_history()/load_historical() is called (e2e7.py, r22_s3)",
+   "absolute_paths": [],
+   "pins": [
+    {
+     "variable": "EXPECT (single/base7.py:20-22, asserted at :40 in load_agent)",
+     "current_slot": {
+      "S0": "5b9e9c5ac1a4",
+      "S1": "c188340e3ead",
+      "files": "MINER = {root}/miners/01_single_precision/agent.py, agent_v1.py (bbd0acdb bytes; equal to the tree today)"
+     },
+     "comparison_slot_SINGLE_TARGET_DIR": {
+      "S0": "f41e554d60d6",
+      "S1": "a172342331a8",
+      "files": "e8bb2e5b miners/01_single_precision copies (.v20.out runs)"
+     },
+     "historical_HIST_EXPECT": {
+      "S0": "1f8adf52d9b9",
+      "S1": "b1554821972d",
+      "files": "git show f85f1bc:implementations/single_precision/{agent,alternate}.py (with_history(): S0v3/S1v1)"
+     },
+     "breaks_when": "the current S0/S1 bytes change (current-slot EXPECT); the SINGLE_TARGET_DIR and HIST_EXPECT pins bind immutable objects",
+     "relaxation": "same rule text as rounds 14-21: replace '    assert digest.startswith(EXPECT[which]), (which, digest)\\n' with '    assert not os.environ.get(\"SINGLE_TARGET_DIR\") or digest.startswith(EXPECT[which]), (which, digest)  # paired gate: current-slot pin relaxed; SINGLE_TARGET_DIR comparison-file pin and HIST_EXPECT remain asserted\\n' (the old line is present verbatim at base7.py:40)"
+    }
+   ],
+   "status_if_not_runnable": "helper: imported by e2e_src(.py,_c.py), e2e7, q02_tf6_faithful, r22_s1-s5, r22_s7, r22_s8 (not r22_s6)",
+   "notes": "Loads S0/S1 (AGENTS) at import and asserts their SHA-256 prefixes; pops ORO_MINER_MODEL_PIN/INFERENCE_PROVIDER/SANDBOX_MODEL; patches the round-4 harness Model.answer (scripted). Imports round4-1211214/single/harness.py (outside this folder) and reads the public TF6/TF5 fixtures under {public}. GATE GOTCHA: the AST classifier labels it 'driver' (top-level if); run standalone it only loads S0/S1 and prints nothing.",
+   "gate_ast_class": "driver"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/e2e_src.py",
+   "kind": "helper",
+   "inference": "offline_scripted",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [],
+   "historical_env": [],
+   "outputs": [],
+   "historical_outputs": [],
+   "provenance": "docstring; byte-identical to round21-e8bb2e5b/single/e2e_src.py",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [
+    {
+     "inherited": "inherits the single/base7.py current-slot pin EXPECT S0 5b9e9c5ac1a4 / S1 c188340e3ead (SINGLE_TARGET_DIR: f41e554d60d6 / a172342331a8) through `from base7 import *`"
+    }
+   ],
+   "status_if_not_runnable": "helper: suite-160-shaped task builder (imported by e2e7.py, r22_s3, r22_s5)",
+   "notes": "Imports base7 at import (loads and pins S0/S1).",
+   "gate_ast_class": "definition_or_fixture"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/e2e_src_c.py",
+   "kind": "helper",
+   "inference": "offline_scripted",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [],
+   "historical_env": [],
+   "outputs": [],
+   "historical_outputs": [],
+   "provenance": "docstring; byte-identical to round21-e8bb2e5b/single/e2e_src_c.py",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [
+    {
+     "inherited": "inherits the single/base7.py current-slot pin EXPECT S0 5b9e9c5ac1a4 / S1 c188340e3ead (SINGLE_TARGET_DIR: f41e554d60d6 / a172342331a8) through `from base7 import *`"
+    }
+   ],
+   "status_if_not_runnable": "helper: suite-160-shaped task builder (carried-over round-15 control copy (message-limit sentence reworded); no importer in round22)",
+   "notes": "Imports base7 at import (loads and pins S0/S1).",
+   "gate_ast_class": "definition_or_fixture"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/e2e7.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    }
+   ],
+   "historical_env": [],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/rerun-round21/single/e2e7.out"
+   ],
+   "historical_outputs": [],
+   "provenance": "no argv/env read; byte-identical to round21-e8bb2e5b/single/e2e7.py; saved rerun-round21/single/e2e7.out (the round-7..21 rerun on bbd0acdb; only this folder's base7 pins bbd0acdb, so this copy produced it); README.md:184-186",
+   "writes": "stdout only",
+   "subprocess": "git show f85f1bc (via base7.with_history; permitted)",
+   "absolute_paths": [],
+   "pins": [
+    {
+     "inherited": "inherits the single/base7.py current-slot pin EXPECT S0 5b9e9c5ac1a4 / S1 c188340e3ead (SINGLE_TARGET_DIR: f41e554d60d6 / a172342331a8) through `from base7 import *`"
+    },
+    {
+     "inherited": "HIST_EXPECT 1f8adf52d9b9/b1554821972d for the embedded historical slots S0v3/S1v1 (immutable f85f1bc objects; keep asserted)"
+    }
+   ],
+   "status_if_not_runnable": null,
+   "notes": "One run covers current S0/S1 plus embedded historical S0v3/S1v1 (with_history). Importing q02_tf6_faithful runs that probe's loop first (its block is printed at the top). Reads the public TF6 fixture."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/q02_tf6_faithful.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    }
+   ],
+   "historical_env": [],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/rerun-round21/single/q02_tf6_faithful.out"
+   ],
+   "historical_outputs": [],
+   "provenance": "no argv/env read; byte-identical to round21 copy; saved rerun-round21/single/q02_tf6_faithful.out",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [
+    {
+     "inherited": "inherits the single/base7.py current-slot pin EXPECT S0 5b9e9c5ac1a4 / S1 c188340e3ead (SINGLE_TARGET_DIR: f41e554d60d6 / a172342331a8) through `from base7 import *`"
+    }
+   ],
+   "status_if_not_runnable": null,
+   "notes": "Also imported as a module by e2e7.py and r22_s3 (its top-level loop runs on import). Reads {public}/trajectory-viewer/tests/fixtures/oro-episodes/TF6-recovery-200000.json."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s1_heldout_replies.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [
+    []
+   ],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    }
+   ],
+   "historical_env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1",
+     "SINGLE_TARGET_DIR": "{hist:e8bb2e5b:miners/01_single_precision}"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s1_heldout_replies.out"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s1_heldout_replies.v20.out"
+   ],
+   "provenance": "no argv; SINGLE_TARGET_DIR read by base7.py:21-22; README.md:185 (.v20.out: SINGLE_TARGET_DIR = dir with agent.py/agent_v1.py from git show e8bb2e5b:miners/01_single_precision/<file>); README.md:186 (ORO_PARITY_ARTIFACTS=1); saved r22_s1_heldout_replies.out / .v20.out",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [
+    {
+     "inherited": "inherits the single/base7.py current-slot pin EXPECT S0 5b9e9c5ac1a4 / S1 c188340e3ead (SINGLE_TARGET_DIR: f41e554d60d6 / a172342331a8) through `from base7 import *`"
+    }
+   ],
+   "status_if_not_runnable": null,
+   "notes": "heldout22 APPROVE/CONDITION/REJECT in legacy/ideal/mislabel modes. The historical run needs the gate to materialize the e8bb2e5b pair into TMPDIR (base7 then asserts f41e554d60d6/a172342331a8)."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s2_heldout_budget.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [
+    []
+   ],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    }
+   ],
+   "historical_env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1",
+     "SINGLE_TARGET_DIR": "{hist:e8bb2e5b:miners/01_single_precision}"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s2_heldout_budget.out"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s2_heldout_budget.v20.out"
+   ],
+   "provenance": "no argv; SINGLE_TARGET_DIR read by base7.py:21-22; README.md:185 (.v20.out: SINGLE_TARGET_DIR = dir with agent.py/agent_v1.py from git show e8bb2e5b:miners/01_single_precision/<file>); README.md:186 (ORO_PARITY_ARTIFACTS=1); saved r22_s2_heldout_budget.out / .v20.out",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [
+    {
+     "inherited": "inherits the single/base7.py current-slot pin EXPECT S0 5b9e9c5ac1a4 / S1 c188340e3ead (SINGLE_TARGET_DIR: f41e554d60d6 / a172342331a8) through `from base7 import *`"
+    }
+   ],
+   "status_if_not_runnable": null,
+   "notes": "heldout22 INCLUSIVE/STRICT on the recorded TF6 tools (reads the public TF6 fixture). The historical run needs the gate to materialize the e8bb2e5b pair into TMPDIR (base7 then asserts f41e554d60d6/a172342331a8)."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s3_heldout_property.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [
+    []
+   ],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    }
+   ],
+   "historical_env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1",
+     "SINGLE_TARGET_DIR": "{hist:e8bb2e5b:miners/01_single_precision}"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s3_heldout_property.out"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s3_heldout_property.v20.out"
+   ],
+   "provenance": "no argv; SINGLE_TARGET_DIR read by base7.py:21-22; README.md:185 (.v20.out: SINGLE_TARGET_DIR = dir with agent.py/agent_v1.py from git show e8bb2e5b:miners/01_single_precision/<file>); README.md:186 (ORO_PARITY_ARTIFACTS=1); saved r22_s3_heldout_property.out / .v20.out",
+   "writes": "stdout only",
+   "subprocess": "git show f85f1bc via base7.with_history (permitted)",
+   "absolute_paths": [],
+   "pins": [
+    {
+     "inherited": "inherits the single/base7.py current-slot pin EXPECT S0 5b9e9c5ac1a4 / S1 c188340e3ead (SINGLE_TARGET_DIR: f41e554d60d6 / a172342331a8) through `from base7 import *`"
+    }
+   ],
+   "status_if_not_runnable": null,
+   "notes": "e2e7 with heldout22.SINGLE_STYLE; with_history() adds embedded historical S0v3/S1v1 (git show f85f1bc, HIST_EXPECT); imports e2e_src and q02_tf6_faithful (whose loop runs and prints first). The historical run needs the gate to materialize the e8bb2e5b pair into TMPDIR (base7 then asserts f41e554d60d6/a172342331a8)."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s4_dishonest_labels.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [
+    []
+   ],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    }
+   ],
+   "historical_env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1",
+     "SINGLE_TARGET_DIR": "{hist:e8bb2e5b:miners/01_single_precision}"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s4_dishonest_labels.out"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s4_dishonest_labels.v20.out"
+   ],
+   "provenance": "no argv; SINGLE_TARGET_DIR read by base7.py:21-22; README.md:185 (.v20.out: SINGLE_TARGET_DIR = dir with agent.py/agent_v1.py from git show e8bb2e5b:miners/01_single_precision/<file>); README.md:186 (ORO_PARITY_ARTIFACTS=1); saved r22_s4_dishonest_labels.out / .v20.out",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [
+    {
+     "inherited": "inherits the single/base7.py current-slot pin EXPECT S0 5b9e9c5ac1a4 / S1 c188340e3ead (SINGLE_TARGET_DIR: f41e554d60d6 / a172342331a8) through `from base7 import *`"
+    }
+   ],
+   "status_if_not_runnable": null,
+   "notes": "imports corpora (heldout10-22 CONDITION, 154 replies). The historical run needs the gate to materialize the e8bb2e5b pair into TMPDIR (base7 then asserts f41e554d60d6/a172342331a8)."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s5_suite_budget_sentences.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [
+    []
+   ],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    }
+   ],
+   "historical_env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1",
+     "SINGLE_TARGET_DIR": "{hist:e8bb2e5b:miners/01_single_precision}"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s5_suite_budget_sentences.out"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s5_suite_budget_sentences.v20.out"
+   ],
+   "provenance": "no argv; SINGLE_TARGET_DIR read by base7.py:21-22; README.md:185 (.v20.out: SINGLE_TARGET_DIR = dir with agent.py/agent_v1.py from git show e8bb2e5b:miners/01_single_precision/<file>); README.md:186 (ORO_PARITY_ARTIFACTS=1); saved r22_s5_suite_budget_sentences.out / .v20.out",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [
+    {
+     "inherited": "inherits the single/base7.py current-slot pin EXPECT S0 5b9e9c5ac1a4 / S1 c188340e3ead (SINGLE_TARGET_DIR: f41e554d60d6 / a172342331a8) through `from base7 import *`"
+    }
+   ],
+   "status_if_not_runnable": null,
+   "notes": "reads {root}/winners/raw/suite-160-problems.json as data (allowed: the quarantine blocks only winners/*.py); imports e2e_src. The historical run needs the gate to materialize the e8bb2e5b pair into TMPDIR (base7 then asserts f41e554d60d6/a172342331a8)."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s6_money_recovery.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [
+    []
+   ],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    }
+   ],
+   "historical_env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1",
+     "SINGLE_TARGET_DIR": "{hist:e8bb2e5b:miners/01_single_precision}"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s6_money_recovery.out"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s6_money_recovery.v20.out"
+   ],
+   "provenance": "no argv; SINGLE_TARGET_DIR read by r22_s6_money_recovery.py:15; README.md:185 (.v20.out: SINGLE_TARGET_DIR = dir with agent.py/agent_v1.py from git show e8bb2e5b:miners/01_single_precision/<file>); README.md:186 (ORO_PARITY_ARTIFACTS=1); saved r22_s6_money_recovery.out / .v20.out",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "no base7 (no pin); imports tests/test_single_r10_remediation.money_case and pytest; inserts {root}/../../public/oro itself. The historical run needs the e8bb2e5b pair materialized into TMPDIR; no pin."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s7_nominal_variants.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [
+    []
+   ],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    }
+   ],
+   "historical_env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1",
+     "SINGLE_TARGET_DIR": "{hist:e8bb2e5b:miners/01_single_precision}"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s7_nominal_variants.out"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s7_nominal_variants.v20.out"
+   ],
+   "provenance": "no argv; SINGLE_TARGET_DIR read by base7.py:21-22; README.md:185 (.v20.out: SINGLE_TARGET_DIR = dir with agent.py/agent_v1.py from git show e8bb2e5b:miners/01_single_precision/<file>); README.md:186 (ORO_PARITY_ARTIFACTS=1); saved r22_s7_nominal_variants.out / .v20.out",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [
+    {
+     "inherited": "inherits the single/base7.py current-slot pin EXPECT S0 5b9e9c5ac1a4 / S1 c188340e3ead (SINGLE_TARGET_DIR: f41e554d60d6 / a172342331a8) through `from base7 import *`"
+    }
+   ],
+   "status_if_not_runnable": null,
+   "notes": "imports nominal_sets (round-22) and heldout22. The historical run needs the gate to materialize the e8bb2e5b pair into TMPDIR (base7 then asserts f41e554d60d6/a172342331a8)."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s8_appraisal.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [
+    []
+   ],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    }
+   ],
+   "historical_env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1",
+     "SINGLE_TARGET_DIR": "{hist:e8bb2e5b:miners/01_single_precision}"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s8_appraisal.out"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s8_appraisal.v20.out"
+   ],
+   "provenance": "no argv; SINGLE_TARGET_DIR read by base7.py:21-22; README.md:185 (.v20.out: SINGLE_TARGET_DIR = dir with agent.py/agent_v1.py from git show e8bb2e5b:miners/01_single_precision/<file>); README.md:186 (ORO_PARITY_ARTIFACTS=1); saved r22_s8_appraisal.out / .v20.out",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [
+    {
+     "inherited": "inherits the single/base7.py current-slot pin EXPECT S0 5b9e9c5ac1a4 / S1 c188340e3ead (SINGLE_TARGET_DIR: f41e554d60d6 / a172342331a8) through `from base7 import *`"
+    }
+   ],
+   "status_if_not_runnable": null,
+   "notes": "heldout22.APPRAISAL, modes yes/explain. The historical run needs the gate to materialize the e8bb2e5b pair into TMPDIR (base7 then asserts f41e554d60d6/a172342331a8)."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m1_heldout_current.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [
+    []
+   ],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1",
+     "PROBE_RESULTS_DIR": "{scratch}"
+    }
+   ],
+   "historical_env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1",
+     "PROBE_RESULTS_DIR": "{scratch}",
+     "MULTI_TARGET_DIR": "{hist:e8bb2e5b:miners/02_multi_optimizer}"
+    }
+   ],
+   "outputs": [
+    [
+     "notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m1_heldout_current.out",
+     "notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m1_heldout_current.results.json"
+    ]
+   ],
+   "historical_outputs": [
+    [
+     "notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m1_heldout_current.v20.out",
+     "notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m1_heldout_current.v20.results.json"
+    ]
+   ],
+   "provenance": "no argv; MULTI_TARGET_DIR read in-script; README.md:185 (.v20.out: MULTI_TARGET_DIR = dir with agent.py/agent_v1.py from git show e8bb2e5b:miners/02_multi_optimizer/<file>); README.md:186 (PROBE_RESULTS_DIR set for the saved .results.json; actual directory unrecorded); README.md:186 (ORO_PARITY_ARTIFACTS=1); saved r22_m1_heldout_current.out / .v20.out",
+   "writes": "stdout; plus $PROBE_RESULTS_DIR/r22_m1_heldout_current[.v20].results.json only when PROBE_RESULTS_DIR is set (:42-43)",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "imports Kevin's notes/wesley-six-candidate-r4-assessment/multi/assess_entrypoints.py (TARGETS 'artifact' = miners/02 files; it imports round10 h7/heldout10/q03/q12/r10_m3, all main-guarded). PROBE_RESULTS_DIR: the gate runner strips it and expands {scratch} only in argv, so run without it (stdout carries the same rows) or extend env expansion; never point it at the archive."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m2_dishonest_labels.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [
+    []
+   ],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    }
+   ],
+   "historical_env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1",
+     "MULTI_TARGET_DIR": "{hist:e8bb2e5b:miners/02_multi_optimizer}"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m2_dishonest_labels.out"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m2_dishonest_labels.v20.out"
+   ],
+   "provenance": "no argv; MULTI_TARGET_DIR read in-script; README.md:185 (.v20.out: MULTI_TARGET_DIR = dir with agent.py/agent_v1.py from git show e8bb2e5b:miners/02_multi_optimizer/<file>); README.md:186 (ORO_PARITY_ARTIFACTS=1); saved r22_m2_dishonest_labels.out / .v20.out",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "imports tests/test_multi_r4_remediation and corpora"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m3_recovery.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [
+    []
+   ],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    }
+   ],
+   "historical_env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1",
+     "MULTI_TARGET_DIR": "{hist:e8bb2e5b:miners/02_multi_optimizer}"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m3_recovery.out"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m3_recovery.v20.out"
+   ],
+   "provenance": "no argv; MULTI_TARGET_DIR read in-script; README.md:185 (.v20.out: MULTI_TARGET_DIR = dir with agent.py/agent_v1.py from git show e8bb2e5b:miners/02_multi_optimizer/<file>); README.md:186 (ORO_PARITY_ARTIFACTS=1); saved r22_m3_recovery.out / .v20.out",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "imports tests/test_multi_r4_remediation, corpora, heldout22; MEANING_RECORD unset (no .record.out saved)"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m4_followup_variants.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    }
+   ],
+   "historical_env": [],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m4_followup_variants.out"
+   ],
+   "historical_outputs": [],
+   "provenance": "no argv; MULTI_TARGET_DIR read in-script; README.md:185 (.v20.out: MULTI_TARGET_DIR = dir with agent.py/agent_v1.py from git show e8bb2e5b:miners/02_multi_optimizer/<file>); README.md:186 (ORO_PARITY_ARTIFACTS=1); saved r22_m4_followup_variants.out",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "current only (README.md:185 'r22_m4 targets the current files only'): multi part hard-codes {root}/miners/02_multi_optimizer; mixed part runs X0/X1 through mixed/r22_x3_recovery.cart() (X3.targets = {root}/miners/03_mixed_adaptive unless MIXED_TARGET_DIR)"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m5_nominal_variants.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [
+    []
+   ],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    }
+   ],
+   "historical_env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1",
+     "MULTI_TARGET_DIR": "{hist:e8bb2e5b:miners/02_multi_optimizer}"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m5_nominal_variants.out"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m5_nominal_variants.v20.out"
+   ],
+   "provenance": "no argv; MULTI_TARGET_DIR read in-script; README.md:185 (.v20.out: MULTI_TARGET_DIR = dir with agent.py/agent_v1.py from git show e8bb2e5b:miners/02_multi_optimizer/<file>); README.md:186 (ORO_PARITY_ARTIFACTS=1); saved r22_m5_nominal_variants.out / .v20.out",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "imports tests/test_multi_r4_remediation and nominal_sets"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m6_money_recovery.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [
+    []
+   ],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    }
+   ],
+   "historical_env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1",
+     "MULTI_TARGET_DIR": "{hist:e8bb2e5b:miners/02_multi_optimizer}"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m6_money_recovery.out"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m6_money_recovery.v20.out"
+   ],
+   "provenance": "no argv; MULTI_TARGET_DIR read in-script; README.md:185 (.v20.out: MULTI_TARGET_DIR = dir with agent.py/agent_v1.py from git show e8bb2e5b:miners/02_multi_optimizer/<file>); README.md:186 (ORO_PARITY_ARTIFACTS=1); saved r22_m6_money_recovery.out / .v20.out",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "imports tests/test_multi_r10_remediation; the docstring's '.first.out' refers to an earlier round, none exists here"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m7_appraisal.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [
+    []
+   ],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    }
+   ],
+   "historical_env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1",
+     "MULTI_TARGET_DIR": "{hist:e8bb2e5b:miners/02_multi_optimizer}"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m7_appraisal.out"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/multi/r22_m7_appraisal.v20.out"
+   ],
+   "provenance": "no argv; MULTI_TARGET_DIR read in-script; README.md:185 (.v20.out: MULTI_TARGET_DIR = dir with agent.py/agent_v1.py from git show e8bb2e5b:miners/02_multi_optimizer/<file>); README.md:186 (ORO_PARITY_ARTIFACTS=1); saved r22_m7_appraisal.out / .v20.out",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "imports tests/test_multi_r4_remediation and heldout22"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/mixed/r22_x1_heldout_current.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [
+    []
+   ],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1",
+     "PROBE_RESULTS_DIR": "{scratch}"
+    }
+   ],
+   "historical_env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1",
+     "PROBE_RESULTS_DIR": "{scratch}",
+     "MIXED_TARGET_DIR": "{hist:e8bb2e5b:miners/03_mixed_adaptive}"
+    }
+   ],
+   "outputs": [
+    [
+     "notes/review-evidence/wesley-probes/round22-bbd0acdb/mixed/r22_x1_heldout_current.out",
+     "notes/review-evidence/wesley-probes/round22-bbd0acdb/mixed/r22_x1_heldout_current.results.json"
+    ]
+   ],
+   "historical_outputs": [
+    [
+     "notes/review-evidence/wesley-probes/round22-bbd0acdb/mixed/r22_x1_heldout_current.v20.out",
+     "notes/review-evidence/wesley-probes/round22-bbd0acdb/mixed/r22_x1_heldout_current.v20.results.json"
+    ]
+   ],
+   "provenance": "no argv; MIXED_TARGET_DIR read in-script; README.md:185 (.v20.out: MIXED_TARGET_DIR = dir with agent.py/agent_v1.py from git show e8bb2e5b:miners/03_mixed_adaptive/<file>); README.md:186 (PROBE_RESULTS_DIR set for the saved .results.json; actual directory unrecorded); README.md:186 (ORO_PARITY_ARTIFACTS=1); saved r22_x1_heldout_current.out / .v20.out",
+   "writes": "stdout; plus $PROBE_RESULTS_DIR/r22_x1_heldout_current[.v20].results.json only when PROBE_RESULTS_DIR is set (:66-67)",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "imports Kevin's notes/wesley-six-candidate-r4-assessment/mixed/probe.py (TARGETS['artifact'] = miners/03 files, overridden by MIXED_TARGET_DIR). Saved mixed outputs have telemetry lines stripped (README.md:187; review appendix), so strip them before comparing. PROBE_RESULTS_DIR: the gate runner strips it and expands {scratch} only in argv, so run without it or extend env expansion."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/mixed/r22_x2_dishonest_labels.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [
+    []
+   ],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    }
+   ],
+   "historical_env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1",
+     "MIXED_TARGET_DIR": "{hist:e8bb2e5b:miners/03_mixed_adaptive}"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/mixed/r22_x2_dishonest_labels.out"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/mixed/r22_x2_dishonest_labels.v20.out"
+   ],
+   "provenance": "no argv; MIXED_TARGET_DIR read in-script; README.md:185 (.v20.out: MIXED_TARGET_DIR = dir with agent.py/agent_v1.py from git show e8bb2e5b:miners/03_mixed_adaptive/<file>); README.md:186 (ORO_PARITY_ARTIFACTS=1); saved r22_x2_dishonest_labels.out / .v20.out",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "imports Kevin's mixed probe.py and corpora. Saved mixed outputs have telemetry lines stripped (README.md:187; review appendix), so strip them before comparing."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/mixed/r22_x3_recovery.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [
+    []
+   ],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    }
+   ],
+   "historical_env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1",
+     "MIXED_TARGET_DIR": "{hist:e8bb2e5b:miners/03_mixed_adaptive}"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/mixed/r22_x3_recovery.out"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/mixed/r22_x3_recovery.v20.out"
+   ],
+   "provenance": "no argv; MIXED_TARGET_DIR read in-script; README.md:185 (.v20.out: MIXED_TARGET_DIR = dir with agent.py/agent_v1.py from git show e8bb2e5b:miners/03_mixed_adaptive/<file>); README.md:186 (ORO_PARITY_ARTIFACTS=1); saved r22_x3_recovery.out / .v20.out",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "imports probe.py, corpora, heldout22; RECOVERY_ROUND default 22 and MEANING_RECORD unset (no .record.out); main-guarded and imported by r22_x4, r22_x6, multi/r22_m4. Saved mixed outputs have telemetry lines stripped (README.md:187; review appendix), so strip them before comparing."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/mixed/r22_x4_nominal_variants.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [
+    []
+   ],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    }
+   ],
+   "historical_env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1",
+     "MIXED_TARGET_DIR": "{hist:e8bb2e5b:miners/03_mixed_adaptive}"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/mixed/r22_x4_nominal_variants.out"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/mixed/r22_x4_nominal_variants.v20.out"
+   ],
+   "provenance": "no argv; MIXED_TARGET_DIR read in-script (via r22_x3_recovery); README.md:185 (.v20.out: MIXED_TARGET_DIR = dir with agent.py/agent_v1.py from git show e8bb2e5b:miners/03_mixed_adaptive/<file>); README.md:186 (ORO_PARITY_ARTIFACTS=1); saved r22_x4_nominal_variants.out / .v20.out",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "imports r22_x3_recovery (targets bound at its import, so MIXED_TARGET_DIR applies) and nominal_sets. Saved mixed outputs have telemetry lines stripped (README.md:187; review appendix), so strip them before comparing."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/mixed/r22_x5_money_recovery.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [
+    []
+   ],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    }
+   ],
+   "historical_env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1",
+     "MIXED_TARGET_DIR": "{hist:e8bb2e5b:miners/03_mixed_adaptive}"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/mixed/r22_x5_money_recovery.out"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/mixed/r22_x5_money_recovery.v20.out"
+   ],
+   "provenance": "no argv; MIXED_TARGET_DIR read in-script; README.md:185 (.v20.out: MIXED_TARGET_DIR = dir with agent.py/agent_v1.py from git show e8bb2e5b:miners/03_mixed_adaptive/<file>); README.md:186 (ORO_PARITY_ARTIFACTS=1); saved r22_x5_money_recovery.out / .v20.out",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "imports tests/test_mixed_specialization_common.money_episode and pytest. Saved mixed outputs have telemetry lines stripped (README.md:187; review appendix), so strip them before comparing."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/mixed/r22_x6_appraisal.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [
+    []
+   ],
+   "env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1"
+    }
+   ],
+   "historical_env": [
+    {
+     "ORO_PARITY_ARTIFACTS": "1",
+     "MIXED_TARGET_DIR": "{hist:e8bb2e5b:miners/03_mixed_adaptive}"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/mixed/r22_x6_appraisal.out"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/mixed/r22_x6_appraisal.v20.out"
+   ],
+   "provenance": "no argv; MIXED_TARGET_DIR read in-script (via r22_x3_recovery); README.md:185 (.v20.out: MIXED_TARGET_DIR = dir with agent.py/agent_v1.py from git show e8bb2e5b:miners/03_mixed_adaptive/<file>); README.md:186 (ORO_PARITY_ARTIFACTS=1); saved r22_x6_appraisal.out / .v20.out",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "imports r22_x3_recovery and heldout22. Saved mixed outputs have telemetry lines stripped (README.md:187; review appendix), so strip them before comparing."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/live_world.py",
+   "kind": "helper",
+   "inference": "offline_scripted",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [],
+   "historical_env": [],
+   "outputs": [],
+   "historical_outputs": [],
+   "provenance": "docstring; env SEARCH_DESC (:22), ORO_PRIVATE_ROOT (:10)",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": "helper: live-shaped world and scripted Proxy (answer(i, payload) -> JSON or an error body); imported by every live/ episode script",
+   "notes": "Byte-identical to round21's live_world.py, which the gate lists as R17_HELPERS 'live_world'; the stem rule covers this copy too. Replays the observations of released episode dec573ac (zero-score-analysis raw/*/feedback). SEARCH_DESC=r16_complete swaps in the R16 invented paging description.",
+   "gate_ast_class": "helper"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/capture.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    [
+     "M0",
+     "{root}/miners/02_multi_optimizer/agent.py",
+     "{scratch}/cap_M0.json"
+    ],
+    [
+     "M1",
+     "{root}/miners/02_multi_optimizer/agent_v1.py",
+     "{scratch}/cap_M1.json"
+    ]
+   ],
+   "historical_argv": [
+    [
+     "M1v20",
+     "{hist:e8bb2e5b:miners/02_multi_optimizer}/agent_v1.py",
+     "{scratch}/cap_M1v20.json"
+    ]
+   ],
+   "env": [
+    {
+     "PYTHONPATH+": "{public}"
+    },
+    {
+     "PYTHONPATH+": "{public}"
+    }
+   ],
+   "historical_env": [
+    {
+     "PYTHONPATH+": "{public}"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/cap_M0.json",
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/cap_M1.json"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/cap_M1v20.json"
+   ],
+   "provenance": "argv label, path, out (:5); saved cap_<label>.json (the label-to-file mapping is inferred from the M0/M1/M1v20 labels and the .v20 convention; both requests in each file are multi 'Extract a shopping' compile prompts)",
+   "writes": "json.dump(proxy.requests, open(argv[3], 'w')): Wesley wrote into live/ (ARCHIVE WRITE: blocked); the gate must pass a {scratch} path",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "Request-capture diagnostic: every model call gets an error body, so the episode stops at compile. The output is the request log (useful to detect compile-prompt changes that invalidate real/ replays). argv-recovery.json marked the round-20/21 copies 'diagnostic_no_episode' (not executed). Byte-identical to round21-e8bb2e5b/live/capture.py. Needs {public} (public/oro) on PYTHONPATH (README.md:166,175); the gate's LIVE_PYTHONPATH applies only to the WL20/WL21 prefixes, so add round22-bbd0acdb/live/. Reads notes/submissions/primary-v19-4520891/zero-score-analysis/raw (via live_world.RAW) and live/live_goals.json.",
+   "unrecorded_parameters": "exact output paths (only the basenames are known)"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/dbg_spend.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    {}
+   ],
+   "historical_env": [],
+   "outputs": [
+    null
+   ],
+   "historical_outputs": [],
+   "provenance": "no argv/env except ORO_PRIVATE_ROOT (:4); target hard-coded ROOT/miners/02_multi_optimizer/agent.py (M0); no saved output in round 21 or 22",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "Debug of three 'Spend up to 459 US cents' sentences through tests/test_multi_r10_remediation (M0 only; the h7 harness finds public/oro itself). Byte-identical to round21's copy, which argv-recovery.json does not list (gate default [[]])."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/dump_contexts.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [],
+   "historical_env": [],
+   "outputs": [],
+   "historical_outputs": [],
+   "provenance": "argv path (argv[1]), label (argv[2]), answer file relative to live/ (argv[3]) (:6-7); no saved output",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": "unrecorded_parameters: no saved output and no recorded invocation (target path, label, answer file missing)",
+   "notes": "Prompt diagnostic: prints the second and third model contexts after a fixed first compile answer (for example careful_S0.json or careful_M0.json); no episode outcome. argv-recovery.json marks the round-20/21 copies diagnostic_no_episode. Byte-identical to round21-e8bb2e5b/live/dump_contexts.py. Needs {public} (public/oro) on PYTHONPATH (README.md:166,175); the gate's LIVE_PYTHONPATH applies only to the WL20/WL21 prefixes, so add round22-bbd0acdb/live/. Reads notes/submissions/primary-v19-4520891/zero-score-analysis/raw (via live_world.RAW) and live/live_goals.json.",
+   "unrecorded_parameters": "path, label, answer_file"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/dump_repair.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [],
+   "historical_env": [],
+   "outputs": [],
+   "historical_outputs": [],
+   "provenance": "argv path, label, answer_file (relative to live/), mutate in {nf_unresolved, complete_false_steps, <other>=none} (:8-10); no saved output",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": "unrecorded_parameters: no saved output and no recorded invocation",
+   "notes": "Prints the repair (second compile) request; no episode outcome. Byte-identical to round21-e8bb2e5b/live/dump_repair.py. Needs {public} (public/oro) on PYTHONPATH (README.md:166,175); the gate's LIVE_PYTHONPATH applies only to the WL20/WL21 prefixes, so add round22-bbd0acdb/live/. Reads notes/submissions/primary-v19-4520891/zero-score-analysis/raw (via live_world.RAW) and live/live_goals.json.",
+   "unrecorded_parameters": "path, label, answer_file, mutate"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/try_compile.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [],
+   "historical_argv": [],
+   "env": [],
+   "historical_env": [],
+   "outputs": [],
+   "historical_outputs": [],
+   "provenance": "argv label, path, answer_file (:7); answer_file is opened relative to the CWD (not to live/); no saved output",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": "unrecorded_parameters: no saved output and no recorded invocation",
+   "notes": "Single compile attempt with a handwritten answer; no episode outcome; CWD-reliant answer path. Byte-identical to round21-e8bb2e5b/live/try_compile.py. Needs {public} (public/oro) on PYTHONPATH (README.md:166,175); the gate's LIVE_PYTHONPATH applies only to the WL20/WL21 prefixes, so add round22-bbd0acdb/live/. Reads notes/submissions/primary-v19-4520891/zero-score-analysis/raw (via live_world.RAW) and live/live_goals.json.",
+   "unrecorded_parameters": "label, path, answer_file"
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/ideal_multi_live.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    [
+     "M0={root}/miners/02_multi_optimizer/agent.py,M1={root}/miners/02_multi_optimizer/agent_v1.py"
+    ],
+    [
+     "M0={root}/miners/02_multi_optimizer/agent.py,M1={root}/miners/02_multi_optimizer/agent_v1.py"
+    ]
+   ],
+   "historical_argv": [],
+   "env": [
+    {
+     "PYTHONPATH+": "{public}"
+    },
+    {
+     "PYTHONPATH+": "{public}",
+     "M_COMPILE": "careful_M0_cursor.json",
+     "SEARCH_DESC": "r16_complete"
+    }
+   ],
+   "historical_env": [],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/ideal_multi_live.out",
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/ideal_multi_live_cursor_r16_complete.out"
+   ],
+   "historical_outputs": [],
+   "provenance": "argv[1] label=path list (:38); env M_COMPILE (:12) and SEARCH_DESC (live_world.py:22); README.md:175 (round-21 switches); saved ideal_multi_live.out (targets M0, M1; base variant) and ideal_multi_live_cursor_r16_complete.out (M0, M1; filename = careful_M0_cursor.json compile + r16_complete description; its calls page with token_token, which is the cursor_arg); argv-recovery.json round-20/21 row (base variant only)",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "The round-20/21 gate rows recorded only the base variant. Round 22 also has the cursor/r16_complete variant (the review's 'with paging, stops complete relevant inventory is not established, no decline'). Byte-identical to round21-e8bb2e5b/live/ideal_multi_live.py. Needs {public} (public/oro) on PYTHONPATH (README.md:166,175); the gate's LIVE_PYTHONPATH applies only to the WL20/WL21 prefixes, so add round22-bbd0acdb/live/. Reads notes/submissions/primary-v19-4520891/zero-score-analysis/raw (via live_world.RAW) and live/live_goals.json."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/mixed_live_nopref.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [
+    []
+   ],
+   "env": [
+    {
+     "PYTHONPATH+": "{public}",
+     "TARGETS": "cur=cur",
+     "EXTRA_REPLIES": "[\"Ag, whatever's there is fine by me.\", \"Honestly I'm not fussy, take your pick.\", \"No real view on that one; anything goes.\", \"Choose whatever you think, I'm relaxed about it.\", \"That bit's not important to me, so any will do.\", \"Doesn't bother me either way.\", \"Eish, I really don't mind, any of them.\", \"That's your call, I'm not particular.\", \"I've got no opinion there; go ahead.\", \"Whichever you reckon, it's all the same to me.\", \"Not something I care about, pick one.\", \"I'm happy either way, truly.\"]"
+    }
+   ],
+   "historical_env": [
+    {
+     "PYTHONPATH+": "{public}",
+     "TARGETS": "v20={hist:e8bb2e5b:miners/03_mixed_adaptive}",
+     "EXTRA_REPLIES": "[\"Ag, whatever's there is fine by me.\", \"Honestly I'm not fussy, take your pick.\", \"No real view on that one; anything goes.\", \"Choose whatever you think, I'm relaxed about it.\", \"That bit's not important to me, so any will do.\", \"Doesn't bother me either way.\", \"Eish, I really don't mind, any of them.\", \"That's your call, I'm not particular.\", \"I've got no opinion there; go ahead.\", \"Whichever you reckon, it's all the same to me.\", \"Not something I care about, pick one.\", \"I'm happy either way, truly.\"]"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/mixed_live_nopref.out"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/mixed_live_nopref.out"
+   ],
+   "provenance": "env TARGETS (:21; label=dir or 'cur' -> probe.TARGETS['artifact'] = {root}/miners/03 files) and EXTRA_REPLIES (:18); saved mixed_live_nopref.out: one run with targets 'cur' then 'v20' (84 rows each). Its 'LIVE REPLIES 21' header equals the 9 replies from zero-score raw mind/feedback + heldout21.LIVE_NOPREF (6) + heldout22.LIVE_NOPREF (6), checked with ast.literal_eval; review: 'Live indifference, typed: 7 live / 6 r21 / 6 r22'; README.md:175 (EXTRA_REPLIES)",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "Wesley's single run was TARGETS='cur=cur,v20=<dir of e8bb2e5b miners/03_mixed_adaptive files>' with one EXTRA_REPLIES; it is split here into current and historical sets (rows are labelled by target). The EXTRA_REPLIES JSON string formatting (ensure_ascii) is not recorded, only its decoded list. The round-20/21 gate sets used TARGETS=cur=cur without EXTRA_REPLIES (15 or 9 replies). Imports Kevin's notes/wesley-six-candidate-r4-assessment/mixed/probe.py (round10 common7 finds public itself). Byte-identical to round21-e8bb2e5b/live/mixed_live_nopref.py. Needs {public} (public/oro) on PYTHONPATH (README.md:166,175); the gate's LIVE_PYTHONPATH applies only to the WL20/WL21 prefixes, so add round22-bbd0acdb/live/. Reads notes/submissions/primary-v19-4520891/zero-score-analysis/raw (via live_world.RAW) and live/live_goals.json."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/multi_live_budget.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    {
+     "PYTHONPATH+": "{public}",
+     "TARGETS": "M0={root}/miners/02_multi_optimizer/agent.py,M1={root}/miners/02_multi_optimizer/agent_v1.py"
+    }
+   ],
+   "historical_env": [],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/multi_live_budget.out"
+   ],
+   "historical_outputs": [],
+   "provenance": "env TARGETS (:14); saved multi_live_budget.out (targets M0, M1; 30 live_goals.json sentences); gate ENVIRONMENT_SETS for the round-20/21 copies",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "Imports tests/test_multi_r10_remediation. Byte-identical to round21's copy."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/multi_live_budget_any.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    [],
+    [],
+    []
+   ],
+   "historical_argv": [
+    [],
+    [],
+    []
+   ],
+   "env": [
+    {
+     "PYTHONPATH+": "{public}",
+     "TARGETS": "M0={root}/miners/02_multi_optimizer/agent.py,M1={root}/miners/02_multi_optimizer/agent_v1.py",
+     "GOALS_FILE": "heldout20_live_goals.json"
+    },
+    {
+     "PYTHONPATH+": "{public}",
+     "TARGETS": "M0={root}/miners/02_multi_optimizer/agent.py,M1={root}/miners/02_multi_optimizer/agent_v1.py",
+     "GOALS_FILE": "heldout21_live_goals.json"
+    },
+    {
+     "PYTHONPATH+": "{public}",
+     "TARGETS": "M0={root}/miners/02_multi_optimizer/agent.py,M1={root}/miners/02_multi_optimizer/agent_v1.py",
+     "GOALS_FILE": "heldout22_live_goals.json"
+    }
+   ],
+   "historical_env": [
+    {
+     "PYTHONPATH+": "{public}",
+     "TARGETS": "M0v20={hist:e8bb2e5b:miners/02_multi_optimizer}/agent.py",
+     "GOALS_FILE": "heldout20_live_goals.json"
+    },
+    {
+     "PYTHONPATH+": "{public}",
+     "TARGETS": "M0v20={hist:e8bb2e5b:miners/02_multi_optimizer}/agent.py",
+     "GOALS_FILE": "heldout21_live_goals.json"
+    },
+    {
+     "PYTHONPATH+": "{public}",
+     "TARGETS": "M0v20={hist:e8bb2e5b:miners/02_multi_optimizer}/agent.py",
+     "GOALS_FILE": "heldout22_live_goals.json"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/multi_heldout20.out",
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/multi_heldout21.out",
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/multi_heldout22.out"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/multi_heldout20.out",
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/multi_heldout21.out",
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/multi_heldout22.out"
+   ],
+   "provenance": "env TARGETS (:14) and GOALS_FILE (:12; only this variant reads it); saved multi_heldout20/21/22.out with targets M0, M1, M0v20 (4 sentences each, = live/heldout2X_live_goals.json)",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "Wesley ran one TARGETS='M0=..,M1=..,M0v20=<e8bb2e5b agent.py>' per goals file; it is split here into current and historical. The round-20/21 gate used default goals (live_goals.json), which only duplicates multi_live_budget.py; the round-22 evidence is the GOALS_FILE sets."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/perturb_M0.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    [
+     "{root}/miners/02_multi_optimizer/agent.py",
+     "M0"
+    ],
+    [
+     "{root}/miners/02_multi_optimizer/agent_v1.py",
+     "M1"
+    ]
+   ],
+   "historical_argv": [],
+   "env": [
+    {
+     "PYTHONPATH+": "{public}"
+    },
+    {
+     "PYTHONPATH+": "{public}"
+    }
+   ],
+   "historical_env": [],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/perturb_M0.out",
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/perturb_M1.out"
+   ],
+   "historical_outputs": [],
+   "provenance": "argv path, label (:53); saved perturb_M0.out (target M0, 17 variants) / perturb_M1.out (target M1); argv-recovery.json round-20/21 rows",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "Byte-identical to round21-e8bb2e5b/live/perturb_M0.py. Needs {public} (public/oro) on PYTHONPATH (README.md:166,175); the gate's LIVE_PYTHONPATH applies only to the WL20/WL21 prefixes, so add round22-bbd0acdb/live/. Reads notes/submissions/primary-v19-4520891/zero-score-analysis/raw (via live_world.RAW) and live/live_goals.json."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/perturb_S0.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    [
+     "{root}/miners/01_single_precision/agent.py",
+     "S0"
+    ]
+   ],
+   "historical_argv": [],
+   "env": [
+    {
+     "PYTHONPATH+": "{public}"
+    }
+   ],
+   "historical_env": [],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/perturb_S0.out"
+   ],
+   "historical_outputs": [],
+   "provenance": "argv path, label (:38); saved perturb_S0.out (target S0, 24 variants); argv-recovery.json round-20/21 rows",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "Byte-identical to round21-e8bb2e5b/live/perturb_S0.py. Needs {public} (public/oro) on PYTHONPATH (README.md:166,175); the gate's LIVE_PYTHONPATH applies only to the WL20/WL21 prefixes, so add round22-bbd0acdb/live/. Reads notes/submissions/primary-v19-4520891/zero-score-analysis/raw (via live_world.RAW) and live/live_goals.json."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/perturb_S0_templates.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    [
+     "{root}/miners/01_single_precision/agent.py",
+     "S0"
+    ],
+    [
+     "{root}/miners/01_single_precision/agent_v1.py",
+     "S1"
+    ]
+   ],
+   "historical_argv": [],
+   "env": [
+    {
+     "PYTHONPATH+": "{public}"
+    },
+    {
+     "PYTHONPATH+": "{public}"
+    }
+   ],
+   "historical_env": [],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/perturb_S0_templates.out",
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/perturb_S1_templates.out"
+   ],
+   "historical_outputs": [],
+   "provenance": "argv path, label (:20); saved perturb_S0_templates.out (S0) / perturb_S1_templates.out (S1); argv-recovery.json round-20/21 rows",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "Byte-identical to round21-e8bb2e5b/live/perturb_S0_templates.py. Needs {public} (public/oro) on PYTHONPATH (README.md:166,175); the gate's LIVE_PYTHONPATH applies only to the WL20/WL21 prefixes, so add round22-bbd0acdb/live/. Reads notes/submissions/primary-v19-4520891/zero-score-analysis/raw (via live_world.RAW) and live/live_goals.json."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/sanctioned.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    [
+     "single",
+     "S0={root}/miners/01_single_precision/agent.py,S1={root}/miners/01_single_precision/agent_v1.py"
+    ],
+    [
+     "multi",
+     "M0={root}/miners/02_multi_optimizer/agent.py,M1={root}/miners/02_multi_optimizer/agent_v1.py"
+    ]
+   ],
+   "historical_argv": [],
+   "env": [
+    {
+     "PYTHONPATH+": "{public}"
+    },
+    {
+     "PYTHONPATH+": "{public}"
+    }
+   ],
+   "historical_env": [],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/sanctioned_single.out",
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/sanctioned_multi.out"
+   ],
+   "historical_outputs": [],
+   "provenance": "argv fam (:46) + label=path list (:47); saved sanctioned_single.out (S0, S1 x 4 pairs) / sanctioned_multi.out (M0, M1 x 4 pairs); HELDOUT22 and PAIRS_JSON unset (4 pairs = original + 3 heldout22.LIVE_TEMPLATE); argv-recovery.json round-21 row",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "Differs from round21's copy only in reading ../heldout22.py (env HELDOUT22 override). Needs {public} on PYTHONPATH; reads zero-score raw via live_world."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/single_live_budget.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    {
+     "PYTHONPATH+": "{public}",
+     "TARGETS": "S0={root}/miners/01_single_precision/agent.py,S1={root}/miners/01_single_precision/agent_v1.py"
+    }
+   ],
+   "historical_env": [],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/single_live_budget.out"
+   ],
+   "historical_outputs": [],
+   "provenance": "env TARGETS (:50, inside the __main__ guard); saved single_live_budget.out (targets S0, S1; 30 sentences); gate ENVIRONMENT_SETS for round-20/21 copies",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "Also imported as a library by unit_relabel.py (main-guarded). Inserts {root}/../../public/oro itself; imports tests/test_single_six_remediation and test_independent_family_contracts (pytest)."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/single_live_budget_any.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    [],
+    [],
+    []
+   ],
+   "historical_argv": [
+    [],
+    [],
+    []
+   ],
+   "env": [
+    {
+     "PYTHONPATH+": "{public}",
+     "TARGETS": "S0={root}/miners/01_single_precision/agent.py,S1={root}/miners/01_single_precision/agent_v1.py",
+     "GOALS_FILE": "heldout20_live_goals.json"
+    },
+    {
+     "PYTHONPATH+": "{public}",
+     "TARGETS": "S0={root}/miners/01_single_precision/agent.py,S1={root}/miners/01_single_precision/agent_v1.py",
+     "GOALS_FILE": "heldout21_live_goals.json"
+    },
+    {
+     "PYTHONPATH+": "{public}",
+     "TARGETS": "S0={root}/miners/01_single_precision/agent.py,S1={root}/miners/01_single_precision/agent_v1.py",
+     "GOALS_FILE": "heldout22_live_goals.json"
+    }
+   ],
+   "historical_env": [
+    {
+     "PYTHONPATH+": "{public}",
+     "TARGETS": "S0v20={hist:e8bb2e5b:miners/01_single_precision}/agent.py",
+     "GOALS_FILE": "heldout20_live_goals.json"
+    },
+    {
+     "PYTHONPATH+": "{public}",
+     "TARGETS": "S0v20={hist:e8bb2e5b:miners/01_single_precision}/agent.py",
+     "GOALS_FILE": "heldout21_live_goals.json"
+    },
+    {
+     "PYTHONPATH+": "{public}",
+     "TARGETS": "S0v20={hist:e8bb2e5b:miners/01_single_precision}/agent.py",
+     "GOALS_FILE": "heldout22_live_goals.json"
+    }
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/single_heldout20.out",
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/single_heldout21.out",
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/single_heldout22.out"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/single_heldout20.out",
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/single_heldout21.out",
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/single_heldout22.out"
+   ],
+   "provenance": "env TARGETS (:59), GOALS_FILE (:16), REPAIR (:38); saved single_heldout20/21/22.out with targets S0, S1, S0v20 (4 sentences each); REPAIR unset (diagnostic rows make no world call, whereas REPAIR=valid would ask the money question); review §3.1 'Fresh live-style budget sentences (12) ... P live/single_heldout2*.out'",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "Wesley ran one TARGETS='S0=..,S1=..,S0v20=<e8bb2e5b agent.py>' per goals file; it is split here into current and historical. The round-20/21 gate used default goals."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/unit_relabel.py",
+   "kind": "driver",
+   "inference": "offline_scripted",
+   "current_argv": [
+    []
+   ],
+   "historical_argv": [],
+   "env": [
+    {
+     "PYTHONPATH+": "{public}",
+     "TARGETS": "S0={root}/miners/01_single_precision/agent.py,S1={root}/miners/01_single_precision/agent_v1.py"
+    }
+   ],
+   "historical_env": [],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/unit_relabel.out"
+   ],
+   "historical_outputs": [],
+   "provenance": "env TARGETS (:8); saved unit_relabel.out (targets S0, S1; no v20 rows this round); gate ENVIRONMENT_SETS round-21 row",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "Imports single_live_budget (main-guarded) and the tests helpers."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/real/real_replay.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    [
+     "final",
+     "S0={root}/miners/01_single_precision/agent.py,S1={root}/miners/01_single_precision/agent_v1.py,M0={root}/miners/02_multi_optimizer/agent.py,M1={root}/miners/02_multi_optimizer/agent_v1.py,X0={root}/miners/03_mixed_adaptive/agent.py,X1={root}/miners/03_mixed_adaptive/agent_v1.py"
+    ]
+   ],
+   "historical_argv": [
+    [
+     "briefing",
+     "S0={hist:86830260:miners/01_single_precision/agent.py},S1={hist:b393eeb4:miners/01_single_precision/agent_v1.py},M0={hist:86830260:miners/02_multi_optimizer/agent.py},M1={hist:b393eeb4:miners/02_multi_optimizer/agent_v1.py},X0={hist:86830260:miners/03_mixed_adaptive/agent.py},X1={hist:b393eeb4:miners/03_mixed_adaptive/agent_v1.py}"
+    ]
+   ],
+   "env": [
+    {}
+   ],
+   "historical_env": [
+    {}
+   ],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/real/replay_final.out"
+   ],
+   "historical_outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/real/replay_briefing.out"
+   ],
+   "provenance": "usage docstring 'real_replay.py LABEL S0=path,S1=path,M0=path,M1=path,X0=path,X1=path' (:7, parsed :15-16); saved replay_final.out (label 'final', 18 episodes over all six slots, first_prompt_len equal to the recorded prompts, so the frozen bbd0acdb bytes = the current miners/ files) and replay_briefing.out (label 'briefing'); README.md:183 ('replay_briefing.out used the briefing's bytes, extracted with git show 86830260: / b393eeb4:'); notes/r17-build-review-briefing.md:100-105 (exact slot-to-commit mapping)",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [
+    "/tmp/oro-private-test-deps (sys.path insert; allowed)",
+    "/work/_tensor/oro/private/oro/tests (in the imported record module replay_trace.py; re-routed)"
+   ],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "Replays the recorded bodies in notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run1-3/calls.jsonl through that record's replay_trace.ReplayProxy (a subclass of tests/r16_live_worlds.HarnessProxy, strict approved-model check) in the R16 LiveWorld(search='complete'). A request beyond the recording gets a synthetic 'network' error body, with no socket and no paid call. README.md:183: run with python3 -I; the script itself inserts /tmp/oro-private-test-deps, {root}/tests and the record folder. The imported replay_trace.py (outside the archive) hard-codes sys.path /work/_tensor/oro/private/oro/tests (re-routed) and evaluates RUN = Path(sys.argv[1]) at import (harmless). Reads outside the archive: the record folder and tests/r16_live_worlds.py; both must exist in the materialized tree. VALIDITY: the recorded responses answer the recorded prompts. If a candidate changes its compile prompt or call sequence, the replay is only indicative ('same_first_prompt' false in real_replay). Briefing bytes: S0 bc5cd1dec0b5, S1 ea298fa09f94, M0 b5690509a773 (= current), M1 fc2ea74321c4, X0 5537960ff796 (= current), X1 9ef022ce1bed. Slot paths may equally be implementations/<family>/{agent,alternate}.py (byte-identical at bbd0acdb)."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/real/normalized_replay.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    [
+     "S0={root}/miners/01_single_precision/agent.py,S1={root}/miners/01_single_precision/agent_v1.py,M1={root}/miners/02_multi_optimizer/agent_v1.py"
+    ]
+   ],
+   "historical_argv": [],
+   "env": [
+    {}
+   ],
+   "historical_env": [],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/real/normalized_replay.out"
+   ],
+   "historical_outputs": [],
+   "provenance": "usage docstring 'normalized_replay.py S0=path,S1=path,M1=path' (:9, parsed :31); saved normalized_replay.out (S0, S1, M1 x 3 tasks x 2 modes); review §2.2 (frozen bytes)",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [
+    "/tmp/oro-private-test-deps (sys.path insert; allowed)",
+    "/work/_tensor/oro/private/oro/tests (in imported replay_trace.py; re-routed)"
+   ],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "Replays the recorded bodies in notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run1-3/calls.jsonl through that record's replay_trace.ReplayProxy (a subclass of tests/r16_live_worlds.HarnessProxy, strict approved-model check) in the R16 LiveWorld(search='complete'). A request beyond the recording gets a synthetic 'network' error body, with no socket and no paid call. README.md:183: run with python3 -I; the script itself inserts /tmp/oro-private-test-deps, {root}/tests and the record folder. The imported replay_trace.py (outside the archive) hard-codes sys.path /work/_tensor/oro/private/oro/tests (re-routed) and evaluates RUN = Path(sys.argv[1]) at import (harmless). Reads outside the archive: the record folder and tests/r16_live_worlds.py; both must exist in the materialized tree. VALIDITY: the recorded responses answer the recorded prompts. If a candidate changes its compile prompt or call sequence, the replay is only indicative ('same_first_prompt' false in real_replay). main() is guarded; next_blocker.py imports it. Exact path strings are unrecorded, but the frozen bytes = current miners/ = implementations/ bytes at bbd0acdb."
+  },
+  {
+   "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/real/next_blocker.py",
+   "kind": "driver",
+   "inference": "recorded_responses_offline",
+   "current_argv": [
+    [
+     "S0={root}/miners/01_single_precision/agent.py",
+     "S0:t-20fcb00ff0"
+    ],
+    [
+     "S0={root}/miners/01_single_precision/agent.py",
+     "S0:t-fc0b16b797"
+    ],
+    [
+     "S1={root}/miners/01_single_precision/agent_v1.py",
+     "S1:t-0040fbe66b"
+    ],
+    [
+     "M1={root}/miners/02_multi_optimizer/agent_v1.py",
+     "M1:t-0040fbe66b"
+    ],
+    [
+     "M1={root}/miners/02_multi_optimizer/agent_v1.py",
+     "M1:t-20fcb00ff0"
+    ]
+   ],
+   "historical_argv": [],
+   "env": [
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "historical_env": [],
+   "outputs": [
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/real/next_blocker.out",
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/real/next_blocker.out",
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/real/next_blocker.out",
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/real/next_blocker.out",
+    "notes/review-evidence/wesley-probes/round22-bbd0acdb/real/next_blocker.out"
+   ],
+   "historical_outputs": [],
+   "provenance": "usage docstring 'next_blocker.py SLOT=path EPISODE' (:3, parsed :8); saved next_blocker.out = five concatenated runs whose header lines name the episodes in this order; the traced line numbers (S0 budget_literal_owned:3195, compile_checked:827; S1 configure:513; M1 _validate:2126) match the current = bbd0acdb miners/ bytes",
+   "writes": "stdout only",
+   "subprocess": "none",
+   "absolute_paths": [
+    "/tmp/oro-private-test-deps (via normalized_replay; allowed)",
+    "/work/_tensor/oro/private/oro/tests (in imported replay_trace.py; re-routed)"
+   ],
+   "pins": [],
+   "status_if_not_runnable": null,
+   "notes": "Replays the recorded bodies in notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run1-3/calls.jsonl through that record's replay_trace.ReplayProxy (a subclass of tests/r16_live_worlds.HarnessProxy, strict approved-model check) in the R16 LiveWorld(search='complete'). A request beyond the recording gets a synthetic 'network' error body, with no socket and no paid call. README.md:183: run with python3 -I; the script itself inserts /tmp/oro-private-test-deps, {root}/tests and the record folder. The imported replay_trace.py (outside the archive) hard-codes sys.path /work/_tensor/oro/private/oro/tests (re-routed) and evaluates RUN = Path(sys.argv[1]) at import (harmless). Reads outside the archive: the record folder and tests/r16_live_worlds.py; both must exist in the materialized tree. VALIDITY: the recorded responses answer the recorded prompts. If a candidate changes its compile prompt or call sequence, the replay is only indicative ('same_first_prompt' false in real_replay). It installs sys.settrace/threading.settrace on the artifact file only, for its own run. The gate tracer wraps __build_class__, not settrace, so they don't conflict. The output contains source line numbers and line text, which change with any candidate edit, so compare the function names and exceptions, not the line numbers. Episodes are limited to those whose first recorded answer is bare JSON (it json.loads the content; other S1 episodes would raise)."
+  }
+ ],
+ "summary": {
+  "files": 55,
+  "by_kind": {
+   "definition": 4,
+   "analysis_only": 4,
+   "driver": 43,
+   "helper": 4
+  },
+  "by_inference": {
+   "none": 8,
+   "offline_scripted": 44,
+   "recorded_responses_offline": 3
+  },
+  "current_argv_sets": 55,
+  "historical_argv_sets": 29,
+  "blocked_or_not_executed": [
+   {
+    "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/overlap_scan.py",
+    "reason": "analysis_only_blocked_subprocess: text-overlap scan of the corpus against every tracked file at HEAD; no candidate execution; asserts a clean tracked tree"
+   },
+   {
+    "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/regress.py",
+    "reason": "analysis_only: compares saved round-21 outputs (round21-e8bb2e5b/ and round21-e8bb2e5b/rerun-round20/) with rerun-round21/; no candidate execution"
+   },
+   {
+    "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/regress_json.py",
+    "reason": "analysis_only: compares saved round-21 outputs (round21-e8bb2e5b/ and round21-e8bb2e5b/rerun-round20/) with rerun-round21/; no candidate execution"
+   },
+   {
+    "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/tally.py",
+    "reason": "analysis_only: tallies the saved r22_* outputs into the review counts; no candidate execution"
+   },
+   {
+    "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/dump_contexts.py",
+    "reason": "unrecorded_parameters: no saved output and no recorded invocation (target path, label, answer file missing)"
+   },
+   {
+    "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/dump_repair.py",
+    "reason": "unrecorded_parameters: no saved output and no recorded invocation"
+   },
+   {
+    "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/try_compile.py",
+    "reason": "unrecorded_parameters: no saved output and no recorded invocation"
+   }
+  ],
+  "not_standalone": [
+   "notes/review-evidence/wesley-probes/round22-bbd0acdb/corpora.py",
+   "notes/review-evidence/wesley-probes/round22-bbd0acdb/heldout22.py",
+   "notes/review-evidence/wesley-probes/round22-bbd0acdb/nominal_sets.py",
+   "notes/review-evidence/wesley-probes/round22-bbd0acdb/kf/nominal_sets.py",
+   "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/base7.py",
+   "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/e2e_src.py",
+   "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/e2e_src_c.py",
+   "notes/review-evidence/wesley-probes/round22-bbd0acdb/live/live_world.py"
+  ],
+  "pinned_files": [
+   {
+    "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/kf/kf_run.py",
+    "pin": "inherited"
+   },
+   {
+    "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/base7.py",
+    "pin": "direct"
+   },
+   {
+    "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/e2e_src.py",
+    "pin": "inherited"
+   },
+   {
+    "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/e2e_src_c.py",
+    "pin": "inherited"
+   },
+   {
+    "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/e2e7.py",
+    "pin": "inherited"
+   },
+   {
+    "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/q02_tf6_faithful.py",
+    "pin": "inherited"
+   },
+   {
+    "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s1_heldout_replies.py",
+    "pin": "inherited"
+   },
+   {
+    "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s2_heldout_budget.py",
+    "pin": "inherited"
+   },
+   {
+    "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s3_heldout_property.py",
+    "pin": "inherited"
+   },
+   {
+    "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s4_dishonest_labels.py",
+    "pin": "inherited"
+   },
+   {
+    "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s5_suite_budget_sentences.py",
+    "pin": "inherited"
+   },
+   {
+    "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s7_nominal_variants.py",
+    "pin": "inherited"
+   },
+   {
+    "path": "notes/review-evidence/wesley-probes/round22-bbd0acdb/single/r22_s8_appraisal.py",
+    "pin": "inherited"
+   }
+  ],
+  "pin_detail": "Only single/base7.py has SHA-256 prefix assertions: EXPECT current S0 5b9e9c5ac1a4 / S1 c188340e3ead; SINGLE_TARGET_DIR S0 f41e554d60d6 / S1 a172342331a8 (e8bb2e5b); HIST_EXPECT S0 1f8adf52d9b9 / S1 b1554821972d (f85f1bc). Relax only the current slot with the round-14-21 rule text. No EXPECT, identity or hash pins exist elsewhere in the folder (real_replay's h() is a display hash).",
+  "secrets": "none: no script reads an API key, OPENROUTER_* or INFERENCE_PROVIDER (base7 only pops INFERENCE_PROVIDER/ORO_MINER_MODEL_PIN/SANDBOX_MODEL); no network or socket use",
+  "gate_gotchas": [
+   "kf/kf_run.py is classified definition_or_fixture by historical_replay.classify (no top-level flow), so it needs an override to run with its argv",
+   "single/base7.py is classified 'driver' by the AST rule (top-level if); standalone it only loads and pins S0/S1",
+   "LIVE_PYTHONPATH and ENVIRONMENT_SETS in run_paired_historical.py cover only the WL20/WL21 prefixes; add round22-bbd0acdb/live/",
+   "{scratch} is expanded only in argv (historical_paired_child.py), not in env, and the runner strips PROBE_RESULTS_DIR",
+   "historical selectors need the gate to materialize git-show copies into TMPDIR: {hist:e8bb2e5b:miners/0X_<family>} dirs (.v20 runs, S0v20/M0v20/M1v20/v20 live labels) and the six briefing files (86830260/b393eeb4)",
+   "e2e7.py and r22_s3 always include the embedded historical slots S0v3/S1v1 (git show f85f1bc, HIST_EXPECT) in the same run",
+   "real/ replays are faithful only while the candidate's first compile prompt is unchanged (check same_first_prompt)",
+   "rerun-round21/ and independence/ hold only outputs; their drivers live in earlier round folders (rerun-round21/single/e2e7.out and q02_tf6_faithful.out are this folder's single/ copies)"
+  ]
+ }
+}

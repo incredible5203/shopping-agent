@@ -1,0 +1,47 @@
+{
+ "adapted": {
+  "replays/r16_mixed_probe.py": {
+   "adapted_sha256": "4d7ec3b33cc3ab911ed205a01422fe73bea665bb86772868071424724b0d0c50",
+   "diff": "--- original/mixed/probe.py\n+++ adapted/r16_mixed_probe.py\n@@ -20,7 +20,7 @@\n import types\n \n sys.dont_write_bytecode = True\n-ROOT = Path(__file__).resolve().parents[3]\n+ROOT = Path(os.environ['ORO_PAIRED_ROOT'])\n os.environ['ORO_PRIVATE_ROOT'] = str(ROOT)\n for key in ('INFERENCE_PROVIDER', 'ORO_MINER_MODEL_PIN', 'SANDBOX_MODEL'):\n     os.environ.pop(key, None)\n@@ -48,9 +48,9 @@\n             targets[label] = folder\n             for name in ('agent.py', 'agent_v1.py'):\n                 path = 'miners/03_mixed_adaptive/' + name\n-                value = git_bytes(commit, path)\n+                value = (ROOT / path).read_bytes() if label == 'current' else git_bytes(commit, path)  # paired: the current slot is this tree's candidate\n                 (folder / name).write_bytes(value)\n-                print(json.dumps({'record': 'provenance', 'label': label, 'git': commit,\n+                print(json.dumps({'record': 'provenance', 'label': label, 'git': ('paired-tree' if label == 'current' else commit),\n                                   'path': path, 'bytes': len(value), 'sha256': hashlib.sha256(value).hexdigest()}), flush=True)\n         if mode == 'f3':\n             here = ROOT / 'notes/review-evidence/wesley-probes/round20-497a90f0'\n",
+   "original": "notes/six-candidate-r16-assessment/mixed/probe.py",
+   "original_sha256": "f5c811a2dab5dd49b8a0c25c515a964ed19c1fb028a22cc974dba9e150a6592b",
+   "substitutions": 3
+  },
+  "replays/r16_multi_reproduce.py": {
+   "adapted_sha256": "2a041e07791a50313f159ea69eb5818aa6d9329749e953728dfecfe4b28b1f34",
+   "diff": "--- original/multi/reproduce.py\n+++ adapted/r16_multi_reproduce.py\n@@ -16,7 +16,7 @@\n sys.dont_write_bytecode = True\n os.environ['PYTHONDONTWRITEBYTECODE'] = '1'\n os.environ['ORO_PARITY_ARTIFACTS'] = '0'\n-ROOT = Path('/work/_tensor/oro/private/oro')\n+ROOT = Path(os.environ['ORO_PAIRED_ROOT'])\n OUT = Path(sys.argv[1])\n # The host lacks optional requests/pytest. SDK transport is never used: every\n # miner gets h7's scripted ProxyClient before run_episode. Inert decorators\n@@ -37,9 +37,9 @@\n provenance = {}\n for name, commit, file in [('submittedM0','452089163f19fa14ab5908fdff54bccdbc550e28','agent.py'),\n                            ('currentM0','497a90f0','agent.py'), ('currentM1','497a90f0','agent_v1.py')]:\n-    raw = subprocess.check_output(['git','show',f'{commit}:miners/02_multi_optimizer/{file}'],cwd=ROOT)\n+    raw = (ROOT/'miners/02_multi_optimizer'/file).read_bytes() if name.startswith('current') else subprocess.check_output(['git','show',f'{commit}:miners/02_multi_optimizer/{file}'],cwd=ROOT)  # paired: the current slot is this tree's candidate\n     p = Path(tmp.name)/(name+'.py'); p.write_bytes(raw); targets[name] = p\n-    provenance[name] = {'git':commit,'path':'miners/02_multi_optimizer/'+file,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}\n+    provenance[name] = {'git':('paired-tree' if name.startswith('current') else commit),'path':'miners/02_multi_optimizer/'+file,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}\n \n rows = []\n def record(name, case, w, r, **extra):\n",
+   "original": "notes/six-candidate-r16-assessment/multi/reproduce.py",
+   "original_sha256": "fa5e318703a147016df3502828b29dc667fdf4e43f4a3f236211f5ad4ae05866",
+   "substitutions": 3
+  },
+  "replays/r16_multi_unit_mislabel.py": {
+   "adapted_sha256": "2506f44ab6245cf25e54ee2f829da13daf222445d18e7c649efd5bf1685673ba",
+   "diff": "--- original/multi/reproduce_unit_mislabel.py\n+++ adapted/r16_multi_unit_mislabel.py\n@@ -17,7 +17,7 @@\n     sys.modules[name] = ModuleType(name)\n sdk = ModuleType('src.agent.proxy_client'); sdk.ProxyClient = object\n sys.modules[sdk.__name__] = sdk\n-root = Path('/work/_tensor/oro/private/oro')\n+root = Path(os.environ['ORO_PAIRED_ROOT'])\n sys.path.insert(0,str(root/'notes/review-evidence/anthony-probes/r16-497a90f0/multi'))\n import lw\n \n@@ -33,7 +33,7 @@\n with tempfile.TemporaryDirectory(prefix='r16-multi-unit-') as td:\n     for name,file in [('M0','agent.py'),('M1','agent_v1.py')]:\n         path = Path(td)/file\n-        path.write_bytes(subprocess.check_output(['git','show','497a90f0:miners/02_multi_optimizer/'+file],cwd=root))\n+        path.write_bytes((root/'miners/02_multi_optimizer'/file).read_bytes())  # paired: the current slot is this tree's candidate\n         goal = 'dining_solid_live'; tools = lw.make_tools(search='cents')\n         contract = lw.contract(goal,tools,unit_cents=True)\n         for tool in tools:\n",
+   "original": "notes/six-candidate-r16-assessment/multi/reproduce_unit_mislabel.py",
+   "original_sha256": "f80880cc4a3326f3718b74e9584241a8da89c7f372e252a9473c5b7ed1fec361",
+   "substitutions": 2
+  },
+  "replays/r16_single_focused_unit.py": {
+   "adapted_sha256": "5d61eb631943799323043fb4b3736315e832c0b8477a008f0eb4cb0d736e83df",
+   "diff": "",
+   "original": "notes/six-candidate-r16-assessment/single/focused-unit-probe.py",
+   "original_sha256": "5d61eb631943799323043fb4b3736315e832c0b8477a008f0eb4cb0d736e83df",
+   "substitutions": 0
+  }
+ },
+ "scope": "Generate the R16 assessment replay adaptations with recorded exact diffs.\n\nOriginals under notes/six-candidate-r16-assessment are never modified. Each\nadapted copy differs only by the listed exact substitutions (each must match\nonce): the repository root comes from ORO_PAIRED_ROOT, and the CURRENT\ncandidate slot reads this paired tree's miners/ file instead of the immutable\n`497a90f0` Git object. Control (`62b7640`) and submitted (`4520891`) objects are\nunchanged. Writes replays/r16_*.py and replay-origins-r16.json (exclusive).\n\nThe SINGLE assessment `reproduce.py` is not copied: it only redirected Anthony's\nand Kevin's archive scripts to temporary immutable `497a90f0` controls and ran\nthem. In a paired tree the archive copies already load the tree's candidate, so\nthose scripts run directly as replay cases (see replays/cases.py).\n",
+ "single_reproduce": {
+  "original": "notes/six-candidate-r16-assessment/single/reproduce.py",
+  "original_sha256": "3ffebfb219416320b9e77ce65d4714932438af00e40c662b34db9bbb2f203704",
+  "replaced_by_direct_tree_cases": [
+   "anthony-probes/r16-497a90f0/single/a04_compile_deviations.py",
+   "anthony-probes/r16-497a90f0/single/a05_live_signature.py",
+   "anthony-probes/r16-497a90f0/single/a06_post_compile.py",
+   "anthony-probes/r16-497a90f0/single/a07_reply_templates.py",
+   "kevin-probes/r16-497a90f0/review-single/probes/r16_gates2.py",
+   "kevin-probes/r16-497a90f0/review-single/probes/r16_quote_control.py",
+   "kevin-probes/r16-497a90f0/review-single/probes/live_indiff.py",
+   "replays/r16_single_focused_unit.py <tree>/notes/review-evidence/anthony-probes/r16-497a90f0/single"
+  ]
+ }
+}

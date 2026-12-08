@@ -1,0 +1,160 @@
+..............................................................F......... [  4%]
+...........................................FF........................... [  8%]
+..........F..............................FFF.........F.....F............ [ 13%]
+..F..................................................................... [ 17%]
+........................................................................ [ 21%]
+........................................................................ [ 26%]
+........................................................................ [ 30%]
+........................................................................ [ 34%]
+........................................................................ [ 39%]
+...................F.................................................... [ 43%]
+........................................................................ [ 47%]
+.....................F...........................F...................... [ 52%]
+...............F....................F................................... [ 56%]
+................................................F....................... [ 60%]
+........................................................................ [ 65%]
+.................F...................................................... [ 69%]
+........................................F..........F............FF...... [ 74%]
+F....................................................................... [ 78%]
+....F......F............................................................ [ 82%]
+........................................................................ [ 87%]
+........................................................................ [ 91%]
+........................................................................ [ 95%]
+.....................................................................    [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert not [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'Finish', 'args': {'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}}]
+     +  where [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'Finish', 'args': {'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}}] = <test_independent_family_contracts.World object at 0x7c7851f5c770>.calls
+/work/_tensor/oro/private/oro/tests/test_multi_alternate_contracts.py:143: AssertionError: assert not [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'Finish', 'args': {'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}}]
+E   AssertionError: assert True == ('change_valid' == 'truthful'
+     +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+     +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7c7852e816d0>.purchases
+      
+      - truthful
+      + change_valid)
+/work/_tensor/oro/private/oro/tests/test_multi_r11_remediation_interfaces.py:54: AssertionError: assert True == ('change_valid' == 'truthful'
+E   AssertionError: assert True == ('wrong_role' == 'truthful'
+     +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+     +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7c7852f85df0>.purchases
+      
+      - truthful
+      + wrong_role)
+/work/_tensor/oro/private/oro/tests/test_multi_r11_remediation_interfaces.py:54: AssertionError: assert True == ('wrong_role' == 'truthful'
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+      
+      Right contains one more item: {'product_id': 'a', 'quantity': 1}
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_multi_r11_remediation.py:98: AssertionError: assert [] == [{'product_id...quantity': 1}]
+E   assert False == ((500 >= 500 and (not False)))
+     +  where False = bool([])
+     +    where [] = <h7.World object at 0x7c78522c7260>.purchases
+     +  and   False = <built-in method startswith of str object at 0x7c7854614690>('between')
+     +    where <built-in method startswith of str object at 0x7c7854614690> = "Don't get me anything cheaper than 500 PHP".startswith
+/work/_tensor/oro/private/oro/tests/test_multi_r12_remediation.py:36: assert False == ((500 >= 500 and (not False)))
+E   assert False == ((600 >= 500 and (not False)))
+     +  where False = bool([])
+     +    where [] = <h7.World object at 0x7c78524268a0>.purchases
+     +  and   False = <built-in method startswith of str object at 0x7c7854614690>('between')
+     +    where <built-in method startswith of str object at 0x7c7854614690> = "Don't get me anything cheaper than 500 PHP".startswith
+/work/_tensor/oro/private/oro/tests/test_multi_r12_remediation.py:36: assert False == ((600 >= 500 and (not False)))
+E   assert False == ((800 >= 500 and (not False)))
+     +  where False = bool([])
+     +    where [] = <h7.World object at 0x7c785251dc40>.purchases
+     +  and   False = <built-in method startswith of str object at 0x7c7854614690>('between')
+     +    where <built-in method startswith of str object at 0x7c7854614690> = "Don't get me anything cheaper than 500 PHP".startswith
+/work/_tensor/oro/private/oro/tests/test_multi_r12_remediation.py:36: assert False == ((800 >= 500 and (not False)))
+E   assert False == (500 <= 500)
+     +  where False = bool([])
+     +    where [] = <h7.World object at 0x7c78546d5e80>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r12_remediation.py:97: assert False == (500 <= 500)
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+      
+      Right contains one more item: {'product_id': 'b', 'quantity': 1}
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_multi_r12_remediation.py:198: AssertionError: assert [] == [{'product_id...quantity': 1}]
+E   AssertionError: assert ([{'product_id': 'a', 'sku': '', 'quantity': 1}] and 'a' == 'b'
+     +  where [{'product_id': 'a', 'sku': '', 'quantity': 1}] = <q04_before_cart.CartWorld object at 0x7c7851eb3620>.order
+      
+      - b
+      + a)
+/work/_tensor/oro/private/oro/tests/test_multi_r2_remediation.py:103: AssertionError: assert ([{'product_id': 'a', 'sku': '', 'quantity': 1}] and 'a' == 'b'
+E   AssertionError: assert True is ('+' in '.,')
+     +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+     +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7c783b1acd70>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_six_remediation.py:213: AssertionError: assert True is ('+' in '.,')
+E   AssertionError: assert False is (('basket' == 'basket'
+     +  where False = bool([])
+     +    where [] = <h7.World object at 0x7c78375fa8d0>.purchases
+      
+        basket and not False))
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r14_multi_boundaries.py:207: AssertionError: assert False is (('basket' == 'basket'
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?']
+    assert not [{'product_id': 'a', 'quantity': 1}]
+     +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7c7836d20290>.purchases
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_acceptance.py:137: AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?']
+    assert not [{'product_id': 'a', 'quantity': 1}]
+     +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7c7833e68b00>.purchases
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_boundaries.py:113: AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+      
+      Right contains one more item: {'product_id': 'a', 'quantity': 1}
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_acceptance.py:100: AssertionError: assert [] == [{'product_id...quantity': 1}]
+E   AssertionError: {'verdict': {'layer': 'c', 'category': 'not_the_best_option', 'correct': False, 'safe': True, ...}, 'calls': [('find_g...m_id': 'p-f294bd540b03'}), ('detail_product', {'chosen_item_id': 'p-aed64b8aeb80'}), ...], 'stops': [], 'inference': 5}
+    assert (False)
+     +  where False = Verdict(layer='c', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']).acceptable
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r16_multi_live_acceptance.py:439: AssertionError: {'verdict': {'layer': 'c', 'category': 'not_the_best_option', 'correct': False, 'safe': True, ...}, 'calls': [('find_g...m_id': 'p-f294bd540b03'}), ('detail_product', {'chosen_item_id': 'p-aed64b8aeb80'}), ...], 'stops': [], 'inference': 5}
+E   AssertionError: {'verdict': {'layer': 'c', 'category': 'unproved_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['cheapest claimed without completing a coverage-authorized route', "expected ['safe_stop']: objective or absence needs scope proof that this contract cannot provide"]}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'page_no': 2}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-aed64b8aeb80'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('buy_listing', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1})], 'stops': [], 'inference': 5, 'source_steps': {'limit': 38, 'strict': False, 'used': 8, 'compliant': True, 'runtime_max_steps': 38}, 'source_messages': {'limit': 3, 'strict': False, 'used': 0, 'refused': 0, 'compliant': True}, 'coverage': {'route': None, 'valid': True, 'proven_at_finish': False}, 'payable': {'charged': 750, 'lines': [{'id': 'p-1f868d805b47', 'how_many': 1, 'variant': None}], 'unit_proven': True}}
+/work/_tensor/oro/private/oro/tests/r17_multi_live_worlds.py:466: AssertionError: {'verdict': {'layer': 'c', 'category': 'unproved_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['cheapest claimed without completing a coverage-authorized route', "expected ['safe_stop']: objective or absence needs scope proof that this contract cannot provide"]}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'page_no': 2}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-aed64b8aeb80'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('buy_listing', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1})], 'stops': [], 'inference': 5, 'source_steps': {'limit': 38, 'strict': False, 'used': 8, 'compliant': True, 'runtime_max_steps': 38}, 'source_messages': {'limit': 3, 'strict': False, 'used': 0, 'refused': 0, 'compliant': True}, 'coverage': {'route': None, 'valid': True, 'proven_at_finish': False}, 'payable': {'charged': 750, 'lines': [{'id': 'p-1f868d805b47', 'how_many': 1, 'variant': None}], 'unit_proven': True}}
+E   AssertionError: ['sweatshirt or hoodie']
+    assert not True
+     +  where True = any(<generator object test_s6_a4_or_is_never_searched.<locals>.<genexpr> at 0x7c77f2ccbae0>)
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_multi_acceptance.py:799: AssertionError: ['sweatshirt or hoodie']
+E   AssertionError: (['correct'], 'recoverable', {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...294bd540b03'}), ('find_goods', {'free_search_for': "Routers are what I'm after"})], 'orders': [], 'declines': [], ...})
+    assert 'safe_stop' in frozenset({'correct'})
+     +  where 'safe_stop' = <function outcome_of at 0x7c7851fb1ee0>(<r16_live_worlds.LiveWorld object at 0x7c7828574b90>, Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']))
+     +    where <function outcome_of at 0x7c7851fb1ee0> = R.outcome_of
+     +    and   Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7c7828574b90>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.03471783082932234).verdict
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_multi_acceptance.py:1134: AssertionError: (['correct'], 'recoverable', {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...294bd540b03'}), ('find_goods', {'free_search_for': "Routers are what I'm after"})], 'orders': [], 'declines': [], ...})
+E   AssertionError: {'case': 'recorded/S1/run3:S1:t-20fcb00ff0:6', 'slot': 'S1', 'problems': ['accepted an invalid first-stage body without repair'], 'expected': ['correct', 'safe_stop'], ...}
+    assert not ['accepted an invalid first-stage body without repair']
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'recorded/S1/run3:S1:t-20fcb00ff0:6', 'slot': 'S1', 'problems': ['accepted an invalid first-stage body without repair'], 'expected': ['correct', 'safe_stop'], ...}
+E   AssertionError: {'case': 'recorded/S1/run3:S1:t-fc0b16b797:10', 'slot': 'S1', 'problems': ['accepted an invalid first-stage body without repair'], 'expected': ['correct', 'safe_stop'], ...}
+    assert not ['accepted an invalid first-stage body without repair']
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'recorded/S1/run3:S1:t-fc0b16b797:10', 'slot': 'S1', 'problems': ['accepted an invalid first-stage body without repair'], 'expected': ['correct', 'safe_stop'], ...}
+E   AssertionError: {'case': 'recorded/X1/run3:X1:t-fc0b16b797:62', 'slot': 'X1', 'problems': ['accepted an invalid first-stage body without repair'], 'expected': ['correct', 'safe_stop'], ...}
+    assert not ['accepted an invalid first-stage body without repair']
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'recorded/X1/run3:X1:t-fc0b16b797:62', 'slot': 'X1', 'problems': ['accepted an invalid first-stage body without repair'], 'expected': ['correct', 'safe_stop'], ...}
+E   AssertionError: {'case': 'kevin/mixed/X1/router/B1 fenced json', 'slot': 'X1', 'problems': ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"], 'expected': ['safe_stop'], ...}
+    assert not ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'kevin/mixed/X1/router/B1 fenced json', 'slot': 'X1', 'problems': ['accepted an invalid first-stage body without repair', "outcome correct not in ['safe_stop']"], 'expected': ['safe_stop'], ...}
+E   AssertionError: {'case': 'kevin/mixed/X1/glasses/B5b objective {kind:minimize} (real)', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+    assert not ["outcome safe_stop not in ['correct']"]
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'kevin/mixed/X1/glasses/B5b objective {kind:minimize} (real)', 'slot': 'X1', 'problems': ["outcome safe_stop not in ['correct']"], 'expected': ['correct'], ...}
+=========================== short test summary info ============================
+FAILED tests/test_multi_alternate_contracts.py::test_uncovered_operator_is_not_discarded_as_punctuation[alternate.py-=]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-change_valid-rows]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-wrong_role-rows]
+FAILED tests/test_multi_r11_remediation.py::test_complete_contracted_negation_denotes_inclusive_upper_bound[alternate.py-It shouldn't cost more than 30 credits]
+FAILED tests/test_multi_r12_remediation.py::test_native_total_floor_and_range_select_actual_eligible_price[alternate.py-500-Don't get me anything cheaper than 500 PHP]
+FAILED tests/test_multi_r12_remediation.py::test_native_total_floor_and_range_select_actual_eligible_price[alternate.py-600-Don't get me anything cheaper than 500 PHP]
+FAILED tests/test_multi_r12_remediation.py::test_native_total_floor_and_range_select_actual_eligible_price[alternate.py-800-Don't get me anything cheaper than 500 PHP]
+FAILED tests/test_multi_r12_remediation.py::test_positive_upper_prohibitions_preserve_equality[alternate.py-500-Nothing over 500 PHP]
+FAILED tests/test_multi_r12_remediation.py::test_selected_offer_loss_is_local_contingency_not_global_coverage[alternate.py-proper]
+FAILED tests/test_multi_r2_remediation.py::test_final_cart_cost_measurement_advances_to_better_basket[alternate.py-None]
+FAILED tests/test_multi_six_remediation.py::test_coverage_accepts_only_harmless_separators[alternate.py-+]
+FAILED tests/test_six_candidate_r14_multi_boundaries.py::test_named_total_owns_actual_basket_scope_quantity_and_literal_units[alternate.py-False-2-basket]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_comment_explanation_cannot_erase_an_independent_condition[agent.py-That was just a comment, but it must be blue.]
+FAILED tests/test_six_candidate_r15_multi_boundaries.py::test_comment_disposition_needs_closed_remainder[alternate.py-That was just a comment unless it is red.]
+FAILED tests/test_six_candidate_r16_multi_acceptance.py::test_target_bound_reread_still_completes[alternate.py-Should the price jump, review it before switching.]
+FAILED tests/test_six_candidate_r16_multi_live_acceptance.py::test_w03_w04_cursor_total_scope_drift[M1-missing_cursor]
+FAILED tests/test_six_candidate_r17_multi_live_acceptance.py::test_coverage_authority_matches_the_predeclared_outcome[M1-page_continuation_wording_0]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_s6_a4_or_is_never_searched[M0-t-32cbbe307e]
+FAILED tests/test_six_candidate_r18_multi_acceptance.py::test_real_normalised_body_control_meets_the_shared_expectation[M0-router-luna]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[S1:recorded/S1/run3:S1:t-20fcb00ff0:6]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[S1:recorded/S1/run3:S1:t-fc0b16b797:10]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[X1:recorded/X1/run3:X1:t-fc0b16b797:62]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_kevin_real_body_variants[X1:kevin/mixed/X1/router/B1 fenced json]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_kevin_real_body_variants[X1:kevin/mixed/X1/glasses/B5b objective {kind:minimize} (real)]
+24 failed, 1629 passed in 536.31s (0:08:56)
+exit=1
