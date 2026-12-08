@@ -1,0 +1,119 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 5.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"bench seating dining room set\"}"
+   }
+  ],
+  "at": 7.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"bench dining set\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room sets\"}"
+   }
+  ],
+  "at": 9.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room sets\",\"token_token\":\"q271044\"}"
+   }
+  ],
+  "at": 11.6
+ },
+ {
+  "kind": "turn",
+  "text": "The store lists 6 dining room sets. I'll open the in-stock ones under budget (A, D, F) to check for bench seating.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-671bf57b28df\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-fa36ea7f625f\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-782a580e13c2\"}"
+   }
+  ],
+  "at": 13.8
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 13.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-671bf57b28df\",\"how_many\":1}"
+   }
+  ],
+  "at": 25.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 26.2
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-671bf57b28df"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 28.0
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 28.0
+ }
+]

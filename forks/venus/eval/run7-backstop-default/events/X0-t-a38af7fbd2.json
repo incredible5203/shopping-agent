@@ -1,0 +1,108 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 6.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"regular fit sweater cardigan\"}"
+   }
+  ],
+  "at": 7.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweater\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cardigan\"}"
+   }
+  ],
+  "at": 8.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweater\",\"token_token\":\"qa3a894\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-f27d5bd13837\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cbbfaefd3124\"}"
+   }
+  ],
+  "at": 11.6
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 11.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cbbfaefd3124\",\"how_many\":1}"
+   }
+  ],
+  "at": 24.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 26.7
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-cbbfaefd3124"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 28.5
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 28.5
+ }
+]

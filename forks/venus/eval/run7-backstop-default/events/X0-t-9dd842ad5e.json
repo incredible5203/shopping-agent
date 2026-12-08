@@ -1,0 +1,122 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "offer": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 7.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"embroidery winter boots\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"embroidery fall winter footwear\"}"
+   }
+  ],
+  "at": 8.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"embroidery\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"boots\"}"
+   }
+  ],
+  "at": 10.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"boots\",\"token_token\":\"q40caf4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e2831dc56ade\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-a1e2651db53b\"}"
+   }
+  ],
+  "at": 13.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-845fe875228a\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-b933971603ac\"}"
+   }
+  ],
+  "at": 26.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-e2831dc56ade\",\"how_many\":1}"
+   }
+  ],
+  "at": 28.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 30.1
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-e2831dc56ade"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 32.8
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 32.8
+ }
+]

@@ -1,0 +1,115 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 6.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"100% cotton hoodie\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"100% cotton sweatshirt\"}"
+   }
+  ],
+  "at": 7.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hoodie\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweatshirt\"}"
+   }
+  ],
+  "at": 9.5
+ },
+ {
+  "kind": "turn",
+  "text": "The hoodie and sweatshirt searches return the same Qidor set. The cleaning kit sits in the accessories aisle, so it is not a sweatshirt or hoodie. I'll open the cheapest in-stock candidates, starting with Hoodie D.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-d136a502bac1\"}"
+   }
+  ],
+  "at": 13.0
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 13.0
+ },
+ {
+  "kind": "turn",
+  "text": "Hoodie D is blended, so it fails. The interviewer answers add no new requirements. Next I'll check Hoodie E, the next cheapest in stock.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-784b3c0b7114\"}"
+   }
+  ],
+  "at": 23.0
+ },
+ {
+  "kind": "turn",
+  "text": "Hoodie E is 100% cotton, in stock, and at 4150 cents it is the cheapest listing that fits. Hoodie C is cheaper but out of stock, and Hoodie D is blended. I'll put Hoodie E in the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-784b3c0b7114\",\"how_many\":1}"
+   }
+  ],
+  "at": 24.8
+ },
+ {
+  "kind": "turn",
+  "text": "Hoodie E is in the trolley at 4150 cents, under the 8300 ceiling. I'm checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 26.1
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-784b3c0b7114"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 30.1
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 30.1
+ }
+]

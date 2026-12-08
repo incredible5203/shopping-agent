@@ -1,0 +1,92 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "offer": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 5.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"prescription glasses\"}"
+   }
+  ],
+  "at": 6.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-91605d0676b2\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-b60902bd3b2f\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-52125033e305\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-d71890ec6e22\"}"
+   }
+  ],
+  "at": 9.4
+ },
+ {
+  "kind": "turn",
+  "text": "Listing E (1075 cents) is the cheapest in-stock pair with +/- 6.00 power lenses and clear lenses. D and G1 fail the power or colour requirement, and C is out of stock. Adding E to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-52125033e305\",\"how_many\":1}"
+   }
+  ],
+  "at": 21.2
+ },
+ {
+  "kind": "turn",
+  "text": "The cheapest in-stock pair that fits is Listing E at 1075 cents, which is within budget. The cleaning kit is an accessory, not glasses, so it doesn't count. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 22.6
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-52125033e305"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 26.8
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 26.8
+ }
+]

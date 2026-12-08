@@ -1,0 +1,104 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 5.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"5V router\"}"
+   }
+  ],
+  "at": 6.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router\"}"
+   }
+  ],
+  "at": 7.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-47f751cf26c6\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-aed64b8aeb80\"}"
+   }
+  ],
+  "at": 9.9
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 9.9
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper added no new requirements, so Router E stays the pick. I'm carting it now.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   }
+  ],
+  "at": 28.5
+ },
+ {
+  "kind": "turn",
+  "text": "The cart holds Router E alone at 750 cents, within the 1500 budget. Its input voltage is 5V and it is in stock. The cheaper Router C is out of stock, and Router D is 12V, so E is the cheapest fitting router. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 30.1
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-1f868d805b47"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 33.5
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 33.5
+ }
+]

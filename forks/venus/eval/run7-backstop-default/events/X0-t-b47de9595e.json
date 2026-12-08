@@ -1,0 +1,130 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 6.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown women's sweater\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown women's cardigan\"}"
+   }
+  ],
+  "at": 7.1
+ },
+ {
+  "kind": "turn",
+  "text": "Shorter queries should work better, so I'll try the noun with the colour.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown sweater\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown cardigan\"}"
+   }
+  ],
+  "at": 8.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweater\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cardigan\"}"
+   }
+  ],
+  "at": 10.0
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 12.4
+ },
+ {
+  "kind": "turn",
+  "text": "The interviewer's answers add no new requirements, so the only filter left is brown colour. I'm checking the in-stock cardigans from cheapest up, starting with Cardigan D.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7d49714d8f26\"}"
+   }
+  ],
+  "at": 21.8
+ },
+ {
+  "kind": "turn",
+  "text": "Cardigan D is not brown. Next I'm checking Cardigan E, the next-cheapest in-stock listing.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-baa1a4f363ca\"}"
+   }
+  ],
+  "at": 22.9
+ },
+ {
+  "kind": "turn",
+  "text": "Cardigan E is brown, in stock, and at 2400. It's the cheapest fitting listing, since D is not brown, C is out of stock, and the cleaning kit is an accessory. I'm adding it to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-baa1a4f363ca\",\"how_many\":1}"
+   }
+  ],
+  "at": 24.6
+ },
+ {
+  "kind": "turn",
+  "text": "The cart holds Cardigan E at 2400 cents, which is brown, in stock, and the cheapest fitting listing. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 25.9
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-baa1a4f363ca"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 29.2
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 29.2
+ }
+]

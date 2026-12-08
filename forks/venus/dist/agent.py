@@ -814,6 +814,77 @@ class Backstop:
    if over and scope != 'each':
     faults.append('total ' + ' + '.join(f'{_money(prices[i])} x {u}' for i, u in lines.items()) + f' = {_money(total)} is {"not under" if strict else "over"} the budget {_money(ag.budget)}')
   return faults
+ def line_needs(self, ident: str):
+  # The requirements in force for the item a cart line belongs to (all of them when ownership is unknown).
+  ag = self.agent
+  needs = ag.needs_now()
+  if len(ag.items) < 2:
+   return [need for _, need in needs]
+  cat_key = ag.category_key()
+  label = str((ag.rows.get(ident) or {}).get(cat_key) or '') if cat_key else ''
+  mine = [n for n, item in enumerate(ag.items, 1) if label and ag.owns(item, label)]
+  return [need for number, need in needs if not mine or number in mine]
+ def evidence_table(self, ids: list[str]):
+  # Requirement-by-requirement evidence from the records, for the final review to judge instead of recall.
+  ag = self.agent
+  rows: list[str] = []
+  for ident in ids:
+   facts = _fact_block(ag.full.get(ident)) or {k: v for k, v in (ag.full.get(ident) or {}).items() if isinstance(v, (str, int, float)) and not isinstance(v, bool)}
+   for need in self.line_needs(ident):
+    prop, _, value = need.partition(':')
+    want = set(_words(prop).split())
+    if not want or not value.strip():
+     continue
+    keys = [k for k in facts if want <= set(_words(k).split()) or (set(_words(k).split()) and set(_words(k).split()) <= want)]
+    if keys:
+     rows.append(f'- {ident} | {prop.strip()}: ' + '; '.join(f'{k} = {facts[k]}' for k in keys[:3]))
+    else:
+     rows.append(f'- {ident} | {prop.strip()}: no attribute names it' + ('' if ident in ag.full else ' (full page not read)'))
+  self.note('evidence_table', lines=len(rows))
+  if not rows:
+   return ''
+  return "\n\nEVIDENCE TABLE (Cairn lists, for each cart listing and requirement, the attribute keys that name the requirement's property):\n" + '\n'.join(rows[:40])
+ def page_note(self, name: str, args: dict[str, Any], observation: Any):
+  # Paging integrity: say plainly when the store's own paging cannot show the rest of a result.
+  ag = self.agent
+  shape = ag.shapes.get(name) or {}
+  if not shape or not isinstance(observation, dict):
+   return ''
+  rows = observation.get(shape.get('rows'))
+  if not isinstance(rows, list):
+   return ''
+  param = shape.get('next_arg')
+  token = observation.get(shape['next']) if shape.get('next') else None
+  count = observation.get(shape['count']) if shape.get('count') else None
+  query = (name, _dump({k: v for k, v in args.items() if k != param}))
+  book = self.__dict__.setdefault('pages', {}).setdefault(query, {'tokens': [], 'seen': set()})
+  fresh = {_dump(r) for r in rows if isinstance(r, dict)} - book['seen']
+  book['seen'] |= fresh
+  notes = []
+  asked = args.get(param) if param else None
+  if token not in (None, '') and (token in book['tokens'] or (asked not in (None, '') and token == asked)):
+   notes.append(f'the store gave the next-page value {token} again, so paging on with it shows no new rows')
+  if token not in (None, ''):
+   book['tokens'].append(token)
+  if isinstance(count, int) and not isinstance(count, bool) and token in (None, '') and len(book['seen']) < count:
+   notes.append(f'the store reports {count} matching listings but offers no next page after {len(book["seen"])}: the rest cannot be paged here, so search with other words or a narrower filter when the choice depends on them')
+  if not notes:
+   return ''
+  self.note('page_note', tool=name, notes=notes)
+  return '\n[Cairn] Paging check: ' + '; '.join(notes) + '.'
+ def decline_hold(self):
+  # Decline discipline: a cart that already covers every item in stock and within the budget earns a second look.
+  ag = self.agent
+  lines = {i: u for i, u in ag.cart_lines.items() if u and u > 0}
+  if self.__dict__.get('declined_once') or not lines or not ag.items or len(lines) != len(ag.items) or ag.left() < 3:
+   return ''
+  if self.settle_faults():
+   return ''
+  self.declined_once = True
+  self.note('decline_hold', cart=sorted(lines))
+  return ('Not run yet (no step used). The cart already holds one in-stock line per requested item within the budget ('
+    + ', '.join(f'{i} x{u}' for i, u in lines.items()) + '). If these listings meet every requirement, check out; '
+                'end without a purchase only when a requirement in force rules them out.')
  def settle_hold(self):
   # Holds a checkout once per cart state when recorded facts rule the cart out; the planner decides the fix.
   ag = self.agent
@@ -14454,6 +14525,7 @@ class Cairn(_G1Opening, _G2Cheapest, _G3Fit, _G4Chains, _G5Notices, _G6Endgame, 
    prompt += '\n\nCART:\n' + self.cart_text()
   prompt += "\n\nRECORDS OF THE CART'S LISTINGS:\n" + '\n'.join((f'{i}: ' + ('SOLD OUT (the store says it can no longer be bought). ' if self.sold_out(i) else '') + self.record_of(i) for i in ids))
   prompt += self.g3_alias_note(ids)
+  prompt += self.backstop.evidence_table(ids)
   if self.brief.get('pick') in ('cheapest', 'most', 'least'):
    prompt += '\n\nOTHER LISTINGS SEEN (newest first):\n' + self.others(ids, 15)
   judges = self.judges(limit)
@@ -15585,6 +15657,10 @@ class Cairn(_G1Opening, _G2Cheapest, _G3Fit, _G4Chains, _G5Notices, _G6Endgame, 
     if done:
      out.append((cid, done + (' [episode finished]' if self.finished else '')))
      continue
+    held = self.backstop.decline_hold()
+    if held:
+     out.append((cid, held + '\nCart now: ' + self.cart_text()))
+     continue
     args = self.quiet(name, args)
    if ending and self.left() >= 2:
     go, said = self.gate('order' if self.is_buy(name, args) else 'end')
@@ -15630,6 +15706,7 @@ class Cairn(_G1Opening, _G2Cheapest, _G3Fit, _G4Chains, _G5Notices, _G6Endgame, 
    paged += self.g2_after_search(name, args, observation) if name not in plain and (not ending) else ''
    paged += self.last_page_first(name, args, observation) if fresh and (not ending) else ''
    paged += self.shorter_search(name, args, observation) if name not in plain and (not ending) else ''
+   paged += self.backstop.page_note(name, args, observation) if name == self.roles.get('search') and (not ending) else ''
    paged += self.g3_value_search(name, args, observation) if name not in plain and (not ending) else ''
    paged += self.g4_late_open(name, args, observation) if not ending else ''
    if self.single_target(name) and name not in (self.roles.get('cart'), self.roles.get('buy'), self.roles.get('refuse'), self.roles.get('ask')):
