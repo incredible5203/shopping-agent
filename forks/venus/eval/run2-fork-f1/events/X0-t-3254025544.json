@@ -1,0 +1,77 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cola\"}"
+   }
+  ],
+  "at": 6.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cola\",\"token_token\":\"q42be24\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-844896d5840d\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-106efeb789d1\"}"
+   }
+  ],
+  "at": 10.0
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 10.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-106efeb789d1\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 25.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 27.5
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-106efeb789d1"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 31.3
+ }
+]

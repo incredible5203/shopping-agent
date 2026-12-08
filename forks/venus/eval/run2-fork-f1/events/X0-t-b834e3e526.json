@@ -1,0 +1,100 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"blue hoodie\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"blue sweatshirt\"}"
+   }
+  ],
+  "at": 13.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hoodie\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweatshirt\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"blue\"}"
+   }
+  ],
+  "at": 15.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hoodie\",\"token_token\":\"qa5ba54\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-5db04c4156f5\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-5ae09e43a1c7\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-a47f9bb04611\"}"
+   }
+  ],
+  "at": 19.0
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 19.2
+ },
+ {
+  "kind": "turn",
+  "text": "The interviewer's answers add no new requirements, so I'm keeping blue and in stock as the only conditions. Qidor Hoodie A is blue, in stock, and at 6760 cents, within the 8450 budget. I'll put it in the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-5ae09e43a1c7\",\"how_many\":1}"
+   }
+  ],
+  "at": 32.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 33.9
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-5ae09e43a1c7"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 35.4
+ }
+]

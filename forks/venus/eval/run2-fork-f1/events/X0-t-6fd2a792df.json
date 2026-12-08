@@ -1,0 +1,121 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sugar free cola\"}"
+   }
+  ],
+  "at": 8.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cola\"}"
+   }
+  ],
+  "at": 9.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cola\",\"token_token\":\"q42be24\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-8ed87cb2d5a2\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-f16bc962edf5\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-9761e552da56\"}"
+   }
+  ],
+  "at": 12.7
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 13.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7a74ae12d1a4\"}"
+   }
+  ],
+  "at": 14.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 29.9
+ },
+ {
+  "kind": "turn",
+  "text": "The shelf has three in-stock sugar-free colas: Qidor Cola A (248 cents), Qidor Cola B (311 cents, over budget) and Qidor Cola F (310 cents). Qidor Cola D is not sugar free and Qidor Cola C is sold out. You said any option suits you, so I'm carting the cheapest fit, Qidor Cola A, at 248 cents.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-8ed87cb2d5a2\",\"how_many\":1}"
+   }
+  ],
+  "at": 35.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 39.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 42.0
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-8ed87cb2d5a2"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 49.9
+ }
+]

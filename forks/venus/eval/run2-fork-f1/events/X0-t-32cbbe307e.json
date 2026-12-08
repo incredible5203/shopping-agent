@@ -1,0 +1,96 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"100% cotton hoodie\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"100% cotton sweatshirt\"}"
+   }
+  ],
+  "at": 13.2
+ },
+ {
+  "kind": "turn",
+  "text": "Searching with shorter terms.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hoodie\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweatshirt\"}"
+   }
+  ],
+  "at": 15.3
+ },
+ {
+  "kind": "turn",
+  "text": "The search returned seven Qidor listings. Cleaning Kit is an accessory, so I'm skipping it. I'll open the in-stock hoodies from the cheapest up to check their material.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-d136a502bac1\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-784b3c0b7114\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-1d307614f3a3\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-5dd057664bfd\"}"
+   }
+  ],
+  "at": 23.9
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 23.9
+ },
+ {
+  "kind": "turn",
+  "text": "The three new answers add no requirements. Hoodie E (4150) is the cheapest in-stock listing that is 100% cotton. Hoodie C (3320) is sold out and Hoodie D (2490) is not cotton, so I'm adding E to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-784b3c0b7114\",\"how_many\":1}"
+   }
+  ],
+  "at": 37.1
+ },
+ {
+  "kind": "turn",
+  "text": "Hoodie E is in the trolley at 4150, within the 8300 budget. It is the cheapest in-stock, 100% cotton sweatshirt or hoodie. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 38.4
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-784b3c0b7114"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 41.4
+ }
+]

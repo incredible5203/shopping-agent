@@ -1,0 +1,73 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"men's sneakers round toe\"}"
+   }
+  ],
+  "at": 12.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"men's sneakers\",\"token_token\":\"q572404\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-32511602a59c\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-37936aec1992\"}"
+   }
+  ],
+  "at": 31.2
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 32.9
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper added no new requirements, so the pick stays Qidor Sneakers A. Adding it to the trolley now.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-37936aec1992\",\"how_many\":1}"
+   }
+  ],
+  "at": 47.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 48.7
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-37936aec1992"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 50.4
+ }
+]

@@ -11,7 +11,10 @@ without changing it. Two differences for agent_main sources such as VENUS:
   added to the runner's model check for this track only.
 
 Usage is the runner's: --out, --slots X0, --build, --path X0=..., --artifact
-X0=..., --key-file, --limit-usd, --workers, --tasks, --dry.
+X0=..., --key-file, --limit-usd, --workers, --tasks, --dry. One extra option,
+``--world KEY=VALUE`` (repeatable), builds every episode's R16 LiveWorld with
+that store variant, for example terminal=kevin, terminal=direct, shape=nested,
+search=plain, unit=none, page_size=2, wording=cart.
 """
 from __future__ import annotations
 
@@ -27,11 +30,25 @@ import paid_eval as pe  # noqa: E402
 
 SOURCE_MODELS = ("anthropic/claude-sonnet-5.5",)
 pe.r16.APPROVED.update(SOURCE_MODELS)
+WORLD: dict = {}
+
+
+def _world_options(argv):
+    rest, i = [], 0
+    while i < len(argv):
+        if argv[i] == "--world" and i + 1 < len(argv):
+            key, _, value = argv[i + 1].partition("=")
+            WORLD[key] = int(value) if value.isdigit() else (value == "true") if value in ("true", "false") else value
+            i += 2
+            continue
+        rest.append(argv[i])
+        i += 1
+    return rest
 
 
 def run(slot, path, task, args, budget, key):
     module = pe.r16.load_engine(slot, path=path)
-    world = pe.r16.LiveWorld(task)
+    world = pe.r16.LiveWorld(task, **WORLD)
     episode = f"{slot}:{task}"
     proxy = pe.RealProxy(world, key=key, budget=budget, log=args.out / "calls.jsonl", episode=episode, dry=args.dry)
     module.ProxyClient = lambda **kwargs: proxy
@@ -77,4 +94,7 @@ def run(slot, path, task, args, budget, key):
 pe.run = run
 
 if __name__ == "__main__":
+    sys.argv = _world_options(sys.argv)
+    if WORLD:
+        print(json.dumps({"world": WORLD}), flush=True)
     pe.main()

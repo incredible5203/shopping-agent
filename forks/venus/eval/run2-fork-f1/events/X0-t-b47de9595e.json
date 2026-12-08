@@ -1,0 +1,103 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"women's sweater brown\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"women's cardigan brown\"}"
+   }
+  ],
+  "at": 6.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"women's sweater\",\"token_token\":\"q25b974\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7d49714d8f26\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-0d36cc7c2e74\"}"
+   }
+  ],
+  "at": 8.7
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 15.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-baa1a4f363ca\"}"
+   }
+  ],
+  "at": 17.1
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper added no new requirements. I'll add Cardigan E, the cheapest brown, in-stock listing I've confirmed so far, and check for other sweater listings.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-baa1a4f363ca\",\"how_many\":1}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweater\"}"
+   }
+  ],
+  "at": 50.1
+ },
+ {
+  "kind": "turn",
+  "text": "Cardigan E (2400) is the cheapest in-stock brown listing. The cheaper ones are the cleaning kit (wrong category), Cardigan D (not brown), and Cardigan C (sold out). I'll confirm the cart and check out.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 53.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 53.8
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-baa1a4f363ca"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 57.5
+ }
+]

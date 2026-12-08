@@ -1,0 +1,96 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"women's sweater polyester\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"women's cardigan polyester\"}"
+   }
+  ],
+  "at": 25.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"women's sweater\",\"token_token\":\"q25b974\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-bf63fdd59b84\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-de932f204f16\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c5ba866cb0d4\"}"
+   }
+  ],
+  "at": 27.7
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 29.1
+ },
+ {
+  "kind": "turn",
+  "text": "Cardigan A is polyester, arrives before the 15th, in stock, and costs 2600. I'm checking the cheaper remaining listings before I commit.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-10108443f421\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-49740f5c9664\"}"
+   }
+  ],
+  "at": 32.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-bf63fdd59b84\",\"how_many\":1}"
+   }
+  ],
+  "at": 48.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 51.0
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-bf63fdd59b84"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 57.7
+ }
+]

@@ -1,0 +1,92 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sharing bags plastic bottles\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"multipack plastic bottles\"}"
+   }
+  ],
+  "at": 13.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sharing bags\",\"token_token\":\"q79d264\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cffc48df52e4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e23bef38a8c4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-b81bf14c8751\"}"
+   }
+  ],
+  "at": 16.5
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 18.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-6a889dec95f2\"}"
+   }
+  ],
+  "at": 20.5
+ },
+ {
+  "kind": "turn",
+  "text": "The cheapest in-stock listing with plastic bottles is Qidor Multipack E at 130. The cheaper Multipack C is sold out, Multipack D is not plastic bottles, and the 52 cleaning kit sits under a different aisle label. Adding E to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-6a889dec95f2\",\"how_many\":1}"
+   }
+  ],
+  "at": 33.2
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds only Qidor Multipack E at 130, which is the cheapest in-stock listing with plastic bottles and within budget. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 35.1
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-6a889dec95f2"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 38.8
+ }
+]

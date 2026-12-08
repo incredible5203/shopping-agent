@@ -43,6 +43,7 @@ NOT_MESSAGE = '(?:^|_)(?:id|ids|type|format|code|lang|language|kind)$'
 TRAIL_ROOM = 15
 FIT_PAGES = 2
 CRASH_TURNS = 3
+UNCART = '__uncart__'
 SHAPE_TRIES = 2
 CHECK_TRIES = 2
 OPEN_MIN_STEPS = 20
@@ -685,9 +686,20 @@ def _soft(fallback: Any):
             try:
                 return method(self, *args, **kwargs)
             except Exception as exc:
+                _soft_fault(self, method, exc)
                 return fallback() if callable(fallback) else fallback
         return guarded
     return wrap
+SOFT_FAULTS = 24
+def _soft_fault(owner: Any, method: Any, exc: Exception):
+    # A guarded helper fell back: keep the fault visible in the episode trace instead of losing it.
+    try:
+        agent = owner.__dict__.get('ag', owner)
+        trace = agent.__dict__.get('trace')
+        if isinstance(trace, list) and sum((1 for e in trace[-200:] if isinstance(e, dict) and e.get('kind') == 'fault')) < SOFT_FAULTS:
+            trace.append({'kind': 'fault', 'where': getattr(method, '__name__', '?'), 'error': f'{type(exc).__name__}: {exc}'[:160]})
+    except Exception:
+        pass
 class _Stamped(list):
     def __init__(self, clock: Any):
         super().__init__()
@@ -4200,13 +4212,10 @@ class EndgameDesk:
         if calls and len(calls) + 1 + self.g6_end_reserve() <= self.ag.left() and self.ag.roles.get('cart'):
             tool = self.ag.roles['cart']
             for args in calls:
-                faults: list[str] = []
-                args = _shape(args, self.ag.schemas.get(tool), 'args', faults)
-                reply = self.ag.act(tool, args) if not faults else None
-                if reply is None or self.ag.finished:
+                stepped = self.ag.cart_step(args)
+                if stepped is None or self.ag.finished:
                     break
-                self.ag.note_cart(tool, args)
-                self.ag.observe(tool, reply.get('observation'))
+                args, reply = stepped[1], stepped[2]
                 swapped.append(_dump(args))
         if swapped and len(swapped) == len(calls) and better in self.ag.cart_ids() and old not in self.ag.cart_ids():
             return ''
@@ -4413,13 +4422,10 @@ class EndgameDesk:
             return ''
         tool = self.ag.roles['cart']
         for args in calls:
-            faults: list[str] = []
-            args = _shape(args, self.ag.schemas.get(tool), 'args', faults)
-            reply = self.ag.act(tool, args) if not faults else None
-            if reply is None or self.ag.finished:
+            stepped = self.ag.cart_step(args)
+            if stepped is None or self.ag.finished:
                 return ''
-            self.ag.note_cart(tool, args)
-            self.ag.observe(tool, reply.get('observation'))
+            args, reply = stepped[1], stepped[2]
         return ''
     @_soft(list)
     def g6_drop_match(self, item: Any, prop: str):
@@ -4531,13 +4537,10 @@ class EndgameDesk:
         tool = self.ag.roles['cart']
         done = 0
         for args in calls:
-            faults: list[str] = []
-            args = _shape(args, self.ag.schemas.get(tool), 'args', faults)
-            reply = self.ag.act(tool, args) if not faults else None
-            if reply is None or self.ag.finished:
+            stepped = self.ag.cart_step(args)
+            if stepped is None or self.ag.finished:
                 break
-            self.ag.note_cart(tool, args)
-            self.ag.observe(tool, reply.get('observation'))
+            args, reply = stepped[1], stepped[2]
             done += 1
     def g6_series_plan(self, number: int, better: str, old: str, cart: list[str]):
         pairs = [(part, main) for part, main in self.ag.bound if part == number]
@@ -4596,13 +4599,10 @@ class EndgameDesk:
             return ''
         tool = self.ag.roles['cart']
         for args in calls:
-            faults: list[str] = []
-            args = _shape(args, self.ag.schemas.get(tool), 'args', faults)
-            reply = self.ag.act(tool, args) if not faults else None
-            if reply is None or self.ag.finished:
+            stepped = self.ag.cart_step(args)
+            if stepped is None or self.ag.finished:
                 return ''
-            self.ag.note_cart(tool, args)
-            self.ag.observe(tool, reply.get('observation'))
+            args, reply = stepped[1], stepped[2]
         return ''
     @_soft(None)
     def g6_trim_extra(self):
@@ -4635,13 +4635,10 @@ class EndgameDesk:
         tool = self.ag.roles['cart']
         done = 0
         for args in calls:
-            faults: list[str] = []
-            args = _shape(args, self.ag.schemas.get(tool), 'args', faults)
-            reply = self.ag.act(tool, args) if not faults else None
-            if reply is None or self.ag.finished:
+            stepped = self.ag.cart_step(args)
+            if stepped is None or self.ag.finished:
                 break
-            self.ag.note_cart(tool, args)
-            self.ag.observe(tool, reply.get('observation'))
+            args, reply = stepped[1], stepped[2]
             done += 1
     def g6_audit_order(self):
         base = sorted(reversed(self.ag.seen_order), key=lambda i: i not in self.ag.full)
@@ -4829,13 +4826,10 @@ class EndgameDesk:
         if not calls or len(calls) + 1 > self.ag.left():
             return
         for args in calls:
-            faults = []
-            args = _shape(args, self.ag.schemas.get(tool), 'args', faults)
-            reply = self.ag.act(tool, args) if not faults else None
-            if reply is None or self.ag.finished:
+            stepped = self.ag.cart_step(args)
+            if stepped is None or self.ag.finished:
                 return
-            self.ag.note_cart(tool, args)
-            self.ag.observe(tool, reply.get('observation'))
+            args, reply = stepped[1], stepped[2]
     def g6_covered(self, lines: list[str]):
         cat_key = self.ag.category_key()
         return {self.ag.owner_of(str((self.ag.rows.get(i) or {}).get(cat_key) or '')) for i in lines} - {0} if cat_key else set()
@@ -5073,14 +5067,11 @@ class EndgameDesk:
             calls = self.ag.cart_calls(lines, drop)
             if calls and len(calls) + 1 <= self.ag.left():
                 for call in calls:
-                    faults: list[str] = []
-                    call = _shape(call, self.ag.schemas.get(cart), 'args', faults)
-                    reply = self.ag.act(cart, call) if not faults else None
-                    if reply is None or self.ag.finished:
+                    stepped = self.ag.cart_step(call)
+                    if stepped is None or self.ag.finished:
                         break
-                    self.ag.note_cart(cart, call)
+                    call, reply = stepped[1], stepped[2]
                     self.ag.cart_said = _dump(reply.get('observation'))
-                    self.ag.observe(cart, reply.get('observation'))
             else:
                 pass
         self.g6_last_view()
@@ -5141,13 +5132,10 @@ class EndgameDesk:
             return
         tool = self.ag.roles['cart']
         for args in calls:
-            faults: list[str] = []
-            args = _shape(args, self.ag.schemas.get(tool), 'args', faults)
-            reply = self.ag.act(tool, args) if not faults else None
-            if reply is None or self.ag.finished:
+            stepped = self.ag.cart_step(args)
+            if stepped is None or self.ag.finished:
                 break
-            self.ag.note_cart(tool, args)
-            self.ag.observe(tool, reply.get('observation'))
+            args, reply = stepped[1], stepped[2]
         self.ag.trace.append({**mark, 'swapped': True})
 class ChainDesk:
     """(venus r1) The G4Chains moves of the agent as a component: its state lives on the agent (self.ag); a
@@ -7596,14 +7584,10 @@ class CheapDesk:
                 break
             done = 0
             for args in calls:
-                faults: list[str] = []
-                args = _shape(args, self.ag.schemas.get(cart_tool), 'args', faults)
-                reply = None if faults else self.ag.act(cart_tool, args)
-                seen = reply.get('observation') if reply is not None else None
-                if reply is None or _failed(seen):
+                stepped = self.ag.cart_step(args, strict=True)
+                seen = stepped[2].get('observation') if stepped is not None else None
+                if stepped is None or _failed(seen):
                     break
-                self.ag.note_cart(cart_tool, args)
-                self.ag.observe(cart_tool, seen)
                 done += 1
                 if self.ag.finished:
                     break
@@ -7614,12 +7598,8 @@ class CheapDesk:
             if done and not array and not self.ag.finished:
                 undo = self.ag.cart_calls({}, [pairs[0][1]]) or []
                 for args in undo[:1]:
-                    faults = []
-                    args = _shape(args, self.ag.schemas.get(cart_tool), 'args', faults)
-                    reply = None if faults or self.ag.left() <= self.ag.tail() else self.ag.act(cart_tool, args)
-                    if reply is not None:
-                        self.ag.note_cart(cart_tool, args)
-                        self.ag.observe(cart_tool, reply.get('observation'))
+                    if self.ag.left() > self.ag.tail():
+                        self.ag.cart_step(args)
             break
         if made:
             self.ag.trace.append({'kind': 'd6', 'fix': fix, 'forced_swaps': made, 'proved_by_or': [n for _, n in made if n in self.ag.g2_proved]})
@@ -9062,16 +9042,11 @@ class FitDesk:
         last: Any = None
         replies: list[str] = []
         for args in calls:
-            faults: list[str] = []
-            args = _shape(args, self.ag.schemas.get(cart_tool), 'args', faults)
-            if faults:
+            stepped = self.ag.cart_step(args, watch=False)
+            if stepped is None or self.ag.finished:
                 clean = False
                 break
-            reply = self.ag.act(cart_tool, args)
-            if reply is None or self.ag.finished:
-                clean = False
-                break
-            self.ag.note_cart(cart_tool, args)
+            args, reply = stepped[1], stepped[2]
             last = reply.get('observation')
             self.ag.cart_said = _dump(last)
             replies.append(self.ag.cart_said)
@@ -10909,14 +10884,11 @@ class FitDesk:
         name = self.ag.roles['cart']
         done = 0
         for call in calls:
-            faults: list[str] = []
-            args = _shape(call, self.ag.schemas.get(name), 'args', faults)
-            reply = self.ag.act(name, args) if not faults else None
+            stepped = self.ag.cart_step(call, strict=True)
+            reply = stepped[2] if stepped is not None else None
             if reply is None or _failed(reply.get('observation')):
                 self.ag.trace.append({'kind': 'd6', 'fix': '#287', 'swap': [line, ident], 'done': done, 'failed': True})
                 return f'Cairn tried to put {ident} in place of {line} and a cart call failed: make the cart hold exactly one fitting line per item, then check out.', True
-            self.ag.note_cart(name, args)
-            self.ag.observe(name, reply.get('observation'))
             done += 1
         self.ag.g3_text_swapped[ident] = self.g3_line_item(ident)
         self.ag.trace.append({'kind': 'd6', 'fix': '#287', 'swap': [line, ident], 'prices': [self.ag.price_of(line), self.ag.price_of(ident)], 'done': done, 'left': self.ag.left()})
@@ -11458,13 +11430,10 @@ class FitDesk:
                 return '', False
             name, done = self.ag.roles['cart'], 0
             for call in calls:
-                faults: list[str] = []
-                args = _shape(call, self.ag.schemas.get(name), 'args', faults)
-                reply = self.ag.act(name, args) if not faults else None
+                stepped = self.ag.cart_step(call, strict=True)
+                reply = stepped[2] if stepped is not None else None
                 if reply is None or _failed(reply.get('observation')):
                     return f'Cairn tried to put {alt} in place of {line} and a cart call failed: make the cart hold exactly one fitting line per item, then check out.', True
-                self.ag.note_cart(name, args)
-                self.ag.observe(name, reply.get('observation'))
                 done += 1
             said = '; '.join(dict.fromkeys(self.g3_shows(alt, x) for n, x in self.ag.needs_now() if n == number))
             prop, _, value = gaps[0].partition(':')
@@ -12225,6 +12194,13 @@ class Cairn(_G1Opening, _G2Cheapest, _G3Fit, _G4Chains, _G5Notices, _G6Endgame, 
         self.brief = brief
         roles = brief.get('roles') if isinstance(brief.get('roles'), dict) else {}
         self.roles = {k: v for k, v in roles.items() if isinstance(v, str) and v in self.schemas}
+        if not self.roles.get('uncart') and self.roles.get('cart'):
+            # The brief may leave a separate remover unnamed; one unclaimed tool that says it removes a listing is it.
+            taken = set(self.roles.values())
+            removers = [t['function']['name'] for t in self.tools if t['function']['name'] not in taken and _removes(t['function'])]
+            if len(removers) == 1:
+                self.roles['uncart'] = removers[0]
+        self.trace.append({'kind': 'roles', 'roles': dict(self.roles)})
         for key in ('buy_args', 'refuse_args'):
             if not isinstance(brief.get(key), dict):
                 brief[key] = {}
@@ -14235,11 +14211,8 @@ class Cairn(_G1Opening, _G2Cheapest, _G3Fit, _G4Chains, _G5Notices, _G6Endgame, 
             if not calls or len(calls) + 1 > self.left():
                 return False
             for args in calls:
-                faults: list[str] = []
-                args = _shape(args, self.schemas.get(cart), 'args', faults)
-                if faults or self.act(cart, args) is None:
+                if self.cart_step(args, watch=False) is None:
                     return False
-                self.note_cart(cart, args)
         return True
     def part_shelves(self):
         cat_key = self.category_key()
@@ -14880,6 +14853,35 @@ class Cairn(_G1Opening, _G2Cheapest, _G3Fit, _G4Chains, _G5Notices, _G6Endgame, 
                 break
             self.observe(name, reply.get('observation'))
         return len(self.full) > before
+    def cart_step(self, args: dict[str, Any], strict: bool=False, watch: bool=True):
+        # One change planned by cart_calls: the cart tool, or the store's separate remover for an UNCART entry.
+        # Returns (tool, shaped arguments, reply) once the store answered, else None. With strict, a refused
+        # change leaves the cart state untouched for the caller to judge.
+        drop = args.get(UNCART) if isinstance(args, dict) else None
+        tool = self.roles.get('uncart') if drop else self.roles.get('cart')
+        target = self.single_target(tool) if drop and tool else None
+        if not tool or (drop and not target):
+            return None
+        faults: list[str] = []
+        shaped = _shape({target: drop} if drop else args, self.schemas.get(tool), 'args', faults)
+        if faults:
+            return None
+        reply = self.act(tool, shaped)
+        if reply is None:
+            return None
+        seen = reply.get('observation')
+        if strict and _failed(seen):
+            return (tool, shaped, reply)
+        if drop:
+            self.note_uncart(tool, shaped)
+        else:
+            self.note_cart(tool, shaped)
+        if watch:
+            self.observe(tool, seen)
+        return (tool, shaped, reply)
+    def uncart_ready(self):
+        tool = self.roles.get('uncart')
+        return bool(tool and tool != self.roles.get('cart') and self.single_target(tool))
     def cart_calls(self, lines: dict[str, int], drop: list[str]):
         name = self.roles.get('cart') or ''
         schema = self.schemas.get(name) or {}
@@ -14908,6 +14910,8 @@ class Cairn(_G1Opening, _G2Cheapest, _G3Fit, _G4Chains, _G5Notices, _G6Endgame, 
                 calls.append({target: ident, count: 0})
             elif count and isinstance(props[count].get('minimum'), int) and (props[count]['minimum'] <= -have):
                 calls.append({target: ident, count: -have})
+            elif self.uncart_ready():
+                calls.append({UNCART: ident})
             else:
                 return None
         for ident, want in lines.items():
@@ -14915,8 +14919,14 @@ class Cairn(_G1Opening, _G2Cheapest, _G3Fit, _G4Chains, _G5Notices, _G6Endgame, 
             if have == want:
                 continue
             if have and (not self.cart_sets(name)):
-                if mode or not count or want < have:
+                if mode or not count:
                     return None
+                if want < have:
+                    if not self.uncart_ready():
+                        return None
+                    calls.append({UNCART: ident})
+                    calls.append({target: ident, count: want})
+                    continue
                 calls.append({target: ident, count: want - have})
                 continue
             calls.append({target: ident, **({mode: props[mode]['enum'][0]} if mode else {}), **({count: want} if count else {})})
@@ -14954,16 +14964,10 @@ class Cairn(_G1Opening, _G2Cheapest, _G3Fit, _G4Chains, _G5Notices, _G6Endgame, 
             return ''
         done = []
         for args in calls:
-            faults: list[str] = []
-            args = _shape(args, self.schemas.get(cart), 'args', faults)
-            if faults:
+            stepped = self.cart_step(args)
+            if stepped is None or self.finished:
                 return ''
-            reply = self.act(cart, args)
-            if reply is None or self.finished:
-                return ''
-            self.note_cart(cart, args)
-            self.observe(cart, reply.get('observation'))
-            done.append(_dump(args))
+            done.append(_dump(stepped[1]))
         faults = []
         args = _shape(dict(self.brief.get('buy_args') or {}), self.schemas.get(buy), 'args', faults)
         if faults:
@@ -16799,6 +16803,11 @@ def _g9_offer_tool(self: Any):
     return spare or self.roles.get('open')
 CHANGES_STATE = re.compile(r'(?:^|[^a-z])(?:remov|delet|take|drop|add|put|place|insert|buy|purchas|check ?out|settl|order|pay|cancel|clear|empty|send|messag|contact|end|leav|walk|quit|abandon|reserv|book|set|updat|chang|modif|edit|declin|refus|stop|finish|clos)', re.I)
 READS = re.compile(r'(?:^|[^a-z])(?:show|view|open|look|get|read|detail|inspect|fetch|return|offer|price|stock|availab|record|describ)', re.I)
+REMOVES = re.compile(r'(?:^|[^a-z])(?:remov|delet|discard|drop|take)', re.I)
+def _removes(fn: dict[str, Any]):
+    name = re.sub('[_\\-]+', ' ', str(fn.get('name') or ''))
+    lead = ' '.join(str(fn.get('description') or '').split()[:6])
+    return bool(REMOVES.search(name) or REMOVES.search(lead)) and not re.search(r'(?:^|[^a-z])(?:add|put|buy|checkout|settl|order)', name, re.I)
 def _reads_only(fn: dict[str, Any]):
     name = re.sub('[_\\-]+', ' ', str(fn.get('name') or ''))
     lead = ' '.join(str(fn.get('description') or '').split()[:6])
