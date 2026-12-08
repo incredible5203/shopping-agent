@@ -1,0 +1,132 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 9.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"slip-on Fall/winter footwear\"}"
+   }
+  ],
+  "at": 10.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"slip-on\"}"
+   }
+  ],
+  "at": 11.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"footwear\"}"
+   }
+  ],
+  "at": 12.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"footwear\",\"token_token\":\"q1b3a24\"}"
+   }
+  ],
+  "at": 16.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-a04940994e2a\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-392cdaba8455\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-5275b56ade67\"}"
+   }
+  ],
+  "at": 17.3
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 17.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-392cdaba8455\",\"how_many\":1}"
+   }
+  ],
+  "at": 30.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 31.6
+ },
+ {
+  "kind": "backstop",
+  "what": "evidence_table",
+  "lines": 1,
+  "at": 31.8
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-392cdaba8455"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 35.5
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 35.5
+ }
+]

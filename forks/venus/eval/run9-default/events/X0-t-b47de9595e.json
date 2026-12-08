@@ -1,0 +1,129 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 5.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown women's sweater\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown women's cardigan\"}"
+   }
+  ],
+  "at": 6.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown sweater\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown cardigan\"}"
+   }
+  ],
+  "at": 8.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweater\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cardigan\"}"
+   }
+  ],
+  "at": 9.4
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 11.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7d49714d8f26\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-baa1a4f363ca\"}"
+   }
+  ],
+  "at": 19.8
+ },
+ {
+  "kind": "turn",
+  "text": "Cardigan D is not brown, so E (brown, in stock, 2400) is the cheapest fitting listing so far. I'll add it to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-baa1a4f363ca\",\"how_many\":1}"
+   }
+  ],
+  "at": 21.7
+ },
+ {
+  "kind": "turn",
+  "text": "The cheapest in-stock brown sweater or cardigan is Qidor Cardigan E at 2400 cents. The cheaper options are ruled out: Cardigan D is not brown, Cardigan C is out of stock, and the 960-cent cleaning kit is an accessory, not a sweater. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 23.3
+ },
+ {
+  "kind": "backstop",
+  "what": "evidence_table",
+  "lines": 1,
+  "at": 23.8
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-baa1a4f363ca"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 27.2
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 27.2
+ }
+]

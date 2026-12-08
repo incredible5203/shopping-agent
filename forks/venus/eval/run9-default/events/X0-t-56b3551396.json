@@ -1,0 +1,125 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 6.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"walking shoes\"}"
+   }
+  ],
+  "at": 7.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"men's sneakers\"}"
+   }
+  ],
+  "at": 8.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"men's sneakers\",\"token_token\":\"q572404\"}"
+   }
+  ],
+  "at": 10.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-f0dc3ee5ff72\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-29b354434fae\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-0397a2a346de\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-8361fee16b93\"}"
+   }
+  ],
+  "at": 12.7
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 12.7
+ },
+ {
+  "kind": "turn",
+  "text": "Qidor Sneakers A is the cheapest listing that fits: walking shoes, grey, in stock, $20.00. The interviewer answers added no requirements. Adding it to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-0397a2a346de\",\"how_many\":1}"
+   }
+  ],
+  "at": 22.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds only Qidor Sneakers A ($20.00, grey walking shoes, in stock), which is within budget. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 23.9
+ },
+ {
+  "kind": "backstop",
+  "what": "evidence_table",
+  "lines": 1,
+  "at": 24.2
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-0397a2a346de"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 26.3
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 26.3
+ }
+]

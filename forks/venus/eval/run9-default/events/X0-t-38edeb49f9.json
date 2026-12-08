@@ -1,0 +1,166 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 5.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room set plastic\"}"
+   }
+  ],
+  "at": 6.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room\",\"token_token\":\"q13c0c4\"}"
+   }
+  ],
+  "at": 7.4
+ },
+ {
+  "kind": "backstop",
+  "what": "page_note",
+  "tool": "find_goods",
+  "notes": [
+   "the store reports 7 matching listings but offers no next page after 3: the rest cannot be paged here, so search with other words or a narrower filter when the choice depends on them"
+  ],
+  "at": 8.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-60b90255b01b\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-bcaf23741119\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-3114de5ef65f\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-9c0591747f6d\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-59175277df38\"}"
+   }
+  ],
+  "at": 10.5
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 10.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-bcaf23741119\",\"how_many\":1}"
+   }
+  ],
+  "at": 21.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 22.2
+ },
+ {
+  "kind": "backstop",
+  "what": "evidence_table",
+  "lines": 1,
+  "at": 23.5
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-bcaf23741119"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 25.6
+ },
+ {
+  "kind": "backstop",
+  "what": "cheapest_hold",
+  "searches": 1,
+  "at": 25.6
+ },
+ {
+  "kind": "turn",
+  "text": "The cart holds Set E at 2550, but the checkout refusal says my searches may have missed rows. I'll run one more search to check for a cheaper plastic set.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"plastic dining\"}"
+   }
+  ],
+  "at": 27.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room sets\"}"
+   }
+  ],
+  "at": 30.4
+ },
+ {
+  "kind": "turn",
+  "text": "The full set of seven listings is now visible. Set E (2550) is the cheapest in-stock plastic dining room set under the budget, and it's already in the cart. The cleaning kit sits under the accessories label, not the dining room sets label, so it doesn't count. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 32.2
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 32.2
+ }
+]

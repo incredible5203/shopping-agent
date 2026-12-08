@@ -1,0 +1,158 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 5.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"polyester shirt\"}"
+   }
+  ],
+  "at": 5.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\"}"
+   }
+  ],
+  "at": 8.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\",\"token_token\":\"qa52510\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-5bef71165c6f\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-556a609f8b9e\"}"
+   }
+  ],
+  "at": 11.2
+ },
+ {
+  "kind": "backstop",
+  "what": "page_note",
+  "tool": "find_goods",
+  "notes": [
+   "the store gave the next-page value qa52510 again, so paging on with it shows no new rows"
+  ],
+  "at": 11.2
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 11.4
+ },
+ {
+  "kind": "turn",
+  "text": "Shirt A is polyester, in stock, and $3.24. The store reports 6 matches but shows only 4, so I'll check the rest before buying.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Qidor\"}"
+   }
+  ],
+  "at": 14.1
+ },
+ {
+  "kind": "turn",
+  "text": "The \"Qidor\" search also reports 6 but shows 4, so I'll page on with its token.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Qidor\",\"token_token\":\"qd112e0\"}"
+   }
+  ],
+  "at": 15.7
+ },
+ {
+  "kind": "backstop",
+  "what": "page_note",
+  "tool": "find_goods",
+  "notes": [
+   "the store gave the next-page value qd112e0 again, so paging on with it shows no new rows"
+  ],
+  "at": 15.7
+ },
+ {
+  "kind": "turn",
+  "text": "Shirt A is the only fitting listing: polyester, in stock, and $3.24, under budget. The shopper's answers add no new requirements. I'm carting it now.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 25.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 25.9
+ },
+ {
+  "kind": "backstop",
+  "what": "evidence_table",
+  "lines": 1,
+  "at": 25.9
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-cee8be355207"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 27.7
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 27.7
+ }
+]

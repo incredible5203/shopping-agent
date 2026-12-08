@@ -1,0 +1,207 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 6.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router 5V\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router\"}"
+   }
+  ],
+  "at": 7.1
+ },
+ {
+  "kind": "backstop",
+  "what": "page_note",
+  "tool": "find_goods",
+  "notes": [
+   "the store reports 7 matching listings but offers no next page after 4: the rest cannot be paged here, so search with other words or a narrower filter when the choice depends on them"
+  ],
+  "at": 9.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-47f751cf26c6\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-aed64b8aeb80\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7d9db9076c3b\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router input 5V\"}"
+   }
+  ],
+  "at": 10.6
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 10.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-aed64b8aeb80\",\"how_many\":1}"
+   }
+  ],
+  "at": 23.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 24.8
+ },
+ {
+  "kind": "backstop",
+  "what": "evidence_table",
+  "lines": 1,
+  "at": 25.6
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-aed64b8aeb80"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 27.9
+ },
+ {
+  "kind": "backstop",
+  "what": "cheapest_hold",
+  "searches": 1,
+  "at": 27.9
+ },
+ {
+  "kind": "turn",
+  "text": "The store reported 7 routers but I've only seen 4, so I need to check the unseen rows before checkout.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Qidor\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Routers\"}"
+   }
+  ],
+  "at": 29.4
+ },
+ {
+  "kind": "backstop",
+  "what": "page_note",
+  "tool": "find_goods",
+  "notes": [
+   "the store reports 7 matching listings but offers no next page after 4: the rest cannot be paged here, so search with other words or a narrower filter when the choice depends on them"
+  ],
+  "at": 29.5
+ },
+ {
+  "kind": "backstop",
+  "what": "page_note",
+  "tool": "find_goods",
+  "notes": [
+   "the store reports 7 matching listings but offers no next page after 4: the rest cannot be paged here, so search with other words or a narrower filter when the choice depends on them"
+  ],
+  "at": 29.7
+ },
+ {
+  "kind": "turn",
+  "text": "The search shows only 4 of the 7 routers, so I'll try other wording to surface the rest.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"5V\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"standard\"}"
+   }
+  ],
+  "at": 31.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Qidor Router standard\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router 12V\"}"
+   }
+  ],
+  "at": 33.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Qidor Router\",\"token_token\":\"4\"}"
+   }
+  ],
+  "at": 36.4
+ },
+ {
+  "kind": "turn",
+  "text": "The store's search only ever returns 4 of the 7 routers, and the other 3 can't be paged to. Router A at 1200 is the cheapest in-stock 5V listing I can see, and the cart holds only that line, so I'm checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 39.2
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 39.2
+ }
+]

@@ -1,0 +1,136 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 5.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"5V router\"}"
+   }
+  ],
+  "at": 6.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router\"}"
+   }
+  ],
+  "at": 8.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-47f751cf26c6\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-aed64b8aeb80\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7d9db9076c3b\"}"
+   }
+  ],
+  "at": 12.5
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 12.5
+ },
+ {
+  "kind": "turn",
+  "text": "The cart add was not run, so I'll add Router A now. The search reported 7 matches but I've only seen 4, so I'll also check the remaining rows for a cheaper 5V listing.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-aed64b8aeb80\",\"how_many\":1}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router\",\"token_token\":\"q74c950\"}"
+   }
+  ],
+  "at": 30.7
+ },
+ {
+  "kind": "turn",
+  "text": "Router A is in the cart at 1200. The search reports 7 matches but I have only seen 4 rows, so I'll try a different query to surface the rest.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Qidor\"}"
+   }
+  ],
+  "at": 33.7
+ },
+ {
+  "kind": "turn",
+  "text": "The searches keep returning the same four rows, so the other three matches may be hidden. I'll try one value-only query to check for other 5V listings.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"5V\"}"
+   }
+  ],
+  "at": 36.1
+ },
+ {
+  "kind": "turn",
+  "text": "Router A is the cheapest in-stock listing with 5V input. Router D (450) is 12V and Router C (600) is out of stock, so I'm checking out Router A.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 38.2
+ },
+ {
+  "kind": "backstop",
+  "what": "evidence_table",
+  "lines": 1,
+  "at": 39.2
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-aed64b8aeb80"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 42.0
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 42.0
+ }
+]
