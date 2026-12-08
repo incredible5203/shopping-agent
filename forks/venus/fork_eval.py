@@ -34,6 +34,7 @@ import paid_eval as pe  # noqa: E402
 SOURCE_MODELS = ("anthropic/claude-sonnet-5.5",)
 pe.r16.APPROVED.update(SOURCE_MODELS)
 WORLD: dict = {}
+WORLD17: dict = {}
 CONFUSE = {"on": False, "text": "Not following, sorry, can you use shorter words?"}
 
 
@@ -43,6 +44,11 @@ def _world_options(argv):
         if argv[i] == "--confuse-first":
             CONFUSE["on"] = True
             i += 1
+            continue
+        if argv[i] == "--world17" and i + 1 < len(argv):
+            key, _, value = argv[i + 1].partition("=")
+            WORLD17[key] = int(value) if value.isdigit() else (value == "true") if value in ("true", "false") else value
+            i += 2
             continue
         if argv[i] == "--world" and i + 1 < len(argv):
             key, _, value = argv[i + 1].partition("=")
@@ -56,7 +62,11 @@ def _world_options(argv):
 
 def run(slot, path, task, args, budget, key):
     module = pe.r16.load_engine(slot, path=path)
-    world = pe.r16.LiveWorld(task, **WORLD)
+    if WORLD17:
+        import r17_live_worlds as r17
+        world = r17.LiveWorld17(task, **WORLD17)
+    else:
+        world = pe.r16.LiveWorld(task, **WORLD)
     if CONFUSE["on"]:
         original, state = world._contact_customer, {"done": False}
 
@@ -90,7 +100,11 @@ def run(slot, path, task, args, budget, key):
     thread = threading.Thread(target=target, daemon=True)
     thread.start()
     thread.join(args.watchdog)
-    verdict = pe.r16.judge(world)
+    if WORLD17:
+        import r17_live_worlds as r17
+        verdict = r17.judge(world)
+    else:
+        verdict = pe.r16.judge(world)
     trace = out.get("trace") or []
     summary = {
         "slot": slot, "task": task, "episode": episode, "wall_seconds": round(time.monotonic() - started, 1),
@@ -114,6 +128,6 @@ pe.run = run
 
 if __name__ == "__main__":
     sys.argv = _world_options(sys.argv)
-    if WORLD or CONFUSE["on"]:
-        print(json.dumps({"world": WORLD, "confuse_first": CONFUSE["on"]}), flush=True)
+    if WORLD or WORLD17 or CONFUSE["on"]:
+        print(json.dumps({"world": WORLD, "world17": WORLD17, "confuse_first": CONFUSE["on"]}), flush=True)
     pe.main()

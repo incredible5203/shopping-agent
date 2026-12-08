@@ -642,7 +642,7 @@ PLAN_PROMPT = """Read a shopper's request for an online store and the store's to
 "pick": "cheapest" when the lowest price or total is asked for, "most" or "least" for the extreme of some measure, else "any". "pick_measure": that measure, or "".
 "messages": how many messages the shopper allows the agent to send, or null.
 "steps": how many steps or tool calls the request allows, or null.
-"duties": steps the request requires besides finding and buying, each {"when": "choose" (before choosing), "order" (right before checking out) or "end" (just before ending without a purchase), "kind": "approval" (get the shopper's OK), "tell" (tell the shopper something, such as the total), "ask" (check something with the shopper), "read" (look at something first) or "other", "what": at most 15 words}. [] when there are none. Requirements, budget, limits and how to end when nothing fits are not duties.
+"duties": steps the request requires besides finding and buying, each {"when": "choose" (before choosing), "order" (right before checking out) or "end" (just before ending without a purchase), "kind": "approval" (get the shopper's OK), "tell" (tell the shopper something, such as the total), "ask" (check something with the shopper), "read" (look at something first) or "other", "what": at most 15 words, "message": for an "ask", "tell" or "approval" step done before choosing, the short plain message to the shopper that carries it out, else ""}. [] when there are none. Requirements, budget, limits and how to end when nothing fits are not duties.
 "quiet_decline": true when the request says not to suggest or name alternatives if nothing fits, false when it asks for them, else null.
 "decline_words": the exact words the request wants used when nothing fits, or null.
 "wishes": things the shopper would merely like.
@@ -741,7 +741,8 @@ class Brief:
             if isinstance(duty, dict) and str(duty.get('what') or '').strip():
                 when = duty.get('when') if duty.get('when') in ('choose', 'order', 'end') else 'order'
                 kind = duty.get('kind') if duty.get('kind') in ('approval', 'tell', 'ask', 'read', 'other') else 'other'
-                self.duties.append({'when': when, 'kind': kind, 'what': str(duty['what']).strip()})
+                self.duties.append({'when': when, 'kind': kind, 'what': str(duty['what']).strip(),
+                                    'message': str(duty.get('message') or '').strip()})
         self.quiet_decline = plan.get('quiet_decline') if isinstance(plan.get('quiet_decline'), bool) else None
         words = plan.get('decline_words')
         self.decline_words = words.strip() if isinstance(words, str) and words.strip() else None
@@ -830,6 +831,25 @@ class Interviewer:
 
     def reserve(self) -> int:
         return sum(1 for d in self.episode.brief.duties if d['when'] in ('order', 'end') and d['kind'] in ('approval', 'tell', 'ask'))
+
+    def early_duties(self) -> str:
+        """Questions the request wants asked before choosing (or before any search), sent before any store action."""
+        episode = self.episode
+        lines = []
+        for duty in episode.brief.duties:
+            if duty['when'] != 'choose' or duty['kind'] not in ('ask', 'tell', 'approval') or self.messages_left() <= 0:
+                continue
+            text = duty.get('message') or f"Before I start: {duty['what'].rstrip('.?')}?"
+            reply = self.send(text)
+            if reply is None:
+                break
+            heard = self.understand(text, reply)
+            self.apply(heard, 1)
+            episode.trace('early_duty', kind=duty['kind'])
+            lines.append(f'Q: {text}\nA: {reply}')
+        if not lines:
+            return ''
+        return "Tally asked the shopper first, as the request requires:\n" + '\n'.join(lines)
 
     def open_properties(self, index: int, item: Item) -> list[str]:
         """Properties the item's listings carry that the request leaves open, most varied first."""
@@ -1357,10 +1377,12 @@ class Episode:
         return args
 
     # -- the loop
-    def opening(self) -> str:
+    def opening(self, asked: str = '') -> str:
         intro = "SHOPPER'S REQUEST:\n" + self.brief.request
         if self.view.get('opening') is not None:
             intro += '\n\nWHAT THE STORE SHOWS FIRST:\n' + clip(self.view.get('opening'), 3000)
+        if asked:
+            intro += '\n\n' + asked
         return intro + '\n\n' + self.status()
 
     def trim(self):
@@ -1376,7 +1398,8 @@ class Episode:
         if self.gateway.finished:
             return self.result()
         self.plan()
-        self.chat = [{'role': 'system', 'content': GUIDE}, {'role': 'user', 'content': self.opening()}]
+        asked = self.interviewer.early_duties()
+        self.chat = [{'role': 'system', 'content': GUIDE}, {'role': 'user', 'content': self.opening(asked)}]
         idle = turns = 0
         while (not self.gateway.finished and self.gateway.steps_left() > 0 and turns < PLANNER_TURNS
                and self.gateway.elapsed() < LOOP_SECONDS and self.gateway.can_think()):
