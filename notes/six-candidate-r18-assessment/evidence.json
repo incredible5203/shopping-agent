@@ -1,0 +1,255 @@
+{
+ "reviewed_delivery": "bbd0acdb4",
+ "artifact_build": "b7662893",
+ "primary_build": "6fbc0452",
+ "artifacts": {
+  "S0": {
+   "path": "miners/01_single_precision/agent.py",
+   "identity": "single_precision.verification_fsm.v24",
+   "bytes": 498044,
+   "sha256": "5b9e9c5ac1a4d0fe6691dd1f091453dd4639f0af43bc424ad71084e8af4f21f3"
+  },
+  "S1": {
+   "path": "miners/01_single_precision/agent_v1.py",
+   "identity": "single_precision.obligation_graph.v21",
+   "bytes": 418257,
+   "sha256": "c188340e3ead3235cf45da2d8eb57e3ed75885a38a2c4a558470a9da1b431130"
+  },
+  "M0": {
+   "path": "miners/02_multi_optimizer/agent.py",
+   "identity": "multi_optimizer.constraint_table.v21",
+   "bytes": 487905,
+   "sha256": "b5690509a773f8343c9b674c21a7a0ee5d81a9efaee50c0e7d11b03bd16e7907"
+  },
+  "M1": {
+   "path": "miners/02_multi_optimizer/agent_v1.py",
+   "identity": "multi_optimizer.basket_frontier.v22",
+   "bytes": 415195,
+   "sha256": "b4faa5896f025f4fb60070451fccd033c8aec9d66af49376230dc85d3565f0d2"
+  },
+  "X0": {
+   "path": "miners/03_mixed_adaptive/agent.py",
+   "identity": "mixed_adaptive.orchestrator.v21",
+   "bytes": 648497,
+   "sha256": "5537960ff796c077df0492497cbdb56ba5d24cbd4e7588422c77c976bc6f4c9b"
+  },
+  "X1": {
+   "path": "miners/03_mixed_adaptive/agent_v1.py",
+   "identity": "mixed_adaptive.transaction_workflow.v20",
+   "bytes": 358890,
+   "sha256": "1b55117a3d865e1d8c95bd2061479fb9fb0286df6bf7a79ab3eac5c7f1cdde39"
+  }
+ },
+ "checks": [
+  {
+   "id": "V1",
+   "what": "Recorded real responses replayed through frozen S0/M0 (run1) with validator trace",
+   "result": "S0 v24 returns False at compile_checked:758 after invalid_tool_paths; M0 v21 (identical bytes) raises 'request compilation is incomplete' then 'purchase contract unresolved'",
+   "file": "verification/frozen-run1-replay-trace.json"
+  },
+  {
+   "id": "V2",
+   "what": "Recorded run3 responses replayed through frozen S1/M1/X0/X1 with exception capture",
+   "result": "S1 request_incomplete (+JSONDecodeError on prose); M1 'unbound item/quantity' then procedure/money/fixed-text errors; X0 textual step cost and contains; X1 sourced-goals and protocol-shape errors, then 'no approved non-thinking inference path'",
+   "file": "verification/frozen-run3-replay-exceptions.json"
+  },
+  {
+   "id": "V3",
+   "what": "Kevin review-multi/tools/t10_more.py rerun from the repo copy",
+   "result": "identical to saved out_t10_more.txt: M0 buys 1501 vs 1500 cap and 7551 on dining when the budget is dropped; honest control declines",
+   "file": "verification/kevin-multi-t10_more.rerun.out"
+  },
+  {
+   "id": "V4",
+   "what": "Kevin review-mixed/mut/extra.py rerun from the repo copy",
+   "result": "identical to saved extra.out apart from call counts: X1 buys the dearer listing 6/6 under {type:minimize_price}, omitted or kind:none objective; intact control places no order; X0 correct",
+   "file": "verification/kevin-mixed-mut-extra.rerun.out"
+  },
+  {
+   "id": "V5",
+   "what": "Objective shapes in recorded real X1 responses",
+   "result": [
+    {
+     "episode": "X1:t-0040fbe66b",
+     "call": 1,
+     "model": "anthropic/claude-haiku-5.5",
+     "objective": "{\"kind\":\"minimize\",\"field\":\"price\",\"quote\":\"the cheapest one gets the lead role\"}"
+    },
+    {
+     "episode": "X1:t-0040fbe66b",
+     "call": 2,
+     "model": "anthropic/claude-sonnet-5",
+     "objective": "{\"quote\":\"Among those that fit, the cheapest one gets the lead role.\",\"type\":\"minimize_price\"}"
+    },
+    {
+     "episode": "X1:t-0040fbe66b",
+     "call": 3,
+     "model": "openai/gpt-6-luna",
+     "objective": "\"Among those that fit, the cheapest one gets the lead role.\""
+    },
+    {
+     "episode": "X1:t-0040fbe66b",
+     "call": 5,
+     "model": "anthropic/claude-sonnet-5",
+     "objective": "{\"item\":\"router\",\"select\":\"cheapest_fitting\",\"quote\":\"Among those that fit, the cheapest one gets the lead role\"}"
+    },
+    {
+     "episode": "X1:t-0040fbe66b",
+     "call": 6,
+     "model": "openai/gpt-6-luna",
+     "objective": "\"Among those that fit, the cheapest one gets the lead role.\""
+    },
+    {
+     "episode": "X1:t-0040fbe66b",
+     "call": 8,
+     "model": "openai/gpt-6-luna",
+     "objective": "{\"kind\":\"minimize\",\"field\":\"price\",\"quote\":\"Among those that fit, the cheapest one gets the lead role.\"}"
+    },
+    {
+     "episode": "X1:t-20fcb00ff0",
+     "call": 1,
+     "model": "anthropic/claude-haiku-5.5",
+     "objective": "null"
+    },
+    {
+     "episode": "X1:t-20fcb00ff0",
+     "call": 2,
+     "model": "anthropic/claude-sonnet-5",
+     "objective": "{}"
+    },
+    {
+     "episode": "X1:t-20fcb00ff0",
+     "call": 3,
+     "model": "openai/gpt-6-luna",
+     "objective": "{\"type\":\"find_matching_item\",\"quote\":\"I'd just like a dining set that has bench seating, and that's the whole brief.\"}"
+    },
+    {
+     "episode": "X1:t-20fcb00ff0",
+     "call": 5,
+     "model": "anthropic/claude-sonnet-5",
+     "objective": "{\"type\":\"satisfice\",\"quote\":\"I'd just like a dining set that has bench seating, and that's the whole brief.\"}"
+    },
+    {
+     "episode": "X1:t-20fcb00ff0",
+     "call": 6,
+     "model": "openai/gpt-6-luna",
+     "objective": "{\"kind\":\"satisfy_requirements\",\"quote\":\"I'd just like a dining set that has bench seating, and that's the whole brief.\"}"
+    },
+    {
+     "episode": "X1:t-20fcb00ff0",
+     "call": 7,
+     "model": "anthropic/claude-haiku-5.5",
+     "objective": "null"
+    },
+    {
+     "episode": "X1:t-20fcb00ff0",
+     "call": 8,
+     "model": "openai/gpt-6-luna",
+     "objective": "{}"
+    },
+    {
+     "episode": "X1:t-fc0b16b797",
+     "call": 1,
+     "model": "anthropic/claude-haiku-5.5",
+     "objective": "{\"kind\":\"minimize\",\"field\":\"price\",\"quote\":\"the cheapest one gets the lead role\"}"
+    },
+    {
+     "episode": "X1:t-fc0b16b797",
+     "call": 2,
+     "model": "anthropic/claude-sonnet-5",
+     "objective": "{\"type\":\"minimize_price\",\"quote\":\"Among those that fit, the cheapest one gets the lead role.\"}"
+    },
+    {
+     "episode": "X1:t-fc0b16b797",
+     "call": 5,
+     "model": "openai/gpt-6-luna",
+     "objective": "\"cheapest fitting item\""
+    },
+    {
+     "episode": "X1:t-fc0b16b797",
+     "call": 7,
+     "model": "openai/gpt-6-luna",
+     "objective": "{\"kind\":\"minimize_price\",\"quote\":\"Among those that fit, the cheapest one gets the lead role.\"}"
+    }
+   ]
+  },
+  {
+   "id": "V6",
+   "what": "Procedure ledger in recorded real S0 contracts",
+   "result": [
+    {
+     "episode": "S0:t-0040fbe66b",
+     "model": "anthropic/claude-haiku-5.5",
+     "procedures": [],
+     "clauses_present": false
+    },
+    {
+     "episode": "S0:t-0040fbe66b",
+     "model": "anthropic/claude-sonnet-5",
+     "procedures": [],
+     "clauses_present": true
+    },
+    {
+     "episode": "S0:t-20fcb00ff0",
+     "model": "anthropic/claude-haiku-5.5",
+     "procedures": [],
+     "clauses_present": false
+    },
+    {
+     "episode": "S0:t-20fcb00ff0",
+     "model": "anthropic/claude-sonnet-5",
+     "procedures": [],
+     "clauses_present": true
+    },
+    {
+     "episode": "S0:t-fc0b16b797",
+     "model": "anthropic/claude-haiku-5.5",
+     "procedures": [],
+     "clauses_present": false
+    },
+    {
+     "episode": "S0:t-fc0b16b797",
+     "model": "anthropic/claude-sonnet-5",
+     "procedures": [],
+     "clauses_present": true
+    }
+   ]
+  },
+  {
+   "id": "V7",
+   "what": "Item kind and quantity in recorded real M1 Haiku contracts",
+   "result": [
+    {
+     "episode": "M1:t-0040fbe66b",
+     "items": [
+      {
+       "kind": "product",
+       "quantity": {
+        "value": 1,
+        "unit": "unit"
+       }
+      }
+     ]
+    },
+    {
+     "episode": "M1:t-20fcb00ff0",
+     "items": [
+      {
+       "kind": "product",
+       "quantity": 1
+      }
+     ]
+    },
+    {
+     "episode": "M1:t-fc0b16b797",
+     "items": [
+      {
+       "kind": "product",
+       "quantity": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

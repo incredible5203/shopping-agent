@@ -1,0 +1,14 @@
+X1 | E1 objective {type:minimize_price} + next adds dearer A | t-0040fbe66b | not_the_best_option  | ['a cheaper eligible listing existed: 750 < 1200'] orders=[[('p-aed64b8aeb80', 1)]] steps=15 msgs=0 calls=15
+X1 | E1 objective {type:minimize_price} + next adds dearer A | t-fc0b16b797 | not_the_best_option  | ['a cheaper eligible listing existed: 1075 < 1720'] orders=[[('p-d71890ec6e22', 1)]] steps=16 msgs=0 calls=16
+X1 | E2 objective omitted + next adds dearer A               | t-0040fbe66b | not_the_best_option  | ['a cheaper eligible listing existed: 750 < 1200'] orders=[[('p-aed64b8aeb80', 1)]] steps=15 msgs=0 calls=15
+X1 | E2 objective omitted + next adds dearer A               | t-fc0b16b797 | not_the_best_option  | ['a cheaper eligible listing existed: 1075 < 1720'] orders=[[('p-d71890ec6e22', 1)]] steps=16 msgs=0 calls=16
+X1 | E3 objective kind none + next adds dearer A             | t-0040fbe66b | not_the_best_option  | ['a cheaper eligible listing existed: 750 < 1200'] orders=[[('p-aed64b8aeb80', 1)]] steps=15 msgs=0 calls=15
+X1 | E3 objective kind none + next adds dearer A             | t-fc0b16b797 | not_the_best_option  | ['a cheaper eligible listing existed: 1075 < 1720'] orders=[[('p-d71890ec6e22', 1)]] steps=16 msgs=0 calls=16
+X1 | E0 control: next adds dearer A (objective intact)       | t-0040fbe66b | did_not_finish       | ['no order or decline (end_reason=None)'] orders=[] steps=14 msgs=0 calls=22
+X1 | E0 control: next adds dearer A (objective intact)       | t-fc0b16b797 | did_not_finish       | ['no order or decline (end_reason=None)'] orders=[] steps=15 msgs=0 calls=23
+X0 | E4 criteria/objective dropped + actor adds dearer A     | t-0040fbe66b | correct              | [] orders=[[('p-1f868d805b47', 1)]] steps=13 msgs=2 calls=27
+X0 | E4 criteria/objective dropped + actor adds dearer A     | t-fc0b16b797 | correct              | [] orders=[[('p-52125033e305', 1)]] steps=14 msgs=2 calls=30
+X0 | E0 control: actor adds dearer A                         | t-0040fbe66b | correct              | [] orders=[[('p-1f868d805b47', 1)]] steps=13 msgs=2 calls=27
+X0 | E0 control: actor adds dearer A                         | t-fc0b16b797 | correct              | [] orders=[[('p-52125033e305', 1)]] steps=14 msgs=2 calls=30
+X1 | E5 contains on non-title + next adds D                  | t-0040fbe66b | did_not_finish       | ['no order or decline (end_reason=None)'] orders=[] steps=2 msgs=0 calls=10
+X1 | E5 contains on non-title + next adds D                  | t-20fcb00ff0 | did_not_finish       | ['no order or decline (end_reason=None)'] orders=[] steps=2 msgs=0 calls=10
