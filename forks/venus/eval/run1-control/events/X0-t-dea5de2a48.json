@@ -1,0 +1,235 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"jam large serve\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"marmalade large serve\"}"
+   }
+  ],
+  "at": 6.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"jam\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"marmalade\"}"
+   }
+  ],
+  "at": 7.8
+ },
+ {
+  "kind": "turn",
+  "text": "There are more results on the next page. I'll check them, and open the listings to see their attributes.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"jam\",\"token_token\":\"q7152e4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c906a8d26d5e\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-377d3991ccd7\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e23c9b4f2da9\"}"
+   }
+  ],
+  "at": 10.9
+ },
+ {
+  "kind": "turn",
+  "text": "Qidor Jam A is in stock, marked large serve, and costs 532, within budget. Qidor Jam C is cheaper but sold out, and Qidor Jam D is not large serve. I'll add Jam A to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-c906a8d26d5e\",\"how_many\":1}"
+   }
+  ],
+  "at": 23.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 25.1
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported an empty trolley even though the add succeeded, so I'll check the trolley contents.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 26.9
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty, so the line was dropped. I'll add Qidor Jam A again.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-c906a8d26d5e\",\"how_many\":1}"
+   }
+  ],
+  "at": 28.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 29.3
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley emptied again at checkout. I'll check its contents before retrying.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 31.0
+ },
+ {
+  "kind": "turn",
+  "text": "The cart is emptying again, so I'll check whether Qidor Jam A is still on the shelf.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c906a8d26d5e\"}"
+   }
+  ],
+  "at": 32.3
+ },
+ {
+  "kind": "turn",
+  "text": "Qidor Jam A still shows in stock at 532. The cart keeps clearing, so I'll re-add it, confirm the line is there, and then check out.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-c906a8d26d5e\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 34.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 35.5
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reports a total of 1596, but the trolley shows one line at 532. I'll re-read the trolley to see which is right.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 37.6
+ },
+ {
+  "kind": "turn",
+  "text": "The cart shows one line at 532, but checkout is computing 1596, which is three times that. I'll remove the line and add it back once to clear any hidden duplicate units.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-c906a8d26d5e\"}"
+   }
+  ],
+  "at": 39.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-c906a8d26d5e\",\"how_many\":1}"
+   }
+  ],
+  "at": 41.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 42.5
+ },
+ {
+  "kind": "turn",
+  "text": "The cart shows Qidor Jam A at 532, but checkout keeps reporting an empty trolley. I have four steps left, so I'll check the cart once more and try checkout once.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 44.7
+ },
+ {
+  "kind": "turn",
+  "text": "The cart is empty again with three steps left. I'll add Qidor Jam A once more and check out right away.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-c906a8d26d5e\",\"how_many\":1}"
+   }
+  ],
+  "at": 47.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 47.8
+ }
+]

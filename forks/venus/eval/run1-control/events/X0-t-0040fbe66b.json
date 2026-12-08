@@ -1,0 +1,290 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router 5V\"}"
+   }
+  ],
+  "at": 6.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router\"}"
+   }
+  ],
+  "at": 7.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-47f751cf26c6\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-aed64b8aeb80\"}"
+   }
+  ],
+  "at": 11.5
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper has no extra preferences, so the requirement stays at 5V input and in stock. Router E (750) is the cheapest fit, so I'm adding it to the trolley now.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 25.4
+ },
+ {
+  "kind": "turn",
+  "text": "Router E is the cheapest in-stock router with a 5V input, at 750 cents, within the 1500-cent budget. The trolley holds only that line, so I'm checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 27.7
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-1f868d805b47"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 31.2
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported an empty trolley, which conflicts with the line I saw a moment ago. I'll check the trolley contents again before going further.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 33.1
+ },
+ {
+  "kind": "turn",
+  "text": "The earlier trolley view showed Router E, but checkout reported the trolley empty. I'll re-add the line and read the trolley again.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   }
+  ],
+  "at": 35.2
+ },
+ {
+  "kind": "turn",
+  "text": "Router E is back in the trolley at 750 cents, the only line. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 36.4
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout still reports an empty trolley even though the cart view shows Router E. I'll read the trolley once more to see whether the line is actually there.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 38.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is now empty, so Router E has probably dropped off the shelf. I'll re-read its listing to check.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\"}"
+   }
+  ],
+  "at": 39.3
+ },
+ {
+  "kind": "turn",
+  "text": "Router E still shows as in stock at 750 cents with 5V input, so the empty trolley is not a stock problem. I'll add it once more and check the trolley before settling.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   }
+  ],
+  "at": 40.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 42.0
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley shows Router E at 750 cents. Checkout has failed twice with an empty trolley, so I'll try it once more.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 43.2
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout refusal says the total is 2250, but the cart view shows one line at 750. I'll re-read the trolley to see which is right.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 45.1
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout refusal claims a 2250 total, but the trolley shows only Router E at 750. I'll remove the line and add it back to reset the cart.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\"}"
+   }
+  ],
+  "at": 46.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   }
+  ],
+  "at": 47.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 48.8
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout has refused three times with \"trolley_empty\", while the cart view shows Router E at 750. I'll check the trolley once more before deciding how to finish.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 51.6
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty again, so I'll add Router E once more and try checkout directly.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   }
+  ],
+  "at": 54.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 55.8
+ },
+ {
+  "kind": "turn",
+  "text": "The cart is carrying five units of Router E from my repeated adds, not one. I'll clear the line and add it back once.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\"}"
+   }
+  ],
+  "at": 58.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   }
+  ],
+  "at": 59.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 60.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 62.8
+ }
+]

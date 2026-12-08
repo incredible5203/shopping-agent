@@ -1,0 +1,261 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"rimless prescription glasses\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"rimless eyeglasses\"}"
+   }
+  ],
+  "at": 7.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"prescription glasses\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"rimless\"}"
+   }
+  ],
+  "at": 8.9
+ },
+ {
+  "kind": "turn",
+  "text": "Six listings in total, with four shown so far. I'll fetch the next page and open the in-stock candidates.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"prescription glasses\",\"token_token\":\"q5a0464\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-62b983c30175\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c76b95cef2ba\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-19c0693c417f\"}"
+   }
+  ],
+  "at": 11.8
+ },
+ {
+  "kind": "turn",
+  "text": "The Qidor Prescription Glasses A is rimless, in stock and at 192 cents, within the 240-cent budget. I'll add it to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-62b983c30175\",\"how_many\":1}"
+   }
+  ],
+  "at": 20.9
+ },
+ {
+  "kind": "turn",
+  "text": "The Qidor Prescription Glasses A is the only item in the trolley (rimless, in stock, 192 cents), so I'll check out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 22.3
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reports an empty trolley even though the add call succeeded. I'll check the trolley contents.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 24.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty, so the line was dropped. I'll re-add the Qidor Prescription Glasses A and check the trolley again.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-62b983c30175\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 25.4
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley now holds the Qidor Prescription Glasses A (rimless, in stock, 192 cents), so I'll check out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 26.7
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout counts 384 against a trolley that shows one line at 192, so the cart may hold a hidden duplicate from my two adds. I'll clear the line, re-add it once, and check the trolley before settling.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-62b983c30175\"}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 29.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-62b983c30175\",\"how_many\":1}"
+   }
+  ],
+  "at": 29.8
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds only the Qidor Prescription Glasses A at 192 cents, which is within budget. I'll check out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 31.6
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout keeps reporting an empty trolley, so the line may be getting dropped at checkout. I'll re-read the listing to see whether it is still on the shelf.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-62b983c30175\"}"
+   }
+  ],
+  "at": 34.1
+ },
+ {
+  "kind": "turn",
+  "text": "The listing is still rimless, in stock and at 192 cents. The trolley view and the checkout disagree, so I'll re-read the trolley before trying checkout again.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 36.2
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty again, so the line drops between calls. I'll re-add the Qidor Prescription Glasses A and check out straight after, with no other call in between.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-62b983c30175\",\"how_many\":1}"
+   }
+  ],
+  "at": 38.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 39.3
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley empties again before checkout. I have six steps left, so I'll make one more attempt: re-add the line and check out with no call in between.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-62b983c30175\",\"how_many\":1}"
+   }
+  ],
+  "at": 41.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 42.6
+ },
+ {
+  "kind": "turn",
+  "text": "The cart record now shows 5 units of this listing, which would total 960 against the 240 budget. I'll clear the line, add it back once, and check out with the remaining steps.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-62b983c30175\"}"
+   }
+  ],
+  "at": 45.8
+ },
+ {
+  "kind": "turn",
+  "text": "The cart record may now hold 5 units. I have no tool to remove units, since the only cart tools are put_in_trolley, settle_trolley and trolley_contents, so I'll check the actual cart state.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 48.0
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty again, and I have three steps left. I'll add the listing once and try checkout in the next step.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-62b983c30175\",\"how_many\":1}"
+   }
+  ],
+  "at": 50.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 52.2
+ }
+]

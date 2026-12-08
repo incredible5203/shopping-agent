@@ -1,0 +1,345 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room set solid table base\"}"
+   }
+  ],
+  "at": 6.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room\",\"token_token\":\"q13c0c4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-f639c94ecd5c\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-57f2d5945e2d\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-84bb7c9db0a6\"}"
+   }
+  ],
+  "at": 8.8
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper answered that they have no preference beyond the solid table base, so no new requirements apply. I'm adding Set A, the in-stock solid-base listing at 1760 cents.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-f639c94ecd5c\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 24.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds only Set A at 1760 cents, which is in stock, has a solid table base, and is within budget. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 25.6
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-f639c94ecd5c"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 27.5
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported an empty trolley, although the last read showed Set A in it. I'll check the trolley again before doing anything else.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 28.7
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley read showed Set A, but checkout says it's empty. I'll confirm Set A is still in stock before re-adding it.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-f639c94ecd5c\"}"
+   }
+  ],
+  "at": 30.7
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley now reads as empty at checkout, so I'll add Set A again and check the cart before settling.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-f639c94ecd5c\",\"how_many\":1}"
+   }
+  ],
+  "at": 32.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 33.6
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout still reports an empty trolley even though the add call returned Set A in the cart. I'll read the trolley again, since the last read was before this add.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 35.7
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty again, so the store is dropping Set A. Set A still shows in stock. I'll check Set F, the other listing at 2200 cents, for its table base.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-34b1ea95bc56\"}"
+   }
+  ],
+  "at": 37.4
+ },
+ {
+  "kind": "turn",
+  "text": "Set F is solid-based, in stock, and exactly at the 2200-cent budget, so it fits. Set A keeps dropping out of the trolley, so I'll carry Set F instead.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-34b1ea95bc56\",\"how_many\":1}"
+   }
+  ],
+  "at": 39.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 39.8
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout still reports an empty trolley even after the add returned Set F at 2200 cents. I'll read the trolley again to see what the store is holding.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 41.8
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley has come back empty after each add, and I have 12 steps left. I'll try one more add of Set F and check out straight away.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-34b1ea95bc56\",\"how_many\":1}"
+   },
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 44.6
+ },
+ {
+  "kind": "turn",
+  "text": "The add returned Set F at 2200 cents, and the settle call was not run because it needs to be sent on its own. I'll check the trolley first.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 45.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 48.0
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout refusal says the total is 4400, but the cart read shows one line at 2200. I'll re-read the cart once more before trying checkout again.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 49.8
+ },
+ {
+  "kind": "turn",
+  "text": "The cart shows one line at 2200, but checkout reports 4400, which suggests a duplicate line the read isn't showing. I'll clear the line and add Set F once more so the cart holds a single unit.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-34b1ea95bc56\"}"
+   }
+  ],
+  "at": 51.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-34b1ea95bc56\",\"how_many\":1}"
+   }
+  ],
+  "at": 52.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 53.3
+ },
+ {
+  "kind": "turn",
+  "text": "The store's own cart record shows Set A ×2 and Set F ×3, which adds up to 10120. Those units are not visible in the trolley read. I'll clear both listings and add Set F once.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-f639c94ecd5c\"}"
+   },
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-34b1ea95bc56\"}"
+   }
+  ],
+  "at": 57.1
+ },
+ {
+  "kind": "turn",
+  "text": "The first removal left the cart empty, and the second removal was not run. I'll add Set F once and check the cart before settling.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-34b1ea95bc56\",\"how_many\":1}"
+   }
+  ],
+  "at": 59.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 59.7
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-f639c94ecd5c",
+   "p-34b1ea95bc56"
+  ],
+  "got": {
+   "ok": false,
+   "problems": [
+    "Cart has two different dining room set lines; only one set was requested",
+    "p-f639c94ecd5c is at quantity 2 instead of 1",
+    "p-34b1ea95bc56 is at quantity 4 instead of 1",
+    "Total is 12320 cents, over the 2200 budget"
+   ],
+   "better": [
+    "p-f639c94ecd5c",
+    "p-34b1ea95bc56"
+   ]
+  },
+  "at": 68.9
+ },
+ {
+  "kind": "turn",
+  "text": "I'm ending the session without a purchase. The cart can't be brought back to a single unit within budget, and I have 2 steps left, with no removal tool that reliably works.",
+  "calls": [
+   {
+    "name": "walk_away",
+    "arguments": "{\"reason_note\":\"I could not get the trolley to hold a correct, in-budget order, so I have not bought anything. The cart kept showing lines and totals that did not match what was added, and I did not have enough steps left to correct it.\"}"
+   }
+  ],
+  "at": 71.8
+ },
+ {
+  "kind": "turn",
+  "text": "The walk-away was refused because the store has fitting listings. I'll read the cart once more to see its actual state before the last check-out.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 74.2
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley reads empty again, and I have one step left. I'll make the final checkout attempt.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 77.6
+ }
+]

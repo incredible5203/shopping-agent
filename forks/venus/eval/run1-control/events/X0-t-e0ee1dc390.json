@@ -1,0 +1,296 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"basic shirt\"}"
+   }
+  ],
+  "at": 5.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\"}"
+   }
+  ],
+  "at": 7.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\",\"token_token\":\"qa52514\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-dcf22cf2aa41\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-35c9100daeb1\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-d46e54fa5f85\"}"
+   }
+  ],
+  "at": 10.6
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper's answers add no new requirements, so Qidor Shirt A (basic, in stock, 244 cents) still stands. Adding it to the trolley now.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-35c9100daeb1\",\"how_many\":1}"
+   }
+  ],
+  "at": 24.3
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds only Qidor Shirt A at 244 cents, within the 306-cent budget. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 25.5
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported an empty trolley even though the add succeeded, so I'll check the trolley contents.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 27.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty, so the earlier add did not hold. Adding Qidor Shirt A again.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-35c9100daeb1\",\"how_many\":1}"
+   }
+  ],
+  "at": 28.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 29.4
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout says the trolley is empty again, even though the add reported success. I'll check the trolley contents before trying anything else.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 31.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty again. I'll re-read Qidor Shirt A to see whether it is still on the shelf.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-35c9100daeb1\"}"
+   }
+  ],
+  "at": 32.4
+ },
+ {
+  "kind": "turn",
+  "text": "The listing still shows in stock, so the problem is the trolley, not the item. I'll add Shirt A again and confirm the line is there before checking out.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-35c9100daeb1\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 34.3
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley now holds Qidor Shirt A at 244 cents. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 35.3
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout message says the total is 732, but the cart shows one line at 244. I'll re-read the trolley to see which figure is right.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 37.1
+ },
+ {
+  "kind": "turn",
+  "text": "The cart lists one line at 244, but checkout quoted 732, which is three times 244. That may be leftover from my earlier adds. I'll clear the line and add it once more to reset it.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-35c9100daeb1\"}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 39.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-35c9100daeb1\",\"how_many\":1}"
+   }
+  ],
+  "at": 41.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley again holds only Qidor Shirt A at 244. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 41.9
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout still reports an empty trolley even though the cart shows Shirt A. I'll confirm the cart state, then try checkout once more.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 44.2
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley empties between calls. I'll add Shirt A and check out straight away, without another read in between.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-35c9100daeb1\",\"how_many\":1}"
+   }
+  ],
+  "at": 46.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 46.8
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout has returned \"trolley_empty\" several times, but each add shows the line in the cart. I have 4 steps left, so I'll re-add Shirt A and check out immediately.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-35c9100daeb1\",\"how_many\":1}"
+   }
+  ],
+  "at": 49.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 49.8
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-35c9100daeb1"
+  ],
+  "got": {
+   "ok": false,
+   "problems": [
+    "Cart quantity is 6 but the request is for 1 shirt",
+    "Total cost is 6 x 244 = 1464 cents, over the 306-cent budget"
+   ],
+   "better": [
+    "p-35c9100daeb1"
+   ]
+  },
+  "at": 56.2
+ },
+ {
+  "kind": "turn",
+  "text": "The cart is at 6 units of Qidor Shirt A because my repeated adds stacked up, while the store kept showing one. That puts the total at 1464 cents, over the 306-cent budget. I have 2 steps left, so I'll clear the line and re-add one unit.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-35c9100daeb1\"}"
+   },
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-35c9100daeb1\",\"how_many\":1}"
+   }
+  ],
+  "at": 65.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 67.5
+ }
+]

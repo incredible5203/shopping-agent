@@ -1,0 +1,301 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"polyester shirt\"}"
+   }
+  ],
+  "at": 7.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\"}"
+   }
+  ],
+  "at": 8.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\",\"token_token\":\"qa52514\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-556a609f8b9e\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-5bef71165c6f\"}"
+   }
+  ],
+  "at": 11.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\",\"how_many\":1}"
+   }
+  ],
+  "at": 23.7
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds Qidor Shirt A (polyester, in stock, 324 cents), within the 405-cent budget. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 25.0
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reports an empty trolley even though the add returned a 324-cent line. I'll check the trolley contents.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 26.6
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty, so the earlier add didn't stick. Adding Qidor Shirt A again.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\",\"how_many\":1}"
+   }
+  ],
+  "at": 27.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 28.8
+ },
+ {
+  "kind": "turn",
+  "text": "The cart came back with the line, but checkout still says empty. I'll check the trolley again before retrying.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 30.3
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley empties between calls. I'll re-read Qidor Shirt A to check whether it is still in stock.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\"}"
+   }
+  ],
+  "at": 32.0
+ },
+ {
+  "kind": "turn",
+  "text": "Shirt A is still listed as in stock. I'll add it once more and check out straight away.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\",\"how_many\":1}"
+   }
+  ],
+  "at": 33.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 35.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty again at checkout. I'll check its contents once more.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 37.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 39.4
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds Shirt A now. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 40.4
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reports 1296 cents, which is four times 324, so my repeated adds have probably stacked hidden units. I'll remove the line entirely and add it back once.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\"}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 42.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\",\"how_many\":1}"
+   }
+  ],
+  "at": 43.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 44.7
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley has emptied again at checkout. With 4 steps left, I'll re-add Shirt A and check out right away.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\",\"how_many\":1}"
+   }
+  ],
+  "at": 47.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 48.0
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-cee8be355207"
+  ],
+  "got": {
+   "ok": false,
+   "problems": [
+    "The cart line for p-cee8be355207 (Qidor Shirt A) has 6 units, but only 1 shirt was requested.",
+    "At 324 cents each, 6 units cost 1944 cents, far over the 405-cent budget. A single unit at 324 cents would fit."
+   ],
+   "better": []
+  },
+  "at": 55.1
+ },
+ {
+  "kind": "turn",
+  "text": "The cart now shows six units of Shirt A, so I'll clear the line and add one unit back.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\"}"
+   }
+  ],
+  "at": 59.5
+ },
+ {
+  "kind": "turn",
+  "text": "The cart may hold six units, which is over budget. I'll read its actual state before deciding anything.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 62.0
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty again, with one step left. I'll add one unit of Shirt A and try checkout once.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\",\"how_many\":\"1\"}"
+   }
+  ],
+  "at": 66.2
+ },
+ {
+  "kind": "turn",
+  "text": "The cart is empty and only settle or walk-away are left. Walking away would fail the request, since a fitting in-stock listing exists, so I'll make one final checkout attempt.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 68.2
+ }
+]

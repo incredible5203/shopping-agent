@@ -1,0 +1,238 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"men's sneakers\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"round toe sneakers\"}"
+   }
+  ],
+  "at": 8.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"men's sneakers\",\"token_token\":\"q572404\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-37936aec1992\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-38774651dfec\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-32511602a59c\"}"
+   }
+  ],
+  "at": 11.9
+ },
+ {
+  "kind": "turn",
+  "text": "The requirements haven't changed: men's sneakers with round toe, in stock, within 2800 cents. Qidor Sneakers A (2240 cents, round toe, in stock) meets all of them, so I'm adding it to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-37936aec1992\",\"how_many\":1}"
+   }
+  ],
+  "at": 27.6
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds Qidor Sneakers A (round toe, in stock) at 2240 cents, within the 2800 budget. The ledger lists no other requirements, so I'm checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 29.2
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reports an empty trolley. My earlier add was never actually run, so I'm adding Qidor Sneakers A again.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-37936aec1992\",\"how_many\":1}"
+   }
+  ],
+  "at": 31.0
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley now holds Qidor Sneakers A, so I'm checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 32.6
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout still reports an empty trolley even though the add returned a line. I'll read the trolley contents directly to see what the store holds.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 34.5
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley reads empty, so the line is not being kept. I'll add Qidor Sneakers A again and check the trolley before trying checkout.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-37936aec1992\",\"how_many\":1}"
+   }
+  ],
+  "at": 36.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 37.4
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley now holds Qidor Sneakers A at 2240 cents, and it is the only line. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 38.3
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout refusal reported 6720, which looks like the earlier adds were counted in a stale total. The cart itself shows one line at 2240, so I'll re-read it before checking out again.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 40.8
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley shows one line at 2240, but checkout counted 6720, which is three times that. I'll clear the line and add it once more so the trolley is clean before checking out.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-37936aec1992\"}"
+   }
+  ],
+  "at": 42.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-37936aec1992\",\"how_many\":1}"
+   }
+  ],
+  "at": 43.7
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds just Qidor Sneakers A at 2240. Checking out again.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 44.7
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout reports an empty trolley again, although the cart line was just added. I'll confirm what the trolley holds before trying once more.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 47.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty again, so I'll add the sneakers and check out straight away.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-37936aec1992\",\"how_many\":1}"
+   }
+  ],
+  "at": 49.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 51.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 54.7
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley keeps resetting to empty between calls, and I have 3 steps left. I'll add Qidor Sneakers A once more and check out on the next call.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-37936aec1992\",\"how_many\":1}"
+   }
+  ],
+  "at": 56.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 57.3
+ }
+]

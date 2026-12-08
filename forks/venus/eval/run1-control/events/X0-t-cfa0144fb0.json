@@ -1,0 +1,299 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"mary janes brown\"}"
+   }
+  ],
+  "at": 5.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"mary janes\",\"token_token\":\"q99c6e4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7bde1b52cf7b\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-ed2cd187cf18\"}"
+   }
+  ],
+  "at": 7.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-340d03c740da\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-25bce3331d3f\"}"
+   }
+  ],
+  "at": 11.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\",\"how_many\":1}"
+   }
+  ],
+  "at": 22.5
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds Qidor Mary Janes A (brown, suede, in stock, 1040 cents), which meets the brown colour, not-leather material, in-stock and budget requirements. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 24.3
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported an empty trolley even though the add returned a line, so I'll check the trolley contents.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 25.7
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty, so the earlier line did not stick. I'll add the same listing again.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\",\"how_many\":1}"
+   }
+  ],
+  "at": 27.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 28.3
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout reports the trolley empty again, even though the add returned the line. I'll check the trolley contents once more.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 30.2
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley keeps emptying, so I'll try a different qualifying listing: Qidor Mary Janes F (brown, suede, in stock, 1300 cents, exactly the budget).",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-25bce3331d3f\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 32.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 33.7
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-25bce3331d3f"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 35.2
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout still reports an empty trolley even though the cart shows the Mary Janes F line. I'll confirm the cart contents, then try checkout once more.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   },
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 36.8
+ },
+ {
+  "kind": "turn",
+  "text": "The cart still holds the Mary Janes F line, and my last checkout call was not actually run, so I'll send checkout on its own now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 38.2
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout has refused three times with \"trolley_empty\", although the cart showed the Mary Janes F line. I'll read the cart again to see whether it still holds the line.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 39.9
+ },
+ {
+  "kind": "turn",
+  "text": "The cart showed the Mary Janes F line at step 24, but checkout has since reported it empty. I'll re-add that listing and check out right away, with no read in between.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-25bce3331d3f\",\"how_many\":1}"
+   }
+  ],
+  "at": 42.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 42.7
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout has refused with \"trolley_empty\" each time, even right after the cart showed the line. I have 5 steps left, so I'll read the cart once more before deciding.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 45.1
+ },
+ {
+  "kind": "turn",
+  "text": "The cart is emptying on its own. I have 4 steps left, so I'll make one last attempt: add the other qualifying listing (Mary Janes A) and check out straight away.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\",\"how_many\":1}"
+   }
+  ],
+  "at": 48.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 48.7
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-cd6168feaa07",
+   "p-25bce3331d3f"
+  ],
+  "got": {
+   "ok": false,
+   "problems": [
+    "Cart has two lines (p-cd6168feaa07 x3, p-25bce3331d3f x2) but only 1 pair of mary janes was requested; the cart should hold a single line at quantity 1",
+    "Total is 3*1040 + 2*1300 = 5720 cents, far over the 1300 cent budget",
+    "The second line is an extra item; nothing else may be in the cart beyond the single requested item"
+   ],
+   "better": [
+    "p-cd6168feaa07"
+   ]
+  },
+  "at": 54.8
+ },
+ {
+  "kind": "turn",
+  "text": "The review says the cart now holds extra units: three Mary Janes A and two Mary Janes F. I have 2 steps left and no remove tool, so I'll read the cart to see its actual state.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 56.9
+ },
+ {
+  "kind": "turn",
+  "text": "The cart is empty again. I have one step left, so I'll put a single Mary Janes A (brown suede, 1040 cents) in the trolley. I can't read the cart and check out inside the limit, so the checkout may fall outside it.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\",\"how_many\":\"1\"}"
+   }
+  ],
+  "at": 61.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "walk_away",
+    "arguments": "{\"reason_note\":\"I could not complete a purchase. The trolley kept reporting empty at checkout, and the last cart read showed a state that did not match the requested single item, so I am not buying anything this session.\"}"
+   }
+  ],
+  "at": 64.5
+ }
+]

@@ -1,0 +1,74 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"lollipops jar\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hard candy jar\"}"
+   }
+  ],
+  "at": 8.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hard candy\",\"token_token\":\"q4c2134\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7286c100a079\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-0dcebca9fd64\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-1a0578d36dcd\"}"
+   }
+  ],
+  "at": 10.3
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper added no new requirements, so Qidor Lollipops A (jar, in stock, 133 cents) stays as the pick. Adding it to the trolley now.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-7286c100a079\",\"how_many\":1}"
+   }
+  ],
+  "at": 30.0
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds only Qidor Lollipops A (jar, in stock, 133 cents, within the 167-cent budget). Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 31.7
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-7286c100a079"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 33.9
+ }
+]

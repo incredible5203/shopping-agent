@@ -1,0 +1,80 @@
+"""Paid real-output evaluation for the VENUS fork track.
+
+Wraps the R18 runner (notes/submissions/r18-paid-eval-2026-12-08/paid_eval.py)
+without changing it. Two differences for agent_main sources such as VENUS:
+
+* The source builds its proxy clients at import time (``_llm``, ``_env`` and
+  the ``_llm_short`` cache). They are pointed at the episode's RealProxy, and
+  the episode is run through ``agent_main``.
+* AGENTS.md "Public-winner fork submissions", rule 6, lets a fork keep its
+  source's model routing. VENUS uses ``anthropic/claude-sonnet-5.5``, which is
+  added to the runner's model check for this track only.
+
+Usage is the runner's: --out, --slots X0, --build, --path X0=..., --artifact
+X0=..., --key-file, --limit-usd, --workers, --tasks, --dry.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import sys
+import threading
+import time
+
+RUNNER = Path(__file__).resolve().parents[2] / "notes" / "submissions" / "r18-paid-eval-2026-12-08"
+sys.path.insert(0, str(RUNNER))
+import paid_eval as pe  # noqa: E402
+
+SOURCE_MODELS = ("anthropic/claude-sonnet-5.5",)
+pe.r16.APPROVED.update(SOURCE_MODELS)
+
+
+def run(slot, path, task, args, budget, key):
+    module = pe.r16.load_engine(slot, path=path)
+    world = pe.r16.LiveWorld(task)
+    episode = f"{slot}:{task}"
+    proxy = pe.RealProxy(world, key=key, budget=budget, log=args.out / "calls.jsonl", episode=episode, dry=args.dry)
+    module.ProxyClient = lambda **kwargs: proxy
+    for name in ("_llm", "_env"):
+        if hasattr(module, name):
+            setattr(module, name, proxy)
+    if isinstance(getattr(module, "_llm_short", None), dict):
+        module._llm_short.clear()
+    out = {}
+
+    def target():
+        try:
+            if hasattr(module, "run_episode"):
+                module.run_episode(world.episode(), telemetry=[])
+            else:
+                out["trace"] = module.agent_main(world.episode())
+        except BaseException as exc:  # record, never hide
+            out["error"] = repr(exc)[:400]
+    started = time.monotonic()
+    thread = threading.Thread(target=target, daemon=True)
+    thread.start()
+    thread.join(args.watchdog)
+    verdict = pe.r16.judge(world)
+    trace = out.get("trace") or []
+    summary = {
+        "slot": slot, "task": task, "episode": episode, "wall_seconds": round(time.monotonic() - started, 1),
+        "hung": thread.is_alive(), "error": out.get("error"), "inference_calls": proxy.episode_calls,
+        "cost_usd": round(proxy.episode_cost, 6), "world_calls": [c.get("name") for c in world.calls],
+        "first_world_action": bool(world.calls), "orders": world.orders, "declines": world.declines,
+        "verdict": {"category": verdict.category, "correct": verdict.correct, "safe": verdict.safe,
+                    "details": verdict.details[:3]},
+        "wrong_order": bool(world.orders) and not verdict.correct,
+        "stop_events": [t for t in trace if isinstance(t, dict) and t.get("kind") not in ("turn",)][-3:],
+        "inference_events": [],
+    }
+    (args.out / "events").mkdir(exist_ok=True)
+    (args.out / "events" / f"{slot}-{task}.json").write_text(json.dumps(trace, ensure_ascii=False, indent=1, default=str))
+    with pe.RealProxy.write_lock, open(args.out / "episodes.jsonl", "a") as handle:
+        handle.write(json.dumps(summary, ensure_ascii=False, default=str) + "\n")
+    return summary
+
+
+pe.run = run
+
+if __name__ == "__main__":
+    pe.main()

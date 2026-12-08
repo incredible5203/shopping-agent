@@ -1,0 +1,287 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"slip-on\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"slip-on fall/winter footwear\"}"
+   }
+  ],
+  "at": 11.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"footwear\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Fall/winter footwear\"}"
+   }
+  ],
+  "at": 14.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"footwear\",\"token_token\":\"q1b3a24\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-a04940994e2a\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-392cdaba8455\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-b4aadf87c8cf\"}"
+   }
+  ],
+  "at": 16.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-392cdaba8455\",\"how_many\":1}"
+   }
+  ],
+  "at": 28.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 30.0
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported an empty trolley even though the add succeeded, so I'll check the trolley contents.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 31.7
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty, so the earlier add didn't hold. I'll add the slip-on pick again and check the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-392cdaba8455\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 33.5
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley now holds Qidor Footwear A (slip-on, in stock, 440 cents, under the 550 ceiling). Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 34.9
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout refusal says the total is 880, but the cart shows one line at 440. I'll re-read the trolley to see what the store is counting.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 37.0
+ },
+ {
+  "kind": "turn",
+  "text": "The cart displays one line at 440, but checkout counts 880, which suggests the earlier add is still counted twice. I'll clear the line and add it once more.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-392cdaba8455\"}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 39.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-392cdaba8455\",\"how_many\":1}"
+   }
+  ],
+  "at": 40.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 41.1
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout reported an empty trolley again, even though the add showed a line at 440. I'll re-read the trolley before trying once more.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 43.4
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley keeps emptying between calls. I'll check whether Qidor Footwear A is still on the shelf.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-392cdaba8455\"}"
+   }
+  ],
+  "at": 45.5
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley empties between calls, and the item still shows in stock. I'll add it once more and check out straight after.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-392cdaba8455\",\"how_many\":1}"
+   }
+  ],
+  "at": 47.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 48.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 50.2
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty again at step 33 with 5 steps left. I'll add Qidor Footwear A once more and check out straight away.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-392cdaba8455\",\"how_many\":1}"
+   }
+  ],
+  "at": 52.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 53.5
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-392cdaba8455"
+  ],
+  "got": {
+   "ok": false,
+   "problems": [
+    "The cart holds 5 units of p-392cdaba8455, but the request is for 1 pair.",
+    "At 440 each, 5 units cost 2200, far over the 550 budget. Even one unit (440) would be within budget."
+   ],
+   "better": []
+  },
+  "at": 60.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 62.6
+ },
+ {
+  "kind": "turn",
+  "text": "The cart reads empty again with 2 steps left. A fitting, in-stock item at 440 is within budget, so I'll add one unit and check out with the remaining steps.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-392cdaba8455\",\"how_many\":1}"
+   }
+  ],
+  "at": 64.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 65.8
+ }
+]

@@ -1,0 +1,304 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"maternity bottoms formal\"}"
+   }
+  ],
+  "at": 8.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"maternity bottoms\",\"token_token\":\"q35bf74\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-fb9b6f3e051d\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-b2e9a7ce2a48\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-9f8e34c1d7f6\"}"
+   }
+  ],
+  "at": 9.9
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper set no new requirements, so Qidor Maternity Bottoms A (formal, in stock, 772 cents) remains the pick. Adding it now.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-fb9b6f3e051d\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 22.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds Qidor Maternity Bottoms A at 772 cents, within the 965-cent budget. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 23.4
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-fb9b6f3e051d"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 25.2
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported an empty trolley, which conflicts with the earlier cart view. Re-reading the trolley before trying again.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 26.4
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley view showed the line earlier, but checkout found it empty. I'll re-add the listing and confirm the contents before checking out again.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-fb9b6f3e051d\",\"how_many\":1}"
+   }
+  ],
+  "at": 28.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 28.9
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley again shows Qidor Maternity Bottoms A at 772 cents, so I'm checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 30.4
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout counts the cart as 1544, which is two units of the 772-cent listing, though the trolley view shows one line. I'll clear the line and add it once.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-fb9b6f3e051d\"}"
+   }
+  ],
+  "at": 32.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-fb9b6f3e051d\",\"how_many\":1}"
+   }
+  ],
+  "at": 33.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 35.5
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout reports an empty trolley again. I'll re-read the trolley to see what the store currently holds.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 37.2
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty again, so the line may have dropped because the listing sold out. Checking its stock status.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-fb9b6f3e051d\"}"
+   }
+  ],
+  "at": 38.7
+ },
+ {
+  "kind": "turn",
+  "text": "The listing still shows in stock at 772 cents, so I'll add it once more and check out straight away.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-fb9b6f3e051d\",\"how_many\":1}"
+   }
+  ],
+  "at": 40.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 41.4
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout keeps reporting an empty trolley even though the listing shows in stock. With 10 steps left, I'll check the other mid-priced candidate, Qidor Maternity Bottoms F (965 cents), in case it works better.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-883b70943cd8\"}"
+   }
+  ],
+  "at": 44.0
+ },
+ {
+  "kind": "turn",
+  "text": "Qidor Maternity Bottoms F is formal, in stock and at 965 cents, which is within budget. I'll put it in the trolley and check the cart before checking out.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-883b70943cd8\",\"how_many\":1}"
+   }
+  ],
+  "at": 46.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 47.2
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout still reports an empty trolley, and 5 steps remain. I'll confirm what the trolley holds before the last attempt.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 49.6
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley empties between calls, so I'll re-add Qidor Maternity Bottoms F and check out right away, with 4 steps left.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-883b70943cd8\",\"how_many\":1}"
+   }
+  ],
+  "at": 51.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 53.0
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-fb9b6f3e051d",
+   "p-883b70943cd8"
+  ],
+  "got": {
+   "ok": false,
+   "problems": [
+    "Cart has 2 lines (6 units) but only 1 maternity bottoms item at quantity 1 was requested",
+    "p-fb9b6f3e051d is at quantity 4 instead of 1",
+    "p-883b70943cd8 is an extra line (quantity 2) and is not needed",
+    "Total cost is 5018 cents, far over the 965 budget"
+   ],
+   "better": [
+    "p-fb9b6f3e051d",
+    "p-883b70943cd8"
+   ]
+  },
+  "at": 60.6
+ },
+ {
+  "kind": "turn",
+  "text": "The cart record shows 4 units of A and 2 of F, which is far over budget. I have 2 steps left, so I'll check the store's own view of the trolley before deciding.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 64.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 68.8
+ }
+]

@@ -1,0 +1,316 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"smart TV 43 inch\"}"
+   }
+  ],
+  "at": 7.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"smart TV\",\"token_token\":\"q601e54\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c7404165eb2d\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c7541165682c\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-34a020676042\"}"
+   }
+  ],
+  "at": 9.5
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper's answers add no new requirements, so Qidor Smart Tv A (50 inches, in stock, 12400) still stands. Adding it to the trolley now.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-c7404165eb2d\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 25.2
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds only Qidor Smart Tv A (50 inches, 12400 US cents, in stock), which is within the 15500 budget. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 26.3
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-c7404165eb2d"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 28.7
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported an empty trolley, although the earlier trolley check showed the line. I'll re-read the trolley before doing anything else.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 29.9
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley check I made earlier showed the line, but settlement reported it empty. I'll re-read the listing to confirm it is still on the shelf before retrying.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c7404165eb2d\"}"
+   }
+  ],
+  "at": 31.5
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley showed Qidor Smart Tv A at 12400, so I'll try checkout once more.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 33.3
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout still says the trolley is empty. I'll read the trolley again and re-add the listing if it is missing.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 35.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley has been emptied since I last saw the line. I'll add Qidor Smart Tv A again and check the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-c7404165eb2d\",\"how_many\":1}"
+   }
+  ],
+  "at": 36.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 37.3
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout still reports an empty trolley right after the add succeeded. I'll re-read the trolley now that an add has happened since the last read.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 39.6
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty again, so the line keeps dropping out. I'll re-check the listing's stock before re-adding it.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c7404165eb2d\"}"
+   }
+  ],
+  "at": 41.2
+ },
+ {
+  "kind": "turn",
+  "text": "The listing still reads as in stock. The trolley has now dropped the line twice, so I'll re-add it and check the trolley straight away.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-c7404165eb2d\",\"how_many\":1}"
+   }
+  ],
+  "at": 42.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 43.6
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley shows the line now. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 44.8
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout note says the total is 37200, but the cart shows one line at 12400. I'll re-read the trolley to see which is current.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 46.8
+ },
+ {
+  "kind": "turn",
+  "text": "The cart reads one line at 12400, but checkout counts 37200, which is three times that. I'll clear the line and add it once more to reset the cart.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-c7404165eb2d\"}"
+   }
+  ],
+  "at": 49.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-c7404165eb2d\",\"how_many\":1}"
+   }
+  ],
+  "at": 50.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 53.0
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout keeps reporting an empty trolley even after the line showed in the cart. With 8 steps left, I'll check the cart once more before deciding.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 54.9
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty again. I have 7 steps left, so I'll add the line once more and go straight to checkout.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-c7404165eb2d\",\"how_many\":1}"
+   }
+  ],
+  "at": 56.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 57.8
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout record shows 5 units of this listing, probably from my repeated adds. I'll remove the line entirely and add one unit.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-c7404165eb2d\"}"
+   }
+  ],
+  "at": 59.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-c7404165eb2d\",\"how_many\":1}"
+   }
+  ],
+  "at": 60.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 62.0
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout has rejected the trolley several times, and I have one step left. Trying checkout once more with the line in the cart.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 64.8
+ }
+]

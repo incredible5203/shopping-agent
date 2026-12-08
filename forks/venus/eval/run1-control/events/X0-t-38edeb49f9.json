@@ -1,0 +1,236 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room set plastic\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"plastic dining set\"}"
+   }
+  ],
+  "at": 6.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room\",\"token_token\":\"q13c0c4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-60b90255b01b\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-3114de5ef65f\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-59175277df38\"}"
+   }
+  ],
+  "at": 9.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-bcaf23741119\"}"
+   }
+  ],
+  "at": 12.5
+ },
+ {
+  "kind": "turn",
+  "text": "Set E (2550 cents) is the cheapest plastic set in stock under Dining Room Sets. Set D is not plastic, and Set C is sold out. The cleaning kit is an accessory, not a set. I'll put Set E in the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-bcaf23741119\",\"how_many\":1}"
+   }
+  ],
+  "at": 24.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 25.7
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout came back \"trolley_empty\" even though the add succeeded, so I'll check the trolley contents.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 28.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty, so I'll add Set E again and confirm the line before checking out.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-bcaf23741119\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 29.7
+ },
+ {
+  "kind": "turn",
+  "text": "The line is in the trolley at 2550 cents, within budget. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 31.4
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-bcaf23741119"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 33.8
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout reports \"trolley_empty\" again while the trolley showed the line a moment ago. I'll re-read the listing's stock and the trolley before retrying.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-bcaf23741119\"}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 35.8
+ },
+ {
+  "kind": "turn",
+  "text": "The last two results say they were not run, so I'll check the trolley directly.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 37.5
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley call returned a \"not run\" note instead of contents, so I'll retry checkout directly with the line that was confirmed earlier.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 40.1
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout still reports an empty trolley, even though the trolley showed Set E a moment ago. I'll add Set E again and go straight to checkout.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-bcaf23741119\",\"how_many\":1}"
+   }
+  ],
+  "at": 43.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 44.2
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout has failed four times, so I'll check the trolley once more before deciding whether to keep trying.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 47.0
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley empties between calls, so I'll add Set E and try checkout straight away.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-bcaf23741119\",\"how_many\":1}"
+   }
+  ],
+  "at": 49.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 50.1
+ },
+ {
+  "kind": "turn",
+  "text": "Two steps remain. The cart has failed checkout every time, so I'll add Set E once more and try checkout as my last move.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-bcaf23741119\",\"how_many\":1}"
+   }
+  ],
+  "at": 52.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 53.7
+ }
+]

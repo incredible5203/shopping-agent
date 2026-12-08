@@ -1,0 +1,224 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"multipack sharing bag plastic bottle\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sharing bag\"}"
+   }
+  ],
+  "at": 6.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cffc48df52e4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-6a889dec95f2\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e23bef38a8c4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-08a3f4012ea0\"}"
+   }
+  ],
+  "at": 9.8
+ },
+ {
+  "kind": "turn",
+  "text": "Qidor Multipack E is the cheapest in-stock listing that meets the plastic bottles requirement, at 130 cents, within budget. The cheaper Multipack D is not plastic bottles, Multipack C is sold out, and the cleaning kit is under a different label. I'll add E to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-6a889dec95f2\",\"how_many\":1}"
+   }
+  ],
+  "at": 21.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 22.5
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout refused with \"trolley_empty\", even though the add succeeded. I'll check the trolley contents.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 25.3
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty, so the line was dropped. I'll re-check Multipack E's stock before adding it again.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-6a889dec95f2\"}"
+   }
+  ],
+  "at": 26.7
+ },
+ {
+  "kind": "turn",
+  "text": "Multipack E still shows in stock at 130 cents with plastic bottles, so I'll add it to the trolley again.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-6a889dec95f2\",\"how_many\":1}"
+   }
+  ],
+  "at": 27.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 28.5
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout refused again with \"trolley_empty\". I'll check the trolley contents to see whether the line is still there.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 30.3
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley empties again before checkout. I'll test whether a different fitting listing stays in the cart, using Multipack A (208 cents), which is the next fitting option.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-e23bef38a8c4\",\"how_many\":1}"
+   }
+  ],
+  "at": 33.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 34.4
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout refused again. I'll check the trolley once more before deciding whether to re-add or stop.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 36.5
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley keeps emptying before checkout. I have 5 steps left, so I'll re-add Multipack E once and check out right away.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-6a889dec95f2\",\"how_many\":1}"
+   }
+  ],
+  "at": 38.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 39.8
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-6a889dec95f2",
+   "p-e23bef38a8c4"
+  ],
+  "got": {
+   "ok": false,
+   "problems": [
+    "p-6a889dec95f2 is in the cart at quantity 3 instead of 1",
+    "p-e23bef38a8c4 is an extra line; nothing else may be in the cart",
+    "total is 598 cents, over the 260 budget"
+   ],
+   "better": [
+    "p-6a889dec95f2"
+   ]
+  },
+  "at": 43.3
+ },
+ {
+  "kind": "turn",
+  "text": "The review says the cart holds Multipack E three times plus Multipack A, which doesn't match what I added. I'll check the actual trolley contents.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 44.8
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty again. I have 2 steps left, so I'll add Multipack E once and check out with the last step.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-6a889dec95f2\",\"how_many\":1}"
+   }
+  ],
+  "at": 46.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 47.4
+ }
+]

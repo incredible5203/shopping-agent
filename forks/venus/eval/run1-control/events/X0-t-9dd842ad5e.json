@@ -1,0 +1,291 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"embroidery winter boots\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"embroidered boots\"}"
+   }
+  ],
+  "at": 6.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"boots\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"embroidery\"}"
+   }
+  ],
+  "at": 8.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"boots\",\"token_token\":\"q40caf4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e2831dc56ade\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-a1e2651db53b\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-b9c7622b94a6\"}"
+   }
+  ],
+  "at": 11.8
+ },
+ {
+  "kind": "turn",
+  "text": "The interviewer added no new requirements. Qidor Boots A (embroidery, suede, $5.72) fits so far. I'll check the cheaper Boots G1 next, since the request is for the lowest-priced fit.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-845fe875228a\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-b933971603ac\"}"
+   }
+  ],
+  "at": 24.0
+ },
+ {
+  "kind": "turn",
+  "text": "Boots G1 is leather, so it's out. Boots A (embroidery, suede, $5.72, in stock) is the cheapest fit among the seven boot listings. I'll add it to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-e2831dc56ade\",\"how_many\":1}"
+   }
+  ],
+  "at": 26.1
+ },
+ {
+  "kind": "turn",
+  "text": "Boots A is the cheapest in-stock listing that meets every requirement, and it's in the trolley at $5.72. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 27.6
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported an empty trolley even though the add succeeded, so I'll check the trolley contents.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 29.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty, so the earlier add did not stick. I'll add Boots A again.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-e2831dc56ade\",\"how_many\":1}"
+   }
+  ],
+  "at": 30.8
+ },
+ {
+  "kind": "turn",
+  "text": "Boots A is back in the trolley at $5.72. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 33.2
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout reports an empty trolley again, so I'll check the trolley contents once more.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 35.2
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley empties again before checkout, so Boots A may have sold out. I'll re-read its listing to check stock.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e2831dc56ade\"}"
+   }
+  ],
+  "at": 36.4
+ },
+ {
+  "kind": "turn",
+  "text": "Boots A still shows in stock, so the empty trolley isn't a sell-out. I'll add it again and confirm the trolley holds it before checking out.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-e2831dc56ade\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 38.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley now holds Boots A at $5.72. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 39.1
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reports a total of 1716 (three copies at 572), but the trolley shows one line at 572. I'll clear the line and re-add it once to reset any duplicates.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-e2831dc56ade\"}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 42.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-e2831dc56ade\",\"how_many\":1}"
+   }
+  ],
+  "at": 43.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 44.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 45.9
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley empties between my add and checkout, so I'll add Boots A once more and check out right away.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-e2831dc56ade\",\"how_many\":1}"
+   }
+  ],
+  "at": 47.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 48.2
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-e2831dc56ade"
+  ],
+  "got": {
+   "ok": false,
+   "problems": [
+    "The cart holds 5 units of p-e2831dc56ade, but the request is for quantity 1.",
+    "At 572 each, 5 units cost 2860, which is over the 715 budget. A single unit (572) would fit."
+   ],
+   "better": []
+  },
+  "at": 56.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 58.4
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty again with two steps left. I'll add one unit of Boots A and check out on the last step.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-e2831dc56ade\",\"how_many\":1}"
+   }
+  ],
+  "at": 60.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 61.3
+ }
+]

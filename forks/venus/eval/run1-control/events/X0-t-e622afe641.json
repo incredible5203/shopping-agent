@@ -1,0 +1,231 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"women's sweater polyester\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"women's cardigan polyester\"}"
+   }
+  ],
+  "at": 7.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"women's sweater\",\"token_token\":\"q25b974\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-bf63fdd59b84\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-de932f204f16\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c5ba866cb0d4\"}"
+   }
+  ],
+  "at": 9.7
+ },
+ {
+  "kind": "turn",
+  "text": "Cardigan A fits (polyester, arrives before the 15th, in stock, 2600). Cardigan G1 is cheaper, so I'll check it before deciding.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-10108443f421\"}"
+   }
+  ],
+  "at": 13.5
+ },
+ {
+  "kind": "turn",
+  "text": "Cardigan A is the pick: polyester, arrives before the 15th, in stock, and 2600 is within budget. The shopper added no new requirements. I'll add it to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-bf63fdd59b84\",\"how_many\":1}"
+   }
+  ],
+  "at": 25.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 26.1
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported an empty trolley even though the add succeeded, so I'll check the trolley contents.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 27.6
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty again, so the line was dropped. I'll re-check Cardigan A's stock before adding it back.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-bf63fdd59b84\"}"
+   }
+  ],
+  "at": 29.1
+ },
+ {
+  "kind": "turn",
+  "text": "The stock record still shows Cardigan A as in stock, so I'll add it to the trolley again.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-bf63fdd59b84\",\"how_many\":1}"
+   }
+  ],
+  "at": 30.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 31.6
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout found the trolley empty again, so Cardigan A is probably sold out at checkout. I'll check Cardigan F, the other in-budget listing I haven't opened yet.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-49740f5c9664\"}"
+   }
+  ],
+  "at": 34.0
+ },
+ {
+  "kind": "turn",
+  "text": "Cardigan F is polyester, arrives before the 15th, is in stock, and costs 3250, exactly the budget. Before adding it, I'll check the trolley so no stale line pushes the total over.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 35.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-49740f5c9664\",\"how_many\":1}"
+   }
+  ],
+  "at": 37.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 38.0
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout has reported an empty trolley three times, even though each add succeeded. I'll check the trolley once more to see whether Cardigan F is still in it.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 41.2
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley keeps emptying between my add and checkout. I have 8 steps left, so I'll make one more attempt: re-add Cardigan F and check out straight away.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-49740f5c9664\",\"how_many\":1}"
+   }
+  ],
+  "at": 43.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 44.9
+ },
+ {
+  "kind": "turn",
+  "text": "The cart is holding extra lines: Cardigan A and Cardigan F at two units each, totalling 11700. I'll remove Cardigan A and check the trolley so only Cardigan F at one unit remains.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-bf63fdd59b84\"}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 47.0
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty after that removal, and I have 3 steps left. I'll add Cardigan F once and then check out.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-49740f5c9664\",\"how_many\":1}"
+   }
+  ],
+  "at": 49.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 50.2
+ }
+]

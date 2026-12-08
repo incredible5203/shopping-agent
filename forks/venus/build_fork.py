@@ -1,0 +1,173 @@
+"""Build and check the VENUS fork artifact.
+
+Reads the readable fork source ``forks/venus/agent.py`` and writes the
+submission artifact ``forks/venus/dist/agent.py``. The only build transform is
+indentation: four spaces per block level become one. Lines inside multi-line
+string literals are left alone, and the build asserts that the artifact's AST
+equals the source's AST, so behaviour is unchanged. This is a size measure,
+not strengthening.
+
+Checks (AGENTS.md, "Public-winner fork submissions"):
+  * strict UTF-8, ``ast.parse``, an ``agent_main`` entry point;
+  * artifact below 900,000 bytes;
+  * ORO security and integrity rules: prohibited imports and calls, writes;
+  * no task identity: the public goal ids and goal texts of the local worlds;
+  * similarity with ``candidate_structure.py`` metrics against the unmodified
+    source, the source's own public ancestor, the six candidates and (with
+    --all-public) every public agent archived under winners/.
+
+Usage: python3 -I forks/venus/build_fork.py [--all-public] [--json PATH]
+"""
+from __future__ import annotations
+
+import argparse
+import ast
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+FORK = ROOT / "forks" / "venus"
+SOURCE = FORK / "agent.py"
+CONTROL = FORK / "control" / "agent.py"
+DIST = FORK / "dist" / "agent.py"
+LIMIT = 900_000
+SIMILARITY_CEILING = 0.98
+ANCESTOR = ROOT / "winners" / "agents" / "06b048c5-a05b-7694-8000-d7696e869b7a" / "agent.py"   # Sarabande v1
+SIX = ROOT / "miners" / "six-candidates.json"
+
+sys.path.insert(0, str(ROOT))
+import candidate_structure as cs  # noqa: E402
+
+BANNED_MODULES = {"os", "posix", "nt", "subprocess", "commands", "socket", "http", "urllib", "requests", "ctypes",
+                  "cffi", "pickle", "shutil", "base64", "binascii", "codecs", "zlib"}
+ALLOWED_SUBMODULES = {"os.path", "urllib.parse"}
+BANNED_CALLS = {"eval", "exec", "__import__", "compile"}
+
+
+def compact(text: str) -> str:
+    tree = ast.parse(text)
+    protected = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Constant, ast.JoinedStr)) and getattr(node, "end_lineno", None) and node.end_lineno > node.lineno:
+            protected.update(range(node.lineno + 1, node.end_lineno + 1))
+    out = []
+    for number, line in enumerate(text.splitlines(keepends=True), 1):
+        if number in protected:
+            out.append(line)
+            continue
+        body = line.lstrip(" ")
+        width = len(line) - len(body)
+        out.append(" " * (width // 4 + width % 4) + body)
+    return "".join(out)
+
+
+def same_ast(a: str, b: str) -> bool:
+    return ast.dump(ast.parse(a), include_attributes=False) == ast.dump(ast.parse(b), include_attributes=False)
+
+
+def security(tree: ast.AST) -> list[str]:
+    faults = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                top = alias.name.split(".")[0]
+                if top in BANNED_MODULES and alias.name not in ALLOWED_SUBMODULES:
+                    faults.append(f"import {alias.name} (line {node.lineno})")
+        elif isinstance(node, ast.ImportFrom):
+            module = node.module or ""
+            if module.split(".")[0] in BANNED_MODULES and module not in ALLOWED_SUBMODULES:
+                if not (module in ("os", "posix") and all(a.name in ("getenv", "environ") for a in node.names)):
+                    faults.append(f"from {module} import (line {node.lineno})")
+        elif isinstance(node, ast.Call):
+            bare = node.func.id if isinstance(node.func, ast.Name) else ""
+            name = bare or (node.func.attr if isinstance(node.func, ast.Attribute) else "")
+            if bare in BANNED_CALLS:
+                faults.append(f"call {name}() (line {node.lineno})")
+            if name in ("open", "write_text", "write_bytes", "unlink", "rmdir", "chmod", "symlink_to", "hardlink_to"):
+                faults.append(f"file operation {name}() (line {node.lineno})")
+    return faults
+
+
+def identities(text: str) -> list[str]:
+    sys.path.insert(0, str(ROOT / "tests"))
+    import r16_live_worlds as r16
+    found = []
+    for goal_id in r16.GOAL_SPECS:
+        if str(goal_id) in text:
+            found.append(f"goal id {goal_id}")
+    for spec in r16.GOAL_SPECS.values():
+        for value in spec.values():
+            for fragment in re.findall(r"[^.!?\n]{40,}", str(value)):
+                if fragment.strip() and fragment.strip() in text:
+                    found.append("goal text: " + fragment.strip()[:60])
+    if re.search(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", text):
+        found.append("UUID literal")
+    return found
+
+
+def compare(rows: list[dict]) -> list[dict]:
+    result = cs.audit(rows, ROOT)
+    return [p for p in result["pairs"] if "fork" in (p["left"], p["right"]) or p["left"].startswith("fork.") or p["right"].startswith("fork.")]
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--all-public", action="store_true", help="Also compare against every archived public agent.")
+    parser.add_argument("--json", type=Path, help="Write the report here.")
+    args = parser.parse_args()
+
+    raw = SOURCE.read_bytes()
+    text = raw.decode("utf-8", errors="strict")
+    built = compact(text)
+    assert same_ast(text, built), "compaction changed the AST"
+    DIST.parent.mkdir(parents=True, exist_ok=True)
+    DIST.write_bytes(built.encode("utf-8"))
+    payload = DIST.read_bytes()
+    tree = ast.parse(payload.decode("utf-8", errors="strict"))
+    report = {
+        "source_bytes": len(raw), "artifact": str(DIST.relative_to(ROOT)), "artifact_bytes": len(payload),
+        "artifact_sha256": hashlib.sha256(payload).hexdigest(), "limit_bytes": LIMIT,
+        "size_ok": len(payload) < LIMIT,
+        "agent_main": any(isinstance(n, ast.FunctionDef) and n.name == "agent_main" for n in tree.body),
+        "security_faults": security(tree), "identity_findings": identities(payload.decode()),
+    }
+    rows = [{"artifact": str(DIST.relative_to(ROOT)), "family": "fork", "slot": "venus"},
+            {"artifact": str(CONTROL.relative_to(ROOT)), "family": "source", "slot": "venus_v10"},
+            {"artifact": str(ANCESTOR.relative_to(ROOT)), "family": "public", "slot": "sarabande_v1"}]
+    rows += [{"artifact": c["artifact"], "family": "team", "slot": c["family"] + "." + c["slot"]}
+             for c in json.loads(SIX.read_text())["candidates"]]
+    if args.all_public:
+        seen = {ANCESTOR.resolve(), CONTROL.resolve()}
+        for path in sorted((ROOT / "winners").rglob("agent.py")):
+            if path.resolve() in seen or "06b14521-bc31-7f42-8000-069331c82c0b" in str(path):
+                continue
+            seen.add(path.resolve())
+            rows.append({"artifact": str(path.relative_to(ROOT)), "family": "public", "slot": path.parent.name})
+    pairs = []
+    fork_key = "fork.venus"
+    result = cs.audit(rows, ROOT)
+    for pair in result["pairs"]:
+        if fork_key not in (pair["left"], pair["right"]):
+            continue
+        other = pair["right"] if pair["left"] == fork_key else pair["left"]
+        pairs.append({"against": other, "structural_jaccard": pair["structural_jaccard"],
+                      "prompt_jaccard": pair["prompt_word_shingle_jaccard"],
+                      "identical_functions": pair["identical_normalized_function_pairs"]})
+    pairs.sort(key=lambda p: -(p["structural_jaccard"] or 0))
+    report["similarity"] = pairs[:12]
+    worst_code = max(p["structural_jaccard"] or 0 for p in pairs)
+    worst_prompt = max(p["prompt_jaccard"] or 0 for p in pairs)
+    report["similarity_ok"] = worst_code <= SIMILARITY_CEILING and worst_prompt <= SIMILARITY_CEILING
+    report["ok"] = bool(report["size_ok"] and report["agent_main"] and not report["security_faults"]
+                        and not report["identity_findings"] and report["similarity_ok"])
+    encoded = json.dumps(report, indent=1)
+    if args.json:
+        args.json.write_text(encoded + "\n")
+    print(encoded)
+
+
+if __name__ == "__main__":
+    main()
