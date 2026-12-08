@@ -1,12 +1,15 @@
-# R19 update plan: real output first (draft for the user's confirmation)
+# R19 update plan: real output first (confirmed)
 
-The planner (Kevin) drafts this plan from Wesley's
+**Status: confirmed by the user on December 8, 2026, with every recommended
+decision ([section 8](#8-decisions-recorded)).** Wesley implements and builds
+it.
+
+The planner (Kevin) drafted this plan from Wesley's
 [R19 proposal](six-candidate-r19-proposal.md), the
 [R18 remediation record](six-candidate-r18-remediation.md) and the
 [R18 paid evaluation](submissions/r18-paid-eval-2026-12-08/README.md), at the
 user's instruction of December 8, 2026. R18 ended without a sealed delivery,
 so there are no R18 reviews. The R19 frozen build gets the three reviews.
-Wesley builds. The user confirms this plan and the decisions in section 8.
 
 ## 0. Binding requirements
 
@@ -175,7 +178,7 @@ The two MULTI engines must never be live on two hotkeys together.
    - the pre-check command written and bound;
    - the offline real-output gate frozen over all recorded real responses.
 2. **Baseline paid run of the heads.** 30 goals each for X0 v24, S0 v27 and
-   M1 v25, about $1.5. It replaces today's partial numbers, and its responses
+   M1 v25, about $1.5, authorised under D3. It replaces today's partial numbers, and its responses
    join the offline gate at once.
 3. **Packages per engine, in parallel, in isolated scratch trees.** Each
    package follows the same loop:
@@ -235,13 +238,15 @@ R19 adds these working rules:
   `notes/six-candidate-r19-remediation.md`; paid runs go under
   `notes/submissions/r19-paid-eval-*/`. Keys are never recorded.
 
-## 8. Decisions requested from the user
+## 8. Decisions recorded
 
-| # | Decision | Recommendation |
+The user confirmed every recommendation on December 8, 2026.
+
+| # | Decision | Confirmed |
 |---|---|---|
-| D1 | Repair routing (changes R18 decision 2) | **Approve.** When Haiku's cited repair fails, the repair goes to Luna. Haiku-first or Luna-first compile is chosen per engine by measurement. The spend guard and the Sonnet cap stay. |
-| D2 | Open the protected question scheduler (P3) | **Approve for X0 now.** S0 and M1 only through their own mechanisms when a measurement shows the need. Record a native-method delta with retained-cohort evidence. |
+| D1 | Repair routing (changes R18 decision 2) | When Haiku's cited repair fails, the repair goes to Luna. Haiku-first or Luna-first compile is chosen per engine by measurement. The spend guard and the Sonnet cap stay. |
+| D2 | Open the protected question scheduler (P3) | **Opened for X0 now.** S0 and M1 only through their own mechanisms when a measurement shows the need. Record a native-method delta with retained-cohort evidence. |
 | D3 | Paid budget for R19 | **$30 hard limit for the cycle.** The baseline run and the 10-goal package runs are authorised within it without a separate instruction each time. The 30-goal acceptance runs start on the user's instruction. |
 | D4 | Acceptance threshold | **0.65 on the 30 public goals** (20/30), plus the robustness check (at least 0.55 on 10 perturbed-world goals), 0 wrong orders and a run cost of at most $1.50. |
-| D5 | Per-engine release | **Approve,** for speed. No gate is removed. |
+| D5 | Per-engine release | **Allowed,** for speed. No gate is removed. |
 | D6 | MULTI engine for hot2 | **Chosen by paid results.** M1 is currently favoured. Never M0 and M1 live together. |

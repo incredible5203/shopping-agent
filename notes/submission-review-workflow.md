@@ -320,3 +320,19 @@ the real models do not fix themselves.
 **Review cycle.** Updates continue as before: Kevin, Wesley and Anthony
 review the frozen build, and Kevin drafts the update plan from their reviews
 for the user's confirmation. The items above bind that plan.
+
+## December 8, 2026: R19 plan confirmed
+
+The user confirmed the [R19 update plan](six-candidate-r19-update-plan.md)
+with every recommended decision. Wesley implements and builds it. Two decisions
+change rules stated earlier in this file, and only for R19.
+
+- **Paid runs (D3).** The cycle has a hard limit of $30. Within it, the
+  baseline run of the heads and the 10-goal paid run after each engine package
+  are authorised without a separate instruction each time. The 30-goal
+  acceptance runs still start on the user's instruction. Submissions,
+  provider-key changes and pins always need the user's explicit instruction.
+- **Per-engine release (D5).** An engine that meets the R19 acceptance may be
+  frozen, reviewed and offered for submission without waiting for the other
+  engines' packages. Every gate still runs on the released bytes. The three
+  reviews start at the freeze and overlap the 30-goal acceptance runs.
