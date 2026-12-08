@@ -937,8 +937,10 @@ plan or builds; only the user can change them. Details:
 - **Earlier detection.** A conflict forecast when the plan is confirmed, a
   fixture feasibility check before the freeze, the fast pre-check after every
   engine change, early paired runs per family, isolated parallel work and
-  detached long runs, and similarity managed for all 15 pairs, within-family
-  pairs included.
+  detached long runs, and similarity managed for every pair of active
+  candidates, within-family pairs included. Since December 8, 2026 these are
+  the active X-family candidates and the fork; see "X-family focus, child
+  agents and hotkeys".
 
 ## Public-winner fork submissions (user, December 8, 2026)
 
@@ -973,7 +975,7 @@ read December 8, 2026):
 | Source selection | One team member (Kevin, Wesley or Anthony) chooses the agent to fork, after analysing the competition records, and records the reasons. |
 | Development | A dedicated Wesley session. It is separate from his R19 builder work and from his reviewer sessions. |
 | Submission decision | The fork's author decides whether and when to submit. This delegates the user's submission decision for this track only. |
-| Hotkey | **`hot7`** in the operator wallet (`ridge`), fixed to this track. It is never used for the six candidates, and no other hotkey carries a fork. As of December 8, 2026 it is **not registered**. The user registers it on subnet 15 when Wesley's fork build is finished and ready for submission. Record its public address and the registration receipt then. |
+| Hotkey | **`hot1`** in the operator wallet (`ridge`), fixed to this track since the user's hotkey map of December 8, 2026 (section "X-family focus, child agents and hotkeys"). `hot1` is already registered and has OpenRouter connected; its earlier versions (S0 v19) stay as history. No other hotkey carries a fork. `hot7`, named earlier for this track, is not used. |
 
 ### Rules
 
@@ -1060,13 +1062,77 @@ order, before any other check counts:
     - Only the fixed fork hotkey carries a fork.
 11. **Submission.** When the author decides to submit, these steps follow in
    order:
-   1. The user registers `hot7` on subnet 15. Registration is a wallet
-      operation, and only the user performs it.
-   2. OpenRouter is connected and set as the default provider for `hot7`
-      (`oro inference connect` and `set-default`). The CLI refuses to submit
-      without a connected provider.
+   1. Check that OpenRouter is still connected and set as the default
+      provider for `hot1` (`oro inference status`). The CLI refuses to submit
+      without a connected provider. `hot1` is already registered.
+   2. Check that `hot1` can submit: its cooldown has ended and the
+      authenticated agent listing reports `can_submit`.
    3. The exact bytes are staged with asserting hash, size and identity checks.
-   4. The fork is submitted on `hot7`.
+   4. The fork is submitted on `hot1`, under its own agent name.
    5. The receipt is recorded in a new ledger under `notes/submissions/`.
 
    Never store keys or wallet secrets.
+
+## X-family focus, child agents and hotkeys (user, December 8, 2026)
+
+The user chose to concentrate the team's own development on the X family.
+
+**Basis.** Every agent runs every task of a race. No race in the 232 indexed
+races was made of one task type, and races may now mix several worlds. The
+S/M split by task type therefore had no scoring basis. In real-output paid
+runs, X0 was the only engine that completed tasks.
+
+1. **S and M are frozen.** S0, S1, M0 and M1 receive no further development,
+   builds, reviews or gates. Their sources, artifacts, baselines and records
+   stay unchanged as history. Their strengths may be carried into X agents,
+   re-implemented in each X agent's own structure, never copied.
+2. **Update the X family.**
+   - X0, the dialogue and evidence orchestrator, keeps its observed-field
+     dialogue direction.
+   - X1, the compact transaction engine, takes the S strengths (decisive-proof
+     economy and literal source precision). They fit its fixed policy and its
+     size headroom.
+3. **Child agents when strengths conflict.** When adding a strength to an X
+   agent would cause any of these conflicts, create a child agent of the X
+   family instead:
+   - a control conflict (two mechanisms deciding the next action);
+   - a fixed-policy conflict (a protected invariant or an opposite optional
+     priority);
+   - a size conflict (strict UTF-8 below 900,000 bytes).
+
+   A child is a general agent that runs every task.
+
+   To pass the duplicate checks, redesign the structural parts it shares with
+   its parent and siblings. There must be no identical normalised function new
+   in any pair, and no shared long text or prompt paragraph. Each child takes
+   the next number (X2, X3, ...) and a new identity.
+4. **R19 creates one child: X2.** It carries the M strengths: multi-item joint
+   basket optimisation (a frontier with its own work bound), ordered fallback
+   tiers, and seller and voucher joint constraints.
+   - **Not X0:** its headroom is about 149 KB, against the re-implemented
+     frontier and the R19 packages, and the frontier would compete with the
+     planner over basket selection.
+   - **Not X1:** it would break X1's protected invariant of at most four
+     independently checked choices.
+
+   More children may be added when a later strength meets the same
+   conflicts.
+5. **Hotkeys (wallet `ridge`).**
+
+   | Hotkey | Agent |
+   |---|---|
+   | `hot1` | Public-winner fork track |
+   | `hot2` | X0 |
+   | `hot3` | X1 |
+   | `hot4` | X2. New; the user registers it when X2 is ready |
+   | `hot5`, `hot6`, ... | Each later X agent gets a newly added hotkey |
+
+   Earlier versions on `hot1`-`hot3` (S0 v19, M0 v19/v21, X0 v19) stay as
+   history. No X agent is ready to submit as of December 8, 2026.
+6. **Similarity scope.** The early-detection pre-check and the similarity gate
+   cover all pairs among the active X-family candidates: X0-X1, X0-X2 and
+   X1-X2 in R19, and more as children are added. They also cover each active
+   candidate against the fork. Check versions already submitted on other
+   hotkeys before any submission, because ORO compares submissions across
+   hotkeys. The frozen S and M files leave the pair set. This replaces
+   "all 15 pairs" in the standing instruction, as the user decided.

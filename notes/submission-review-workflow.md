@@ -72,8 +72,11 @@ requirements or weakening safety in another task.
 
 ## Submission and evidence boundaries
 
-The current operator wallet is `ridge`, with single/hot1, multi/hot2 and
-mixed/hot3. Older `emerald` examples in the historical CLI guide are preserved
+The current operator wallet is `ridge`. Since December 8, 2026 the
+hotkeys are: `hot1` for the public-winner fork, `hot2` for X0, `hot3` for X1,
+`hot4` for X2 (not registered yet), and a new hotkey for each later X agent
+([map](#december-8-2026-x-family-focus-child-agents-and-hotkeys)). Until then
+the hotkeys were single/hot1, multi/hot2 and mixed/hot3. Older `emerald` examples in the historical CLI guide are preserved
 as historical instructions rather than rewritten.
 
 The operator submitted the three primary v19 files before Anthony's final
@@ -349,9 +352,9 @@ independently of the six-agent cycle. The rules are in
 - A dedicated Wesley session develops the fork.
 - The fork's author decides whether to submit. This delegates the user's
   submission decision for this track only.
-- The fixed hotkey is `hot7` (wallet `ridge`). It is not registered yet; the
-  user registers it on subnet 15 when the fork build is ready for submission.
-  OpenRouter must then be connected for `hot7` before any submit.
+- The fixed hotkey is `hot1` (wallet `ridge`). It is already registered and
+  has OpenRouter connected. `hot7`, named first, is not used.
+  ([hotkey map](#december-8-2026-x-family-focus-child-agents-and-hotkeys))
 
 **Rules.**
 - After selection, the author analyses the source's strengths and
@@ -371,3 +374,30 @@ independently of the six-agent cycle. The rules are in
 - No task identity.
 - Fork code stays isolated from the six candidates.
 - The track does not use the three-review cycle unless the user asks for it.
+
+## December 8, 2026: X-family focus, child agents and hotkeys
+
+The user chose to concentrate the team's own development on the X family. The
+rules are in
+[AGENTS.md](../AGENTS.md#x-family-focus-child-agents-and-hotkeys-user-december-8-2026).
+
+- **S and M are frozen.** S0, S1, M0 and M1 get no development, builds, reviews
+  or gates. Their strengths may move into X agents, re-implemented natively.
+- **X0** keeps its dialogue direction. **X1** takes the S strengths.
+- **Child agents.** A strength that conflicts with an X agent (control, fixed
+  policy or size) goes into a child agent. Its shared structure is redesigned
+  so that the duplicate checks pass.
+- **R19 creates one child, X2,** which carries the M basket strengths.
+- **Hotkeys (wallet `ridge`).**
+
+  | Hotkey | Agent |
+  |---|---|
+  | `hot1` | Fork track |
+  | `hot2` | X0 |
+  | `hot3` | X1 |
+  | `hot4` | X2 (registered by the user when X2 is ready) |
+  | `hot5`, `hot6`, ... | Later X agents |
+
+  No X agent is ready to submit yet.
+- **Reviews.** They cover the active X candidates (three in R19), not six
+  files.

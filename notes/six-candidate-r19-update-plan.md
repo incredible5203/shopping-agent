@@ -4,6 +4,11 @@
 decision ([section 8](#8-decisions-recorded)).** Wesley implements and builds
 it.
 
+> **Amendment, December 8, 2026 (user): X-family focus.**
+> [Section 9](#9-amendment-x-family-focus-child-agent-x2-and-hotkeys)
+> supersedes the scope, roles and hotkeys below wherever they differ. S and
+> M are frozen. R19 develops X0, X1 and a new child, X2.
+
 The planner (Kevin) drafted this plan from Wesley's
 [R19 proposal](six-candidate-r19-proposal.md), the
 [R18 remediation record](six-candidate-r18-remediation.md) and the
@@ -249,4 +254,87 @@ The user confirmed every recommendation on December 8, 2026.
 | D3 | Paid budget for R19 | **$30 hard limit for the cycle.** The baseline run and the 10-goal package runs are authorised within it without a separate instruction each time. The 30-goal acceptance runs start on the user's instruction. |
 | D4 | Acceptance threshold | **0.65 on the 30 public goals** (20/30), plus the robustness check (at least 0.55 on 10 perturbed-world goals), 0 wrong orders and a run cost of at most $1.50. |
 | D5 | Per-engine release | **Allowed,** for speed. No gate is removed. |
-| D6 | MULTI engine for hot2 | **Chosen by paid results.** M1 is currently favoured. Never M0 and M1 live together. |
+| D6 | MULTI engine for hot2 | **Superseded** by the amendment in section 9. M is frozen. `hot2` carries X0. |
+
+## 9. Amendment: X-family focus, child agent X2 and hotkeys
+
+Decided by the user on December 8, 2026 after this plan was confirmed. The
+standing rules are in
+[AGENTS.md](../AGENTS.md#x-family-focus-child-agents-and-hotkeys-user-december-8-2026).
+Where this section differs from sections 0-8, this section governs.
+
+### Scope
+
+| Agent | R19 role | Content |
+|---|---|---|
+| X0, orchestrator (`hot2`) | First paid iterations | P1-P4 and P6, as in section 4. Keeps its observed-field dialogue direction. Starting head v24 (750,602 bytes, about 149 KB headroom). |
+| X1, compact transaction (`hot3`) | Second | P1, P2, P4 and P5 natively. Also re-implements the S strengths in its own structure: decisive-proof economy (prove only the decisive literals, then end directly) and literal source precision. Keeps the protected invariant of at most four checked choices. Starting head v21 (417,102 bytes). |
+| X2, new child (`hot4`) | Third; designed in parallel | A general X-family agent. It runs every task and carries the M strengths (detailed below). |
+| S0, S1, M0, M1 | **Frozen** | No packages, builds, reviews or gates. Their heads stay as history. Sections 4-5 no longer iterate S0 and M1. |
+
+**X2 carries:**
+
+- multi-item joint basket optimisation, through its own frontier and its own
+  work bound;
+- ordered fallback tiers;
+- seller and voucher joint constraints.
+
+It was split off because it conflicts with both existing X agents:
+
+- **X0:** size, and control over basket selection.
+- **X1:** its four-choice invariant.
+
+### Building X2 without tripping the duplicate check
+
+1. **Structural design first.** Write X2's module layout, control loop and data
+   model before any code. Its selection core is the joint frontier, which
+   differs from X0's planner-guard loop and X1's menu workflow.
+2. **No copied functions.** Every part X2 needs from X0 or X1, such as tool
+   discovery, transport, backstops or the procedure ledger, is rewritten in
+   X2's own structure. M1's frontier is re-implemented from its ideas. Copying
+   is not allowed.
+3. **Pre-check rules.** The pre-check fails on any identical normalised
+   function new in the pairs X0-X1, X0-X2 and X1-X2, and on shared long text
+   or prompt paragraphs. Prompts are written fresh.
+4. **Size.** Strict UTF-8 below 900,000 bytes, measured after every change.
+5. **Real-output acceptance.** X2 meets section 2, like every engine proposed
+   for a hotkey.
+
+**Paths and identity.** Wesley sets the source path and the generated artifact
+name to fit the build tools, for example `implementations/mixed_adaptive/`
+plus a new child source and a generated `miners/03_mixed_adaptive/agent_v2.py`.
+X2 starts at its own new identity, version 1. The builders and manifests are
+extended to the X-family set (X0, X1, X2) instead of six files.
+
+### Order of work
+
+This replaces steps 2-3 of section 5.
+
+1. **Baseline paid run of the X heads.** X0 v24 and X1 v21, 30 goals each.
+2. **X0 and X1 packages,** in parallel isolated trees. Each package goes
+   through the pre-check and then a 10-goal paid run.
+3. **X2 structural design,** started at the same time. Then its first
+   package, the pre-check and a 10-goal paid run.
+4. **The release chain, freeze, reviews and the 30-goal acceptance** follow
+   sections 5-6. Per-engine release (D5) lets X0 go first.
+
+The paid budget stays at $30 (D3). The reviews cover X0, X1 and X2.
+
+### Similarity scope
+
+The pairs are X0-X1, X0-X2 and X1-X2, plus each active X agent against the
+fork on `hot1`. Before any submission, also check versions already submitted
+on other hotkeys. The frozen S and M files leave the pair set. P7 (removing
+identical M0-M1 functions) is retired with the freeze.
+
+### Hotkeys
+
+| Hotkey | Agent |
+|---|---|
+| `hot1` | Fork track |
+| `hot2` | X0 |
+| `hot3` | X1 |
+| `hot4` | X2. The user registers it when X2 is ready |
+| `hot5`, `hot6`, ... | Each later X child |
+
+No X agent is ready to submit as of December 8, 2026.
