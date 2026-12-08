@@ -2,8 +2,9 @@
 
 A strengthened fork of the public agent VENUS v10, built under
 [AGENTS.md, "Public-winner fork submissions"](../../AGENTS.md). Developed in a
-dedicated Wesley session on December 8, 2026. **Not submitted.** The
-submission decision and the fixed fork hotkey are still open (see the end).
+dedicated Wesley session on December 8, 2026. **Submitted as `kai` on
+`hot1` at about 16:03 UTC and rejected by ORO's anti-cheating policy**; see
+the [submission record](../../notes/submissions/fork-venus-hot1-2026-12-08/README.md).
 
 | File | Role |
 |---|---|
@@ -70,7 +71,7 @@ submission decision and the fixed fork hotkey are still open (see the end).
 | 6 Inference | Source routing kept, all through ORO's proxy paths |
 | 7 Paid evaluation | Not required. The user instructed it ("execute as planned"). $2.51 in total |
 | 8 Isolation | Developed under `forks/venus/`. Nothing copied to or from the six candidates (structural Jaccard ≤ 0.012 against each) |
-| 9 Submission | Not submitted |
+| 9 Submission | Submitted on `hot1`, rejected (anti-cheating); full cooldown to about 2026-12-09 16:03 UTC |
 
 ## Changes
 
