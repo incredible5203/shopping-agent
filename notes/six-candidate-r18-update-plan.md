@@ -302,6 +302,18 @@ the final build, and compare the results with R17.
 A numerical similarity value is a diagnostic. It has no published acceptance
 boundary.
 
+**Tolerance (decided by the user on December 8, 2026; decision 7 below).** A
+cross-family pair may end slightly above its R17 value when all of these hold:
+- the value stays at or below 0.016;
+- the pair has no identical normalised function;
+- no new long text or control decision is shared between the two engines
+  (inspected as above).
+
+Every pair that rises is recorded with its R17 and final values. This applies
+to all 15 pairs at the final build. It was prompted by M0-X0 rising from
+0.014647 (R17) to 0.014827 during the build, a change of about 30 shared
+shingles, within the scale that single-line edits move a pair.
+
 ## Decisions recorded
 
 On December 8, 2026 the user confirmed every recommendation:
@@ -317,3 +329,7 @@ On December 8, 2026 the user confirmed every recommendation:
    after that engine passes the real-output replay gate.
 6. Added by the user: the six engines specialise in their own directions and
    avoid duplicate checks (section 9).
+7. Added by the user later on December 8, during the build: a slight rise of a
+   cross-family structural similarity above R17 is tolerated under the
+   conditions in section 9 ("Tolerance"): at or below 0.016, no identical
+   normalised function, and no new shared long text or control decision.
