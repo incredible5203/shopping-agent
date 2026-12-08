@@ -984,7 +984,8 @@ order, before any other check counts:
 
 - **First, size:** strict UTF-8 below 900,000 bytes (the official limit is
   1 MB).
-- **Second, similarity:** at most 0.90 against the forked source, for
+- **Second, similarity:** code structural Jaccard at most 0.60 against the
+  forked source (rule 3), for
   reachable code and for prompts.
 
 1. **Source.** Only an agent whose code is public. Confirm `code_available_at`
@@ -1007,19 +1008,26 @@ order, before any other check counts:
    and must not leave unreachable code. Keep the source's strengths unless a
    measured reason says otherwise. Record every decision and its evidence in
    the fork README.
-3. **Similarity: at most 0.90.** The user lowered the ceiling from 0.98 to 0.90
-   on December 8, 2026. The fork's similarity to its source must stay at or
-   below 0.90. Measure code and prompts separately, with
-   `candidate_structure.py`:
-   - **Code reachable from `agent_main`:** the higher of the structural
-     Jaccard and the share of the source's structure contained in the fork.
-     Counting containment means that keeping the whole source and only adding
-     code cannot pass.
-   - **Prompt text:** the prompt word-shingle Jaccard.
+3. **Similarity: code structure at most 0.60.** The user set the binding
+   check on December 8, 2026, after the `ridge`/`hot1` fork submission was
+   rejected and an `emerald`/`hot1` attempt also failed. The earlier ceilings
+   were 0.98, then 0.90.
+   - **Binding:** the **code structural Jaccard** of the fork against its
+     source, with `candidate_structure.py`, on code reachable from
+     `agent_main`, must be at most **0.60**. The user named code structure as
+     the basic similarity check.
+   - **Recorded, not binding:** source containment in both directions, prompt
+     word-shingle Jaccard and identical normalised functions. Report them to
+     the author before any submission. ORO checks prompts separately, so a
+     prompt value above 0.60 is flagged as a risk.
+   - **Calibration (December 8):** the one fork known to be accepted by ORO,
+     VENUS v10 against its public parent Sarabande v1, measures structural
+     Jaccard 0.540, parent containment 0.727 and prompt Jaccard 0.513. The
+     rejected VENUS fork measured structural Jaccard 0.969, then 0.950.
 
    Also measure against every agent on the team's other hotkeys and every
    other public agent the team can obtain. ORO publishes no numerical
-   threshold, so 0.90 is the team's ceiling, not a guarantee of acceptance. The official
+   threshold, so 0.60 is the team's ceiling, not a guarantee of acceptance. The official
    condition must hold as well: substantial new functionality that is
    reachable and exercised.
 4. **What counts as strengthening.**
@@ -1066,9 +1074,8 @@ order, before any other check counts:
     - Never copy fork code or prompts into the six candidates.
     - Only `hot0`, `hot1` and `hot2` carry forks, one fork per hotkey.
     - **The forks must differ from each other.** Prefer different public
-      sources. Every pair of forks must also stay at or below 0.90, for
-      reachable code (the higher of structural Jaccard and containment in
-      either direction) and for prompts. ORO compares the three hotkeys as separate
+      sources. Every pair of forks must also have a code structural Jaccard
+      of at most 0.60. Record their containment and prompt values as well. ORO compares the three hotkeys as separate
       miners, so the official "meaningfully different logic" condition
       applies between forks too.
 11. **Submission.** When the author decides to submit, these steps follow in

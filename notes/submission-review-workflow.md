@@ -358,7 +358,7 @@ independently of the six-agent cycle. The rules are in
   per hotkey. `hot0` is new and is created and registered by the user. `hot1`
   and `hot2` are registered and have OpenRouter connected.
   The forks must differ from each other: prefer different sources, and keep
-  every pair at or below 0.90. `hot7`, named first, is not used for forks.
+  every pair at code structural Jaccard 0.60 or below. `hot7`, named first, is not used for forks.
   ([hotkey map](#december-8-2026-x-family-focus-child-agents-and-hotkeys))
 
 **Rules.**
@@ -368,12 +368,13 @@ independently of the six-agent cycle. The rules are in
 - Strengths of the six candidates may be used, re-implemented in the fork's
   own structure. Copying their code or prompts is not allowed, because ORO
   treats each hotkey as a separate miner.
-- Acceptance order: size first, then similarity to the source at or below
-  0.90 (lowered from 0.98 by the user).
+- Acceptance order: size first, then code structural Jaccard against the
+  source at or below 0.60 (lowered from 0.98, then 0.90, by the user).
 - The source's own model configuration is allowed.
 - No paid evaluation is required.
-- Similarity to the source stays at or below 0.90, measured for code (the
-  higher of structural Jaccard and source containment) and for prompts, together with the official requirement of substantial new
+- The binding similarity check is code structure: structural Jaccard against
+  the source at or below 0.60. Containment and prompt similarity are recorded
+  and flagged above 0.60, together with the official requirement of substantial new
   functionality that actually runs.
 - Strict UTF-8 below 900,000 bytes.
 - No task identity.
