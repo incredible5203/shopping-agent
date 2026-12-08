@@ -1,0 +1,91 @@
+--- final.py	2026-12-08 15:04:09.509557223 +0100
++++ final2.py	2026-12-08 15:18:33.790344681 +0100
+@@ -20,7 +20,7 @@
+ from src.agent.proxy_client import ProxyClient
+ 
+ BUILD_FAMILY = 'multi_optimizer'
+-IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v24'
++IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v25'
+ STOP_STAGES=('extraction','compile','coverage','selection','dispatch','post_observation')
+ MISSING = object()
+ 
+@@ -96,7 +96,8 @@
+     the items themselves; a packaging unit of another noun stays unaccepted.
+     """
+     if type(value) is int:return value
+-    if isinstance(value,dict) and type(value.get('value')) is int and set(value)<={'value','unit','quote'}:
++    # A note beside the count ("source": "default") is not a quantity term.
++    if isinstance(value,dict) and type(value.get('value')) is int and set(value)<={'value','unit','quote','source','note'} and all(isinstance(value.get(key),str) for key in ('source','note') if key in value):
+         unit=unit_spelling(value.get('unit'))
+         head=unit_spelling(kind.split()[-1]) if isinstance(kind,str) and kind.split() else None
+         if unit in ('','unit','item','piece','pc','each','ea','count','qty') or unit==head:return value['value']
+@@ -232,10 +233,11 @@
+         if isinstance(action.get('scope'),dict):action['scope']=prune(action['scope'])
+         if isinstance(action.get('payable'),dict):action['payable']=prune(action['payable'])
+         if isinstance(action.get('args'),dict):action['args']={key:value for key,value in action['args'].items() if not unfilled(value)}
+-    # A decline scope with no stated search count and no searches is the
+-    # terminal decline rule restated, not a bounded stopping rule.
++    # A decline scope whose quote states no search count is the terminal
++    # decline rule restated, not a bounded stopping rule (model-chosen
++    # searches cannot supply the missing count).
+     scope=c.get('decline_scope')
+-    if isinstance(scope,dict) and not scope.get('searches') and not re.search(r'\bafter\s+(?:exactly\s+|at most\s+)?(\d+)\s+(?:searches|queries)\b',str(scope.get('quote') or ''),re.I):c.pop('decline_scope')
++    if isinstance(scope,dict) and not re.search(r'\bafter\s+(?:exactly\s+|at most\s+)?(\d+)\s+(?:searches|queries)\b',str(scope.get('quote') or ''),re.I):c.pop('decline_scope')
+     # An integer rank on each objective criterion orders the criteria; it is
+     # not a value order, so the criteria are sorted by it and it is dropped.
+     objective=c.get('objective')
+@@ -280,6 +282,20 @@
+     # is the budget read again, not a second interval.
+     if isinstance(budget,dict) and isinstance(c.get('money_bounds'),list):
+         c['money_bounds']=[row for row in c['money_bounds'] if not (isinstance(row,dict) and row.get('lower') is None and isinstance(row.get('upper'),dict) and dec(row['upper'].get('value')) is not None and dec(row['upper'].get('value'))==dec(budget.get('value')) and unit_spelling(row.get('unit'))==unit_spelling(budget.get('unit')) and budget_restatement(row.get('quote'),budget.get('quote',''),request))]
++    # An objective clause targeting the objective's own criterion fields
++    # targets the objective.
++    if isinstance(objective,dict) and objective.get('mode') not in (None,'none') and isinstance(objective.get('criteria'),list):
++        fields={row.get('field') for row in objective['criteria'] if isinstance(row,dict)}
++        for clause in c.get('clauses') or []:
++            if isinstance(clause,dict) and clause.get('kind')=='objective' and isinstance(clause.get('targets'),list) and clause['targets'] and set(clause['targets'])<=fields and str(clause.get('quote','')).strip().rstrip('.;!?')==str(objective.get('quote','')).strip().rstrip('.;!?'):clause['targets']=['objective']
++    # A predicate's money unit spelling folds onto the request's own literal.
++    for rule in c.get('predicates') or []:
++        if isinstance(rule,dict) and isinstance(rule.get('unit'),str):
++            same=[literal for literal in literals if unit_spelling(literal)==unit_spelling(rule['unit'])]
++            if len(same)==1:rule['unit']=same[0]
++    # A bare money-uncertainty flag (a quote, no operand) beside no budget
++    # leaves the budget to the code's own source recovery.
++    if not c.get('budget') and isinstance(c.get('money_uncertainty'),dict) and set(c['money_uncertainty'])<={'quote'}:c.pop('money_uncertainty')
+     # A JSON truth value spelled as a string is that truth value.
+     for rule in c.get('predicates') or []:
+         if isinstance(rule,dict) and rule.get('op') in ('eq','ne') and isinstance(rule.get('value'),str) and rule['value'].strip().casefold() in ('true','false'):rule['value']=rule['value'].strip().casefold()=='true'
+@@ -2706,7 +2722,9 @@
+         # reading, decline rule or source procedure owns keeps the contract open.
+         # Only a contract the model itself flagged as open is checked here: the
+         # flag is verified in code (an owned request is complete), never obeyed.
+-        flagged=c.get('complete') is not True or c.get('coverage_complete') is False
++        # A coverage claim without a clause ledger cannot be checked character
++        # by character, so code checks its sentences like an open flag.
++        flagged=c.get('complete') is not True or c.get('coverage_complete') is False or c.get('coverage_complete') is True and not c.get('clauses')
+         unowned=[]
+         for sentence in (re.findall(r'(?:[^.!?]|\.(?=\d))+[.!?]*',self.request) if flagged else []):
+             text=sentence.strip()
+@@ -2723,8 +2741,7 @@
+         # A claimed-complete ledger must own every character of each sentence it
+         # touches; a whole sentence it leaves out is acceptable only as
+         # non-binding context (binding ones already keep the contract open).
+-        if c.get('coverage_complete') is True:
+-            if not c.get('clauses'):raise ValueError('uncovered request text: complete coverage claimed without a clause ledger')
++        if c.get('coverage_complete') is True and c.get('clauses'):
+             gaps=[]
+             for sentence in re.finditer(r'(?:[^.!?]|\.(?=\d))+[.!?]*',self.request):
+                 positions=[i for i in range(sentence.start(),sentence.end()) if not self.request[i].isspace() and not delimiter(i)]
+@@ -3209,6 +3226,12 @@
+                 if len(nested)==1:attributes=[nested[0]]
+             attrs=path_read(raw,attributes,{}) if attributes else {};fields=deepcopy(attrs) if isinstance(attrs,dict) else {}
+             fields.update({name:path_read(raw,route) for name,route in projection.get('fields',{}).items() if path_read(raw,route) is not MISSING})
++            # An opened record's own top-level scalar named exactly as a
++            # requirement's field is that field, when no mapping bound it.
++            if action['role'] in ('detail','offer') and isinstance(raw,dict):
++                for rule in self.rules.values():
++                    name=rule.get('field')
++                    if isinstance(name,str) and not name.startswith('@') and name not in fields and type(raw.get(name)) in (str,int,float,bool):fields[name]=raw[name]
+             unit=path_read(raw,projection.get('unit'),'')
+             if not unit and projection.get('unit_literal') and in_source(projection.get('unit_quote'),self.tools[action['tool']].get('description','')) and projection['unit_literal'] in projection['unit_quote']:unit=projection['unit_literal']
+             amount,unit=listed_money(path_read(raw,projection.get('price')),unit,self.tools[action['tool']].get('description',''),path_read(raw,projection.get('number_format'),{}))

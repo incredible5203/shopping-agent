@@ -314,3 +314,17 @@ def test_store_cart_rows_project_the_cart_only_when_unambiguous(x0):
     no_count = {**receipt, 'value': {'lines_lines': [{'id': 'p-1'}]}}
     two_lists = {**receipt, 'value': {'lines_lines': [{'id': 'p-1', 'how_many': 1}], 'removed': [{'id': 'p-1', 'how_many': 1}]}}
     assert state.observed_cart_lines(unknown) is None and state.observed_cart_lines(no_count) is None and state.observed_cart_lines(two_lists) is None
+
+
+def test_on_the_shelf_clause_is_the_boolean_stock_requirement_whatever_its_spelling(x0):
+    live = RO.make_world('t-0040fbe66b')
+    state = x0.LivePlan(live.query, live.tools, x0.BUILD_FAMILY)
+    quote = "Only show me what's actually on the shelf, nothing that's on backorder or still coming"
+    for field, op, value in (('@stock', 'eq', 'on_shelf'), ('@stock', 'eq', 'in stock'), ('stock_ok', 'eq', 'true'), ('@stock', 'eq', 1), ('@stock', 'ge', 1)):
+        patch = state.normalize_real_output({'requirements': [{'id': 'r', 'item': '1', 'field': field, 'op': op, 'value': value, 'source_id': 'query', 'quote': quote}]})
+        assert {key: patch['requirements'][0][key] for key in ('field', 'op', 'value')} == {'field': '@stock', 'op': 'eq', 'value': True}, (field, op, value)
+    # A negative value, or a quote that states no stock condition, is never folded.
+    kept = state.normalize_real_output({'requirements': [{'id': 'r', 'item': '1', 'field': '@stock', 'op': 'eq', 'value': 'sold out', 'source_id': 'query', 'quote': quote},
+                                                         {'id': 's', 'item': '1', 'field': '@stock', 'op': 'eq', 'value': 'true', 'source_id': 'query', 'quote': 'the input voltage has to read 5V'}]})
+    assert [row['value'] for row in kept['requirements']] == ['sold out', 'true']
+    assert 'coverage_evidence' not in state.normalize_real_output({'coverage_evidence': []})

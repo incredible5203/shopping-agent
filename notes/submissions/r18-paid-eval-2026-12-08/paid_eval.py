@@ -267,9 +267,16 @@ def main():
     parser.add_argument("--dry", action="store_true")
     parser.add_argument("--key-file")
     parser.add_argument("--build", default=BUILD, help="Build commit holding the artifacts (default: the first R18 checkpoint).")
+    parser.add_argument("--path", action="append", default=[], metavar="SLOT=REPO_PATH",
+                        help="Stage the slot from this repository path at --build (a committed source equals its built artifact).")
     parser.add_argument("--artifact", action="append", default=[], metavar="SLOT=SHA256",
                         help="Expected SHA-256 of a slot's artifact at --build; required for every slot when --build differs.")
     args = parser.parse_args()
+    for item in args.path:
+        slot, _, path = item.partition("=")
+        if slot not in ARTIFACTS or not path:
+            raise SystemExit(f"bad --path {item}")
+        ARTIFACTS[slot] = (path, ARTIFACTS[slot][1])
     for item in args.artifact:
         slot, _, digest = item.partition("=")
         if slot not in ARTIFACTS or len(digest) != 64:

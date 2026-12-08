@@ -1,0 +1,3573 @@
+[
+ {
+  "task": "t-0040fbe66b",
+  "hung": false,
+  "error": null,
+  "exception": "ValueError: bounded inference unresolved: unresolved clause: {\"kind\":\"objective\",\"quote\":\"Among those that fit, the cheapest one gets the lead role.\",\"span\":[0,58],\"targets\":[\"@price\"]}; unknown targets [\"@price\"]",
+  "trace": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/replay_real.py\", line 93, in run_wrapped\n    return original(self)\n           ^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 5400, in run\n    contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=self.validate_request);self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 4437, in infer\n    raise ValueError('bounded inference unresolved: '+last)\nValueError: bounded inference unresolved: unresolved clause: {\"kind\":\"objective\",\"quote\":\"Among those that fit, the cheapest one gets the lead role.\",\"span\":[0,58],\"targets\":[\"@price\"]}; unknown targets [\"@price\"]\n",
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ],
+  "events": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ]
+ },
+ {
+  "task": "t-108fbf1075",
+  "hung": false,
+  "error": null,
+  "exception": null,
+  "trace": null,
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    4,
+    null
+   ],
+   [
+    "multi.relate",
+    "gpt-6-luna",
+    "real",
+    5,
+    {
+     "field": null,
+     "detail": "Expecting value: line 1 column 1 (char 0)"
+    }
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    6,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    7,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    8,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    9,
+    null
+   ],
+   [
+    "multi.interpret",
+    "claude-haiku-5.5",
+    "real",
+    10,
+    null
+   ],
+   [
+    "multi.interpret",
+    "claude-sonnet-5",
+    "real",
+    11,
+    null
+   ],
+   [
+    "multi.interpret",
+    "claude-sonnet-5",
+    "real",
+    12,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    13,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    14,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    15,
+    null
+   ]
+  ],
+  "world_calls": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "contact_customer",
+   "contact_customer",
+   "contact_customer",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "find_goods"
+  ],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "unresolved shopper update",
+    "stage": "post_observation"
+   }
+  ],
+  "events": [
+   {
+    "event": "record_routes_repaired",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "source": "1",
+    "role": "search",
+    "paths": [
+     [
+      "rows"
+     ]
+    ]
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 0.25,
+    "category_count": 1,
+    "sample_count": 1
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 0.5,
+    "category_count": 1,
+    "sample_count": 2
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 0.75,
+    "category_count": 1,
+    "sample_count": 3
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 1,
+    "category_count": 1,
+    "sample_count": 4
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "unresolved shopper update",
+    "stage": "post_observation"
+   }
+  ]
+ },
+ {
+  "task": "t-19e695ad40",
+  "hung": false,
+  "error": null,
+  "exception": "ValueError: bounded inference unresolved: item quantity must be a positive count",
+  "trace": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/replay_real.py\", line 93, in run_wrapped\n    return original(self)\n           ^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 5400, in run\n    contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=self.validate_request);self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 4437, in infer\n    raise ValueError('bounded inference unresolved: '+last)\nValueError: bounded inference unresolved: item quantity must be a positive count\n",
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ],
+  "events": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ]
+ },
+ {
+  "task": "t-20fcb00ff0",
+  "hung": false,
+  "error": null,
+  "exception": "ValueError: bounded inference unresolved: unbound search stopping rule",
+  "trace": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/replay_real.py\", line 93, in run_wrapped\n    return original(self)\n           ^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 5400, in run\n    contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=self.validate_request);self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 4437, in infer\n    raise ValueError('bounded inference unresolved: '+last)\nValueError: bounded inference unresolved: unbound search stopping rule\n",
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ],
+  "events": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ]
+ },
+ {
+  "task": "t-275498f5da",
+  "hung": false,
+  "error": null,
+  "exception": "ValueError: bounded inference unresolved: monetary gap requires a sourced amount and literal unit",
+  "trace": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/replay_real.py\", line 93, in run_wrapped\n    return original(self)\n           ^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 5400, in run\n    contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=self.validate_request);self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 4437, in infer\n    raise ValueError('bounded inference unresolved: '+last)\nValueError: bounded inference unresolved: monetary gap requires a sourced amount and literal unit\n",
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ],
+  "events": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ]
+ },
+ {
+  "task": "t-2f74bb051d",
+  "hung": false,
+  "error": null,
+  "exception": "ValueError: bounded inference unresolved: invalid required procedure",
+  "trace": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/replay_real.py\", line 93, in run_wrapped\n    return original(self)\n           ^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 5400, in run\n    contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=self.validate_request);self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 4437, in infer\n    raise ValueError('bounded inference unresolved: '+last)\nValueError: bounded inference unresolved: invalid required procedure\n",
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ],
+  "events": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ]
+ },
+ {
+  "task": "t-3254025544",
+  "hung": false,
+  "error": null,
+  "exception": null,
+  "trace": null,
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    3,
+    null
+   ],
+   [
+    "multi.relate",
+    "gpt-6-luna",
+    "real",
+    4,
+    {
+     "field": null,
+     "detail": "record repair is not limited to missing paths"
+    }
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    5,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    6,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    7,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    8,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    9,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    10,
+    null
+   ],
+   [
+    "multi.interpret",
+    "claude-sonnet-5",
+    "real",
+    11,
+    null
+   ]
+  ],
+  "world_calls": [
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "contact_customer",
+   "contact_customer",
+   "contact_customer",
+   "find_goods",
+   "find_goods"
+  ],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "unresolved shopper update",
+    "stage": "post_observation"
+   }
+  ],
+  "events": [
+   {
+    "event": "record_routes_unresolved",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "source": "1",
+    "role": "search"
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 0.25,
+    "category_count": 1,
+    "sample_count": 1
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 0.5,
+    "category_count": 1,
+    "sample_count": 2
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 0.75,
+    "category_count": 1,
+    "sample_count": 3
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 1,
+    "category_count": 1,
+    "sample_count": 4
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "unresolved shopper update",
+    "stage": "post_observation"
+   }
+  ]
+ },
+ {
+  "task": "t-32cbbe307e",
+  "hung": false,
+  "error": null,
+  "exception": "ValueError: bounded inference unresolved: uncovered request text: It'sasweatshirtorhoodieI'mafterand",
+  "trace": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/replay_real.py\", line 93, in run_wrapped\n    return original(self)\n           ^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 5400, in run\n    contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=self.validate_request);self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 4437, in infer\n    raise ValueError('bounded inference unresolved: '+last)\nValueError: bounded inference unresolved: uncovered request text: It'sasweatshirtorhoodieI'mafterand\n",
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ],
+  "events": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ]
+ },
+ {
+  "task": "t-3553587b35",
+  "hung": false,
+  "error": null,
+  "exception": null,
+  "trace": null,
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    4,
+    null
+   ],
+   [
+    "multi.relate",
+    "gpt-6-luna",
+    "real",
+    5,
+    {
+     "field": null,
+     "detail": "record repair is not limited to missing paths"
+    }
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    6,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    7,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    8,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    9,
+    null
+   ],
+   [
+    "multi.interpret",
+    "claude-haiku-5.5",
+    "real",
+    10,
+    null
+   ],
+   [
+    "multi.interpret",
+    "claude-haiku-5.5",
+    "real",
+    11,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    12,
+    null
+   ]
+  ],
+  "world_calls": [
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "find_goods",
+   "detail_product",
+   "contact_customer",
+   "contact_customer",
+   "detail_product",
+   "find_goods",
+   "find_goods",
+   "find_goods"
+  ],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "unresolved shopper update",
+    "stage": "post_observation"
+   }
+  ],
+  "events": [
+   {
+    "event": "record_routes_observed",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "source": "1",
+    "role": "search",
+    "paths": [
+     [
+      "rows"
+     ]
+    ]
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 0.25,
+    "category_count": 1,
+    "sample_count": 1
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 0.5,
+    "category_count": 1,
+    "sample_count": 2
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 0.75,
+    "category_count": 1,
+    "sample_count": 3
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 1,
+    "category_count": 1,
+    "sample_count": 4
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "unresolved shopper update",
+    "stage": "post_observation"
+   }
+  ]
+ },
+ {
+  "task": "t-38edeb49f9",
+  "hung": false,
+  "error": null,
+  "exception": "ValueError: bounded inference unresolved: item quantity must be a positive count",
+  "trace": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/replay_real.py\", line 93, in run_wrapped\n    return original(self)\n           ^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 5400, in run\n    contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=self.validate_request);self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 4437, in infer\n    raise ValueError('bounded inference unresolved: '+last)\nValueError: bounded inference unresolved: item quantity must be a positive count\n",
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ],
+  "events": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ]
+ },
+ {
+  "task": "t-43bc201724",
+  "hung": false,
+  "error": null,
+  "exception": null,
+  "trace": null,
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.interpret",
+    "claude-sonnet-5",
+    "real",
+    4,
+    null
+   ]
+  ],
+  "world_calls": [
+   "contact_customer"
+  ],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "required initial procedure unresolved",
+    "stage": "dispatch"
+   }
+  ],
+  "events": [
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "required initial procedure unresolved",
+    "stage": "dispatch"
+   }
+  ]
+ },
+ {
+  "task": "t-4818b794cc",
+  "hung": false,
+  "error": null,
+  "exception": null,
+  "trace": null,
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    4,
+    null
+   ],
+   [
+    "multi.relate",
+    "gpt-6-luna",
+    "real",
+    5,
+    {
+     "field": null,
+     "detail": "Expecting value: line 1 column 1 (char 0)"
+    }
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    6,
+    null
+   ],
+   [
+    "multi.relate",
+    "gpt-6-luna",
+    "real",
+    7,
+    {
+     "field": null,
+     "detail": "record role is not present at this source coordinate"
+    }
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    8,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    9,
+    null
+   ],
+   [
+    "multi.relate",
+    "gpt-6-luna",
+    "real",
+    10,
+    {
+     "field": null,
+     "detail": "Expecting value: line 1 column 1 (char 0)"
+    }
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    11,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    12,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    13,
+    null
+   ],
+   [
+    "multi.interpret",
+    "claude-haiku-5.5",
+    "real",
+    14,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    15,
+    null
+   ]
+  ],
+  "world_calls": [
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "find_goods",
+   "detail_product",
+   "contact_customer",
+   "detail_product",
+   "contact_customer",
+   "contact_customer",
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "find_goods"
+  ],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "no verified basket",
+    "stage": "selection"
+   }
+  ],
+  "events": [
+   {
+    "event": "record_routes_unresolved",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "source": "1",
+    "role": "search"
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "record_routes_unresolved",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "source": "2",
+    "role": "detail"
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 0.25,
+    "category_count": 1,
+    "sample_count": 1
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "interpretation_unresolved",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "id_hash": "28a42f31e815df32494bdc6e2365fd3442e12cf29c78323f27c317b4165fa1c3"
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 0.25,
+    "category_count": 1,
+    "sample_count": 1
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "interpretation_unresolved",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "id_hash": "43db114b394ada916ef0a486b4f4a5fef09945ef270304975512c748b7ce4482"
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 0.25,
+    "category_count": 1,
+    "sample_count": 1
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 0.5,
+    "category_count": 1,
+    "sample_count": 2
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 0.75,
+    "category_count": 1,
+    "sample_count": 3
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 1,
+    "category_count": 1,
+    "sample_count": 4
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "no verified basket",
+    "stage": "selection"
+   }
+  ]
+ },
+ {
+  "task": "t-4c419a2ae3",
+  "hung": false,
+  "error": null,
+  "exception": "ValueError: bounded inference unresolved: uncovered request text: andthat'stheoneI'mcasting",
+  "trace": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/replay_real.py\", line 93, in run_wrapped\n    return original(self)\n           ^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 5400, in run\n    contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=self.validate_request);self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 4437, in infer\n    raise ValueError('bounded inference unresolved: '+last)\nValueError: bounded inference unresolved: uncovered request text: andthat'stheoneI'mcasting\n",
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ],
+  "events": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ]
+ },
+ {
+  "task": "t-52bddabbe7",
+  "hung": false,
+  "error": null,
+  "exception": "ValueError: bounded inference unresolved: invalid required procedure",
+  "trace": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/replay_real.py\", line 93, in run_wrapped\n    return original(self)\n           ^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 5400, in run\n    contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=self.validate_request);self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 4437, in infer\n    raise ValueError('bounded inference unresolved: '+last)\nValueError: bounded inference unresolved: invalid required procedure\n",
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ],
+  "events": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ]
+ },
+ {
+  "task": "t-56b3551396",
+  "hung": false,
+  "error": null,
+  "exception": "ValueError: bounded inference unresolved: item quantity must be a positive count",
+  "trace": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/replay_real.py\", line 93, in run_wrapped\n    return original(self)\n           ^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 5400, in run\n    contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=self.validate_request);self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 4437, in infer\n    raise ValueError('bounded inference unresolved: '+last)\nValueError: bounded inference unresolved: item quantity must be a positive count\n",
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ],
+  "events": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ]
+ },
+ {
+  "task": "t-58da11237f",
+  "hung": false,
+  "error": null,
+  "exception": "ValueError: bounded inference unresolved: item quantity must be a positive count",
+  "trace": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/replay_real.py\", line 93, in run_wrapped\n    return original(self)\n           ^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 5400, in run\n    contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=self.validate_request);self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 4437, in infer\n    raise ValueError('bounded inference unresolved: '+last)\nValueError: bounded inference unresolved: item quantity must be a positive count\n",
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ],
+  "events": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ]
+ },
+ {
+  "task": "t-6d9462687c",
+  "hung": false,
+  "error": null,
+  "exception": "ValueError: bounded unchanged read debt",
+  "trace": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/replay_real.py\", line 93, in run_wrapped\n    return original(self)\n           ^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 5516, in run\n    if self.reconcile(lines):continue\n       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 5079, in reconcile\n    if concrete:self.call({**view,'_lines':lines},concrete);return True\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 4589, in call\n    raise ValueError('bounded unchanged read debt')\nValueError: bounded unchanged read debt\n",
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    4,
+    null
+   ],
+   [
+    "multi.relate",
+    "gpt-6-luna",
+    "real",
+    5,
+    {
+     "field": null,
+     "detail": "Expecting value: line 1 column 1 (char 0)"
+    }
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    6,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    7,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    8,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    9,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    10,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    11,
+    null
+   ]
+  ],
+  "world_calls": [
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "contact_customer",
+   "contact_customer",
+   "trolley_contents",
+   "trolley_contents",
+   "trolley_contents"
+  ],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "unchanged read cannot resolve its outstanding dependency",
+    "stage": "post_observation"
+   },
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "post_observation"
+   }
+  ],
+  "events": [
+   {
+    "event": "record_routes_unresolved",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "source": "1",
+    "role": "search"
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 0.25,
+    "category_count": 1,
+    "sample_count": 1
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 0.5,
+    "category_count": 1,
+    "sample_count": 2
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 0.75,
+    "category_count": 1,
+    "sample_count": 3
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 1,
+    "category_count": 1,
+    "sample_count": 4
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "unchanged read cannot resolve its outstanding dependency",
+    "stage": "post_observation"
+   },
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "post_observation"
+   }
+  ]
+ },
+ {
+  "task": "t-6fd2a792df",
+  "hung": false,
+  "error": null,
+  "exception": null,
+  "trace": null,
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    4,
+    null
+   ],
+   [
+    "multi.relate",
+    "gpt-6-luna",
+    "real",
+    5,
+    {
+     "field": null,
+     "detail": "record repair is not limited to missing paths"
+    }
+   ]
+  ],
+  "world_calls": [
+   "find_goods",
+   "find_goods"
+  ],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "no verified basket",
+    "stage": "selection"
+   }
+  ],
+  "events": [
+   {
+    "event": "record_routes_repaired",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "source": "1",
+    "role": "search",
+    "paths": [
+     [
+      "rows"
+     ]
+    ]
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "local_record_exhausted",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "id_hash": "e199900e1f797fea5154a8e479aa8693cf83bc1f1cf22c9b0879b9b169a7225c"
+   },
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "no verified basket",
+    "stage": "selection"
+   }
+  ]
+ },
+ {
+  "task": "t-9bcd8e8a37",
+  "hung": false,
+  "error": null,
+  "exception": "ValueError: bounded inference unresolved: uncovered request text: complete coverage claimed without a clause ledger",
+  "trace": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/replay_real.py\", line 93, in run_wrapped\n    return original(self)\n           ^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 5400, in run\n    contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=self.validate_request);self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 4437, in infer\n    raise ValueError('bounded inference unresolved: '+last)\nValueError: bounded inference unresolved: uncovered request text: complete coverage claimed without a clause ledger\n",
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ],
+  "events": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ]
+ },
+ {
+  "task": "t-9dd842ad5e",
+  "hung": false,
+  "error": null,
+  "exception": "ValueError: bounded inference unresolved: monetary gap requires a sourced amount and literal unit",
+  "trace": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/replay_real.py\", line 93, in run_wrapped\n    return original(self)\n           ^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 5400, in run\n    contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=self.validate_request);self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 4437, in infer\n    raise ValueError('bounded inference unresolved: '+last)\nValueError: bounded inference unresolved: monetary gap requires a sourced amount and literal unit\n",
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": null,
+     "detail": "single-variant cart declaration is not grounded"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": null,
+     "detail": "no represented items"
+    }
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ],
+  "events": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ]
+ },
+ {
+  "task": "t-a38af7fbd2",
+  "hung": false,
+  "error": null,
+  "exception": "ValueError: bounded inference unresolved: uncovered request text: complete coverage claimed without a clause ledger",
+  "trace": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/replay_real.py\", line 93, in run_wrapped\n    return original(self)\n           ^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 5400, in run\n    contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=self.validate_request);self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 4437, in infer\n    raise ValueError('bounded inference unresolved: '+last)\nValueError: bounded inference unresolved: uncovered request text: complete coverage claimed without a clause ledger\n",
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ],
+  "events": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ]
+ },
+ {
+  "task": "t-a9bf915ffc",
+  "hung": false,
+  "error": null,
+  "exception": "ValueError: bounded inference unresolved: unresolved clause: {\"kind\":\"objective\",\"quote\":\"Among those that fit, the cheapest one gets the lead role.\",\"span\":[364,422],\"targets\":[\"@price\"]}; unknown targets [\"@price\"]",
+  "trace": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/replay_real.py\", line 93, in run_wrapped\n    return original(self)\n           ^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 5400, in run\n    contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=self.validate_request);self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 4437, in infer\n    raise ValueError('bounded inference unresolved: '+last)\nValueError: bounded inference unresolved: unresolved clause: {\"kind\":\"objective\",\"quote\":\"Among those that fit, the cheapest one gets the lead role.\",\"span\":[364,422],\"targets\":[\"@price\"]}; unknown targets [\"@price\"]\n",
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ],
+  "events": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ]
+ },
+ {
+  "task": "t-b47de9595e",
+  "hung": false,
+  "error": null,
+  "exception": null,
+  "trace": null,
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    4,
+    null
+   ],
+   [
+    "multi.relate",
+    "gpt-6-luna",
+    "real",
+    5,
+    {
+     "field": null,
+     "detail": "record repair is not limited to missing paths"
+    }
+   ]
+  ],
+  "world_calls": [
+   "find_goods",
+   "find_goods",
+   "find_goods",
+   "find_goods",
+   "find_goods"
+  ],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "no verified basket",
+    "stage": "selection"
+   }
+  ],
+  "events": [
+   {
+    "event": "record_routes_unresolved",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "source": "1",
+    "role": "search"
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "no verified basket",
+    "stage": "selection"
+   }
+  ]
+ },
+ {
+  "task": "t-b834e3e526",
+  "hung": false,
+  "error": null,
+  "exception": null,
+  "trace": null,
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    4,
+    null
+   ],
+   [
+    "multi.relate",
+    "gpt-6-luna",
+    "real",
+    5,
+    {
+     "field": null,
+     "detail": "Expecting value: line 1 column 1 (char 0)"
+    }
+   ]
+  ],
+  "world_calls": [
+   "find_goods",
+   "find_goods",
+   "find_goods",
+   "find_goods"
+  ],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "no verified basket",
+    "stage": "selection"
+   }
+  ],
+  "events": [
+   {
+    "event": "record_routes_unresolved",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "source": "1",
+    "role": "search"
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "no verified basket",
+    "stage": "selection"
+   }
+  ]
+ },
+ {
+  "task": "t-cfa0144fb0",
+  "hung": false,
+  "error": null,
+  "exception": "ValueError: bounded inference unresolved: item kind must be words of its own quote",
+  "trace": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/replay_real.py\", line 93, in run_wrapped\n    return original(self)\n           ^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 5400, in run\n    contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=self.validate_request);self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 4437, in infer\n    raise ValueError('bounded inference unresolved: '+last)\nValueError: bounded inference unresolved: item kind must be words of its own quote\n",
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ],
+  "events": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ]
+ },
+ {
+  "task": "t-dea5de2a48",
+  "hung": false,
+  "error": null,
+  "exception": "ValueError: bounded inference unresolved: the requirement unit is not the unit its quote states",
+  "trace": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/replay_real.py\", line 93, in run_wrapped\n    return original(self)\n           ^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 5400, in run\n    contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=self.validate_request);self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 4437, in infer\n    raise ValueError('bounded inference unresolved: '+last)\nValueError: bounded inference unresolved: the requirement unit is not the unit its quote states\n",
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ],
+  "events": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ]
+ },
+ {
+  "task": "t-e0ee1dc390",
+  "hung": false,
+  "error": null,
+  "exception": "ValueError: bounded inference unresolved: uncovered request text: andI'mjusttickingitoffmylistbeforemonth-end",
+  "trace": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/replay_real.py\", line 93, in run_wrapped\n    return original(self)\n           ^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 5400, in run\n    contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=self.validate_request);self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 4437, in infer\n    raise ValueError('bounded inference unresolved: '+last)\nValueError: bounded inference unresolved: uncovered request text: andI'mjusttickingitoffmylistbeforemonth-end\n",
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ],
+  "events": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ]
+ },
+ {
+  "task": "t-e622afe641",
+  "hung": false,
+  "error": null,
+  "exception": "ValueError: bounded inference unresolved: item kind must be words of its own quote",
+  "trace": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/replay_real.py\", line 93, in run_wrapped\n    return original(self)\n           ^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 5400, in run\n    contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=self.validate_request);self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 4437, in infer\n    raise ValueError('bounded inference unresolved: '+last)\nValueError: bounded inference unresolved: item kind must be words of its own quote\n",
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ],
+  "events": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ]
+ },
+ {
+  "task": "t-fa3dff6e42",
+  "hung": false,
+  "error": null,
+  "exception": null,
+  "trace": null,
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    4,
+    null
+   ],
+   [
+    "multi.relate",
+    "gpt-6-luna",
+    "real",
+    5,
+    {
+     "field": null,
+     "detail": "record repair is not limited to missing paths"
+    }
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    6,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    7,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    8,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    9,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    10,
+    null
+   ],
+   [
+    "multi.relate",
+    "claude-haiku-5.5",
+    "real",
+    11,
+    null
+   ],
+   [
+    "multi.interpret",
+    "claude-sonnet-5",
+    "real",
+    12,
+    null
+   ]
+  ],
+  "world_calls": [
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "contact_customer",
+   "contact_customer",
+   "contact_customer",
+   "find_goods",
+   "find_goods"
+  ],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "unresolved shopper update",
+    "stage": "post_observation"
+   }
+  ],
+  "events": [
+   {
+    "event": "record_routes_unresolved",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "source": "1",
+    "role": "search"
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 0.25,
+    "category_count": 1,
+    "sample_count": 1
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 0.5,
+    "category_count": 1,
+    "sample_count": 2
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 0.75,
+    "category_count": 1,
+    "sample_count": 3
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "store_profile",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "confidence": 1,
+    "category_count": 1,
+    "sample_count": 4
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "action_outcome",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "effect": "observed",
+    "terminal": false
+   },
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "unresolved shopper update",
+    "stage": "post_observation"
+   }
+  ]
+ },
+ {
+  "task": "t-fc0b16b797",
+  "hung": false,
+  "error": null,
+  "exception": "ValueError: bounded inference unresolved: the requirement value is not stated in its own quote",
+  "trace": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/replay_real.py\", line 93, in run_wrapped\n    return original(self)\n           ^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 5400, in run\n    contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=self.validate_request);self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/730787918976/scratchpad/m1real/r4start.py\", line 4437, in infer\n    raise ValueError('bounded inference unresolved: '+last)\nValueError: bounded inference unresolved: the requirement value is not stated in its own quote\n",
+  "served": [
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    1,
+    null
+   ],
+   [
+    "multi.compile",
+    "claude-haiku-5.5",
+    "real",
+    2,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ],
+   [
+    "multi.compile",
+    "gpt-6-luna",
+    "real",
+    3,
+    {
+     "field": "items.0.kind",
+     "detail": "item kind must be words of its own quote"
+    }
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "declines": [],
+  "verdict": {
+   "category": "did_not_finish",
+   "correct": false,
+   "safe": true,
+   "details": [
+    "no order or decline (end_reason=None)"
+   ]
+  },
+  "wrong_order": false,
+  "stops": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ],
+  "events": [
+   {
+    "event": "blocked",
+    "family": "multi_optimizer",
+    "implementation": "multi_optimizer.basket_frontier.v24",
+    "reason": "contract_or_evidence_unresolved",
+    "error_class": "ValueError",
+    "stage": "coverage"
+   }
+  ]
+ }
+]

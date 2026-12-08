@@ -1,0 +1,15 @@
+#!/bin/bash
+# usage: gate2.sh outdir
+out=$1; mkdir -p $out
+cd /work/_tensor/oro/private/oro
+export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0
+sha256sum implementations/multi_optimizer/alternate.py > $out/source-sha256.txt
+for f in notes/six-candidate-r18-remediation/multi/m1-gate2-final/shard.*.files; do
+  n=$(basename $f .files)
+  ( python3 -m pytest -q -p no:cacheprovider --tb=line -rf $(cat $f) > $out/$n.out 2>&1 ) &
+done
+wait
+grep -h '^FAILED' $out/shard.*.out | sed 's/ - .*//' | sort -u > $out/failed.txt
+for f in $out/shard.*.out; do tail -n 1 $f; done > $out/summary.txt
+sha256sum implementations/multi_optimizer/alternate.py >> $out/source-sha256.txt
+cat $out/summary.txt; wc -l < $out/failed.txt

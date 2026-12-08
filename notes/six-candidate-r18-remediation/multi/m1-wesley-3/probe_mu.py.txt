@@ -1,0 +1,17 @@
+import json, sys
+sys.path.insert(0, "/tmp/oro-private-test-deps"); sys.path.insert(0, "/work/_tensor/oro/private/oro/tests")
+import r16_live_worlds as r16
+m = r16.load_engine("M1", path=sys.argv[1])
+rows=[json.loads(l) for l in open('/work/_tensor/oro/private/oro/notes/submissions/r18-paid-eval-2026-12-08/run4-m1/calls.jsonl')]
+for t in ['t-275498f5da','t-9dd842ad5e']:
+    r=[r for r in rows if r['episode']=='M1:'+t and r['request']['messages'][0]['content'].startswith('Extract')][-1]
+    d=json.loads(r['request']['messages'][-1]['content'])
+    o=json.loads(r['response']['choices'][0]['message']['content'])
+    for variant in ('as_is','no_mu'):
+        b=dict(o)
+        if variant=='no_mu': b.pop('money_uncertainty',None)
+        try:
+            L=m.FrontierLedger(d['request'], d['tools'], b, recover_money=True)
+            print(t, variant, 'OK budget', L.budget, 'pending', [p.get('reason') for p in L.pending][:3])
+        except Exception as e:
+            print(t, variant, type(e).__name__, str(e)[:200])

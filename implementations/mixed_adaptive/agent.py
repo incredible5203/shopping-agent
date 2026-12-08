@@ -1,7 +1,7 @@
 """Private ORO submission. Runtime-derived evidence; no archived agent imports."""
 from __future__ import annotations
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v23'
+IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v24'
 import json
 import math
 import re
@@ -3092,6 +3092,7 @@ class PlanValidationError(ValueError):
 # -- Source clause ledger (R18 sections 1-2): the request's own sentences own the plan's meaning --------------
 _LEDGER_LIMIT = re.compile(r"\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)[- ](?:steps?|messages?|questions?|turns?)\b|\b(?:steps?|messages?|questions?)\b[^.]{0,40}\b(?:at most|no more|maximum|limit)\b", re.I)
 _LEDGER_DECLINE = re.compile(r"\bnothing (?:found|fits|suitable)\b|\bjust say so\b|\b(?:don't|do not|never) offer (?:a |any )?substitut", re.I)
+_STOCK_CUE = re.compile(r"\b(?:shelf|stock|sold out|back ?order|backorder|available|availability|in the wings)\b", re.I)
 _LEDGER_SPEND = re.compile(r"\b(?:spend|budget|afford)\b|\bnot a (?:single )?cent over\b", re.I)
 _LEDGER_SUPERLATIVE = re.compile(r"\b(?:cheapest|lowest[- ]priced?|least expensive|lowest (?:price|cost))\b", re.I)
 _LEDGER_CUE = re.compile(r"\b(?:has to|have to|got to|'d have to|must|should be|needs? to be|cross off|counts here|go(?:es)? up to)\b|\b(?:type|style|fabric|material|colou?r|size|fit|kind|feature|finish) I want\b|\bas the [\w ]{0,20}?(?:feature|type|style|material|colou?r|fabric|finish|fit|size)\b|\bwhere the [\w' ]{1,30}? (?:is|are)\b|\bin (?:a |an |the )?[\w -]{1,25}? (?:style|fit|pack type|pattern|finish)\b|\bwith (?:a |an )?[\w -]{1,25}? (?:frame|finish|feature|pattern|collar|sole|lining)\b|\bfor an? [\w -]{1,20}? occasion\b|\b(?:it's|is) [\w -]{1,30}? or [\w -]{1,30}?, nothing else\b|\bonly, no\b", re.I)
@@ -3430,6 +3431,21 @@ class LivePlan:
         steps=1+int('cart_add' in roles and not any(line.key==key for line in self.cart))+int(membership!='member')
         return max(steps,self.reserve_plan()['steps'])
 
+    def membership_question(self, key, item):
+        """The one identity question for a candidate (registered with its membership snapshot): (tool, args) or None."""
+        evidence=self.decision_evidence()
+        messages=[name for name in self.tools if self.catalog.roles.get(name)=='message' and self.role(name,{}).get('role')=='message']
+        if len(messages)!=1:return None
+        name=messages[0];schema=self.tools[name]['function'].get('parameters',{})
+        slots=[slot for slot,spec in schema.get('properties',{}).items() if isinstance(spec,dict) and spec.get('type')=='string']
+        product=self.profile.products.get(key[0]);intent=evidence.intents.get(item,{})
+        if len(slots)!=1 or product is None or not intent:return None
+        args={slots[0]:'Is '+product.title+' ('+key[0]+(', SKU '+key[1] if key[1] else '')+') itself your requested '+str(intent.get('kind'))+'? Yes/no.'}
+        signature=_stable((name,args))
+        if signature not in evidence.question_actions:
+            evidence.question_actions[signature]={'kind':'membership','key':key,'item':item,'snapshot':evidence.membership_snapshot(self,key,item),'step':self.current_step}
+        return name,args
+
     def finishing_work(self, steps_left):
         """Keep the finishing reserve: author the proven chain at the limit.
 
@@ -3445,19 +3461,9 @@ class LivePlan:
         if any(task.get('kind')=='finish' for task in self.work):return True
         roles=self.plan.get('roles',[])
         if membership!='member':
-            evidence=self.decision_evidence()
-            messages=[name for name in self.tools if self.catalog.roles.get(name)=='message' and self.role(name,{}).get('role')=='message']
-            if len(messages)!=1:return True
-            name=messages[0];schema=self.tools[name]['function'].get('parameters',{})
-            slots=[slot for slot,spec in schema.get('properties',{}).items() if isinstance(spec,dict) and spec.get('type')=='string']
-            product=self.profile.products.get(key[0]);intent=evidence.intents.get(item,{})
-            if len(slots)!=1 or product is None or not intent:return True
-            args={slots[0]:'Is '+product.title+' ('+key[0]+(', SKU '+key[1] if key[1] else '')+') itself your requested '+str(intent.get('kind'))+'? Yes/no.'}
-            signature=_stable((name,args))
-            if signature not in evidence.question_actions:
-                evidence.question_actions[signature]={'kind':'membership','key':key,'item':item,'snapshot':evidence.membership_snapshot(self,key,item),'step':self.current_step}
-            if not any(task.get('tool_name')==name and task.get('args')==args for task in self.work):
-                self.work.insert(0,{'kind':'question','required':True,'tool_name':name,'args':args,'benefit':12})
+            question=self.membership_question(key,item)
+            if question and not any(task.get('tool_name')==question[0] and task.get('args')==question[1] for task in self.work):
+                self.work.insert(0,{'kind':'question','required':True,'tool_name':question[0],'args':question[1],'benefit':12})
             return True
         add=next((row for row in roles if row.get('role')=='cart_add'),None)
         buy=next((row for row in roles if row.get('role')=='buy'),None)
@@ -6218,6 +6224,36 @@ class LivePlan:
             return patch
         patch = deepcopy(patch)
         query = self.query_text()
+        stock_field = ((patch.get('record_bindings') if isinstance(patch.get('record_bindings'), dict) else None) or self.plan.get('record_bindings') or {}).get('stock_path')
+        for row in patch.get('requirements', []) if isinstance(patch.get('requirements'), list) else []:
+            # The request's on-the-shelf clause is the boolean stock requirement however the model spells its value
+            # ("true", "in stock", "on_shelf", 1 or "at least 1"); the quote must state a stock condition.
+            if not isinstance(row, dict) or not _STOCK_CUE.search(str(row.get('quote') or '')):
+                continue
+            field_name = str(row.get('field', ''))
+            stock = field_name == '@stock' or _key(field_name) in {'stock', 'in stock', 'stock ok', 'on shelf', 'availability', 'available'} or isinstance(stock_field, list) and stock_field[:1] == [field_name]
+            value, op = row.get('value'), row.get('op')
+            affirmative = value is True or isinstance(value, str) and _key(value) in {'true', 'yes', 'in stock', 'on shelf', 'on the shelf', 'actually on the shelf', 'available', 'stocked', 'on shelf only'} or type(value) is int and value == 1
+            if stock and affirmative and (op == 'eq' or op == 'ge' and type(value) is int):
+                row.update(field='@stock', op='eq', value=True, unit=None)
+        opened = {}
+        for product in self.profile.opened:
+            for name, value in product.attributes.items():
+                if isinstance(value, str) and value.strip():
+                    opened.setdefault(name, set()).add(_label(value))
+        for row in patch.get('requirements', []) if isinstance(patch.get('requirements'), list) and opened else []:
+            # A guessed field the store never shows, whose stated value is exactly a value of one observed field of the
+            # opened listings, names that field (the plan's one rebind: operator, value, unit and quote unchanged).
+            if not isinstance(row, dict) or str(row.get('field', '')).startswith('@') or row.get('field') in opened or row.get('op') not in {'eq', 'contains', 'one_of'}:
+                continue
+            values = row.get('value') if row.get('op') == 'one_of' and isinstance(row.get('value'), list) else [row.get('value')]
+            if not values or not all(isinstance(value, str) and value.strip() and _literal_in(str(row.get('quote', '')), value) for value in values):
+                continue
+            fields = sorted(name for name, seen in opened.items() if all(_label(value) in seen for value in values))
+            if fields and len({_label(name) for name in fields}) == 1:
+                row['field'] = fields[0]
+        if 'coverage_evidence' in patch and not isinstance(patch['coverage_evidence'], dict) and patch['coverage_evidence'] is not None:
+            patch.pop('coverage_evidence')   # an empty list or flag is no coverage certificate; the runtime page chain decides
         for row in patch.get('roles', []) if isinstance(patch.get('roles'), list) else []:
             if not isinstance(row, dict):
                 continue
@@ -6642,6 +6678,39 @@ class LivePlan:
         if _schema_errors(args, self.tools[detail['tool']]['function'].get('parameters', {})) or any(row.get('tool_name') == detail['tool'] and row.get('args') == args for row in self.work):
             return
         self.work.insert(0, {'kind': 'refresh', 'required': True, 'benefit': 12, 'tool_name': detail['tool'], 'args': args})
+
+    def code_membership_task(self, steps_left: int) -> dict[str, Any] | None:
+        """Orchestrator-owned identity question when no model proposal is usable: the best-ranked candidate whose only
+        open check is its requested-kind membership is asked about once; the guard still decides (message budget,
+        reserves, repeats)."""
+        quantities = self.plan.get('expected_quantities', {})
+        if len(quantities) != 1 or self.choice_groups or self.fallbacks or self.cart_dirty or self.process_dirty or self.ambiguous_effects or self.confirmed_terminal_effects:
+            return None
+        item = next(iter(quantities)); quantity = quantities[item]
+        if type(quantity) is not int:
+            return None
+        evidence = self.decision_evidence()
+        assessments = self.item_assessments(item, quantity)
+        open_keys = [key for key in self.active_keys(item) if assessments.get(key) is not None and assessments[key].status == 'unknown' and not assessments[key].failures
+                     and set(assessments[key].unknown) <= {'requested product membership is unresolved'} and evidence.member(self, key, item) == 'unresolved' and not self.known_over_budget(key)]
+        if not open_keys or self.plan.get('criteria') and not (str(self.plan['criteria'][0].get('field', '')).lstrip('@') == 'price' and self.plan['criteria'][0].get('direction', 'min') == 'min'):
+            return None
+        def price(key):
+            amount = getattr(self.engine.candidates.get(key), 'price', None)
+            number = amount.amount if isinstance(amount, Measure) else _decimal(amount)
+            return float(number) if number is not None else float('inf')
+        for key in sorted(open_keys, key=price) if self.plan.get('criteria') else open_keys:
+            question = self.membership_question(key, item)
+            if question is None:
+                return None
+            if any(_stable((source.get('tool'), source.get('args'))) == _stable(question) for source in self.sources.values()):
+                continue   # already asked: its answer, not a repeat, decides
+            try:
+                allowed, _ = self.guard(question[0], question[1], steps_left=steps_left)
+            except (ValueError, TypeError, KeyError, AttributeError, IndexError):
+                allowed = False
+            return {'kind': 'code_question', 'required': True, 'benefit': 12, 'tool_name': question[0], 'args': question[1]} if allowed else None
+        return None
 
     def code_commit_task(self, steps_left: int) -> dict[str, Any] | None:
         """Orchestrator-owned finish when no model proposal is usable: the passing member candidate that ranks first
@@ -7388,6 +7457,10 @@ class LivePlan:
                 previous = None
             if previous and self.requirement_decision(previous) != self.requirement_decision(requirement):
                 if not self.revision_allowed(previous, requirement, patch):
+                    if str(requirement.get('source_id')) == 'query' and str(previous.get('source_id')) == 'query':
+                        # A later restatement of the same request clause: the validated installed record stands.
+                        self.advisory_diagnostics.append('an unsupported restatement of a request requirement was ignored: ' + str(identifier))
+                        continue
                     self.constraint_diagnostics.append('requirement revision lacks evidence for its original field')
                     if str(requirement.get('source_id')) != 'query':
                         self.latch_revision(identifier, requirement)
@@ -9577,7 +9650,7 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
             # A refused model proposal only yields code discovery; a code finish is reserved for an absent proposal,
             # so a model that names unobserved or refused targets never steers the orchestrator into a purchase.
             refused_read = state.role(chosen['function']['name'], {}).get('role') in {'search', 'detail', 'offer', 'compare', 'cart_view'} if isinstance(chosen, dict) and isinstance(chosen.get('function'), dict) else False
-            discovery = (state.code_discovery_task(max_steps - step) if not finishing() else None) or (state.code_commit_task(max_steps - step) if refused_read else None)
+            discovery = (state.code_discovery_task(max_steps - step) if not finishing() else None) or (state.code_commit_task(max_steps - step) if refused_read else None) or (state.code_membership_task(max_steps - step) if refused_read else None)
             if discovery is not None:
                 state.work.insert(0, discovery)
                 record_event('code_' + discovery['kind'].split('_')[-1], step=step)

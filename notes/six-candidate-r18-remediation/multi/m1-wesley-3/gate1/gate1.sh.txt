@@ -1,0 +1,11 @@
+#!/bin/bash
+# usage: gate1.sh outdir
+out=$1; mkdir -p $out
+cd /work/_tensor/oro/private/oro
+export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps:/tmp/claude-1001/s/730787918976/scratchpad/m1 ORO_PARITY_ARTIFACTS=0
+sha256sum implementations/multi_optimizer/alternate.py > $out/sha.txt
+python3 -m pytest -q -p no:cacheprovider --tb=short tests/test_six_candidate_r18_multi_acceptance.py -k M1 > $out/acc.out 2>&1 &
+M1_SELECT=/tmp/claude-1001/s/730787918976/scratchpad/m1/replay_m1_ids.txt python3 -m pytest -q -p no:cacheprovider -p m1select --tb=short tests/test_six_candidate_r18_real_output_replay.py > $out/replay.out 2>&1 &
+python3 -m pytest -q -p no:cacheprovider --tb=short tests/test_six_candidate_r18_multi_m1_frontier_backstops.py > $out/backstops.out 2>&1 &
+wait
+for f in acc replay backstops; do echo "== $f: $(tail -n 1 $out/$f.out)"; grep '^FAILED' $out/$f.out; done

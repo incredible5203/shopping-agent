@@ -1,0 +1,89 @@
+t-32cbbe307e 1 claude-haiku-5.5 complete= True cov= True kinds= ['product'] qty= [{'value': 1, 'quote': "It's a sweatshirt or hoodie I'm after"}] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-20fcb00ff0 1 claude-haiku-5.5 complete= True cov= True kinds= ['product'] qty= [1] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-108fbf1075 1 claude-haiku-5.5 complete= False cov= False kinds= ['product'] qty= [1] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-0040fbe66b 1 claude-haiku-5.5 complete= True cov= True kinds= ['product'] qty= [{'value': 1, 'unit': 'each'}] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-20fcb00ff0 2 claude-haiku-5.5 complete= True cov= True kinds= ['product'] qty= [1] | repair_field= items.0.kind | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-275498f5da 1 claude-haiku-5.5 complete= False cov= True kinds= ['product'] qty= [1] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-3254025544 1 claude-haiku-5.5 complete= False cov= False kinds= ['product'] qty= [{'value': 1, 'unit': 'each', 'quote': 'one can or one bottle'}] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-19e695ad40 1 claude-haiku-5.5 complete= True cov= True kinds= ['product', 'product'] qty= [{'exact': None, 'min': 1}, {'exact': None, 'min': 1}] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-2f74bb051d 1 claude-haiku-5.5 complete= False cov= False kinds= ['footwear'] qty= [1] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-32cbbe307e 2 claude-haiku-5.5 complete= None cov= None kinds= [] qty= [] | repair_field= items.0.kind | ValueError: no represented items path=None
+t-108fbf1075 2 claude-haiku-5.5 complete= False cov= False kinds= ['product'] qty= [1] | repair_field= items.0.kind | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-20fcb00ff0 3 gpt-6-luna complete= True cov= True kinds= ['set'] qty= [1] | repair_field= items.0.kind | ValueError: unbound search stopping rule path=None
+t-32cbbe307e 3 gpt-6-luna complete= True cov= True kinds= ['sweatshirt or hoodie'] qty= [{'quote': "It's a sweatshirt or hoodie I'm after", 'value': 1}] | repair_field= items.0.kind | ValueError: uncovered request text: It'sasweatshirtorhoodieI'mafterand path=None
+t-275498f5da 2 claude-haiku-5.5 complete= False cov= True kinds= ['product'] qty= [1] | repair_field= items.0.kind | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-19e695ad40 2 claude-haiku-5.5 complete= True cov= True kinds= ['multipack and sharing bag', 'plastic bottles'] qty= [{'exact': None, 'min': 1}, {'exact': None, 'min': 1}] | repair_field= items.0.kind | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-3254025544 2 claude-haiku-5.5 complete= False cov= False kinds= ['I want a cola'] qty= [{'value': 1, 'unit': 'each', 'quote': 'one can or one bottle'}] | repair_field= items.0.kind | OK
+t-108fbf1075 3 gpt-6-luna complete= False cov= False kinds= ['cola'] qty= [1] | repair_field= items.0.kind | OK
+t-2f74bb051d 2 claude-haiku-5.5 complete= False cov= False kinds= ['sneakers'] qty= [1] | repair_field= items.0.kind | ValueError: invalid required procedure path=None
+t-0040fbe66b 2 claude-haiku-5.5 complete= None cov= None kinds= [] qty= [] | repair_field= items.0.kind | ValueError: no represented items path=None
+t-3553587b35 1 claude-haiku-5.5 complete= False cov= False kinds= ['product'] qty= [1] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-38edeb49f9 1 claude-haiku-5.5 complete= True cov= True kinds= ['product'] qty= [{'value': 1, 'unit': 'set', 'source': 'unspecified; default one unit'}] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-19e695ad40 3 gpt-6-luna complete= True cov= True kinds= ['multipacks', 'product'] qty= [{'exact': None, 'min': 1}, {'exact': None, 'min': 1}] | repair_field= items.0.kind | CellDebt: item quantity must be a positive count path=['items', 0, 'quantity']
+t-275498f5da 3 gpt-6-luna complete= False cov= False kinds= ['glasses'] qty= [1] | repair_field= items.0.kind | ValueError: monetary gap requires a sourced amount and literal unit path=None
+t-0040fbe66b 3 gpt-6-luna complete= True cov= True kinds= ['Routers'] qty= [{'unit': 'each', 'value': 1}] | repair_field= items.0.kind | ValueError: unresolved clause: {"kind":"objective","quote":"Among those that fit, the cheapest one gets the lead role.","span":[0,58],"targets":["@price"]}; unknown targets ["@price"] path=None
+t-2f74bb051d 3 gpt-6-luna complete= True cov= True kinds= ['sneakers'] qty= [1] | repair_field= items.0.kind | ValueError: invalid required procedure path=None
+t-3553587b35 2 claude-haiku-5.5 complete= False cov= False kinds= ['product'] qty= [1] | repair_field= items.0.kind | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-4818b794cc 1 claude-haiku-5.5 complete= False cov= False kinds= ['product'] qty= [1] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-43bc201724 1 claude-haiku-5.5 complete= True cov= True kinds= ['product'] qty= [{'value': 1, 'unit': 'unit'}] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-38edeb49f9 2 claude-haiku-5.5 complete= None cov= None kinds= [] qty= [] | repair_field= items.0.kind | ValueError: no represented items path=None
+t-52bddabbe7 1 claude-haiku-5.5 complete= False cov= False kinds= ['product'] qty= [1] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-4c419a2ae3 1 claude-haiku-5.5 complete= True cov= True kinds= ['product'] qty= [1] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-4818b794cc 2 claude-haiku-5.5 complete= False cov= False kinds= ['product'] qty= [1] | repair_field= items.0.kind | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-3553587b35 3 gpt-6-luna complete= False cov= False kinds= ['maternity'] qty= [1] | repair_field= items.0.kind | OK
+t-52bddabbe7 2 claude-haiku-5.5 complete= False cov= False kinds= ['smart TV'] qty= [1] | repair_field= items.0.kind | ValueError: invalid required procedure path=None
+t-38edeb49f9 3 gpt-6-luna complete= True cov= True kinds= ['sets'] qty= [{'source': 'unspecified; default one unit', 'unit': 'set', 'value': 1}] | repair_field= items.0.kind | CellDebt: item quantity must be a positive count path=['items', 0, 'quantity']
+t-43bc201724 2 claude-haiku-5.5 complete= None cov= None kinds= [] qty= [] | repair_field= items.0.kind | ValueError: no represented items path=None
+t-4818b794cc 3 gpt-6-luna complete= False cov= False kinds= ['dress'] qty= [1] | repair_field= items.0.kind | OK
+t-56b3551396 1 claude-haiku-5.5 complete= False cov= False kinds= ['product'] qty= [{'value': 1, 'unit': 'pair'}] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-58da11237f 1 claude-haiku-5.5 complete= False cov= False kinds= ['product'] qty= [{'value': 1, 'source': 'default'}] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-4c419a2ae3 2 claude-haiku-5.5 complete= None cov= None kinds= [] qty= [] | repair_field= items.0.kind | ValueError: no represented items path=None
+t-52bddabbe7 3 gpt-6-luna complete= False cov= False kinds= ['TV'] qty= [1] | repair_field= items.0.kind | ValueError: invalid required procedure path=None
+t-6d9462687c 1 claude-haiku-5.5 complete= False cov= False kinds= ['product'] qty= [1] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-43bc201724 3 gpt-6-luna complete= True cov= True kinds= ['something'] qty= [{'unit': 'unit', 'value': 1}] | repair_field= items.0.kind | OK
+t-6fd2a792df 1 claude-haiku-5.5 complete= False cov= False kinds= ['product'] qty= [1] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-56b3551396 2 claude-haiku-5.5 complete= False cov= False kinds= ['product'] qty= [{'value': 1, 'unit': 'pair'}] | repair_field= items.0.kind | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-58da11237f 2 claude-haiku-5.5 complete= None cov= None kinds= [] qty= [] | repair_field= items.0.kind | ValueError: no represented items path=None
+t-9bcd8e8a37 1 claude-haiku-5.5 complete= True cov= True kinds= ['product'] qty= [1] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-6d9462687c 2 claude-haiku-5.5 complete= False cov= False kinds= ['product'] qty= [1] | repair_field= items.0.kind | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-4c419a2ae3 3 gpt-6-luna complete= True cov= True kinds= ['Shirts'] qty= [1] | repair_field= items.0.kind | ValueError: uncovered request text: andthat'stheoneI'mcasting path=None
+t-58da11237f 3 gpt-6-luna complete= False cov= False kinds= ['router'] qty= [{'source': 'default', 'value': 1}] | repair_field= items.0.kind | CellDebt: item quantity must be a positive count path=['items', 0, 'quantity']
+t-6fd2a792df 2 claude-haiku-5.5 complete= None cov= None kinds= [] qty= [] | repair_field= items.0.kind | ValueError: no represented items path=None
+t-a38af7fbd2 1 claude-haiku-5.5 complete= False cov= True kinds= ['apparel'] qty= [1] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-9bcd8e8a37 2 claude-haiku-5.5 complete= None cov= None kinds= [] qty= [] | repair_field= items.0.kind | ValueError: no represented items path=None
+t-56b3551396 3 gpt-6-luna complete= False cov= False kinds= ['sneakers'] qty= [{'unit': 'pair', 'value': 1}] | repair_field= items.0.kind | CellDebt: item quantity must be a positive count path=['items', 0, 'quantity']
+t-9dd842ad5e 1 claude-haiku-5.5 complete= False cov= False kinds= ['footwear'] qty= [1] | repair_field= None | ValueError: single-variant cart declaration is not grounded path=None
+t-6d9462687c 3 gpt-6-luna complete= False cov= False kinds= ['something'] qty= [1] | repair_field= items.0.kind | OK
+t-6fd2a792df 3 gpt-6-luna complete= False cov= False kinds= ['cola'] qty= [1] | repair_field= items.0.kind | OK
+t-9bcd8e8a37 3 gpt-6-luna complete= True cov= True kinds= ['shirt'] qty= [1] | repair_field= items.0.kind | ValueError: uncovered request text: complete coverage claimed without a clause ledger path=None
+t-a9bf915ffc 1 claude-haiku-5.5 complete= False cov= False kinds= ['product'] qty= [1] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-a38af7fbd2 2 claude-haiku-5.5 complete= False cov= True kinds= ['sweater'] qty= [1] | repair_field= items.0.kind | ValueError: uncovered request text: complete coverage claimed without a clause ledger path=None
+t-a9bf915ffc 2 claude-haiku-5.5 complete= False cov= False kinds= ['product'] qty= [1] | repair_field= items.0.kind | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-a38af7fbd2 3 gpt-6-luna complete= False cov= True kinds= ['sweater or cardigan'] qty= [1] | repair_field= items.0.kind | ValueError: uncovered request text: complete coverage claimed without a clause ledger path=None
+t-b834e3e526 1 claude-haiku-5.5 complete= True cov= True kinds= ['apparel'] qty= [1] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-b47de9595e 1 claude-haiku-5.5 complete= True cov= True kinds= ['clothing'] qty= [1] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-a9bf915ffc 3 gpt-6-luna complete= False cov= False kinds= ['something'] qty= [1] | repair_field= items.0.kind | ValueError: unresolved clause: {"kind":"objective","quote":"Among those that fit, the cheapest one gets the lead role.","span":[364,422],"targets":["@price"]}; unknown targets ["@price"] path=None
+t-dea5de2a48 1 claude-haiku-5.5 complete= False cov= True kinds= ['product'] qty= [1] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-b834e3e526 2 claude-haiku-5.5 complete= True cov= True kinds= ['apparel'] qty= [1] | repair_field= items.0.kind | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-9dd842ad5e 2 claude-haiku-5.5 complete= None cov= None kinds= [] qty= [] | repair_field= None | ValueError: no represented items path=None
+t-dea5de2a48 2 claude-haiku-5.5 complete= None cov= None kinds= [] qty= [] | repair_field= items.0.kind | ValueError: no represented items path=None
+t-b47de9595e 2 claude-haiku-5.5 complete= True cov= True kinds= ['clothing'] qty= [1] | repair_field= items.0.kind | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-e0ee1dc390 1 claude-haiku-5.5 complete= True cov= True kinds= ['product'] qty= [1] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-e622afe641 1 claude-haiku-5.5 complete= True cov= True kinds= ['product'] qty= [1] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-cfa0144fb0 1 claude-haiku-5.5 complete= False cov= False kinds= ['footwear'] qty= [1] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-b834e3e526 3 gpt-6-luna complete= True cov= True kinds= ['sweatshirt or hoodie'] qty= [1] | repair_field= items.0.kind | OK
+t-e622afe641 2 claude-haiku-5.5 complete= True cov= True kinds= ['product'] qty= [1] | repair_field= items.0.kind | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-9dd842ad5e 3 gpt-6-luna complete= False cov= True kinds= ['footwear'] qty= [1] | repair_field= None | ValueError: monetary gap requires a sourced amount and literal unit path=None
+t-b47de9595e 3 gpt-6-luna complete= True cov= True kinds= ['sweater or cardigan'] qty= [1] | repair_field= items.0.kind | OK
+t-dea5de2a48 3 gpt-6-luna complete= False cov= True kinds= ['jam or marmalade'] qty= [1] | repair_field= items.0.kind | CellDebt: the requirement unit is not the unit its quote states path=['predicates', 1, 'unit']
+t-e622afe641 3 gpt-6-luna complete= True cov= True kinds= ['product'] qty= [1] | repair_field= items.0.kind | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-e0ee1dc390 2 claude-haiku-5.5 complete= None cov= None kinds= [] qty= [] | repair_field= items.0.kind | ValueError: no represented items path=None
+t-fa3dff6e42 1 claude-haiku-5.5 complete= True cov= True kinds= ['product'] qty= [1] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-cfa0144fb0 2 claude-haiku-5.5 complete= None cov= None kinds= [] qty= [] | repair_field= items.0.kind | ValueError: no represented items path=None
+t-fc0b16b797 1 claude-haiku-5.5 complete= False cov= False kinds= ['product'] qty= [1] | repair_field= None | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-e0ee1dc390 3 gpt-6-luna complete= True cov= True kinds= ['shirt'] qty= [1] | repair_field= items.0.kind | ValueError: uncovered request text: andI'mjusttickingitoffmylistbeforemonth-end path=None
+t-fa3dff6e42 2 claude-haiku-5.5 complete= None cov= None kinds= [] qty= [] | repair_field= items.0.kind | ValueError: no represented items path=None
+t-cfa0144fb0 3 gpt-6-luna complete= False cov= False kinds= ['footwear'] qty= [1] | repair_field= items.0.kind | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-fc0b16b797 2 claude-haiku-5.5 complete= False cov= False kinds= ['product'] qty= [1] | repair_field= items.0.kind | CellDebt: item kind must be words of its own quote path=['items', 0, 'kind']
+t-fa3dff6e42 3 gpt-6-luna complete= True cov= True kinds= ['footwear'] qty= [1] | repair_field= items.0.kind | OK
+t-fc0b16b797 3 gpt-6-luna complete= True cov= True kinds= ['glasses'] qty= [1] | repair_field= items.0.kind | CellDebt: the requirement value is not stated in its own quote path=['predicates', 1, 'value']

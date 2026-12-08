@@ -8,10 +8,10 @@
     },
     "multi_optimizer": {
       "primary": "v22",
-      "alternate": "v24"
+      "alternate": "v25"
     },
     "mixed_adaptive": {
-      "primary": "v23",
+      "primary": "v24",
       "alternate": "v21"
     }
   },
@@ -42,6 +42,29 @@
         },
         "multi_optimizer": {
           "alternate": "v24"
+        }
+      }
+    },
+    {
+      "reason": "After the paid real-model evaluation of the committed X0 v23 (a3321749, run 3) and M1 v24 (d1270695, run 4), further real-output repairs changed both engines' bytes, so X0 advances to v24 and M1 to v25. No build or release checkpoint was made of v23/v24 beyond those source commits.",
+      "evaluated": {
+        "X0 v23": "a3321749",
+        "M1 v24": "d1270695"
+      },
+      "from": {
+        "mixed_adaptive": {
+          "primary": "v23"
+        },
+        "multi_optimizer": {
+          "alternate": "v24"
+        }
+      },
+      "to": {
+        "mixed_adaptive": {
+          "primary": "v24"
+        },
+        "multi_optimizer": {
+          "alternate": "v25"
         }
       }
     }

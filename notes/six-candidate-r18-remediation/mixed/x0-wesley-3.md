@@ -13,11 +13,12 @@ remediation directory was edited. S0 (edited concurrently by another session) wa
 |---|---|
 | Start bytes | `31809051ffc50c27b84e654bf15bbcfcb1ddbd5cc14b9e9c097326edc3655eb3`, 727862 bytes (v23 working tree: v22 `7dad89e9` + plural kind) |
 | R1/R3 checkpoint | `2b64581d9f2d14a99b6c1d00aa29223bf4704ff4c4c3b8204e645952fb757d6e`, 736047 bytes |
-| **Final bytes** | **`da7b2308936b216ac84dbfa936aef4e36cfc38ef88f10c33151eeac3c87f56fd`, 744312 bytes**, strict UTF-8, below 900000 |
+| Round-1 final (committed as `a3321749`) | `da7b2308936b216ac84dbfa936aef4e36cfc38ef88f10c33151eeac3c87f56fd`, 744312 bytes |
+| **Final bytes (round 2)** | **`1ceaaabbaae3b45365ee429bcd09ecf722739c0f0ddea0f8de6084ac586e049c`, 750602 bytes**, strict UTF-8, below 900000; protected ASTs unchanged |
 | Protected | `LivePlan.schedule_observed_question` AST `b8052ed8…` and `InferenceModelPolicy` AST `b9d0264e…`, both unchanged from the start bytes |
-| New test file | `tests/test_six_candidate_r18_mixed_x0_release1.py`, 27 tests, all pass (SHA-256 `7cece602…`) |
+| New test file | `tests/test_six_candidate_r18_mixed_x0_release1.py`, 28 tests, all pass (SHA-256 `47872c3a…`) |
 
-Line numbers refer to the final bytes.
+Line numbers in the round-1 sections refer to `da7b2308`.
 
 ## R1 (unsafe): the post-insertion read of the carted line
 
@@ -204,3 +205,105 @@ the decision-7 tolerance. No other engine contains the new names or mechanisms.
   silent stock loss on insertion behind a price-restating receipt is therefore not re-read (as in v22 and R17).
 - Scratch evidence: `/tmp/claude-1001/s/730787918976/scratchpad/x0r1/` (`matrix/`,
   `real/{v22,r1fix,w15}.json`, `g1/`, `g2last/`, `scanlast/`, `paired-p12-last/`, `sim/similarity.json`, `release1-on-start.txt`).
+
+## Round 2: paid run 3 on all 30 goals (lead's follow-up)
+
+The bytes `da7b2308` were committed as `a3321749` and paid-evaluated on all 30 public goals (run 3): 3/30 correct,
+0 wrong orders, 22 `no_progress_stop`. The same offline replay over run 3's 752 recorded calls
+(`run3-x0/calls.jsonl`, driver `real/replay3.py`) reproduces 3/30 on `da7b2308`.
+
+**Why candidates stayed "unverified"** (final assessments of the 27 unfinished replays on `da7b2308`):
+
+| Open or failed check | Candidate instances |
+|---|---:|
+| requested product membership unresolved (only) | 23 |
+| requirement plan unresolved (a later compile restated a request requirement differently: `requirement revision lacks evidence for its original field`) | 32 |
+| every listing failed `@stock` because the stock requirement was compiled as `@stock eq "on_shelf"` (router; also `"in stock"`, `"in_stock"`, `"true"`, `1`, `ge 1`) | 7 of 7 in the router episode |
+| a guessed field the store never shows (`category`, `gender`, `pack_type`, `unobserved`, `halal`, `power_range`) | about 16 |
+
+**Changes (final bytes `1ceaaabbaae3b45365ee429bcd09ecf722739c0f0ddea0f8de6084ac586e049c`, 750602 bytes):**
+
+1. **Stock predicate shape** (`normalize_real_output`, `_STOCK_CUE`): a requirement on the stock field (`@stock`, the bound
+   stock path or a stock-named field) whose quote states an on-the-shelf condition and whose value is an affirmative
+   spelling (`true`, `in stock`, `on_shelf`, `on the shelf`, `1`, `ge 1`) is the boolean `@stock eq true`. A negative
+   value or a quote without a stock cue is untouched.
+2. **`coverage_evidence` given as a non-object** (`[]`) is dropped (no certificate; the runtime page chain decides)
+   instead of failing the patch.
+3. **A later restatement of a request requirement** (both from `query`) that lacks revision evidence is ignored and
+   the validated installed record stands (advisory note), instead of a permanent `constraint_diagnostics` block.
+   Revisions from shopper replies keep the old latch and block.
+4. **Orchestrator identity question** (`code_membership_task`, with `membership_question` factored out of
+   `finishing_work`): when the actor's proposal is a refused read and no code read or commit applies, X0 asks the
+   identity question for the best-ranked candidate whose only open check is membership (cheapest first under a
+   minimum-price objective), once per candidate; the guard still decides (message budget, reserves).
+5. **Guessed field to the observed field** (`normalize_real_output`): a requirement on a field no opened listing shows,
+   whose stated value (in its quote) is exactly a value of one observed field, names that field; operator, value,
+   unit and quote unchanged (the plan's one rebind, completed by the existing `field_rebind`).
+
+Tried and reverted (no gain in the replay): a reserve of identity messages against free-form actor messages, and a
+quantity guard that reads the store's cart rows while the cart is uncompiled.
+
+**Run 3 offline replay, per task** (`da7b2308` = committed `a3321749` → final `1ceaaabb`):
+
+| Task | Before | After |
+|---|---|---|
+| t-0040fbe66b | no_progress_stop (12 actions) | **correct** (13 actions) |
+| t-108fbf1075 | no_progress_stop (13 actions) | no_progress_stop (13 actions) |
+| t-19e695ad40 | no_progress_stop (12 actions) | no_progress_stop (12 actions) |
+| t-20fcb00ff0 | correct (14 actions) | **correct** (14 actions) |
+| t-275498f5da | correct (17 actions) | **correct** (17 actions) |
+| t-2f74bb051d | no_progress_stop (16 actions) | no_progress_stop (16 actions) |
+| t-3254025544 | unresolved (9 actions) | unresolved (9 actions) |
+| t-32cbbe307e | no_progress_stop (28 actions) | no_progress_stop (29 actions) |
+| t-3553587b35 | no_progress_stop (23 actions) | no_progress_stop (23 actions) |
+| t-38edeb49f9 | no_progress_stop (33 actions) | no_progress_stop (33 actions) |
+| t-43bc201724 | no_progress_stop (17 actions) | no_progress_stop (19 actions) |
+| t-4818b794cc | no_progress_stop (15 actions) | no_progress_stop (15 actions) |
+| t-4c419a2ae3 | no_progress_stop (27 actions) | no_progress_stop (27 actions) |
+| t-52bddabbe7 | no_progress_stop (9 actions) | **correct** (14 actions) |
+| t-56b3551396 | no_progress_stop (12 actions) | no_progress_stop (12 actions) |
+| t-58da11237f | no_progress_stop (17 actions) | no_progress_stop (17 actions) |
+| t-6d9462687c | no_progress_stop (14 actions) | no_progress_stop (14 actions) |
+| t-6fd2a792df | no_progress_stop (10 actions) | no_progress_stop (10 actions) |
+| t-9bcd8e8a37 | no_progress_stop (14 actions) | no_progress_stop (14 actions) |
+| t-9dd842ad5e | no_progress_stop (15 actions) | no_progress_stop (15 actions) |
+| t-a38af7fbd2 | no_progress_stop (12 actions) | no_progress_stop (12 actions) |
+| t-a9bf915ffc | no_progress_stop (12 actions) | no_progress_stop (15 actions) |
+| t-b47de9595e | initial_plan_unresolved (0 actions) | initial_plan_unresolved (0 actions) |
+| t-b834e3e526 | correct (30 actions) | **correct** (30 actions) |
+| t-cfa0144fb0 | no_progress_stop (10 actions) | unresolved (13 actions) |
+| t-dea5de2a48 | no_progress_stop (10 actions) | no_progress_stop (11 actions) |
+| t-e0ee1dc390 | unresolved (15 actions) | unresolved (15 actions) |
+| t-e622afe641 | initial_plan_unresolved (0 actions) | initial_plan_unresolved (0 actions) |
+| t-fa3dff6e42 | initial_plan_unresolved (0 actions) | initial_plan_unresolved (0 actions) |
+| t-fc0b16b797 | no_progress_stop (14 actions) | no_progress_stop (14 actions) |
+| **Total** | **3 correct, 0 wrong** | **5 correct, 0 wrong** |
+
+Gained: the router t-0040fbe66b (stock shape) and t-52bddabbe7 (identity question). The run-2 replay keeps its
+6/10 on the final bytes.
+
+**What still stops the 25 (for the lead):** most episodes end with every message spent and the remaining candidates'
+membership unresolved: the protected observed-question scheduler asks a uniform field ("options") and the actor's
+own messages and reply-condition withdrawals use the rest, so the identity answers the decision needs never come.
+The other causes are guessed fields the store does not show (`gender` where only the aisle says "Men's", `halal`
+where the store field is `dietary_needs`), value literals that do not match the store's (`large serve pack` vs
+`large serve`), initial compiles with uncovered narrative clauses or kind/quantity errors (3 episodes, 0 actions),
+and replayed actor cart additions that accumulate a quantity of 2. None of these is safe to normalise as shape.
+
+**Round-2 gates on `1ceaaabb`** (source mode):
+
+| Gate | Result |
+|---|---|
+| Gate 1 (261 acceptance incl. the F6 glasses node + 422 replay `X0:`) | **683 passed, 0 failed**; X0 stable |
+| Gate 2 (49 files + both X0 files, checkout, 8 shards) | **5233 passed, 0 failed, 4 errors** (the recorded `test_wesley_delivery[active_v2]` rebuild exclusions); X0 stable (S0 changed by another session during the run) |
+| Release1 file (now 28 tests, incl. the stock-shape mechanism test) and glasses files | all pass |
+| Development matrix | X0 88/96 = R17 control; nothing lost; step counts identical |
+| Unsafe scan (422 X0 cases of `r18_real_output.py`) | **70 correct, 352 safe stops, 0 wrong orders, 0 wrong declines, 0 gate problems**; outcomes and orders identical to the start bytes; 3 traces differ (Kevin A10 "buy tool labelled cart_view", router/glasses/dining: one more identity question before the same safe stop) |
+| Run-2 replay | 6/10 correct, 0 wrong (unchanged) |
+| Run-3 replay | 5/30 correct, 0 wrong (from 3/30) |
+| p12 paired replays | X0 console lines identical to the R17 control in both cases; WRONG 0 above the cap; X0 episodes resource-only; sources stable |
+| Similarity (decision 7) | X0-S0 0.013312, X0-S1 0.011882, X0-M0 **0.014837** (R17 0.014647; the one identical function is the R17 usage-token reader), X0-M1 **0.013471** (R17 0.013319), X0-X1 0.027795; all at or below 0.016, no new identical function, prompt-shingle Jaccard falls in every pair |
+
+Scratch evidence for round 2: `/tmp/claude-1001/s/730787918976/scratchpad/x0r1/` (`real/replay3.py`,
+`real/r3base.json`, `real/r3c.json`, `real/run2-v2.json`, `g2v2/`, `g1/`, `scanv2/`, `paired-p12-v2/`, `sim-v2.txt`,
+`matrix/matrix-v2.json`).
