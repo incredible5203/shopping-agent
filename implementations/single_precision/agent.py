@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.verification_fsm.v26"
+IMPLEMENTATION_ID = "single_precision.verification_fsm.v27"
 MISSING = object()
 
 
@@ -978,6 +978,12 @@ class VerificationFSM:
             return False
         if self.uncovered_financial_unit(self.query):
             self.compile_error = {"reason": "unowned_financial_unit", "source": self.query}
+            stated = [int(found.group(1)) for found in re.finditer(r"(?<![\w.+-])(\d+)\s+(?:messages?|questions?)\b[^.;!?\n]*\bfrom\s+your\s+side\b", self.query, re.I)]
+            if stated and self.rules.get("questions_limit") not in stated:
+                # The unowned operand is the stated message count: cite the
+                # limit it belongs to, not a money unit.
+                self.compile_error = {"reason": "questions_limit_not_source", "field": "rules.questions_limit", "value": self.rules.get("questions_limit"),
+                                      "instruction": "The request states its message limit from your side; give rules.questions_limit as that number."}
             return False
         monetary_verification_failed = not self.money_debts and self.unresolved_money_comparison(self.query)
         known_bounds = self.money_operators(self.query)
@@ -1947,6 +1953,11 @@ class VerificationFSM:
                         if key.endswith("path") and isinstance(value, list) and value[:1] == ["observation"]:
                             node[key] = value[1:]
             rebase(extracted)
+        for row in extracted.get("records", []) if isinstance(extracted, dict) and isinstance(extracted.get("records"), list) else []:
+            # An empty or null field slot is unbound (plan section 2), never
+            # the whole record: the declared unit, not the record, is a price's currency.
+            for key in [key for key, value in row.items() if key.endswith("_path") and value in ([], None)] if isinstance(row, dict) else []:
+                del row[key]
         self.adopt_declared_numerics(tool)
         if extracted:
             self.adopt_numeric_evidence(observation, extracted.get("conversions", []), extracted.get("number_formats", []), source=str(self.step))
@@ -3032,6 +3043,53 @@ class VerificationFSM:
     def selection_failure_context(self, scope):
         facts = [(key, fingerprint((row.attributes, row.price, row.currency, row.stock, row.seller, row.charges))) for key,row in sorted(self.listings.items()) if any(key == (identifier, sku) for identifier,sku,_ in scope)]
         return fingerprint((scope, self.items, self.rules, self.contract.get("objective"), facts))
+
+    @staticmethod
+    def repair_shape(previous, answer, cited):
+        """A repair answer as a whole contract: the contract itself, the
+        contract inside an echoed request envelope, or a patch of only the
+        cited paths, merged into the previous contract by item and condition
+        id. The drift check then sees exactly what changed."""
+        if not isinstance(previous, dict) or not isinstance(answer, dict):
+            return answer
+        if isinstance(answer.get("previous_contract"), dict) and "items" not in answer:
+            answer = answer["previous_contract"]
+        answer = {key: value for key, value in answer.items() if key in previous or key not in {"change_only", "opening", "validation_error", "query", "previous_contract"}}
+        if all(key in answer for key in ("items", "rules", "tools") if key in previous):
+            return answer
+        merged = copy.deepcopy(previous)
+        paths = [str(row.get("path") or row.get("field") or "") for row in cited if isinstance(row, dict)]
+        def overlay(target, patch):
+            for name, part in patch.items():
+                if isinstance(part, dict) and isinstance(target.get(name), dict):
+                    overlay(target[name], part)
+                else:
+                    target[name] = copy.deepcopy(part)
+        for key, value in answer.items():
+            if key != "items" or not isinstance(value, list) or not isinstance(merged.get("items"), list):
+                overlay(merged, {key: value})
+                continue
+            for patch in value:
+                if not isinstance(patch, dict):
+                    return answer
+                index = next((i for i, item in enumerate(merged["items"]) if isinstance(item, dict) and item.get("id") == patch.get("id")), 0 if len(merged["items"]) == len(value) == 1 else None)
+                if index is None:
+                    return answer
+                if f"items[{index}]" in paths:
+                    merged["items"][index] = copy.deepcopy(patch)
+                    continue
+                item = merged["items"][index]
+                for field_name, field_value in patch.items():
+                    if field_name != "constraints" or not isinstance(field_value, list) or not isinstance(item.get("constraints"), list):
+                        item[field_name] = copy.deepcopy(field_value)
+                        continue
+                    cited_rows = [int(found) for found in re.findall(rf"^items\[{index}\]\.constraints\[(\d+)\]$", "\n".join(paths), re.M)]
+                    for condition in field_value:
+                        at_index = next((i for i, row in enumerate(item["constraints"]) if isinstance(row, dict) and isinstance(condition, dict) and row.get("id") == condition.get("id")), cited_rows[0] if len(cited_rows) == len(field_value) == 1 else None)
+                        if at_index is None or at_index >= len(item["constraints"]):
+                            return answer
+                        item["constraints"][at_index] = copy.deepcopy(condition)
+        return merged
 
     @staticmethod
     def repair_drift(previous, repaired, cited):
@@ -7510,6 +7568,7 @@ class VerificationFSM:
                 self.items, self.tools, self.rules, self.contract, self.opening_claims = {}, {}, {}, {}, {}
                 if repaired is None:
                     break
+                repaired = self.repair_shape(original, repaired, cited)
                 drift = self.repair_drift(original, repaired, cited)
                 if drift:
                     self.emit("blocked", reason="repair_changed_uncited_fields", paths=drift[:6])

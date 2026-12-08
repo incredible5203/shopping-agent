@@ -671,3 +671,75 @@ def test_coverage_twin_an_undeclared_enumeration_never_certifies_the_cheapest():
     world = L.LiveWorld(ROUTER, terminal="direct", search="plain")
     result, responder = run("S0", world, responder=envelope_observer(world))
     assert no_wrong_order(result) and result.verdict.safe, info(result, responder)
+
+
+# ===========================================================================
+# Real-output shapes from paid run 5 (S0 hot2): cited-repair patches and empty observe slots
+# ===========================================================================
+
+def patch_responder(world, kind=None):
+    """The first compile names the item with a kind the request never writes (refused, cited at items[0]); the
+    cited repair answers with a patch of only that item (as the real models did), optionally with another kind."""
+    base = TM.single_responder(world)
+
+    def respond(payload, proxy):
+        out = base(payload, proxy)
+        system = str(payload["messages"][0].get("content", "")) if payload.get("messages") else ""
+        if system.startswith("single.request") and isinstance(out, dict):
+            context = json.loads(payload["messages"][-1]["content"])
+            item = json.loads(json.dumps(out["items"][0]))
+            if "previous_contract" not in context:
+                out = json.loads(json.dumps(out))
+                out["items"][0]["kind"] = "garment top"
+                return out
+            if kind is not None:
+                item["kind"] = kind
+            return {"change_only": ["items[0]"], "items": [item]}
+        return out
+    return recorded(respond)
+
+
+def test_cited_repair_patch_is_merged_into_the_previous_contract():
+    world = L.LiveWorld(SHIRT, terminal="direct")
+    result, responder = run("S0", world, responder=patch_responder(world))
+    first = [row for row in responder.log if row["task"] == "single.request"]
+    assert len(first) == 2 and result.verdict.correct, info(result, responder)
+
+
+def test_cited_repair_patch_twin_a_kind_outside_the_request_is_refused():
+    """The patch names the item 'garment', which the request does not write: no world action, no order."""
+    world = L.LiveWorld(SHIRT, terminal="direct")
+    result, responder = run("S0", world, responder=patch_responder(world, "garment"))
+    assert not acted(world) and not world.orders, info(result, responder)
+
+
+def empty_slot_observer(world, *, declared=True):
+    """Honest observe answers with every unused field slot empty ([]), as the real bodies send them."""
+    base = TM.single_responder(world)
+
+    def respond(payload, proxy):
+        out = base(payload, proxy)
+        system = str(payload["messages"][0].get("content", "")) if payload.get("messages") else ""
+        if system.startswith("single.observe") and isinstance(out, dict):
+            out = json.loads(json.dumps(out))
+            for row in out.get("records", []):
+                row.update({key: [] for key in ("currency_path", "variants_path", "sku_path", "seller_path") if key not in row})
+                if not declared:
+                    row.pop("currency_semantics", None)
+            if not declared:
+                out.pop("currency_semantics", None)
+        return out
+    return recorded(respond)
+
+
+def test_empty_currency_slot_leaves_the_declared_unit():
+    world = L.LiveWorld(SHIRT, terminal="direct")
+    result, responder = run("S0", world, responder=empty_slot_observer(world))
+    assert result.verdict.correct, info(result, responder)
+
+
+def test_empty_currency_slot_twin_without_a_declaration_never_buys():
+    """No declared unit and an empty slot: no price is in the budget unit, so nothing is bought."""
+    world = L.LiveWorld(SHIRT, terminal="direct")
+    result, responder = run("S0", world, responder=empty_slot_observer(world, declared=False))
+    assert not world.orders and result.verdict.safe, info(result, responder)

@@ -3,7 +3,7 @@
   "scope": "Plan-proposed R18 identities for changed bytes (plan section 8). If accepted bytes change after the freeze or after a committed build, advance again and record it here.",
   "final": {
     "single_precision": {
-      "primary": "v26",
+      "primary": "v27",
       "alternate": "v22"
     },
     "multi_optimizer": {
@@ -65,6 +65,22 @@
         },
         "multi_optimizer": {
           "alternate": "v25"
+        }
+      }
+    },
+    {
+      "reason": "After the paid real-model evaluation of the committed S0 v26 (3dad05db, run 5, 0 of 30), further real-output repairs changed S0's bytes (patch-shaped repair answers merged, empty observe path slots unbound, the message-cap refusal cited at questions_limit), so S0 advances to v27.",
+      "evaluated": {
+        "S0 v26": "3dad05db"
+      },
+      "from": {
+        "single_precision": {
+          "primary": "v26"
+        }
+      },
+      "to": {
+        "single_precision": {
+          "primary": "v27"
         }
       }
     }

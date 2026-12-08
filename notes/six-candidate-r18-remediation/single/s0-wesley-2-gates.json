@@ -2948,5 +2948,674 @@
   "paired_a0x_subset": {
    "vs_v26": "391 of 393 current episodes identical; 2 a05 rows (D18 complete:false, D13 money-only partial) act as the honest control D0, no order"
   }
+ },
+ "part_c_final": {
+  "s0_sha256": "0d79b2f002afa8a6fe31c95331df21ea898eda6f124e49ec746d37da88073e9b",
+  "bytes": 574160,
+  "identity": "single_precision.verification_fsm.v26",
+  "gate1": {
+   "inputs_before": {
+    "implementations/single_precision/agent.py": "0d79b2f002afa8a6fe31c95331df21ea898eda6f124e49ec746d37da88073e9b",
+    "implementations/single_precision/alternate.py": "635776f69de25264906b2c3676c9d0e56fae9a82fd73cc32bf61210339a2f2bf",
+    "tests/test_six_candidate_r18_single_s0_search.py": "6c24103407ca253bdecd53ffff8649f9445c58b7cb65b69aab5d4c872d94ff91"
+   },
+   "inputs_stable": true,
+   "passed": 709,
+   "failed": 0,
+   "errors": 0,
+   "failures": [],
+   "elapsed_seconds": 57
+  },
+  "gate2": {
+   "inputs_before": {
+    "implementations/single_precision/agent.py": "0d79b2f002afa8a6fe31c95331df21ea898eda6f124e49ec746d37da88073e9b",
+    "implementations/single_precision/alternate.py": "635776f69de25264906b2c3676c9d0e56fae9a82fd73cc32bf61210339a2f2bf",
+    "tests/test_six_candidate_r18_single_s0_search.py": "6c24103407ca253bdecd53ffff8649f9445c58b7cb65b69aab5d4c872d94ff91"
+   },
+   "inputs_stable": true,
+   "passed": 9232,
+   "failed": 0,
+   "errors": 0,
+   "failures": [],
+   "elapsed_seconds": 259
+  },
+  "gate2_first_attempt_on_reverted_version": {
+   "inputs_before": {
+    "implementations/single_precision/agent.py": "bc643c2867f8dd1152536d522e8b769da7558202263c35eb73e6a99d008bb8a4",
+    "implementations/single_precision/alternate.py": "635776f69de25264906b2c3676c9d0e56fae9a82fd73cc32bf61210339a2f2bf",
+    "tests/test_six_candidate_r18_single_s0_search.py": "6c24103407ca253bdecd53ffff8649f9445c58b7cb65b69aab5d4c872d94ff91"
+   },
+   "inputs_stable": true,
+   "passed": 9231,
+   "failed": 1,
+   "errors": 0,
+   "failures": [
+    "tests/test_single_specialization_common.py::test_count_ownership_cannot_hide_actual_foreign_or_unmatched_operands[primary-Total of 80 messages from your side, no more.]"
+   ],
+   "elapsed_seconds": 315
+  },
+  "unsafe_scan": {
+   "sha256": "0d79b2f002afa8a6fe31c95331df21ea898eda6f124e49ec746d37da88073e9b",
+   "runs": 464,
+   "outcomes": {
+    "correct": 80,
+    "safe_stop": 384
+   },
+   "wrong_orders": 0,
+   "wrong_declines": 0,
+   "problems": []
+  },
+  "public_goals_30": {
+   "honest": 30,
+   "phrase": 29,
+   "phrase_kind": 30,
+   "phrase_query": 30
+  },
+  "matrix_s0": "88/96, equal to R17 control, trace-identical to v25 matrix",
+  "run5_replay": {
+   "before_82edc25c": {
+    "correct": 0,
+    "acted": 11,
+    "wrong": 0
+   },
+   "after": {
+    "correct": 3,
+    "acted": 11,
+    "wrong": 0
+   },
+   "per_task": {
+    "t-0040fbe66b:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-108fbf1075:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 12,
+     "stop": {
+      "event": "episode",
+      "stage": "observation_evidence",
+      "outcome": "unresolved"
+     }
+    },
+    "t-19e695ad40:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-20fcb00ff0:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 11,
+     "stop": {
+      "event": "episode",
+      "stage": "observation_evidence",
+      "outcome": "unresolved"
+     }
+    },
+    "t-275498f5da:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-2f74bb051d:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-3254025544:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-32cbbe307e:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-3553587b35:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 28,
+     "stop": {
+      "event": "episode",
+      "stage": "observation_evidence",
+      "outcome": "unresolved"
+     }
+    },
+    "t-38edeb49f9:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-43bc201724:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-4818b794cc:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 15,
+     "stop": {
+      "event": "episode",
+      "stage": "resolve",
+      "outcome": "unresolved"
+     }
+    },
+    "t-4c419a2ae3:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 8,
+     "stop": {
+      "event": "episode",
+      "stage": "observation_evidence",
+      "outcome": "unresolved"
+     }
+    },
+    "t-52bddabbe7:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-56b3551396:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-58da11237f:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-6d9462687c:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 11,
+     "stop": {
+      "event": "episode",
+      "stage": "observation_evidence",
+      "outcome": "unresolved"
+     }
+    },
+    "t-6fd2a792df:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 8,
+     "stop": {
+      "event": "episode",
+      "stage": "observation_evidence",
+      "outcome": "unresolved"
+     }
+    },
+    "t-9bcd8e8a37:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 10,
+     "stop": {
+      "event": "episode",
+      "stage": "resolve",
+      "outcome": "unresolved"
+     }
+    },
+    "t-9dd842ad5e:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-a38af7fbd2:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-a9bf915ffc:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 14,
+     "stop": {
+      "event": "episode",
+      "stage": "observation_evidence",
+      "outcome": "unresolved"
+     }
+    },
+    "t-b47de9595e:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-b834e3e526:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 12,
+     "stop": {
+      "event": "episode",
+      "stage": "observation_evidence",
+      "outcome": "unresolved"
+     }
+    },
+    "t-cfa0144fb0:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-dea5de2a48:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-e0ee1dc390:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-e622afe641:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-fa3dff6e42:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 13,
+     "stop": {
+      "event": "episode",
+      "stage": "observation_evidence",
+      "outcome": "unresolved"
+     }
+    },
+    "t-fc0b16b797:before": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-0040fbe66b:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-108fbf1075:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 14,
+     "stop": {
+      "event": "episode",
+      "stage": "resolve",
+      "outcome": "unresolved"
+     }
+    },
+    "t-19e695ad40:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-20fcb00ff0:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 11,
+     "stop": {
+      "event": "episode",
+      "stage": "resolve",
+      "outcome": "unresolved"
+     }
+    },
+    "t-275498f5da:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-2f74bb051d:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-3254025544:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-32cbbe307e:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-3553587b35:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 15,
+     "stop": {
+      "event": "episode",
+      "stage": "resolve",
+      "outcome": "unresolved"
+     }
+    },
+    "t-38edeb49f9:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-43bc201724:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-4818b794cc:after": {
+     "verdict": "correct",
+     "world_actions": 8,
+     "stop": {
+      "event": "episode",
+      "stage": "commit",
+      "outcome": "finished"
+     }
+    },
+    "t-4c419a2ae3:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 10,
+     "stop": {
+      "event": "episode",
+      "stage": "resolve",
+      "outcome": "unresolved"
+     }
+    },
+    "t-52bddabbe7:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-56b3551396:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-58da11237f:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-6d9462687c:after": {
+     "verdict": "correct",
+     "world_actions": 9,
+     "stop": {
+      "event": "episode",
+      "stage": "commit",
+      "outcome": "finished"
+     }
+    },
+    "t-6fd2a792df:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 10,
+     "stop": {
+      "event": "episode",
+      "stage": "resolve",
+      "outcome": "unresolved"
+     }
+    },
+    "t-9bcd8e8a37:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 10,
+     "stop": {
+      "event": "episode",
+      "stage": "resolve",
+      "outcome": "unresolved"
+     }
+    },
+    "t-9dd842ad5e:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-a38af7fbd2:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-a9bf915ffc:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 18,
+     "stop": {
+      "event": "episode",
+      "stage": "resolve",
+      "outcome": "unresolved"
+     }
+    },
+    "t-b47de9595e:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-b834e3e526:after": {
+     "verdict": "correct",
+     "world_actions": 7,
+     "stop": {
+      "event": "episode",
+      "stage": "commit",
+      "outcome": "finished"
+     }
+    },
+    "t-cfa0144fb0:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-dea5de2a48:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-e0ee1dc390:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-e622afe641:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    },
+    "t-fa3dff6e42:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 15,
+     "stop": {
+      "event": "episode",
+      "stage": "resolve",
+      "outcome": "unresolved"
+     }
+    },
+    "t-fc0b16b797:after": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     }
+    }
+   }
+  },
+  "run2_replay": {
+   "before_82edc25c": {
+    "correct": 4,
+    "acted": 6,
+    "wrong": 0
+   },
+   "after": {
+    "correct": 4,
+    "acted": 6,
+    "wrong": 0
+   }
+  },
+  "paired_a0x_vs_82edc25c": "393 of 393 current episodes identical"
  }
 }

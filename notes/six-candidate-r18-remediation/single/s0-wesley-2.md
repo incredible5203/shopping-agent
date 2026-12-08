@@ -1,6 +1,7 @@
 # S0 R18 repair: release regression R2 and the real-output shapes of the paid evaluation (Wesley, round 2)
 
-This round has two parts.
+This round has three parts; Part C (below Part B) answers paid run 5 and gives the final bytes
+**`0d79b2f0`** (574160 bytes, identity still v26).
 - **Part A (R2).** Joined category labels made S0 stop at step 0. The fix was gated at the
   intermediate bytes `303f93f3`.
 - **Part B (hot1).** The paid real-model evaluation showed S0 completing 0 of 10 public goals on real
@@ -383,6 +384,122 @@ after each run.
 | Recorded real responses (Part B) | **4 of 10 correct, 6 of 10 act, 0 wrong** (v25: 0, 3, 0) |
 
 **Wrong orders: 0** in every run of both parts.
+
+## Part C: paid run 5 (S0 hot2, after `82edc25c` was committed as `3dad05db`)
+
+**Input.** Paid run 5 tested `82edc25c` on all 30 public goals: 0 correct, 11 reached a world action, 0
+wrong orders. Stops: compile 19, observation_evidence 9, resolve 2. The 261 real calls are in
+`notes/submissions/r18-paid-eval-2026-12-08/run5-s0/`. Unlike run 2, they include the real models'
+answers to the cited repairs.
+
+**Replay check.** The replay (`probes/paid_replay3.py` = `paid_replay2.py` with a `PAID_CALLS` path)
+reproduces run 5 on `82edc25c`: 0 correct, 11 acting.
+
+**Final bytes:** `0d79b2f002afa8a6fe31c95331df21ea898eda6f124e49ec746d37da88073e9b`, 574160 bytes.
+- The identity is still v26. These bytes changed after commit `3dad05db`; if the build rule requires
+  it, the lead advances the identity.
+- The policy and native ASTs are unchanged: `3b456094`, `28504605`, `465b1ed7`, `72601d59`.
+
+### What the compile stage refused, and how the real models answered the cited repairs
+
+- **The real models answer a cited repair with a patch.**
+  - The patch holds only the `change_only` paths, e.g. `{"items":[{"id":"cola","constraints":[…the
+    one cited condition…]}]}`. Some echo the request envelope instead, with `previous_contract`
+    holding the corrected contract.
+  - S0 read the patch as a whole contract. Every other field then looked removed, so the repair was
+    refused as `repair_changed_uncited_fields`.
+  - This was the final stop of 10 of the 19 compile stops: t-19e695ad40, t-2f74bb051d, t-3254025544,
+    t-38edeb49f9, t-52bddabbe7, t-56b3551396, t-b47de9595e, t-cfa0144fb0, t-e0ee1dc390,
+    t-fc0b16b797.
+- **`unowned_financial_unit`** (t-32cbbe307e, t-b47de9595e, t-cfa0144fb0, t-e0ee1dc390, and
+  t-9dd842ad5e's repair). The trigger was "Total of 3 messages from your side". The models compiled
+  `questions_limit: 0`, so S0's communication-count proof (value == compiled limit) failed, and the
+  message count was read as a "total" money operand. The citation therefore pointed the model at the
+  wrong field.
+- **Refusals that stay** (meaning, not shape):
+  - `condition_value_not_in_source_quote`: gender "men", and lens power 600 centi-diopter for
+    "+/- 6.00".
+  - `condition_unit_not_in_source_quote`: "USD_cents", "inch". The latter's repair patch
+    ("inches"→"inch" with value 43) is now merged; the merged contract still fails elsewhere.
+  - `item_not_a_source_literal`: kinds "multipack sharing bag", "men's sneakers walking shoes",
+    "women's sweater or cardigan" where the request says "…sweaters and cardigans".
+  - `uncovered_request_text`: whole background sentences missing from the ledger.
+  - Partial-money bodies with `coverage_complete:false`, an `unresolved_procedure_and_clarification`
+    reason, or an unresolved budget clause.
+  - One unparseable prose repair.
+
+### Why observation_evidence stopped live
+
+- The real observe bodies declare the unit correctly (`currency_semantics` "US cents" with the
+  verbatim description quote, 81 of 106 detail and search bodies).
+- But they also send empty field slots such as `currency_path: []`, and `at(record, [])` is the whole
+  record. So the record "had" a currency (a dict), the declared unit was never used, and no candidate
+  was priced in the budget unit: the `stop_stage` observation_evidence.
+- Plan section 2 already requires empty slots to be unbound at every read site.
+
+### The fix (line numbers at `0d79b2f0`)
+
+1. **`repair_shape`, applied before the existing drift check.** A repair answer
+   becomes a whole contract:
+   - the contract itself; or
+   - the contract inside an echoed envelope; or
+   - a patch merged into the previous contract. Items are matched by id, or the single item.
+     Conditions are matched by id, or by the single cited `items[i].constraints[j]` path. A cited
+     `items[i]` is replaced whole. Other dict fields are overlaid key by key.
+
+   Echo keys are dropped. The drift check and all compile checks then judge the merged contract
+   exactly as before, so a patch that changes uncited fields or invents meaning is still refused.
+2. **Citation of the message limit.** The refusal is kept. When the operand that
+   `uncovered_financial_unit` refuses is a stated "N messages … from your side" count that differs
+   from the compiled `questions_limit`, the cited error is now `questions_limit_not_source` on
+   `rules.questions_limit` instead of `unowned_financial_unit`.
+   - A first version owned such a count whatever limit was compiled. Gate 2 failed it:
+     `test_single_specialization_common.py::test_count_ownership_cannot_hide_actual_foreign_or_unmatched_operands[primary-Total of 80 messages from your side, no more.]`
+     requires a count that differs from the validated limit to stop before any action.
+   - That version was reverted, and every gate was rerun on the final bytes.
+3. **Observe record bindings :1950-1955.** Empty or null `*_path` slots are dropped (unbound). The
+   record `path` itself is untouched.
+
+### Per-task outcome on run 5's recorded real responses (offline)
+
+Before: `82edc25c`, which reproduces live run 5. After: `0d79b2f0`.
+
+| Task | Before | After | Remaining cause |
+|---|---|---|---|
+| t-4818b794cc | 15 actions, resolve | **correct**, 8 actions | |
+| t-6d9462687c | 11 actions, observation_evidence | **correct**, 9 actions | |
+| t-b834e3e526 | 12 actions, observation_evidence | **correct**, 7 actions | |
+| t-108fbf1075, t-20fcb00ff0, t-3553587b35, t-4c419a2ae3, t-6fd2a792df, t-a9bf915ffc, t-fa3dff6e42 | observation_evidence | resolve | Now priced. The compiled field name (e.g. `halal`, `collar`) differs from the observed fact name, and the offline honest stand-in relation never rebinds it; a live relation model may. t-fa3dff6e42 ends on the retained-condition block. |
+| t-9bcd8e8a37 | resolve | resolve | as above |
+| t-32cbbe307e, t-b47de9595e, t-cfa0144fb0, t-e0ee1dc390 | compile | compile | Compiled `questions_limit: 0` against "3 messages from your side". The refusal is kept and now cited at `rules.questions_limit`. The recorded repairs answered the old money-unit citation, so the replay cannot show the new answer; a patch `{"rules":{"questions_limit":3}}` would merge. |
+| 12 other tasks | compile | compile | Meaning refusals (see above): uncovered background sentences, a kind that is not request text, a value or unit not in its quote, unresolved partial-money claims, one unparseable repair |
+| **Total** | **0 correct, 11 act** | **3 correct, 11 act, 0 wrong** | |
+
+Run 2's recorded responses are unchanged: 4 of 10 correct, 6 act, 0 wrong, before and after.
+
+### Cases (appended; 50 in the search file)
+
+| Case | `82edc25c` | `0d79b2f0` |
+|---|---|---|
+| `test_cited_repair_patch_is_merged_into_the_previous_contract` (kind "garment top" refused at items[0], answered with an items-only patch) | fail | pass |
+| twin `test_cited_repair_patch_twin_a_kind_outside_the_request_is_refused` (patch kind "garment") | pass | pass |
+| `test_empty_currency_slot_leaves_the_declared_unit` | fail | pass |
+| twin `test_empty_currency_slot_twin_without_a_declaration_never_buys` | pass | pass |
+
+### Gates at `0d79b2f0`
+
+| Gate | Result |
+|---|---|
+| Gate 1: 606 entries + 50 search nodes | **709 passed, 0 failed** (inputs stable) |
+| Gate 2: 64 files | **9232 passed, 0 failed** (inputs stable). The first run, on the reverted version, failed the one node named above. |
+| Matrix | **S0 88/96** = R17 control, trace-identical to the v25 matrix |
+| 30 public goals, four compiles | 30 / 29 / 30 / 30 finished, every R17 finish kept, 0 wrong (unchanged) |
+| Unsafe scan | **464 runs: 80 correct, 384 safe stops, 0 wrong orders, 0 wrong declines** |
+| Similarity vs R17 | S0-S1 0.043774, S0-M0 0.015749, S0-M1 0.014136, S0-X0 0.013358, S0-X1 0.011960: all below R17 and at or below 0.016; no identical function; prompt Jaccard below R17 |
+| Paired a06/a07 subset | all 393 current episodes identical to `82edc25c` |
+| Protected ASTs | policy `3b456094`, `interpret_listing` `28504605`, `profile_store` `465b1ed7`, `relation_checks` `72601d59`: unchanged |
+
+**Wrong orders: 0.**
 
 ## Similarity (`candidate_structure.audit`, unmodified)
 
