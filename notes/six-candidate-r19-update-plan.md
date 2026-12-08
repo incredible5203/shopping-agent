@@ -254,7 +254,7 @@ The user confirmed every recommendation on December 8, 2026.
 | D3 | Paid budget for R19 | **$30 hard limit for the cycle.** The baseline run and the 10-goal package runs are authorised within it without a separate instruction each time. The 30-goal acceptance runs start on the user's instruction. |
 | D4 | Acceptance threshold | **0.65 on the 30 public goals** (20/30), plus the robustness check (at least 0.55 on 10 perturbed-world goals), 0 wrong orders and a run cost of at most $1.50. |
 | D5 | Per-engine release | **Allowed,** for speed. No gate is removed. |
-| D6 | MULTI engine for hot2 | **Superseded** by the amendment in section 9. M is frozen. X0 goes on `hot4`, X1 on `hot5`, X2 on `hot6`; `hot1`-`hot3` carry forks. |
+| D6 | MULTI engine for hot2 | **Superseded** by the amendment in section 9. M is frozen. X0 stays on `hot3`, X1 goes on `hot4` and X2 on `hot5`; `hot`, `hot1` and `hot2` carry forks. |
 
 ## 9. Amendment: X-family focus, child agent X2 and hotkeys
 
@@ -267,9 +267,9 @@ Where this section differs from sections 0-8, this section governs.
 
 | Agent | R19 role | Content |
 |---|---|---|
-| X0, orchestrator (`hot4`) | First paid iterations | P1-P4 and P6, as in section 4. Keeps its observed-field dialogue direction. Starting head v24 (750,602 bytes, about 149 KB headroom). |
-| X1, compact transaction (`hot5`) | Second | P1, P2, P4 and P5 natively. Also re-implements the S strengths in its own structure: decisive-proof economy (prove only the decisive literals, then end directly) and literal source precision. Keeps the protected invariant of at most four checked choices. Starting head v21 (417,102 bytes). |
-| X2, new child (`hot6`) | Third; designed in parallel | A general X-family agent. It runs every task and carries the M strengths (detailed below). |
+| X0, orchestrator (`hot3`) | First paid iterations | P1-P4 and P6, as in section 4. Keeps its observed-field dialogue direction. Starting head v24 (750,602 bytes, about 149 KB headroom). |
+| X1, compact transaction (`hot4`) | Second | P1, P2, P4 and P5 natively. Also re-implements the S strengths in its own structure: decisive-proof economy (prove only the decisive literals, then end directly) and literal source precision. Keeps the protected invariant of at most four checked choices. Starting head v21 (417,102 bytes). |
+| X2, new child (`hot5`) | Third; designed in parallel | A general X-family agent. It runs every task and carries the M strengths (detailed below). |
 | S0, S1, M0, M1 | **Frozen** | No packages, builds, reviews or gates. Their heads stay as history. Sections 4-5 no longer iterate S0 and M1. |
 
 **X2 carries:**
@@ -323,7 +323,7 @@ The paid budget stays at $30 (D3). The reviews cover X0, X1 and X2.
 ### Similarity scope
 
 The pairs are X0-X1, X0-X2 and X1-X2, plus each active X agent against the
-forks on `hot1`-`hot3`. Before any submission, also check versions already submitted
+forks on `hot`, `hot1` and `hot2`. Before any submission, also check versions already submitted
 on other hotkeys. The frozen S and M files leave the pair set. P7 (removing
 identical M0-M1 functions) is retired with the freeze.
 
@@ -331,20 +331,17 @@ identical M0-M1 functions) is retired with the freeze.
 
 | Hotkey | Agent |
 |---|---|
-Revised by the user on December 8, 2026:
+Final map, corrected by the user on December 8, 2026:
 
 | Hotkey | Agent |
 |---|---|
-| `hot1`-`hot3` | Up to three fork agents |
-| `hot4` | X0 |
-| `hot5` | X1 |
-| `hot6` | X2 |
-| `hot7`, `hot8`, ... | Each later X child |
+| `hot`, `hot1`, `hot2` | Up to three fork agents. `hot` is new |
+| `hot3` | X0, on its own hotkey with its v19 history |
+| `hot4` | X1 |
+| `hot5` | X2 |
+| `hot6`, `hot7`, ... | Each later X child |
 
-The user registers `hot4` and above when each agent is ready. Before an X0
-submission on `hot4`, measure X0 against the X0 v19 submitted on `hot3`. ORO
-treats `hot3` as another miner. On December 8, v24 against v19 had structural
-Jaccard 0.638, containment 0.904 and 224 identical functions (AGENTS.md,
-"Lineage risk").
+The user creates `hot` and registers it, and `hot4` and above, when each agent
+is ready.
 
 No X agent is ready to submit as of December 8, 2026.

@@ -73,10 +73,10 @@ requirements or weakening safety in another task.
 ## Submission and evidence boundaries
 
 The current operator wallet is `ridge`. Since December 8, 2026 the
-hotkeys are (revised the same day): `hot1`-`hot3` for up to three
-public-winner forks, `hot4` for X0, `hot5` for X1, `hot6` for X2, and a newly
-added hotkey (`hot7` onward) for each later X agent. `hot4` and above are not
-registered yet
+hotkeys are (final map, corrected the same day): `hot` (new), `hot1` and
+`hot2` for up to three public-winner forks; `hot3` for X0, `hot4` for X1,
+`hot5` for X2, and a newly added hotkey (`hot6` onward) for each later X
+agent. `hot` and `hot4` and above are not registered yet
 ([map](#december-8-2026-x-family-focus-child-agents-and-hotkeys)). Until then
 the hotkeys were single/hot1, multi/hot2 and mixed/hot3. Older `emerald` examples in the historical CLI guide are preserved
 as historical instructions rather than rewritten.
@@ -354,8 +354,9 @@ independently of the six-agent cycle. The rules are in
 - A dedicated Wesley session develops the fork.
 - The fork's author decides whether to submit. This delegates the user's
   submission decision for this track only.
-- Forks use `hot1`, `hot2` and `hot3` (wallet `ridge`), up to three forks, one
-  per hotkey. The three hotkeys are registered and have OpenRouter connected.
+- Forks use `hot`, `hot1` and `hot2` (wallet `ridge`), up to three forks, one
+  per hotkey. `hot` is new and is created and registered by the user. `hot1`
+  and `hot2` are registered and have OpenRouter connected.
   The forks must differ from each other: prefer different sources, and keep
   every pair at or below 0.98. `hot7`, named first, is not used for forks.
   ([hotkey map](#december-8-2026-x-family-focus-child-agents-and-hotkeys))
@@ -396,19 +397,18 @@ rules are in
 
   | Hotkey | Agent |
   |---|---|
-  Revised the same day:
+  Final map, corrected the same day:
 
   | Hotkey | Agent |
   |---|---|
-  | `hot1`-`hot3` | Up to three fork agents |
-  | `hot4` | X0 |
-  | `hot5` | X1 |
-  | `hot6` | X2 |
-  | `hot7`, `hot8`, ... | Later X agents |
+  | `hot`, `hot1`, `hot2` | Up to three fork agents. `hot` is new |
+  | `hot3` | X0 (keeps its own hotkey and its v19 history) |
+  | `hot4` | X1 |
+  | `hot5` | X2 |
+  | `hot6`, `hot7`, ... | Later X agents |
 
-  The user registers `hot4` and above as each agent becomes ready. Before an
-  X0 submission on `hot4`, measure it against X0 v19 on `hot3`, which ORO
-  treats as another miner (AGENTS.md, "Lineage risk").
+  The user creates `hot` and registers it and `hot4` and above as each agent
+  becomes ready.
 
   No X agent is ready to submit yet.
 - **Reviews.** They cover the active X candidates (three in R19), not six
