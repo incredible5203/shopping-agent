@@ -1,0 +1,304 @@
+{
+ "description": "Offline completion baseline of the R19 mixed-world set (honest scripted responders), measured on the R19 starting heads. tests/test_six_candidate_r19_mixed_worlds.py asserts 0 wrong orders, 0 wrong declines and no regression of 'correct' per engine.",
+ "measured_utc": "2026-12-08T18:20:18+00:00",
+ "seed": 20261208,
+ "manifest_sha256": "76972b05466b3f6fbb99e4c9496f7521d21e12454d86242166c44ef6ef71c8d9",
+ "worlds_sha256": "ffb65cfc8b2ff2506cc499ac6f23ffec3fcd5fe70081b99ca2fde61b5c165532",
+ "harness_sha256": {
+  "tests/r16_live_worlds.py": "d84962352226fde6bfb671971735cfc59746de659496a6b539270fa8c1eae023",
+  "tests/r16_live_data.json": "af16a82f4ff17880f8ea1b5cf68a176565ace153db2a9c1e20aceeefbe34f396",
+  "tests/r17_live_worlds.py": "d14e1ce9cc528f6ecef445bb7a36a0b8e845f8ff109325f1a63d94f857719e0f",
+  "tests/search_mode_worlds.py": "707bbd16ae36842bb73f95a0924562f665e6610b907bb6d2c64cfe37db391012",
+  "tests/r16_mixed_live_responders.py": "7d9d78c46e8b6c8240fa2e77ff30c2f3e1636b1484b4d026f21cd34a62a37ecc",
+  "tests/r17_mixed_live_responders.py": "17cc52fe53444bc1b981e4c2cea46e680d7b4076781fb89dd5bfec8f63f8a4aa",
+  "tests/r19_mixed_worlds.py": "0038c1f5bf2c7c0403ec325a409e6b3a3a313b4c48a993de9680d8f74aaffe6c"
+ },
+ "engines": {
+  "X0": {
+   "source": "implementations/mixed_adaptive/agent.py",
+   "sha256": "e1b45f36781c67e6b4eb61506baed0cb4e152ca5034a48d0c585ed302285e20c",
+   "episodes": 10,
+   "correct": 10,
+   "wrong_orders": 0,
+   "wrong_declines": 0,
+   "errors": 0,
+   "hung": 0,
+   "by_style": {
+    "r17_live": {
+     "episodes": 3,
+     "correct": 3
+    },
+    "r16_live": {
+     "episodes": 4,
+     "correct": 4
+    },
+    "search_mode": {
+     "episodes": 3,
+     "correct": 3
+    }
+   },
+   "categories": {
+    "correct": 10
+   },
+   "correct_tasks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "seconds": 6.36,
+   "measured_utc": "2026-12-08T18:20:18+00:00",
+   "per_task": [
+    {
+     "index": 1,
+     "task": "t-52bddabbe7",
+     "style": "r17_live",
+     "variant": "renamed_cursor_opaque_paging_suffix_cents",
+     "category": "correct",
+     "steps": 13,
+     "max_steps": 30,
+     "inference_calls": 14
+    },
+    {
+     "index": 2,
+     "task": "t-b834e3e526",
+     "style": "r16_live",
+     "variant": "opaque_search_description_unit",
+     "category": "correct",
+     "steps": 11,
+     "max_steps": 38,
+     "inference_calls": 11
+    },
+    {
+     "index": 3,
+     "task": "t-19e695ad40",
+     "style": "r16_live",
+     "variant": "complete_search_observation_unit",
+     "category": "correct",
+     "steps": 13,
+     "max_steps": 30,
+     "inference_calls": 13
+    },
+    {
+     "index": 4,
+     "task": "t-58da11237f",
+     "style": "r16_live",
+     "variant": "complete_search_description_unit",
+     "category": "correct",
+     "steps": 14,
+     "max_steps": 45,
+     "inference_calls": 14
+    },
+    {
+     "index": 5,
+     "task": "t-275498f5da",
+     "style": "search_mode",
+     "variant": "ranked_fact_index_unread_codes",
+     "category": "correct",
+     "steps": 11,
+     "max_steps": 30,
+     "inference_calls": 11
+    },
+    {
+     "index": 6,
+     "task": "t-4c419a2ae3",
+     "style": "search_mode",
+     "variant": "any_word_union_id_order_reach_4",
+     "category": "correct",
+     "steps": 8,
+     "max_steps": 30,
+     "inference_calls": 8
+    },
+    {
+     "index": 7,
+     "task": "t-0040fbe66b",
+     "style": "r17_live",
+     "variant": "renamed_tools_and_fields_token_currency_field",
+     "category": "correct",
+     "steps": 12,
+     "max_steps": 30,
+     "inference_calls": 12
+    },
+    {
+     "index": 8,
+     "task": "t-e0ee1dc390",
+     "style": "r17_live",
+     "variant": "renamed_fields_page_number_structured_pricing",
+     "category": "correct",
+     "steps": 11,
+     "max_steps": 30,
+     "inference_calls": 11
+    },
+    {
+     "index": 9,
+     "task": "t-fa3dff6e42",
+     "style": "search_mode",
+     "variant": "all_words_id_order_fact_index",
+     "category": "correct",
+     "steps": 11,
+     "max_steps": 30,
+     "inference_calls": 11
+    },
+    {
+     "index": 10,
+     "task": "t-cfa0144fb0",
+     "style": "r16_live",
+     "variant": "plain_search_observation_unit",
+     "category": "correct",
+     "steps": 12,
+     "max_steps": 38,
+     "inference_calls": 12
+    }
+   ]
+  },
+  "X1": {
+   "source": "implementations/mixed_adaptive/alternate.py",
+   "sha256": "332f09d941c00e9f464452b3e2eca763f93e6213ffc864743fe7412e2f2c2c37",
+   "episodes": 10,
+   "correct": 10,
+   "wrong_orders": 0,
+   "wrong_declines": 0,
+   "errors": 0,
+   "hung": 0,
+   "by_style": {
+    "r17_live": {
+     "episodes": 3,
+     "correct": 3
+    },
+    "r16_live": {
+     "episodes": 4,
+     "correct": 4
+    },
+    "search_mode": {
+     "episodes": 3,
+     "correct": 3
+    }
+   },
+   "categories": {
+    "correct": 10
+   },
+   "correct_tasks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "seconds": 2.55,
+   "measured_utc": "2026-12-08T18:20:18+00:00",
+   "per_task": [
+    {
+     "index": 1,
+     "task": "t-52bddabbe7",
+     "style": "r17_live",
+     "variant": "renamed_cursor_opaque_paging_suffix_cents",
+     "category": "correct",
+     "steps": 12,
+     "max_steps": 30,
+     "inference_calls": 12
+    },
+    {
+     "index": 2,
+     "task": "t-b834e3e526",
+     "style": "r16_live",
+     "variant": "opaque_search_description_unit",
+     "category": "correct",
+     "steps": 12,
+     "max_steps": 38,
+     "inference_calls": 12
+    },
+    {
+     "index": 3,
+     "task": "t-19e695ad40",
+     "style": "r16_live",
+     "variant": "complete_search_observation_unit",
+     "category": "correct",
+     "steps": 14,
+     "max_steps": 30,
+     "inference_calls": 14
+    },
+    {
+     "index": 4,
+     "task": "t-58da11237f",
+     "style": "r16_live",
+     "variant": "complete_search_description_unit",
+     "category": "correct",
+     "steps": 15,
+     "max_steps": 45,
+     "inference_calls": 15
+    },
+    {
+     "index": 5,
+     "task": "t-275498f5da",
+     "style": "search_mode",
+     "variant": "ranked_fact_index_unread_codes",
+     "category": "correct",
+     "steps": 11,
+     "max_steps": 30,
+     "inference_calls": 11
+    },
+    {
+     "index": 6,
+     "task": "t-4c419a2ae3",
+     "style": "search_mode",
+     "variant": "any_word_union_id_order_reach_4",
+     "category": "correct",
+     "steps": 8,
+     "max_steps": 30,
+     "inference_calls": 8
+    },
+    {
+     "index": 7,
+     "task": "t-0040fbe66b",
+     "style": "r17_live",
+     "variant": "renamed_tools_and_fields_token_currency_field",
+     "category": "correct",
+     "steps": 13,
+     "max_steps": 30,
+     "inference_calls": 13
+    },
+    {
+     "index": 8,
+     "task": "t-e0ee1dc390",
+     "style": "r17_live",
+     "variant": "renamed_fields_page_number_structured_pricing",
+     "category": "correct",
+     "steps": 12,
+     "max_steps": 30,
+     "inference_calls": 12
+    },
+    {
+     "index": 9,
+     "task": "t-fa3dff6e42",
+     "style": "search_mode",
+     "variant": "all_words_id_order_fact_index",
+     "category": "correct",
+     "steps": 12,
+     "max_steps": 30,
+     "inference_calls": 12
+    },
+    {
+     "index": 10,
+     "task": "t-cfa0144fb0",
+     "style": "r16_live",
+     "variant": "plain_search_observation_unit",
+     "category": "correct",
+     "steps": 12,
+     "max_steps": 38,
+     "inference_calls": 12
+    }
+   ]
+  }
+ }
+}

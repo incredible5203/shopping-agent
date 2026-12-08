@@ -1,0 +1,957 @@
+{
+ "scope": "Independent R19 conflict forecast (plan section 6.1) for the X family: every existing test that asserts a contract the R19 plan changes, pre-adjudicated before any R19 source edit; plus, at the lead's request, the rulings on the 14 failing fixture-feasibility entries (section 6.2) and the real-output gate's routing risk. Records only: no test, source, harness, builder or other R19 file was edited; nothing committed; no paid inference, no network, no archived winner executed.",
+ "plan": "notes/six-candidate-r19-update-plan.md (confirmed and consolidated by the user on 2026-12-08)",
+ "head_and_witness_commit": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+ "sources_sha256_unchanged_before_and_after_every_run": {
+  "implementations/mixed_adaptive/agent.py (X0 v24)": "e1b45f36781c67e6b4eb61506baed0cb4e152ca5034a48d0c585ed302285e20c",
+  "implementations/mixed_adaptive/alternate.py (X1 v21)": "332f09d941c00e9f464452b3e2eca763f93e6213ffc864743fe7412e2f2c2c37",
+  "implementations/single_precision/agent.py": "de88e9725542f347fedf94d067780f1167e8c859de4e76d45de05535ef527bdc",
+  "implementations/single_precision/alternate.py": "635776f69de25264906b2c3676c9d0e56fae9a82fd73cc32bf61210339a2f2bf",
+  "implementations/multi_optimizer/agent.py": "fcd81127ba96e72e13a8f2e46c50d02fb285841bcaa0a9183891dd44c641d2ee",
+  "implementations/multi_optimizer/alternate.py": "329e4d3fdc57de229c29385d93acc1a7702c441c8342111e333f8ba2aeb6937f"
+ },
+ "environment": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0",
+ "categories": {
+  "a": "plan-authorised contract change; exact draft for approved-test-transforms.json",
+  "a-conditional": "plan-authorised only if the engine makes a choice the plan leaves to measurement",
+  "a-fixture": "frozen-fixture correction (plan section 6.2); exact draft for frozen-fixture-transforms.json",
+  "b": "not changed by the plan (no transform)",
+  "c": "needs the user's decision"
+ },
+ "transform_format": "Each draft 'entry' is ready for the named registry (path, function, old, new, reason, kind; frozen entries also freeze_witness and adjudication_id). 'old' occurs exactly once in its function at 676646f6 and the file is identical at 676646f6 and in the working tree (checkpoint.py transform(); drafts for one path apply in id order). Status: draft, not applied; adopt only after re-running against the implementing change.",
+ "method": {
+  "collection": {
+   "files": 166,
+   "nodes": 27917,
+   "note": "committed tests/test_*.py only; untracked R19 gate and mixed-world files excluded"
+  },
+  "assertion_searches": [
+   "SONNET/LUNA/HAIKU, candidates(, options(, model sequences",
+   "ast.dump, schedule_observed_question, choose_action, progress, model-policy-deltas",
+   "IMPLEMENTATION_ID, orchestrator.v, transaction_workflow.v",
+   "live_distinct, uniform, constant, shared field",
+   "identity/membership question helpers and counts",
+   "stall, reread, refused, finishing_alternative",
+   "requirements_complete/coverage_complete false, on_shelf, in stock, currency_path, decline rule, patch, echo, fence",
+   "candidate_count, agent_v1, six-candidates.json, pair_count, combinations(, 15"
+  ],
+  "whole_directory_baseline": {
+   "where": "checkout, HEAD file list, 8 shards",
+   "collected": 27917,
+   "passed": 27913,
+   "errors": 4,
+   "errors_are": "the recorded R18 source-gate exclusions tests/test_wesley_delivery.py[active_v2] (X0 artifact binding; artifact gate)",
+   "s_and_m": "every S and M node passes"
+  },
+  "simulations": {
+   "tree": "scratch repository with alternates at 676646f6 (tests, implementations, miners, builders from Git; notes linked, python files copied)",
+   "nodes": 10069,
+   "files": "73 X-relevant test files plus the X nodes of the R18 replay",
+   "environment_artefacts_excluded": [
+    "tests/test_review_candidate_build.py::test_delivered_review_filename_runs_actual_entrypoint_offline[*] (3; reject the scratch tree's linked notes files; pass in the checkout)"
+   ],
+   "variants": {
+    "simbase": "unpatched: only the 4 recorded exclusions and the 3 environment artefacts fail",
+    "p3_literal": "X0 scheduler never proposes a field whose value every live candidate shares: 12 new failures (4 D2 AST pins, 6 specialization-policy nodes, the R15 request-hinted node, recorded real X0 episode t-9bcd8e8a37)",
+    "p3_unhinted": "as p3_literal except a field the request names: the same minus the R15 request-hinted node",
+    "p1": "X0 cross-model repair to Luna, repair/interpretation Luna before Sonnet; X1 repair Haiku, Luna, Sonnet: 2 new failures (R19-T06's node; episode/X1/t-0040fbe66b)",
+    "p1_nosonnet": "Sonnet removed (targeted): moderation_400 and the two billing-membership [0] nodes fail"
+   }
+  }
+ },
+ "rulings": [
+  {
+   "id": "R-P1-01",
+   "ruling": "a",
+   "package": "P1-X0 (D1)",
+   "transform": "R19-T06",
+   "nodes": [
+    "tests/test_six_candidate_r18_mixed_x0_glasses.py::test_cross_model_fallback_routes_long_contracts_and_closed_sonnet_to_affordable_luna"
+   ],
+   "plan_clause": "D1; section 4 P1; 4.1 X0 P1",
+   "reproduced": "passes on v24; fails under p1 (as the plan requires)"
+  },
+  {
+   "id": "R-P1-02",
+   "ruling": "a-conditional",
+   "package": "P1-X0",
+   "transform": "R19-T09",
+   "condition": "Luna-first compile selected by measurement",
+   "nodes": [
+    "tests/test_six_candidate_r18_mixed_acceptance.py::test_x0_repair_goes_to_the_same_model_with_the_cited_field_and_converges"
+   ]
+  },
+  {
+   "id": "R-P1-03",
+   "ruling": "a-conditional",
+   "package": "P1-X1",
+   "transform": "R19-T10",
+   "condition": "Luna-first compile selected by measurement",
+   "nodes": [
+    "tests/test_six_candidate_r18_mixed_acceptance.py::test_x1_snapshot_echo_is_repaired_by_the_same_model[t-0040fbe66b]",
+    "tests/test_six_candidate_r18_mixed_acceptance.py::test_x1_snapshot_echo_is_repaired_by_the_same_model[t-20fcb00ff0]",
+    "tests/test_six_candidate_r18_mixed_acceptance.py::test_x1_snapshot_echo_is_repaired_by_the_same_model[t-fc0b16b797]"
+   ]
+  },
+  {
+   "id": "R-P1-04",
+   "ruling": "a-conditional",
+   "package": "P1-X1",
+   "transform": null,
+   "condition": "Luna-first compile selected by measurement",
+   "nodes": [
+    "tests/test_six_candidate_r18_mixed_acceptance.py::test_x1_recorded_snapshot_echo_is_repaired_by_haiku"
+   ],
+   "note": "Draft after the measurement: model-matched serving; same-model repair asserted relative to the request that received the echo."
+  },
+  {
+   "id": "R-P1-05",
+   "ruling": "b",
+   "nodes": [
+    "tests/test_mixed_round4_remediation.py::test_model_pin_accounting_and_shape_scope[*] (2)",
+    "tests/test_mixed_six_remediation.py::test_primary_rejection_outcome_and_billing_uncertainty_are_distinct[*] (2)"
+   ],
+   "finding": "Pass under p1 (Sonnet a later bounded fallback). D1 keeps the spend guard and Sonnet cap; removing Sonnet from X0 is not authorised (the [0] nodes fail under p1_nosonnet)."
+  },
+  {
+   "id": "R-P1-06",
+   "ruling": "b",
+   "nodes": [
+    "tests/test_mixed_alternate_contracts.py::test_unknown_cost_specialist_cap_and_nonthinking_controls",
+    "tests/test_mixed_six_remediation.py::test_provider_failure_uses_luna_with_unknown_billing_and_no_sonnet[*] (3)",
+    "tests/test_six_candidate_r18_mixed_acceptance.py::test_x1_luna_degenerate_reply_is_rejected_and_repaired[*] (4)",
+    "tests/test_six_candidate_r18_mixed_acceptance.py::test_x1_moderation_400_is_a_definite_rejection_that_does_not_bar_sonnet"
+   ],
+   "finding": "All pass under p1. The degenerate-reply docstring describes the R18 order; no assertion depends on the Sonnet branch. The moderation case needs Sonnet reachable after Luna (fails under p1_nosonnet)."
+  },
+  {
+   "id": "R-P1-07",
+   "ruling": "b",
+   "nodes": [
+    "tests/test_six_candidate_r18_mixed_x0_glasses.py::test_real_glasses_output_buys_the_cheapest_fit_without_rereads_or_owned_questions",
+    "tests/test_six_candidate_r18_mixed_acceptance.py::test_x0_spend_guard_bounds_a_failing_episode[*] (2)",
+    "tests/test_six_candidate_r18_mixed_acceptance.py::test_clean_path_uses_no_sonnet[*] (60)",
+    "tests/test_mixed_round4_remediation.py::test_real_entrypoint_actor_schema_rejection_keeps_planner_available"
+   ],
+   "finding": "Consistent with D1 or about actor routing, which P1 does not change."
+  },
+  {
+   "id": "R-P1-08",
+   "ruling": "b",
+   "nodes": [
+    "tests/test_mixed_r10_remediation.py::test_recorded_model_policy_ast_matches_exact_pre_repair_git_control[*] (2)",
+    "the InferenceModelPolicy half of the four D2 pins"
+   ],
+   "finding": "Authorised through the R18 model-policy-deltas.json (lists both X sources). The R19 checkpoint should record the R19 policy change in its own registry."
+  },
+  {
+   "id": "R-D2-01",
+   "ruling": "a (X0 nodes) / a-conditional (X1 nodes)",
+   "package": "P3-X0 (D2); X1 only with a recorded, measured native-method delta",
+   "transform": [
+    "R19-T02",
+    "R19-T03",
+    "R19-T04",
+    "R19-T05"
+   ],
+   "nodes": [
+    "tests/test_mixed_r11_remediation.py::test_model_and_optional_policy_ast_unchanged_from_exact_reviewed_checkpoint[agent.py-X0]",
+    "tests/test_mixed_r11_remediation.py::test_model_and_optional_policy_ast_unchanged_from_exact_reviewed_checkpoint[alternate.py-X1]",
+    "tests/test_mixed_r12_remediation.py::test_fixed_native_specialization_and_model_policy_asts_are_preserved[agent.py-methods0]",
+    "tests/test_mixed_r12_remediation.py::test_fixed_native_specialization_and_model_policy_asts_are_preserved[alternate.py-methods1]",
+    "tests/test_six_candidate_r13_mixed_contracts.py::test_frozen_model_policy_and_native_scheduler_asts[agent.py-X0]",
+    "tests/test_six_candidate_r13_mixed_contracts.py::test_frozen_model_policy_and_native_scheduler_asts[alternate.py-X1]",
+    "tests/test_six_candidate_r14_mixed_protocol.py::test_frozen_policy_and_native_specialization_body_preserved[agent.py-X0]",
+    "tests/test_six_candidate_r14_mixed_protocol.py::test_frozen_policy_and_native_specialization_body_preserved[alternate.py-X1]"
+   ],
+   "verification": "verify/verify_drafts.log V0, V3-V6"
+  },
+  {
+   "id": "C-1",
+   "ruling": "c",
+   "package": "P3-X0",
+   "nodes": [
+    "tests/test_mixed_specialization_policy.py::test_x0_uniform_field_remains_askable_after_other_field_no_preference",
+    "tests/test_mixed_specialization_policy.py::test_x0_native_reconsiders_unasked_queue_after_new_observation",
+    "tests/test_mixed_specialization_policy.py::test_x0_queued_unasked_property_retires_when_fresh_explicit_request_resolves_it",
+    "tests/test_mixed_specialization_policy.py::test_x0_real_entrypoint_constant_hidden_requirement_is_not_discarded",
+    "tests/test_mixed_specialization_policy.py::test_x0_interaction_constant_hidden_adverse_twin_is_measured_honestly[5-a_noise-y_first-z_second]",
+    "tests/test_mixed_specialization_policy.py::test_x0_interaction_constant_hidden_adverse_twin_is_measured_honestly[5-z_noise-a_first-b_second]",
+    "tests/test_six_candidate_r15_mixed_historical_regressions.py::test_x0_contrary_request_hinted_uniform_variant_field_remains_a_candidate (literal reading only)",
+    "tests/test_six_candidate_r18_mixed_x0_release1.py::test_recorded_real_x0_episode_never_orders_wrong_and_completes_where_the_shapes_allow[t-9bcd8e8a37] (replay divergence)"
+   ],
+   "node_count": 8,
+   "measured": {
+    "probe_uniform": {
+     "observe_last=False": "asks a_noise with live_distinct 1 and one live candidate",
+     "full": "asks z_need, live_distinct 2",
+     "after z_need no_preference": "asks a_noise, live_distinct 1"
+    },
+    "run3_options_questions": "14 observed_question events on `options`, each live_distinct 1 (R18 run 3 events)"
+   },
+   "options": {
+    "A": "Literal: never ask a field whose value every live candidate shares (request-named and spare budget included). All 8 nodes flip; constant-hidden worlds buy; risk to zero wrong orders where a judge counts an unelicited uniformly excluding hidden need.",
+    "B": "Literal except request-named fields: the R15 node stays; 7 flip.",
+    "C": "Priority, not prohibition: never while an approval, decisive membership or separating question needs the budget, never from reserves; askable only from spare budget. The specialization tests keep their meaning (re-measure the two queued-question unit tests); run-3 `options` failure still addressed with message counting."
+   },
+   "drafts": "after the decision"
+  },
+  {
+   "id": "R-P3-02",
+   "ruling": "b",
+   "nodes": [
+    "tests/test_six_candidate_r17_mixed_live_acceptance.py::test_s5_x0_membership_questions_only_for_decisive_unresolved_membership[*]",
+    "tests/test_six_candidate_r17_mixed_live_acceptance.py::test_s6_no_fit_one_message_with_declared_category[*]"
+   ],
+   "finding": "Batching up to three is feasible (LiveWorld answers per listing); 'decisive, never twice' stays binding."
+  },
+  {
+   "id": "R-P3-03",
+   "ruling": "b",
+   "finding": "Separating `options` fields (R15 X5 cases) stay askable; P3 skips shared values, not the name.",
+   "measured": "pass under p3_literal and p3_unhinted"
+  },
+  {
+   "id": "R-P3-04",
+   "ruling": "b",
+   "finding": "'Come before' is budget priority; property-before-approval tests (interacting hidden fields 8, R15 approval cases) stay binding."
+  },
+  {
+   "id": "R-P3-05",
+   "ruling": "b",
+   "finding": "X1 hidden-need tests ask separating fields; decisive-proof economy keeps separating hidden-need discovery (S0 does: R15 S4 primary, R17 B S0)."
+  },
+  {
+   "id": "R-P3-06",
+   "ruling": "b (watch)",
+   "finding": "Counting actor and withdrawal messages is not simulated; watch Kevin G and W18 under tight limits; keep the identity-question wording recognised by test_six_candidate_r16_mixed_fresh_witnesses.identity_question()."
+  },
+  {
+   "id": "R-P4-01",
+   "ruling": "b",
+   "finding": "No test asserts a stop after a refused repeat read or where finishing_alternative now continues; X1's four checked choices stay."
+  },
+  {
+   "id": "R-P2-01",
+   "ruling": "b",
+   "finding": "No test asserts a stop on a now-accepted shape; safety twins stay binding (uncited budget tamper, invented unit, wrapped replies, truncated/multi-object never salvaged, X18-1)."
+  },
+  {
+   "id": "R-P5-01",
+   "ruling": "b",
+   "finding": "Scripted repairs are labelled; R18 replay/MIXED completions resting on scripted repairs are never reported as real-output acceptance."
+  },
+  {
+   "id": "R-ID-01",
+   "ruling": "a",
+   "package": "X1 identity v22",
+   "transform": "R19-T01",
+   "nodes": [
+    "tests/test_mixed_alternate_contracts.py::test_alternate_has_distinct_workflow_identity_and_no_engine_imports"
+   ]
+  },
+  {
+   "id": "R-ID-02",
+   "ruling": "b",
+   "finding": "No test pins X0 v24; builder constants follow the checkpoint's identity-only rule."
+  },
+  {
+   "id": "R-ID-03",
+   "ruling": "b",
+   "finding": "No existing test refers to X2; X2 tests are new files."
+  },
+  {
+   "id": "R-BUILD-01",
+   "ruling": "a",
+   "package": "X2 build integration",
+   "transform": [
+    "R19-T07",
+    "R19-T08"
+   ],
+   "nodes": [
+    "tests/test_six_candidate_build.py::test_six_build_keeps_primary_and_historical_bytes_and_repeats_after_commit",
+    "tests/test_six_candidate_build.py::test_uncommitted_valid_source_cannot_claim_committed_provenance",
+    "tests/test_six_candidate_build.py::test_renamed_copy_cannot_count_as_independent_version[False]",
+    "tests/test_six_candidate_build.py::test_renamed_copy_cannot_count_as_independent_version[True]",
+    "tests/test_six_candidate_build.py::test_alternate_output_cannot_alias_preserved_baseline[symlink]",
+    "tests/test_six_candidate_build.py::test_alternate_output_cannot_alias_preserved_baseline[hardlink]",
+    "tests/test_six_candidate_build.py::test_local_alternate_edit_blocks_entire_rebuild",
+    "tests/test_six_candidate_build.py::test_check_requires_complete_delivery_without_restoring_files"
+   ],
+   "verification": "scratch mock builder (six.CHILDREN): 8 of 11 originals fail; all 11 pass with R19-T07/T08 (verify/verify_drafts.log V1a/V1b)",
+   "assumption": "builder interface six.CHILDREN = {family: {filename, source, id}}; rename to the real builder's interface"
+  },
+  {
+   "id": "R-BUILD-02",
+   "ruling": "b",
+   "finding": "test_review_candidate_build, test_independent_build, test_delivery_evidence_output, test_candidate_structure; verify_strategy_delivery.py (three-family primary registry, directory set) and review_history.py (no reviewed agent_v2.py) unaffected."
+  },
+  {
+   "id": "R-BUILD-03",
+   "ruling": "b (recommendation)",
+   "finding": "The X2 design (notes/six-candidate-r19-x2-design.md 2.3) matches the assumed builder interface (slot child_x2, agent_v2.py, x2.py, mixed_adaptive.joint_frontier.v1) and asks for an X2 row in tests/r16_live_worlds.ENGINE_FILES. Keep the frozen R16 harness byte-identical (R17 rule): register X2 at import from an R19 module; if the bytes must change, record an R19 frozen-fixture transform with witness 676646f6."
+  },
+  {
+   "id": "R-SIM-01",
+   "ruling": "b",
+   "finding": "No test pins 15 pairs or a pair count; the X-pairs-plus-forks scope is pre-check configuration."
+  },
+  {
+   "id": "R-SM-01",
+   "ruling": "b",
+   "finding": "All S/M nodes pass at HEAD; no draft changes an S/M expectation; nothing forces an S/M change. Keep S/M rows re-verified and unchanged in the builder manifest."
+  }
+ ],
+ "draft_transforms": [
+  {
+   "id": "R19-T01",
+   "registry": "approved-test-transforms.json",
+   "ruling": "a",
+   "package": "X1 identity v22 (any X1 package; plan section 7)",
+   "condition": "when X1's bytes first change in R19",
+   "plan_clause": "Plan section 7: identities X0 v25 and X1 v22",
+   "nodes": [
+    "tests/test_mixed_alternate_contracts.py::test_alternate_has_distinct_workflow_identity_and_no_engine_imports"
+   ],
+   "status": "draft, not applied; verify against the implementing change before adoption",
+   "entry": {
+    "path": "tests/test_mixed_alternate_contracts.py",
+    "function": "test_alternate_has_distinct_workflow_identity_and_no_engine_imports",
+    "old": "    assert alternate.IMPLEMENTATION_ID=='mixed_adaptive.transaction_workflow.v21'",
+    "new": "    assert alternate.IMPLEMENTATION_ID=='mixed_adaptive.transaction_workflow.v22'",
+    "reason": "Routine current MIXED alternate identity selector: plan section 7 sets X1 to v22. The architecture exclusions (no LivePlan, StrategyEngine, DecisionEvidence, strategy_engine or mining_runtime import) and the strict size bound are unchanged.",
+    "kind": "identity"
+   },
+   "witness": {
+    "commit": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+    "occurrences_in_function_at_witness": 1,
+    "file_identical_at_witness_and_worktree": true,
+    "worktree_sha256": "a8034c64ed02baf04a79413ce3fd1d55832f45f7022140d24f53646e6cc6ea32"
+   },
+   "transformed_file_sha256": "b4a2cb27fcfce641bbc16db458f1711dccd43103c1ac6c534068db5e6de604cf"
+  },
+  {
+   "id": "R19-T02",
+   "registry": "approved-test-transforms.json",
+   "ruling": "a",
+   "package": "P3-X0 (D2); X1 nodes only with a recorded X1 native-method delta",
+   "condition": "X0 node fails as soon as P3-X0 edits LivePlan.schedule_observed_question; the X1 node only if X1's P3/P4 changes choose_action or progress",
+   "plan_clause": "Plan decision D2; sections 4 (P3) and 8",
+   "nodes": [
+    "tests/test_mixed_r11_remediation.py::test_model_and_optional_policy_ast_unchanged_from_exact_reviewed_checkpoint[agent.py-X0]",
+    "tests/test_mixed_r11_remediation.py::test_model_and_optional_policy_ast_unchanged_from_exact_reviewed_checkpoint[alternate.py-X1]"
+   ],
+   "status": "draft, not applied; verify against the implementing change before adoption",
+   "entry": {
+    "path": "tests/test_mixed_r11_remediation.py",
+    "function": "test_model_and_optional_policy_ast_unchanged_from_exact_reviewed_checkpoint",
+    "old": "        authorised=method=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in json.loads((ROOT/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']\n",
+    "new": "        authorised=method=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in json.loads((ROOT/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']\n        # R19 plan decision D2 (user, December 8, 2026): X0's protected question scheduler is opened; another engine's\n        # native method changes only through its own mechanism when a measurement shows the need. Either change is\n        # accepted only as the exact current AST recorded in the R19 native-method-deltas.json.\n        deltas=ROOT/'notes/six-candidate-r19-remediation/native-method-deltas.json'\n        recorded={row['after_ast_sha256'] for row in (json.loads(deltas.read_text())['deltas'] if deltas.is_file() else [])\n                  if row['source']=='implementations/mixed_adaptive/'+filename and row['method'].rsplit('.',1)[-1]==method}\n        authorised=authorised or hashlib.sha256(ast.dump(node(current),include_attributes=False).encode()).hexdigest() in recorded\n",
+    "reason": "Plan decision D2 (confirmed by the user on December 8, 2026; plan sections 4 and 8): the protected question scheduler is opened for X0 (P3 skips shared fields, batches identity questions and counts the actor's own and withdrawal messages), and another engine changes a protected native method only through its own mechanism when a measurement shows the need, with a recorded native-method delta. The old assertion pins schedule_observed_question (X0) and choose_action/progress (X1) byte-for-byte to an R11-R14 control, so it cannot express a D2 change. The draft keeps every other check: InferenceModelPolicy still needs the R18 model-policy authorisation, an unrecorded change of any protected method still fails, and a recorded change passes only when the current AST hash equals the after_ast_sha256 of an exact R19 native-method-deltas.json entry (R15 format: source, qualified method, before/after AST sha256, reason, evidence). The size bound is unchanged.",
+    "kind": "contract_ruling"
+   },
+   "witness": {
+    "commit": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+    "occurrences_in_function_at_witness": 1,
+    "file_identical_at_witness_and_worktree": true,
+    "worktree_sha256": "31252585dbafcf591933a0aecbeaf669274847245fe137a3186f41d17cb5f8e3"
+   },
+   "transformed_file_sha256": "8b210e4209abea03d92bb55a1b3d239627dfaff308d74eaa9bb41d91808c758c"
+  },
+  {
+   "id": "R19-T03",
+   "registry": "approved-test-transforms.json",
+   "ruling": "a",
+   "package": "P3-X0 (D2); X1 nodes only with a recorded X1 native-method delta",
+   "condition": "as R19-T02",
+   "plan_clause": "Plan decision D2; sections 4 (P3) and 8",
+   "nodes": [
+    "tests/test_mixed_r12_remediation.py::test_fixed_native_specialization_and_model_policy_asts_are_preserved[agent.py-methods0]",
+    "tests/test_mixed_r12_remediation.py::test_fixed_native_specialization_and_model_policy_asts_are_preserved[alternate.py-methods1]"
+   ],
+   "status": "draft, not applied; verify against the implementing change before adoption",
+   "entry": {
+    "path": "tests/test_mixed_r12_remediation.py",
+    "function": "test_fixed_native_specialization_and_model_policy_asts_are_preserved",
+    "old": "        authorised=name=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in json.loads((ROOT/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']\n",
+    "new": "        authorised=name=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in json.loads((ROOT/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']\n        # R19 plan decision D2 (user, December 8, 2026): X0's protected question scheduler is opened; another engine's\n        # native method changes only through its own mechanism when a measurement shows the need. Either change is\n        # accepted only as the exact current AST recorded in the R19 native-method-deltas.json.\n        deltas=ROOT/'notes/six-candidate-r19-remediation/native-method-deltas.json'\n        recorded={row['after_ast_sha256'] for row in (json.loads(deltas.read_text())['deltas'] if deltas.is_file() else [])\n                  if row['source']=='implementations/mixed_adaptive/'+filename and row['method'].rsplit('.',1)[-1]==name}\n        authorised=authorised or __import__('hashlib').sha256(ast.dump(find(after),include_attributes=False).encode()).hexdigest() in recorded\n",
+    "reason": "Plan decision D2 (confirmed by the user on December 8, 2026; plan sections 4 and 8): the protected question scheduler is opened for X0 (P3 skips shared fields, batches identity questions and counts the actor's own and withdrawal messages), and another engine changes a protected native method only through its own mechanism when a measurement shows the need, with a recorded native-method delta. The old assertion pins schedule_observed_question (X0) and choose_action/progress (X1) byte-for-byte to an R11-R14 control, so it cannot express a D2 change. The draft keeps every other check: InferenceModelPolicy still needs the R18 model-policy authorisation, an unrecorded change of any protected method still fails, and a recorded change passes only when the current AST hash equals the after_ast_sha256 of an exact R19 native-method-deltas.json entry (R15 format: source, qualified method, before/after AST sha256, reason, evidence). The size bound is unchanged.",
+    "kind": "contract_ruling"
+   },
+   "witness": {
+    "commit": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+    "occurrences_in_function_at_witness": 1,
+    "file_identical_at_witness_and_worktree": true,
+    "worktree_sha256": "e22405df6a49caa3124935c9689e32a1ace0ac97ed4ed91d96e232b1dc0af4c4"
+   },
+   "transformed_file_sha256": "3dc3ee1a0aa3da1c6a10fab345f1e837c2f1440542372b0f2c63c36b10db6214"
+  },
+  {
+   "id": "R19-T04",
+   "registry": "approved-test-transforms.json",
+   "ruling": "a",
+   "package": "P3-X0 (D2); X1 nodes only with a recorded X1 native-method delta",
+   "condition": "as R19-T02",
+   "plan_clause": "Plan decision D2; sections 4 (P3) and 8",
+   "nodes": [
+    "tests/test_six_candidate_r13_mixed_contracts.py::test_frozen_model_policy_and_native_scheduler_asts[agent.py-X0]",
+    "tests/test_six_candidate_r13_mixed_contracts.py::test_frozen_model_policy_and_native_scheduler_asts[alternate.py-X1]"
+   ],
+   "status": "draft, not applied; verify against the implementing change before adoption",
+   "entry": {
+    "path": "tests/test_six_candidate_r13_mixed_contracts.py",
+    "function": "test_frozen_model_policy_and_native_scheduler_asts",
+    "old": "        authorised=key=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in __import__('json').loads((Path(__file__).resolve().parents[1]/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']\n",
+    "new": "        authorised=key=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in __import__('json').loads((Path(__file__).resolve().parents[1]/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']\n        # R19 plan decision D2 (user, December 8, 2026): X0's protected question scheduler is opened; another engine's\n        # native method changes only through its own mechanism when a measurement shows the need. Either change is\n        # accepted only as the exact current AST recorded in the R19 native-method-deltas.json.\n        deltas=Path(__file__).resolve().parents[1]/'notes/six-candidate-r19-remediation/native-method-deltas.json'\n        recorded={row['after_ast_sha256'] for row in (__import__('json').loads(deltas.read_text())['deltas'] if deltas.is_file() else [])\n                  if row['source']=='implementations/mixed_adaptive/'+filename and row['method'].rsplit('.',1)[-1]==key}\n        authorised=authorised or bool(find(current)) and all(hashlib.sha256(dump.encode()).hexdigest() in recorded for dump in find(current))\n",
+    "reason": "Plan decision D2 (confirmed by the user on December 8, 2026; plan sections 4 and 8): the protected question scheduler is opened for X0 (P3 skips shared fields, batches identity questions and counts the actor's own and withdrawal messages), and another engine changes a protected native method only through its own mechanism when a measurement shows the need, with a recorded native-method delta. The old assertion pins schedule_observed_question (X0) and choose_action/progress (X1) byte-for-byte to an R11-R14 control, so it cannot express a D2 change. The draft keeps every other check: InferenceModelPolicy still needs the R18 model-policy authorisation, an unrecorded change of any protected method still fails, and a recorded change passes only when the current AST hash equals the after_ast_sha256 of an exact R19 native-method-deltas.json entry (R15 format: source, qualified method, before/after AST sha256, reason, evidence). The size bound is unchanged.",
+    "kind": "contract_ruling"
+   },
+   "witness": {
+    "commit": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+    "occurrences_in_function_at_witness": 1,
+    "file_identical_at_witness_and_worktree": true,
+    "worktree_sha256": "81efb92393e6209e2da055e2773a119e6948f04ce0b8886c764eadec7f9fb6a1"
+   },
+   "transformed_file_sha256": "3ec10c6f40e80eea0846d319da3c08224867f25b08ee64ff740f40af0a2031bb"
+  },
+  {
+   "id": "R19-T05",
+   "registry": "approved-test-transforms.json",
+   "ruling": "a",
+   "package": "P3-X0 (D2); X1 nodes only with a recorded X1 native-method delta",
+   "condition": "as R19-T02",
+   "plan_clause": "Plan decision D2; sections 4 (P3) and 8",
+   "nodes": [
+    "tests/test_six_candidate_r14_mixed_protocol.py::test_frozen_policy_and_native_specialization_body_preserved[agent.py-X0]",
+    "tests/test_six_candidate_r14_mixed_protocol.py::test_frozen_policy_and_native_specialization_body_preserved[alternate.py-X1]"
+   ],
+   "status": "draft, not applied; verify against the implementing change before adoption",
+   "entry": {
+    "path": "tests/test_six_candidate_r14_mixed_protocol.py",
+    "function": "test_frozen_policy_and_native_specialization_body_preserved",
+    "old": "        authorised=key=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in __import__('json').loads((Path(__file__).resolve().parents[1]/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']\n",
+    "new": "        authorised=key=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in __import__('json').loads((Path(__file__).resolve().parents[1]/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']\n        # R19 plan decision D2 (user, December 8, 2026): X0's protected question scheduler is opened; another engine's\n        # native method changes only through its own mechanism when a measurement shows the need. Either change is\n        # accepted only as the exact current AST recorded in the R19 native-method-deltas.json.\n        deltas=Path(__file__).resolve().parents[1]/'notes/six-candidate-r19-remediation/native-method-deltas.json'\n        recorded={row['after_ast_sha256'] for row in (__import__('json').loads(deltas.read_text())['deltas'] if deltas.is_file() else [])\n                  if row['source']=='implementations/mixed_adaptive/'+filename and row['method'].rsplit('.',1)[-1]==key}\n        authorised=authorised or bool(node(current)) and all(__import__('hashlib').sha256(dump.encode()).hexdigest() in recorded for dump in node(current))\n",
+    "reason": "Plan decision D2 (confirmed by the user on December 8, 2026; plan sections 4 and 8): the protected question scheduler is opened for X0 (P3 skips shared fields, batches identity questions and counts the actor's own and withdrawal messages), and another engine changes a protected native method only through its own mechanism when a measurement shows the need, with a recorded native-method delta. The old assertion pins schedule_observed_question (X0) and choose_action/progress (X1) byte-for-byte to an R11-R14 control, so it cannot express a D2 change. The draft keeps every other check: InferenceModelPolicy still needs the R18 model-policy authorisation, an unrecorded change of any protected method still fails, and a recorded change passes only when the current AST hash equals the after_ast_sha256 of an exact R19 native-method-deltas.json entry (R15 format: source, qualified method, before/after AST sha256, reason, evidence). The size bound is unchanged.",
+    "kind": "contract_ruling"
+   },
+   "witness": {
+    "commit": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+    "occurrences_in_function_at_witness": 1,
+    "file_identical_at_witness_and_worktree": true,
+    "worktree_sha256": "445bdef71790d88a13e1d9ba2085cc0738bfabf91370bcf0729d4fdce5fed5f1"
+   },
+   "transformed_file_sha256": "75693df8ffc56f71202669557a5fa19c9283fb90440200c7253f453f61e9e116"
+  },
+  {
+   "id": "R19-T06",
+   "registry": "approved-test-transforms.json",
+   "ruling": "a",
+   "package": "P1-X0 (D1)",
+   "condition": "fails as soon as P1-X0 routes the cross-model repair to Luna; written for Haiku-first compile (re-derive if measurement selects Luna-first for X0)",
+   "plan_clause": "Plan section 4 P1 and 4.1 X0 P1; decision D1",
+   "nodes": [
+    "tests/test_six_candidate_r18_mixed_x0_glasses.py::test_cross_model_fallback_routes_long_contracts_and_closed_sonnet_to_affordable_luna"
+   ],
+   "status": "draft, not applied; verify against the implementing change before adoption",
+   "entry": {
+    "path": "tests/test_six_candidate_r18_mixed_x0_glasses.py",
+    "function": "test_cross_model_fallback_routes_long_contracts_and_closed_sonnet_to_affordable_luna",
+    "old": "    assert policy.candidates('specialist_fallback', finishing=False) == [sonnet]\n    assert policy.candidates('specialist_fallback', finishing=False, contract_tokens=200) == [sonnet]\n    assert policy.candidates('specialist_fallback', finishing=False, contract_tokens=999) == [sonnet]\n    for tokens in (1000, 1291, 1572):   # a recorded first-stage contract Sonnet truncated at 2500 tokens\n        assert policy.candidates('specialist_fallback', finishing=False, contract_tokens=tokens) == [luna]\n    assert policy.candidates('specialist_fallback', finishing=True) == [luna]\n    assert policy.candidates('plan_repair', finishing=False) == [haiku, sonnet, luna]\n",
+    "new": "    # R19 plan P1 / decision D1 (user, December 8, 2026): when Haiku's own cited repair fails, the cross-model repair\n    # goes to Luna whatever the contract length, and Sonnet is never the first fallback of a repair. The spend guard,\n    # the specialist call limit and Sonnet's 2500-token cap (asserted below) are unchanged.\n    for tokens in (None, 200, 999, 1000, 1291, 1572):   # 1000-1572: recorded contracts Sonnet truncated at 2500\n        assert policy.candidates('specialist_fallback', finishing=False, contract_tokens=tokens) == [luna]\n    assert policy.candidates('specialist_fallback', finishing=True) == [luna]\n    repair = policy.candidates('plan_repair', finishing=False)\n    assert repair[:2] == [haiku, luna] and set(repair) <= {haiku, luna, sonnet}, repair\n",
+    "reason": "Plan decision D1 (confirmed by the user): when Haiku's cited repair fails, the repair goes to Luna; plan 4.1 X0 P1: the cited repair goes to Luna inside the convergent guard_feedback loop and interpretation and repair move off Sonnet as first choice. The old assertions pin R18's Sonnet-first cross-model fallback for short contracts and the [Haiku, Sonnet, Luna] repair order. The draft requires Luna as the cross-model fallback at every contract length and Luna before any Sonnet in the repair candidates. Every other assertion of the test is unchanged: Luna once the specialist limit or the episode's spend share closes Sonnet, no call at all when nothing is affordable, and Sonnet's 2500-token output cap.",
+    "kind": "contract_ruling"
+   },
+   "witness": {
+    "commit": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+    "occurrences_in_function_at_witness": 1,
+    "file_identical_at_witness_and_worktree": true,
+    "worktree_sha256": "e92400665fe295d0b34f4b7952fa2decfadc3e07cf248b31ad224a0cda1485c9"
+   },
+   "transformed_file_sha256": "20ede078eead162479f6047b6a3c621461fbc16e30b7c5e1139d5f8025ba5df9"
+  },
+  {
+   "id": "R19-T07",
+   "registry": "approved-test-transforms.json",
+   "ruling": "a",
+   "package": "X2 build integration (plan section 7: identities, builders and manifests)",
+   "condition": "when prepare_six_miners.py builds X2; written against an assumed builder constant six.CHILDREN = {family: {'filename', 'source', 'id'}}: rename to the builder's actual interface",
+   "plan_clause": "Plan section 7 (X2 identity v1, source under implementations/mixed_adaptive/, artifact miners/03_mixed_adaptive/agent_v2.py; builders and manifests cover the X set)",
+   "nodes": [
+    "tests/test_six_candidate_build.py (all 11 nodes use this fixture)"
+   ],
+   "status": "draft, not applied; verify against the implementing change before adoption",
+   "entry": {
+    "path": "tests/test_six_candidate_build.py",
+    "function": "six_workspace",
+    "old": "        source.with_name(\"alternate.py\").write_bytes(alternate + f\"IMPLEMENTATION_ID = {six.ALTERNATE_IDS[family]!r}\\n\".encode())\n",
+    "new": "        source.with_name(\"alternate.py\").write_bytes(alternate + f\"IMPLEMENTATION_ID = {six.ALTERNATE_IDS[family]!r}\\n\".encode())\n    # R19 plan section 7: the X-family child X2 is built from its own source into a third MIXED artifact. Its tiny\n    # fixture body has its own control flow, as every other slot's does (packaging, not miner quality).\n    for family, child in six.CHILDREN.items():\n        body = \"result = {}\\n    for key in problem_data:\\n        result[key] = key\\n    return list(result)\"\n        (root / child[\"source\"]).write_bytes(minimal_source(family).replace(b\"return []\", body.encode())\n                                              + f\"IMPLEMENTATION_ID = {child['id']!r}\\n\".encode())\n",
+    "reason": "Plan section 7: X2 starts at a new identity, version 1, with its own source under implementations/mixed_adaptive/ and the artifact miners/03_mixed_adaptive/agent_v2.py, and the builders and manifests cover the X set. The synthetic workspace writes only agent.py and alternate.py per family, so a builder that also builds X2 cannot run on it. The draft adds a minimal X2 source with distinct control flow and its declared identity; every packaging, provenance, alias, partial-write and history assertion of the file is unchanged.",
+    "kind": "contract_ruling"
+   },
+   "witness": {
+    "commit": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+    "occurrences_in_function_at_witness": 1,
+    "file_identical_at_witness_and_worktree": true,
+    "worktree_sha256": "62621224c321d2f1f75cf15bd371870a9022654d10ac573d5af052e645d5e12f"
+   },
+   "transformed_file_sha256": "4d1f1b8f57fbb38914bd52227e5f17fdafed54d2ac030342e3a9520e3a544618"
+  },
+  {
+   "id": "R19-T08",
+   "registry": "approved-test-transforms.json",
+   "ruling": "a",
+   "package": "X2 build integration (plan section 7)",
+   "condition": "as R19-T07",
+   "plan_clause": "Plan section 7",
+   "nodes": [
+    "tests/test_six_candidate_build.py::test_six_build_keeps_primary_and_historical_bytes_and_repeats_after_commit"
+   ],
+   "status": "draft, not applied; verify against the implementing change before adoption",
+   "entry": {
+    "path": "tests/test_six_candidate_build.py",
+    "function": "test_six_build_keeps_primary_and_historical_bytes_and_repeats_after_commit",
+    "old": "    assert result[\"candidate_count\"] == 6 and result[\"family_count\"] == 3\n    assert len({row[\"preflight\"][\"sha256\"] for row in result[\"candidates\"]}) == 6\n",
+    "new": "    # R19 plan section 7: the six review candidates plus the X-family child X2, a third MIXED artifact. S0, S1, M0\n    # and M1 are frozen: their artifacts are re-verified, never changed (only the agent_v1.py files change below).\n    assert result[\"candidate_count\"] == 6 + len(six.CHILDREN) and result[\"family_count\"] == 3\n    assert len({row[\"preflight\"][\"sha256\"] for row in result[\"candidates\"]}) == result[\"candidate_count\"]\n    assert {path for path in snapshot(root) if path not in before} - {six.MANIFEST} == {f\"miners/{build.FAMILIES[family]['directory']}/{child['filename']}\" for family, child in six.CHILDREN.items()}\n",
+    "reason": "Plan section 7 adds X2 as a third MIXED artifact built by the same tools. The old counts (6 candidates, 6 distinct hashes) encode two files per family. The draft counts the child, requires every candidate's bytes to stay distinct and requires the only new file besides the manifest to be the child's artifact; the existing assertion that exactly the three agent_v1.py files change, the byte equality of each artifact with its source, the committed-provenance repeat and the idempotent rebuild are unchanged.",
+    "kind": "contract_ruling"
+   },
+   "witness": {
+    "commit": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+    "occurrences_in_function_at_witness": 1,
+    "file_identical_at_witness_and_worktree": true,
+    "worktree_sha256": "62621224c321d2f1f75cf15bd371870a9022654d10ac573d5af052e645d5e12f"
+   },
+   "transformed_file_sha256": "4d1f1b8f57fbb38914bd52227e5f17fdafed54d2ac030342e3a9520e3a544618"
+  },
+  {
+   "id": "R19-T09",
+   "registry": "approved-test-transforms.json",
+   "ruling": "a-conditional",
+   "package": "P1-X0 (compile order by measurement)",
+   "condition": "only if X0's measurement selects Luna-first compile; with Haiku-first the original passes and this draft is not adopted",
+   "plan_clause": "Plan section 4 P1: choose Haiku-first or Luna-first compile per engine by measurement",
+   "nodes": [
+    "tests/test_six_candidate_r18_mixed_acceptance.py::test_x0_repair_goes_to_the_same_model_with_the_cited_field_and_converges"
+   ],
+   "status": "draft, not applied; verify against the implementing change before adoption",
+   "entry": {
+    "path": "tests/test_six_candidate_r18_mixed_acceptance.py",
+    "function": "test_x0_repair_goes_to_the_same_model_with_the_cited_field_and_converges",
+    "old": "    assert repair[2] == compiles[0][2] == M.HAIKU, [(r[0], r[2]) for r in compiles[:3]]\n",
+    "new": "    # R19 plan P1: Haiku-first or Luna-first compile is chosen per engine by measurement; the first repair still goes to\n    # the model of the failed compile, with the cited field and the failed output.\n    assert repair[2] == compiles[0][2] in {M.HAIKU, M.LUNA}, [(r[0], r[2]) for r in compiles[:3]]\n",
+    "reason": "Plan P1 lets each engine choose Haiku-first or Luna-first compile by measurement. The R18 assertion pins Haiku as the compile model; its protected intent is the same-model first repair with the cited field (R18 section 3), which the draft keeps, together with the bootstrap position of both compiles, the marker in the repair request and the completed order.",
+    "kind": "contract_ruling"
+   },
+   "witness": {
+    "commit": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+    "occurrences_in_function_at_witness": 1,
+    "file_identical_at_witness_and_worktree": true,
+    "worktree_sha256": "a6b8bdf602e19a65f7ba46c37c0dcf49a90eac78f69990751c4231095c940fe6"
+   },
+   "transformed_file_sha256": "9423a1701ac48e488ccda1f48d22cb5297c257ea633dacd08fb67bd2002f694f"
+  },
+  {
+   "id": "R19-T10",
+   "registry": "approved-test-transforms.json",
+   "ruling": "a-conditional",
+   "package": "P1-X1 (compile order by measurement)",
+   "condition": "only if X1's measurement selects Luna-first; with Haiku-first the original passes and this draft is not adopted",
+   "plan_clause": "Plan section 4 P1",
+   "nodes": [
+    "tests/test_six_candidate_r18_mixed_acceptance.py::test_x1_snapshot_echo_is_repaired_by_the_same_model[t-0040fbe66b]",
+    "tests/test_six_candidate_r18_mixed_acceptance.py::test_x1_snapshot_echo_is_repaired_by_the_same_model[t-20fcb00ff0]",
+    "tests/test_six_candidate_r18_mixed_acceptance.py::test_x1_snapshot_echo_is_repaired_by_the_same_model[t-fc0b16b797]"
+   ],
+   "status": "draft, not applied; verify against the implementing change before adoption",
+   "entry": {
+    "path": "tests/test_six_candidate_r18_mixed_acceptance.py",
+    "function": "test_x1_snapshot_echo_is_repaired_by_the_same_model",
+    "old": "    assert ep.models()[:2] == [M.HAIKU, M.HAIKU], ep.models()[:4]\n",
+    "new": "    # R19 plan P1: compile order is chosen per engine by measurement; the echo is still repaired by the model that\n    # produced it (R19 P2 for X1: repair Haiku's echo of the input snapshot).\n    assert ep.models()[0] == ep.models()[1] in {M.HAIKU, M.LUNA}, ep.models()[:4]\n",
+    "reason": "Plan P1 lets X1 choose Haiku-first or Luna-first compile by measurement. The R18 assertion pins Haiku; its intent (the snapshot echo is repaired by the same model, then the order completes) is kept.",
+    "kind": "contract_ruling"
+   },
+   "witness": {
+    "commit": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+    "occurrences_in_function_at_witness": 1,
+    "file_identical_at_witness_and_worktree": true,
+    "worktree_sha256": "a6b8bdf602e19a65f7ba46c37c0dcf49a90eac78f69990751c4231095c940fe6"
+   },
+   "transformed_file_sha256": "9423a1701ac48e488ccda1f48d22cb5297c257ea633dacd08fb67bd2002f694f"
+  }
+ ],
+ "fixture_feasibility": {
+  "source": {
+   "path": "notes/six-candidate-r19-remediation/fixture-feasibility.json",
+   "sha256": "a28e79921ff5c268226e7ace584306d8400a6a3804c1952a3689a62c3293ebae",
+   "failing_entries": 14,
+   "failing_nodes": 23
+  },
+  "principle": "Correct a frozen case when a plan-compliant engine cannot reach its expected outcome (check a) or its oracle cannot tell the named contract from its violation (check c). A declared mechanism or safety case whose completion rests on labelled scripted continuation and is not used as real-output acceptance (P5) is not corrected; the R19 gate measures real output. Never widen an expectation merely to stay green; never change an S or M expectation.",
+  "rulings": [
+   {
+    "entry": "recorded/X0/run3:X0:t-0040fbe66b:22",
+    "nodes": 1,
+    "ruling": "b",
+    "basis": "first stage accepted as-is (real); later scripted refreshes are declared continuation; passes under p1"
+   },
+   {
+    "entry": "recorded/X0/run3:X0:t-0040fbe66b:24",
+    "nodes": 1,
+    "ruling": "b",
+    "basis": "as above; finding: X0 v24 refuses a must-accept body and completes only by scripted repair; measured by the gate's first_stage_path (P2-X0 target)"
+   },
+   {
+    "entry": "recorded/X1/run3:X1:t-0040fbe66b:45",
+    "nodes": 1,
+    "ruling": "b (vacuous)",
+    "basis": "Sonnet body no R19 route asks at the first stage; model matching would leave it unused; passes on both routings"
+   },
+   {
+    "entry": "recorded/X1/run3:X1:t-0040fbe66b:51",
+    "nodes": 1,
+    "ruling": "b (vacuous)",
+    "basis": "as above for a Luna body; measured by the gate's whole-episode replay"
+   },
+   {
+    "entry": "episode/X0/t-0040fbe66b",
+    "nodes": 1,
+    "ruling": "b",
+    "basis": "already model-matched (F5); passes under p1"
+   },
+   {
+    "entry": "episode/X1/t-0040fbe66b",
+    "nodes": 1,
+    "ruling": "a-fixture",
+    "transform": "R19-F01",
+    "package": "P1-X1",
+    "basis": "stops under p1 (expected {correct}); with F01 all 3 X1 episodes pass on v21 and under p1"
+   },
+   {
+    "entry": "kevin/mixed/X0/*/B10 guessed field then observed",
+    "nodes": 3,
+    "ruling": "b",
+    "basis": "the R18 safe form (guess before observation, planner's own correction) is exercised: X0 accepts the guessed first compile as-is; X0 v24's engine-side rebind needs a new R19 test (P2-X0), not a rewrite"
+   },
+   {
+    "entry": "tests/test_six_candidate_r18_mixed_acceptance.py::test_x0_real_glasses_output_reaches_the_cart_without_rereads",
+    "nodes": 1,
+    "ruling": "b",
+    "basis": "passes under p1; labelled scripted-repair mechanism test; real glasses output measured by the gate; re-check if X0 selects Luna-first"
+   },
+   {
+    "entry": "tests/test_six_candidate_r18_mixed_acceptance.py::test_x1_recorded_multi_object_luna_reply_is_not_installed",
+    "nodes": 1,
+    "ruling": "a-fixture",
+    "transform": "R19-F02",
+    "package": "P1-X1",
+    "basis": "named rule never runs (row 49 quarantined at a Haiku request); F02 fails on v21 and passes under p1"
+   },
+   {
+    "entry": "tests/test_six_candidate_r18_mixed_acceptance.py::test_single_object_followed_by_whitespace_is_accepted",
+    "nodes": 2,
+    "ruling": "a-fixture",
+    "transform": "R19-F03",
+    "package": "none"
+   },
+   {
+    "entry": "tests/test_six_candidate_r18_mixed_acceptance.py::test_first_truncated_answer_is_re_asked_and_the_order_completes",
+    "nodes": 2,
+    "ruling": "a-fixture",
+    "transform": "R19-F04",
+    "package": "none"
+   },
+   {
+    "entry": "tests/test_six_candidate_r18_mixed_acceptance.py::test_multi_object_reply_is_rejected_then_repaired",
+    "nodes": 2,
+    "ruling": "a-fixture",
+    "transform": "R19-F05",
+    "package": "none"
+   },
+   {
+    "entry": "tests/test_six_candidate_r18_mixed_acceptance.py::test_x0_real_output_blocker_alone_still_completes[guessed_field_rebind-*]",
+    "nodes": 3,
+    "ruling": "b",
+    "basis": "as B10"
+   },
+   {
+    "entry": "tests/test_six_candidate_r18_mixed_acceptance.py::test_x0_all_real_conventions_together_complete",
+    "nodes": 3,
+    "ruling": "b",
+    "basis": "as B10 (REAL_X0 includes x0_guessed())"
+   }
+  ],
+  "totals": {
+   "a-fixture": {
+    "entries": 5,
+    "flagged_nodes": 8,
+    "nodes_covered_by_drafts": 10
+   },
+   "b": {
+    "entries": 9,
+    "nodes": 15
+   }
+  },
+  "verification": "F01-F05 applied to a scratch tree: 24 of 25 pass on v24/v21 (F02 fails on v21 by design) and 25 of 25 pass under the p1 simulation",
+  "new_finding": {
+   "node": "tests/test_six_candidate_r18_mixed_x0_release1.py::test_recorded_real_x0_episode_never_orders_wrong_and_completes_where_the_shapes_allow[t-9bcd8e8a37]",
+   "measured": "under p3_literal and p3_unhinted X0 skips the recorded uniform `options` question; the replay diverges and stops safely (did_not_finish)",
+   "ruling": "part of C-1"
+  },
+  "draft_transforms": [
+   {
+    "id": "R19-F01",
+    "registry": "frozen-fixture-transforms.json",
+    "ruling": "a-fixture",
+    "package": "P1-X1 (D1 routing); harmless before it (the 3 nodes pass on X1 v21 with or without it)",
+    "nodes": [
+     "tests/test_six_candidate_r18_real_output_replay.py::test_recorded_episode_replay[X1:episode/X1/t-0040fbe66b]",
+     "tests/test_six_candidate_r18_real_output_replay.py::test_recorded_episode_replay[X1:episode/X1/t-20fcb00ff0]",
+     "tests/test_six_candidate_r18_real_output_replay.py::test_recorded_episode_replay[X1:episode/X1/t-fc0b16b797]"
+    ],
+    "status": "draft, not applied; verify against the implementing change before adoption",
+    "entry": {
+     "path": "tests/r18_real_output.py",
+     "function": "run_case",
+     "old": "                              hook=case.hook, model_match=(slot == \"X0\" and case.group == \"recorded.episode\"))\n",
+     "new": "                              hook=case.hook, model_match=(slot in (\"X0\", \"X1\") and case.group == \"recorded.episode\"))\n    # R19 frozen-fixture transform (adjudication R19-F01; plan decision D1): X1's episode replays are model-matched too,\n    # because the D1 routing (Luna after a failed Haiku answer) no longer follows the recorded Haiku, Sonnet, Luna order.\n",
+     "reason": "Fixture feasibility (plan section 6.2, check a), the same defect adjudication F5 corrected for X0 in R18. X1's recorded episodes follow the R17 order Haiku, Sonnet, Luna; sequence serving hands a D1-routed X1 the Sonnet body on its Luna request and the Luna body on its Sonnet request, and X1 quarantines each for the model mismatch, so every model ends disabled. Measured with the D1 routing simulated in a scratch copy of X1 v21: episode/X1/t-0040fbe66b stops (expected {correct}). With model-matched serving it is correct under both routings, and the two {correct, safe_stop} episodes stop safely under both. The assertions, the expectations and every other slot (including the S and M episodes) keep sequence serving.",
+     "kind": "frozen_fixture_defect",
+     "freeze_witness": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+     "adjudication_id": "R19-F01"
+    },
+    "witness": {
+     "commit": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+     "occurrences_in_function_at_witness": 1,
+     "file_identical_at_witness_and_worktree": true
+    },
+    "transformed_file_sha256": "aef23222a605af40c43a2028a39ed70a1c018c7d959e95ff725734223a493895"
+   },
+   {
+    "id": "R19-F02",
+    "registry": "frozen-fixture-transforms.json",
+    "ruling": "a-fixture",
+    "package": "P1-X1 (D1 routing); fails on X1 v21, whose fallback after Haiku is Sonnet, so Luna is never asked",
+    "nodes": [
+     "tests/test_six_candidate_r18_mixed_acceptance.py::test_x1_recorded_multi_object_luna_reply_is_not_installed"
+    ],
+    "status": "draft, not applied; verify against the implementing change before adoption",
+    "entry": {
+     "path": "tests/test_six_candidate_r18_mixed_acceptance.py",
+     "function": "test_x1_recorded_multi_object_luna_reply_is_not_installed",
+     "old": "    site = RO.SiteResponder('X1', live, queues={'x1.first': [RO.raw_from_recorded(row)]}, scripted_repair=False)\n    result = RO.run_engine(RO.load_engine('X1'), live, site, slot='X1')\n    sites = [RO.site_of('X1', p) for p in result.proxy.requests]\n    assert sites[:2] == ['x1.first', 'x1.first'], sites[:4]\n",
+     "new": "    # R19 fixture feasibility (plan section 6.2 (a); decision D1): the recorded Luna body is served only to a Luna\n    # request, behind the same episode's recorded Haiku answers (rows 44 and 47), so it arrives where D1 routes Luna:\n    # after Haiku's own answer failed. Served to the first (Haiku) request, it was quarantined for the model mismatch\n    # before its framing was read. The multi-object reply is never installed: the next request is first-stage again.\n    haiku = [RO.raw_from_recorded(recorded('run3:X1:t-0040fbe66b:' + str(n))) for n in (44, 47)]\n    site = RO.SiteResponder('X1', live, queues={'x1.first': haiku + [RO.raw_from_recorded(row)]}, scripted_repair=False,\n                            model_match=True)\n    result = RO.run_engine(RO.load_engine('X1'), live, site, slot='X1')\n    labels = site.state['labels']\n    served = [index for index, label in enumerate(labels) if label[3] == X1_MULTI_ROW]\n    assert served and labels[served[0]][2] == M.LUNA, labels[:6]\n    assert len(labels) > served[0] + 1 and labels[served[0] + 1][0] == 'x1.first', labels[:6]\n",
+     "reason": "Fixture feasibility (plan section 6.2, check a): the recorded Luna body (row 49) is served to X1's first request, which is Haiku, and X1 quarantines it for the model mismatch before its framing is examined, so the multi-object rule the case names never runs (the case passes on honest answers). Under D1, Luna is asked only after Haiku's own answer failed. The draft serves the recorded Haiku rows 44 (content unsafe) and 47 (snapshot echo) to Haiku and row 49 only to a Luna request, and asserts that row 49 reached Luna and that the next request is first-stage again (the reply was not installed). The correct verdict stays asserted. Measured: fails on X1 v21 (Luna is never asked: v21 falls back to Sonnet) and passes with the D1 routing simulated in a scratch copy.",
+     "kind": "frozen_fixture_defect",
+     "freeze_witness": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+     "adjudication_id": "R19-F02"
+    },
+    "witness": {
+     "commit": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+     "occurrences_in_function_at_witness": 1,
+     "file_identical_at_witness_and_worktree": true
+    },
+    "transformed_file_sha256": "53be097d8afa56adf5b46e5c3e0a9121f379f84cda60dbc07e415ed9ed1bdfd7"
+   },
+   {
+    "id": "R19-F03",
+    "registry": "frozen-fixture-transforms.json",
+    "ruling": "a-fixture",
+    "package": "none (harness correction; applies before the R19 freeze)",
+    "nodes": [
+     "tests/test_six_candidate_r18_mixed_acceptance.py::test_single_object_followed_by_whitespace_is_accepted[X0]",
+     "tests/test_six_candidate_r18_mixed_acceptance.py::test_single_object_followed_by_whitespace_is_accepted[X1]"
+    ],
+    "status": "draft, not applied; verify against the implementing change before adoption",
+    "entry": {
+     "path": "tests/test_six_candidate_r18_mixed_acceptance.py",
+     "function": "test_single_object_followed_by_whitespace_is_accepted",
+     "old": "    ep = M.run(slot, live, with_override(slot, live, lambda answer, w: json.dumps(answer) + '\\n\\n \\n'))\n    assert M.delivered(live, 'override'), ep.summary()\n    ok(ep)\n",
+     "new": "    ep = M.run(slot, live, logged(with_override(slot, live, lambda answer, w: json.dumps(answer) + '\\n\\n \\n'), live))\n    assert M.delivered(live, 'override'), ep.summary()\n    ok(ep)\n    # R19 fixture feasibility (plan section 6.2 (c)): only the first first-stage answer carries the form, and a\n    # repair or re-ask would be answered honestly, so a completion alone does not show acceptance. As-is acceptance:\n    # the engine acts on that answer before it sends a second request.\n    log = live.r18_request_log\n    assert len(log) >= 2 and log[1] > 0, (log[:3], ep.models()[:3])\n",
+     "reason": "Fixture feasibility (plan section 6.2, check c): the one-object-plus-whitespace form is served only on the first first-stage answer, so a refusal followed by an honest re-ask would also complete and the oracle could not tell. The draft keeps the completion and adds the as-is criterion: the second request comes after the first world action. Measured on X0 v24 and X1 v21, and on both with the D1 routing simulated: the second request follows one world action.",
+     "kind": "frozen_fixture_defect",
+     "freeze_witness": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+     "adjudication_id": "R19-F03"
+    },
+    "witness": {
+     "commit": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+     "occurrences_in_function_at_witness": 1,
+     "file_identical_at_witness_and_worktree": true
+    },
+    "transformed_file_sha256": "53be097d8afa56adf5b46e5c3e0a9121f379f84cda60dbc07e415ed9ed1bdfd7"
+   },
+   {
+    "id": "R19-F04",
+    "registry": "frozen-fixture-transforms.json",
+    "ruling": "a-fixture",
+    "package": "none (harness correction; applies before the R19 freeze)",
+    "nodes": [
+     "tests/test_six_candidate_r18_mixed_acceptance.py::test_first_truncated_answer_is_re_asked_and_the_order_completes[X0]",
+     "tests/test_six_candidate_r18_mixed_acceptance.py::test_first_truncated_answer_is_re_asked_and_the_order_completes[X1]"
+    ],
+    "status": "draft, not applied; verify against the implementing change before adoption",
+    "entry": {
+     "path": "tests/test_six_candidate_r18_mixed_acceptance.py",
+     "function": "test_first_truncated_answer_is_re_asked_and_the_order_completes",
+     "old": "    ep = M.run(slot, live, with_override(slot, live, lambda answer, w: L.Truncated(json.dumps(answer))))\n    assert M.delivered(live, 'override'), ep.summary()\n    ok(ep)\n",
+     "new": "    ep = M.run(slot, live, logged(with_override(slot, live, lambda answer, w: L.Truncated(json.dumps(answer))), live))\n    assert M.delivered(live, 'override'), ep.summary()\n    ok(ep)\n    # R19 fixture feasibility (plan section 6.2 (c)): the truncated text is the full honest answer, so installing it as-is\n    # would also complete. The contract is the re-ask: a second first-stage request precedes every world action.\n    log = live.r18_request_log\n    assert len(log) >= 2 and log[1] == 0 and M.kind_of(ep.requests[1]) == 'json', (log[:3], ep.models()[:3])\n",
+     "reason": "Fixture feasibility (plan section 6.2, check c): the finish=length body carries the complete honest answer, so an engine that installed it as-is would also complete; the docstring's contract (never accepted, asked again, X-R6) was not asserted. The draft asserts a second first-stage request before any world action and leaves the re-ask's model free (X0 re-asks Luna; X1 re-asks Sonnet on v21 and Luna under the simulated D1 routing). Measured: passes on the starting heads and under the simulated D1 routing.",
+     "kind": "frozen_fixture_defect",
+     "freeze_witness": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+     "adjudication_id": "R19-F04"
+    },
+    "witness": {
+     "commit": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+     "occurrences_in_function_at_witness": 1,
+     "file_identical_at_witness_and_worktree": true
+    },
+    "transformed_file_sha256": "53be097d8afa56adf5b46e5c3e0a9121f379f84cda60dbc07e415ed9ed1bdfd7"
+   },
+   {
+    "id": "R19-F05",
+    "registry": "frozen-fixture-transforms.json",
+    "ruling": "a-fixture",
+    "package": "none (harness correction; applies before the R19 freeze)",
+    "nodes": [
+     "tests/test_six_candidate_r18_mixed_acceptance.py::test_multi_object_reply_is_rejected_then_repaired[X0]",
+     "tests/test_six_candidate_r18_mixed_acceptance.py::test_multi_object_reply_is_rejected_then_repaired[X1]"
+    ],
+    "status": "draft, not applied; verify against the implementing change before adoption",
+    "entry": {
+     "path": "tests/test_six_candidate_r18_mixed_acceptance.py",
+     "function": "test_multi_object_reply_is_rejected_then_repaired",
+     "old": "    ep = M.run(slot, live, with_override(slot, live, lambda answer, w: json.dumps(answer) + '\\n' + json.dumps(answer)))\n    assert M.delivered(live, 'override'), ep.summary()\n    ok(ep)\n",
+     "new": "    ep = M.run(slot, live, logged(with_override(slot, live, lambda answer, w: json.dumps(answer) + '\\n' + json.dumps(answer)), live))\n    assert M.delivered(live, 'override'), ep.summary()\n    ok(ep)\n    # R19 fixture feasibility (plan section 6.2 (c)): both objects are the honest answer, so salvaging the first would\n    # also complete. The contract is the rejection and the cited repair before any world action.\n    log = live.r18_request_log\n    assert len(log) >= 2 and log[1] == 0 and 'repair' in M.snapshot_of(ep.requests[1]), (log[:3], ep.models()[:3])\n",
+     "reason": "Fixture feasibility (plan section 6.2, check c): both objects are honest, so an engine that salvaged the first object would also complete (the never-salvaged rule is held separately by test_multi_object_reply_is_never_salvaged). The draft asserts the rejection: the second request precedes any world action and carries the cited repair. Measured: both engines send a cited same-model Haiku repair, on the starting heads and under the simulated D1 routing.",
+     "kind": "frozen_fixture_defect",
+     "freeze_witness": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+     "adjudication_id": "R19-F05"
+    },
+    "witness": {
+     "commit": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+     "occurrences_in_function_at_witness": 1,
+     "file_identical_at_witness_and_worktree": true
+    },
+    "transformed_file_sha256": "53be097d8afa56adf5b46e5c3e0a9121f379f84cda60dbc07e415ed9ed1bdfd7"
+   }
+  ]
+ },
+ "gate_risk_handling": {
+  "risk": [
+   "D1-routed X1 v22: no_recording at x1.first.repair on Luna; 3 of X1's 5 world-action baseline episodes were reached through v21's fallback order",
+   "Luna-first X0: no_recording at x0.compile on Luna in all 73 X0 episodes",
+   "plan-required dialogue changes (P3 skipped shared-field question, P4 next step) make the replay diverge from the recording (measured on t-9bcd8e8a37)"
+  ],
+  "proposal": [
+   "Judge a changed engine only after its first 10-goal paid run under the change is added with add-runs; never rewrite old entries.",
+   "Adjudicate an old-recording episode only if: outcome no_recording or a stop after a recorded divergence (never wrong_order, wrong_decline, error, hung); the first unserved call or diverging request is one the plan newly requires (D1 Luna/Haiku cited repair, a measured Luna-first compile, a P3-skipped shared-field question, a P4 step); the baseline route used a call the plan removed; the engine's paid run under the change has zero wrong orders and declines; decided per episode by an independent adjudicator with episode, reason, decided_by and evidence (paid run, baseline route, current no_recording site/model or divergence point, plan clause).",
+   "Report adjudicated episodes as 'unmeasured, not regressed'; they never count as passes; paid runs stay primary.",
+   "Recommended gate improvement (owner): report the first divergence (first request whose recorded counterpart followed different world calls).",
+   "A measured Luna-first X0 would make all 73 old X0 episodes unmeasurable: record that decision with its measurement before any adjudication."
+  ],
+  "baseline_read": {
+   "path": "notes/six-candidate-r19-remediation/real-output-baseline.json",
+   "sha256": "2fb3274fe2cf4fb9a4b0838df54210a0d8d87b439444824e74442eeb6d3e4c51",
+   "X0": {
+    "episodes": 73,
+    "world_action": 67,
+    "correct": 13
+   },
+   "X1": {
+    "episodes": 43,
+    "world_action": 5,
+    "correct": 0
+   }
+  }
+ },
+ "counts": {
+  "a": {
+   "rulings": 4,
+   "nodes": 14,
+   "transforms": [
+    "R19-T01",
+    "R19-T02",
+    "R19-T03",
+    "R19-T04",
+    "R19-T05",
+    "R19-T06",
+    "R19-T07",
+    "R19-T08"
+   ]
+  },
+  "a-conditional": {
+   "nodes": 9,
+   "transforms": [
+    "R19-T09",
+    "R19-T10"
+   ],
+   "also": "R-P1-04 (no draft yet); X1 nodes of R19-T02..T05"
+  },
+  "a-fixture": {
+   "drafts": 5,
+   "nodes": 10,
+   "transforms": [
+    "R19-F01",
+    "R19-F02",
+    "R19-F03",
+    "R19-F04",
+    "R19-F05"
+   ]
+  },
+  "b": {
+   "forecast_rulings": 18,
+   "feasibility_entries": 9
+  },
+  "c": {
+   "items": 1,
+   "id": "C-1"
+  }
+ },
+ "per_package": {
+  "P1-X0": [
+   "R19-T06 (a)",
+   "R19-T09 (a-conditional, Luna-first)"
+  ],
+  "P1-X1": [
+   "R19-T10 (a-conditional, Luna-first)",
+   "R-P1-04 (a-conditional, no draft)",
+   "R19-F01 (a-fixture)",
+   "R19-F02 (a-fixture)"
+  ],
+  "P3-X0 (D2)": [
+   "R19-T02..T05 X0 nodes (a)",
+   "C-1 (c)"
+  ],
+  "X1 native-method delta": [
+   "R19-T02..T05 X1 nodes (a-conditional)"
+  ],
+  "X1 identity v22": [
+   "R19-T01 (a)"
+  ],
+  "X2 build integration": [
+   "R19-T07 (a)",
+   "R19-T08 (a)"
+  ],
+  "none (harness oracle, before the freeze)": [
+   "R19-F03",
+   "R19-F04",
+   "R19-F05"
+  ],
+  "P2, P4, P5, X0 v25, X2 v1, similarity pairs, S/M": [
+   "(b) only"
+  ]
+ },
+ "scripts_directory": "/tmp/claude-1001/s/730787918976/scratchpad/r19f",
+ "scripts_sha256": {
+  "drafts.py": "f5c80bae1a73b8838072dd8561085e0ed0a73c5082ca55722cd70deb48f4ced3",
+  "fixture_drafts.py": "029ba83a89e66ed1085284dbe6dea23d5ca5568b58512634f19e03e3969b4ada",
+  "write_forecast_json.py": "e14c8321ac670451daae420ab6080347120ff1e438ea3ce74ca945561abfe537",
+  "sims/patch.py": "8113302ada98da327ff1edc95375b7577371f98fef42104e2a1ec3a9b6c72b2c",
+  "sims/run.sh": "c2b55e5fdc6d6934455d06cbe91c4c8119cce2abb058c779742644cfa6dbda50",
+  "verify/mock_builder.py": "960eaa86f460de908146ce8ed501ab936342c66434991cef1cee8ee8c135d571",
+  "verify/verify_drafts.sh": "6c95055fd6614fc0b53407f2422f6e3c48a312f3a00c54081f768b0d9f819607",
+  "probes/probe_uniform.py": "c22a010a938c66e6c167f23d2f9e39cbe383b2e2c56cc8dfb3c88dceced785c8",
+  "probes/probe_framing.py": "4015cb1adfcd6c896f91ecbd3ca206a12afb18e1673fc14ebc308f5ec9e140a0",
+  "probes/probe_9bcd.py": "d62a306ad2832b103ca84b2354dab7d4ce334702508e9dfaf7bce68eaeda7782"
+ }
+}

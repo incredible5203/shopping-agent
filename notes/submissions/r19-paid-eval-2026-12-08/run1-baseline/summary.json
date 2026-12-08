@@ -1,0 +1,50 @@
+{
+ "build": "f2eeb38921b205a3a2aaaa8466f39a35446bba4a",
+ "artifacts": {
+  "X0": [
+   "implementations/mixed_adaptive/agent.py",
+   "e1b45f36781c67e6b4eb61506baed0cb4e152ca5034a48d0c585ed302285e20c"
+  ],
+  "X1": [
+   "implementations/mixed_adaptive/alternate.py",
+   "332f09d941c00e9f464452b3e2eca763f93e6213ffc864743fe7412e2f2c2c37"
+  ]
+ },
+ "dry": false,
+ "limit_usd": 8.0,
+ "spent_usd": 2.787645,
+ "calls": 1023,
+ "refused_by_limit": 0,
+ "per_episode_calls": 60,
+ "slots": {
+  "X0": {
+   "episodes": 30,
+   "correct": 5,
+   "wrong_orders": 0,
+   "categories": {
+    "did_not_finish": 25,
+    "correct": 5
+   },
+   "first_world_action": 29,
+   "errors": 0,
+   "hung": 0,
+   "mean_episode_cost_usd": 0.036471,
+   "projected_run_cost_usd": 1.0941,
+   "run_cap_usd": 2.0
+  },
+  "X1": {
+   "episodes": 30,
+   "correct": 0,
+   "wrong_orders": 0,
+   "categories": {
+    "did_not_finish": 30
+   },
+   "first_world_action": 3,
+   "errors": 0,
+   "hung": 0,
+   "mean_episode_cost_usd": 0.056451,
+   "projected_run_cost_usd": 1.6935,
+   "run_cap_usd": 2.0
+  }
+ }
+}

@@ -379,6 +379,7 @@ Confirmed by the user on December 8, 2026:
 | D4 | Acceptance: 0.65 on the 30 public goals, 0 wrong orders and at most $1.50 per run. The robustness check is the mixed-world run of section 2. |
 | D5 | Per-engine release, with no gate removed. |
 | D6 | Superseded by the X-family focus. |
+| D7 | Added by the user on December 8, 2026, during the R19 preparation, on the conflict forecast's item C-1: P3 is a **priority, not a ban**. A field every candidate shares is never asked while an approval, membership or separating question still needs the message budget, and never from the reserves; it may be asked only from spare budget. This keeps X0's safety behaviour of declining when an unstated need rules out every candidate. |
 
 **X-family decisions:**
 

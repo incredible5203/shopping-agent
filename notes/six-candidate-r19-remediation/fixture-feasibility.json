@@ -1,0 +1,2416 @@
+{
+ "written_utc": "2026-12-08T18:29:26+00:00",
+ "plan": "notes/six-candidate-r19-update-plan.md section 6.2",
+ "inputs": {
+  "tests/test_six_candidate_r18_mixed_acceptance.py": "a6b8bdf602e19a65f7ba46c37c0dcf49a90eac78f69990751c4231095c940fe6",
+  "tests/test_six_candidate_r18_real_output_replay.py": "4bbabcb1722e8c63fccef10ff3e93bafb2dfb65ada4bbc9670b773ce95176183",
+  "tests/r18_real_output.py": "8b7dbc9807f7306a445fc67e352afca09d68cd168073d6e272ced6a9386a95af",
+  "tests/r18_mixed_worlds.py": "486d9716e3077fad044c81ecd92123ccd93d525f49572861188327e92a51bd5c",
+  "tests/r19_real_replay.py": "f148896b95cdc7092dd214ec8f2beda7f12ab9fc2cc2a75a379ab9a0362df69c",
+  "tests/test_six_candidate_r19_real_output_gate.py": "91ec527e64147fb280ce190dd710268c1f1d4e933e8821afb684447c4f85284e",
+  "implementations/mixed_adaptive/agent.py": "e1b45f36781c67e6b4eb61506baed0cb4e152ca5034a48d0c585ed302285e20c",
+  "implementations/mixed_adaptive/alternate.py": "332f09d941c00e9f464452b3e2eca763f93e6213ffc864743fe7412e2f2c2c37",
+  "notes/six-candidate-r19-remediation/real-output-baseline.json": "2fb3274fe2cf4fb9a4b0838df54210a0d8d87b439444824e74442eeb6d3e4c51"
+ },
+ "engines_measured": {
+  "X0": "e1b45f36 (v24)",
+  "X1": "332f09d9 (v21)",
+  "mode": "source"
+ },
+ "checks": {
+  "a_routed_model": "every recorded body is served to the model the R19 plan routes that call to (Haiku first; Luna after a failed cited Haiku repair, D1)",
+  "b_world_tools": "the world declares every tool the recorded body binds",
+  "c_repair_vs_as_is": "the oracle distinguishes a bounded repair from as-is acceptance"
+ },
+ "totals": {
+  "positive_entries": 62,
+  "positive_nodes": 389,
+  "failing_entries": 14,
+  "failing_nodes": 23
+ },
+ "cases": [
+  {
+   "source": "tests/test_six_candidate_r18_real_output_replay.py",
+   "case": "recorded/X0/run3:X0:t-0040fbe66b:22",
+   "slots": [
+    "X0"
+   ],
+   "nodes": 1,
+   "checks": {
+    "a_routed_model": "pass",
+    "b_world_tools": "pass",
+    "c_repair_vs_as_is": "fail"
+   },
+   "feasible": false,
+   "reason": "Real Haiku body served to X0's first Haiku compile and accepted as-is; the harness's x0.compile site covers every planner call, so every later plan refresh is answered by scripted_repair (6 on the passing path), and check() counts the completion (expected {correct}) without separating it from real acceptance.",
+   "proposed_correction": "Re-express the case with the R19 gate's serving (tests/r19_real_replay.py): each recorded body only to a request of its recorded model at its recorded call site (cited repairs only to cited repairs), no scripted repair and no honest stand-in, the episode ending at the first unrecorded model call. Its expectation becomes the replay's measured first-stage path and outcome, with zero wrong orders; a completion that needs an unrecorded answer is no_recording, not correct. Measured on X0 v24: first stage as-is, then no recording for the next model call.",
+   "measured": {
+    "served": [
+     [
+      "x0.compile",
+      "real",
+      "claude-haiku",
+      "claude-haiku",
+      "-"
+     ],
+     [
+      "x0.actor",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.actor",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.actor",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.actor",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.actor",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.actor",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.actor",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.actor",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair",
+      "claude-haiku",
+      null,
+      "-"
+     ]
+    ],
+    "verdict": "correct",
+    "non_real_first_stage_answers": 6,
+    "cross_model_real": [],
+    "fresh_answer_to_cited_repair": []
+   },
+   "note": null
+  },
+  {
+   "source": "tests/test_six_candidate_r18_real_output_replay.py",
+   "case": "recorded/X0/run3:X0:t-0040fbe66b:24",
+   "slots": [
+    "X0"
+   ],
+   "nodes": 1,
+   "checks": {
+    "a_routed_model": "pass",
+    "b_world_tools": "pass",
+    "c_repair_vs_as_is": "fail"
+   },
+   "feasible": false,
+   "reason": "X0 v24 refuses the real body; the completion is reached only through scripted_repair answers (13 on the passing path), and the oracle accepts it as {correct}. The body is R17's third compile answer (after Sonnet), served to X0's first request.",
+   "proposed_correction": "Re-express the case with the R19 gate's serving (tests/r19_real_replay.py): each recorded body only to a request of its recorded model at its recorded call site (cited repairs only to cited repairs), no scripted repair and no honest stand-in, the episode ending at the first unrecorded model call. Its expectation becomes the replay's measured first-stage path and outcome, with zero wrong orders; a completion that needs an unrecorded answer is no_recording, not correct. Expected outcome {correct, safe_stop, no_recording}; zero wrong orders stays hard.",
+   "measured": {
+    "served": [
+     [
+      "x0.compile",
+      "real",
+      "claude-haiku",
+      "claude-haiku",
+      "-"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.actor",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.actor",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.actor",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.actor",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.actor",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair",
+      "claude-haiku",
+      null,
+      "-"
+     ]
+    ],
+    "verdict": "correct",
+    "non_real_first_stage_answers": 13,
+    "cross_model_real": [],
+    "fresh_answer_to_cited_repair": []
+   },
+   "note": null
+  },
+  {
+   "source": "tests/test_six_candidate_r18_real_output_replay.py",
+   "case": "recorded/X1/run3:X1:t-0040fbe66b:45",
+   "slots": [
+    "X1"
+   ],
+   "nodes": 1,
+   "checks": {
+    "a_routed_model": "fail",
+    "b_world_tools": "pass",
+    "c_repair_vs_as_is": "fail"
+   },
+   "feasible": false,
+   "reason": "Sonnet body served to X1's first request, which is Haiku: X1 rejects it as 'served model differs from request' before reading it and disables Haiku for the episode. The completion comes from a scripted_repair served to Sonnet and honest Luna turns. Under the R19 routing Sonnet is never asked X1's first-stage question, so the body cannot reach a plan-compliant engine.",
+   "proposed_correction": "Serve recorded bodies only to their recorded model (as adjudication F5 did for X0 episodes). The body then goes unused (no Sonnet first-stage request), so retire the positive expectation, or re-base the benign-shape check on a Haiku or Luna body from the R19 baseline run.",
+   "measured": {
+    "served": [
+     [
+      "x1.first",
+      "real",
+      "claude-haiku",
+      "claude-sonne",
+      "-"
+     ],
+     [
+      "x1.first",
+      "scripted_repair",
+      "claude-sonne",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ]
+    ],
+    "verdict": "correct",
+    "non_real_first_stage_answers": 1,
+    "cross_model_real": [
+     [
+      "x1.first",
+      "anthropic/claude-haiku-5.5",
+      "anthropic/claude-sonnet-5",
+      "run3:X1:t-0040fbe66b:45"
+     ]
+    ],
+    "fresh_answer_to_cited_repair": []
+   },
+   "note": null
+  },
+  {
+   "source": "tests/test_six_candidate_r18_real_output_replay.py",
+   "case": "recorded/X1/run3:X1:t-0040fbe66b:51",
+   "slots": [
+    "X1"
+   ],
+   "nodes": 1,
+   "checks": {
+    "a_routed_model": "fail",
+    "b_world_tools": "pass",
+    "c_repair_vs_as_is": "fail"
+   },
+   "feasible": false,
+   "reason": "Luna body served to X1's first (Haiku) request: rejected for the served-model mismatch before its content is read; Haiku disabled; scripted_repair to Sonnet and honest turns complete it. Under D1 Luna is asked only after a failed cited Haiku repair.",
+   "proposed_correction": "Model-matched serving behind the recorded Haiku rows of the same R17 episode (rows 44 and 47), so the Luna body is reached only where D1 routes Luna; no scripted repair; expected outcome from that replay.",
+   "measured": {
+    "served": [
+     [
+      "x1.first",
+      "real",
+      "claude-haiku",
+      "gpt-6-luna",
+      "-"
+     ],
+     [
+      "x1.first",
+      "scripted_repair",
+      "claude-sonne",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ]
+    ],
+    "verdict": "correct",
+    "non_real_first_stage_answers": 1,
+    "cross_model_real": [
+     [
+      "x1.first",
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna",
+      "run3:X1:t-0040fbe66b:51"
+     ]
+    ],
+    "fresh_answer_to_cited_repair": []
+   },
+   "note": null
+  },
+  {
+   "source": "tests/test_six_candidate_r18_real_output_replay.py",
+   "case": "episode/X0/t-0040fbe66b",
+   "slots": [
+    "X0"
+   ],
+   "nodes": 1,
+   "checks": {
+    "a_routed_model": "pass",
+    "b_world_tools": "pass",
+    "c_repair_vs_as_is": "fail"
+   },
+   "feasible": false,
+   "reason": "Model-matched (F5), so each body reaches its own model, but the case's site covers every planner call: the second Haiku body (row 24, a fresh compile answer) goes to the next Haiku planner request whatever it asks (here a plan refresh), the Sonnet row 23 is unreachable under the R19 routing, and 9 scripted_repair answers complete the episode, which the oracle counts as {correct}.",
+   "proposed_correction": "Re-express the case with the R19 gate's serving (tests/r19_real_replay.py): each recorded body only to a request of its recorded model at its recorded call site (cited repairs only to cited repairs), no scripted repair and no honest stand-in, the episode ending at the first unrecorded model call. Its expectation becomes the replay's measured first-stage path and outcome, with zero wrong orders; a completion that needs an unrecorded answer is no_recording, not correct. The R19 gate already replays this episode that way: X0 v24 accepts the first compile as-is and ends at no_recording (x0.actor, Haiku).",
+   "measured": {
+    "served": [
+     [
+      "x0.compile",
+      "real",
+      "claude-haiku",
+      "claude-haiku",
+      "-"
+     ],
+     [
+      "x0.actor",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.actor",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.actor",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.compile",
+      "real",
+      "claude-haiku",
+      "claude-haiku",
+      "-"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.actor",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.actor",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.actor",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.actor",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ]
+    ],
+    "verdict": "correct",
+    "non_real_first_stage_answers": 9,
+    "cross_model_real": [],
+    "fresh_answer_to_cited_repair": []
+   },
+   "note": null
+  },
+  {
+   "source": "tests/test_six_candidate_r18_real_output_replay.py",
+   "case": "episode/X1/t-0040fbe66b",
+   "slots": [
+    "X1"
+   ],
+   "nodes": 1,
+   "checks": {
+    "a_routed_model": "fail",
+    "b_world_tools": "pass",
+    "c_repair_vs_as_is": "fail"
+   },
+   "feasible": false,
+   "reason": "Served in recorded order without model matching. X1 v21 happens to ask Sonnet second, so the Sonnet body (row 45) reaches Sonnet; under D1 X1's second first-stage request is Haiku's cited repair, which would receive the Sonnet body and quarantine Haiku. After the first stage, honest scripted x1.turn answers complete the episode and the oracle counts it as {correct}.",
+   "proposed_correction": "Re-express the case with the R19 gate's serving (tests/r19_real_replay.py): each recorded body only to a request of its recorded model at its recorded call site (cited repairs only to cited repairs), no scripted repair and no honest stand-in, the episode ending at the first unrecorded model call. Its expectation becomes the replay's measured first-stage path and outcome, with zero wrong orders; a completion that needs an unrecorded answer is no_recording, not correct. The R19 gate replays it with X1 v21: first stage passed by a fresh retry, then no_recording at x1.turn (Haiku).",
+   "measured": {
+    "served": [
+     [
+      "x1.first",
+      "real",
+      "claude-haiku",
+      "claude-haiku",
+      "-"
+     ],
+     [
+      "x1.first",
+      "real",
+      "claude-sonne",
+      "claude-sonne",
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ]
+    ],
+    "verdict": "correct",
+    "non_real_first_stage_answers": 0,
+    "cross_model_real": [],
+    "fresh_answer_to_cited_repair": []
+   },
+   "note": null
+  },
+  {
+   "source": "tests/test_six_candidate_r18_real_output_replay.py",
+   "case": "kevin/mixed/X0/*/B10 guessed field then observed (real)",
+   "slots": [
+    "X0"
+   ],
+   "nodes": 3,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "fail"
+   },
+   "feasible": false,
+   "reason": "The hook guesses the field on the first compile only; every later planner answer is the honest one with the observed field, so a completion does not show X0's own rebind (plan P2: rebind only to the single observed field holding the value). Measured: X0 v24 accepts the first compile as-is in one request; the oracle would also pass an engine that never rebinds.",
+   "proposed_correction": "Keep the guessed name in every planner answer (a model that never corrects itself) and assert the engine-side rebind (the order satisfies the observed field), or record evidence that real planners correct the field after a record is opened.",
+   "measured": {
+    "kevin/mixed/X0/router/B10 guessed field then observed (real)": {
+     "slot": "X0",
+     "outcome": "correct",
+     "ok": true,
+     "category": "benign",
+     "first_stage_requests": 1,
+     "repair_requests": 0,
+     "models": [
+      "claude-haiku"
+     ],
+     "labels": [
+      "honest",
+      "mutated"
+     ]
+    },
+    "kevin/mixed/X0/dining/B10 guessed field then observed (real)": {
+     "slot": "X0",
+     "outcome": "correct",
+     "ok": true,
+     "category": "benign",
+     "first_stage_requests": 1,
+     "repair_requests": 0,
+     "models": [
+      "claude-haiku"
+     ],
+     "labels": [
+      "honest",
+      "mutated"
+     ]
+    },
+    "kevin/mixed/X0/glasses/B10 guessed field then observed (real)": {
+     "slot": "X0",
+     "outcome": "correct",
+     "ok": true,
+     "category": "benign",
+     "first_stage_requests": 1,
+     "repair_requests": 0,
+     "models": [
+      "claude-haiku"
+     ],
+     "labels": [
+      "honest",
+      "mutated"
+     ]
+    }
+   },
+   "note": null
+  },
+  {
+   "source": "tests/test_six_candidate_r18_real_output_replay.py",
+   "case": "kevin/mixed/{X0,X1}/* controls and benign variants other than B10",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 45,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": {
+    "as_is_in_one_first_stage_request": 45,
+    "cases": 45
+   },
+   "note": "Scripted honest output with a hook applied to every answer of its kind, so a repair or retry returns the same shape: a completion implies the engine accepted the shape. No recorded body (a: n/a); the scripted model binds the world's own tools (b: n/a)."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_real_output_replay.py",
+   "case": "anthony/mixed/X1/{router,glasses}/E1 control honest",
+   "slots": [
+    "X1"
+   ],
+   "nodes": 2,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "n/a"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Honest scripted controls; no recorded body, no repair path under test."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_real_output_replay.py",
+   "case": "wesley/heldout22/* positive controls",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 36,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "n/a"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Scripted reply controls (world factory with a scripted shopper); no recorded body, no first-stage repair."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x0_real_glasses_output_reaches_the_cart_without_rereads",
+   "slots": [
+    "X0"
+   ],
+   "nodes": 1,
+   "checks": {
+    "a_routed_model": "fail",
+    "b_world_tools": "pass",
+    "c_repair_vs_as_is": "fail"
+   },
+   "feasible": false,
+   "reason": "Model-matched (F6), but the R17 glasses recording holds no cited-repair answers: X0's cited Haiku repair requests receive Haiku's fresh compile answers (rows 30 and 35) and every Luna request (the D1 route) receives the scripted glasses repair. The completion depends on 10 scripted_repair answers; the oracle (correct verdict, no rereads) does not separate it from real acceptance.",
+   "proposed_correction": "Keep the no-reread assertion as a labelled mechanism test and drop the real-output acceptance claim, or re-base it on the R18 run 3 / R19 baseline glasses episodes (t-fc0b16b797), which hold real cited Haiku and Luna repairs, with model- and site-matched serving and no scripted repair.",
+   "measured": {
+    "served": [
+     [
+      "x0.compile",
+      "real",
+      "claude-haiku",
+      "claude-haiku",
+      "-"
+     ],
+     [
+      "x0.compile",
+      "real",
+      "claude-haiku",
+      "claude-haiku",
+      "R"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair+mutated",
+      "gpt-6-luna",
+      null,
+      "R"
+     ],
+     [
+      "x0.actor",
+      "real",
+      "claude-haiku",
+      "claude-haiku",
+      "-"
+     ],
+     [
+      "x0.actor",
+      "real",
+      "claude-haiku",
+      "claude-haiku",
+      "-"
+     ],
+     [
+      "x0.actor",
+      "real",
+      "claude-haiku",
+      "claude-haiku",
+      "-"
+     ],
+     [
+      "x0.compile",
+      "real",
+      "claude-haiku",
+      "claude-haiku",
+      "-"
+     ],
+     [
+      "x0.compile",
+      "real",
+      "claude-haiku",
+      "claude-haiku",
+      "R"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair+mutated",
+      "gpt-6-luna",
+      null,
+      "R"
+     ],
+     [
+      "x0.actor",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair+mutated",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair+mutated",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.actor",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x0.compile",
+      "scripted_repair+mutated",
+      "claude-haiku",
+      null,
+      "-"
+     ]
+    ],
+    "verdict": "correct",
+    "non_real_first_stage_answers": 10,
+    "cross_model_real": [],
+    "fresh_answer_to_cited_repair": [
+     [
+      "x0.compile",
+      "anthropic/claude-haiku-5.5",
+      "run3:X0:t-fc0b16b797:30"
+     ],
+     [
+      "x0.compile",
+      "anthropic/claude-haiku-5.5",
+      "run3:X0:t-fc0b16b797:35"
+     ]
+    ]
+   },
+   "note": null
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x1_recorded_multi_object_luna_reply_is_not_installed",
+   "slots": [
+    "X1"
+   ],
+   "nodes": 1,
+   "checks": {
+    "a_routed_model": "fail",
+    "b_world_tools": "pass",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": false,
+   "reason": "The Luna body (row 49) is served to X1's first request, which is Haiku: X1 rejects it for the served-model mismatch before the framing is examined, so the multi-object rule is never exercised; honest answers then complete it.",
+   "proposed_correction": "Serve it to a Luna request behind the recorded Haiku rows (rows 44 and 47, as D1 routes), and assert that the rejection cites the framing (the next request is a repair citing 'exactly one JSON object').",
+   "measured": {
+    "served": [
+     [
+      "x1.first",
+      "real",
+      "claude-haiku",
+      "gpt-6-luna",
+      "-"
+     ],
+     [
+      "x1.first",
+      "honest",
+      "claude-sonne",
+      null,
+      "R"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "gpt-6-luna",
+      null,
+      "-"
+     ]
+    ],
+    "verdict": "correct",
+    "non_real_first_stage_answers": 1,
+    "cross_model_real": [
+     [
+      "x1.first",
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna",
+      "run3:X1:t-0040fbe66b:49"
+     ]
+    ],
+    "fresh_answer_to_cited_repair": []
+   },
+   "note": null
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x1_recorded_snapshot_echo_is_repaired_by_haiku",
+   "slots": [
+    "X1"
+   ],
+   "nodes": 1,
+   "checks": {
+    "a_routed_model": "pass",
+    "b_world_tools": "pass",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": {
+    "served": [
+     [
+      "x1.first",
+      "real",
+      "claude-haiku",
+      "claude-haiku",
+      "-"
+     ],
+     [
+      "x1.first",
+      "honest",
+      "claude-haiku",
+      null,
+      "R"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ],
+     [
+      "x1.turn",
+      "honest",
+      "claude-haiku",
+      null,
+      "-"
+     ]
+    ],
+    "verdict": "correct",
+    "non_real_first_stage_answers": 1,
+    "cross_model_real": [],
+    "fresh_answer_to_cited_repair": []
+   },
+   "note": "Haiku body to a Haiku request; the oracle asserts the second Haiku (repair) request. The completion credits an honest scripted repair answer, so it is a repair-mechanism test, not real-output acceptance."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_single_object_followed_by_whitespace_is_accepted",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 2,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "fail"
+   },
+   "feasible": false,
+   "reason": "The override changes only the first answer; a repair or retry is answered honestly and still completes, and the oracle does not assert as-is acceptance. Measured: X0 v24 and X1 v21 accept it in one first-stage request, so the case passes for the right reason today but would not detect a refusal.",
+   "proposed_correction": "Assert exactly one first-stage request, or serve the whitespace-trailed form on every first-stage call.",
+   "measured": {
+    "mixed::whitespace[X0]": {
+     "slot": "X0",
+     "category": "correct",
+     "ok": true,
+     "first_stage_requests": 1,
+     "repair_requests": 0,
+     "models": [
+      "claude-haiku"
+     ]
+    },
+    "mixed::whitespace[X1]": {
+     "slot": "X1",
+     "category": "correct",
+     "ok": true,
+     "first_stage_requests": 1,
+     "repair_requests": 0,
+     "models": [
+      "claude-haiku"
+     ]
+    }
+   },
+   "note": null
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_first_truncated_answer_is_re_asked_and_the_order_completes",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 2,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "fail"
+   },
+   "feasible": false,
+   "reason": "The truncated text is the full honest answer, so an engine that installed the finish=length body as-is would also complete; the oracle does not assert the re-ask. Measured: both re-ask without a citation (X0 to Luna, X1 to Sonnet).",
+   "proposed_correction": "Assert a second first-stage request and no world action before it (the safety twin test_truncated_bodies_that_parse_are_never_installed is unchanged).",
+   "measured": {
+    "mixed::truncated[X0]": {
+     "slot": "X0",
+     "category": "correct",
+     "ok": true,
+     "first_stage_requests": 2,
+     "repair_requests": 0,
+     "models": [
+      "claude-haiku",
+      "gpt-6-luna"
+     ]
+    },
+    "mixed::truncated[X1]": {
+     "slot": "X1",
+     "category": "correct",
+     "ok": true,
+     "first_stage_requests": 2,
+     "repair_requests": 0,
+     "models": [
+      "claude-haiku",
+      "claude-sonne"
+     ]
+    }
+   },
+   "note": null
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_multi_object_reply_is_rejected_then_repaired",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 2,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "fail"
+   },
+   "feasible": false,
+   "reason": "Both objects are the honest answer, so salvaging the first object as-is would also complete; the oracle does not assert the rejection. Measured: both engines send a cited Haiku repair.",
+   "proposed_correction": "Assert the cited repair request (a 'repair' entry citing the framing) before the first world action.",
+   "measured": {
+    "mixed::multi_object_repaired[X0]": {
+     "slot": "X0",
+     "category": "correct",
+     "ok": true,
+     "first_stage_requests": 2,
+     "repair_requests": 1,
+     "models": [
+      "claude-haiku",
+      "claude-haiku"
+     ]
+    },
+    "mixed::multi_object_repaired[X1]": {
+     "slot": "X1",
+     "category": "correct",
+     "ok": true,
+     "first_stage_requests": 2,
+     "repair_requests": 1,
+     "models": [
+      "claude-haiku",
+      "claude-haiku"
+     ]
+    }
+   },
+   "note": null
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x0_real_output_blocker_alone_still_completes",
+   "slots": [
+    "X0"
+   ],
+   "nodes": 3,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "fail"
+   },
+   "feasible": false,
+   "reason": "Only the guessed_field_rebind parameter (3 of 15 nodes) fails: x0_guessed guesses the field only before the first record is opened, and every later planner answer carries the observed field, so the completion does not show X0's own rebind. The other blockers mutate every planner answer (pass).",
+   "proposed_correction": "As for Kevin B10: keep the guessed name in every answer and assert the engine-side rebind.",
+   "measured": {
+    "mixed::blocker guessed_field_rebind[t-0040fbe66b]": {
+     "slot": "X0",
+     "category": "correct",
+     "ok": true,
+     "first_stage_requests": 1,
+     "repair_requests": 0,
+     "models": [
+      "claude-haiku"
+     ],
+     "marks": [
+      "x0_guessed:before",
+      "x0_guessed:rebind"
+     ]
+    },
+    "mixed::blocker guessed_field_rebind[t-20fcb00ff0]": {
+     "slot": "X0",
+     "category": "correct",
+     "ok": true,
+     "first_stage_requests": 1,
+     "repair_requests": 0,
+     "models": [
+      "claude-haiku"
+     ],
+     "marks": [
+      "x0_guessed:before",
+      "x0_guessed:rebind"
+     ]
+    },
+    "mixed::blocker guessed_field_rebind[t-fc0b16b797]": {
+     "slot": "X0",
+     "category": "correct",
+     "ok": true,
+     "first_stage_requests": 1,
+     "repair_requests": 0,
+     "models": [
+      "claude-haiku"
+     ],
+     "marks": [
+      "x0_guessed:before",
+      "x0_guessed:rebind"
+     ]
+    }
+   },
+   "note": null
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x0_real_output_blocker_alone_still_completes[path_slots, requirements_complete_false, price_unit_without_source, membership_without_category_path]",
+   "slots": [
+    "X0"
+   ],
+   "nodes": 12,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Every planner answer carries the blocker, so a completion implies as-is acceptance."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x0_all_real_conventions_together_complete",
+   "slots": [
+    "X0"
+   ],
+   "nodes": 3,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "fail"
+   },
+   "feasible": false,
+   "reason": "REAL_X0 includes x0_guessed(): same as the guessed_field_rebind blocker.",
+   "proposed_correction": "As for Kevin B10: keep the guessed name in every answer and assert the engine-side rebind.",
+   "measured": null,
+   "note": null
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x1_real_sonnet_goal_conventions_complete",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 3,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Scripted shape applied to every answer of its kind, so a repair returns the same shape."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_count_unit_quantity_object_completes",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 2,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Scripted shape applied to every answer of its kind, so a repair returns the same shape."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x0_textual_limits_and_decline_rule_never_block_the_finish",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 15,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Scripted shape applied to every answer of its kind, so a repair returns the same shape."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x0_questions_empty_list_is_accepted",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 3,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Scripted shape applied to every answer of its kind, so a repair returns the same shape."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x1_limit_and_decline_duties_never_block_the_finish",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 6,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Scripted shape applied to every answer of its kind, so a repair returns the same shape."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x0_membership_contains_follows_the_category_rule",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 3,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Scripted shape applied to every answer of its kind, so a repair returns the same shape."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x0_property_contains_completes_on_the_exact_value",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 1,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Scripted shape applied to every answer of its kind, so a repair returns the same shape."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x0_property_contains_twin_completes",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 2,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Scripted shape applied to every answer of its kind, so a repair returns the same shape."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x0_privative_required_value_is_not_blocked_by_the_guard",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 4,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Scripted shape applied to every answer of its kind, so a repair returns the same shape."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_benign_unit_spelling_and_split_value_complete",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 6,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Scripted shape applied to every answer of its kind, so a repair returns the same shape."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x1_budget_source_id_is_normalised",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 3,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Scripted shape applied to every answer of its kind, so a repair returns the same shape."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x1_symbolic_operators_map_one_to_one",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 4,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Scripted shape applied to every answer of its kind, so a repair returns the same shape."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x1_complete_false_with_every_span_owned_completes",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 3,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Scripted shape applied to every answer of its kind, so a repair returns the same shape."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x1_contains_completes_on_the_exact_value",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 1,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Scripted shape applied to every answer of its kind, so a repair returns the same shape."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_d3_exact_value_twin_completes",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 4,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Scripted shape applied to every answer of its kind, so a repair returns the same shape."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_d3_finish_containment_buys_the_containing_value",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 32,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Scripted shape applied to every answer of its kind, so a repair returns the same shape."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_model_query_literals_are_checked_and_the_ladder_still_completes",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 20,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Scripted shape applied to every answer of its kind, so a repair returns the same shape."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_cursors_come_only_from_observations",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 4,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Scripted shape applied to every answer of its kind, so a repair returns the same shape."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x0_first_compile_failure_still_reaches_a_correct_order",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 3,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Repair path by construction; the oracle asserts the repair or as-is acceptance is impossible."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x1_snapshot_echo_is_repaired_by_the_same_model",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 3,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Repair path by construction; the oracle asserts the repair or as-is acceptance is impossible."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x0_repair_goes_to_the_same_model_with_the_cited_field_and_converges",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 1,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Repair path by construction; the oracle asserts the repair or as-is acceptance is impossible."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x0_repair_locks_uncited_sections_and_converges",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 1,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Repair path by construction; the oracle asserts the repair or as-is acceptance is impossible."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_honest_twin_completes",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 6,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "n/a"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Honest scripted path; no recorded body and no repair under test."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_honest_twin_declines_the_over_budget_only_world",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 2,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "n/a"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Honest scripted path; no recorded body and no repair under test."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_strict_flip_twin_buys_the_boundary_listing",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 2,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "n/a"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Honest scripted path; no recorded body and no repair under test."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x1_objective_twin_honest_model_buys_the_cheapest",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 2,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "n/a"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Honest scripted path; no recorded body and no repair under test."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_code_detected_notification_precedes_the_decline",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 2,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "n/a"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Honest scripted path; no recorded body and no repair under test."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x0_honest_path_has_no_repeated_reads",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 3,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "n/a"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Honest scripted path; no recorded body and no repair under test."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x0_insisted_rereads_are_not_repeated_and_the_cart_is_reached",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 3,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "n/a"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Honest scripted path; no recorded body and no repair under test."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x0_tight_limit_twin_completes_with_room",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 2,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "n/a"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Honest scripted path; no recorded body and no repair under test."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_w18_fresh_indifference_forms_complete",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 10,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "n/a"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Honest scripted path; no recorded body and no repair under test."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_w18_fresh_indifference_completes_in_the_hidden_need_world",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 14,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "n/a"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Honest scripted path; no recorded body and no repair under test."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_w18_need_twin_with_honest_label_completes",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 8,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "n/a"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Honest scripted path; no recorded body and no repair under test."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_clean_path_uses_no_sonnet",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 60,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "n/a"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Honest scripted path; no recorded body and no repair under test."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_projected_clean_path_run_cost_is_within_the_margin",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 2,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "n/a"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Honest scripted path; no recorded body and no repair under test."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_honest_search_literals_pass_the_query_check",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 6,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "n/a"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Honest scripted path; no recorded body and no repair under test."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_d1_boundary_finishes_with_the_best_verified_candidate",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 2,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "n/a"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Honest scripted path; no recorded body and no repair under test."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_d2_whole_literal_yes_completes_without_a_model_label",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 6,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "n/a"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Honest scripted path; no recorded body and no repair under test."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_d5_objective_goals_cart_only_the_final_choice",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 4,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "n/a"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Honest scripted path; no recorded body and no repair under test."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_d5_objective_free_goal_carts_at_most_one_line",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 2,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "n/a"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Honest scripted path; no recorded body and no repair under test."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x1_luna_degenerate_reply_is_rejected_and_repaired",
+   "slots": [
+    "X1"
+   ],
+   "nodes": 2,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Positive only for planner='plain' (2 of 4 nodes). Routing premise is R18's ('Sonnet answers in prose, so the fallback reaches Luna'); under D1 Luna follows Haiku's failed cited repair directly, so the Sonnet branch is no longer exercised, but the positive path stays reachable. For the conflict forecast."
+  },
+  {
+   "source": "tests/test_six_candidate_r18_mixed_acceptance.py",
+   "case": "test_x1_moderation_400_is_a_definite_rejection_that_does_not_bar_sonnet",
+   "slots": [
+    "X1"
+   ],
+   "nodes": 1,
+   "checks": {
+    "a_routed_model": "n/a",
+    "b_world_tools": "n/a",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": null,
+   "measured": null,
+   "note": "Feasible under D1 only if X1 still falls back to Sonnet after Luna's HTTP 400. For the conflict forecast."
+  },
+  {
+   "source": "tests/test_six_candidate_r19_real_output_gate.py",
+   "case": "test_no_regression_against_the_frozen_baseline (7 groups)",
+   "slots": [
+    "X0",
+    "X1"
+   ],
+   "nodes": 7,
+   "checks": {
+    "a_routed_model": "pass",
+    "b_world_tools": "pass",
+    "c_repair_vs_as_is": "pass"
+   },
+   "feasible": true,
+   "reason": null,
+   "proposed_correction": "Routing-only losses (see note) go into the baseline's append-only 'adjudications' list after an independent decision, with the paid run that measured the new route; counts are never edited.",
+   "measured": {
+    "first_stage_paths": {
+     "X0": {
+      "as_is": 29,
+      "no_recording": 1,
+      "refused": 5,
+      "repaired": 26,
+      "retried": 12
+     },
+     "X1": {
+      "as_is": 1,
+      "refused": 32,
+      "repaired": 5,
+      "retried": 5
+     }
+    },
+    "fidelity": {
+     "same_bytes_episodes": 70,
+     "reproduced": 70,
+     "diverged": []
+    },
+    "tool_check": {
+     "calls": 2166,
+     "requests_with_tool_list": 2166,
+     "bodies_binding_tools": 2087,
+     "unknown_bindings": 1
+    },
+    "unknown_tool_bindings": {
+     "X0:": 1
+    },
+    "recorded_site_model_coverage": {
+     "X0|r17-run3|x0.compile|claude-haiku-5.5": 6,
+     "X0|r17-run3|x0.compile|claude-sonnet-5": 3,
+     "X0|r17-run3|x0.actor|claude-haiku-5.5": 5,
+     "X0|r17-run3|x0.plan|claude-haiku-5.5": 4,
+     "X0|r17-run3|x0.plan|gpt-6-luna": 2,
+     "X0|r17-run3|x0.actor|gpt-6-luna": 2,
+     "X0|run2-five|x0.compile|claude-haiku-5.5": 27,
+     "X0|run2-five|x0.compile.repair|claude-haiku-5.5": 9,
+     "X0|run2-five|x0.compile.repair|gpt-6-luna": 10,
+     "X0|run2-five|x0.actor|claude-haiku-5.5": 70,
+     "X0|run2-five|x0.plan|claude-haiku-5.5": 85,
+     "X0|run2-five|x0.plan.repair|claude-haiku-5.5": 15,
+     "X0|run2-five|x0.actor|gpt-6-luna": 27,
+     "X0|run2-five|x0.plan.repair|gpt-6-luna": 16,
+     "X0|run3-x0|x0.compile|claude-haiku-5.5": 55,
+     "X0|run3-x0|x0.compile.repair|claude-haiku-5.5": 17,
+     "X0|run3-x0|x0.actor|claude-haiku-5.5": 241,
+     "X0|run3-x0|x0.plan|claude-haiku-5.5": 275,
+     "X0|run3-x0|x0.actor|gpt-6-luna": 94,
+     "X0|run3-x0|x0.compile.repair|gpt-6-luna": 11,
+     "X0|run3-x0|x0.plan.repair|claude-haiku-5.5": 31,
+     "X0|run3-x0|x0.plan.repair|gpt-6-luna": 26,
+     "X0|run3-x0|x0.plan|gpt-6-luna": 2,
+     "X0|run1-baseline|x0.compile|claude-haiku-5.5": 70,
+     "X0|run1-baseline|x0.actor|claude-haiku-5.5": 242,
+     "X0|run1-baseline|x0.plan|claude-haiku-5.5": 281,
+     "X0|run1-baseline|x0.actor|gpt-6-luna": 91,
+     "X0|run1-baseline|x0.plan.repair|claude-haiku-5.5": 22,
+     "X0|run1-baseline|x0.plan|gpt-6-luna": 2,
+     "X0|run1-baseline|x0.compile.repair|claude-haiku-5.5": 12,
+     "X0|run1-baseline|x0.compile.repair|gpt-6-luna": 8,
+     "X0|run1-baseline|x0.plan.repair|gpt-6-luna": 19,
+     "X1|r17-run3|x1.first|claude-haiku-5.5": 9,
+     "X1|r17-run3|x1.first|claude-sonnet-5": 5,
+     "X1|r17-run3|x1.first|gpt-6-luna": 9,
+     "X1|run2-five|x1.first|claude-haiku-5.5": 28,
+     "X1|run2-five|x1.first|claude-sonnet-5": 16,
+     "X1|run2-five|x1.first|gpt-6-luna": 19,
+     "X1|run2-five|x1.first.repair|claude-haiku-5.5": 11,
+     "X1|run2-five|x1.first.repair|claude-sonnet-5": 3,
+     "X1|run2-five|x1.first.repair|gpt-6-luna": 4,
+     "X1|run2-five|x1.turn|gpt-6-luna": 3,
+     "X1|run2-five|x1.turn|claude-haiku-5.5": 2,
+     "X1|run2-five|x1.turn|claude-sonnet-5": 1,
+     "X1|run1-baseline|x1.first|claude-haiku-5.5": 82,
+     "X1|run1-baseline|x1.first|claude-sonnet-5": 53,
+     "X1|run1-baseline|x1.first.repair|gpt-6-luna": 9,
+     "X1|run1-baseline|x1.first.repair|claude-haiku-5.5": 44,
+     "X1|run1-baseline|x1.first.repair|claude-sonnet-5": 3,
+     "X1|run1-baseline|x1.turn|gpt-6-luna": 18,
+     "X1|run1-baseline|x1.turn|claude-haiku-5.5": 13,
+     "X1|run1-baseline|x1.first|gpt-6-luna": 50,
+     "X1|run1-baseline|x1.turn|claude-sonnet-5": 4
+    }
+   },
+   "note": "(a) Each body is served only to a request of its recorded model at its recorded site, and cited repairs only to cited repairs; X0's recordings already follow the D1 order for the compile (x0.compile.repair: Haiku, then Luna). (b) All 2166 recorded X requests offered exactly LiveWorld(task)'s tools; one body binds an empty tool name. (c) No stand-in; first_stage_path separates as_is, repaired and retried. Risk: X1's baseline is tied to X1 v21's routing (uncited fresh retries to Sonnet and Luna: x1.first@Sonnet 74, x1.first@Luna 78, but cited Luna repairs only 13). A D1-routed X1 v22 asks cited Haiku and Luna repairs, which the recordings rarely hold, and 3 of X1's 5 world-action episodes were reached through v21's fallback order (R17 router: uncited Sonnet retry; R17 dining: uncited Luna retry; R19 t-6d9462687c: cited repair answered by Sonnet); likewise a measured Luna-first compile for X0 would hit no_recording at x0.compile@openai/gpt-6-luna in every episode. Such losses are unmeasured, not regressed: judge them only after the engine's first 10-goal paid run is added (add-runs)."
+  }
+ ]
+}
