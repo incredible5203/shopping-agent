@@ -939,3 +939,83 @@ plan or builds; only the user can change them. Details:
   engine change, early paired runs per family, isolated parallel work and
   detached long runs, and similarity managed for all 15 pairs, within-family
   pairs included.
+
+## Public-winner fork submissions (user, December 8, 2026)
+
+The user allows a separate submission track: fork a public winning agent,
+strengthen it, and submit it. The track runs **independently of the six-agent
+updates**. It does not change the six candidates, their baselines, their
+plans, their review/build cycle or their originality rules. Where this
+section conflicts with an earlier line of this file, this section governs
+only for the fork track.
+
+Official basis
+([code requirements](https://oroagents.com/docs/miners/code-requirements),
+read December 8, 2026):
+
+- "You may build on any agent whose code is public."
+- "Forking an open-source agent and adding substantial new functionality (new
+  search strategies, different scoring logic, novel tool usage patterns)" is
+  original work.
+- Renaming, reordering, model or configuration changes, and added functions
+  that never run are flagged.
+- Code and prompts are checked separately for structural similarity against
+  other miners. Each hotkey counts as a separate miner.
+- A rejection takes the full 18-hour cooldown.
+- A hard-coded task identifier bans the hotkey automatically.
+- The file must be under 1 MB.
+
+### Rules
+
+1. **Source.** Only an agent whose code is public. Confirm `code_available_at`
+   or the release state on the public status API before forking.
+   - Record the version UUID, bytes, SHA-256 and the release observation.
+   - Keep the downloaded original byte-for-byte under `winners/`, unexecuted,
+     as now.
+   - The fork works on a copy. An unmodified copy may be executed as a control
+     in this track.
+2. **Similarity: at most 98%.** The fork's similarity to its source must stay at
+   or below 0.98, set by the user. Measure separately:
+   - for code reachable from `agent_main`, with `candidate_structure.py`;
+   - for prompt text.
+
+   Also measure against every agent on the team's other hotkeys and every other
+   public agent the team can obtain. ORO publishes no numerical threshold, so
+   0.98 is the team's ceiling, not a guarantee of acceptance. The official
+   condition must hold as well: substantial new functionality that is
+   reachable and exercised.
+3. **What counts as strengthening.**
+   - **Counts:** new or changed decision logic that runs in real episodes, for
+     example order-time procedure handling, decline discipline, source-owned
+     backstops, search strategy or scoring. Record each change with a trace
+     that shows it executing.
+   - **Never counts:** renaming, reordering, comment or formatting churn,
+     model-only or configuration-only changes, unreachable or padding code,
+     encoding or compression.
+4. **Size and form.**
+   - Strict UTF-8 below 900,000 bytes, under the official 1 MB.
+   - The `agent_main` entrypoint, with no `exec`/`eval` packing.
+5. **No task, race or validator identity.** Scan the fork for task ids, goal
+   texts used as keys, race or suite numbers and validator identities, and
+   remove any before submission (ban risk).
+6. **Inference.** OpenRouter only, with models on ORO's current allowlist, and
+   the projected run cost within the official per-run caps. The team policy in
+   "Inference cost policy" (three approved models, non-thinking) applies to the
+   fork **unless the user approves the source's own routing for that fork**.
+   Claims, for example, uses `anthropic/claude-sonnet-5.5` and reasoning-effort
+   settings.
+7. **Real-output evaluation before submission.** Run a paid evaluation of the
+   exact fork bytes on the public goals, with the unmodified source as the
+   control. The fork must not do worse than the control and must have zero
+   wrong orders. Paid runs need the user's instruction or budget, as for the
+   six agents.
+8. **Isolation.**
+   - Develop forks under `forks/<source-name>/`, with a README for provenance,
+     changes, measurements and the evaluation.
+   - Never copy fork code or prompts into the six candidates, which keeps their
+     own similarity low.
+   - Never submit the same fork, or two forks of one source, on two hotkeys.
+9. **Submission.**
+   - The user chooses the hotkey and gives the instruction.
+   - Stage the exact bytes with asserting hash, size and identity checks.
+   - Record the receipt in a new ledger under `notes/submissions/`.

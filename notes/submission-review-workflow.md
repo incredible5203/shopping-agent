@@ -336,3 +336,22 @@ change rules stated earlier in this file, and only for R19.
   frozen, reviewed and offered for submission without waiting for the other
   engines' packages. Every gate still runs on the released bytes. The three
   reviews start at the freeze and overlap the 30-goal acceptance runs.
+
+## December 8, 2026: separate public-winner fork track
+
+The user allows submitting a strengthened fork of a public winning agent,
+independently of the six-agent cycle. The rules are in
+[AGENTS.md](../AGENTS.md#public-winner-fork-submissions-user-december-8-2026):
+
+- public source only;
+- similarity to the source at or below 0.98, measured for code and prompts,
+  together with the official requirement of substantial new functionality
+  that actually runs;
+- strict UTF-8 below 900,000 bytes;
+- no task identity;
+- the inference policy unless the user approves the source's routing;
+- a paid real-output evaluation against the unmodified source;
+- isolation from the six candidates.
+
+The track does not use the three-review cycle unless the user asks for it.
+Submissions, hotkey choice and paid runs still need the user's instruction.
