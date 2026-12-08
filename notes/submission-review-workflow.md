@@ -166,3 +166,94 @@ supersedes "Anthony" in step 4 of the December 7 sequence above.
   independent.
 - **Paid runs and submissions.** These still need the user's instruction, and
   the assistant still does not build by default.
+
+## December 8, 2026: earlier detection, from the R19 build
+
+**Decided by the user on December 8, 2026, during the R18 build. These
+measures apply from the next build (R19) on; R18 finishes under its current
+gate chain.** They add earlier checks. They remove no existing gate, and they
+change nothing a reviewer or the user decides.
+
+### Why
+
+In R18, most lost time came from problems found only after the build, or by
+gates that ran on hand-picked file lists:
+- A development-matrix regression (X0 stopped at step 0 on "Buy 3 red items")
+  appeared only in the release matrix, although the matrix runs in about 15
+  seconds.
+- Eight X0 regressions surfaced only in the adjudicator's whole-directory run.
+  The per-engine gate 2 used a 45-file list that missed three files, while the
+  whole directory runs in about 16 minutes in six shards.
+- About 100 old-test conflicts with plan clauses (Haiku first, no fence
+  unwrapping, policy-AST pins, D.1, D.2) reached adjudication only at the end
+  of implementation, although most followed directly from the plan.
+- Three frozen R18 fixtures could not express the plan-correct behaviour:
+  Sonnet-recorded bodies served to Haiku-first requests, a world that did not
+  match its recorded body, and a check that read a same-model repair as as-is
+  acceptance.
+- Parallel work in one checkout changed sources during gates, and a
+  disconnected session left a second coordinator running.
+
+### 1. Conflict forecast when the plan is confirmed
+
+When the acceptance is frozen (plan section 0), and before any source edit:
+- For every plan clause that changes an existing contract, the implementer
+  lists the existing tests that assert the old contract. Examples are model
+  routing, output framing, finishing rules, approval parsing and policy pins.
+  The list comes from collection plus a search of the assertions, not from
+  memory.
+- These forecast conflicts go to the independent adjudicator at once. The
+  adjudicator drafts transforms while implementation runs. Implementation then
+  ends with a short verification of the drafts, not a full adjudication.
+
+### 2. Fixture feasibility check before the freeze
+
+For every frozen positive case, the freeze record shows that a plan-compliant
+engine can reach the expected outcome:
+- recorded model bodies must be served to the model the plan routes that call
+  to (or be marked model-matched);
+- a world must match the tool set its recorded body binds;
+- an oracle must distinguish a bounded same-model repair from as-is
+  acceptance.
+
+A case that fails this check is corrected before the freeze, instead of being
+adjudicated as a fixture defect afterwards.
+
+### 3. Fast pre-check after every engine change (about 20 minutes)
+
+One command, kept in the round's remediation folder and written at the start
+of R19 before any R19 source edit. It runs on a stable snapshot of the six
+sources and records its inputs and outputs like `run_check.py`:
+1. `checkpoint.py source`;
+2. the whole `tests/` directory in source mode, in six shards (the source
+   gate's selection, never a hand-picked file list);
+3. the development matrix against the bound control rerun, failing on any
+   lost completion that has no recorded contract explanation;
+4. an offline honest run of every engine on all 30 public goals, reporting
+   correct finishes and the projected run cost;
+5. the unsafe scan of the real-output replay corpus (zero wrong orders and
+   zero wrong declines);
+6. the 15-pair structure snapshot against the previous build, applying the
+   similarity tolerance of decision 7.
+
+An engine package counts as done only when this pre-check is clean or every
+remaining failure has a recorded ruling or a recorded plan conflict.
+
+### 4. Early paired runs per family
+
+After each family's package passes the pre-check, the paired gate runs for
+that family only (the README's `--select` selectors, reusing the recorded
+control results). The full paired run at release then confirms instead of
+discovering.
+
+### 5. Isolation of parallel work and long runs
+
+- Each engine package is developed in its own scratch tree; only one
+  coordinator writes the checkout. Gates read stable snapshots, never a tree
+  that another worker is editing.
+- Long gates run detached, with a lock file that names the owning session, and
+  write their results to files. After a disconnect, the new session checks the
+  lock and the process tree before it resumes or restarts any work.
+
+These measures change no gate's acceptance rule. They move discovery earlier
+and keep the release chain as a confirmation.
