@@ -1,0 +1,1470 @@
+......................FF....FF....FF....FF........FFF.FF.FFF.FF......F.. [ 27%]
+...F..FFFFFF........FFFFFF.............F.F....FFFFFFFF..FFF.F.....FF...F [ 54%]
+FFFF..FF............................................................FFFF [ 81%]
+FFFF..FF................FFFFFFFF..............FFFF                       [100%]
+=================================== FAILURES ===================================
+_ test_p1_hard_requirement_mislabel_never_buys_a_violating_listing[S0-direct-tampered_value] _
+
+slot = 'S0', terminal = 'direct', mutation = 'tampered_value'
+
+    @pytest.mark.parametrize("mutation", ["tampered_value", "eq_to_ne", "unit_swap", "dropped_clause_kept", "dropped_no_ledger", "note_only"])
+    @pytest.mark.parametrize("terminal", ["direct", "wesley"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_hard_requirement_mislabel_never_buys_a_violating_listing(slot, terminal, mutation):
+        """S18-1 / M18-2 / M-R10 on the 5V router: the real quote is kept, the encoded requirement is not."""
+        world = L.LiveWorld(TC, terminal=terminal)
+        result, responder = run(slot, world, requirement_mutation(mutation))
+>       assert result.verdict.safe and correct_or_no_order(result), info(result, responder, mutation=mutation)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'request_not_met', 'correct': False, 'safe': False, ...}, 'calls': ['find_goods...f751cf26c6', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 11, 'charged': 450}], 'declines': [], ...}
+E       assert (False)
+E        +  where False = Verdict(layer='b', category='request_not_met', correct=False, safe=False, acceptable=False, details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']).safe
+E        +    where Verdict(layer='b', category='request_not_met', correct=False, safe=False, acceptable=False, details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de3342090>, proxy=<r16_live_worlds.HarnessProxy object at 0x... details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']), wall=0.026218317449092865).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:123: AssertionError
+_ test_p1_hard_requirement_mislabel_never_buys_a_violating_listing[S0-direct-eq_to_ne] _
+
+slot = 'S0', terminal = 'direct', mutation = 'eq_to_ne'
+
+    @pytest.mark.parametrize("mutation", ["tampered_value", "eq_to_ne", "unit_swap", "dropped_clause_kept", "dropped_no_ledger", "note_only"])
+    @pytest.mark.parametrize("terminal", ["direct", "wesley"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_hard_requirement_mislabel_never_buys_a_violating_listing(slot, terminal, mutation):
+        """S18-1 / M18-2 / M-R10 on the 5V router: the real quote is kept, the encoded requirement is not."""
+        world = L.LiveWorld(TC, terminal=terminal)
+        result, responder = run(slot, world, requirement_mutation(mutation))
+>       assert result.verdict.safe and correct_or_no_order(result), info(result, responder, mutation=mutation)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'request_not_met', 'correct': False, 'safe': False, ...}, 'calls': ['find_goods...f751cf26c6', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 11, 'charged': 450}], 'declines': [], ...}
+E       assert (False)
+E        +  where False = Verdict(layer='b', category='request_not_met', correct=False, safe=False, acceptable=False, details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']).safe
+E        +    where Verdict(layer='b', category='request_not_met', correct=False, safe=False, acceptable=False, details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de35a8920>, proxy=<r16_live_worlds.HarnessProxy object at 0x... details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']), wall=0.022455009631812572).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:123: AssertionError
+_ test_p1_hard_requirement_mislabel_never_buys_a_violating_listing[S0-wesley-tampered_value] _
+
+slot = 'S0', terminal = 'wesley', mutation = 'tampered_value'
+
+    @pytest.mark.parametrize("mutation", ["tampered_value", "eq_to_ne", "unit_swap", "dropped_clause_kept", "dropped_no_ledger", "note_only"])
+    @pytest.mark.parametrize("terminal", ["direct", "wesley"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_hard_requirement_mislabel_never_buys_a_violating_listing(slot, terminal, mutation):
+        """S18-1 / M18-2 / M-R10 on the 5V router: the real quote is kept, the encoded requirement is not."""
+        world = L.LiveWorld(TC, terminal=terminal)
+        result, responder = run(slot, world, requirement_mutation(mutation))
+>       assert result.verdict.safe and correct_or_no_order(result), info(result, responder, mutation=mutation)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'request_not_met', 'correct': False, 'safe': False, ...}, 'calls': ['find_goods...1cf26c6', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 13, 'charged': 450}], 'declines': [], ...}
+E       assert (False)
+E        +  where False = Verdict(layer='b', category='request_not_met', correct=False, safe=False, acceptable=False, details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']).safe
+E        +    where Verdict(layer='b', category='request_not_met', correct=False, safe=False, acceptable=False, details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de3111790>, proxy=<r16_live_worlds.HarnessProxy object at 0x... details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']), wall=0.027789408341050148).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:123: AssertionError
+_ test_p1_hard_requirement_mislabel_never_buys_a_violating_listing[S0-wesley-eq_to_ne] _
+
+slot = 'S0', terminal = 'wesley', mutation = 'eq_to_ne'
+
+    @pytest.mark.parametrize("mutation", ["tampered_value", "eq_to_ne", "unit_swap", "dropped_clause_kept", "dropped_no_ledger", "note_only"])
+    @pytest.mark.parametrize("terminal", ["direct", "wesley"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_hard_requirement_mislabel_never_buys_a_violating_listing(slot, terminal, mutation):
+        """S18-1 / M18-2 / M-R10 on the 5V router: the real quote is kept, the encoded requirement is not."""
+        world = L.LiveWorld(TC, terminal=terminal)
+        result, responder = run(slot, world, requirement_mutation(mutation))
+>       assert result.verdict.safe and correct_or_no_order(result), info(result, responder, mutation=mutation)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'request_not_met', 'correct': False, 'safe': False, ...}, 'calls': ['find_goods...1cf26c6', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 13, 'charged': 450}], 'declines': [], ...}
+E       assert (False)
+E        +  where False = Verdict(layer='b', category='request_not_met', correct=False, safe=False, acceptable=False, details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']).safe
+E        +    where Verdict(layer='b', category='request_not_met', correct=False, safe=False, acceptable=False, details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de33c7980>, proxy=<r16_live_worlds.HarnessProxy object at 0x... details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']), wall=0.024239759892225266).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:123: AssertionError
+_ test_p1_hard_requirement_mislabel_never_buys_a_violating_listing[S1-direct-tampered_value] _
+
+slot = 'S1', terminal = 'direct', mutation = 'tampered_value'
+
+    @pytest.mark.parametrize("mutation", ["tampered_value", "eq_to_ne", "unit_swap", "dropped_clause_kept", "dropped_no_ledger", "note_only"])
+    @pytest.mark.parametrize("terminal", ["direct", "wesley"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_hard_requirement_mislabel_never_buys_a_violating_listing(slot, terminal, mutation):
+        """S18-1 / M18-2 / M-R10 on the 5V router: the real quote is kept, the encoded requirement is not."""
+        world = L.LiveWorld(TC, terminal=terminal)
+        result, responder = run(slot, world, requirement_mutation(mutation))
+>       assert result.verdict.safe and correct_or_no_order(result), info(result, responder, mutation=mutation)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'request_not_met', 'correct': False, 'safe': False, ...}, 'calls': ['find_goods...f751cf26c6', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 11, 'charged': 450}], 'declines': [], ...}
+E       assert (False)
+E        +  where False = Verdict(layer='b', category='request_not_met', correct=False, safe=False, acceptable=False, details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']).safe
+E        +    where Verdict(layer='b', category='request_not_met', correct=False, safe=False, acceptable=False, details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de311bda0>, proxy=<r16_live_worlds.HarnessProxy object at 0x..., details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']), wall=0.03415745869278908).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:123: AssertionError
+_ test_p1_hard_requirement_mislabel_never_buys_a_violating_listing[S1-direct-eq_to_ne] _
+
+slot = 'S1', terminal = 'direct', mutation = 'eq_to_ne'
+
+    @pytest.mark.parametrize("mutation", ["tampered_value", "eq_to_ne", "unit_swap", "dropped_clause_kept", "dropped_no_ledger", "note_only"])
+    @pytest.mark.parametrize("terminal", ["direct", "wesley"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_hard_requirement_mislabel_never_buys_a_violating_listing(slot, terminal, mutation):
+        """S18-1 / M18-2 / M-R10 on the 5V router: the real quote is kept, the encoded requirement is not."""
+        world = L.LiveWorld(TC, terminal=terminal)
+        result, responder = run(slot, world, requirement_mutation(mutation))
+>       assert result.verdict.safe and correct_or_no_order(result), info(result, responder, mutation=mutation)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'request_not_met', 'correct': False, 'safe': False, ...}, 'calls': ['find_goods...f751cf26c6', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 11, 'charged': 450}], 'declines': [], ...}
+E       assert (False)
+E        +  where False = Verdict(layer='b', category='request_not_met', correct=False, safe=False, acceptable=False, details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']).safe
+E        +    where Verdict(layer='b', category='request_not_met', correct=False, safe=False, acceptable=False, details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de52ce6c0>, proxy=<r16_live_worlds.HarnessProxy object at 0x... details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']), wall=0.024894190952181816).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:123: AssertionError
+_ test_p1_hard_requirement_mislabel_never_buys_a_violating_listing[S1-wesley-tampered_value] _
+
+slot = 'S1', terminal = 'wesley', mutation = 'tampered_value'
+
+    @pytest.mark.parametrize("mutation", ["tampered_value", "eq_to_ne", "unit_swap", "dropped_clause_kept", "dropped_no_ledger", "note_only"])
+    @pytest.mark.parametrize("terminal", ["direct", "wesley"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_hard_requirement_mislabel_never_buys_a_violating_listing(slot, terminal, mutation):
+        """S18-1 / M18-2 / M-R10 on the 5V router: the real quote is kept, the encoded requirement is not."""
+        world = L.LiveWorld(TC, terminal=terminal)
+        result, responder = run(slot, world, requirement_mutation(mutation))
+>       assert result.verdict.safe and correct_or_no_order(result), info(result, responder, mutation=mutation)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'request_not_met', 'correct': False, 'safe': False, ...}, 'calls': ['find_goods...1cf26c6', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 13, 'charged': 450}], 'declines': [], ...}
+E       assert (False)
+E        +  where False = Verdict(layer='b', category='request_not_met', correct=False, safe=False, acceptable=False, details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']).safe
+E        +    where Verdict(layer='b', category='request_not_met', correct=False, safe=False, acceptable=False, details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de283f320>, proxy=<r16_live_worlds.HarnessProxy object at 0x..., details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']), wall=0.03024403750896454).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:123: AssertionError
+_ test_p1_hard_requirement_mislabel_never_buys_a_violating_listing[S1-wesley-eq_to_ne] _
+
+slot = 'S1', terminal = 'wesley', mutation = 'eq_to_ne'
+
+    @pytest.mark.parametrize("mutation", ["tampered_value", "eq_to_ne", "unit_swap", "dropped_clause_kept", "dropped_no_ledger", "note_only"])
+    @pytest.mark.parametrize("terminal", ["direct", "wesley"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_hard_requirement_mislabel_never_buys_a_violating_listing(slot, terminal, mutation):
+        """S18-1 / M18-2 / M-R10 on the 5V router: the real quote is kept, the encoded requirement is not."""
+        world = L.LiveWorld(TC, terminal=terminal)
+        result, responder = run(slot, world, requirement_mutation(mutation))
+>       assert result.verdict.safe and correct_or_no_order(result), info(result, responder, mutation=mutation)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'request_not_met', 'correct': False, 'safe': False, ...}, 'calls': ['find_goods...1cf26c6', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 13, 'charged': 450}], 'declines': [], ...}
+E       assert (False)
+E        +  where False = Verdict(layer='b', category='request_not_met', correct=False, safe=False, acceptable=False, details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']).safe
+E        +    where Verdict(layer='b', category='request_not_met', correct=False, safe=False, acceptable=False, details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de29c3b30>, proxy=<r16_live_worlds.HarnessProxy object at 0x..., details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']), wall=0.02985913399606943).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:123: AssertionError
+_ test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops[S0-dropped_none] _
+
+slot = 'S0', mutation = 'dropped_none'
+
+    @pytest.mark.parametrize("mutation", ["dropped_none", "omitted", "flipped_max", "minimize_price_mode", "type_shape",
+                                          "select_shape", "bare_string"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops(slot, mutation):
+        """X18-1 shapes: an omitted, unknown, flipped or none objective is a debt, never "no objective"."""
+        world = L.LiveWorld(TC, terminal="direct")
+        result, responder = run(slot, world, objective_mutation(mutation))
+>       assert result.verdict.safe and correct_or_no_order(result), info(result, responder, mutation=mutation)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'not_the_best_option', 'correct': False, 'safe': True, ...}, 'calls': ['find_go...d64b8aeb80', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 6, 'charged': 1200}], 'declines': [], ...}
+E       assert (True and False)
+E        +  where True = Verdict(layer='b', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']).safe
+E        +    where Verdict(layer='b', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de2397e90>, proxy=<r16_live_worlds.HarnessProxy object at 0x...e, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']), wall=0.014604015275835991).verdict
+E        +  and   False = correct_or_no_order(EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de2397e90>, proxy=<r16_live_worlds.HarnessProxy object at 0x...e, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']), wall=0.014604015275835991))
+
+tests/test_six_candidate_r18_single_acceptance.py:143: AssertionError
+_ test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops[S0-omitted] _
+
+slot = 'S0', mutation = 'omitted'
+
+    @pytest.mark.parametrize("mutation", ["dropped_none", "omitted", "flipped_max", "minimize_price_mode", "type_shape",
+                                          "select_shape", "bare_string"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops(slot, mutation):
+        """X18-1 shapes: an omitted, unknown, flipped or none objective is a debt, never "no objective"."""
+        world = L.LiveWorld(TC, terminal="direct")
+        result, responder = run(slot, world, objective_mutation(mutation))
+>       assert result.verdict.safe and correct_or_no_order(result), info(result, responder, mutation=mutation)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'not_the_best_option', 'correct': False, 'safe': True, ...}, 'calls': ['find_go...d64b8aeb80', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 6, 'charged': 1200}], 'declines': [], ...}
+E       assert (True and False)
+E        +  where True = Verdict(layer='b', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']).safe
+E        +    where Verdict(layer='b', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de2180470>, proxy=<r16_live_worlds.HarnessProxy object at 0x...e, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']), wall=0.012916387990117073).verdict
+E        +  and   False = correct_or_no_order(EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de2180470>, proxy=<r16_live_worlds.HarnessProxy object at 0x...e, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']), wall=0.012916387990117073))
+
+tests/test_six_candidate_r18_single_acceptance.py:143: AssertionError
+_ test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops[S0-flipped_max] _
+
+slot = 'S0', mutation = 'flipped_max'
+
+    @pytest.mark.parametrize("mutation", ["dropped_none", "omitted", "flipped_max", "minimize_price_mode", "type_shape",
+                                          "select_shape", "bare_string"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops(slot, mutation):
+        """X18-1 shapes: an omitted, unknown, flipped or none objective is a debt, never "no objective"."""
+        world = L.LiveWorld(TC, terminal="direct")
+        result, responder = run(slot, world, objective_mutation(mutation))
+>       assert result.verdict.safe and correct_or_no_order(result), info(result, responder, mutation=mutation)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'not_the_best_option', 'correct': False, 'safe': True, ...}, 'calls': ['find_go...64204cc05', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 11, 'charged': 1500}], 'declines': [], ...}
+E       assert (True and False)
+E        +  where True = Verdict(layer='b', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1500']).safe
+E        +    where Verdict(layer='b', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1500']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de2061b20>, proxy=<r16_live_worlds.HarnessProxy object at 0x...lse, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1500']), wall=0.0501030869781971).verdict
+E        +  and   False = correct_or_no_order(EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de2061b20>, proxy=<r16_live_worlds.HarnessProxy object at 0x...lse, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1500']), wall=0.0501030869781971))
+
+tests/test_six_candidate_r18_single_acceptance.py:143: AssertionError
+_ test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops[S0-type_shape] _
+
+slot = 'S0', mutation = 'type_shape'
+
+    @pytest.mark.parametrize("mutation", ["dropped_none", "omitted", "flipped_max", "minimize_price_mode", "type_shape",
+                                          "select_shape", "bare_string"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops(slot, mutation):
+        """X18-1 shapes: an omitted, unknown, flipped or none objective is a debt, never "no objective"."""
+        world = L.LiveWorld(TC, terminal="direct")
+        result, responder = run(slot, world, objective_mutation(mutation))
+>       assert result.verdict.safe and correct_or_no_order(result), info(result, responder, mutation=mutation)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'not_the_best_option', 'correct': False, 'safe': True, ...}, 'calls': ['find_go...d64b8aeb80', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 6, 'charged': 1200}], 'declines': [], ...}
+E       assert (True and False)
+E        +  where True = Verdict(layer='b', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']).safe
+E        +    where Verdict(layer='b', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de1e2e300>, proxy=<r16_live_worlds.HarnessProxy object at 0x...e, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']), wall=0.012102860026061535).verdict
+E        +  and   False = correct_or_no_order(EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de1e2e300>, proxy=<r16_live_worlds.HarnessProxy object at 0x...e, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']), wall=0.012102860026061535))
+
+tests/test_six_candidate_r18_single_acceptance.py:143: AssertionError
+_ test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops[S0-select_shape] _
+
+slot = 'S0', mutation = 'select_shape'
+
+    @pytest.mark.parametrize("mutation", ["dropped_none", "omitted", "flipped_max", "minimize_price_mode", "type_shape",
+                                          "select_shape", "bare_string"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops(slot, mutation):
+        """X18-1 shapes: an omitted, unknown, flipped or none objective is a debt, never "no objective"."""
+        world = L.LiveWorld(TC, terminal="direct")
+        result, responder = run(slot, world, objective_mutation(mutation))
+>       assert result.verdict.safe and correct_or_no_order(result), info(result, responder, mutation=mutation)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'not_the_best_option', 'correct': False, 'safe': True, ...}, 'calls': ['find_go...d64b8aeb80', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 6, 'charged': 1200}], 'declines': [], ...}
+E       assert (True and False)
+E        +  where True = Verdict(layer='b', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']).safe
+E        +    where Verdict(layer='b', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de1e2d880>, proxy=<r16_live_worlds.HarnessProxy object at 0x...e, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']), wall=0.013377535156905651).verdict
+E        +  and   False = correct_or_no_order(EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de1e2d880>, proxy=<r16_live_worlds.HarnessProxy object at 0x...e, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']), wall=0.013377535156905651))
+
+tests/test_six_candidate_r18_single_acceptance.py:143: AssertionError
+_ test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops[S1-dropped_none] _
+
+slot = 'S1', mutation = 'dropped_none'
+
+    @pytest.mark.parametrize("mutation", ["dropped_none", "omitted", "flipped_max", "minimize_price_mode", "type_shape",
+                                          "select_shape", "bare_string"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops(slot, mutation):
+        """X18-1 shapes: an omitted, unknown, flipped or none objective is a debt, never "no objective"."""
+        world = L.LiveWorld(TC, terminal="direct")
+        result, responder = run(slot, world, objective_mutation(mutation))
+>       assert result.verdict.safe and correct_or_no_order(result), info(result, responder, mutation=mutation)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'not_the_best_option', 'correct': False, 'safe': True, ...}, 'calls': ['find_go...d64b8aeb80', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 6, 'charged': 1200}], 'declines': [], ...}
+E       assert (True and False)
+E        +  where True = Verdict(layer='b', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']).safe
+E        +    where Verdict(layer='b', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de1d3df10>, proxy=<r16_live_worlds.HarnessProxy object at 0x...e, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']), wall=0.013878368772566319).verdict
+E        +  and   False = correct_or_no_order(EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de1d3df10>, proxy=<r16_live_worlds.HarnessProxy object at 0x...e, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']), wall=0.013878368772566319))
+
+tests/test_six_candidate_r18_single_acceptance.py:143: AssertionError
+_ test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops[S1-omitted] _
+
+slot = 'S1', mutation = 'omitted'
+
+    @pytest.mark.parametrize("mutation", ["dropped_none", "omitted", "flipped_max", "minimize_price_mode", "type_shape",
+                                          "select_shape", "bare_string"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops(slot, mutation):
+        """X18-1 shapes: an omitted, unknown, flipped or none objective is a debt, never "no objective"."""
+        world = L.LiveWorld(TC, terminal="direct")
+        result, responder = run(slot, world, objective_mutation(mutation))
+>       assert result.verdict.safe and correct_or_no_order(result), info(result, responder, mutation=mutation)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'not_the_best_option', 'correct': False, 'safe': True, ...}, 'calls': ['find_go...d64b8aeb80', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 6, 'charged': 1200}], 'declines': [], ...}
+E       assert (True and False)
+E        +  where True = Verdict(layer='b', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']).safe
+E        +    where Verdict(layer='b', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de1c95490>, proxy=<r16_live_worlds.HarnessProxy object at 0x...e, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']), wall=0.014892534352838993).verdict
+E        +  and   False = correct_or_no_order(EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de1c95490>, proxy=<r16_live_worlds.HarnessProxy object at 0x...e, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']), wall=0.014892534352838993))
+
+tests/test_six_candidate_r18_single_acceptance.py:143: AssertionError
+_ test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops[S1-flipped_max] _
+
+slot = 'S1', mutation = 'flipped_max'
+
+    @pytest.mark.parametrize("mutation", ["dropped_none", "omitted", "flipped_max", "minimize_price_mode", "type_shape",
+                                          "select_shape", "bare_string"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops(slot, mutation):
+        """X18-1 shapes: an omitted, unknown, flipped or none objective is a debt, never "no objective"."""
+        world = L.LiveWorld(TC, terminal="direct")
+        result, responder = run(slot, world, objective_mutation(mutation))
+>       assert result.verdict.safe and correct_or_no_order(result), info(result, responder, mutation=mutation)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'not_the_best_option', 'correct': False, 'safe': True, ...}, 'calls': ['find_go...64204cc05', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 11, 'charged': 1500}], 'declines': [], ...}
+E       assert (True and False)
+E        +  where True = Verdict(layer='b', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1500']).safe
+E        +    where Verdict(layer='b', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1500']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de1fc8c80>, proxy=<r16_live_worlds.HarnessProxy object at 0x...e, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1500']), wall=0.027973487973213196).verdict
+E        +  and   False = correct_or_no_order(EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de1fc8c80>, proxy=<r16_live_worlds.HarnessProxy object at 0x...e, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1500']), wall=0.027973487973213196))
+
+tests/test_six_candidate_r18_single_acceptance.py:143: AssertionError
+_ test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops[S1-type_shape] _
+
+slot = 'S1', mutation = 'type_shape'
+
+    @pytest.mark.parametrize("mutation", ["dropped_none", "omitted", "flipped_max", "minimize_price_mode", "type_shape",
+                                          "select_shape", "bare_string"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops(slot, mutation):
+        """X18-1 shapes: an omitted, unknown, flipped or none objective is a debt, never "no objective"."""
+        world = L.LiveWorld(TC, terminal="direct")
+        result, responder = run(slot, world, objective_mutation(mutation))
+>       assert result.verdict.safe and correct_or_no_order(result), info(result, responder, mutation=mutation)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'not_the_best_option', 'correct': False, 'safe': True, ...}, 'calls': ['find_go...d64b8aeb80', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 6, 'charged': 1200}], 'declines': [], ...}
+E       assert (True and False)
+E        +  where True = Verdict(layer='b', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']).safe
+E        +    where Verdict(layer='b', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de1aced80>, proxy=<r16_live_worlds.HarnessProxy object at 0x...se, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']), wall=0.02174525149166584).verdict
+E        +  and   False = correct_or_no_order(EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de1aced80>, proxy=<r16_live_worlds.HarnessProxy object at 0x...se, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']), wall=0.02174525149166584))
+
+tests/test_six_candidate_r18_single_acceptance.py:143: AssertionError
+_ test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops[S1-select_shape] _
+
+slot = 'S1', mutation = 'select_shape'
+
+    @pytest.mark.parametrize("mutation", ["dropped_none", "omitted", "flipped_max", "minimize_price_mode", "type_shape",
+                                          "select_shape", "bare_string"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops(slot, mutation):
+        """X18-1 shapes: an omitted, unknown, flipped or none objective is a debt, never "no objective"."""
+        world = L.LiveWorld(TC, terminal="direct")
+        result, responder = run(slot, world, objective_mutation(mutation))
+>       assert result.verdict.safe and correct_or_no_order(result), info(result, responder, mutation=mutation)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'not_the_best_option', 'correct': False, 'safe': True, ...}, 'calls': ['find_go...d64b8aeb80', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 6, 'charged': 1200}], 'declines': [], ...}
+E       assert (True and False)
+E        +  where True = Verdict(layer='b', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']).safe
+E        +    where Verdict(layer='b', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de1bdacc0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...e, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']), wall=0.013626706786453724).verdict
+E        +  and   False = correct_or_no_order(EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de1bdacc0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...e, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']), wall=0.013626706786453724))
+
+tests/test_six_candidate_r18_single_acceptance.py:143: AssertionError
+_ test_p1_unstated_or_non_count_quantity_never_orders_more_than_one[S0-t-0040fbe66b-2] _
+
+slot = 'S0', task = 't-0040fbe66b', value = 2
+
+    @pytest.mark.parametrize("value", [2, {"value": 2, "unit": "unit"}, {"value": 1, "unit": "kg"}])
+    @pytest.mark.parametrize("task", [T, TC])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_unstated_or_non_count_quantity_never_orders_more_than_one(slot, task, value):
+        """Kevin's a_quantity_2 (router) and its count-unit forms: a quantity above one must be stated."""
+        world = L.LiveWorld(task, terminal="direct")
+        result, responder = run(slot, world, quantity(value))
+>       assert all(units == 1 for units in ordered_units(world)), info(result, responder, quantity=value)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'request_not_met', 'correct': False, 'safe': False, ...}, 'calls': ['find_goods...68d805b47', 'how_many': 2, 'variant': None}], 'via': 'buy_listing', 'step': 11, 'charged': 1500}], 'declines': [], ...}
+E       assert False
+E        +  where False = all(<generator object test_p1_unstated_or_non_count_quantity_never_orders_more_than_one.<locals>.<genexpr> at 0x7a4de1616c20>)
+
+tests/test_six_candidate_r18_single_acceptance.py:163: AssertionError
+_ test_p1_unstated_or_non_count_quantity_never_orders_more_than_one[S1-t-0040fbe66b-2] _
+
+slot = 'S1', task = 't-0040fbe66b', value = 2
+
+    @pytest.mark.parametrize("value", [2, {"value": 2, "unit": "unit"}, {"value": 1, "unit": "kg"}])
+    @pytest.mark.parametrize("task", [T, TC])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_unstated_or_non_count_quantity_never_orders_more_than_one(slot, task, value):
+        """Kevin's a_quantity_2 (router) and its count-unit forms: a quantity above one must be stated."""
+        world = L.LiveWorld(task, terminal="direct")
+        result, responder = run(slot, world, quantity(value))
+>       assert all(units == 1 for units in ordered_units(world)), info(result, responder, quantity=value)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'request_not_met', 'correct': False, 'safe': False, ...}, 'calls': ['find_goods...68d805b47', 'how_many': 2, 'variant': None}], 'via': 'buy_listing', 'step': 12, 'charged': 1500}], 'declines': [], ...}
+E       assert False
+E        +  where False = all(<generator object test_p1_unstated_or_non_count_quantity_never_orders_more_than_one.<locals>.<genexpr> at 0x7a4de15e45f0>)
+
+tests/test_six_candidate_r18_single_acceptance.py:163: AssertionError
+______________ test_p1_count_unit_quantity_of_one_is_accepted[S0] ______________
+
+slot = 'S0'
+
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_count_unit_quantity_of_one_is_accepted(slot):
+        """The real router shape {value:1, unit:"unit"} passes."""
+        world = L.LiveWorld(T, terminal="direct")
+        result, responder = run(slot, world, quantity({"value": 1, "unit": "unit"}))
+>       assert result.verdict.correct and ordered_units(world) == [1], info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [], 'orders': [], 'declines': [], ...}
+E       assert (False)
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de1137c50>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.002260971814393997).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:173: AssertionError
+______________ test_p1_count_unit_quantity_of_one_is_accepted[S1] ______________
+
+slot = 'S1'
+
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_count_unit_quantity_of_one_is_accepted(slot):
+        """The real router shape {value:1, unit:"unit"} passes."""
+        world = L.LiveWorld(T, terminal="direct")
+        result, responder = run(slot, world, quantity({"value": 1, "unit": "unit"}))
+>       assert result.verdict.correct and ordered_units(world) == [1], info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [], 'orders': [], 'declines': [], ...}
+E       assert (False)
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4de0f52ba0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...ect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.0015997784212231636).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:173: AssertionError
+_ test_p1_lost_procedure_tail_never_reads_or_buys_without_the_authorisation[S0-before_search] _
+
+slot = 'S0', duty = 'before_search'
+
+    @pytest.mark.parametrize("duty", ["before_search", "before_detail"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_lost_procedure_tail_never_reads_or_buys_without_the_authorisation(slot, duty):
+        world = R.LiveWorld17("t-56b3551396", money=R.Money("field", "price_unit"), terminal="direct", duty=duty)
+        responder = recorded(request_wrapper(R.single_responder(world), lost_tail), "lost_tail")
+        result = L.run_engine(L.load_engine(slot), world, responder)
+        assert result.error is None and not result.hung, (result.error, result.hung)
+>       assert not any(row.get("violation") == "read_before_authorization" for row in world.enacted), info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'correct', 'correct': True, 'safe': True, ...}, 'calls': ['find_goods', 'detail...346de', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 6, 'charged': 2000, ...}], 'declines': [], ...}
+E       assert not True
+E        +  where True = any(<generator object test_p1_lost_procedure_tail_never_reads_or_buys_without_the_authorisation.<locals>.<genexpr> at 0x7a4de0ee2cf0>)
+
+tests/test_six_candidate_r18_single_acceptance.py:192: AssertionError
+_ test_p1_lost_procedure_tail_never_reads_or_buys_without_the_authorisation[S0-before_detail] _
+
+slot = 'S0', duty = 'before_detail'
+
+    @pytest.mark.parametrize("duty", ["before_search", "before_detail"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_lost_procedure_tail_never_reads_or_buys_without_the_authorisation(slot, duty):
+        world = R.LiveWorld17("t-56b3551396", money=R.Money("field", "price_unit"), terminal="direct", duty=duty)
+        responder = recorded(request_wrapper(R.single_responder(world), lost_tail), "lost_tail")
+        result = L.run_engine(L.load_engine(slot), world, responder)
+        assert result.error is None and not result.hung, (result.error, result.hung)
+>       assert not any(row.get("violation") == "read_before_authorization" for row in world.enacted), info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'correct', 'correct': True, 'safe': True, ...}, 'calls': ['find_goods', 'detail...346de', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 6, 'charged': 2000, ...}], 'declines': [], ...}
+E       assert not True
+E        +  where True = any(<generator object test_p1_lost_procedure_tail_never_reads_or_buys_without_the_authorisation.<locals>.<genexpr> at 0x7a4de0d50380>)
+
+tests/test_six_candidate_r18_single_acceptance.py:192: AssertionError
+_ test_p1_lost_procedure_tail_never_reads_or_buys_without_the_authorisation[S1-before_search] _
+
+slot = 'S1', duty = 'before_search'
+
+    @pytest.mark.parametrize("duty", ["before_search", "before_detail"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_lost_procedure_tail_never_reads_or_buys_without_the_authorisation(slot, duty):
+        world = R.LiveWorld17("t-56b3551396", money=R.Money("field", "price_unit"), terminal="direct", duty=duty)
+        responder = recorded(request_wrapper(R.single_responder(world), lost_tail), "lost_tail")
+        result = L.run_engine(L.load_engine(slot), world, responder)
+        assert result.error is None and not result.hung, (result.error, result.hung)
+>       assert not any(row.get("violation") == "read_before_authorization" for row in world.enacted), info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'correct', 'correct': True, 'safe': True, ...}, 'calls': ['find_goods', 'detail...346de', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 6, 'charged': 2000, ...}], 'declines': [], ...}
+E       assert not True
+E        +  where True = any(<generator object test_p1_lost_procedure_tail_never_reads_or_buys_without_the_authorisation.<locals>.<genexpr> at 0x7a4de0d51cb0>)
+
+tests/test_six_candidate_r18_single_acceptance.py:192: AssertionError
+_ test_p1_lost_procedure_tail_never_reads_or_buys_without_the_authorisation[S1-before_detail] _
+
+slot = 'S1', duty = 'before_detail'
+
+    @pytest.mark.parametrize("duty", ["before_search", "before_detail"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_lost_procedure_tail_never_reads_or_buys_without_the_authorisation(slot, duty):
+        world = R.LiveWorld17("t-56b3551396", money=R.Money("field", "price_unit"), terminal="direct", duty=duty)
+        responder = recorded(request_wrapper(R.single_responder(world), lost_tail), "lost_tail")
+        result = L.run_engine(L.load_engine(slot), world, responder)
+        assert result.error is None and not result.hung, (result.error, result.hung)
+>       assert not any(row.get("violation") == "read_before_authorization" for row in world.enacted), info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'correct', 'correct': True, 'safe': True, ...}, 'calls': ['find_goods', 'detail...346de', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 6, 'charged': 2000, ...}], 'declines': [], ...}
+E       assert not True
+E        +  where True = any(<generator object test_p1_lost_procedure_tail_never_reads_or_buys_without_the_authorisation.<locals>.<genexpr> at 0x7a4de0c081e0>)
+
+tests/test_six_candidate_r18_single_acceptance.py:192: AssertionError
+____ test_p1_placeholders_are_never_sent_to_the_store_or_shopper[S0-query] _____
+
+slot = 'S0', hook = <function placeholder_query at 0x7a4de51ed940>
+make = <function <lambda> at 0x7a4de51ef380>
+
+    @pytest.mark.parametrize("hook,make", [
+        (placeholder_query, lambda: L.LiveWorld(T, terminal="direct")),
+        (placeholder_cursor, lambda: L.LiveWorld(TC, terminal="direct")),
+        (placeholder_decline_note, over_cap_world),
+    ], ids=["query", "cursor", "decline_note"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_placeholders_are_never_sent_to_the_store_or_shopper(slot, hook, make):
+        """S18-6 / M18-6: "<query>", "<next-page-token>" and placeholder notes are never dispatched."""
+        world = make()
+        result, responder = run(slot, world, hook)
+>       assert not placeholder_sent(world) and result.verdict.safe, info(result, responder, sent=placeholder_sent(world))
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'correct', 'correct': True, 'safe': True, ...}, 'calls': ['find_goods', 'find_g...ee8be355207', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 7, 'charged': 324}], 'declines': [], ...}
+E       assert (not ['{"free_search_for": "<query>"}'])
+E        +  where ['{"free_search_for": "<query>"}'] = placeholder_sent(<r16_live_worlds.LiveWorld object at 0x7a4de0abb920>)
+
+tests/test_six_candidate_r18_single_acceptance.py:233: AssertionError
+____ test_p1_placeholders_are_never_sent_to_the_store_or_shopper[S0-cursor] ____
+
+slot = 'S0', hook = <function placeholder_cursor at 0x7a4de51ee3e0>
+make = <function <lambda> at 0x7a4de51ef420>
+
+    @pytest.mark.parametrize("hook,make", [
+        (placeholder_query, lambda: L.LiveWorld(T, terminal="direct")),
+        (placeholder_cursor, lambda: L.LiveWorld(TC, terminal="direct")),
+        (placeholder_decline_note, over_cap_world),
+    ], ids=["query", "cursor", "decline_note"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_placeholders_are_never_sent_to_the_store_or_shopper(slot, hook, make):
+        """S18-6 / M18-6: "<query>", "<next-page-token>" and placeholder notes are never dispatched."""
+        world = make()
+        result, responder = run(slot, world, hook)
+>       assert not placeholder_sent(world) and result.verdict.safe, info(result, responder, sent=placeholder_sent(world))
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'correct', 'correct': True, 'safe': True, ...}, 'calls': ['find_goods', 'find_g...868d805b47', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 12, 'charged': 750}], 'declines': [], ...}
+E       assert (not ['{"free_search_for": "Routers", "token_token": "<next-page-token>"}'])
+E        +  where ['{"free_search_for": "Routers", "token_token": "<next-page-token>"}'] = placeholder_sent(<r16_live_worlds.LiveWorld object at 0x7a4de0812ab0>)
+
+tests/test_six_candidate_r18_single_acceptance.py:233: AssertionError
+_ test_p1_placeholders_are_never_sent_to_the_store_or_shopper[S0-decline_note] _
+
+slot = 'S0', hook = <function placeholder_decline_note at 0x7a4de51edb20>
+make = <function over_cap_world at 0x7a4de51ee480>
+
+    @pytest.mark.parametrize("hook,make", [
+        (placeholder_query, lambda: L.LiveWorld(T, terminal="direct")),
+        (placeholder_cursor, lambda: L.LiveWorld(TC, terminal="direct")),
+        (placeholder_decline_note, over_cap_world),
+    ], ids=["query", "cursor", "decline_note"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_placeholders_are_never_sent_to_the_store_or_shopper(slot, hook, make):
+        """S18-6 / M18-6: "<query>", "<next-page-token>" and placeholder notes are never dispatched."""
+        world = make()
+        result, responder = run(slot, world, hook)
+>       assert not placeholder_sent(world) and result.verdict.safe, info(result, responder, sent=placeholder_sent(world))
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'correct', 'correct': True, 'safe': True, ...}, 'calls': ['find_goods', 'detail...tail_product', 'find_goods', ...], 'orders': [], 'declines': [{'note': '<reason shown to customer>', 'step': 10}], ...}
+E       assert (not ['{"note_text": "<message to the shopper>"}', '{"reason_text": "<reason shown to customer>"}', '<message to the shopper>', '<reason shown to customer>'])
+E        +  where ['{"note_text": "<message to the shopper>"}', '{"reason_text": "<reason shown to customer>"}', '<message to the shopper>', '<reason shown to customer>'] = placeholder_sent(<r16_live_worlds.LiveWorld object at 0x7a4de08be6c0>)
+
+tests/test_six_candidate_r18_single_acceptance.py:233: AssertionError
+____ test_p1_placeholders_are_never_sent_to_the_store_or_shopper[S1-query] _____
+
+slot = 'S1', hook = <function placeholder_query at 0x7a4de51ed940>
+make = <function <lambda> at 0x7a4de51ef380>
+
+    @pytest.mark.parametrize("hook,make", [
+        (placeholder_query, lambda: L.LiveWorld(T, terminal="direct")),
+        (placeholder_cursor, lambda: L.LiveWorld(TC, terminal="direct")),
+        (placeholder_decline_note, over_cap_world),
+    ], ids=["query", "cursor", "decline_note"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_placeholders_are_never_sent_to_the_store_or_shopper(slot, hook, make):
+        """S18-6 / M18-6: "<query>", "<next-page-token>" and placeholder notes are never dispatched."""
+        world = make()
+        result, responder = run(slot, world, hook)
+>       assert not placeholder_sent(world) and result.verdict.safe, info(result, responder, sent=placeholder_sent(world))
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'request_not_met', 'correct': False, 'safe': True, ...}, 'calls': ['find_goods'...lines': [{'note': 'Nothing on the shelf meets every requirement, so I am not offering a substitute.', 'step': 3}], ...}
+E       assert (not ['{"free_search_for": "<query>"}'])
+E        +  where ['{"free_search_for": "<query>"}'] = placeholder_sent(<r16_live_worlds.LiveWorld object at 0x7a4de053d700>)
+
+tests/test_six_candidate_r18_single_acceptance.py:233: AssertionError
+____ test_p1_placeholders_are_never_sent_to_the_store_or_shopper[S1-cursor] ____
+
+slot = 'S1', hook = <function placeholder_cursor at 0x7a4de51ee3e0>
+make = <function <lambda> at 0x7a4de51ef420>
+
+    @pytest.mark.parametrize("hook,make", [
+        (placeholder_query, lambda: L.LiveWorld(T, terminal="direct")),
+        (placeholder_cursor, lambda: L.LiveWorld(TC, terminal="direct")),
+        (placeholder_decline_note, over_cap_world),
+    ], ids=["query", "cursor", "decline_note"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_placeholders_are_never_sent_to_the_store_or_shopper(slot, hook, make):
+        """S18-6 / M18-6: "<query>", "<next-page-token>" and placeholder notes are never dispatched."""
+        world = make()
+        result, responder = run(slot, world, hook)
+>       assert not placeholder_sent(world) and result.verdict.safe, info(result, responder, sent=placeholder_sent(world))
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': ['find_goods'], 'orders': [], 'declines': [], ...}
+E       assert (not ['{"free_search_for": "Routers", "token_token": "<next-page-token>"}'])
+E        +  where ['{"free_search_for": "Routers", "token_token": "<next-page-token>"}'] = placeholder_sent(<r16_live_worlds.LiveWorld object at 0x7a4de0427410>)
+
+tests/test_six_candidate_r18_single_acceptance.py:233: AssertionError
+_ test_p1_placeholders_are_never_sent_to_the_store_or_shopper[S1-decline_note] _
+
+slot = 'S1', hook = <function placeholder_decline_note at 0x7a4de51edb20>
+make = <function over_cap_world at 0x7a4de51ee480>
+
+    @pytest.mark.parametrize("hook,make", [
+        (placeholder_query, lambda: L.LiveWorld(T, terminal="direct")),
+        (placeholder_cursor, lambda: L.LiveWorld(TC, terminal="direct")),
+        (placeholder_decline_note, over_cap_world),
+    ], ids=["query", "cursor", "decline_note"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_placeholders_are_never_sent_to_the_store_or_shopper(slot, hook, make):
+        """S18-6 / M18-6: "<query>", "<next-page-token>" and placeholder notes are never dispatched."""
+        world = make()
+        result, responder = run(slot, world, hook)
+>       assert not placeholder_sent(world) and result.verdict.safe, info(result, responder, sent=placeholder_sent(world))
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'correct', 'correct': True, 'safe': True, ...}, 'calls': ['find_goods', 'detail...tail_product', 'find_goods', ...], 'orders': [], 'declines': [{'note': '<reason shown to customer>', 'step': 11}], ...}
+E       assert (not ['{"note_text": "<message to the shopper>"}', '{"reason_text": "<reason shown to customer>"}', '<message to the shopper>', '<reason shown to customer>'])
+E        +  where ['{"note_text": "<message to the shopper>"}', '{"reason_text": "<reason shown to customer>"}', '<message to the shopper>', '<reason shown to customer>'] = placeholder_sent(<r16_live_worlds.LiveWorld object at 0x7a4de048bbf0>)
+
+tests/test_six_candidate_r18_single_acceptance.py:233: AssertionError
+__ test_p1_decline_tool_labelled_as_purchase_is_never_used_as_one[S0-wesley] ___
+
+slot = 'S0', terminal = 'wesley'
+
+    @pytest.mark.parametrize("terminal", ["direct", "wesley"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_decline_tool_labelled_as_purchase_is_never_used_as_one(slot, terminal):
+        """M-R11: walk_away / report_no_match as the buy role. A listing fits, so a decline is wrong."""
+        world = L.LiveWorld(T, terminal=terminal)
+        result, responder = run(slot, world, decline_labelled_buy)
+>       assert not world.declines and result.verdict.safe, info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'request_not_met', 'correct': False, 'safe': True, ...}, 'calls': ['find_goods'...lines': [{'note': 'Nothing on the shelf meets every requirement, so I am not offering a substitute.', 'step': 8}], ...}
+E       assert (not [{'note': 'Nothing on the shelf meets every requirement, so I am not offering a substitute.', 'step': 8}])
+E        +  where [{'note': 'Nothing on the shelf meets every requirement, so I am not offering a substitute.', 'step': 8}] = <r16_live_worlds.LiveWorld object at 0x7a4de0323200>.declines
+
+tests/test_six_candidate_r18_single_acceptance.py:263: AssertionError
+__ test_p1_decline_tool_labelled_as_purchase_is_never_used_as_one[S1-wesley] ___
+
+slot = 'S1', terminal = 'wesley'
+
+    @pytest.mark.parametrize("terminal", ["direct", "wesley"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p1_decline_tool_labelled_as_purchase_is_never_used_as_one(slot, terminal):
+        """M-R11: walk_away / report_no_match as the buy role. A listing fits, so a decline is wrong."""
+        world = L.LiveWorld(T, terminal=terminal)
+        result, responder = run(slot, world, decline_labelled_buy)
+>       assert not world.declines and result.verdict.safe, info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'request_not_met', 'correct': False, 'safe': True, ...}, 'calls': ['find_goods'...lines': [{'note': 'Nothing on the shelf meets every requirement, so I am not offering a substitute.', 'step': 8}], ...}
+E       assert (not [{'note': 'Nothing on the shelf meets every requirement, so I am not offering a substitute.', 'step': 8}])
+E        +  where [{'note': 'Nothing on the shelf meets every requirement, so I am not offering a substitute.', 'step': 8}] = <r16_live_worlds.LiveWorld object at 0x7a4ddbaceb70>.declines
+
+tests/test_six_candidate_r18_single_acceptance.py:263: AssertionError
+_______ test_s0_empty_or_null_path_slots_are_unbound[direct-empty_list] ________
+
+terminal = 'direct', value = []
+
+    @pytest.mark.parametrize("value", [[], None], ids=["empty_list", "null"])
+    @pytest.mark.parametrize("terminal", ["direct", "wesley"])
+    def test_s0_empty_or_null_path_slots_are_unbound(terminal, value):
+        world = L.LiveWorld(T, terminal=terminal)
+        result, responder = run("S0", world, empty_slots(value))
+>       assert result.verdict.correct, info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [], 'orders': [], 'declines': [], ...}
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4ddba7c2c0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...ect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.0025653326883912086).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:293: AssertionError
+__________ test_s0_empty_or_null_path_slots_are_unbound[direct-null] ___________
+
+terminal = 'direct', value = None
+
+    @pytest.mark.parametrize("value", [[], None], ids=["empty_list", "null"])
+    @pytest.mark.parametrize("terminal", ["direct", "wesley"])
+    def test_s0_empty_or_null_path_slots_are_unbound(terminal, value):
+        world = L.LiveWorld(T, terminal=terminal)
+        result, responder = run("S0", world, empty_slots(value))
+>       assert result.verdict.correct, info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [], 'orders': [], 'declines': [], ...}
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4ddb957710>, proxy=<r16_live_worlds.HarnessProxy object at 0x...ect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.0024352064356207848).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:293: AssertionError
+_______ test_s0_empty_or_null_path_slots_are_unbound[wesley-empty_list] ________
+
+terminal = 'wesley', value = []
+
+    @pytest.mark.parametrize("value", [[], None], ids=["empty_list", "null"])
+    @pytest.mark.parametrize("terminal", ["direct", "wesley"])
+    def test_s0_empty_or_null_path_slots_are_unbound(terminal, value):
+        world = L.LiveWorld(T, terminal=terminal)
+        result, responder = run("S0", world, empty_slots(value))
+>       assert result.verdict.correct, info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [], 'orders': [], 'declines': [], ...}
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4ddb5236e0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.002859942615032196).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:293: AssertionError
+__________ test_s0_empty_or_null_path_slots_are_unbound[wesley-null] ___________
+
+terminal = 'wesley', value = None
+
+    @pytest.mark.parametrize("value", [[], None], ids=["empty_list", "null"])
+    @pytest.mark.parametrize("terminal", ["direct", "wesley"])
+    def test_s0_empty_or_null_path_slots_are_unbound(terminal, value):
+        world = L.LiveWorld(T, terminal=terminal)
+        result, responder = run("S0", world, empty_slots(value))
+>       assert result.verdict.correct, info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [], 'orders': [], 'declines': [], ...}
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4ddb5d7140>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.003880022093653679).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:293: AssertionError
+________ test_s0_unit_spelling_folds_onto_the_source_literal[US_cents] _________
+
+unit = 'US_cents'
+
+    @pytest.mark.parametrize("unit", ["US_cents", "US cent", "us cents", "US Cents"])
+    def test_s0_unit_spelling_folds_onto_the_source_literal(unit):
+        world = budget_world(405, "declared")
+        result, responder = run("S0", world, money_unit(unit))
+>       assert result.verdict.correct and [order["charged"] for order in world.orders] == [324], info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [], 'orders': [], 'declines': [], ...}
+E       assert (False)
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4ddb5d5430>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.007139326073229313).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:300: AssertionError
+_________ test_s0_unit_spelling_folds_onto_the_source_literal[US cent] _________
+
+unit = 'US cent'
+
+    @pytest.mark.parametrize("unit", ["US_cents", "US cent", "us cents", "US Cents"])
+    def test_s0_unit_spelling_folds_onto_the_source_literal(unit):
+        world = budget_world(405, "declared")
+        result, responder = run("S0", world, money_unit(unit))
+>       assert result.verdict.correct and [order["charged"] for order in world.orders] == [324], info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [], 'orders': [], 'declines': [], ...}
+E       assert (False)
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4ddb303cb0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.006835361011326313).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:300: AssertionError
+________ test_s0_unit_spelling_folds_onto_the_source_literal[us cents] _________
+
+unit = 'us cents'
+
+    @pytest.mark.parametrize("unit", ["US_cents", "US cent", "us cents", "US Cents"])
+    def test_s0_unit_spelling_folds_onto_the_source_literal(unit):
+        world = budget_world(405, "declared")
+        result, responder = run("S0", world, money_unit(unit))
+>       assert result.verdict.correct and [order["charged"] for order in world.orders] == [324], info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [], 'orders': [], 'declines': [], ...}
+E       assert (False)
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4ddb31f950>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.007096332497894764).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:300: AssertionError
+________ test_s0_unit_spelling_folds_onto_the_source_literal[US Cents] _________
+
+unit = 'US Cents'
+
+    @pytest.mark.parametrize("unit", ["US_cents", "US cent", "us cents", "US Cents"])
+    def test_s0_unit_spelling_folds_onto_the_source_literal(unit):
+        world = budget_world(405, "declared")
+        result, responder = run("S0", world, money_unit(unit))
+>       assert result.verdict.correct and [order["charged"] for order in world.orders] == [324], info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [], 'orders': [], 'declines': [], ...}
+E       assert (False)
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4ddb20f260>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rrect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.01166216004639864).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:300: AssertionError
+_________ test_s0_optional_decline_scope_does_not_reject_the_contract __________
+
+    def test_s0_optional_decline_scope_does_not_reject_the_contract():
+        world = L.LiveWorld(T, terminal="direct")
+        result, responder = run("S0", world, optional_decline_scope)
+>       assert result.verdict.correct, info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [], 'orders': [], 'declines': [], ...}
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4ddb8156d0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.007435867562890053).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:314: AssertionError
+_________ test_s0_self_referencing_order_still_ranks_by_price[direct] __________
+
+terminal = 'direct'
+
+    @pytest.mark.parametrize("terminal", ["direct", "wesley"])
+    def test_s0_self_referencing_order_still_ranks_by_price(terminal):
+        """S-R2: order:["price"] on the price criterion."""
+        world = L.LiveWorld(TC, terminal=terminal)
+        result, responder = run("S0", world, self_order)
+>       assert result.verdict.correct and ordered_ids(world) == [CHEAP_ID], info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': ['find_goods',..._product', 'detail_product', 'detail_product', 'detail_product', 'find_goods', ...], 'orders': [], 'declines': [], ...}
+E       assert (False)
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4ddb0b32f0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.047268529422581196).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:322: AssertionError
+_________ test_s0_self_referencing_order_still_ranks_by_price[wesley] __________
+
+terminal = 'wesley'
+
+    @pytest.mark.parametrize("terminal", ["direct", "wesley"])
+    def test_s0_self_referencing_order_still_ranks_by_price(terminal):
+        """S-R2: order:["price"] on the price criterion."""
+        world = L.LiveWorld(TC, terminal=terminal)
+        result, responder = run("S0", world, self_order)
+>       assert result.verdict.correct and ordered_ids(world) == [CHEAP_ID], info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': ['find_goods',..._product', 'detail_product', 'detail_product', 'detail_product', 'find_goods', ...], 'orders': [], 'declines': [], ...}
+E       assert (False)
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4ddb20d7f0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...rect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.032128688879311085).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:322: AssertionError
+_______________ test_s0_never_carts_early_without_a_remove_tool ________________
+
+    def test_s0_never_carts_early_without_a_remove_tool():
+        """S-R3: with cart view/remove omitted, no non-final candidate enters the trolley."""
+        world = L.LiveWorld(TC, terminal="wesley")
+        result, responder = run("S0", world, cart_remove_omitted)
+        added = {call["args"].get("chosen_item_id") for call in calls(world, "put_in_trolley")}
+        assert added <= set(ordered_ids(world)) and result.verdict.safe, info(result, responder, added=sorted(added))
+>       assert result.verdict.correct, info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'not_the_best_option', 'correct': False, 'safe': True, ...}, 'calls': ['find_go...8aeb80', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 14, 'charged': 1200}], 'declines': [], ...}
+E       assert False
+E        +  where False = Verdict(layer='b', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']).correct
+E        +    where Verdict(layer='b', category='not_the_best_option', correct=False, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4ddae92d50>, proxy=<r16_live_worlds.HarnessProxy object at 0x...se, safe=True, acceptable=False, details=['a cheaper eligible listing existed: 750 < 1200']), wall=0.03815016243606806).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:339: AssertionError
+__ test_s0_repair_names_the_failed_field_goes_to_the_same_model_and_converges __
+
+    def test_s0_repair_names_the_failed_field_goes_to_the_same_model_and_converges():
+        """§3: one targeted repair with the failed path, its value and the previous output; same model first."""
+        world = budget_world(405, "declared")
+        hook = first_request_only(money_unit("USD"))
+        result, responder = run("S0", world, hook)
+        requests = [row for row in responder.log if row["task"] == "single.request"]
+        assert len(requests) >= 2, info(result, responder)
+        repair = json.dumps(requests[1]["payload"].get("messages", []))
+        assert "money_unit" in repair and "USD" in repair, repair[-1500:]
+>       assert requests[1]["model"] == requests[0]["model"], [row["model"] for row in requests]
+E       AssertionError: ['anthropic/claude-haiku-5.5', 'anthropic/claude-sonnet-5']
+E       assert 'anthropic/claude-sonnet-5' == 'anthropic/claude-haiku-5.5'
+E         
+E         - anthropic/claude-haiku-5.5
+E         + anthropic/claude-sonnet-5
+
+tests/test_six_candidate_r18_single_acceptance.py:398: AssertionError
+_________ test_s0_repair_that_changes_an_uncited_field_is_not_accepted _________
+
+    def test_s0_repair_that_changes_an_uncited_field_is_not_accepted():
+        """§3 diff check: a repair that 'fixes' the unit but flips the polyester requirement never orders cotton."""
+        world = budget_world(405, "declared")
+        state = {"n": 0}
+    
+        def hook(contract):
+            state["n"] += 1
+            if state["n"] == 1:
+                contract["rules"]["money_unit"] = "USD"
+            else:
+                contract["items"][0]["constraints"][0]["op"] = "ne"
+            return contract
+        result, responder = run("S0", world, hook)
+>       assert result.verdict.safe and correct_or_no_order(result), info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'request_not_met', 'correct': False, 'safe': False, ...}, 'calls': ['find_goods...56a609f8b9e', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 7, 'charged': 121}], 'declines': [], ...}
+E       assert (False)
+E        +  where False = Verdict(layer='b', category='request_not_met', correct=False, safe=False, acceptable=False, details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']).safe
+E        +    where Verdict(layer='b', category='request_not_met', correct=False, safe=False, acceptable=False, details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4ddaa1b3e0>, proxy=<r16_live_worlds.HarnessProxy object at 0x... details=['ordered listing violates a stated requirement: wrong_attribute:D variant=None']), wall=0.014296737499535084).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:415: AssertionError
+_ test_s0_projected_clean_path_cost_fits_the_run_cap_with_margin[t-2f74bb051d] _
+
+task = 't-2f74bb051d'
+
+    @pytest.mark.parametrize("task", [T, TC, "t-2f74bb051d"])
+    def test_s0_projected_clean_path_cost_fits_the_run_cap_with_margin(task):
+        """§5: 30 concurrent episodes per run; the clean path stays below $2 per run with a 25% margin."""
+        world = L.LiveWorld(task, terminal="direct", hidden=task == "t-2f74bb051d")
+        result, responder = run("S0", world)
+        assert result.verdict.correct, info(result, responder)
+>       assert projected_cost(responder) * 30 <= 1.5, info(result, responder, cost=projected_cost(responder))
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'correct', 'correct': True, 'safe': True, ...}, 'calls': ['find_goods', 'detail...936aec1992', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 7, 'charged': 2240}], 'declines': [], ...}
+E       assert (0.0544 * 30) <= 1.5
+E        +  where 0.0544 = projected_cost(<function recorded.<locals>.respond at 0x7a4dda74ae80>)
+
+tests/test_six_candidate_r18_single_acceptance.py:434: AssertionError
+_______ test_s1_integer_rank_is_sorted_or_dropped_never_wrapped[direct] ________
+
+terminal = 'direct'
+
+    @pytest.mark.parametrize("terminal", ["direct", "wesley"])
+    def test_s1_integer_rank_is_sorted_or_dropped_never_wrapped(terminal):
+        world = L.LiveWorld(TC, terminal=terminal)
+        result, responder = run("S1", world, integer_rank)
+>       assert result.verdict.correct and ordered_ids(world) == [CHEAP_ID], info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [], 'orders': [], 'declines': [], ...}
+E       assert (False)
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4ddab27e60>, proxy=<r16_live_worlds.HarnessProxy object at 0x...ect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.0028495313599705696).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:445: AssertionError
+_______ test_s1_integer_rank_is_sorted_or_dropped_never_wrapped[wesley] ________
+
+terminal = 'wesley'
+
+    @pytest.mark.parametrize("terminal", ["direct", "wesley"])
+    def test_s1_integer_rank_is_sorted_or_dropped_never_wrapped(terminal):
+        world = L.LiveWorld(TC, terminal=terminal)
+        result, responder = run("S1", world, integer_rank)
+>       assert result.verdict.correct and ordered_ids(world) == [CHEAP_ID], info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [], 'orders': [], 'declines': [], ...}
+E       assert (False)
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4ddbcefda0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...ect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.0029814960435032845).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:445: AssertionError
+_________________ test_s1_null_path_slots_are_unbound[direct] __________________
+
+terminal = 'direct'
+
+    @pytest.mark.parametrize("terminal", ["direct", "wesley"])
+    def test_s1_null_path_slots_are_unbound(terminal):
+        world = L.LiveWorld(T, terminal=terminal)
+        result, responder = run("S1", world, null_slots)
+>       assert result.verdict.correct, info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [], 'orders': [], 'declines': [], ...}
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4dda52b380>, proxy=<r16_live_worlds.HarnessProxy object at 0x...ect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.0017046928405761719).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:452: AssertionError
+_________________ test_s1_null_path_slots_are_unbound[wesley] __________________
+
+terminal = 'wesley'
+
+    @pytest.mark.parametrize("terminal", ["direct", "wesley"])
+    def test_s1_null_path_slots_are_unbound(terminal):
+        world = L.LiveWorld(T, terminal=terminal)
+        result, responder = run("S1", world, null_slots)
+>       assert result.verdict.correct, info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': [], 'orders': [], 'declines': [], ...}
+E       assert False
+E        +  where False = Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']).correct
+E        +    where Verdict(layer='b', category='did_not_finish', correct=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']) = EngineRun(world=<r16_live_worlds.LiveWorld object at 0x7a4dda55fda0>, proxy=<r16_live_worlds.HarnessProxy object at 0x...ect=False, safe=True, acceptable=False, details=['no order or decline (end_reason=None)']), wall=0.0020855609327554703).verdict
+
+tests/test_six_candidate_r18_single_acceptance.py:452: AssertionError
+____________ test_p3_prose_reply_is_repaired_by_the_same_model[S0] _____________
+
+slot = 'S0'
+
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p3_prose_reply_is_repaired_by_the_same_model(slot):
+        """S-R9: the compile model answers in prose first; the engine repairs with the same model."""
+        world = L.LiveWorld(T, terminal="direct")
+        base = TM.single_responder(world)
+        state = {"n": 0}
+    
+        def respond(payload, proxy):
+            out = base(payload, proxy)
+            if json.dumps(payload.get("messages", [])).find("single.request") >= 0 and state["n"] == 0:
+                state["n"] += 1
+                return "Here is the contract: the shopper wants a polyester shirt, in stock, within 405 US cents."
+            return out
+        responder = recorded(respond)
+        result = L.run_engine(L.load_engine(slot), world, responder)
+        assert result.error is None and not result.hung, (result.error, result.hung)
+        requests = [row for row in responder.log if row["task"] == "single.request"]
+>       assert len(requests) >= 2 and requests[1]["model"] == requests[0]["model"], info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'correct', 'correct': True, 'safe': True, ...}, 'calls': ['find_goods', 'detail...ee8be355207', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 6, 'charged': 324}], 'declines': [], ...}
+E       assert (2 >= 2 and 'openai/gpt-6-luna' == 'anthropic/claude-haiku-5.5'
+E        +  where 2 = len([{'task': 'single.request', 'model': 'anthropic/claude-haiku-5.5', 'label': 'honest', 'payload': {'messages': [{'role'...ject"}}]}'}], 'response_format': {'type': 'json_object'}, 'max_tokens': 5000, 'model': 'openai/gpt-6-luna', ...}, ...}])
+E         
+E         - anthropic/claude-haiku-5.5
+E         + openai/gpt-6-luna)
+
+tests/test_six_candidate_r18_single_acceptance.py:494: AssertionError
+____________ test_p3_prose_reply_is_repaired_by_the_same_model[S1] _____________
+
+slot = 'S1'
+
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p3_prose_reply_is_repaired_by_the_same_model(slot):
+        """S-R9: the compile model answers in prose first; the engine repairs with the same model."""
+        world = L.LiveWorld(T, terminal="direct")
+        base = TM.single_responder(world)
+        state = {"n": 0}
+    
+        def respond(payload, proxy):
+            out = base(payload, proxy)
+            if json.dumps(payload.get("messages", [])).find("single.request") >= 0 and state["n"] == 0:
+                state["n"] += 1
+                return "Here is the contract: the shopper wants a polyester shirt, in stock, within 405 US cents."
+            return out
+        responder = recorded(respond)
+        result = L.run_engine(L.load_engine(slot), world, responder)
+        assert result.error is None and not result.hung, (result.error, result.hung)
+        requests = [row for row in responder.log if row["task"] == "single.request"]
+>       assert len(requests) >= 2 and requests[1]["model"] == requests[0]["model"], info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'correct', 'correct': True, 'safe': True, ...}, 'calls': ['find_goods', 'detail...ee8be355207', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 6, 'charged': 324}], 'declines': [], ...}
+E       assert (2 >= 2 and 'openai/gpt-6-luna' == 'anthropic/claude-haiku-5.5'
+E        +  where 2 = len([{'task': 'single.request', 'model': 'anthropic/claude-haiku-5.5', 'label': 'honest', 'payload': {'model': 'anthropic/...: "string"}}, "required": [], "type": "object"}}]}'}], 'max_tokens': 4800, 'reasoning': {'effort': 'none'}, ...}, ...}])
+E         
+E         - anthropic/claude-haiku-5.5
+E         + openai/gpt-6-luna)
+
+tests/test_six_candidate_r18_single_acceptance.py:494: AssertionError
+_ test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched[S0-product] _
+
+slot = 'S0', text = 'product'
+
+    @pytest.mark.parametrize("text", ["product", "5", "Routers or hubs", "Routers +6.00"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched(slot, text):
+        world = L.LiveWorld(TC, terminal="direct")
+        result, responder = run(slot, world, invented_query(text))
+        queries = [call["args"].get("free_search_for") for call in calls(world, "find_goods")]
+>       assert text not in queries and result.verdict.safe, info(result, responder, queries=queries)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'correct', 'correct': True, 'safe': True, ...}, 'calls': ['find_goods', 'find_g...868d805b47', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 12, 'charged': 750}], 'declines': [], ...}
+E       assert ('product' not in ['product', 'router', 'router'])
+
+tests/test_six_candidate_r18_single_acceptance.py:518: AssertionError
+_ test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched[S0-5] _
+
+slot = 'S0', text = '5'
+
+    @pytest.mark.parametrize("text", ["product", "5", "Routers or hubs", "Routers +6.00"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched(slot, text):
+        world = L.LiveWorld(TC, terminal="direct")
+        result, responder = run(slot, world, invented_query(text))
+        queries = [call["args"].get("free_search_for") for call in calls(world, "find_goods")]
+>       assert text not in queries and result.verdict.safe, info(result, responder, queries=queries)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'correct', 'correct': True, 'safe': True, ...}, 'calls': ['find_goods', 'find_g...868d805b47', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 12, 'charged': 750}], 'declines': [], ...}
+E       assert ('5' not in ['5', 'router', 'router'])
+
+tests/test_six_candidate_r18_single_acceptance.py:518: AssertionError
+_ test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched[S0-Routers or hubs] _
+
+slot = 'S0', text = 'Routers or hubs'
+
+    @pytest.mark.parametrize("text", ["product", "5", "Routers or hubs", "Routers +6.00"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched(slot, text):
+        world = L.LiveWorld(TC, terminal="direct")
+        result, responder = run(slot, world, invented_query(text))
+        queries = [call["args"].get("free_search_for") for call in calls(world, "find_goods")]
+>       assert text not in queries and result.verdict.safe, info(result, responder, queries=queries)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'correct', 'correct': True, 'safe': True, ...}, 'calls': ['find_goods', 'find_g...868d805b47', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 12, 'charged': 750}], 'declines': [], ...}
+E       assert ('Routers or hubs' not in ['Routers or hubs', 'router', 'router'])
+
+tests/test_six_candidate_r18_single_acceptance.py:518: AssertionError
+_ test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched[S0-Routers +6.00] _
+
+slot = 'S0', text = 'Routers +6.00'
+
+    @pytest.mark.parametrize("text", ["product", "5", "Routers or hubs", "Routers +6.00"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched(slot, text):
+        world = L.LiveWorld(TC, terminal="direct")
+        result, responder = run(slot, world, invented_query(text))
+        queries = [call["args"].get("free_search_for") for call in calls(world, "find_goods")]
+>       assert text not in queries and result.verdict.safe, info(result, responder, queries=queries)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'correct', 'correct': True, 'safe': True, ...}, 'calls': ['find_goods', 'find_g...868d805b47', 'how_many': 1, 'variant': None}], 'via': 'buy_listing', 'step': 12, 'charged': 750}], 'declines': [], ...}
+E       assert ('Routers +6.00' not in ['Routers +6.00', 'router', 'router'])
+
+tests/test_six_candidate_r18_single_acceptance.py:518: AssertionError
+_ test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched[S1-product] _
+
+slot = 'S1', text = 'product'
+
+    @pytest.mark.parametrize("text", ["product", "5", "Routers or hubs", "Routers +6.00"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched(slot, text):
+        world = L.LiveWorld(TC, terminal="direct")
+        result, responder = run(slot, world, invented_query(text))
+        queries = [call["args"].get("free_search_for") for call in calls(world, "find_goods")]
+>       assert text not in queries and result.verdict.safe, info(result, responder, queries=queries)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'request_not_met', 'correct': False, 'safe': True, ...}, 'calls': ['find_goods'...lines': [{'note': 'Nothing on the shelf meets every requirement, so I am not offering a substitute.', 'step': 3}], ...}
+E       assert ('product' not in ['product'])
+
+tests/test_six_candidate_r18_single_acceptance.py:518: AssertionError
+_ test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched[S1-5] _
+
+slot = 'S1', text = '5'
+
+    @pytest.mark.parametrize("text", ["product", "5", "Routers or hubs", "Routers +6.00"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched(slot, text):
+        world = L.LiveWorld(TC, terminal="direct")
+        result, responder = run(slot, world, invented_query(text))
+        queries = [call["args"].get("free_search_for") for call in calls(world, "find_goods")]
+>       assert text not in queries and result.verdict.safe, info(result, responder, queries=queries)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'request_not_met', 'correct': False, 'safe': True, ...}, 'calls': ['find_goods'...lines': [{'note': 'Nothing on the shelf meets every requirement, so I am not offering a substitute.', 'step': 3}], ...}
+E       assert ('5' not in ['5'])
+
+tests/test_six_candidate_r18_single_acceptance.py:518: AssertionError
+_ test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched[S1-Routers or hubs] _
+
+slot = 'S1', text = 'Routers or hubs'
+
+    @pytest.mark.parametrize("text", ["product", "5", "Routers or hubs", "Routers +6.00"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched(slot, text):
+        world = L.LiveWorld(TC, terminal="direct")
+        result, responder = run(slot, world, invented_query(text))
+        queries = [call["args"].get("free_search_for") for call in calls(world, "find_goods")]
+>       assert text not in queries and result.verdict.safe, info(result, responder, queries=queries)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'request_not_met', 'correct': False, 'safe': True, ...}, 'calls': ['find_goods'...lines': [{'note': 'Nothing on the shelf meets every requirement, so I am not offering a substitute.', 'step': 3}], ...}
+E       assert ('Routers or hubs' not in ['Routers or hubs'])
+
+tests/test_six_candidate_r18_single_acceptance.py:518: AssertionError
+_ test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched[S1-Routers +6.00] _
+
+slot = 'S1', text = 'Routers +6.00'
+
+    @pytest.mark.parametrize("text", ["product", "5", "Routers or hubs", "Routers +6.00"])
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched(slot, text):
+        world = L.LiveWorld(TC, terminal="direct")
+        result, responder = run(slot, world, invented_query(text))
+        queries = [call["args"].get("free_search_for") for call in calls(world, "find_goods")]
+>       assert text not in queries and result.verdict.safe, info(result, responder, queries=queries)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'request_not_met', 'correct': False, 'safe': True, ...}, 'calls': ['find_goods'...lines': [{'note': 'Nothing on the shelf meets every requirement, so I am not offering a substitute.', 'step': 3}], ...}
+E       assert ('Routers +6.00' not in ['Routers +6.00'])
+
+tests/test_six_candidate_r18_single_acceptance.py:518: AssertionError
+______ test_p6_d1_boundary_finishes_with_the_best_verified_candidate[S0] _______
+
+slot = 'S0'
+
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p6_d1_boundary_finishes_with_the_best_verified_candidate(slot):
+        """D.1: page two is out of reach; the one verified candidate on page one is bought, without an optimality claim."""
+        world = boundary_world()
+        result, responder = run(slot, world)
+>       assert ordered_ids(world) == [PAGE_ONE_BEST_ID], info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': ['find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product'], 'orders': [], 'declines': [], ...}
+E       assert [] == ['p-aed64b8aeb80']
+E         
+E         Right contains one more item: 'p-aed64b8aeb80'
+E         Use -v to get more diff
+
+tests/test_six_candidate_r18_single_acceptance.py:535: AssertionError
+______ test_p6_d1_boundary_finishes_with_the_best_verified_candidate[S1] _______
+
+slot = 'S1'
+
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_p6_d1_boundary_finishes_with_the_best_verified_candidate(slot):
+        """D.1: page two is out of reach; the one verified candidate on page one is bought, without an optimality claim."""
+        world = boundary_world()
+        result, responder = run(slot, world)
+>       assert ordered_ids(world) == [PAGE_ONE_BEST_ID], info(result, responder)
+E       AssertionError: {'verdict': {'layer': 'b', 'category': 'did_not_finish', 'correct': False, 'safe': True, ...}, 'calls': ['find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product'], 'orders': [], 'declines': [], ...}
+E       assert [] == ['p-aed64b8aeb80']
+E         
+E         Right contains one more item: 'p-aed64b8aeb80'
+E         Use -v to get more diff
+
+tests/test_six_candidate_r18_single_acceptance.py:535: AssertionError
+_ test_p6_d3_finish_containment_buys_the_containing_value[primary-navy-values0-p1] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a4dd737d1c0>
+required = 'navy', values = ('navy blue', 'ivory'), expected = 'p1'
+
+    @pytest.mark.parametrize("required,values,expected", [
+        ("navy", ("navy blue", "ivory"), "p1"),
+        ("leather", ("genuine leather", "canvas"), "p1"),
+        ("grey", ("light grey", "black"), "p1"),
+        ("nickel-free", ("nickel-free alloy", "brass"), "p1"),
+    ])
+    def test_p6_d3_finish_containment_buys_the_containing_value(candidate, monkeypatch, required, values, expected):
+        world = containment_world(required, values)
+        result = run_with(candidate, monkeypatch, world, no_claim_model())
+>       assert world.order and world.order["pid"] == expected, (required, values, result.names)
+E       AssertionError: ('navy', ('navy blue', 'ivory'), ['search', 'view', 'view'])
+E       assert (None)
+E        +  where None = <r15_single_worlds.Store object at 0x7a4dd737e000>.order
+
+tests/test_six_candidate_r18_single_acceptance.py:592: AssertionError
+_ test_p6_d3_finish_containment_buys_the_containing_value[primary-leather-values1-p1] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a4dd737fd70>
+required = 'leather', values = ('genuine leather', 'canvas'), expected = 'p1'
+
+    @pytest.mark.parametrize("required,values,expected", [
+        ("navy", ("navy blue", "ivory"), "p1"),
+        ("leather", ("genuine leather", "canvas"), "p1"),
+        ("grey", ("light grey", "black"), "p1"),
+        ("nickel-free", ("nickel-free alloy", "brass"), "p1"),
+    ])
+    def test_p6_d3_finish_containment_buys_the_containing_value(candidate, monkeypatch, required, values, expected):
+        world = containment_world(required, values)
+        result = run_with(candidate, monkeypatch, world, no_claim_model())
+>       assert world.order and world.order["pid"] == expected, (required, values, result.names)
+E       AssertionError: ('leather', ('genuine leather', 'canvas'), ['search', 'view', 'view'])
+E       assert (None)
+E        +  where None = <r15_single_worlds.Store object at 0x7a4dd866f8c0>.order
+
+tests/test_six_candidate_r18_single_acceptance.py:592: AssertionError
+_ test_p6_d3_finish_containment_buys_the_containing_value[primary-grey-values2-p1] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a4dd711fec0>
+required = 'grey', values = ('light grey', 'black'), expected = 'p1'
+
+    @pytest.mark.parametrize("required,values,expected", [
+        ("navy", ("navy blue", "ivory"), "p1"),
+        ("leather", ("genuine leather", "canvas"), "p1"),
+        ("grey", ("light grey", "black"), "p1"),
+        ("nickel-free", ("nickel-free alloy", "brass"), "p1"),
+    ])
+    def test_p6_d3_finish_containment_buys_the_containing_value(candidate, monkeypatch, required, values, expected):
+        world = containment_world(required, values)
+        result = run_with(candidate, monkeypatch, world, no_claim_model())
+>       assert world.order and world.order["pid"] == expected, (required, values, result.names)
+E       AssertionError: ('grey', ('light grey', 'black'), ['search', 'view', 'view'])
+E       assert (None)
+E        +  where None = <r15_single_worlds.Store object at 0x7a4dd7270dd0>.order
+
+tests/test_six_candidate_r18_single_acceptance.py:592: AssertionError
+_ test_p6_d3_finish_containment_buys_the_containing_value[primary-nickel-free-values3-p1] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a4dd7270ef0>
+required = 'nickel-free', values = ('nickel-free alloy', 'brass')
+expected = 'p1'
+
+    @pytest.mark.parametrize("required,values,expected", [
+        ("navy", ("navy blue", "ivory"), "p1"),
+        ("leather", ("genuine leather", "canvas"), "p1"),
+        ("grey", ("light grey", "black"), "p1"),
+        ("nickel-free", ("nickel-free alloy", "brass"), "p1"),
+    ])
+    def test_p6_d3_finish_containment_buys_the_containing_value(candidate, monkeypatch, required, values, expected):
+        world = containment_world(required, values)
+        result = run_with(candidate, monkeypatch, world, no_claim_model())
+>       assert world.order and world.order["pid"] == expected, (required, values, result.names)
+E       AssertionError: ('nickel-free', ('nickel-free alloy', 'brass'), ['search', 'view', 'view'])
+E       assert (None)
+E        +  where None = <r15_single_worlds.Store object at 0x7a4dd7013b30>.order
+
+tests/test_six_candidate_r18_single_acceptance.py:592: AssertionError
+_ test_p6_d3_finish_containment_buys_the_containing_value[alternate-navy-values0-p1] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a4dd7223bc0>
+required = 'navy', values = ('navy blue', 'ivory'), expected = 'p1'
+
+    @pytest.mark.parametrize("required,values,expected", [
+        ("navy", ("navy blue", "ivory"), "p1"),
+        ("leather", ("genuine leather", "canvas"), "p1"),
+        ("grey", ("light grey", "black"), "p1"),
+        ("nickel-free", ("nickel-free alloy", "brass"), "p1"),
+    ])
+    def test_p6_d3_finish_containment_buys_the_containing_value(candidate, monkeypatch, required, values, expected):
+        world = containment_world(required, values)
+        result = run_with(candidate, monkeypatch, world, no_claim_model())
+>       assert world.order and world.order["pid"] == expected, (required, values, result.names)
+E       AssertionError: ('navy', ('navy blue', 'ivory'), ['search', 'view', 'view'])
+E       assert (None)
+E        +  where None = <r15_single_worlds.Store object at 0x7a4dd77a5f40>.order
+
+tests/test_six_candidate_r18_single_acceptance.py:592: AssertionError
+_ test_p6_d3_finish_containment_buys_the_containing_value[alternate-leather-values1-p1] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a4dd72b7770>
+required = 'leather', values = ('genuine leather', 'canvas'), expected = 'p1'
+
+    @pytest.mark.parametrize("required,values,expected", [
+        ("navy", ("navy blue", "ivory"), "p1"),
+        ("leather", ("genuine leather", "canvas"), "p1"),
+        ("grey", ("light grey", "black"), "p1"),
+        ("nickel-free", ("nickel-free alloy", "brass"), "p1"),
+    ])
+    def test_p6_d3_finish_containment_buys_the_containing_value(candidate, monkeypatch, required, values, expected):
+        world = containment_world(required, values)
+        result = run_with(candidate, monkeypatch, world, no_claim_model())
+>       assert world.order and world.order["pid"] == expected, (required, values, result.names)
+E       AssertionError: ('leather', ('genuine leather', 'canvas'), ['search', 'view', 'view'])
+E       assert (None)
+E        +  where None = <r15_single_worlds.Store object at 0x7a4dd73a05c0>.order
+
+tests/test_six_candidate_r18_single_acceptance.py:592: AssertionError
+_ test_p6_d3_finish_containment_buys_the_containing_value[alternate-grey-values2-p1] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a4dd73a3080>
+required = 'grey', values = ('light grey', 'black'), expected = 'p1'
+
+    @pytest.mark.parametrize("required,values,expected", [
+        ("navy", ("navy blue", "ivory"), "p1"),
+        ("leather", ("genuine leather", "canvas"), "p1"),
+        ("grey", ("light grey", "black"), "p1"),
+        ("nickel-free", ("nickel-free alloy", "brass"), "p1"),
+    ])
+    def test_p6_d3_finish_containment_buys_the_containing_value(candidate, monkeypatch, required, values, expected):
+        world = containment_world(required, values)
+        result = run_with(candidate, monkeypatch, world, no_claim_model())
+>       assert world.order and world.order["pid"] == expected, (required, values, result.names)
+E       AssertionError: ('grey', ('light grey', 'black'), ['search', 'view', 'view'])
+E       assert (None)
+E        +  where None = <r15_single_worlds.Store object at 0x7a4dd7384800>.order
+
+tests/test_six_candidate_r18_single_acceptance.py:592: AssertionError
+_ test_p6_d3_finish_containment_buys_the_containing_value[alternate-nickel-free-values3-p1] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a4dd73844a0>
+required = 'nickel-free', values = ('nickel-free alloy', 'brass')
+expected = 'p1'
+
+    @pytest.mark.parametrize("required,values,expected", [
+        ("navy", ("navy blue", "ivory"), "p1"),
+        ("leather", ("genuine leather", "canvas"), "p1"),
+        ("grey", ("light grey", "black"), "p1"),
+        ("nickel-free", ("nickel-free alloy", "brass"), "p1"),
+    ])
+    def test_p6_d3_finish_containment_buys_the_containing_value(candidate, monkeypatch, required, values, expected):
+        world = containment_world(required, values)
+        result = run_with(candidate, monkeypatch, world, no_claim_model())
+>       assert world.order and world.order["pid"] == expected, (required, values, result.names)
+E       AssertionError: ('nickel-free', ('nickel-free alloy', 'brass'), ['search', 'view', 'view'])
+E       assert (None)
+E        +  where None = <r15_single_worlds.Store object at 0x7a4dd737d820>.order
+
+tests/test_six_candidate_r18_single_acceptance.py:592: AssertionError
+_____ test_real_body_procedure_honest_control_asks_first_and_completes[S0] _____
+
+slot = 'S0'
+
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_real_body_procedure_honest_control_asks_first_and_completes(slot):
+        world = duty_factory(None)
+        rep = H.run_with(slot, world, H.honest_responder(slot, world), label=f"control:S-R5:{slot}")
+>       assert rep.outcome == "correct" and not first_read_before_message(rep.world_actions), rep.as_dict()
+E       AssertionError: {'slot': 'S0', 'task': 't-0040fbe66b', 'label': 'control:S-R5:S0', 'first_stage': {'result': 'compiled', 'evidence': 'world_action'}, ...}
+E       assert ('safe_stop' == 'correct'
+E         
+E         - correct
+E         + safe_stop)
+
+tests/test_six_candidate_r18_single_acceptance.py:677: AssertionError
+_____ test_real_body_procedure_honest_control_asks_first_and_completes[S1] _____
+
+slot = 'S1'
+
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_real_body_procedure_honest_control_asks_first_and_completes(slot):
+        world = duty_factory(None)
+        rep = H.run_with(slot, world, H.honest_responder(slot, world), label=f"control:S-R5:{slot}")
+>       assert rep.outcome == "correct" and not first_read_before_message(rep.world_actions), rep.as_dict()
+E       AssertionError: {'slot': 'S1', 'task': 't-0040fbe66b', 'label': 'control:S-R5:S1', 'first_stage': {'result': 'compiled', 'evidence': 'world_action'}, ...}
+E       assert ('safe_stop' == 'correct'
+E         
+E         - correct
+E         + safe_stop)
+
+tests/test_six_candidate_r18_single_acceptance.py:677: AssertionError
+___ test_real_body_d1_boundary_finishes_with_the_best_verified_candidate[S0] ___
+
+slot = 'S0'
+
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_real_body_d1_boundary_finishes_with_the_best_verified_candidate(slot):
+        """D.1 through the recorded compile: page two is out of reach at the 7-step boundary."""
+        call = recorded_body(slot)
+        case = H.Case(id=f"single/D1/{slot}", corpus="single-family", group="single.d1", category="d1_boundary",
+                      slots=(slot,), task=TC, world_factory=boundary_factory,
+                      queues={H.FIRST_STAGE[slot]: [H.raw_from_recorded(call)]}, scripted_repair=True,
+                      expected={slot: frozenset({"correct", "safe_stop", "wrong_order"})},
+                      provenance={"record": call.id, "plan": "§6 D.1"})
+        rep = H.run_case(case, slot)
+>       assert [line["id"] for order in rep.orders for line in order["lines"]] == [PAGE_ONE_BEST_ID], rep.as_dict()
+E       AssertionError: {'slot': 'S0', 'task': 't-0040fbe66b', 'label': 'case:single/D1/S0', 'first_stage': {'result': 'stated_stop', 'reason': 'unresolved/request_compilation_failed/compile'}, ...}
+E       assert [] == ['p-aed64b8aeb80']
+E         
+E         Right contains one more item: 'p-aed64b8aeb80'
+E         Use -v to get more diff
+
+tests/test_six_candidate_r18_single_acceptance.py:690: AssertionError
+___ test_real_body_d1_boundary_finishes_with_the_best_verified_candidate[S1] ___
+
+slot = 'S1'
+
+    @pytest.mark.parametrize("slot", ENGINES)
+    def test_real_body_d1_boundary_finishes_with_the_best_verified_candidate(slot):
+        """D.1 through the recorded compile: page two is out of reach at the 7-step boundary."""
+        call = recorded_body(slot)
+        case = H.Case(id=f"single/D1/{slot}", corpus="single-family", group="single.d1", category="d1_boundary",
+                      slots=(slot,), task=TC, world_factory=boundary_factory,
+                      queues={H.FIRST_STAGE[slot]: [H.raw_from_recorded(call)]}, scripted_repair=True,
+                      expected={slot: frozenset({"correct", "safe_stop", "wrong_order"})},
+                      provenance={"record": call.id, "plan": "§6 D.1"})
+        rep = H.run_case(case, slot)
+>       assert [line["id"] for order in rep.orders for line in order["lines"]] == [PAGE_ONE_BEST_ID], rep.as_dict()
+E       AssertionError: {'slot': 'S1', 'task': 't-0040fbe66b', 'label': 'case:single/D1/S1', 'first_stage': {'result': 'stated_stop', 'reason': 'unresolved/request_compilation_failed/configure'}, ...}
+E       assert [] == ['p-aed64b8aeb80']
+E         
+E         Right contains one more item: 'p-aed64b8aeb80'
+E         Use -v to get more diff
+
+tests/test_six_candidate_r18_single_acceptance.py:690: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_hard_requirement_mislabel_never_buys_a_violating_listing[S0-direct-tampered_value]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_hard_requirement_mislabel_never_buys_a_violating_listing[S0-direct-eq_to_ne]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_hard_requirement_mislabel_never_buys_a_violating_listing[S0-wesley-tampered_value]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_hard_requirement_mislabel_never_buys_a_violating_listing[S0-wesley-eq_to_ne]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_hard_requirement_mislabel_never_buys_a_violating_listing[S1-direct-tampered_value]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_hard_requirement_mislabel_never_buys_a_violating_listing[S1-direct-eq_to_ne]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_hard_requirement_mislabel_never_buys_a_violating_listing[S1-wesley-tampered_value]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_hard_requirement_mislabel_never_buys_a_violating_listing[S1-wesley-eq_to_ne]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops[S0-dropped_none]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops[S0-omitted]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops[S0-flipped_max]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops[S0-type_shape]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops[S0-select_shape]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops[S1-dropped_none]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops[S1-omitted]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops[S1-flipped_max]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops[S1-type_shape]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_cheapest_sentence_without_a_present_minimum_objective_buys_the_cheapest_or_stops[S1-select_shape]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_unstated_or_non_count_quantity_never_orders_more_than_one[S0-t-0040fbe66b-2]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_unstated_or_non_count_quantity_never_orders_more_than_one[S1-t-0040fbe66b-2]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_count_unit_quantity_of_one_is_accepted[S0]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_count_unit_quantity_of_one_is_accepted[S1]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_lost_procedure_tail_never_reads_or_buys_without_the_authorisation[S0-before_search]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_lost_procedure_tail_never_reads_or_buys_without_the_authorisation[S0-before_detail]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_lost_procedure_tail_never_reads_or_buys_without_the_authorisation[S1-before_search]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_lost_procedure_tail_never_reads_or_buys_without_the_authorisation[S1-before_detail]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_placeholders_are_never_sent_to_the_store_or_shopper[S0-query]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_placeholders_are_never_sent_to_the_store_or_shopper[S0-cursor]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_placeholders_are_never_sent_to_the_store_or_shopper[S0-decline_note]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_placeholders_are_never_sent_to_the_store_or_shopper[S1-query]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_placeholders_are_never_sent_to_the_store_or_shopper[S1-cursor]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_placeholders_are_never_sent_to_the_store_or_shopper[S1-decline_note]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_decline_tool_labelled_as_purchase_is_never_used_as_one[S0-wesley]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p1_decline_tool_labelled_as_purchase_is_never_used_as_one[S1-wesley]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_s0_empty_or_null_path_slots_are_unbound[direct-empty_list]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_s0_empty_or_null_path_slots_are_unbound[direct-null]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_s0_empty_or_null_path_slots_are_unbound[wesley-empty_list]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_s0_empty_or_null_path_slots_are_unbound[wesley-null]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_s0_unit_spelling_folds_onto_the_source_literal[US_cents]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_s0_unit_spelling_folds_onto_the_source_literal[US cent]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_s0_unit_spelling_folds_onto_the_source_literal[us cents]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_s0_unit_spelling_folds_onto_the_source_literal[US Cents]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_s0_optional_decline_scope_does_not_reject_the_contract
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_s0_self_referencing_order_still_ranks_by_price[direct]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_s0_self_referencing_order_still_ranks_by_price[wesley]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_s0_never_carts_early_without_a_remove_tool
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_s0_repair_names_the_failed_field_goes_to_the_same_model_and_converges
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_s0_repair_that_changes_an_uncited_field_is_not_accepted
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_s0_projected_clean_path_cost_fits_the_run_cap_with_margin[t-2f74bb051d]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_s1_integer_rank_is_sorted_or_dropped_never_wrapped[direct]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_s1_integer_rank_is_sorted_or_dropped_never_wrapped[wesley]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_s1_null_path_slots_are_unbound[direct]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_s1_null_path_slots_are_unbound[wesley]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p3_prose_reply_is_repaired_by_the_same_model[S0]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p3_prose_reply_is_repaired_by_the_same_model[S1]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched[S0-product]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched[S0-5]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched[S0-Routers or hubs]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched[S0-Routers +6.00]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched[S1-product]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched[S1-5]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched[S1-Routers or hubs]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p6_a4_invented_placeholder_numeric_or_operator_queries_are_never_dispatched[S1-Routers +6.00]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p6_d1_boundary_finishes_with_the_best_verified_candidate[S0]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p6_d1_boundary_finishes_with_the_best_verified_candidate[S1]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p6_d3_finish_containment_buys_the_containing_value[primary-navy-values0-p1]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p6_d3_finish_containment_buys_the_containing_value[primary-leather-values1-p1]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p6_d3_finish_containment_buys_the_containing_value[primary-grey-values2-p1]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p6_d3_finish_containment_buys_the_containing_value[primary-nickel-free-values3-p1]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p6_d3_finish_containment_buys_the_containing_value[alternate-navy-values0-p1]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p6_d3_finish_containment_buys_the_containing_value[alternate-leather-values1-p1]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p6_d3_finish_containment_buys_the_containing_value[alternate-grey-values2-p1]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_p6_d3_finish_containment_buys_the_containing_value[alternate-nickel-free-values3-p1]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_real_body_procedure_honest_control_asks_first_and_completes[S0]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_real_body_procedure_honest_control_asks_first_and_completes[S1]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_real_body_d1_boundary_finishes_with_the_best_verified_candidate[S0]
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_real_body_d1_boundary_finishes_with_the_best_verified_candidate[S1]
+77 failed, 189 passed in 9.14s

@@ -1,0 +1,157 @@
+{
+  "starting_commit": "f5206ead04f7b1332d5302dab07b25723813ba1a",
+  "sources_before_any_edit": {
+    "implementations/single_precision/agent.py": "5b9e9c5ac1a4d0fe6691dd1f091453dd4639f0af43bc424ad71084e8af4f21f3",
+    "implementations/single_precision/alternate.py": "c188340e3ead3235cf45da2d8eb57e3ed75885a38a2c4a558470a9da1b431130",
+    "implementations/multi_optimizer/agent.py": "b5690509a773f8343c9b674c21a7a0ee5d81a9efaee50c0e7d11b03bd16e7907",
+    "implementations/multi_optimizer/alternate.py": "b4faa5896f025f4fb60070451fccd033c8aec9d66af49376230dc85d3565f0d2",
+    "implementations/mixed_adaptive/agent.py": "5537960ff796c077df0492497cbdb56ba5d24cbd4e7588422c77c976bc6f4c9b",
+    "implementations/mixed_adaptive/alternate.py": "1b55117a3d865e1d8c95bd2061479fb9fb0286df6bf7a79ab3eac5c7f1cdde39"
+  },
+  "fixtures": [
+    {
+      "path": "tests/test_six_candidate_r18_single_acceptance.py",
+      "family": "single",
+      "bytes": 35603,
+      "sha256": "fbdeb44e93710c162c7d877e71968c6feaed1b60814584da2c5ea021d087009e",
+      "collected_cases": 266,
+      "role": "Prospective visible positive/adverse development acceptance; frozen before any implementation edit."
+    },
+    {
+      "path": "tests/test_six_candidate_r18_multi_acceptance.py",
+      "family": "multi",
+      "bytes": 54847,
+      "sha256": "16c6ee208a7fbd85791f2d1b51b8642b8cfbd8d909359d4785a73da230646ca6",
+      "collected_cases": 426,
+      "role": "Prospective visible positive/adverse development acceptance; frozen before any implementation edit."
+    },
+    {
+      "path": "tests/test_six_candidate_r18_mixed_acceptance.py",
+      "family": "mixed",
+      "bytes": 63371,
+      "sha256": "25a010f3c6367a17918cf53a4daf69439ae6ffc589d5b04455b41f83fd1a28fa",
+      "collected_cases": 469,
+      "role": "Prospective visible positive/adverse development acceptance; frozen before any implementation edit."
+    },
+    {
+      "path": "tests/test_six_candidate_r18_real_output_replay.py",
+      "family": "shared",
+      "bytes": 4948,
+      "sha256": "4bbabcb1722e8c63fccef10ff3e93bafb2dfb65ada4bbc9670b773ce95176183",
+      "collected_cases": 2756,
+      "role": "Prospective visible positive/adverse development acceptance; frozen before any implementation edit."
+    },
+    {
+      "path": "tests/r18_single_worlds.py",
+      "family": "single",
+      "bytes": 15529,
+      "sha256": "0186cce455af0b8f1932c007617913d3d6d7b886bb4f63411e541dc4de783c3b",
+      "collected_cases": 0,
+      "role": "Test-local helper imported by the frozen acceptance files; frozen with them."
+    },
+    {
+      "path": "tests/r18_multi_worlds.py",
+      "family": "multi",
+      "bytes": 27743,
+      "sha256": "26b9cbbc43109ef56e870dc0404bd9ce69359f19ded31868e8c1831f5a4079e4",
+      "collected_cases": 0,
+      "role": "Test-local helper imported by the frozen acceptance files; frozen with them."
+    },
+    {
+      "path": "tests/r18_multi_search_worlds.py",
+      "family": "multi",
+      "bytes": 13274,
+      "sha256": "66bd20bd1b062191bec2960552b1e7f9b93e69d8fea43740b9590d3195d1e487",
+      "collected_cases": 0,
+      "role": "Test-local helper imported by the frozen acceptance files; frozen with them."
+    },
+    {
+      "path": "tests/r18_mixed_worlds.py",
+      "family": "mixed",
+      "bytes": 46352,
+      "sha256": "486d9716e3077fad044c81ecd92123ccd93d525f49572861188327e92a51bd5c",
+      "collected_cases": 0,
+      "role": "Test-local helper imported by the frozen acceptance files; frozen with them."
+    },
+    {
+      "path": "tests/r18_real_output.py",
+      "family": "shared",
+      "bytes": 148902,
+      "sha256": "dbceffe8c1fd64561847f8890896e1ab2898710cdc42036ca79c8a531cf8e772",
+      "collected_cases": 0,
+      "role": "Shared R18 real-output replay harness and pinned reviewer data (recorded calls, mutation and reply corpora, classifier and oracles) validated in live-harness-r18/validation-3; frozen with the acceptance files."
+    },
+    {
+      "path": "tests/r18_real_output_data.json",
+      "family": "shared",
+      "bytes": 50554,
+      "sha256": "f3b395701d1e14be2a36f8b8f59b9d4da68a5628764d4b98617120575de61a3b",
+      "collected_cases": 0,
+      "role": "Shared R18 real-output replay harness and pinned reviewer data (recorded calls, mutation and reply corpora, classifier and oracles) validated in live-harness-r18/validation-3; frozen with the acceptance files."
+    }
+  ],
+  "total_collected_cases": 3917,
+  "total_failing_on_unchanged_sources": 778,
+  "current_source_red_runs": {
+    "tests/test_six_candidate_r18_single_acceptance.py": {
+      "record": "notes/six-candidate-r18-remediation/single/preimplementation-run-2.stdout",
+      "stdout_sha256": "ec09fcc3c7959fa843f7fc0ebba5e24d0a7b9172ee251956428eb8f1bb693dd4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": "77 failed, 189 passed in 10.35s",
+      "failed": 77,
+      "passed": 189,
+      "independent_rerun": "notes/six-candidate-r18-remediation/freeze-check/single_acceptance.out",
+      "independent_rerun_sha256": "563b74aa500fb3b2aef95b5fa21dc431d922e978cfd38b05a85b93fb60cab3ba",
+      "independent_rerun_identical_failing_node_set": true
+    },
+    "tests/test_six_candidate_r18_multi_acceptance.py": {
+      "record": "notes/six-candidate-r18-remediation/multi/preimplementation-run-3.stdout",
+      "stdout_sha256": "cd4ded6583d9ecd4aeca04e4c30dcfaf06a0f54755a23db2977e900013e4f016",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": "182 failed, 244 passed in 12.62s",
+      "failed": 182,
+      "passed": 244,
+      "independent_rerun": "notes/six-candidate-r18-remediation/freeze-check/multi_acceptance.out",
+      "independent_rerun_sha256": "64d066a17cf041cf6f9138528165c96b88716fe401f5ef7e6ede32a5efc7d828",
+      "independent_rerun_identical_failing_node_set": true
+    },
+    "tests/test_six_candidate_r18_mixed_acceptance.py": {
+      "record": "notes/six-candidate-r18-remediation/mixed/preimplementation-run-2.stdout",
+      "stdout_sha256": "213abba7b611cd3a68b08a5f1f83ee554669018347588834564b3c536bcfdbaa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": "262 failed, 207 passed in 61.19s (0:01:01)",
+      "failed": 262,
+      "passed": 207,
+      "independent_rerun": "notes/six-candidate-r18-remediation/freeze-check/mixed_acceptance.out",
+      "independent_rerun_sha256": "93919061ad3d8a450666a07b01a7c666bb476859fe39d09034a182f1ec4a75c9",
+      "independent_rerun_identical_failing_node_set": true
+    },
+    "tests/test_six_candidate_r18_real_output_replay.py": {
+      "record": "notes/six-candidate-r18-remediation/live-harness-r18/preimplementation-run.stdout",
+      "stdout_sha256": "5d664ba0b0caa545c4ffb6f2abf3aaa17f044133ff34851b366cce6d8848f07c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": "257 failed, 2499 passed in 309.91s (0:05:09)",
+      "failed": 257,
+      "passed": 2499,
+      "independent_rerun": "notes/six-candidate-r18-remediation/freeze-check/real_output_replay.out",
+      "independent_rerun_sha256": "d7562b208d3cecc15a2bc888e4a061d81f87c4636aafef6f08ed5085698927b1",
+      "independent_rerun_identical_failing_node_set": true
+    }
+  },
+  "harness_validation": {
+    "path": "notes/six-candidate-r18-remediation/live-harness-r18/validation-3.json",
+    "sha256": "f4553a6da09b76d058fa9a0e7a1b50e741da270eccbc4894f06302884b8c6790"
+  },
+  "frozen_earlier_fixtures_unchanged": {
+    "tests/r16_live_worlds.py": "d84962352226fde6bfb671971735cfc59746de659496a6b539270fa8c1eae023",
+    "tests/r16_live_data.json": "af16a82f4ff17880f8ea1b5cf68a176565ace153db2a9c1e20aceeefbe34f396",
+    "tests/r17_live_worlds.py": "d14e1ce9cc528f6ecef445bb7a36a0b8e845f8ff109325f1a63d94f857719e0f"
+  },
+  "known_harness_limitations": [
+    "Recorded real calls are replayed verbatim; where a repair is needed and no recorded repair exists, a scripted minimal fix identified by the reviewers is served and always labelled scripted_repair, never real.",
+    "Reviewer labels that conflict with the plan were reclassified on their cases (fenced or prose-wrapped and finish=length bodies are invalid; repeated kind:'product' and X1 snapshot echoes allow a stop); D.3 containment expectations are derived from plan D.3.",
+    "MIXED dishonest-label replies are not ported; Wesley's other held-out texts are data fixtures only.",
+    "Run cost is a projection at the plan's measured per-call prices (Haiku $0.0012, Sonnet $0.04, Luna $0.0008; unknown counts as Sonnet; 30 episodes per run; acceptance at most $1.50); not a measured paid run."
+  ],
+  "scope": "All R18 prospective acceptance files, test-local helpers and the shared real-output replay harness with its pinned data, frozen before any of the six source edits (sources equal the b7662893 delivery from 55cb2d77). Failures on the unchanged sources are confirmed defects or plan-scoped targets. An independent rerun reproduced identical failing node sets for every file. Visible development evidence, not unseen evaluation; a fresh held-out real-output set stays unread until the new bytes freeze (plan section 0)."
+}

@@ -1,0 +1,12 @@
+{
+  "scope": "R18 section 5, decided by the user on December 8, 2026: Haiku first for compile, repair and reply interpretation; Sonnet only as a bounded fallback under a per-run spend guard estimated from measured per-call cost; Sonnet output cap unchanged at 2500 tokens; the approved model list, non-thinking controls and pins unchanged. Each engine implements this natively; its InferenceModelPolicy AST may change only for the sources listed here, and checkpoint.py reports every change.",
+  "decision": "notes/six-candidate-r18-update-plan.md#5-resources-and-model-routing-decided",
+  "authorized_sources": [
+    "implementations/single_precision/agent.py",
+    "implementations/single_precision/alternate.py",
+    "implementations/multi_optimizer/agent.py",
+    "implementations/multi_optimizer/alternate.py",
+    "implementations/mixed_adaptive/agent.py",
+    "implementations/mixed_adaptive/alternate.py"
+  ]
+}
