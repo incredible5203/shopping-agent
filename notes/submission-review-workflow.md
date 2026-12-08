@@ -354,6 +354,14 @@ independently of the six-agent cycle. The rules are in
   OpenRouter must then be connected for `hot7` before any submit.
 
 **Rules.**
+- After selection, the author analyses the source's strengths and
+  weaknesses. Each weakness is turned into a strength or, when no route
+  exists, removed.
+- Strengths of the six candidates may be used, re-implemented in the fork's
+  own structure. Copying their code or prompts is not allowed, because ORO
+  treats each hotkey as a separate miner.
+- Acceptance order: size first, then similarity to the source at or below
+  0.98.
 - The source's own model configuration is allowed.
 - No paid evaluation is required.
 - Similarity to the source stays at or below 0.98, measured for code and

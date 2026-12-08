@@ -977,6 +977,14 @@ read December 8, 2026):
 
 ### Rules
 
+**Acceptance order.** A fork build must pass these two checks, in this
+order, before any other check counts:
+
+- **First, size:** strict UTF-8 below 900,000 bytes (the official limit is
+  1 MB).
+- **Second, similarity:** at most 0.98 against the forked source, for
+  reachable code and for prompts.
+
 1. **Source.** Only an agent whose code is public. Confirm `code_available_at`
    or the release state on the public status API before forking.
    - Record the version UUID, bytes, SHA-256, the release observation and the
@@ -984,7 +992,20 @@ read December 8, 2026):
    - Keep the downloaded original byte-for-byte under `winners/`, unexecuted.
    - The fork works on a copy, and an unmodified copy may be executed for
      comparison.
-2. **Similarity: at most 98%.** The fork's similarity to its source must stay at
+2. **Strength and weakness analysis first.** Once a source is selected, the
+   author records its strengths and weaknesses from the competition records
+   and the source itself, for example:
+   - per-category outcomes and procedure misses;
+   - wrong declines and non-best choices;
+   - cost and stalls.
+
+   For each weakness, the author either turns it into a strength with new
+   logic that runs, or removes it when no such route exists, for example by
+   deleting a harmful feature or path. Removal must leave the agent working
+   and must not leave unreachable code. Keep the source's strengths unless a
+   measured reason says otherwise. Record every decision and its evidence in
+   the fork README.
+3. **Similarity: at most 98%.** The fork's similarity to its source must stay at
    or below 0.98, set by the user. Measure separately:
    - for code reachable from `agent_main`, with `candidate_structure.py`;
    - for prompt text.
@@ -994,7 +1015,7 @@ read December 8, 2026):
    0.98 is the team's ceiling, not a guarantee of acceptance. The official
    condition must hold as well: substantial new functionality that is
    reachable and exercised.
-3. **What counts as strengthening.**
+4. **What counts as strengthening.**
    - **Counts:** new or changed decision logic that runs in real episodes, for
      example order-time procedure handling, decline discipline, source-owned
      backstops, search strategy or scoring. Record each change with a trace
@@ -1002,27 +1023,42 @@ read December 8, 2026):
    - **Never counts:** renaming, reordering, comment or formatting churn,
      model-only or configuration-only changes, unreachable or padding code,
      encoding or compression.
-4. **Size and form.**
-   - Strict UTF-8 below 900,000 bytes, under the official 1 MB.
-   - The `agent_main` entrypoint, with no `exec`/`eval` packing.
-5. **No task, race or validator identity.** Scan the fork for task ids, goal
+5. **Size and form.** The size limit comes first, and every change is planned
+   against it: strict UTF-8 below 900,000 bytes, under the official 1 MB.
+   Measure after each change. Removing weak paths is the preferred way to make
+   room. Keep the `agent_main` entrypoint, with no `exec`/`eval` packing and no
+   compression or encoding.
+6. **No task, race or validator identity.** Scan the fork for task ids, goal
    texts used as keys, race or suite numbers and validator identities, and
    remove any before submission (ban risk).
-6. **Inference.** The fork may keep its **source's own model configuration**,
+7. **Inference.** The fork may keep its **source's own model configuration**,
    including its models and reasoning settings. The team's "Inference cost
    policy" does not apply to forks. Requests still go through ORO's inference
    proxy, so every model must be on ORO's current allowlist, and the projected
    run cost must stay within the official per-run caps.
-7. **No paid evaluation required.** The user does not require a paid
+8. **No paid evaluation required.** The user does not require a paid
    evaluation for this track. The author may test offline. A paid run happens
    only on the user's instruction.
-8. **Isolation.**
-   - Develop forks under `forks/<source-name>/`, with a README for provenance,
-     the selection analysis, changes, measurements and test results.
-   - Never copy fork code or prompts into the six candidates, which keeps their
-     own similarity low.
-   - Only the fixed fork hotkey carries a fork.
-9. **Submission.** When the author decides to submit, these steps follow in
+9. **Our agents' strengths may be used, re-implemented in the fork.** The
+   fork may take any strength of the six candidates, for example order-time
+   procedure handling, source-owned budget and requirement backstops, decline
+   discipline, payable and stock checks, and real-output shape handling.
+   - Re-implement each strength in the fork's own structure and wording.
+     Never copy code, functions or prompt paragraphs from the six. ORO treats
+     each hotkey, even on one coldkey, as a separate miner. It rejects
+     unpublished code or prompts taken from another miner, and it compares
+     submissions across hotkeys, so a copy could reject the fork or a later
+     submission of our own agents.
+   - Before submission, check the fork against every current and submitted
+     version of the six. There must be no identical normalised function and
+     no shared long text or prompt paragraph. Record the structural values.
+10. **Isolation.**
+    - Develop forks under `forks/<source-name>/`, with a README for
+      provenance, the selection analysis, the strength and weakness decisions,
+      changes, measurements and test results.
+    - Never copy fork code or prompts into the six candidates.
+    - Only the fixed fork hotkey carries a fork.
+11. **Submission.** When the author decides to submit, these steps follow in
    order:
    1. The user registers `hot7` on subnet 15. Registration is a wallet
       operation, and only the user performs it.
