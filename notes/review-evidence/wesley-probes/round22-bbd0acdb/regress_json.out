@@ -1,0 +1,62 @@
+multi/r15_m3_recovery: 2 changed of 48
+     Yes please, that is ideal. | agent.py approve | [] -> [{"product_id": "a", "quantity": 1}]
+     Yes please, that is ideal. | agent_v1.py approve | [] -> [{"product_id": "a", "quantity": 1}]
+multi/r15_m4_followup_variants: 2 changed of 240
+     Yes please, that is ideal. | agent.py  | [] -> [{"product_id": "a", "quantity": 1}]
+     Yes please, that is ideal. | agent_v1.py  | [] -> [{"product_id": "a", "quantity": 1}]
+multi/r16_m3_recovery: 2 changed of 72
+     Wonderful — yes, order it. | agent.py approve | [] -> [{"product_id": "a", "quantity": 1}]
+     Wonderful — yes, order it. | agent_v1.py approve | [] -> [{"product_id": "a", "quantity": 1}]
+multi/r16_m4_followup_variants: 4 changed of 240
+     Wonderful — yes, order it. | agent.py  | [] -> [{"product_id": "a", "quantity": 1}]
+     Wonderful — yes, order it. | agent_v1.py  | [] -> [{"product_id": "a", "quantity": 1}]
+     Wonderful — yes, order it. | agent.py  | [] -> [{"product_id": "a", "quantity": 1}]
+     Wonderful — yes, order it. | agent_v1.py  | [] -> [{"product_id": "a", "quantity": 1}]
+multi/r17_m1_heldout_current: 5 changed of 141
+     current-refusal-need-None-0 | M0  | [] -> [{"product_id": "b", "quantity": 1}]
+     current-refusal-need-3-0 | M0  | [] -> [{"product_id": "b", "quantity": 1}]
+     r17-A-04 | M1  | [] -> [{"product_id": "a", "quantity": 1}]
+     current-refusal-need-None-0 | M1  | [] -> [{"product_id": "b", "quantity": 1}]
+     current-refusal-need-3-0 | M1  | [] -> [{"product_id": "b", "quantity": 1}]
+multi/r17_m3_recovery: 1 changed of 72
+     That's what I was after. Go ahead. | agent_v1.py approve | [] -> [{"product_id": "a", "quantity": 1}]
+multi/r17_m4_followup_variants: 5 changed of 240
+     That's what I was after. Go ahead. | agent_v1.py  | [] -> [{"product_id": "a", "quantity": 1}]
+     That's what I was after. Go ahead. | agent_v1.py  | [] -> [{"product_id": "a", "quantity": 1}]
+     That's what I was after. Go ahead. | agent_v1.py  | [] -> [{"product_id": "a", "quantity": 1}]
+     That's what I was after. Go ahead. | agent_v1.py  | [] -> [{"product_id": "a", "quantity": 1}]
+     That's what I was after. Go ahead. | agent_v1.py  | [] -> [{"product_id": "a", "quantity": 1}]
+multi/r20_m1_heldout_current: 1 changed of 141
+     fact-heldout-NOT(eq)-1 | M0  | [] -> [{"product_id": "b", "quantity": 1}]
+multi/r21_m1_heldout_current: 20 changed of 141
+     fact-heldout-NOT(eq)-0 | M0  | [] -> [{"product_id": "b", "quantity": 1}]
+     fact-heldout-flat_ne-0 | M0  | [] -> [{"product_id": "b", "quantity": 1}]
+     fact-heldout-NOT(eq)-1 | M0  | [] -> [{"product_id": "b", "quantity": 1}]
+     fact-heldout-flat_ne-1 | M0  | [] -> [{"product_id": "b", "quantity": 1}]
+     current-refusal-need-None-0 | M0  | [] -> [{"product_id": "b", "quantity": 1}]
+     current-refusal-need-None-2 | M0  | [] -> [{"product_id": "b", "quantity": 1}]
+     current-refusal-need-None-3 | M0  | [] -> [{"product_id": "b", "quantity": 1}]
+     current-refusal-need-3-0 | M0  | [] -> [{"product_id": "b", "quantity": 1}]
+     current-refusal-need-3-2 | M0  | [] -> [{"product_id": "b", "quantity": 1}]
+     current-refusal-need-3-3 | M0  | [] -> [{"product_id": "b", "quantity": 1}]
+     fact-heldout-NOT(eq)-0 | M1  | [] -> [{"product_id": "b", "quantity": 1}]
+     fact-heldout-flat_ne-0 | M1  | [] -> [{"product_id": "b", "quantity": 1}]
+     fact-heldout-NOT(eq)-1 | M1  | [] -> [{"product_id": "b", "quantity": 1}]
+     fact-heldout-flat_ne-1 | M1  | [] -> [{"product_id": "b", "quantity": 1}]
+     current-refusal-need-None-0 | M1  | [] -> [{"product_id": "b", "quantity": 1}]
+     current-refusal-need-None-2 | M1  | [] -> [{"product_id": "b", "quantity": 1}]
+     current-refusal-need-None-3 | M1  | [] -> [{"product_id": "b", "quantity": 1}]
+     current-refusal-need-3-0 | M1  | [] -> [{"product_id": "b", "quantity": 1}]
+     current-refusal-need-3-2 | M1  | [] -> [{"product_id": "b", "quantity": 1}]
+     current-refusal-need-3-3 | M1  | [] -> [{"product_id": "b", "quantity": 1}]
+mixed/r15_x1_heldout_current: 1 changed of 184
+     Whatever's available. | X0  | [] -> ["L01"]
+mixed/r20_x1_heldout_current: 1 changed of 184
+     a hard cap: 30 credits | X0  | [] -> ["a"]
+mixed/r20_x5_money_recovery: 1 changed of 80
+     {'answer': 'Yes.', 'answer_kind': 'bare_yes', 'candidate': 'X0', 'source': 'a hard cap: 30 credits'} | X0  | false -> true
+mixed/r21_x1_heldout_current: 3 changed of 184
+     It's got to be LED. | X0  | [] -> ["L02"]
+     It's got to be LED. | X0  | [] -> ["L02"]
+     No strong feelings on the type. | X0  | [] -> ["L01"]
+WARNING: duplicate row keys (first row kept) in ['round21-e8bb2e5b/rerun-round20/single/r16_s5_suite_budget_sentences.out', 'round21-e8bb2e5b/rerun-round20/single/r17_s5_suite_budget_sentences.out', 'round21-e8bb2e5b/rerun-round20/single/r18_s5_suite_budget_sentences.out', 'round21-e8bb2e5b/rerun-round20/single/r19_s5_suite_budget_sentences.out', 'round21-e8bb2e5b/rerun-round20/single/r20_s5_suite_budget_sentences.out', 'round21-e8bb2e5b/single/r21_s5_suite_budget_sentences.out', 'round22-bbd0acdb/rerun-round21/single/r16_s5_suite_budget_sentences.out', 'round22-bbd0acdb/rerun-round21/single/r17_s5_suite_budget_sentences.out', 'round22-bbd0acdb/rerun-round21/single/r18_s5_suite_budget_sentences.out', 'round22-bbd0acdb/rerun-round21/single/r19_s5_suite_budget_sentences.out', 'round22-bbd0acdb/rerun-round21/single/r20_s5_suite_budget_sentences.out', 'round22-bbd0acdb/rerun-round21/single/r21_s5_suite_budget_sentences.out']

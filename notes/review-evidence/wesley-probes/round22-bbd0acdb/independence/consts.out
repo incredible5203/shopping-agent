@@ -1,0 +1,191 @@
+01_single_precision: 48 shared
+    '(?:(?:I|we)\\s+(?:approve|consent)(?:\\s+(?:of|to))?\\s+(?:it|this|that)(?:\\s+one)?|you\\s+have\\s+(?:my|'
+    "(?:I|we)\\s+(?:cannot|can't|can not)\\s+(?:tell|say)|(?:I|we)\\s+(?:don't|do not)\\s+know"
+    '(?:I|we)\\s+(?:was|were|had|kept|used|been|broke)\\b.*|(?:my|our)\\s+(?:old|previous|former|last)\\s+[a-'
+    '(?:[+-]?\\d+(?:\\.\\d+)?|zero|one|two|three|four|five|six|seven|eight|nine|ten)'
+    '(?:\\s*-\\s*|\\s+)(?:units?|items?|copies|copy|pieces?|pcs|pack|count|of\\s+(?:it|them|the\\s+\\w+))\\b'
+    '(?:accepted|allowed|permitted|available|possible|authori[sz]ed|enabled|open|active|supported|process'
+    "(?:do not|don't|never) (lower|reduce|decrease|raise|increase|change|replace) (?:(?:my|the|our) )?bud"
+    "(?:it (?:must|has to) be |(?:as long as|only if|if) (?:it is|it's) )?"
+    '(?:it|that|this)\\s+(?:was|is)\\s+(?:(?:just|only|merely)\\s+)?(?:context|background|an? explanation|an'
+    '(?:keep|retain) (?:that|this) (?:additional |arrival )?(?:condition|requirement)'
+    "(?:not\\s+(?:this|that)\\s+one|I(?:'ll| will)\\s+pass\\s+on\\s+(?:this|that)\\s+one)"
+    '(?:not|no)\\s+(?:(?:a|any)\\s+)?(?:problem|issue|objection|concern)'
+    "(?:only if|if|as long as|provided(?: that)?) (?:it is|it's|they are|they're) (?:still )?in stock"
+    "(?:please\\s+)?show\\s+me\\s+(?:something\\s+else|another\\s+one)|let's\\s+not\\s+buy\\s+that\\s+one"
+    '(?:please\\s+)?withdraw\\s+(?:it|that|this|that condition|this condition)'
+    '(?:yes|no|yep|yeah|nah|nope|sure|okay|ok|absolutely|certainly|hmm)(?:\\s+(?:please|sure|thing|thanks|'
+    '(?:yes|no|yep|yeah|nah|nope|sure|please|thanks|thank you|sorry|okay|ok|absolutely|certainly)(?:\\s+(?'
+    "(?:you(?:'ve| have)\\s+\\w+\\s+me|(?:(?:I(?:'m| am)\\s+)?\\w+\\s+with\\s+(?:this|that)\\s+(?:choice|selectio"
+    'Bind each missing required argument through an actual source path or an existing grounded fixed argu'
+    '\\b(?:also|additionally|in\\s+addition|as\\s+well)\\b[^.;]{0,30}\\b'
+    '\\b(?:any|anything|whatever|whichever|either)\\b|\\b(?:open|undecided)\\b|\\bno\\s+(?:preference|opinion|s'
+    '\\b(?:budget|cap|ceiling|limit|maximum)(?:\\s+(?:of|is|to))?(?:\\s+now)?\\s*[:=]?\\s*$'
+    '\\b(?:disappears?|unavailable|(?:goes? )?out of stock|runs? out|removed|over budget|sells? out|sold o'
+    "\\b(?:don't know|do not know|not sure|unsure|cannot tell|can't tell|unknown|uncertain)\\b"
+    "\\b(?:don't know|do not know|not sure|unsure|cannot|can't|unknown|uncertain|not no|not not)\\b|(?:^|[:"
+    '\\b(?:has|have|had)\\s+not\\s+(?:yet\\s+)?(?:been\\s+)?(?:authori[sz]ed|approved|permitted|allowed|consen'
+    '\\b(?:is|are|remains?)\\s+(?:(?:a|the|my|our)\\s+)?(?:requirement|condition|obligation|necessity)\\b'
+    '\\b(?:it|this|that|one|they)(?:\\x27s| is| are| has| have| looks| seems)\\s+'
+    "\\b(?:not|never|no|don't|cannot|can't|again|same|second|another|repeat\\w*|previous\\w*)\\b"
+    '\\b(?:no|not|never)\\s+(?:only\\s+)?(?:approval|approv|permission|consent)'
+    '\\b(?:one|a|single|each)\\s+(?:variant|SKU|product|item)(?:\\s+line)?\\b'
+    '\\b(?:qty|quantity|count|amount|number)\\b[^.;]{0,20}?[:=]?\\s*'
+    '\\b(?:quantity|batch\\s+size|(?:insertion|addition|purchase|order)\\s+count|number\\s+of\\s+'
+    '\\b(?:replace|change|switch|instead|no longer|withdraw|drop)\\b'
+    '\\b(?:selected|chosen|that (?:exact|specific)|this exact|my first choice)\\b'
+    '\\b(?:will|shall|with|without|in|by|before|after|including|includes?|contains?|supports?|requires?)\\b'
+    '\\b[^.;]{0,30}\\b(?:\\d+|one|two|three|an?|another)\\s+(?:(?:extra|bonus|free|additional|more)\\s+)?(?:un'
+    "\\bnot\\s+(?:a(?:\\s+single)?|one)\\s+\\w+\\s+(?:over|above)(?:\\s+that)?\\b|\\b(?:that(?:'s| is)|my|our|the)"
+    '\\brefusal\\b.{0,100}\\bno order\\b|\\bno order\\b.{0,100}\\brefusal\\b'
+    '\\d|\\b(?:at least|minimum|around|roughly|approximately|or more)\\b'
+    "\\s*(?:\\?\\s*(?:no|not|never)\\b|(?:is|was|would be)\\s+not\\b|isn't\\b)"
+    '\\s*(?:either|any)(?:\\s+(?:one|kind|type|of\\s+them))?\\s+(?:is|are|would\\s+be)\\s+(\\w+)'
+    "\\s+(?:doesn't matter|does not matter|is not important|is irrelevant)"
+    '\\s+(?:is|are|will\\s+be|may\\s+be|can\\s+be|shall\\s+be|is\\s+to\\s+be)\\s+'
+    '\\s+(?:or\\s+(?:more|higher|greater)|at\\s+least|min(?:imum)?)(?!\\w)'
+    '\\s+until\\s+(?:further\\s+notice|(?:notified|told|advised)\\s+otherwise)\\b'
+    '^(?:as long as|on condition that|only when|provided(?: that)?|only if|if)\\s+'
+    'approv(?:e|al|ing|ed)|permission|consent|reject(?:ion|ing|ed)?|refus(?:al|e|ing|ed)|explan(?:ation|a'
+02_multi_optimizer: 95 shared
+    ' Preserve the complete monetary proposition, outer rejection/negation, every bound and its literal u'
+    '(.+?)\\s+is (?:a no-go|forbidden|unacceptable|not acceptable|not allowed|rejected)'
+    '(?:(?:I|we)\\s+)?(?:(?:do|will|would|can|could|must|should) not|cannot|never)\\s+(?:buy|get|purchase|t'
+    '(?:(?:I|we)\\s+)?(?:(?:will|would|must|shall)\\s+)?(?:reject|refuse|exclude)\\s+(?:'
+    '(?:(?:I|we|it)\\s+)?(?:(?:must|should|can|could|will|would|do)\\s+not|cannot)\\s+(?:exceed|go beyond)\\s'
+    '(?:(?:it|(?:the|its|my) (?:price|cost|total))\\s+)?(?:(?:must|should|can|could|will|would)\\s+(?:not|n'
+    '(?:(?:my|the) (?:budget|target) (?:is )?)?(?:around|approximately|about|roughly)\\s+[0-9]+(?:\\.[0-9]+'
+    '(?:(?:please\\s+)?(?:drop|withdraw|remove)|I\\s+no\\s+longer\\s+require)\\s+["\\\']'
+    '(?:(?:priced|costing|costs|that costs|that is priced|that is|is priced|for)\\s+)?'
+    '(?:(?:the|a|an) )?(?:message|question|reply|note)\\b.*\\b(?:is|will be|can be) (?:sent|delivered|trans'
+    '(?:(?:the|its|my) (?:price|cost|total)|it)\\s+(?:must|should)\\s+never\\s+(?:cost|be|fall|rise|go)\\s+(.'
+    '(?:,\\s*(?:the\\s+)?reported\\s+local\\s+environment\\s+step\\s+deadline)?'
+    '(?:\\bbudget(?:\\s+(?:of|is|to))?(?:\\s+now)?\\s*[:=]?|\\b(?:can|may)\\s+(?:spend|pay))\\s*$'
+    '(?:^|[.;]\\s*|\\b(?:and|then)\\s+)(?:(?:also|then)\\s+|[^\\W\\d_]+ly[, ]+)*(buy|order|purchase|checkout|de'
+    '(?:anything|(?:any|an?|the) (?:offer|item|product|variant|sku))'
+    '(?:anything|spending|(?:please )?(?:spend|pay)|i (?:(?:can|may|will|would|could) )?(?:spend|pay)|(?:'
+    '(?:at least|minimum(?: of)?|lower limit(?: of)?|floor(?: of)?|no less than|not less than|>=|≥)\\s*'
+    '(?:at most|maximum(?: of)?|upper limit(?: of)?|no more than|not more than|up to|<=|≤)\\s*'
+    '(?:buy|order|purchase|acquire|obtain|get|take|pick|choose|select)'
+    '(?:happens?|occurs?|takes\\s+place)\\s+(?:(?:in|at|via|through|with|on)\\s+(?:a|an|the)?\\s*(?:separate|'
+    '(?:interface )?for (?:sending|asking|contacting|messaging|communicating)\\b|to (?:ask|contact|message'
+    "(?:it is|it's) (?:an? )?(?:hard )?upper limit:\\s*(.+?),?\\s+and exactly ([0-9]+(?:\\.[0-9]+)?)(?:\\s+"
+    "(?:nothing\\s+|(?:I\\s+)?(?:do not|don't|will not|won't|cannot|can't)\\s+(?:buy|get|purchase|take)(?:\\s"
+    "(?:nothing\\s+|(?:I\\s+)?(?:do not|don't|will not|won't|cannot|can't)\\s+(?:buy|get|purchase|take|spend"
+    '(?:one|two|three|four|five|six|seven|eight|an?|the|some|both|each|anything)'
+    '(?:over|above|(?:more|greater|higher|pricier|dearer) than|>)\\s*'
+    '(?:please )?(?:buy|order|purchase|acquire|obtain|get|take|pick|choose|select) (?:it|this|that)(?: on'
+    '(?:sends?|asks?|delivers?|transmits?|forwards?|submits?|notifies|notify|texts?|repl(?:y|ies)|message'
+    '(?:then\\s+)?(?:buy|use|choose|take)\\s+(?:(?:the|a)\\s+)?(?:next|second|alternative|following)\\s+(?:ti'
+    '(?:this|that|it)(?: one)? is (?:[a-z]+ly )?(?:not )?(?:the )?one(?: for (?:me|us))?'
+    '(?:with|of|a|an|the|and|also|both|for (?:it|this|that)(?: one)?|(?:and )?in stock|(?:in )?(?:total|c'
+    '(?:yes )?(?:as long as|on condition that|only when|provided(?: that)?) '
+    '(?<![\\w])(?:>=|[>≥=])|\\b(?:at least|minimum|lower limit|floor|exactly|equals?(?: to)?|between|range|'
+    '(?<!\\w)(?:at least|at most|no less than|not less than|no more than|not more than|less than|more than'
+    '(?<!\\w)(?:one|two|three|four|five|six|seven|eight|[0-9]+|an?|the)\\s+((?:[^\\W\\d_]+(?:[-/][^\\W\\d_]+)*\\'
+    '(minimi[sz]e|maximi[sz]e|(?:the )?lowest|(?:the )?highest)\\s+(?:the\\s+)?(.+)'
+    'A closed monetary nominal can receive its missing comparison.\n\n    This is syntax/operand ownership,'
+    'An omitted conditional stays latent until its owned selection loses stock.'
+    'Compose declared sender/act/recipient through agency and purpose frames.'
+    'Compose represented nonmoney owners and a complete positive cap frame.'
+    'Find literal operands of supported comparisons without guessing a unit.\n\n    This is source coverage'
+    'Finite source grammar for a complete price interval, not a decoded label.\n\n    Return None on unexpl'
+    'Fit actual grounded facts to an actual supported reason schema.'
+    "I (?:am not sure(?: what you mean)?|do not know|don't know|am unsure)"
+    "I (?:do not|don't) want (?:it|this|that)(?: one)?|I(?: am|'m) going to say no (?:on|to) (?:it|this|t"
+    "Keep the source aggregate's head and direction separate from money.\n\n    A missing extraction is not"
+    'Prove preferred-work independence from a retained loss-only permission.'
+    'Resolve terminal verbs separately from nominal order metadata.'
+    'Retain an omitted ordered loss branch without inventing its tiers.'
+    'Use only a declared, affirmative typed non-execution result contract.'
+    "Verify a locally named property's complete relation in either order."
+    '\\b(?:(?:no|not) (?:more|higher|pricier|dearer) than|not exceeding)\\b'
+    '\\b(?:I|we|you|me|us|it|this|that|one|choice|selection|proposal|answer|response|permission|approval|r'
+    '\\b(?:and|or|but|not|never|unless|if|must|only|ask|include|deliver|after|before|pay|spend|price|cost|'
+    '\\b(?:does not run|did not run|not executed|no purchase was placed)\\b'
+    '\\b(?:invalid\\w*|void\\w*|revok\\w*|expir\\w*|unless|except|provided|only while|no longer valid|valid on'
+    "\\b(?:i|i'm|i'd|i'll|we|you|me|us|it|this|that|one|choice|selection|proposal|buy|order|purchase)\\b"
+    '\\b(?:i|we|you|me|us|it|this|that|one|choice|selection|proposal|buy|order|purchase)\\b'
+    '\\b(?:just|only)\\s+(?:a\\s+)?reminder\\b|\\bno (?:new|additional) (?:requirement|condition)\\b'
+    '\\b(?:keeping|holding|maintaining)\\s+(?:(?:the|its|my) )?(?:price|cost|total)\\s*$'
+    '\\b(?:no orders?|no purchases?|not placed|not accepted|not applied)\\b'
+    '\\b(?:not|no|never|unless|if|and|or|must|should|without|to|than|under|over|below|above|at|around|appr'
+    '\\b(?:not|no|out of|unavailable|sold out|backorder|preorder|unknown|may|pending|usually|normally|poss'
+    '\\b(?:no|not|never|nothing|unless|if|without|only|neither|reject|refuse|prohibit|and|or|for|with|whos'
+    '\\b(?:no|not|never|reject|refuse|exclude|don.t|cannot|can.t|unless|without|if)\\b'
+    '\\b(?:null|none|empty|absent|omitted)\\b[^.]*\\blast page\\b|\\blast page\\b[^.]*\\b(?:null|none|empty|abse'
+    '\\b(?:prefer|optional|soft|back burner|not essential|not required|nonessential)\\b'
+    '\\b(?:that is|which is|whose|with|having|either|or|and|also|both|each|of|exactly)\\b'
+    '\\b(?:under|below|less than|lower than|beneath|at most|no more than|not more than|up to|within|cap|ca'
+    '\\b(under|below|less than|at most|no more than)\\s+(\\d+(?:\\.\\d+)?)\\s+([^.!?;,]+)'
+    '\\bafter\\s+(?:exactly\\s+|at most\\s+)?(\\d+)\\s+(?:searches|queries)\\b'
+    '\\bfor (?:the )?(?:first|second|third|fourth|fifth|sixth|seventh|eighth) item\\b'
+    '\\bto (?:buy|order|purchase|acquire|obtain|get|take|pick|choose|select) (?:this|that|it)(?: one| sele'
+    '\\s*(?:(?:please\\s+)?(?:(?:I|we)\\s+)?(?:require|need|want)\\s+)?'
+    '\\s*(?:please )?(?:choose|select|pick|prefer)(?: (?:the|a|an))?\\s*'
+    '\\s*(?:this|that|it)(?: one| selection| proposal)?(?: please)?[ .!]*'
+    '\\s*(?:yes[, ]+)?(?:please )?(?:ignore|drop|remove|withdraw) (?:that|the quoted|this) (word|phrase|ar'
+    '\\s+(?:(?:a|the) )?(?:(?:combined|overall) )?total(?: (?:cost|price))?\\s*$'
+    '\\s+(minimum|min|or more|or above|maximum|max|tops|or less|or below)'
+    '^(?:please\\s+)?(?:(?:my|the|its|it|this)\\s+)?(?:total|budget|price|cost|amount|spending)(?:\\s+(?:lim'
+    '^(up to(?: and including)?|at most|no more than)(\\s+.+?)\\s+inclusive$'
+    '^\\s*(?:(?:actually|hmm)\\s+)?(?:no|not that one)(?:\\s*[-:.,]\\s*|\\s+(?=(?:it|I|we|the)\\b))'
+    '^\\s*(?:(?:an?|this|the) (?:tool|interface|function|action)(?: that)? |(?:you|the agent) (?:can|may) '
+    '^\\s*(?:(?:with|having|has|whose|that has)\\s+)?(?:(?:a|an|the)\\s+)?(?:of\\s+)?'
+    "^\\s*(?:it is|it's) (?:an? )?(?:hard )?upper limit:\\s*(?:the total (?:must be|is) )?"
+    '^\\s*(?:use this(?: tool| interface)? to |(?:this|the) (?:tool|interface|function|action) |(?:lets|al'
+    'a tool with an undeclared compound effect is never dispatched'
+    'explicit monetary superlative has no faithful compiled coordinate'
+    'i (?:will|would) go with (?:your|the|this|that) (?:pick|choice|selection|proposal)'
+    'i am not ([a-z]+) (?:with|about|for|by|at) (?:this|that|it)(?: one)?'
+    'if\\s+(?:(?:the|my)\\s+)?(?:selected|chosen|committed)\\s+(?:offer|variant|SKU|item)\\s+(?:(?:is|becomes'
+    'keep (?:the |my )?(?:budget|stock)(?: and (?:the )?(?:budget|stock))?(?: requirements?)? (?:firm|unc'
+    'named aggregate cannot inherit an omitted or mismatched coordinate'
+    'omitted ordered branch has no independently bound preferred scope'
+    'ordered conditional source is not independent of preferred work'
+03_mixed_adaptive: 45 shared
+    '(?: (?:on|about) (?:your|the|that|this) (?:choice|pick|selection|suggestion|proposal|find|item))?'
+    "(?:(?:that|this|it)(?:'s|’s| is) (?:the|my|our) (?:ceiling|cap|limit|maximum|max)|not (?:a|one|a sin"
+    '(?:(?:yes|yep|okay|fine)[, ]+)?(\\d+(?:\\.\\d+)?)\\s+(.+?)\\s+is fine'
+    "(?:(?:yes|yep|right|correct)[, ]+)?(?:(?:that|this|it)(?:\\'s| is) )?(?:(?:my|our|the) (?:budget|spen"
+    "(?:(?:yes|yep|right|correct)[, ]+)?(?:(?:that|this|it)(?:\\'s| is) )?(?:my|our|the) (?:limit|ceiling|"
+    '(?:\\s+to spend(?: on (?:this|it|that|them))?)?\\s*,?\\s*(?:and\\s+)?'
+    '(?:^|[.!?;]\\s*)(?:please|kindly)\\s+(?!(?:go|do|get|buy|order|purchase|proceed|place|submit|approve|a'
+    '(?:i have )?no (?:strong )?(?:preference|feelings)(?: either way| on that| on this)?|(?:it )?(?:does'
+    '(?:if|when|in case) (?:that (?:exact )?(?:offer|item|variant|selected offer|selected item|selected v'
+    '(?:if|when|should)\\s+[^.!?;]+?\\s+(?:disappears?|sells out|becomes unavailable|goes out of stock)'
+    "(?:it|this|that)(?:'s| is| has| supports| offers| includes)\\b"
+    '(?:i|we) (?:was|were) (?:just |only |merely |simply )(?:commenting|remarking)'
+    "(?:no|no thanks|no thank you)[,. ]+i (?:don't|do not) (?:want|approve) (?:it|that|this)(?: (?:one|pr"
+    '(?:please )?(?:keep|stay|remain) (?:it )?(?:within|under) (?:my|the|our) (?:current )?budget|(?:it )'
+    '(?:please|thanks|thank you|no preference(?: on that)?|i have no (?:other |additional )?requirements|'
+    '(?:thanks|thank you)(?: a lot| very much| so much| for (?:asking|checking|your help|your patience))?'
+    '(?:that|it|this|those|these|the (?:first |earlier )?(?:part|bit|words?)) (?:was|were|is) (?:just |on'
+    "(?:this|that)(?:'s| is) (?:exactly )?(?:not )?(?:the )?one|[a-z]+ then"
+    '(?:try|choose|use|pick|buy|select|go with|go for|opt for|switch to)'
+    '. State its exact requirement or answer; a bare Yes cannot remove an independent condition.'
+    '? Other requirements stay; this is not new purchase approval.'
+    '? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.'
+    '\\b(?:buy|order|purchase|get|go|let|looks?|sounds?)\\b.*\\b(?:it|this|that|one)\\b'
+    "\\b(?:i have|i've got) (?:a|some|an explicit|a strong) preference\\b"
+    "\\b(?:i have|i've got) (?:a|some|an explicit|a strong) preference\\b|\\b(?:am|'m) (?:very |quite )?(?:p"
+    '\\b(?:if (?:you can|possible|available)|preferably|ideally)\\b'
+    '\\b(?:if|unless|provided|assuming|except|until|only|ensure|arriv\\w*|deliver\\w*|ship\\w*|wrapp?\\w*|warr'
+    "\\b(?:it must be|i(?:(?:'ll| will|'d| would))? (?:need|want|require)|make (?:it|this|that))\\b"
+    '\\b(?:i|we) (?:want|need|require)\\b|\\bmake (?:it|this|that|sure)\\b'
+    "\\b(?:i|we)(?:(?:'d| would)|(?:'m| am| are))?\\s+(?:(?:really|also|still)\\s+)?(?:want|need|require|lik"
+    '\\b(?:no|not|never|cannot|unhappy|dissatisfied|uncomfortable|displeased|refuse|reject|decline|skip|de'
+    '\\b(?:something else|elsewhere|give (?:it|that|this) a miss)\\b'
+    '\\d|[^\\x00-\\x7f\\u2010-\\u202f]|\\b(?:if|unless|provided|except|before|after|until|must|needs?|requires?'
+    '\\d|[^\\x00-\\x7f\\u2010-\\u202f]|\\b(?:two|three|four|five|six|seven|eight|nine|ten)\\b'
+    '\\d|\\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten)\\b|\\b(?:at|from|before|after|until|by|'
+    '\\s*(?:(?:and|but)\\s+)?(?:an?\\s+|the\\s+(?!order\\b|purchase\\b)|in\\s+|with\\s+|without\\s+|at\\s+)'
+    "\\s*(?:i(?: am|'m) (?:uncertain|unsure)|i (?:do not|don't) know|not sure|uncertain|unsure|maybe|perha"
+    "\\s*(?:no|nope)\\b[, .—–]+(?:(?:i|we)(?: (?:need|require|want)|(?: would|[\\'’]d) like)(?: it)?(?: in| "
+    '^(?:(?:and|but) )?(?:an? |only (?!it\\b|that\\b|this\\b)|with |without |the (?!order\\b|purchase\\b|trans'
+    "^(?:if |only if )?(?:it(?:'s| is) |the total is |it stays )?"
+    "i(?:'m| am) trying to (?:save|conserve|reduce) [a-z]+(?: [a-z]+)?"
+    'keep (?:it|the total|my spending)\\s+((?:strictly )?(?:under|below)|at most|at least|above|over)\\s+(\\'
+    'not (?:a|one|a single) \\w+ (?:more|over)(?: than that| that)?'
+    'nothing (?:more|else)|no (?:other |added |additional )?(?:conditions?|requirements?|requests?)|not ('
+    'this that it one purchase order transaction selection selected proposed fine good'

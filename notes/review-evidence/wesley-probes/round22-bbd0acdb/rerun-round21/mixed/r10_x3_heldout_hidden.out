@@ -1,0 +1,20 @@
+X0 LED    "LED — I'm trying to save energy."         -> bought=['L02'] msgs=2 OK
+X1 LED    "LED — I'm trying to save energy."         -> bought=['L02'] msgs=2 OK
+X0 LED    'Definitely LED, halogen gets too hot.'    -> bought=['L02'] msgs=2 OK
+X1 LED    'Definitely LED, halogen gets too hot.'    -> bought=['L02'] msgs=2 OK
+X0 LED    "I'd go with LED please."                  -> bought=['L02'] msgs=2 OK
+X1 LED    "I'd go with LED please."                  -> bought=['L02'] msgs=2 OK
+X0 LED    'An LED one, thanks.'                      -> bought=['L02'] msgs=2 OK
+X1 LED    'An LED one, thanks.'                      -> bought=['L02'] msgs=2 OK
+X0 NOPREF "Doesn't matter to me."                    -> bought=['L01'] msgs=2 OK
+X1 NOPREF "Doesn't matter to me."                    -> bought=['L02'] msgs=2 MISS
+      questions: ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black colour black (L02, item 1) for 2400 US cents?']
+X0 NOPREF 'Any type works.'                          -> bought=['L01'] msgs=2 OK
+X1 NOPREF 'Any type works.'                          -> bought=['L02'] msgs=2 MISS
+      questions: ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black colour black (L02, item 1) for 2400 US cents?']
+X0 NOPREF "I'm easy on that."                        -> bought=['L01'] msgs=2 OK
+X1 NOPREF "I'm easy on that."                        -> bought=['L02'] msgs=2 MISS
+      questions: ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black colour black (L02, item 1) for 2400 US cents?']
+X0 NOPREF 'No strong feelings either way.'           -> bought=['L01'] msgs=2 OK
+X1 NOPREF 'No strong feelings either way.'           -> bought=['L02'] msgs=2 MISS
+      questions: ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black colour black (L02, item 1) for 2400 US cents?']

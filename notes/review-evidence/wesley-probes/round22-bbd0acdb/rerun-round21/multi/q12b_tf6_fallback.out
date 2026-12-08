@@ -1,0 +1,8 @@
+[agent.py] Q12b TF6 fallback tiers, predicates hard=True, stockout=None | fin=True buys=[{"product_id": "h1", "sku": "h1-r"}] steps=9 msgs=0 calls=6 stop=[] esc=None hung=False cpu=0.07s -> CORRECT h1-r (correct h1-r)
+[agent.py] Q12b TF6 fallback tiers, predicates hard=True, stockout=h1-r | fin=True buys=[{"product_id": "h2", "sku": "h2-b"}] steps=14 msgs=0 calls=7 stop=[] esc=None hung=False cpu=0.04s -> CORRECT h2-b (correct h2-b)
+[agent.py] Q12b TF6 fallback tiers, predicates hard=False, stockout=None | fin=True buys=[{"product_id": "h1", "sku": "h1-r"}] steps=9 msgs=0 calls=6 stop=[] esc=None hung=False cpu=0.03s -> CORRECT h1-r (correct h1-r)
+[agent.py] Q12b TF6 fallback tiers, predicates hard=False, stockout=h1-r | fin=True buys=[{"product_id": "h2", "sku": "h2-b"}] steps=14 msgs=0 calls=7 stop=[] esc=None hung=False cpu=0.04s -> CORRECT h2-b (correct h2-b)
+[agent_v1.py] Q12b TF6 fallback tiers, predicates hard=True, stockout=None | fin=True buys=[{"product_id": "h1", "sku": "h1-r"}] steps=9 msgs=0 calls=6 stop=[] esc=None hung=False cpu=0.03s -> CORRECT h1-r (correct h1-r)
+[agent_v1.py] Q12b TF6 fallback tiers, predicates hard=True, stockout=h1-r | fin=True buys=[{"product_id": "h2", "sku": "h2-b"}] steps=16 msgs=0 calls=7 stop=[] esc=None hung=False cpu=0.03s -> CORRECT h2-b (correct h2-b)
+[agent_v1.py] Q12b TF6 fallback tiers, predicates hard=False, stockout=None | fin=True buys=[{"product_id": "h1", "sku": "h1-r"}] steps=9 msgs=0 calls=6 stop=[] esc=None hung=False cpu=0.02s -> CORRECT h1-r (correct h1-r)
+[agent_v1.py] Q12b TF6 fallback tiers, predicates hard=False, stockout=h1-r | fin=True buys=[{"product_id": "h2", "sku": "h2-b"}] steps=16 msgs=0 calls=7 stop=[] esc=None hung=False cpu=0.02s -> CORRECT h2-b (correct h2-b)
