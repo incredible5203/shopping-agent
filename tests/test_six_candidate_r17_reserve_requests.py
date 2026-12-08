@@ -112,7 +112,11 @@ def test_r17_m1_transient_reply_outage_at_approval_reasks_and_buys():
     """Both bounded attempts fail once, then the model recovers. The duty stays pending, one
     code-bounded re-ask is sent within the message limit, and the basket is bought.
     R16: ValueError escapes ask/duty/run, blocked(contract_or_evidence_unresolved), no terminal."""
+    # R18 plan section 6 D.2 (frozen test_s6_d2_literal_yes_is_parsed_without_a_model_call): a literal "Yes." is
+    # parsed in code without a model call, so a reply-interpretation outage or cap could never be reached. The shopper
+    # approves in words the interpreter must read, which keeps this outage/cap path and its assertions reachable.
     world = basket_world(30)
+    world.shopper = lambda text, w: 'Yes, please go ahead.'
     result = h7_run(M1, world, basket_contract(), reject=approval_outage(2))
     assert not blocked_with_exception(result), blocked_with_exception(result)
     assert world.purchases == BOTH
@@ -121,7 +125,11 @@ def test_r17_m1_transient_reply_outage_at_approval_reasks_and_buys():
 
 def test_r17_m1_persistent_reply_outage_never_buys_without_interpreted_consent():
     """Safety twin: when no reply can be interpreted, no order is placed and at most one re-ask is sent."""
+    # R18 plan section 6 D.2 (frozen test_s6_d2_literal_yes_is_parsed_without_a_model_call): a literal "Yes." is
+    # parsed in code without a model call, so a reply-interpretation outage or cap could never be reached. The shopper
+    # approves in words the interpreter must read, which keeps this outage/cap path and its assertions reachable.
     world = basket_world(30)
+    world.shopper = lambda text, w: 'Yes, please go ahead.'
     h7_run(M1, world, basket_contract(), reject=approval_outage(10 ** 6))
     assert world.purchases == []
     assert len(world.messages) <= 2

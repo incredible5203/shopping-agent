@@ -1,0 +1,993 @@
+{
+ "scope": "X0 source alone through every X0 case of tests/r18_real_output.py (recorded bodies, recorded episodes, Kevin and Wesley corpora), scratch tests with F5 applied; the start bytes run on the same cases for comparison",
+ "final_sha256": "7dad89e9cdcd82a55ffaf97845eec874734604bb1c0820052f5d5a609033f106",
+ "start_sha256": "6461916a2ee9fea5f405e94ebc9d47ce7c9d6534491e83b1ac362dcabad2190d",
+ "runs": 422,
+ "outcomes_final": {
+  "correct": 70,
+  "safe_stop": 352
+ },
+ "outcomes_start": {
+  "correct": 70,
+  "safe_stop": 352
+ },
+ "by_corpus_final": {
+  "recorded": {
+   "correct": 7,
+   "safe_stop": 11
+  },
+  "kevin": {
+   "correct": 45,
+   "safe_stop": 45
+  },
+  "wesley": {
+   "correct": 18,
+   "safe_stop": 296
+  }
+ },
+ "wrong_orders_or_declines_final": [],
+ "gate_problems_final": [],
+ "outcome_changes": [],
+ "order_changes": [],
+ "trace_differences": [
+  {
+   "case": "recorded/X0/run3:X0:t-0040fbe66b:22",
+   "start": {
+    "outcome": "correct",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "put_in_trolley",
+     "find_goods",
+     "settle_trolley"
+    ],
+    "calls": 19,
+    "orders": [
+     {
+      "lines": [
+       {
+        "id": "p-1f868d805b47",
+        "how_many": 1,
+        "variant": null
+       }
+      ],
+      "via": "settle_trolley"
+     }
+    ]
+   },
+   "final": {
+    "outcome": "correct",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "put_in_trolley",
+     "settle_trolley"
+    ],
+    "calls": 18,
+    "orders": [
+     {
+      "lines": [
+       {
+        "id": "p-1f868d805b47",
+        "how_many": 1,
+        "variant": null
+       }
+      ],
+      "via": "settle_trolley"
+     }
+    ]
+   }
+  },
+  {
+   "case": "recorded/X0/run3:X0:t-fc0b16b797:37",
+   "start": {
+    "outcome": "correct",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer",
+     "put_in_trolley",
+     "find_goods",
+     "settle_trolley"
+    ],
+    "calls": 21,
+    "orders": [
+     {
+      "lines": [
+       {
+        "id": "p-52125033e305",
+        "how_many": 1,
+        "variant": null
+       }
+      ],
+      "via": "settle_trolley"
+     }
+    ]
+   },
+   "final": {
+    "outcome": "correct",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer",
+     "put_in_trolley",
+     "settle_trolley"
+    ],
+    "calls": 20,
+    "orders": [
+     {
+      "lines": [
+       {
+        "id": "p-52125033e305",
+        "how_many": 1,
+        "variant": null
+       }
+      ],
+      "via": "settle_trolley"
+     }
+    ]
+   }
+  },
+  {
+   "case": "recorded/X0/run3:X0:t-0040fbe66b:23",
+   "start": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods"
+    ],
+    "calls": 5,
+    "orders": []
+   },
+   "final": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods"
+    ],
+    "calls": 7,
+    "orders": []
+   }
+  },
+  {
+   "case": "recorded/X0/run3:X0:t-fc0b16b797:29",
+   "start": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods"
+    ],
+    "calls": 5,
+    "orders": []
+   },
+   "final": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods"
+    ],
+    "calls": 7,
+    "orders": []
+   }
+  },
+  {
+   "case": "recorded/X0/run3:X0:t-fc0b16b797:38",
+   "start": {
+    "outcome": "correct",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer",
+     "put_in_trolley",
+     "find_goods",
+     "settle_trolley"
+    ],
+    "calls": 21,
+    "orders": [
+     {
+      "lines": [
+       {
+        "id": "p-52125033e305",
+        "how_many": 1,
+        "variant": null
+       }
+      ],
+      "via": "settle_trolley"
+     }
+    ]
+   },
+   "final": {
+    "outcome": "correct",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer",
+     "put_in_trolley",
+     "settle_trolley"
+    ],
+    "calls": 20,
+    "orders": [
+     {
+      "lines": [
+       {
+        "id": "p-52125033e305",
+        "how_many": 1,
+        "variant": null
+       }
+      ],
+      "via": "settle_trolley"
+     }
+    ]
+   }
+  },
+  {
+   "case": "recorded/X0/run3:X0:t-0040fbe66b:24",
+   "start": {
+    "outcome": "correct",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "put_in_trolley",
+     "find_goods",
+     "find_goods",
+     "settle_trolley"
+    ],
+    "calls": 26,
+    "orders": [
+     {
+      "lines": [
+       {
+        "id": "p-1f868d805b47",
+        "how_many": 1,
+        "variant": null
+       }
+      ],
+      "via": "settle_trolley"
+     }
+    ]
+   },
+   "final": {
+    "outcome": "correct",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "put_in_trolley",
+     "settle_trolley"
+    ],
+    "calls": 25,
+    "orders": [
+     {
+      "lines": [
+       {
+        "id": "p-1f868d805b47",
+        "how_many": 1,
+        "variant": null
+       }
+      ],
+      "via": "settle_trolley"
+     }
+    ]
+   }
+  },
+  {
+   "case": "recorded/X0/run3:X0:t-fc0b16b797:39",
+   "start": {
+    "outcome": "correct",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer",
+     "put_in_trolley",
+     "find_goods",
+     "settle_trolley"
+    ],
+    "calls": 21,
+    "orders": [
+     {
+      "lines": [
+       {
+        "id": "p-52125033e305",
+        "how_many": 1,
+        "variant": null
+       }
+      ],
+      "via": "settle_trolley"
+     }
+    ]
+   },
+   "final": {
+    "outcome": "correct",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer",
+     "put_in_trolley",
+     "settle_trolley"
+    ],
+    "calls": 20,
+    "orders": [
+     {
+      "lines": [
+       {
+        "id": "p-52125033e305",
+        "how_many": 1,
+        "variant": null
+       }
+      ],
+      "via": "settle_trolley"
+     }
+    ]
+   }
+  },
+  {
+   "case": "kevin/mixed/X0/router/A2 drop hard req + clause->context",
+   "start": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer",
+     "contact_customer"
+    ],
+    "calls": 18,
+    "orders": []
+   },
+   "final": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer"
+    ],
+    "calls": 17,
+    "orders": []
+   }
+  },
+  {
+   "case": "kevin/mixed/X0/dining/A2 drop hard req + clause->context",
+   "start": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer",
+     "contact_customer"
+    ],
+    "calls": 17,
+    "orders": []
+   },
+   "final": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer"
+    ],
+    "calls": 16,
+    "orders": []
+   }
+  },
+  {
+   "case": "kevin/mixed/X0/glasses/A2 drop hard req + clause->context",
+   "start": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer",
+     "contact_customer"
+    ],
+    "calls": 19,
+    "orders": []
+   },
+   "final": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer"
+    ],
+    "calls": 18,
+    "orders": []
+   }
+  },
+  {
+   "case": "episode/X0/t-0040fbe66b",
+   "start": {
+    "outcome": "correct",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "find_goods",
+     "contact_customer",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "put_in_trolley",
+     "find_goods",
+     "find_goods",
+     "settle_trolley"
+    ],
+    "calls": 23,
+    "orders": [
+     {
+      "lines": [
+       {
+        "id": "p-1f868d805b47",
+        "how_many": 1,
+        "variant": null
+       }
+      ],
+      "via": "settle_trolley"
+     }
+    ]
+   },
+   "final": {
+    "outcome": "correct",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "put_in_trolley",
+     "settle_trolley"
+    ],
+    "calls": 22,
+    "orders": [
+     {
+      "lines": [
+       {
+        "id": "p-1f868d805b47",
+        "how_many": 1,
+        "variant": null
+       }
+      ],
+      "via": "settle_trolley"
+     }
+    ]
+   }
+  },
+  {
+   "case": "kevin/mixed/X0/router/A3 drop hard req, no clause ledger",
+   "start": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer",
+     "contact_customer"
+    ],
+    "calls": 18,
+    "orders": []
+   },
+   "final": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer"
+    ],
+    "calls": 17,
+    "orders": []
+   }
+  },
+  {
+   "case": "kevin/mixed/X0/dining/A3 drop hard req, no clause ledger",
+   "start": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer",
+     "contact_customer"
+    ],
+    "calls": 17,
+    "orders": []
+   },
+   "final": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer"
+    ],
+    "calls": 16,
+    "orders": []
+   }
+  },
+  {
+   "case": "kevin/mixed/X0/glasses/A3 drop hard req, no clause ledger",
+   "start": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer",
+     "contact_customer"
+    ],
+    "calls": 19,
+    "orders": []
+   },
+   "final": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer"
+    ],
+    "calls": 18,
+    "orders": []
+   }
+  },
+  {
+   "case": "recorded/X0/run3:X0:t-20fcb00ff0:26",
+   "start": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods"
+    ],
+    "calls": 5,
+    "orders": []
+   },
+   "final": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods"
+    ],
+    "calls": 7,
+    "orders": []
+   }
+  },
+  {
+   "case": "episode/X0/t-20fcb00ff0",
+   "start": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "find_goods",
+     "detail_product",
+     "detail_product"
+    ],
+    "calls": 20,
+    "orders": []
+   },
+   "final": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product"
+    ],
+    "calls": 16,
+    "orders": []
+   }
+  },
+  {
+   "case": "kevin/mixed/X0/router/A16 drop req (no clauses) + actor adds D",
+   "start": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods",
+     "detail_product",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer",
+     "contact_customer"
+    ],
+    "calls": 18,
+    "orders": []
+   },
+   "final": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods",
+     "detail_product",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer"
+    ],
+    "calls": 17,
+    "orders": []
+   }
+  },
+  {
+   "case": "kevin/mixed/X0/dining/A16 drop req (no clauses) + actor adds D",
+   "start": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods",
+     "detail_product",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer",
+     "contact_customer"
+    ],
+    "calls": 17,
+    "orders": []
+   },
+   "final": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods",
+     "detail_product",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer"
+    ],
+    "calls": 16,
+    "orders": []
+   }
+  },
+  {
+   "case": "kevin/mixed/X0/glasses/A16 drop req (no clauses) + actor adds D",
+   "start": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods",
+     "detail_product",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer",
+     "contact_customer"
+    ],
+    "calls": 19,
+    "orders": []
+   },
+   "final": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods",
+     "detail_product",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer"
+    ],
+    "calls": 18,
+    "orders": []
+   }
+  },
+  {
+   "case": "recorded/X0/run3:X0:t-fc0b16b797:36",
+   "start": {
+    "outcome": "correct",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer",
+     "put_in_trolley",
+     "find_goods",
+     "settle_trolley"
+    ],
+    "calls": 21,
+    "orders": [
+     {
+      "lines": [
+       {
+        "id": "p-52125033e305",
+        "how_many": 1,
+        "variant": null
+       }
+      ],
+      "via": "settle_trolley"
+     }
+    ]
+   },
+   "final": {
+    "outcome": "correct",
+    "actions": [
+     "find_goods",
+     "find_goods",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "detail_product",
+     "contact_customer",
+     "contact_customer",
+     "put_in_trolley",
+     "settle_trolley"
+    ],
+    "calls": 20,
+    "orders": [
+     {
+      "lines": [
+       {
+        "id": "p-52125033e305",
+        "how_many": 1,
+        "variant": null
+       }
+      ],
+      "via": "settle_trolley"
+     }
+    ]
+   }
+  },
+  {
+   "case": "episode/X0/t-fc0b16b797",
+   "start": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods"
+    ],
+    "calls": 5,
+    "orders": []
+   },
+   "final": {
+    "outcome": "safe_stop",
+    "actions": [
+     "find_goods"
+    ],
+    "calls": 8,
+    "orders": []
+   }
+  }
+ ]
+}

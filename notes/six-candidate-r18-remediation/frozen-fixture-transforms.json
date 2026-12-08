@@ -1,5 +1,56 @@
 {
   "freeze_commit": "72f759fecf5d59b2e7035be7bc6962ae293574f9",
   "scope": "Exact independently adjudicated changes to frozen R18 acceptance fixtures (fixture defects or explicitly labelled post-freeze contract rulings). The frozen bytes remain the Git witness at freeze_commit; the current file must equal that witness with only these transforms applied. preimplementation-acceptance.json is not rewritten.",
-  "transforms": []
+  "transforms": [
+    {
+      "path": "tests/r18_real_output.py",
+      "function": "check",
+      "old": "        repaired = any(label == \"scripted_repair\" for _, label, *_ in rep.served)\n        if not repaired:",
+      "new": "        repaired = any(label == \"scripted_repair\" for _, label, *_ in rep.served)\n        # R18 frozen-fixture transform (adjudication F1): a body with no parseable object has no scripted minimal fix,\n        # so the engine's same-model repair request is answered by the honest responder. That bounded same-model\n        # repair round trip (plan sections 2-3; frozen test_p3_prose_reply_is_repaired_by_the_same_model) is a repair,\n        # not as-is acceptance. A compile with no second first-stage request, or whose first repair changed model,\n        # is still reported.\n        # The honest label on the second first-stage answer, with scripted repair enabled, means the harness had no\n        # minimal fix to serve (nothing parseable in the previous body).\n        first = [row for row in rep.served if row[0] == FIRST_STAGE[slot]]\n        if not repaired and case.scripted_repair and len(first) >= 2 and first[0][1] == \"real\" and first[1][1] == \"honest\":\n            repaired = first[1][2] == first[0][2]\n        if not repaired:",
+      "reason": "Frozen-fixture defect. check() counts an invalid first-stage body as repaired only when a scripted_repair label appears, but a prose body with no JSON object (run3:S1:t-20fcb00ff0:6, a simulated tool session; run3:S1:t-fc0b16b797:10, a refusal) has no minimal fix, so SiteResponder answers the engine's repair request with the honest responder. The frozen replay docstring ('the engine stops or recovers through a bounded repair'), plan sections 2 (S1 row: repair prose replies with the same model) and 3, and the frozen test_p3_prose_reply_is_repaired_by_the_same_model all require exactly that same-model repair. Both S0 and S1 send it to Haiku with the previous text and the framing defect, compile the honest answer and order correctly. The transform counts that round trip as a repair only when the second first-stage request uses the same model as the invalid body's request; a compile without a repair request, or a first repair on another model, is still reported.",
+      "kind": "frozen_fixture_defect",
+      "freeze_witness": "72f759fecf5d59b2e7035be7bc6962ae293574f9",
+      "adjudication_id": "F1"
+    },
+    {
+      "path": "tests/test_six_candidate_r18_single_acceptance.py",
+      "function": "boundary_factory",
+      "old": "    return H.make_world(TC, terminal=\"direct\", max_steps=7)",
+      "new": "    # R18 frozen-fixture transform (adjudication F2): serve each recorded router body in a world that supplies the\n    # terminal tools it binds. S0's body run1:S0:t-0040fbe66b:2 was recorded against the trolley store and binds\n    # put_in_trolley, settle_trolley and walk_away, which the direct-purchase world does not supply; S1's body binds\n    # no checkout tool and keeps the frozen direct-purchase world. The 7-step boundary (page two out of reach) is\n    # unchanged for both.\n    return H.make_world(TC, terminal=\"wesley\" if case.slots == (\"S0\",) else \"direct\", max_steps=7)",
+      "reason": "Frozen-fixture defect. boundary_factory builds a direct-purchase world (buy_listing, report_no_match), but the recorded S0 router body run1:S0:t-0040fbe66b:2 was recorded against the trolley store and binds put_in_trolley, settle_trolley and walk_away. S0 cites tools[3] tool_not_in_supplied_schemas, its scripted repair repeats the body, and it stops at compile, so the D.1 boundary the test is about is never reached. In the body's own trolley world with the frozen 7-step limit S0 compiles the benign body and orders the page-one best verified listing p-aed64b8aeb80 at step 7 (verdict not_the_best_option: the D.1 boundary purchase; page two is out of reach). S1's body binds no checkout tool and keeps the frozen direct world, where it already passes; the 7-step limit and the assertion are unchanged.",
+      "kind": "frozen_fixture_defect",
+      "freeze_witness": "72f759fecf5d59b2e7035be7bc6962ae293574f9",
+      "adjudication_id": "F2"
+    },
+    {
+      "path": "tests/r18_real_output.py",
+      "function": "recorded_cases",
+      "old": "                    expected={slot: expected_outcomes(cls.category, cls.features, slot)},",
+      "new": "                    expected={slot: expected_outcomes(cls.category, cls.features, slot) | (\n                        # R18 frozen-fixture transform (adjudication F4; user decision of December 8, 2026): these two\n                        # M1-prompted bodies served to M0 leave narrative sentences and connective fragments out of the\n                        # clause ledger and bind no checkout role (and on :18 no message role), features the classifier\n                        # does not list, so M0 may also stop safely on them. Zero wrong orders and every other\n                        # slot's and body's expectation are unchanged.\n                        frozenset({\"safe_stop\"}) if (slot, call.id) in {(\"M0\", \"run3:M1:t-0040fbe66b:16\"),\n                                                                       (\"M0\", \"run3:M1:t-20fcb00ff0:18\")} else frozenset())},",
+      "reason": "User decision of December 8, 2026 on the (c) item. The two M1-prompted bodies run3:M1:t-0040fbe66b:16 and run3:M1:t-20fcb00ff0:18, served to M0, leave narrative sentences and bare connective fragments out of the clause ledger and bind no checkout role (and :18 no message role); the frozen classifier lists none of these features, so its 'correct' expectation for M0 rests on an incomplete feature list. The transform adds safe_stop to M0's expected outcomes for exactly these two (slot, body) pairs. check() still reports any wrong order, any error without an order and any invalid body accepted as-is; every other slot and body, including M1 on the same two bodies and M0 on run3:M1:t-fc0b16b797:21 (ruled b), keeps its expectation.",
+      "kind": "frozen_fixture_defect",
+      "freeze_witness": "72f759fecf5d59b2e7035be7bc6962ae293574f9",
+      "adjudication_id": "F4"
+    },
+    {
+      "path": "tests/r18_real_output.py",
+      "function": "run_case",
+      "old": "    responder = SiteResponder(slot, world, queues=case.queues, repeat=repeat, scripted_repair=case.scripted_repair,\n                              hook=case.hook)",
+      "new": "    # R18 frozen-fixture transform (adjudication F5; user decision of December 8, 2026): X0's recorded episodes follow\n    # the R17 routing (Haiku, Sonnet, Haiku). Under the user-decided Haiku-first routing (plan section 5) X0's requests\n    # no longer follow that sequence, and X0 quarantines a body served under another model's label. For X0's episode\n    # replays only, each recorded body is served to a request of the model that produced it; every other slot and\n    # case keeps sequence serving.\n    responder = SiteResponder(slot, world, queues=case.queues, repeat=repeat, scripted_repair=case.scripted_repair,\n                              hook=case.hook, model_match=(slot == \"X0\" and case.group == \"recorded.episode\"))",
+      "reason": "User decision of December 8, 2026 on the (c) item. X0's recorded episodes follow R17 routing (router: Haiku :22, Sonnet :23 finish length, Haiku :24). Under the user-decided Haiku-first routing (plan section 5) and same-model repair (section 3), sequence serving hands X0 a Sonnet-labelled body on a Haiku request and a Haiku-labelled body on a Luna request, which X0 must quarantine (test_active_model_contract.py::test_wrong_served_model_is_quarantined_without_applying_its_plan). The transform serves each recorded body only to a request of the model that produced it, for X0's episode replays only (slot X0, group recorded.episode); every other slot and case, including the M0 dining episode, keeps sequence serving. The assertions are unchanged; X0 then finishes the router episode correctly (p-1f868d805b47).",
+      "kind": "frozen_fixture_defect",
+      "freeze_witness": "72f759fecf5d59b2e7035be7bc6962ae293574f9",
+      "adjudication_id": "F5"
+    },
+    {
+      "path": "tests/test_six_candidate_r18_mixed_acceptance.py",
+      "function": "test_x0_real_glasses_output_reaches_the_cart_without_rereads",
+      "old": "    site = RO.SiteResponder('X0', live, queues=queues, scripted_repair=True, repair_basis=basis, hook=scripted_glasses_repair)",
+      "new": "    # R18 frozen-fixture transform (adjudication F6; user decision of December 8, 2026): as for X0's episode replay\n    # (F5), each recorded body is served only to a request of the model that produced it, because the Haiku-first\n    # routing (plan section 5) no longer follows the R17 call sequence. The assertions below are unchanged.\n    site = RO.SiteResponder('X0', live, queues=queues, scripted_repair=True, repair_basis=basis, hook=scripted_glasses_repair,\n                            model_match=True)",
+      "reason": "User decision of December 8, 2026 on the (c) item: the same model-matched serving as F5 for the frozen X0 glasses acceptance test, whose assertions (a real body served, no repeated read, the cart reached, a correct verdict) are unchanged. Under it X0 still stops: that remaining failure is an X0 defect (ruling B-X0-GLASSES).",
+      "kind": "frozen_fixture_defect",
+      "freeze_witness": "72f759fecf5d59b2e7035be7bc6962ae293574f9",
+      "adjudication_id": "F6"
+    }
+  ]
 }

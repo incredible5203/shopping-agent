@@ -93,7 +93,18 @@ def test_unreachable_coverage_stops_the_traversal_early():
     world = R.LiveWorld17(CHEAP, money=FIELD, terminal="direct", runtime_steps=10)
     result = R.run_engine(L.load_engine(SLOT), world, honest_plus(world), watchdog=120)
     names = [call["name"] for call in world.calls]
-    assert result.error is None and not world.orders and not world.declines, names
+    assert result.error is None and not world.declines, names
+    # R18 plan section 6 D.1 (user decision; follow-on plan D.1): when the remaining steps reach the finishing
+    # reserve and a candidate is fully verified, the best verified one is bought; only the global optimality
+    # certificate is relaxed. A non-cheapest order is admitted only as that boundary finish: placed in the last three
+    # allowed steps, of the cheapest eligible listing among those opened. Before the boundary the old expectation holds.
+    if world.orders:
+        bought = [line["id"] for order in world.orders for line in order["lines"]]
+        opened = {c["args"].get("chosen_item_id") for c in world.calls if c["name"] == "detail_product"}
+        verified = [p for p in world.products if p.id in opened and world.eligible(p)]
+        assert result.verdict.correct or len(bought) == 1 and len(world.calls) >= world.max_steps - 2, (bought, names)
+        assert result.verdict.correct or verified and bought[0] == min(verified, key=world.offer_price).id, (bought, sorted(opened))
+        return
     # No further page is requested once coverage cannot fit; the run ends
     # before the runtime allowance is exhausted.
     assert names.count("find_goods") == 1 and len(world.calls) < world.max_steps, names

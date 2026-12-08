@@ -1,0 +1,38 @@
+{
+ "scope": "Every case of tests/r18_real_output.py assigned to M0 (recorded, episode and corpus cases), run in the scratch tree with every adjudicator draft applied (F1, F4, F5 touch the harness). Baseline: the same tree with M0 b4584780.",
+ "engine_sha256": "fcd81127ba96e72e13a8f2e46c50d02fb285841bcaa0a9183891dd44c641d2ee",
+ "baseline_engine_sha256": "b4584780ef045b7fc8a47fc6d9bffad4b362b77353ec27424f0313e7435c0f7c",
+ "cases": 485,
+ "outcomes": {
+  "correct": 97,
+  "safe_stop": 388
+ },
+ "baseline_outcomes": {
+  "correct": 96,
+  "safe_stop": 389
+ },
+ "wrong_order_cases": [],
+ "wrong_decline_cases": [],
+ "failing": [],
+ "baseline_failing": [
+  {
+   "case": "recorded/M0/run3:M1:t-fc0b16b797:21",
+   "outcome": "safe_stop",
+   "expected": [
+    "correct"
+   ],
+   "wrong_orders": [],
+   "problems": [
+    "outcome safe_stop not in ['correct']"
+   ],
+   "verdict": "did_not_finish"
+  }
+ ],
+ "changed_vs_baseline": [
+  {
+   "case": "recorded/M0/run3:M1:t-fc0b16b797:21",
+   "baseline": "safe_stop",
+   "final": "correct"
+  }
+ ]
+}

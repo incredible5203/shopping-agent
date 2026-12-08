@@ -219,7 +219,10 @@ def test_partial_pareto_rival_does_not_hide_safe_other_choice(target):
 
 
 def test_explicit_sonnet_cap_retains_terminal_reason(target):
-    w = h.World([h.product('a', 'Widget A', 30)], QUERY)
+    # R18 plan section 6 D.2: a literal "Yes." needs no model call, so the pinned run would never reach a third
+    # inference. The shopper approves in words the interpreter must read, which keeps the capped third call and its
+    # reported reason reachable.
+    w = h.World([h.product('a', 'Widget A', 30)], QUERY, shopper=lambda text, world: 'Yes, please buy it.')
     r = execute(target, w, contract(), env={'ORO_MINER_MODEL_PIN': h.SONNET})
     assert len(r.proxy.requests) == 2
     assert any(e.get('reason_code') == 'explicit_sonnet_pin_attempt_cap' for e in r.events)

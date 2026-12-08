@@ -219,5 +219,8 @@ def test_frozen_policy_and_native_specialization_body_preserved(filename,name):
     old=subprocess.check_output(['git','show','a6615fa:implementations/mixed_adaptive/'+filename],cwd=Path(__file__).resolve().parents[1],text=True)
     for key in ['InferenceModelPolicy']+(['schedule_observed_question'] if name=='X0' else ['choose_action','progress']):
         def node(text):return [ast.dump(row,include_attributes=False) for row in ast.walk(ast.parse(text)) if isinstance(row,(ast.ClassDef,ast.FunctionDef)) and row.name==key]
-        assert node(old) and node(old)==node(current),key
+        # R18 plan section 5: only InferenceModelPolicy of a source authorised in model-policy-deltas.json may change
+        # (checkpoint.py reports it); the native specialisation methods stay exactly preserved.
+        authorised=key=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in __import__('json').loads((Path(__file__).resolve().parents[1]/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']
+        assert node(old) and node(current) and (authorised or node(old)==node(current)),key
     assert len(current.encode())<900000

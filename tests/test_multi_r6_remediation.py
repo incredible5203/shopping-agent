@@ -140,7 +140,14 @@ def test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event(target,faul
     w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
     interpret=lambda q,k,v:interpreted(target,q,v)
     execute(target,w,compiled(),interpret=interpret,reject=semantic_proxy(target,interpret,fault))
-    assert not w.purchases
+    # R18 plan section 6 D.2 (frozen test_s6_d2_literal_yes_is_parsed_without_a_model_call): a whole-reply literal
+    # "Yes." to the approval question is parsed in code before any model call, so the faulty witness is never
+    # requested and the approved line is bought after that one question. Any other reply still goes to the
+    # interpreter, whose incomplete or stale witness must not bind.
+    if first=='Yes.':
+        assert w.purchases==[{'product_id':'a','quantity':1}] and len(w.messages)==1 and 'Widget A' in w.messages[0],w.messages
+    else:
+        assert not w.purchases
 
 @pytest.mark.parametrize('mutation',['wrong_field','wrong_value','opposite','independent'])
 def test_local_atomic_field_reference_cannot_name_another_proposition(target,mutation):

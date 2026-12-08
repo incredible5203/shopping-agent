@@ -150,10 +150,16 @@ def test_unique_quote_span_is_recovered_without_dropping_coverage(monkeypatch):
 
 
 def test_explicit_incomplete_coverage_stays_blocking_with_actionable_repair(monkeypatch):
-    proxy,_=execute(monkeypatch,f.World(),lambda c:c.update(coverage_complete=False))
-    assert len(proxy.requests)==2
-    repair=json.loads(proxy.requests[1]['messages'][-1]['content'])['repair']
-    assert 'incomplete' in repair['detail']
+    world=f.World()
+    proxy,_=execute(monkeypatch,world,lambda c:c.update(coverage_complete=False))
+    # R18 plan section 3: a bounded same-model repair that cites the failed check with the previous output, then at
+    # most one cross-model fallback; explicit incomplete coverage stays blocking (no world action, no order).
+    assert not world.purchases and not world.calls
+    models=[r['model'] for r in proxy.requests]
+    assert 2<=len(models)<=4 and models[1]==models[0] and all(m==models[0] for m in models[:-1])
+    for request in proxy.requests[1:]:
+        repair=json.loads(request['messages'][-1]['content'])['repair']
+        assert 'incomplete' in json.dumps(repair) and 'previous' in repair
 
 
 def test_full_current_search_records_work_without_detail_tool(monkeypatch):

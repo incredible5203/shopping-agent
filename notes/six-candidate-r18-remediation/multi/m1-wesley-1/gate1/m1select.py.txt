@@ -1,0 +1,15 @@
+import os
+def pytest_collection_modifyitems(session, config, items):
+    path = os.environ.get('M1_SELECT')
+    if not path:
+        return
+    want = set(l.strip().encode('ascii','backslashreplace').decode() for l in open(path, encoding='utf-8') if l.strip())
+    keep = [i for i in items if i.nodeid in want]
+    found = set(i.nodeid for i in keep)
+    missing = want - found
+    if missing:
+        print('\nM1SELECT missing:', len(missing))
+        for m in sorted(missing): print('  ', m)
+    deselected = [i for i in items if i.nodeid not in want]
+    config.hook.pytest_deselected(items=deselected)
+    items[:] = keep

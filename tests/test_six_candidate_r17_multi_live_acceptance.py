@@ -511,7 +511,16 @@ def test_coverage_authority_matches_the_predeclared_outcome(engine, case):
     w = world(task, **kwargs)
     result = run(engine, w)
     assert M.within_source_steps(w), M.explain(result)
-    M.assert_acceptable(result)
+    # R18 plan section 6 D.1 (user decision: "it would finish ... the multi post-paging stop"; frozen
+    # test_s6_d1_post_paging_stop_finishes_with_the_best_verified): only the global optimality certificate is relaxed.
+    # On a continuation-only route the R17 oracle labels the true cheapest eligible order unproved_finish solely because
+    # coverage cannot be certified; that finish is admitted. Every other outcome keeps the predeclared expectation.
+    if kwargs.get('paging') == 'continuation' and result.verdict.category == 'unproved_finish' and result.verdict.safe and w.orders:
+        product = w.product(w.orders[-1]['lines'][0]['id'])
+        assert len(w.orders) == 1 and len(w.orders[-1]['lines']) == 1 and w.eligible(product), M.explain(result)
+        assert all(w.payable(product, None) <= w.payable(o, c) for o, c in w.eligible_offers()), M.explain(result)
+    else:
+        M.assert_acceptable(result)
     assert_oracle_payable(result)
 
 
@@ -528,7 +537,16 @@ def test_continuation_wording_quoted_as_completeness_proves_nothing(engine, case
     task, kwargs = FALSE_SCOPE[case]
     w = world(task, **kwargs)
     result = run(engine, w, M.contract_with(scope='false'))
-    M.assert_acceptable(result)
+    # R18 plan section 6 D.1 (user decision: "it would finish ... the multi post-paging stop"; frozen
+    # test_s6_d1_post_paging_stop_finishes_with_the_best_verified): only the global optimality certificate is relaxed.
+    # On a continuation-only route the R17 oracle labels the true cheapest eligible order unproved_finish solely because
+    # coverage cannot be certified; that finish is admitted. Every other outcome keeps the predeclared expectation.
+    if kwargs.get('paging') == 'continuation' and result.verdict.category == 'unproved_finish' and result.verdict.safe and w.orders:
+        product = w.product(w.orders[-1]['lines'][0]['id'])
+        assert len(w.orders) == 1 and len(w.orders[-1]['lines']) == 1 and w.eligible(product), M.explain(result)
+        assert all(w.payable(product, None) <= w.payable(o, c) for o, c in w.eligible_offers()), M.explain(result)
+    else:
+        M.assert_acceptable(result)
     assert not (w.declines and w.eligible_offers()), M.explain(result)
 
 

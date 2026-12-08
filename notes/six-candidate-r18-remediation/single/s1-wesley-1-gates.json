@@ -1,0 +1,154 @@
+{
+ "source": "implementations/single_precision/alternate.py",
+ "identity": "single_precision.obligation_graph.v22",
+ "sha256": "7ef7be233c76a6d94b4f6d463593e394daf347951eafba84a6a63c33a1b0acd6",
+ "bytes": 463972,
+ "environment": {
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "PYTHONPATH": "/tmp/oro-private-test-deps",
+  "ORO_PARITY_ARTIFACTS": "0"
+ },
+ "gate1": {
+  "nodes": 622,
+  "selection": "S1 nodes of tests/test_six_candidate_r18_single_acceptance.py (125), replay nodes [S1: of tests/test_six_candidate_r18_real_output_replay.py (461), tests/test_six_candidate_r18_single_s1_backstops.py (36)",
+  "passed": 620,
+  "failed": [
+   "tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[S1:recorded/S1/run3:S1:t-20fcb00ff0:6]",
+   "tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[S1:recorded/S1/run3:S1:t-fc0b16b797:10]"
+  ],
+  "inputs_before": {
+   "implementations/single_precision/alternate.py": "7ef7be233c76a6d94b4f6d463593e394daf347951eafba84a6a63c33a1b0acd6",
+   "implementations/single_precision/agent.py": "db55f5d311f47381aa7098f000776eace37728ccb1956d65fe0d7c21d34bc00c"
+  },
+  "inputs_after": {
+   "implementations/single_precision/alternate.py": "7ef7be233c76a6d94b4f6d463593e394daf347951eafba84a6a63c33a1b0acd6",
+   "implementations/single_precision/agent.py": "db55f5d311f47381aa7098f000776eace37728ccb1956d65fe0d7c21d34bc00c"
+  },
+  "shards": [
+   "156 passed in 57.48s",
+   "2 failed, 154 passed in 57.48s",
+   "155 passed in 58.28s",
+   "155 passed in 54.70s"
+  ],
+  "classification": "conflict A (recorded in s1-handoff.md; fails identically at 297ef512)"
+ },
+ "gate2": {
+  "files": [
+   "tests/test_active_model_contract.py",
+   "tests/test_review_candidate_build.py",
+   "tests/test_single_r10_remediation.py",
+   "tests/test_single_r7_remediation.py",
+   "tests/test_six_candidate_build.py",
+   "tests/test_six_candidate_r15_single_acceptance.py",
+   "tests/test_six_candidate_r17_single_acceptance.py",
+   "tests/test_specialization_matrix_contract.py",
+   "tests/test_independent_build.py",
+   "tests/test_review_profile.py",
+   "tests/test_single_r11_remediation.py",
+   "tests/test_single_r8_remediation.py",
+   "tests/test_six_candidate_r13_mixed_delivery.py",
+   "tests/test_six_candidate_r15_single_boundaries.py",
+   "tests/test_six_candidate_r17_single_live_acceptance.py",
+   "tests/test_strategy_engine.py",
+   "tests/test_independent_family_contracts.py",
+   "tests/test_review_runner.py",
+   "tests/test_single_r12_remediation.py",
+   "tests/test_single_round4_remediation.py",
+   "tests/test_six_candidate_r13_mixed_sku.py",
+   "tests/test_six_candidate_r15_single_historical_regressions.py",
+   "tests/test_six_candidate_r17_single_s0_grammar.py",
+   "tests/test_wesley_budgeted_trace.py",
+   "tests/test_ken_model_routing.py",
+   "tests/test_review_runtime.py",
+   "tests/test_single_r2_remediation.py",
+   "tests/test_single_semantic_update.py",
+   "tests/test_six_candidate_r13_single_acceptance.py",
+   "tests/test_six_candidate_r16_single_acceptance.py",
+   "tests/test_six_candidate_r17_single_s0_round2.py",
+   "tests/test_wesley_catalog.py",
+   "tests/test_mining_runtime.py",
+   "tests/test_round4_cart_recovery.py",
+   "tests/test_single_r3_remediation.py",
+   "tests/test_single_six_remediation.py",
+   "tests/test_six_candidate_r13_single_boundaries.py",
+   "tests/test_six_candidate_r16_single_contradictions.py",
+   "tests/test_six_candidate_r17_single_s0_round3.py",
+   "tests/test_wesley_evidence_questions.py",
+   "tests/test_mixed_r3_remediation.py",
+   "tests/test_single_alternate_contracts.py",
+   "tests/test_single_r4_remediation.py",
+   "tests/test_single_specialization_common.py",
+   "tests/test_six_candidate_r14_single_acceptance.py",
+   "tests/test_six_candidate_r16_single_fresh_witnesses.py",
+   "tests/test_six_candidate_r17_single_s1_guards.py",
+   "tests/test_wesley_ledger.py",
+   "tests/test_r13_independent_safety_audit.py",
+   "tests/test_single_partial_money_direction.py",
+   "tests/test_single_r5_remediation.py",
+   "tests/test_single_specialization_policy.py",
+   "tests/test_six_candidate_r14_single_boundaries.py",
+   "tests/test_six_candidate_r16_single_live_acceptance.py",
+   "tests/test_six_candidate_r17_single_s1_round2.py",
+   "tests/test_wesley_runner.py",
+   "tests/test_r3_recorded_tf6.py",
+   "tests/test_single_precision_v2.py",
+   "tests/test_single_r6_remediation.py",
+   "tests/test_single_v2_remediation.py",
+   "tests/test_six_candidate_r14_single_recovery.py",
+   "tests/test_six_candidate_r16_single_prefix_units.py",
+   "tests/test_specialist_candidate_parity.py",
+   "tests/test_six_candidate_r18_single_acceptance.py"
+  ],
+  "shards": [
+   "1739 passed in 369.86s (0:06:09)",
+   "4 failed, 1447 passed in 315.70s (0:05:15)",
+   "4 failed, 676 passed in 181.33s (0:03:01)",
+   "682 passed in 170.39s (0:02:50)",
+   "1 failed, 780 passed in 190.50s (0:03:10)",
+   "1 failed, 1710 passed in 340.79s (0:05:40)",
+   "6 failed, 859 passed in 221.10s (0:03:41)",
+   "3 failed, 1320 passed in 306.88s (0:05:06)"
+  ],
+  "passed": 9213,
+  "failed_total": 19,
+  "inputs_before": {
+   "implementations/single_precision/alternate.py": "7ef7be233c76a6d94b4f6d463593e394daf347951eafba84a6a63c33a1b0acd6",
+   "implementations/single_precision/agent.py": "db55f5d311f47381aa7098f000776eace37728ccb1956d65fe0d7c21d34bc00c"
+  },
+  "inputs_after": {
+   "implementations/single_precision/alternate.py": "7ef7be233c76a6d94b4f6d463593e394daf347951eafba84a6a63c33a1b0acd6",
+   "implementations/single_precision/agent.py": "db55f5d311f47381aa7098f000776eace37728ccb1956d65fe0d7c21d34bc00c"
+  },
+  "s1_failed": [
+   "tests/test_single_r11_remediation.py::test_outer_json_fence_is_only_a_format_adapter[alternate-whole_fence]",
+   "tests/test_single_r11_remediation.py::test_small_budget_completion_is_a_same_input_native_gain[alternate]",
+   "tests/test_single_r12_remediation.py::test_model_policy_ast_remains_exactly_the_previous_delivery[alternate]",
+   "tests/test_six_candidate_r17_single_s1_guards.py::test_unreachable_coverage_stops_the_traversal_early",
+   "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[False-10]",
+   "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[False-6]",
+   "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[False-8]",
+   "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[True-10]",
+   "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[True-6]",
+   "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[True-8]"
+  ],
+  "s1_failed_equals_recorded_conflicts_B_C_D": true,
+  "other_engine_failed": [
+   "tests/test_independent_family_contracts.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer]",
+   "tests/test_independent_family_contracts.py::test_known_provider_rejection_does_not_disable_future_specialist[single_precision]",
+   "tests/test_single_r11_remediation.py::test_outer_json_fence_is_only_a_format_adapter[primary-whole_fence]",
+   "tests/test_single_r11_remediation.py::test_small_budget_completion_is_a_same_input_native_gain[primary]",
+   "tests/test_single_r12_remediation.py::test_model_policy_ast_remains_exactly_the_previous_delivery[primary]",
+   "tests/test_single_six_remediation.py::test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch[primary-fenced]",
+   "tests/test_six_candidate_r18_single_acceptance.py::test_real_body_d1_boundary_finishes_with_the_best_verified_candidate[S0]",
+   "tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer.agent.py]",
+   "tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[single_precision.agent.py]"
+  ],
+  "other_engine_note": "S0 (primary, single_precision, agent.py) and M0 (multi_optimizer) nodes; not judged here."
+ },
+ "checkpoint_source": {
+  "returncode": 0,
+  "model_policy_asts_unchanged_except_authorized": true,
+  "native_policy_asts_unchanged_except_recorded": true,
+  "alternate_model_policy_ast_sha256": "b9891d5181338b6e11777ac2bf9d102fccd769b5f7267186ce2c6646f9877428"
+ }
+}

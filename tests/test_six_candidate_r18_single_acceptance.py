@@ -647,7 +647,12 @@ def duty_factory(case):
 
 
 def boundary_factory(case):
-    return H.make_world(TC, terminal="direct", max_steps=7)
+    # R18 frozen-fixture transform (adjudication F2): serve each recorded router body in a world that supplies the
+    # terminal tools it binds. S0's body run1:S0:t-0040fbe66b:2 was recorded against the trolley store and binds
+    # put_in_trolley, settle_trolley and walk_away, which the direct-purchase world does not supply; S1's body binds
+    # no checkout tool and keeps the frozen direct-purchase world. The 7-step boundary (page two out of reach) is
+    # unchanged for both.
+    return H.make_world(TC, terminal="wesley" if case.slots == ("S0",) else "direct", max_steps=7)
 
 
 def first_read_before_message(actions):

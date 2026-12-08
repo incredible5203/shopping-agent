@@ -1,0 +1,30 @@
+....FF..............FF.                                                  [100%]
+=================================== FAILURES ===================================
+___ test_explicit_sonnet_pin_reports_the_preserved_attempt_cap[alternate.py] ___
+tests/test_multi_r2_remediation.py:335: in test_explicit_sonnet_pin_reports_the_preserved_attempt_cap
+    assert any(event.get('reason_code') == 'explicit_sonnet_pin_attempt_cap' for event in result.events)
+E   assert False
+E    +  where False = any(<generator object test_explicit_sonnet_pin_reports_the_preserved_attempt_cap.<locals>.<genexpr> at 0x723349049b10>)
+________ test_explicit_sonnet_cap_retains_terminal_reason[alternate.py] ________
+tests/test_multi_r3_remediation.py:225: in test_explicit_sonnet_cap_retains_terminal_reason
+    assert any(e.get('reason_code') == 'explicit_sonnet_pin_attempt_cap' for e in r.events)
+E   assert False
+E    +  where False = any(<generator object test_explicit_sonnet_cap_retains_terminal_reason.<locals>.<genexpr> at 0x723347b81f20>)
+_ test_untyped_complete_loss_sentence_fallback_recovers[alternate.py-None-expected0-True] _
+tests/test_six_candidate_r15_multi_historical_regressions.py:272: in test_untyped_complete_loss_sentence_fallback_recovers
+    assert world.bought() == expected
+E   AssertionError: assert None == ['h1-r']
+E    +  where None = bought()
+E    +    where bought = <test_six_candidate_r15_multi_historical_regressions.LossWorld object at 0x7233495446b0>.bought
+_ test_untyped_complete_loss_sentence_fallback_recovers[alternate.py-h1-r-expected1-True] _
+tests/test_six_candidate_r15_multi_historical_regressions.py:272: in test_untyped_complete_loss_sentence_fallback_recovers
+    assert world.bought() == expected
+E   AssertionError: assert None == ['h2-b']
+E    +  where None = bought()
+E    +    where bought = <test_six_candidate_r15_multi_historical_regressions.LossWorld object at 0x72334953d040>.bought
+=========================== short test summary info ============================
+FAILED tests/test_multi_r2_remediation.py::test_explicit_sonnet_pin_reports_the_preserved_attempt_cap[alternate.py]
+FAILED tests/test_multi_r3_remediation.py::test_explicit_sonnet_cap_retains_terminal_reason[alternate.py]
+FAILED tests/test_six_candidate_r15_multi_historical_regressions.py::test_untyped_complete_loss_sentence_fallback_recovers[alternate.py-None-expected0-True]
+FAILED tests/test_six_candidate_r15_multi_historical_regressions.py::test_untyped_complete_loss_sentence_fallback_recovers[alternate.py-h1-r-expected1-True]
+4 failed, 19 passed, 3278 deselected in 4.87s

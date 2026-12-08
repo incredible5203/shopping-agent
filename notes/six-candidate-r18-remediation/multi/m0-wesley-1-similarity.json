@@ -1,0 +1,100 @@
+{
+ "scope": "candidate_structure.audit on source files; M0 pairs only. Other engines are being edited concurrently, so each row also gives the hand-off M0 bytes against the same current other-engine bytes; the difference between the last two columns is this pass alone. A diagnostic, not a server verdict.",
+ "m0": {
+  "r18_start": "b5690509a773f8343c9b674c21a7a0ee5d81a9efaee50c0e7d11b03bd16e7907",
+  "handoff": "096f062967717a4b824ce14010711e0a0d444939aa08c7fda2d2ce712327bebc",
+  "final": "b4584780ef045b7fc8a47fc6d9bffad4b362b77353ec27424f0313e7435c0f7c"
+ },
+ "pairs": {
+  "M0-M1": {
+   "other_current_sha256": "478a85bf9e06c015b9d0336c0339257a4963bf9519a17203729a6a3f0e6097ce",
+   "r18_start_both": {
+    "structural_jaccard": 0.1078,
+    "identical_normalized_function_pairs": 26,
+    "prompt_word_shingle_jaccard": 0.051392
+   },
+   "handoff_m0_vs_current": {
+    "structural_jaccard": 0.093531,
+    "identical_normalized_function_pairs": 23,
+    "prompt_word_shingle_jaccard": 0.045512
+   },
+   "final_m0_vs_current": {
+    "structural_jaccard": 0.0909,
+    "identical_normalized_function_pairs": 23,
+    "prompt_word_shingle_jaccard": 0.044274
+   }
+  },
+  "M0-S0": {
+   "other_current_sha256": "7d3b254d4b93da0c038ade3f53136d35469f34eedf4bf83dc0b2d36b42a74cb1",
+   "r18_start_both": {
+    "structural_jaccard": 0.015973,
+    "identical_normalized_function_pairs": 0,
+    "prompt_word_shingle_jaccard": 0.001914
+   },
+   "handoff_m0_vs_current": {
+    "structural_jaccard": 0.015721,
+    "identical_normalized_function_pairs": 0,
+    "prompt_word_shingle_jaccard": 0.001772
+   },
+   "final_m0_vs_current": {
+    "structural_jaccard": 0.01561,
+    "identical_normalized_function_pairs": 0,
+    "prompt_word_shingle_jaccard": 0.001721
+   }
+  },
+  "M0-S1": {
+   "other_current_sha256": "7ef7be233c76a6d94b4f6d463593e394daf347951eafba84a6a63c33a1b0acd6",
+   "r18_start_both": {
+    "structural_jaccard": 0.013725,
+    "identical_normalized_function_pairs": 0,
+    "prompt_word_shingle_jaccard": 0.001565
+   },
+   "handoff_m0_vs_current": {
+    "structural_jaccard": 0.013453,
+    "identical_normalized_function_pairs": 0,
+    "prompt_word_shingle_jaccard": 0.001584
+   },
+   "final_m0_vs_current": {
+    "structural_jaccard": 0.013318,
+    "identical_normalized_function_pairs": 0,
+    "prompt_word_shingle_jaccard": 0.001532
+   }
+  },
+  "M0-X0": {
+   "other_current_sha256": "6324b7cfa5b93b92eb063e438600a4de61da3130e0544f614d2ff6c9fd9fbd38",
+   "r18_start_both": {
+    "structural_jaccard": 0.014647,
+    "identical_normalized_function_pairs": 1,
+    "prompt_word_shingle_jaccard": 0.000601
+   },
+   "handoff_m0_vs_current": {
+    "structural_jaccard": 0.014732,
+    "identical_normalized_function_pairs": 1,
+    "prompt_word_shingle_jaccard": 0.000619
+   },
+   "final_m0_vs_current": {
+    "structural_jaccard": 0.014827,
+    "identical_normalized_function_pairs": 1,
+    "prompt_word_shingle_jaccard": 0.000604
+   }
+  },
+  "M0-X1": {
+   "other_current_sha256": "332f09d941c00e9f464452b3e2eca763f93e6213ffc864743fe7412e2f2c2c37",
+   "r18_start_both": {
+    "structural_jaccard": 0.014041,
+    "identical_normalized_function_pairs": 0,
+    "prompt_word_shingle_jaccard": 0.000559
+   },
+   "handoff_m0_vs_current": {
+    "structural_jaccard": 0.013857,
+    "identical_normalized_function_pairs": 0,
+    "prompt_word_shingle_jaccard": 0.000644
+   },
+   "final_m0_vs_current": {
+    "structural_jaccard": 0.013719,
+    "identical_normalized_function_pairs": 0,
+    "prompt_word_shingle_jaccard": 0.000624
+   }
+  }
+ }
+}

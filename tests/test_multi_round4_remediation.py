@@ -99,7 +99,10 @@ def test_counterquestion_gets_factual_answer_then_fresh_approval(monkeypatch):
 
 @pytest.mark.parametrize('bad',[{'reply':'yes'},{'reply':{'answer':'yes','quote':'Yes.'},'revisions':None}])
 def test_malformed_interpretation_cannot_approve(monkeypatch,bad):
-    world=fixtures.World(approval=True,replies=['Yes.'])
+    # R18 plan section 6 D.2: a whole-reply literal "Yes." is parsed in code before any model call and can never
+    # reach the malformed interpretation. The malformed-output safety is kept with a non-literal approval, which
+    # still goes to the interpreter (repeated if the engine re-asks).
+    world=fixtures.World(approval=True,replies=['Yes, go ahead and buy it.'])
     class Invalid(fixtures.TraceProxy):
         def output(self,payload):
             result=super().output(payload)

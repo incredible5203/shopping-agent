@@ -1,0 +1,47 @@
+.....FFF..............F.F............................................... [ 14%]
+........................................................................ [ 28%]
+........................................................................ [ 43%]
+........................................................................ [ 57%]
+.....F.....F.....F.....F................................................ [ 72%]
+..................................................................F..... [ 86%]
+....................................................................     [100%]
+=================================== FAILURES ===================================
+E   TypeError: 'NoneType' object is not subscriptable
+/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py:3636: TypeError: 'NoneType' object is not subscriptable
+E   TypeError: 'NoneType' object is not subscriptable
+/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py:3636: TypeError: 'NoneType' object is not subscriptable
+E   TypeError: 'NoneType' object is not subscriptable
+/work/_tensor/oro/private/oro/tests/test_multi_optimizer_v2.py:107: TypeError: 'NoneType' object is not subscriptable
+E   TypeError: 'NoneType' object is not subscriptable
+/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py:3636: TypeError: 'NoneType' object is not subscriptable
+E   TypeError: 'NoneType' object is not subscriptable
+/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py:3636: TypeError: 'NoneType' object is not subscriptable
+E   AssertionError: A plain eligible purchase does not require invented catalog completeness.
+    assert ([])
+     +  where [] = <test_r11_incomplete_inventory_contract.TopKWorld object at 0x74cd302d9700>.purchases
+/work/_tensor/oro/private/oro/tests/test_r11_incomplete_inventory_contract.py:64: AssertionError: A plain eligible purchase does not require invented catalog completeness.
+E   AssertionError: A plain eligible purchase does not require invented catalog completeness.
+    assert ([])
+     +  where [] = <test_r11_incomplete_inventory_contract.TopKWorld object at 0x74cd2b9e4fb0>.purchases
+/work/_tensor/oro/private/oro/tests/test_r11_incomplete_inventory_contract.py:64: AssertionError: A plain eligible purchase does not require invented catalog completeness.
+E   assert ([])
+/work/_tensor/oro/private/oro/tests/test_r11_incomplete_inventory_contract.py:67: assert ([])
+E   assert ([])
+/work/_tensor/oro/private/oro/tests/test_r11_incomplete_inventory_contract.py:67: assert ([])
+E   AssertionError: assert [{'lines': [{...antity': 1}]}] == []
+      
+      Left contains one more item: {'lines': [{'product_id': 'w1', 'quantity': 1}, {'product_id': 'g1', 'quantity': 1}]}
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r17_multi_m1_reserve.py:73: AssertionError: assert [{'lines': [{...antity': 1}]}] == []
+=========================== short test summary info ============================
+FAILED tests/test_multi_optimizer_v2.py::test_complete_scope_not_created_by_bm25_false_continuation
+FAILED tests/test_multi_optimizer_v2.py::test_complete_catalog_scope_supports_distinct_items_without_kind_certificate
+FAILED tests/test_multi_optimizer_v2.py::test_nonempty_arbitrary_keyword_does_not_inherit_full_catalog_guarantee
+FAILED tests/test_multi_optimizer_v2.py::test_full_frontier_is_not_replaced_by_one_pareto_member
+FAILED tests/test_multi_optimizer_v2.py::test_profile_steers_work_order_and_revises_when_store_is_mixed
+FAILED tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[False-False-X0]
+FAILED tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[False-True-X0]
+FAILED tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[True-False-X0]
+FAILED tests/test_r11_incomplete_inventory_contract.py::test_hidden_better_item_is_not_ruled_out_by_small_or_repeated_topk_results[True-True-X0]
+FAILED tests/test_six_candidate_r17_multi_m1_reserve.py::test_no_permitted_inference_attempt_at_approval_ends_cleanly
+10 failed, 490 passed in 68.45s (0:01:08)

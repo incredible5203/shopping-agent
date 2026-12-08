@@ -646,10 +646,21 @@ def test_observed_reasoning_cannot_supply_a_purchase_plan(candidate, monkeypatch
 
 def test_known_provider_rejection_does_not_disable_future_specialist(candidate, monkeypatch, record_property):
     world = World(approval=True, replies=["Certainly, proceed with the purchase."])
-    proxy, _ = run_world(candidate, monkeypatch, world, record_property,
-                         reject=lambda count, payload: {"error": {"code": 429, "message": "rate limited"}, "usage": {"cost": 0}} if count == 1 else NotImplemented)
+    # R18 plan section 5 (user decision): Haiku first for reply interpretation, Sonnet only a bounded fallback.
+    # One forced Haiku interpretation failure shows whether the zero-billed rejection kept Sonnet eligible; an
+    # engine whose routing is unchanged still reaches Sonnet as the optional specialist.
+    failed = []
+
+    def reject(count, payload):
+        if count == 1:
+            return {"error": {"code": 429, "message": "rate limited"}, "usage": {"cost": 0}}
+        if not failed and payload["model"] == HAIKU and "Certainly, proceed with the purchase." in json.dumps(payload["messages"]):
+            failed.append(count)
+            return {"error": {"code": 503, "message": "temporary unavailable"}, "usage": {"cost": 0}}
+        return NotImplemented
+    proxy, _ = run_world(candidate, monkeypatch, world, record_property, reject=reject)
     purchased_lines(world)
-    assert SONNET in [row["model"] for row in proxy.requests[2:]], "An explicitly zero-billed rejection preserves optional specialist eligibility"
+    assert SONNET in [row["model"] for row in proxy.requests[(failed[0] if failed else 2):]], "An explicitly zero-billed rejection preserves Sonnet eligibility"
 
 
 def test_rejected_response_without_billing_keeps_optional_specialist_suppressed(candidate, monkeypatch, record_property):

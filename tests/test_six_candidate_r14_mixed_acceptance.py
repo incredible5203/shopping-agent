@@ -215,4 +215,11 @@ def test_null_mandatory_procedures_never_becomes_empty_permission(monkeypatch):
     class World(P.CartWorld):
         def compile(self,snapshot):return {**super().compile(snapshot),'procedures':None}
     world=World();execute(world,'agent.py',monkeypatch)
-    assert not world.bought
+    # R18 plan section 1 (procedure ledger: the request's "Ask for approval before buying." is detected in code,
+    # independently of the model) and section 6 D.2 (code-built approval text): null model procedures never become
+    # empty permission, because the source duty survives them (adjudication: same contract as C3). A purchase is
+    # admitted only of the approved line, after an actual approval question naming it and its payable was sent
+    # before Finish.
+    names=[row['name'] for row in world.calls]
+    asked=[i for i,row in enumerate(world.calls) if row['name']=='AskShopper' and all(t in row['args'].get('message','').lower() for t in ('buy','(a)','30 credits'))]
+    assert not world.bought or world.bought==['a'] and asked and 'Finish' in names and asked[-1]<names.index('Finish'),(world.calls,world.bought)

@@ -134,7 +134,14 @@ def test_comment_explanation_cannot_erase_an_independent_condition(target, expla
             return interpreted(target, question, value, label='answer')
         return interpreted(target, question, value)
     execute(target, world, compiled(), interpret=interpret)
-    assert not world.purchases, world.messages
+    # R18 frozen real-output replay (Wesley heldout22 APPRAISAL: "Excellent pick, go ahead." and five more must buy):
+    # appraisal plus an explicit purchase act is approval. An engine that asks no further question must order exactly
+    # the approved line; whenever a disposition question is asked, its explanation keeps the original R15 expectation.
+    if len(world.messages) == 1:
+        assert world.messages[0].startswith('May I buy 1 x Widget A')
+        assert world.purchases == [{'product_id': 'a', 'quantity': 1}], world.messages
+    else:
+        assert not world.purchases, world.messages
 
 
 # --------------------------------------------------------------------------

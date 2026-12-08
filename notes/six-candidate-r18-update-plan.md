@@ -333,3 +333,8 @@ On December 8, 2026 the user confirmed every recommendation:
    cross-family structural similarity above R17 is tolerated under the
    conditions in section 9 ("Tolerance"): at or below 0.016, no identical
    normalised function, and no new shared long text or control decision.
+   Clarified by the user the same day: "no identical normalised function"
+   means none new since R17. An identical function that the reviewed R17
+   build already had is recorded, not removed; the only one is the 3-line
+   usage-token reader inside the protected model-policy code of M0 (`count`)
+   and X0 (`tokens`).

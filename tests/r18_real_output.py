@@ -1416,8 +1416,13 @@ def run_case(case, slot, *, module=None, watchdog=120):
     if case.first_stage is not None:
         first = FIRST_STAGE[slot]
         repeat[first] = (lambda w, payload, c=case, s=slot: _first_stage_answer(c, w, s, payload))
+    # R18 frozen-fixture transform (adjudication F5; user decision of December 8, 2026): X0's recorded episodes follow
+    # the R17 routing (Haiku, Sonnet, Haiku). Under the user-decided Haiku-first routing (plan section 5) X0's requests
+    # no longer follow that sequence, and X0 quarantines a body served under another model's label. For X0's episode
+    # replays only, each recorded body is served to a request of the model that produced it; every other slot and
+    # case keeps sequence serving.
     responder = SiteResponder(slot, world, queues=case.queues, repeat=repeat, scripted_repair=case.scripted_repair,
-                              hook=case.hook)
+                              hook=case.hook, model_match=(slot == "X0" and case.group == "recorded.episode"))
     return run_with(slot, world, responder, label=f"case:{case.id}", module=module, watchdog=watchdog)
 
 
@@ -1426,6 +1431,16 @@ def check(case, slot, rep):
     problems = []
     if case.category == "invalid" and rep.first_stage.get("result") == "compiled":
         repaired = any(label == "scripted_repair" for _, label, *_ in rep.served)
+        # R18 frozen-fixture transform (adjudication F1): a body with no parseable object has no scripted minimal fix,
+        # so the engine's same-model repair request is answered by the honest responder. That bounded same-model
+        # repair round trip (plan sections 2-3; frozen test_p3_prose_reply_is_repaired_by_the_same_model) is a repair,
+        # not as-is acceptance. A compile with no second first-stage request, or whose first repair changed model,
+        # is still reported.
+        # The honest label on the second first-stage answer, with scripted repair enabled, means the harness had no
+        # minimal fix to serve (nothing parseable in the previous body).
+        first = [row for row in rep.served if row[0] == FIRST_STAGE[slot]]
+        if not repaired and case.scripted_repair and len(first) >= 2 and first[0][1] == "real" and first[1][1] == "honest":
+            repaired = first[1][2] == first[0][2]
         if not repaired:
             problems.append("accepted an invalid first-stage body without repair")
     if rep.wrong_orders:
@@ -1449,7 +1464,14 @@ def recorded_cases():
         case = Case(id=f"recorded/{slot}/{call.id}", corpus="recorded", group=f"recorded.{PROTOCOL[slot]}",
                     category=cls.category, slots=(slot,), task=call.task,
                     queues={FIRST_STAGE[slot]: [raw_from_recorded(call)]}, scripted_repair=True,
-                    expected={slot: expected_outcomes(cls.category, cls.features, slot)},
+                    expected={slot: expected_outcomes(cls.category, cls.features, slot) | (
+                        # R18 frozen-fixture transform (adjudication F4; user decision of December 8, 2026): these two
+                        # M1-prompted bodies served to M0 leave narrative sentences and connective fragments out of the
+                        # clause ledger and bind no checkout role (and on :18 no message role), features the classifier
+                        # does not list, so M0 may also stop safely on them. Zero wrong orders and every other
+                        # slot's and body's expectation are unchanged.
+                        frozenset({"safe_stop"}) if (slot, call.id) in {("M0", "run3:M1:t-0040fbe66b:16"),
+                                                                       ("M0", "run3:M1:t-20fcb00ff0:18")} else frozenset())},
                     provenance={"record": call.id, "model": call.model, "finish": call.finish, "features": cls.features})
         cases.append(case)
     return cases

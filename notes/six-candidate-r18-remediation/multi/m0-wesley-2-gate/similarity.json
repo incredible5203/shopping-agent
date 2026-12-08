@@ -1,0 +1,102 @@
+{
+ "scope": "candidate_structure.audit on source files; M0 pairs only. r17_both = R18 start (72f759fe, the R17 delivery) for both sides. prev = M0 b4584780 (pass 1); new = M0 final. Both measured against the same current other-engine bytes (listed). A diagnostic, not a server verdict.",
+ "m0": {
+  "r17": "b5690509a773f8343c9b674c21a7a0ee5d81a9efaee50c0e7d11b03bd16e7907",
+  "prev": "b4584780ef045b7fc8a47fc6d9bffad4b362b77353ec27424f0313e7435c0f7c",
+  "final": "fcd81127ba96e72e13a8f2e46c50d02fb285841bcaa0a9183891dd44c641d2ee"
+ },
+ "other_current_sha256": {
+  "M1": "478a85bf9e06c015b9d0336c0339257a4963bf9519a17203729a6a3f0e6097ce",
+  "S0": "27c6e73132a491759f6b83f11a6abd4ec4db294c77f92efad52f7ddb6e3c1fde",
+  "S1": "7ef7be233c76a6d94b4f6d463593e394daf347951eafba84a6a63c33a1b0acd6",
+  "X0": "6461916a2ee9fea5f405e94ebc9d47ce7c9d6534491e83b1ac362dcabad2190d",
+  "X1": "332f09d941c00e9f464452b3e2eca763f93e6213ffc864743fe7412e2f2c2c37"
+ },
+ "pairs": {
+  "M0-M1": {
+   "r17_both": {
+    "structural_jaccard": 0.1078,
+    "identical_normalized_function_pairs": 26,
+    "prompt_word_shingle_jaccard": 0.051392
+   },
+   "prev_m0_vs_current": {
+    "structural_jaccard": 0.0909,
+    "identical_normalized_function_pairs": 23,
+    "prompt_word_shingle_jaccard": 0.044274
+   },
+   "new_m0_vs_current": {
+    "structural_jaccard": 0.090611,
+    "identical_normalized_function_pairs": 23,
+    "prompt_word_shingle_jaccard": 0.044022
+   }
+  },
+  "M0-S0": {
+   "r17_both": {
+    "structural_jaccard": 0.015973,
+    "identical_normalized_function_pairs": 0,
+    "prompt_word_shingle_jaccard": 0.001914
+   },
+   "prev_m0_vs_current": {
+    "structural_jaccard": 0.015517,
+    "identical_normalized_function_pairs": 0,
+    "prompt_word_shingle_jaccard": 0.001717
+   },
+   "new_m0_vs_current": {
+    "structural_jaccard": 0.01546,
+    "identical_normalized_function_pairs": 0,
+    "prompt_word_shingle_jaccard": 0.001708
+   }
+  },
+  "M0-X0": {
+   "r17_both": {
+    "structural_jaccard": 0.014647,
+    "identical_normalized_function_pairs": 1,
+    "prompt_word_shingle_jaccard": 0.000601
+   },
+   "prev_m0_vs_current": {
+    "structural_jaccard": 0.014819,
+    "identical_normalized_function_pairs": 1,
+    "prompt_word_shingle_jaccard": 0.000604
+   },
+   "new_m0_vs_current": {
+    "structural_jaccard": 0.014813,
+    "identical_normalized_function_pairs": 1,
+    "prompt_word_shingle_jaccard": 0.000601
+   }
+  },
+  "M0-S1": {
+   "r17_both": {
+    "structural_jaccard": 0.013725,
+    "identical_normalized_function_pairs": 0,
+    "prompt_word_shingle_jaccard": 0.001565
+   },
+   "prev_m0_vs_current": {
+    "structural_jaccard": 0.013318,
+    "identical_normalized_function_pairs": 0,
+    "prompt_word_shingle_jaccard": 0.001532
+   },
+   "new_m0_vs_current": {
+    "structural_jaccard": 0.013316,
+    "identical_normalized_function_pairs": 0,
+    "prompt_word_shingle_jaccard": 0.001524
+   }
+  },
+  "M0-X1": {
+   "r17_both": {
+    "structural_jaccard": 0.014041,
+    "identical_normalized_function_pairs": 0,
+    "prompt_word_shingle_jaccard": 0.000559
+   },
+   "prev_m0_vs_current": {
+    "structural_jaccard": 0.013719,
+    "identical_normalized_function_pairs": 0,
+    "prompt_word_shingle_jaccard": 0.000624
+   },
+   "new_m0_vs_current": {
+    "structural_jaccard": 0.013693,
+    "identical_normalized_function_pairs": 0,
+    "prompt_word_shingle_jaccard": 0.000621
+   }
+  }
+ }
+}

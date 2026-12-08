@@ -67,7 +67,11 @@ def test_no_permitted_inference_attempt_at_approval_ends_cleanly():
                 self.inferences = 80
             return original(self, purpose, data, validator)
         module.BasketFrontierAgent.infer = infer
+    # R18 plan section 6 D.2 (frozen test_s6_d2_literal_yes_is_parsed_without_a_model_call): a literal "Yes." is
+    # parsed in code without a model call, so a reply-interpretation outage or cap could never be reached. The shopper
+    # approves in words the interpreter must read, which keeps this outage/cap path and its assertions reachable.
     world = RR.basket_world(30)
+    world.shopper = lambda text, w: 'Yes, please go ahead.'
     result = RR.h7_run(RR.M1, world, RR.basket_contract(), patch=patch)
     assert not RR.blocked_with_exception(result), RR.blocked_with_exception(result)
     assert world.purchases == []

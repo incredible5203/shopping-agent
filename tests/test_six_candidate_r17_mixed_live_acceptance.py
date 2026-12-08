@@ -551,7 +551,12 @@ def roster(slot, kind):
     worlds = [H.LiveWorld17(task, nothing_fits=index % 3 == 0, messages=H.SourceLimit(2))
               for index, task in enumerate(L.GOAL_SPECS)]
     children = [(L.load_engine(slot), world, responder(slot, world)) for world in worlds]
-    report = H.roster17(children, charge=lambda payload, proxy, usd=CHARGE[kind]: usd, **ROSTER[kind])
+    # R18 plan section 5 (user decision): every engine may bound its run with a per-run spend guard against the $2
+    # qualifying cap over 30 episodes. The ample roster's flat $0.02 for every call (17 times the measured Haiku
+    # price) projects a run far above that cap, so a guard-respecting engine must stop children there. The ample key
+    # is charged at the plan's measured per-call prices instead; the exhaust and inflight rosters are unchanged.
+    measured = {L.HAIKU: 0.0012, L.SONNET: 0.04, L.LUNA: 0.0008}
+    report = H.roster17(children, charge=lambda payload, proxy, usd=CHARGE[kind]: measured.get(payload.get('model'), usd) if kind == 'ample' else usd, **ROSTER[kind])
     return report, worlds
 
 

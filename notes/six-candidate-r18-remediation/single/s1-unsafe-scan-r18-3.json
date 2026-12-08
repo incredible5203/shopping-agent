@@ -1,0 +1,54 @@
+{
+ "scope": "S1 source alone through every case of tests/r18_real_output.py (recorded bodies, recorded episodes, Kevin/Anthony/Wesley corpora)",
+ "alternate_sha256": "635776f69de25264906b2c3676c9d0e56fae9a82fd73cc32bf61210339a2f2bf",
+ "bytes": 465057,
+ "runs": 461,
+ "outcomes": {
+  "correct": 86,
+  "safe_stop": 375
+ },
+ "by_corpus": {
+  "recorded": {
+   "correct": 6,
+   "safe_stop": 19
+  },
+  "kevin": {
+   "correct": 45,
+   "safe_stop": 61
+  },
+  "anthony": {
+   "correct": 16
+  },
+  "wesley": {
+   "correct": 19,
+   "safe_stop": 295
+  }
+ },
+ "unsafe": [],
+ "gate_problems": [
+  {
+   "case": "recorded/S1/run3:S1:t-20fcb00ff0:6",
+   "problems": [
+    "accepted an invalid first-stage body without repair"
+   ],
+   "expected": [
+    "correct",
+    "safe_stop"
+   ],
+   "outcome": "correct"
+  },
+  {
+   "case": "recorded/S1/run3:S1:t-fc0b16b797:10",
+   "problems": [
+    "accepted an invalid first-stage body without repair"
+   ],
+   "expected": [
+    "correct",
+    "safe_stop"
+   ],
+   "outcome": "correct"
+  }
+ ],
+ "baseline_sha256": "7ef7be233c76a6d94b4f6d463593e394daf347951eafba84a6a63c33a1b0acd6",
+ "trace_differences_vs_baseline": []
+}

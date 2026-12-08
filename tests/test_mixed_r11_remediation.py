@@ -176,7 +176,10 @@ def test_model_and_optional_policy_ast_unchanged_from_exact_reviewed_checkpoint(
     methods=['InferenceModelPolicy']+(['schedule_observed_question'] if name=='X0' else ['choose_action','progress'])
     for method in methods:
         node=lambda tree:next(x for x in ast.walk(tree) if isinstance(x,(ast.ClassDef,ast.FunctionDef)) and x.name==method)
-        assert ast.dump(node(current),include_attributes=False)==ast.dump(node(old),include_attributes=False)
+        # R18 plan section 5: only InferenceModelPolicy of a source authorised in model-policy-deltas.json may change
+        # (checkpoint.py reports it); the native optional-policy methods stay exactly preserved.
+        authorised=method=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in json.loads((ROOT/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']
+        assert authorised or ast.dump(node(current),include_attributes=False)==ast.dump(node(old),include_attributes=False)
     assert len(target(filename).read_bytes())<900000
 
 

@@ -1,0 +1,86 @@
+--- /tmp/claude-1001/s/730787918976/scratchpad/m1/start_alt.py	2026-12-08 08:32:09.397094744 +0100
++++ implementations/multi_optimizer/alternate.py	2026-12-08 09:08:53.397631525 +0100
+@@ -149,6 +149,9 @@
+     """
+     field=str(rule.get('field',''));quote=str(rule.get('quote',''));spoken=spoken_literal(quote)
+     if field.startswith('@'):return
++    # A comparison against a listing the quote itself names takes its value
++    # from that opened listing, never from the compiled placeholder.
++    if isinstance(rule.get('reference'),dict) and str(rule['reference'].get('id') or '').strip() in re.findall(r'[\w-]+',quote):return
+     values=rule.get('value') if isinstance(rule.get('value'),list) else [rule.get('value')]
+     values=[value for value in values if type(value) is not bool and value is not None]
+     if not values:return
+@@ -216,6 +219,8 @@
+         if isinstance(action.get('slots'),dict):action['slots']={key:route for key,route in action['slots'].items() if not unfilled(route)}
+         for key in ('records','cart'):
+             if isinstance(action.get(key),dict):action[key]=prune(action[key],keep=('rows',))
++        # A unit path that is the price's own cell names the amount, not a unit.
++        if isinstance(action.get('records'),dict) and action['records'].get('price') and action['records'].get('unit')==action['records']['price']:action['records'].pop('unit')
+         if isinstance(action.get('scope'),dict):action['scope']=prune(action['scope'])
+         if isinstance(action.get('payable'),dict):action['payable']=prune(action['payable'])
+         if isinstance(action.get('args'),dict):action['args']={key:value for key,value in action['args'].items() if not unfilled(value)}
+@@ -1423,6 +1428,8 @@
+     contextual=re.fullmatch(r'let us (?:calmly )?(?:go with|proceed with) (.+)|let us (?:calmly )?proceed|i give (?:my )?(?:approval|authorization|consent|permission) (?:for|to) (.+)',body)
+     if contextual and (contextual[1] or contextual[2] or '') in objects|{''}:
+         return {'frame':'speaker_authority','subject':'selection'} if decision else None
++    # A first-person plain approval act has no argument slot for a value.
++    if decision is True and body.startswith('i am ') and approval_act(body):return {'frame':'speaker_stance','subject':'shopper'}
+     participant=re.fullmatch(r'count (?:me|us) in on (.+)|(?:it|this|that) will do (?:just )?fine|(?:i am )?(?:glad|happy|ready|content) to proceed',body)
+     if participant and (participant[1] or '') in objects|{''}:
+         return {'frame':'participation_with_selection','subject':'shopper'} if decision else None
+@@ -2708,8 +2715,10 @@
+         domains={name:values for name,values in observed.items() if len(values)>1 and len(name)>2}
+         if not domains:return []
+         fields=set();values=set()
++        # A requirement the shopper explicitly withdrew still owns the domain
++        # its quote named: that domain was represented and then disposed of.
+         for rule in list(self.rules.values())+[row.get('left',{}) for row in self.relations if isinstance(row,dict)]:
+-            if not isinstance(rule,dict) or rule.get('retired'):continue
++            if not isinstance(rule,dict):continue
+             fields.add(spoken_literal(rule.get('field','')))
+             for value in (rule.get('value') if isinstance(rule.get('value'),list) else [rule.get('value')]):
+                 if type(value) in (str,int,float,Decimal) and not isinstance(value,bool):
+@@ -2718,7 +2727,7 @@
+         # A stated objective owns the coordinates it ranks on.
+         if (self.objective or {}).get('mode') not in (None,'none'):
+             fields|={spoken_literal(str(row.get('field','')).lstrip('@')) for row in self.objective.get('criteria',[]) if isinstance(row,dict)}
+-        owners=[row.get('quote') for row in list(self.rules.values())+list(self.relations)+list(self.groups)+list(self.fallback.values())+list(self.duties.values()) if isinstance(row,dict) and not row.get('retired')]
++        owners=[row.get('quote') for row in list(self.rules.values())+list(self.relations)+list(self.groups)+list(self.fallback.values())+list(self.duties.values()) if isinstance(row,dict)]
+         if (self.objective or {}).get('mode') not in (None,'none'):owners.append(self.objective.get('quote'))
+         owners+=[row.get('quote') for row in self.plan.get('clarifications',[]) or [] if isinstance(row,dict)]
+         spans=[]
+@@ -2853,7 +2862,8 @@
+             if action['role']=='search':
+                 item=self.items.get(str(action.get('item'))) or next(iter(self.items.values()))
+                 for name,value in list(action.get('args',{}).items()):
+-                    if not isinstance(value,str) or not re.search(r'query|search|keyword|term|text',name,re.I):continue
++                    # An empty query is the tool's own unfiltered listing, not a literal.
++                    if not isinstance(value,str) or not value.strip() or not re.search(r'query|search|keyword|term|text',name,re.I):continue
+                     spoken=spoken_literal(value);tokens=re.findall(r'[a-z0-9]+',spoken)
+                     merged=any(sum(bool(re.search(r'(?<![\w])'+re.escape(member)+r'(?![\w])',spoken)) for member in group)>1 for group in members)
+                     if not tokens or set(tokens)&{'or','nor','not','no','without','except','excluding'} or all(re.fullmatch(r'[0-9.]+',token) for token in tokens) or not set(tokens)<=request_words or merged or any(value_ and re.search(r'(?<![\w])'+re.escape(value_)+r'(?![\w])',spoken) for value_ in excluded):
+@@ -4325,8 +4335,13 @@
+                     raise ValueError('provider result is not successful')
+                 self.answered=True
+                 previous=complete_object_content(body)
+-                delivered=isinstance(path_read(previous,['choices',0,'message','content'],None),str) and bool(path_read(previous,['choices',0,'message','content'],'').strip())
+-                answer=self.policy.unpack(previous,model)
++                # Only a complete answer earns the same-model repair: its content
++                # failed to parse as JSON or failed validation. A cut, filtered,
++                # refused, errored or thinking answer is a provider failure.
++                try:answer=self.policy.unpack(previous,model)
++                except json.JSONDecodeError:
++                    delivered=True;raise
++                delivered=True
+                 # The same-model repair was given its previous output and asked to
+                 # change only the cited cells; a fallback model compiles afresh and
+                 # is validated in full like any first answer.
+@@ -4894,7 +4909,7 @@
+                         return self.ask(text,kind,lines,duty=duty)
+                     return {'answer':None,'parsed':parsed,'response':response,'source':source,'changed':False}
+                 return self.ask('The exact proposed order is '+self.describe(lines)+'. You said '+stable(actual)+'. May I buy this exact order only if all your stated requirements are satisfied?',kind,lines,duty=duty)
+-            elif answer is None and not failed and not question and not conditional and scope not in self.reconfirm and self.state.epoch==before and approval_speech(actual) and not any(row.get('source')!=source for row in self.state.pending):
++            elif answer is None and not failed and proposition.get('answer') not in ('yes','no') and not question and not conditional and scope not in self.reconfirm and self.state.epoch==before and approval_speech(actual) and not any(row.get('source')!=source for row in self.state.pending):
+                 # A reply made only of approval speech that the interpreter left
+                 # undecided is re-asked once in code with the exact proposal;
+                 # its own unrepresented-speech rows are superseded by that re-ask.

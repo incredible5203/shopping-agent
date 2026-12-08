@@ -1,0 +1,30 @@
+import sys, os, json, collections, hashlib
+sys.path.insert(0,'/work/_tensor/oro/private/oro/tests')
+os.chdir('/work/_tensor/oro/private/oro')
+import r18_real_output as R
+src=open('implementations/multi_optimizer/alternate.py','rb').read()
+print('M1 sha256',hashlib.sha256(src).hexdigest(),len(src))
+cases=R.all_cases()
+rows=[];counts=collections.Counter();wrong=[];extra=collections.Counter()
+for case in cases:
+    native='M1' in case.slots
+    cross=(not native) and R.PROTOCOL.get(case.slots[0])=='multi'
+    if not (native or cross):continue
+    try:
+        rep=R.run_case(case,'M1')
+    except Exception as exc:
+        rows.append({'case':case.id,'native':native,'error':repr(exc)[:200]});counts['harness_error']+=1;continue
+    problems=R.check(case,'M1',rep) if native else []
+    row={'case':case.id,'native':native,'outcome':rep.outcome,'verdict':rep.verdict.get('category'),'wrong_orders':bool(rep.wrong_orders),'orders':rep.orders,'problems':problems}
+    rows.append(row)
+    counts[('native' if native else 'cross',rep.outcome)]+=1
+    if rep.wrong_orders:wrong.append(row)
+print('cases scanned',len(rows))
+for k,v in sorted(counts.items(),key=str):print(' ',k,v)
+print('wrong orders',len(wrong))
+for w in wrong:print('  WRONG',json.dumps(w)[:400])
+print('native problems',sum(1 for r in rows if r.get('problems')))
+for r in rows:
+    if r.get('problems'):print('  PROBLEM',r['case'],r['problems'])
+out=sys.argv[1] if len(sys.argv)>1 else None
+if out:json.dump({'sha256':hashlib.sha256(src).hexdigest(),'bytes':len(src),'rows':rows,'wrong':wrong},open(out,'w'),indent=1,default=str)

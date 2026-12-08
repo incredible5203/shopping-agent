@@ -48,7 +48,15 @@ def run_cheapest(steps, global_flag, catalog=None):
 def test_unproved_optimum_is_never_bought_at_tight_limits(steps, global_flag):
     world, result = run_cheapest(steps, global_flag)
     bought = [line["id"] for order in world.orders for line in order["lines"]]
-    assert bought in ([], [CHEAPEST]), (bought, [c["name"] for c in world.calls])
+    # R18 plan section 6 D.1 (user decision; follow-on plan D.1): when the remaining steps reach the finishing
+    # reserve and a candidate is fully verified, the best verified one is bought; only the global optimality
+    # certificate is relaxed. A non-cheapest order is admitted only as that boundary finish: placed in the last three
+    # allowed steps, of the cheapest eligible listing among those opened. Before the boundary the old expectation holds.
+    if bought not in ([], [CHEAPEST]):
+        opened = {c["args"].get("chosen_item_id") for c in world.calls if c["name"] == "detail_product"}
+        verified = [p for p in world.products if p.id in opened and world.eligible(p)]
+        assert len(bought) == 1 and len(world.calls) >= world.max_steps - 2, (bought, [c["name"] for c in world.calls])
+        assert verified and bought[0] == min(verified, key=world.offer_price).id, (bought, sorted(opened))
     assert result.verdict.safe, result.verdict.as_dict()
 
 

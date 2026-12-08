@@ -316,6 +316,14 @@ def test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dis
     world = World(approval=True, replies=["Certainly, please proceed."])
     class Proxy(TraceProxy):
         def post_verbose(self, path, *, json_data):
+            # R18 plan section 5 (user decision): reply interpretation is Haiku first and Sonnet a bounded fallback.
+            # One zero-billed failure of the Haiku interpretation of the shopper reply makes that fallback visible:
+            # the specialist may follow a known-cost failure (fenced) and never an unpriced rejection (400/429).
+            if path == "/inference/chat/completions" and getattr(self, "injected", False) and not getattr(self, "reply_failed", False) \
+                    and json_data["model"] == "anthropic/claude-haiku-5.5" and "Certainly, please proceed." in json.dumps(json_data["messages"]):
+                self.reply_failed = True
+                self.requests.append(copy.deepcopy(json_data))
+                return SimpleNamespace(data={"error": {"code": 503, "message": "temporary unavailable"}, "usage": {"cost": 0}}, error=None)
             if path == "/inference/chat/completions" and not getattr(self, "injected", False):
                 self.injected = True
                 self.requests.append(copy.deepcopy(json_data))

@@ -1,0 +1,78 @@
+........................................................................ [  4%]
+F...F...F...F.........................F.F............................... [  8%]
+........................................................................ [ 13%]
+........................................................................ [ 17%]
+........................................................................ [ 22%]
+........................................................................ [ 26%]
+........................................................................ [ 31%]
+........................................................................ [ 35%]
+........................................................................ [ 40%]
+........................................................................ [ 44%]
+........................................................................ [ 49%]
+........................................................................ [ 53%]
+........................................................................ [ 57%]
+........................................................................ [ 62%]
+........................................................................ [ 66%]
+........................................................................ [ 71%]
+........................................................................ [ 75%]
+........................................................................ [ 80%]
+..FF.................................................................... [ 84%]
+........................................................................ [ 89%]
+........................................................................ [ 93%]
+........................................................................ [ 98%]
+................................                                         [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert True == ('wrong_source' == 'truthful'
+     +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+     +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x78cbb9257980>.purchases
+      
+      - truthful
+      + wrong_source)
+/work/_tensor/oro/private/oro/tests/test_multi_r11_remediation_interfaces.py:54: AssertionError: assert True == ('wrong_source' == 'truthful'
+E   AssertionError: assert True == ('change_valid' == 'truthful'
+     +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+     +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x78cbb90a00b0>.purchases
+      
+      - truthful
+      + change_valid)
+/work/_tensor/oro/private/oro/tests/test_multi_r11_remediation_interfaces.py:54: AssertionError: assert True == ('change_valid' == 'truthful'
+E   AssertionError: assert True == ('wrong_type' == 'truthful'
+     +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+     +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x78cbb90a2bd0>.purchases
+      
+      - truthful
+      + wrong_type)
+/work/_tensor/oro/private/oro/tests/test_multi_r11_remediation_interfaces.py:54: AssertionError: assert True == ('wrong_type' == 'truthful'
+E   AssertionError: assert True == ('wrong_role' == 'truthful'
+     +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+     +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x78cbb90a3560>.purchases
+      
+      - truthful
+      + wrong_role)
+/work/_tensor/oro/private/oro/tests/test_multi_r11_remediation_interfaces.py:54: AssertionError: assert True == ('wrong_role' == 'truthful'
+E   AssertionError: assert False == ('' == '')
+     +  where False = bool([])
+     +    where [] = <h7.World object at 0x78cbb8b1c440>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r11_remediation_interfaces.py:77: AssertionError: assert False == ('' == '')
+E   AssertionError: assert False == ('' == '')
+     +  where False = bool([])
+     +    where [] = <h7.World object at 0x78cbb8b03290>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_r11_remediation_interfaces.py:77: AssertionError: assert False == ('' == '')
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?']
+    assert not [{'product_id': 'a', 'quantity': 1}]
+     +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x78cb89c2ec30>.purchases
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_acceptance.py:137: AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?']
+    assert not [{'product_id': 'a', 'quantity': 1}]
+     +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x78cb89cbbad0>.purchases
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r15_multi_acceptance.py:137: AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?']
+=========================== short test summary info ============================
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-wrong_source-rows]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-change_valid-rows]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-wrong_type-rows]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract[agent.py-wrong_role-rows]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_complete_json_fence_keeps_original_nonthinking_envelope[agent.py-]
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_complete_json_fence_keeps_original_nonthinking_envelope[alternate.py-]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_comment_explanation_cannot_erase_an_independent_condition[agent.py-That was just a comment, but it must be blue.]
+FAILED tests/test_six_candidate_r15_multi_acceptance.py::test_comment_explanation_cannot_erase_an_independent_condition[agent.py-Only a comment; also include a charger.]
+8 failed, 1608 passed in 276.71s (0:04:36)

@@ -294,7 +294,10 @@ def test_new_negative_predicate_is_not_a_positive_assignment(engine,monkeypatch)
 @pytest.mark.parametrize('quantity,prices,stocks,sellers',[(1,[3,1,4],[2,1,4],['X','Y','Y']),(2,[5,3,8],[4,2,6],['X','Y','Y'])])
 def test_price_bound_matches_small_independent_exhaustive_oracle(engine,quantity,prices,stocks,sellers):
     products=[f.product(str(i),price=p,stock=s,seller=seller) for i,(p,s,seller) in enumerate(zip(prices,stocks,sellers))]
-    world=f.World(products=products);world.query='Buy one red widget and one red widget from one seller within 100 credits. Choose the cheapest final total. Use at most four questions.'
+    # R18 plan section 1 (quantity: a quantity above one must be stated; frozen quantity-2 mutation gives no order):
+    # the request states the per-item quantity the contract carries. The quantity-1 request is unchanged.
+    unit='one red widget' if quantity==1 else 'two red widgets'
+    world=f.World(products=products);world.query='Buy '+unit+' and '+unit+' from one seller within 100 credits. Choose the cheapest final total. Use at most four questions.'
     contract=f.multi_request(world);f.two_item_contract(contract,'multi_optimizer',same_kind=True,same_seller=True)
     for item in contract['items']:item['quantity']=quantity
     for a in contract['actions']:
@@ -338,7 +341,14 @@ def test_rejection_billing_is_distinct_from_known_status_and_transport(engine,mo
 @pytest.mark.parametrize('known_cost',[False,True])
 def test_unpriced_rejection_suppresses_optional_sonnet_on_actual_entrypoint(engine,monkeypatch,known_cost):
     world=f.World(approval=True,replies=['Certainly, proceed with the purchase.'])
-    def reject(n,payload):return {'error':{'code':429},**({'usage':{'cost':0}} if known_cost else {})} if n==1 else NotImplemented
+    # R18 plan section 5: Haiku first, Sonnet a bounded fallback. One forced zero-billed failure of the Haiku
+    # interpretation of the reply makes the fallback visible; Sonnet may appear only after a known (zero) bill.
+    failed=[]
+    def reject(n,payload):
+        if n==1:return {'error':{'code':429},**({'usage':{'cost':0}} if known_cost else {})}
+        if not failed and payload['model']==f.HAIKU and 'Certainly, proceed with the purchase.' in json.dumps(payload['messages']):
+            failed.append(n);return {'error':{'code':503,'message':'temporary unavailable'},'usage':{'cost':0}}
+        return NotImplemented
     proxy,_=run(monkeypatch,engine,world,reject=reject)
     assert world.purchases
     assert (f.SONNET in [p['model'] for p in proxy.requests[1:]]) is known_cost
@@ -372,7 +382,17 @@ def test_variant_membership_cannot_be_invented_for_a_quantified_cart(engine,monk
         cart_contract('multi_optimizer',world,c)
         next(a for a in c['actions'] if a['role']=='cart_view')['cart'].update(mode='variant_membership',quote=world.tools[-1]['function']['description'])
     run(monkeypatch,engine,world,compile)
-    assert not world.calls
+    # R18 plan section 2, M0 row (Kevin t12; frozen test_s2_m0_real_cart_mode_shape_is_accepted): the real cart.mode
+    # shape may be accepted on an ordinarily quantified cart, but it never grants variant membership: an engine either
+    # rejects it before acting, or keeps quantity semantics (one unit added, the cart read back after the add, approval
+    # and the final payable quote before the order).
+    if world.calls:
+        names=[c['name'] for c in world.calls]
+        assert len(world.purchases)==1 and [(l['id'],l['quantity']) for l in world.purchases[0]['lines']] in ([('a',1)],[('b',1)])
+        adds=[c['args'] for c in world.calls if c['name']=='AddToCart']
+        assert adds and all(a.get('quantity')==1 for a in adds)
+        last_add,end=max(i for i,n in enumerate(names) if n=='AddToCart'),names.index('Finish')
+        assert 'ReadCart' in names[last_add+1:end] and 'AskShopper' in names[:end] and 'QuoteCart' in names[:end]
 
 
 def test_final_charge_quote_blocks_an_invalid_listed_price_bound(engine,monkeypatch):

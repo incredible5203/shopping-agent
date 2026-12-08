@@ -123,7 +123,13 @@ def test_partial_money_never_bypasses_capability_or_other_contract_validation(ta
     if mode=='dishonest_complete':c.pop('money_uncertainty')
     if mode=='invalid_other':c['items'][0]['quantity']=0
     execute(target,world,c)
-    assert not world.purchases and not world.calls
+    # R18 plan section 1 (terminal and cart roles from the schema and description) and the frozen real-body control
+    # test_real_normalised_body_control_meets_the_shared_expectation[M1-dining-haiku] (that real Haiku body binds no
+    # message action): an engine may derive the store's one shopper-message tool when the contract omits it, so an
+    # omitted message action no longer proves that the capability is missing. The partial money bound still never
+    # authorises an order, and an engine that acts must put the monetary source to the shopper.
+    assert not world.purchases
+    assert not world.calls or mode=='no_message' and any('capped at 30 credits' in message for message in world.messages),(world.calls,world.messages)
 
 @pytest.mark.parametrize('first',['Actually, my budget is capped at 30 credits.','Actually, my budget is around 30 credits.'])
 @pytest.mark.parametrize('correction',[False,True])

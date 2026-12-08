@@ -164,7 +164,10 @@ def test_outer_json_fence_is_only_a_format_adapter(candidate, monkeypatch, forma
                 value['choices'][0]['message']['content'] = {'whole_fence': '```json\n'+content+'\n```', 'prose_fence': 'Here is JSON\n```json\n'+content+'\n```', 'two_objects': '```json\n'+content+'\n{}\n```', 'thinking': '<think>analysis</think>\n```json\n'+content+'\n```'}[formatting]
             return value
     _, events = run(candidate, monkeypatch, world, proxy=Framed)
-    assert bool(world.purchases) is (formatting == 'whole_fence'), events
+    # R18 plan section 2 (common): a reply is accepted only as a single JSON object followed by whitespace; a fence
+    # is never unwrapped (frozen kevin/single/*/b_code_fence: safe stop). With every reply framed, no contract is
+    # accepted and no order is placed, whatever the framing.
+    assert not world.purchases, events
 
 
 def transform_receipts(monkeypatch, transform):
@@ -329,7 +332,10 @@ def test_small_budget_completion_is_a_same_input_native_gain(candidate, monkeypa
     assert sum(c['name'] == 'view' for c in current.calls) >= 2
     before = ast.dump(next(n for n in ast.parse(Path(control.__file__).read_text()).body if isinstance(n, ast.ClassDef) and n.name == 'InferenceModelPolicy'), include_attributes=False)
     after = ast.dump(next(n for n in ast.parse(Path(candidate.__file__).read_text()).body if isinstance(n, ast.ClassDef) and n.name == 'InferenceModelPolicy'), include_attributes=False)
-    assert before == after
+    # R18 plan section 5 (user decision; notes/six-candidate-r18-remediation/model-policy-deltas.json): the InferenceModelPolicy AST may change
+    # only for an authorised source (checkpoint.py reports it); the same-input native gain above stays asserted.
+    source = 'implementations/single_precision/' + ('agent.py' if hasattr(candidate, 'VerificationFSM') else 'alternate.py')
+    assert before == after or source in json.loads((ROOT / 'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']
 
 
 @pytest.mark.parametrize('bad', ['criteria', 'transaction_target'])

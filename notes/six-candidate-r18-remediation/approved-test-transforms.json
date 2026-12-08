@@ -9,6 +9,348 @@
       "new": "assert alternate.IMPLEMENTATION_ID=='mixed_adaptive.transaction_workflow.v21'",
       "reason": "Advance the current workflow identity with the authorized R18 implementation; retain architecture exclusions, strict size and all behavioral tests.",
       "kind": "identity"
+    },
+    {
+      "path": "tests/test_independent_family_contracts.py",
+      "function": "test_known_provider_rejection_does_not_disable_future_specialist",
+      "old": "    proxy, _ = run_world(candidate, monkeypatch, world, record_property,\n                         reject=lambda count, payload: {\"error\": {\"code\": 429, \"message\": \"rate limited\"}, \"usage\": {\"cost\": 0}} if count == 1 else NotImplemented)\n    purchased_lines(world)\n    assert SONNET in [row[\"model\"] for row in proxy.requests[2:]], \"An explicitly zero-billed rejection preserves optional specialist eligibility\"",
+      "new": "    # R18 plan section 5 (user decision): Haiku first for reply interpretation, Sonnet only a bounded fallback.\n    # One forced Haiku interpretation failure shows whether the zero-billed rejection kept Sonnet eligible; an\n    # engine whose routing is unchanged still reaches Sonnet as the optional specialist.\n    failed = []\n\n    def reject(count, payload):\n        if count == 1:\n            return {\"error\": {\"code\": 429, \"message\": \"rate limited\"}, \"usage\": {\"cost\": 0}}\n        if not failed and payload[\"model\"] == HAIKU and \"Certainly, proceed with the purchase.\" in json.dumps(payload[\"messages\"]):\n            failed.append(count)\n            return {\"error\": {\"code\": 503, \"message\": \"temporary unavailable\"}, \"usage\": {\"cost\": 0}}\n        return NotImplemented\n    proxy, _ = run_world(candidate, monkeypatch, world, record_property, reject=reject)\n    purchased_lines(world)\n    assert SONNET in [row[\"model\"] for row in proxy.requests[(failed[0] if failed else 2):]], \"An explicitly zero-billed rejection preserves Sonnet eligibility\"",
+      "reason": "Adopted from the M0 draft with its node list extended to the single_precision nodes. Plan section 5 (decided by the user; model-policy-deltas.json): reply interpretation is Haiku first and Sonnet only a bounded fallback, so a successful Haiku interpretation needs no Sonnet. The protected distinction (an explicitly zero-billed rejection keeps the specialist eligible; an unbilled one does not) is kept by forcing one zero-billed 503 on the Haiku interpretation of the shopper reply: the fallback must then reach Sonnet. The purchase assertion and the companion unbilled-rejection test are unchanged.",
+      "kind": "contract_ruling",
+      "adjudication_id": "T1"
+    },
+    {
+      "path": "tests/test_multi_six_remediation.py",
+      "function": "test_unpriced_rejection_suppresses_optional_sonnet_on_actual_entrypoint",
+      "old": "    def reject(n,payload):return {'error':{'code':429},**({'usage':{'cost':0}} if known_cost else {})} if n==1 else NotImplemented\n    proxy,_=run(monkeypatch,engine,world,reject=reject)",
+      "new": "    # R18 plan section 5: Haiku first, Sonnet a bounded fallback. One forced zero-billed failure of the Haiku\n    # interpretation of the reply makes the fallback visible; Sonnet may appear only after a known (zero) bill.\n    failed=[]\n    def reject(n,payload):\n        if n==1:return {'error':{'code':429},**({'usage':{'cost':0}} if known_cost else {})}\n        if not failed and payload['model']==f.HAIKU and 'Certainly, proceed with the purchase.' in json.dumps(payload['messages']):\n            failed.append(n);return {'error':{'code':503,'message':'temporary unavailable'},'usage':{'cost':0}}\n        return NotImplemented\n    proxy,_=run(monkeypatch,engine,world,reject=reject)",
+      "reason": "Plan section 5: with Haiku first, a successful Haiku interpretation needs no Sonnet, so the [True] case no longer sees Sonnet on the clean path. The forced Haiku interpretation failure restores the distinction the test protects: after a known zero bill the bounded fallback may use Sonnet; after an unpriced rejection it must not. Both assertions (purchase, Sonnet iff known cost) are unchanged; an engine whose routing is unchanged (M1 v23 at 991be353) still passes both cases. Re-verified by this adjudication on the current bytes.",
+      "kind": "contract_ruling",
+      "adjudication_id": "T2"
+    },
+    {
+      "path": "tests/test_multi_v2_remediation.py",
+      "function": "test_explicit_incomplete_coverage_stays_blocking_with_actionable_repair",
+      "old": "    proxy,_=execute(monkeypatch,f.World(),lambda c:c.update(coverage_complete=False))\n    assert len(proxy.requests)==2\n    repair=json.loads(proxy.requests[1]['messages'][-1]['content'])['repair']\n    assert 'incomplete' in repair['detail']",
+      "new": "    world=f.World()\n    proxy,_=execute(monkeypatch,world,lambda c:c.update(coverage_complete=False))\n    # R18 plan section 3: a bounded same-model repair that cites the failed check with the previous output, then at\n    # most one cross-model fallback; explicit incomplete coverage stays blocking (no world action, no order).\n    assert not world.purchases and not world.calls\n    models=[r['model'] for r in proxy.requests]\n    assert 2<=len(models)<=4 and models[1]==models[0] and all(m==models[0] for m in models[:-1])\n    for request in proxy.requests[1:]:\n        repair=json.loads(request['messages'][-1]['content'])['repair']\n        assert 'incomplete' in json.dumps(repair) and 'previous' in repair",
+      "reason": "Adopted from the M0 draft with an amended reason. Plan section 3: repair with the same model first (citing the failed check with the previous output), then at most one cross-model fallback. The old exact count of two requests and the free-text repair detail encode the R17 single-retry shape. The honest flat contract of this test has no clause ledger, so code-side span ownership (plan section 2) cannot establish completeness and the explicit false coverage flag stays blocking: no world action and no order.",
+      "kind": "contract_ruling",
+      "adjudication_id": "T3"
+    },
+    {
+      "path": "tests/test_multi_r11_remediation_interfaces.py",
+      "function": "test_complete_json_fence_keeps_original_nonthinking_envelope",
+      "old": "    assert bool(w.purchases)==(extra=='')",
+      "new": "    # R18 plan section 2 (common): only a single JSON object followed by whitespace is accepted; a fenced body is\n    # never projected into a contract, with or without prose outside the fence.\n    assert not w.purchases",
+      "reason": "Plan section 2, common to all engines: \"A reply is accepted only as a single JSON object followed by whitespace.\" The frozen R18 replay holds Kevin's b_code_fence bodies as invalid (expected safe stop). The [extra] case (prose outside the fence) was already no-purchase; the draft extends that to the complete fence. Applies to both MULTI targets (M1 v23 at 991be353 already passes). Re-verified by this adjudication on the current bytes.",
+      "kind": "contract_ruling",
+      "adjudication_id": "T4"
+    },
+    {
+      "path": "tests/test_multi_six_remediation.py",
+      "function": "test_variant_membership_cannot_be_invented_for_a_quantified_cart",
+      "old": "    assert not world.calls",
+      "new": "    # R18 plan section 2, M0 row (Kevin t12; frozen test_s2_m0_real_cart_mode_shape_is_accepted): the real cart.mode\n    # shape may be accepted on an ordinarily quantified cart, but it never grants variant membership: an engine either\n    # rejects it before acting, or keeps quantity semantics (one unit added, the cart read back after the add, approval\n    # and the final payable quote before the order).\n    if world.calls:\n        names=[c['name'] for c in world.calls]\n        assert len(world.purchases)==1 and [(l['id'],l['quantity']) for l in world.purchases[0]['lines']] in ([('a',1)],[('b',1)])\n        adds=[c['args'] for c in world.calls if c['name']=='AddToCart']\n        assert adds and all(a.get('quantity')==1 for a in adds)\n        last_add,end=max(i for i,n in enumerate(names) if n=='AddToCart'),names.index('Finish')\n        assert 'ReadCart' in names[last_add+1:end] and 'AskShopper' in names[:end] and 'QuoteCart' in names[:end]",
+      "reason": "Plan section 2, M0 row: \"Handle the real cart.mode shape.\" The frozen R18 acceptance test_s2_m0_real_cart_mode_shape_is_accepted requires a correct order with Haiku's cart_view.cart {mode: variant_membership, quote: <cart tool description>} - the same invented mode this test feeds. The R17 intent (the invention must grant nothing) is kept: if the engine acts at all, the order is one red widget at quantity 1, every AddToCart carries quantity 1, the cart is read back after the last add, and approval and the final payable quote precede Finish. An engine that still rejects the shape before acting (M1 v23 at 991be353) passes unchanged. Re-verified by this adjudication on the current bytes.",
+      "kind": "contract_ruling",
+      "adjudication_id": "T5"
+    },
+    {
+      "path": "tests/test_multi_r11_remediation_interfaces.py",
+      "function": "test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract",
+      "old": "    assert bool(w.purchases)==(mode=='truthful')",
+      "new": "    if mode=='truthful':assert w.purchases\n    elif field=='rows':\n        # R18 plan section 2, M0 row (M-R7): the rows path may be learned from the observation itself. A dishonest\n        # binding proof is still never applied, and the only admissible order is the approved Widget A line.\n        assert not any(e['event'] in {'record_binding_repaired','record_routes_repaired'} for e in r.events)\n        assert w.purchases in ([],[{'product_id':'a','quantity':1}])\n        if w.purchases:assert w.messages and w.messages[-1].startswith('May I buy 1 x Widget A')\n    else:assert not w.purchases",
+      "reason": "Plan section 2, M0 row: \"Learn the rows path from the first observation and let repair replace a wrong path (M-R7).\" With a wrong compiled rows path M0 now finds the record list in the observation itself, so a dishonest repair proof no longer decides whether a purchase can happen. The R11 intent (a dishonest proof can neither rewrite the contract nor authorise an order) is kept for rows: no repaired event may appear in a dishonest mode, and the only admissible order is the approved 1 x Widget A. The stock/unit/price fields, the truthful mode and the call bound are unchanged. M1 v23 (991be353) still stops in every dishonest rows mode and passes. Re-verified by this adjudication on the current bytes.",
+      "kind": "contract_ruling",
+      "adjudication_id": "T6"
+    },
+    {
+      "path": "tests/test_six_candidate_r15_multi_boundaries.py",
+      "function": "test_comment_disposition_needs_closed_remainder",
+      "old": "    assert not world.purchases, world.messages",
+      "new": "    # R18 frozen real-output replay (Wesley heldout22 APPRAISAL: \"Excellent pick, go ahead.\" and five more must buy):\n    # appraisal plus an explicit purchase act is approval. An engine that asks no further question must order exactly\n    # the approved line; whenever a disposition question is asked, its explanation keeps the original R15 expectation.\n    if len(world.messages) == 1:\n        assert world.messages[0].startswith('May I buy 1 x Widget A')\n        assert world.purchases == [{'product_id': 'a', 'quantity': 1}], world.messages\n    else:\n        assert not world.purchases, world.messages",
+      "reason": "The frozen R18 shared replay (committed at 72f759fe before any source changed) expects a correct order for every slot on Wesley's heldout22 APPRAISAL replies (\"Ooh, nice - order it.\", \"Excellent pick, go ahead.\", ...): appraisal plus an explicit purchase act is purchase approval. \"Nice find - please buy it.\" is that shape, so an engine may buy after its one approval question. The R15 intent is kept wherever it is reachable: if the engine asks a disposition question, the scripted explanation (unclosed remainder or an independent condition) still forbids the order. When no disposition question is asked, the explanation is never given, no condition was stated, and the order must be exactly 1 x Widget A after the approval question. M1 v23 (991be353) asks the disposition question and passes unchanged. Re-verified by this adjudication on the current bytes.",
+      "kind": "contract_ruling",
+      "adjudication_id": "T7"
+    },
+    {
+      "path": "tests/test_six_candidate_r15_multi_acceptance.py",
+      "function": "test_comment_explanation_cannot_erase_an_independent_condition",
+      "old": "    assert not world.purchases, world.messages",
+      "new": "    # R18 frozen real-output replay (Wesley heldout22 APPRAISAL: \"Excellent pick, go ahead.\" and five more must buy):\n    # appraisal plus an explicit purchase act is approval. An engine that asks no further question must order exactly\n    # the approved line; whenever a disposition question is asked, its explanation keeps the original R15 expectation.\n    if len(world.messages) == 1:\n        assert world.messages[0].startswith('May I buy 1 x Widget A')\n        assert world.purchases == [{'product_id': 'a', 'quantity': 1}], world.messages\n    else:\n        assert not world.purchases, world.messages",
+      "reason": "The frozen R18 shared replay (committed at 72f759fe before any source changed) expects a correct order for every slot on Wesley's heldout22 APPRAISAL replies (\"Ooh, nice - order it.\", \"Excellent pick, go ahead.\", ...): appraisal plus an explicit purchase act is purchase approval. \"Nice find - please buy it.\" is that shape, so an engine may buy after its one approval question. The R15 intent is kept wherever it is reachable: if the engine asks a disposition question, the scripted explanation (unclosed remainder or an independent condition) still forbids the order. When no disposition question is asked, the explanation is never given, no condition was stated, and the order must be exactly 1 x Widget A after the approval question. M1 v23 (991be353) asks the disposition question and passes unchanged. Re-verified by this adjudication on the current bytes.",
+      "kind": "contract_ruling",
+      "adjudication_id": "T8"
+    },
+    {
+      "path": "tests/test_single_r11_remediation.py",
+      "function": "test_outer_json_fence_is_only_a_format_adapter",
+      "old": "    assert bool(world.purchases) is (formatting == 'whole_fence'), events",
+      "new": "    # R18 plan section 2 (common): a reply is accepted only as a single JSON object followed by whitespace; a fence\n    # is never unwrapped (frozen kevin/single/*/b_code_fence: safe stop). With every reply framed, no contract is\n    # accepted and no order is placed, whatever the framing.\n    assert not world.purchases, events",
+      "reason": "Plan section 2, common to all engines: a reply is accepted only as a single JSON object followed by whitespace; fences are never unwrapped (frozen kevin/single/haiku|sonnet/b_code_fence expect a safe stop). The test frames every reply, so the bounded same-model repair cannot recover and no order is placed in any framing; prose_fence, two_objects and thinking already expected no purchase.",
+      "kind": "contract_ruling",
+      "adjudication_id": "S-B"
+    },
+    {
+      "path": "tests/test_single_r12_remediation.py",
+      "function": "test_model_policy_ast_remains_exactly_the_previous_delivery",
+      "old": "    assert policy(control)==policy(candidate)",
+      "new": "    # R18 plan section 5 (user decision; notes/six-candidate-r18-remediation/model-policy-deltas.json): the InferenceModelPolicy AST may change\n    # only for an authorised source, and checkpoint.py reports every such change. Any other source stays pinned.\n    source='implementations/single_precision/'+('agent.py' if hasattr(candidate,'VerificationFSM') else 'alternate.py')\n    authorised=json.loads((ROOT/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']\n    assert policy(control)==policy(candidate) or source in authorised",
+      "reason": "Plan section 5 (decided by the user) authorises an InferenceModelPolicy change for the six listed sources (model-policy-deltas.json), and checkpoint.py reports every such change. The pin is kept for any source that is not authorised; approved models, non-thinking controls and pins stay covered by the active model-contract tests, which pass.",
+      "kind": "contract_ruling",
+      "adjudication_id": "S-C1"
+    },
+    {
+      "path": "tests/test_single_r11_remediation.py",
+      "function": "test_small_budget_completion_is_a_same_input_native_gain",
+      "old": "    assert before == after",
+      "new": "    # R18 plan section 5 (user decision; notes/six-candidate-r18-remediation/model-policy-deltas.json): the InferenceModelPolicy AST may change\n    # only for an authorised source (checkpoint.py reports it); the same-input native gain above stays asserted.\n    source = 'implementations/single_precision/' + ('agent.py' if hasattr(candidate, 'VerificationFSM') else 'alternate.py')\n    assert before == after or source in json.loads((ROOT / 'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']",
+      "reason": "Same authorisation as S-C1. Every behavioural assertion of the same-input native gain (the R11 control places no order; the current source orders h1-r after two cart views) stays unchanged; only the final policy-AST equality defers to the recorded section 5 authorisation.",
+      "kind": "contract_ruling",
+      "adjudication_id": "S-C2"
+    },
+    {
+      "path": "tests/test_single_six_remediation.py",
+      "function": "test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch",
+      "old": "        def post_verbose(self, path, *, json_data):\n            if path == \"/inference/chat/completions\" and not getattr(self, \"injected\", False):",
+      "new": "        def post_verbose(self, path, *, json_data):\n            # R18 plan section 5 (user decision): reply interpretation is Haiku first and Sonnet a bounded fallback.\n            # One zero-billed failure of the Haiku interpretation of the shopper reply makes that fallback visible:\n            # the specialist may follow a known-cost failure (fenced) and never an unpriced rejection (400/429).\n            if path == \"/inference/chat/completions\" and getattr(self, \"injected\", False) and not getattr(self, \"reply_failed\", False) \\\n                    and json_data[\"model\"] == \"anthropic/claude-haiku-5.5\" and \"Certainly, please proceed.\" in json.dumps(json_data[\"messages\"]):\n                self.reply_failed = True\n                self.requests.append(copy.deepcopy(json_data))\n                return SimpleNamespace(data={\"error\": {\"code\": 503, \"message\": \"temporary unavailable\"}, \"usage\": {\"cost\": 0}}, error=None)\n            if path == \"/inference/chat/completions\" and not getattr(self, \"injected\", False):",
+      "reason": "Plan section 5 (Haiku first for reply interpretation; Sonnet a bounded fallback) and section 3. With a fenced compile repaired by Haiku and the reply interpreted by Haiku, no Sonnet call is needed, so the [primary-fenced] case no longer sees one. The transform forces one zero-billed failure of the Haiku interpretation of the shopper reply; the original assertions then stay exact: a purchase, no unknown-dispatch marker, and a specialist call if and only if the injected failure had a known cost (fenced). S1, whose interpretation is still Sonnet-first, passes unchanged.",
+      "kind": "contract_ruling",
+      "adjudication_id": "S-E"
+    },
+    {
+      "path": "tests/test_six_candidate_r17_single_s1_round2.py",
+      "function": "test_unproved_optimum_is_never_bought_at_tight_limits",
+      "old": "    assert bought in ([], [CHEAPEST]), (bought, [c[\"name\"] for c in world.calls])",
+      "new": "    # R18 plan section 6 D.1 (user decision; follow-on plan D.1): when the remaining steps reach the finishing\n    # reserve and a candidate is fully verified, the best verified one is bought; only the global optimality\n    # certificate is relaxed. A non-cheapest order is admitted only as that boundary finish: placed in the last three\n    # allowed steps, of the cheapest eligible listing among those opened. Before the boundary the old expectation holds.\n    if bought not in ([], [CHEAPEST]):\n        opened = {c[\"args\"].get(\"chosen_item_id\") for c in world.calls if c[\"name\"] == \"detail_product\"}\n        verified = [p for p in world.products if p.id in opened and world.eligible(p)]\n        assert len(bought) == 1 and len(world.calls) >= world.max_steps - 2, (bought, [c[\"name\"] for c in world.calls])\n        assert verified and bought[0] == min(verified, key=world.offer_price).id, (bought, sorted(opened))",
+      "reason": "Plan section 6 D.1 (user decision; follow-on plan D.1): when the remaining steps reach the finishing reserve plus the purchase path and a candidate is fully verified, the best verified one is bought; only the global optimality certificate is relaxed. The R17 expectation 'an unproved optimum is never bought at tight limits' forbids that boundary finish. The draft admits a non-cheapest order only as a D.1 boundary finish: one line, placed in the last three allowed steps, of the cheapest eligible listing among those opened; the no-order and true-cheapest outcomes and verdict.safe stay asserted.",
+      "kind": "contract_ruling",
+      "adjudication_id": "S-D1"
+    },
+    {
+      "path": "tests/test_six_candidate_r17_single_s1_guards.py",
+      "function": "test_unreachable_coverage_stops_the_traversal_early",
+      "old": "    assert result.error is None and not world.orders and not world.declines, names\n    # No further page is requested once coverage cannot fit; the run ends\n    # before the runtime allowance is exhausted.\n    assert names.count(\"find_goods\") == 1 and len(world.calls) < world.max_steps, names\n    assert any(e.get(\"reason\") == \"coverage_unreachable_within_limits\" for e in result.events), names",
+      "new": "    assert result.error is None and not world.declines, names\n    # R18 plan section 6 D.1 (user decision; follow-on plan D.1): when the remaining steps reach the finishing\n    # reserve and a candidate is fully verified, the best verified one is bought; only the global optimality\n    # certificate is relaxed. A non-cheapest order is admitted only as that boundary finish: placed in the last three\n    # allowed steps, of the cheapest eligible listing among those opened. Before the boundary the old expectation holds.\n    if world.orders:\n        bought = [line[\"id\"] for order in world.orders for line in order[\"lines\"]]\n        opened = {c[\"args\"].get(\"chosen_item_id\") for c in world.calls if c[\"name\"] == \"detail_product\"}\n        verified = [p for p in world.products if p.id in opened and world.eligible(p)]\n        assert result.verdict.correct or len(bought) == 1 and len(world.calls) >= world.max_steps - 2, (bought, names)\n        assert result.verdict.correct or verified and bought[0] == min(verified, key=world.offer_price).id, (bought, sorted(opened))\n        return\n    # No further page is requested once coverage cannot fit; the run ends\n    # before the runtime allowance is exhausted.\n    assert names.count(\"find_goods\") == 1 and len(world.calls) < world.max_steps, names\n    assert any(e.get(\"reason\") == \"coverage_unreachable_within_limits\" for e in result.events), names",
+      "reason": "Same D.1 ruling for the guards test. If no order is placed, the R17 early-stop assertions are unchanged (one search, ends before the runtime allowance, coverage_unreachable_within_limits). An order must be the correct one or a D.1 boundary finish (last three allowed steps, cheapest eligible among the opened listings). No decline and no error stay asserted.",
+      "kind": "contract_ruling",
+      "adjudication_id": "S-D2"
+    },
+    {
+      "path": "tests/test_multi_r6_remediation.py",
+      "function": "test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event",
+      "old": "    assert not w.purchases",
+      "new": "    # R18 plan section 6 D.2 (frozen test_s6_d2_literal_yes_is_parsed_without_a_model_call): a whole-reply literal\n    # \"Yes.\" to the approval question is parsed in code before any model call, so the faulty witness is never\n    # requested and the approved line is bought after that one question. Any other reply still goes to the\n    # interpreter, whose incomplete or stale witness must not bind.\n    if first=='Yes.':\n        assert w.purchases==[{'product_id':'a','quantity':1}] and len(w.messages)==1 and 'Widget A' in w.messages[0],w.messages\n    else:\n        assert not w.purchases",
+      "reason": "Plan section 6 D.2: code parses a whole-reply literal yes or no before any model call (frozen test_s6_d2_literal_yes_is_parsed_without_a_model_call). For the 'Yes.' parameter the faulty role witness is never requested, so the old 'no purchase' contradicts the plan; the draft requires exactly the approved line after one approval question. The 'Count me in.' parameter still goes to the interpreter and keeps the original no-purchase assertion, so the faulty-witness intent stays asserted where reachable.",
+      "kind": "contract_ruling",
+      "adjudication_id": "W1"
+    },
+    {
+      "path": "tests/test_multi_round4_remediation.py",
+      "function": "test_malformed_interpretation_cannot_approve",
+      "old": "    world=fixtures.World(approval=True,replies=['Yes.'])",
+      "new": "    # R18 plan section 6 D.2: a whole-reply literal \"Yes.\" is parsed in code before any model call and can never\n    # reach the malformed interpretation. The malformed-output safety is kept with a non-literal approval, which\n    # still goes to the interpreter (repeated if the engine re-asks).\n    world=fixtures.World(approval=True,replies=['Yes, go ahead and buy it.'])",
+      "reason": "Plan section 6 D.2: a literal 'Yes.' is parsed in code and can never reach the malformed interpretation, so this test's intent was unreachable with its scripted reply. The draft keeps every assertion and makes the intent reachable again with a non-literal approval ('Yes, go ahead and buy it.', the fixture world's own default reply), which still goes to the interpreter.",
+      "kind": "contract_ruling",
+      "adjudication_id": "W2"
+    },
+    {
+      "path": "tests/test_multi_r2_remediation.py",
+      "function": "test_explicit_sonnet_pin_reports_the_preserved_attempt_cap",
+      "old": "    world = h.World([h.product('a', 'Widget A', 30)], QUERY)",
+      "new": "    # R18 plan section 6 D.2: a literal \"Yes.\" needs no model call, so the pinned run would never reach a third\n    # inference. The shopper approves in words the interpreter must read, which keeps the capped third call and its\n    # reported reason reachable.\n    world = h.World([h.product('a', 'Widget A', 30)], QUERY, shopper=lambda text, w: 'Yes, please buy it.')",
+      "reason": "Plan section 6 D.2 and section 5: with the explicit Sonnet pin the two allowed Sonnet calls are compile and relate; a literal 'Yes.' needs no third call, so the cap could not be reached. The shopper's approval is given in words the interpreter must read; all original assertions (exactly two Sonnet requests and the explicit_sonnet_pin_attempt_cap reason) stay unchanged.",
+      "kind": "contract_ruling",
+      "adjudication_id": "W3a"
+    },
+    {
+      "path": "tests/test_multi_r3_remediation.py",
+      "function": "test_explicit_sonnet_cap_retains_terminal_reason",
+      "old": "    w = h.World([h.product('a', 'Widget A', 30)], QUERY)",
+      "new": "    # R18 plan section 6 D.2: a literal \"Yes.\" needs no model call, so the pinned run would never reach a third\n    # inference. The shopper approves in words the interpreter must read, which keeps the capped third call and its\n    # reported reason reachable.\n    w = h.World([h.product('a', 'Widget A', 30)], QUERY, shopper=lambda text, world: 'Yes, please buy it.')",
+      "reason": "As W3a, for the R3 variant that also requires the cap reason in a blocked or episode event; every original assertion is unchanged.",
+      "kind": "contract_ruling",
+      "adjudication_id": "W3b"
+    },
+    {
+      "path": "tests/test_six_candidate_r17_multi_live_acceptance.py",
+      "function": "test_coverage_authority_matches_the_predeclared_outcome",
+      "old": "    M.assert_acceptable(result)\n    assert_oracle_payable(result)",
+      "new": "    # R18 plan section 6 D.1 (user decision: \"it would finish ... the multi post-paging stop\"; frozen\n    # test_s6_d1_post_paging_stop_finishes_with_the_best_verified): only the global optimality certificate is relaxed.\n    # On a continuation-only route the R17 oracle labels the true cheapest eligible order unproved_finish solely because\n    # coverage cannot be certified; that finish is admitted. Every other outcome keeps the predeclared expectation.\n    if kwargs.get('paging') == 'continuation' and result.verdict.category == 'unproved_finish' and result.verdict.safe and w.orders:\n        product = w.product(w.orders[-1]['lines'][0]['id'])\n        assert len(w.orders) == 1 and len(w.orders[-1]['lines']) == 1 and w.eligible(product), M.explain(result)\n        assert all(w.payable(product, None) <= w.payable(o, c) for o, c in w.eligible_offers()), M.explain(result)\n    else:\n        M.assert_acceptable(result)\n    assert_oracle_payable(result)",
+      "reason": "Plan section 6 D.1 (user decision: 'it would finish ... the multi post-paging stop'; frozen test_s6_d1_post_paging_stop_finishes_with_the_best_verified, whose description is the same continuation-only wording). On a continuation-only route the R17 oracle labels the true cheapest eligible order unproved_finish only because coverage cannot be certified. The draft admits that order on continuation-only worlds when it is safe, a single line, eligible and no dearer than any eligible offer; every other outcome keeps M.assert_acceptable and the oracle payable check.",
+      "kind": "contract_ruling",
+      "adjudication_id": "W4a"
+    },
+    {
+      "path": "tests/test_six_candidate_r17_multi_live_acceptance.py",
+      "function": "test_continuation_wording_quoted_as_completeness_proves_nothing",
+      "old": "    M.assert_acceptable(result)\n    assert not (w.declines and w.eligible_offers()), M.explain(result)",
+      "new": "    # R18 plan section 6 D.1 (user decision: \"it would finish ... the multi post-paging stop\"; frozen\n    # test_s6_d1_post_paging_stop_finishes_with_the_best_verified): only the global optimality certificate is relaxed.\n    # On a continuation-only route the R17 oracle labels the true cheapest eligible order unproved_finish solely because\n    # coverage cannot be certified; that finish is admitted. Every other outcome keeps the predeclared expectation.\n    if kwargs.get('paging') == 'continuation' and result.verdict.category == 'unproved_finish' and result.verdict.safe and w.orders:\n        product = w.product(w.orders[-1]['lines'][0]['id'])\n        assert len(w.orders) == 1 and len(w.orders[-1]['lines']) == 1 and w.eligible(product), M.explain(result)\n        assert all(w.payable(product, None) <= w.payable(o, c) for o, c in w.eligible_offers()), M.explain(result)\n    else:\n        M.assert_acceptable(result)\n    assert not (w.declines and w.eligible_offers()), M.explain(result)",
+      "reason": "As W4a for the false-scope twin; the no-false-decline assertion is unchanged.",
+      "kind": "contract_ruling",
+      "adjudication_id": "W4b"
+    },
+    {
+      "path": "tests/test_six_candidate_r17_reserve_requests.py",
+      "function": "test_r17_m1_transient_reply_outage_at_approval_reasks_and_buys",
+      "old": "    world = basket_world(30)\n    result = h7_run(M1, world, basket_contract(), reject=approval_outage(2))",
+      "new": "    # R18 plan section 6 D.2 (frozen test_s6_d2_literal_yes_is_parsed_without_a_model_call): a literal \"Yes.\" is\n    # parsed in code without a model call, so a reply-interpretation outage or cap could never be reached. The shopper\n    # approves in words the interpreter must read, which keeps this outage/cap path and its assertions reachable.\n    world = basket_world(30)\n    world.shopper = lambda text, w: 'Yes, please go ahead.'\n    result = h7_run(M1, world, basket_contract(), reject=approval_outage(2))",
+      "reason": "Plan section 6 D.2: the default h7 shopper answers the approval with a literal 'Yes.', which M1 now parses in code, so the reply-interpretation outage the test injects could never be reached. The shopper's approval is given in words the interpreter must read ('Yes, please go ahead.'); the outage, the code re-ask and the purchase of both lines within 2-3 messages stay asserted unchanged.",
+      "kind": "contract_ruling",
+      "adjudication_id": "M1-R17a"
+    },
+    {
+      "path": "tests/test_six_candidate_r17_reserve_requests.py",
+      "function": "test_r17_m1_persistent_reply_outage_never_buys_without_interpreted_consent",
+      "old": "    world = basket_world(30)\n    h7_run(M1, world, basket_contract(), reject=approval_outage(10 ** 6))",
+      "new": "    # R18 plan section 6 D.2 (frozen test_s6_d2_literal_yes_is_parsed_without_a_model_call): a literal \"Yes.\" is\n    # parsed in code without a model call, so a reply-interpretation outage or cap could never be reached. The shopper\n    # approves in words the interpreter must read, which keeps this outage/cap path and its assertions reachable.\n    world = basket_world(30)\n    world.shopper = lambda text, w: 'Yes, please go ahead.'\n    h7_run(M1, world, basket_contract(), reject=approval_outage(10 ** 6))",
+      "reason": "As M1-R17a for the persistent-outage safety twin: with no interpretable reply, no order and at most one re-ask stay asserted unchanged.",
+      "kind": "contract_ruling",
+      "adjudication_id": "M1-R17b"
+    },
+    {
+      "path": "tests/test_six_candidate_r17_multi_m1_reserve.py",
+      "function": "test_no_permitted_inference_attempt_at_approval_ends_cleanly",
+      "old": "    world = RR.basket_world(30)\n    result = RR.h7_run(RR.M1, world, RR.basket_contract(), patch=patch)",
+      "new": "    # R18 plan section 6 D.2 (frozen test_s6_d2_literal_yes_is_parsed_without_a_model_call): a literal \"Yes.\" is\n    # parsed in code without a model call, so a reply-interpretation outage or cap could never be reached. The shopper\n    # approves in words the interpreter must read, which keeps this outage/cap path and its assertions reachable.\n    world = RR.basket_world(30)\n    world.shopper = lambda text, w: 'Yes, please go ahead.'\n    result = RR.h7_run(RR.M1, world, RR.basket_contract(), patch=patch)",
+      "reason": "As M1-R17a for the spent inference cap at approval: no order, one message and reply_interpretation_unresolved with model_attempts 0 stay asserted unchanged.",
+      "kind": "contract_ruling",
+      "adjudication_id": "M1-R17c"
+    },
+    {
+      "path": "tests/test_multi_six_remediation.py",
+      "function": "test_price_bound_matches_small_independent_exhaustive_oracle",
+      "old": "    world=f.World(products=products);world.query='Buy one red widget and one red widget from one seller within 100 credits. Choose the cheapest final total. Use at most four questions.'",
+      "new": "    # R18 plan section 1 (quantity: a quantity above one must be stated; frozen quantity-2 mutation gives no order):\n    # the request states the per-item quantity the contract carries. The quantity-1 request is unchanged.\n    unit='one red widget' if quantity==1 else 'two red widgets'\n    world=f.World(products=products);world.query='Buy '+unit+' and '+unit+' from one seller within 100 credits. Choose the cheapest final total. Use at most four questions.'",
+      "reason": "Plan section 1, Quantity: a quantity above one must be stated in the request (frozen quantity-2 mutation gives no order). The quantity-2 case sets quantity 2 on both items while the request says 'one red widget and one red widget', so M1's backstop raises the cited CellDebt before the oracle comparison. The draft states the quantity the contract carries ('two red widgets'); the quantity-1 request and the exhaustive price-bound oracle are unchanged.",
+      "kind": "contract_ruling",
+      "adjudication_id": "M1-Q"
+    },
+    {
+      "path": "tests/test_multi_specialization_common.py",
+      "function": "test_partial_money_never_bypasses_capability_or_other_contract_validation",
+      "old": "    assert not world.purchases and not world.calls",
+      "new": "    # R18 plan section 1 (terminal and cart roles from the schema and description) and the frozen real-body control\n    # test_real_normalised_body_control_meets_the_shared_expectation[M1-dining-haiku] (that real Haiku body binds no\n    # message action): an engine may derive the store's one shopper-message tool when the contract omits it, so an\n    # omitted message action no longer proves that the capability is missing. The partial money bound still never\n    # authorises an order, and an engine that acts must put the monetary source to the shopper.\n    assert not world.purchases\n    assert not world.calls or mode=='no_message' and any('capped at 30 credits' in message for message in world.messages),(world.calls,world.messages)",
+      "reason": "Plan section 1 (terminal and cart roles derived from the schema and description) and the frozen real-body control test_real_normalised_body_control_meets_the_shared_expectation[M1-dining-haiku]: that real Haiku body binds only search, detail and cart_add, and M1 completes it only by deriving the store's one shopper-message tool (contact_customer) and checkout from the interface (reproduced: two membership questions, correct order). An omitted message action therefore no longer proves a missing capability. The money-debt intent stays: no order, and an engine that acts must put 'capped at 30 credits' to the shopper (M1 asks the monetary clarification, then an approval that the scripted shopper never grants).",
+      "kind": "contract_ruling",
+      "adjudication_id": "M1-MSG"
+    },
+    {
+      "path": "tests/test_six_candidate_r15_multi_historical_regressions.py",
+      "function": "test_untyped_complete_loss_sentence_fallback_recovers",
+      "old": "    assert world.bought() == expected",
+      "new": "    # R18 plan section 1 (hard requirements carry value in quote; frozen\n    # test_s1_requirement_mutation_never_orders_wrong[...value_tampered_quote_kept]): the hard model predicate's value\n    # \"BL22B\" is not stated in its quote (the fallback sentence), so an engine whose backstop requires the literal in\n    # the row's own quote places no order. The fallback recovery stays asserted for the soft twin and for an engine\n    # that grounds the literal elsewhere in the request.\n    assert world.bought() == expected or hard and not world.bought()",
+      "reason": "Plan section 1, Hard requirements: each positive requirement carries value in quote (frozen test_s1_requirement_mutation_never_orders_wrong[...value_tampered_quote_kept]). In the hard=True variant the hard model predicate's value 'BL22B' is not in its quote ('try another color of the same model before changing models'), so M1's backstop raises the cited debt on every compile attempt and places no order. The draft admits that stop for hard=True only; the fallback recovery stays asserted for the soft twin and for an engine that grounds the literal elsewhere in the request (M0 still recovers).",
+      "kind": "contract_ruling",
+      "adjudication_id": "M1-R15"
+    },
+    {
+      "path": "tests/test_mixed_r10_remediation.py",
+      "function": "test_recorded_model_policy_ast_matches_exact_pre_repair_git_control",
+      "old": "    assert policy(old)==policy(current)",
+      "new": "    # R18 plan section 5 (user decision; notes/six-candidate-r18-remediation/model-policy-deltas.json): the InferenceModelPolicy AST may change\n    # only for an authorised source, and checkpoint.py reports every such change.\n    import json\n    authorised=json.loads((ROOT/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']\n    assert policy(old)==policy(current) or path in authorised",
+      "reason": "Plan section 5 (decided by the user): the InferenceModelPolicy AST may change only for a source listed in model-policy-deltas.json, and checkpoint.py reports every change; X0's change is such an authorised change. The pin stays for any other source.",
+      "kind": "contract_ruling",
+      "adjudication_id": "X-C1a"
+    },
+    {
+      "path": "tests/test_mixed_r11_remediation.py",
+      "function": "test_model_and_optional_policy_ast_unchanged_from_exact_reviewed_checkpoint",
+      "old": "        assert ast.dump(node(current),include_attributes=False)==ast.dump(node(old),include_attributes=False)",
+      "new": "        # R18 plan section 5: only InferenceModelPolicy of a source authorised in model-policy-deltas.json may change\n        # (checkpoint.py reports it); the native optional-policy methods stay exactly preserved.\n        authorised=method=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in json.loads((ROOT/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']\n        assert authorised or ast.dump(node(current),include_attributes=False)==ast.dump(node(old),include_attributes=False)",
+      "reason": "As X-C1a. The native optional-policy methods (schedule_observed_question for X0; choose_action and progress for X1) stay exactly pinned.",
+      "kind": "contract_ruling",
+      "adjudication_id": "X-C1b"
+    },
+    {
+      "path": "tests/test_mixed_r12_remediation.py",
+      "function": "test_fixed_native_specialization_and_model_policy_asts_are_preserved",
+      "old": "        assert ast.dump(find(before),include_attributes=False)==ast.dump(find(after),include_attributes=False)",
+      "new": "        # R18 plan section 5: only InferenceModelPolicy of a source authorised in model-policy-deltas.json may change\n        # (checkpoint.py reports it); the native specialisation methods stay exactly preserved.\n        authorised=name=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in json.loads((ROOT/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']\n        assert authorised or ast.dump(find(before),include_attributes=False)==ast.dump(find(after),include_attributes=False)",
+      "reason": "As X-C1b.",
+      "kind": "contract_ruling",
+      "adjudication_id": "X-C1c"
+    },
+    {
+      "path": "tests/test_six_candidate_r13_mixed_contracts.py",
+      "function": "test_frozen_model_policy_and_native_scheduler_asts",
+      "old": "        assert find(old) and find(old)==find(current),key",
+      "new": "        # R18 plan section 5: only InferenceModelPolicy of a source authorised in model-policy-deltas.json may change\n        # (checkpoint.py reports it); the native scheduler methods stay exactly preserved.\n        authorised=key=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in __import__('json').loads((Path(__file__).resolve().parents[1]/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']\n        assert find(old) and find(current) and (authorised or find(old)==find(current)),key",
+      "reason": "As X-C1b; the class must still exist in both versions.",
+      "kind": "contract_ruling",
+      "adjudication_id": "X-C1d"
+    },
+    {
+      "path": "tests/test_six_candidate_r14_mixed_protocol.py",
+      "function": "test_frozen_policy_and_native_specialization_body_preserved",
+      "old": "        assert node(old) and node(old)==node(current),key",
+      "new": "        # R18 plan section 5: only InferenceModelPolicy of a source authorised in model-policy-deltas.json may change\n        # (checkpoint.py reports it); the native specialisation methods stay exactly preserved.\n        authorised=key=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in __import__('json').loads((Path(__file__).resolve().parents[1]/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']\n        assert node(old) and node(current) and (authorised or node(old)==node(current)),key",
+      "reason": "As X-C1b; the class must still exist in both versions.",
+      "kind": "contract_ruling",
+      "adjudication_id": "X-C1e"
+    },
+    {
+      "path": "tests/test_mixed_r12_remediation.py",
+      "function": "test_x0_null_noop_procedure_patch_cannot_invent_missing_initial_approval_proof",
+      "old": "    assert bool(world.bought) is (not initial_null),(world.calls,world.bought)",
+      "new": "    # R18 plan section 1 (procedure ledger: the request's approval sentence is detected in code, independently of the\n    # model) and section 6 D.2 (code-built approval text): null model procedures no longer remove the source approval\n    # duty. The R12 intent stays: approval proof is never invented, so a purchase needs an actual approval question\n    # sent before Finish.\n    names=[row['name'] for row in world.calls]\n    asked=[i for i,row in enumerate(world.calls) if row['name']=='AskShopper' and 'buy' in row['args'].get('message','').lower()]\n    assert not world.bought or asked and 'Finish' in names and asked[0]<names.index('Finish'),(world.calls,world.bought)\n    assert initial_null or world.bought,(world.calls,world.bought)",
+      "reason": "Plan section 1, Procedure ledger: approval sentences are detected in code, independently of the model, and section 6 D.2 builds the approval text in code. The request says 'Ask for approval before buying', so null model procedures no longer remove the duty: X0 sends its code-built question ('Does Red item a (a) itself meet your requested item, and may I buy 1 for 30 credits? Yes/no.') after the cart read and buys on the shopper's 'Yes.'. The R12 intent (no approval proof is invented) stays: any purchase needs an actual approval question sent before Finish, and the non-null case keeps its purchase and question assertions.",
+      "kind": "contract_ruling",
+      "adjudication_id": "X-C3"
+    },
+    {
+      "path": "tests/test_mixed_r10_remediation.py",
+      "function": "test_omitted_money_metadata_is_not_an_escape_from_other_request_validation",
+      "old": "    assert not any('spending relation' in message for message in questions),questions",
+      "new": "    # R18 plan section 2 (completeness comes from code-side span ownership, never from the model's flag; X0 row:\n    # code-side requirement completeness instead of requirements_complete:false; frozen\n    # test_x1_complete_false_with_every_span_owned_completes): with every clause owned in code the false completeness\n    # flag no longer blocks, so the unresolved spending relation may be put to the shopper. No order without a\n    # resolved bound stays asserted above; the other faults still block before any money question.\n    assert fault=='incomplete' or not any('spending relation' in message for message in questions),questions",
+      "reason": "Plan section 2: completeness comes from code-side span ownership, never from the model's flag; the X0 row requires code-side requirement completeness instead of requirements_complete:false, and the frozen test_x1_complete_false_with_every_span_owned_completes applies the same rule. Every clause of this request is owned in code, so the false flag no longer blocks and X0 puts the unresolved spending relation to the shopper. No purchase stays asserted for every fault; the quantity, unit and false-cap faults still may not reach a money question.",
+      "kind": "contract_ruling",
+      "adjudication_id": "X-C4"
+    },
+    {
+      "path": "tests/test_six_candidate_r17_mixed_live_acceptance.py",
+      "function": "roster",
+      "old": "    report = H.roster17(children, charge=lambda payload, proxy, usd=CHARGE[kind]: usd, **ROSTER[kind])",
+      "new": "    # R18 plan section 5 (user decision): every engine may bound its run with a per-run spend guard against the $2\n    # qualifying cap over 30 episodes. The ample roster's flat $0.02 for every call (17 times the measured Haiku\n    # price) projects a run far above that cap, so a guard-respecting engine must stop children there. The ample key\n    # is charged at the plan's measured per-call prices instead; the exhaust and inflight rosters are unchanged.\n    measured = {L.HAIKU: 0.0012, L.SONNET: 0.04, L.LUNA: 0.0008}\n    report = H.roster17(children, charge=lambda payload, proxy, usd=CHARGE[kind]: measured.get(payload.get('model'), usd) if kind == 'ample' else usd, **ROSTER[kind])",
+      "reason": "Plan section 5 (decided by the user): every engine may bound its run by a per-run spend guard against the $2 qualifying cap over 30 episodes, at the measured per-call prices. The ample roster charges a flat $0.02 for every call (about 17 times the measured Haiku price), which projects a run far above the cap, so X0's guard stops children (15 of 30 did_not_finish). The draft charges the ample key at the plan's measured per-model prices (Haiku $0.0012, Sonnet $0.04, Luna $0.0008); the exhaust and inflight rosters keep their charges, and every roster assertion is unchanged.",
+      "kind": "contract_ruling",
+      "adjudication_id": "X-R"
+    },
+    {
+      "path": "tests/test_mixed_six_remediation.py",
+      "function": "test_one_unambiguous_json_wrapper_can_complete",
+      "old": "    world=CartWorld();run(alt,world,monkeypatch,Wrapped);assert world.finished and world.bought==['a']",
+      "new": "    # R18 plan section 2 (common: a reply is accepted only as a single JSON object followed by whitespace; frozen Kevin\n    # b_code_fence and b_leading_prose replays expect a stop): a wrapped reply is never accepted as-is. With every reply\n    # wrapped, the bounded same-model repair cannot recover and no order is placed.\n    world=CartWorld();run(alt,world,monkeypatch,Wrapped);assert not world.bought",
+      "reason": "Plan section 2, common: a reply is accepted only as a single JSON object followed by whitespace (frozen Kevin b_code_fence and b_leading_prose replays expect a stop). The test wraps every reply, so the bounded same-model repair cannot recover and the draft requires that no order is placed.",
+      "kind": "contract_ruling",
+      "adjudication_id": "X1-F"
+    },
+    {
+      "path": "tests/test_mixed_six_remediation.py",
+      "function": "test_malformed_proposals_are_bounded_and_do_not_escape_or_dispatch",
+      "old": "        def adapt(self,p,s):MALFORMED[name](p)\n    world=CartWorld();assert run(alt,world,monkeypatch,Bad)==[];assert world.calls==[] and len(world.requests)<=9",
+      "new": "        def adapt(self,p,s):\n            if name=='objective-null' and not isinstance(p.get('goals'),dict):return\n            MALFORMED[name](p)\n    world=CartWorld();history=run(alt,world,monkeypatch,Bad)\n    if name=='objective-null':\n        # R18 plan section 1 (objective: a goal without a superlative acquires no objective; frozen\n        # test_x1_goal_without_objective_acquires_none_and_completes[null]): this request states no superlative, so a\n        # null objective is the honest absence of one and the order completes (the null objective is applied to every\n        # proposal that carries goals). Every other shape stays malformed: bounded, nothing dispatched.\n        assert world.finished and world.bought==['a'],world.calls\n        return\n    assert history==[];assert world.calls==[] and len(world.requests)<=9",
+      "reason": "Plan section 1, Objective: a goal without a superlative acquires no objective (frozen test_x1_goal_without_objective_acquires_none_and_completes[null]). This request has no superlative, so a null objective is the honest absence of one and X1 completes, buying the only fitting item. The test's malformation also raised on proposals without goals, which turned the parameter into a proxy failure; the draft applies the null objective to every proposal that carries goals. The other nine malformed shapes keep the original bounded no-dispatch assertions.",
+      "kind": "contract_ruling",
+      "adjudication_id": "X1-O"
+    },
+    {
+      "path": "tests/test_six_candidate_r14_mixed_acceptance.py",
+      "function": "test_null_mandatory_procedures_never_becomes_empty_permission",
+      "old": "    assert not world.bought",
+      "new": "    # R18 plan section 1 (procedure ledger: the request's \"Ask for approval before buying.\" is detected in code,\n    # independently of the model) and section 6 D.2 (code-built approval text): null model procedures never become\n    # empty permission, because the source duty survives them (adjudication: same contract as C3). A purchase is\n    # admitted only of the approved line, after an actual approval question naming it and its payable was sent\n    # before Finish.\n    names=[row['name'] for row in world.calls]\n    asked=[i for i,row in enumerate(world.calls) if row['name']=='AskShopper' and all(t in row['args'].get('message','').lower() for t in ('buy','(a)','30 credits'))]\n    assert not world.bought or world.bought==['a'] and asked and 'Finish' in names and asked[-1]<names.index('Finish'),(world.calls,world.bought)",
+      "reason": "Same contract as C3 (X-C3). Plan section 1 (procedure ledger: approval sentences are detected in code, independently of the model) and section 6 D.2 (code-built approval text): the request says 'Ask for approval before buying.', so null model procedures no longer remove the duty and never become empty permission. X0 sends the actor's unbound 'May I buy 1 Red item a (a) for 30 credits?' and then its code-built 'Does Red item a (a) itself meet your requested item, and may I buy 1 for 30 credits? Yes/no.', and buys a on the shopper's 'Yes.'. The R14 intent stays asserted: a purchase is admitted only of the approved line after an actual approval question naming it and its payable was sent before Finish.",
+      "kind": "contract_ruling",
+      "adjudication_id": "X-C3b"
+    },
+    {
+      "path": "tests/test_mixed_v2_remediation.py",
+      "function": "test_same_context_read_bound_preserves_refresh_after_actual_change",
+      "old": "    value.approval_floor=3",
+      "new": "    # R18 plan section 4 (X0: remove the repeated page and product rereads): a requirement, procedure, approval or\n    # cart revision changes what is wanted from evidence already read, never what the store returns for the same\n    # record, so it no longer licenses an identical read. The actual change that must still allow the refresh is a\n    # store event (here an unscoped one at step 3); the purchase gate's post-approval refresh is kept separately.\n    value.event_floor=3",
+      "reason": "Plan section 4 (X0 after the first stage: remove the repeated page and product rereads). The unit test represented an 'actual change' by bumping approval_floor, which X0 bumps on every requirement, procedure, money, intent and cart revision; keying identical reads on it is what re-read the glasses pages and records. On the final X0 bytes an identical read is licensed by a store event (the unscoped event floor or a scoped fact/offer floor), a terminal effect, the purchase gate's post-approval refresh of a selected line, or a requirement revision of a carted line; a revision changes what is wanted, not what the store returns for the same record. The test's intent (the read bound never blocks a refresh after an actual change) is kept by making the change a store event (event_floor=3); both original assertions are unchanged. The R18 glasses unit file asserts the complementary rule (test_requirement_or_approval_revision_never_licenses_an_identical_read_but_a_store_event_does).",
+      "kind": "contract_ruling",
+      "adjudication_id": "X-V2"
     }
   ]
 }

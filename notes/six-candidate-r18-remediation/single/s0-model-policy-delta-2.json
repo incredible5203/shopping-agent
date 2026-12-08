@@ -1,0 +1,33 @@
+{
+ "source": "implementations/single_precision/agent.py",
+ "identity": "single_precision.verification_fsm.v25",
+ "source_sha256": "27c6e73132a491759f6b83f11a6abd4ec4db294c77f92efad52f7ddb6e3c1fde",
+ "authority": "notes/six-candidate-r18-remediation/model-policy-deltas.json (R18 section 5, decided by the user on December 8, 2026); this file records S0's own delta only and supersedes the 'current' value of single/s0-model-policy-delta.json, which stays unchanged as the hand-off record",
+ "model_policy_ast_sha256": {
+  "before_json": "a0dd28322d93f4b8f9907b9ea79ad9aebf1ec36ebe4c14ac7e5ae36694fa1854",
+  "freeze_72f759fe": "a0dd28322d93f4b8f9907b9ea79ad9aebf1ec36ebe4c14ac7e5ae36694fa1854",
+  "handoff_db55f5d3": "67ac70aeaf014cb261f00aadb9a09b0639f14f68bfa8246f4a1684af2d5ff92f",
+  "current": "3b45609408b5946537becfef406d518fb55f4587b40156bcea4c7e56539a0406"
+ },
+ "changes_since_handoff": [
+  "specialist_open(): one admission test for the bounded specialist (every receipt stated its bill, fewer than two specialist calls, one more specialist call within EPISODE_SPEND_GUARD); chain() uses it when the route is built and extract() re-checks it at dispatch, so the episode spend guard holds inside one extract call",
+  "extract(): a failed response whose receipt states its bill (usage.cost >= 0) is an explicit_rejection whatever its status class; it is not an indeterminate dispatch and does not close the specialist; the guard counts its stated bill instead of the measured price",
+  "extract(): the attempt loop walks the route; a same-model repair of an unparseable answer extends the bound by one so the chain's next model (Sonnet for reply and repair, Luna for compile and observation) remains the cross-model fallback after a failed same-model repair; a pinned model gets no third attempt; an inadmissible specialist gives its turn to the next model"
+ ],
+ "unchanged": [
+  "approved model list (LIGHT, SPECIALIST, FALLBACK identifiers)",
+  "non-thinking controls",
+  "pins",
+  "Sonnet output cap 2500 tokens",
+  "CALL_PRICE and EPISODE_SPEND_GUARD values",
+  "two-dispatch specialist cap",
+  "unbilled rejection, unpriced success and receipt-less dispatch still close the specialist",
+  "deadlines and timeouts"
+ ],
+ "native_policy_asts": {
+  "VerificationFSM.interpret_listing": "unchanged (285046059c40b51290bb3e374dffaeaab4c1bfde5e5f8b87acb3c4d2fcdddce6)",
+  "VerificationFSM.profile_store": "unchanged (465b1ed7ef365ce651670f30b7790b77d170d51546dc30573d4724c207d3accb)",
+  "VerificationFSM.relation_checks": "unchanged (72601d599066ea9fc310cecd2547b17833368d4f67ffe735d536ecf44ec3732c)"
+ },
+ "checkpoint": "checkpoint.py source passes (rc 0) at this SHA; it lists this source under authorized_model_policy_changes with before a0dd2832... and current 3b456094..."
+}

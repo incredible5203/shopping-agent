@@ -1,0 +1,144 @@
+FFFFFFFFFFFFFFFFFFFF                                                     [100%]
+=================================== FAILURES ===================================
+_ test_complete_json_fence_keeps_original_nonthinking_envelope[alternate.py-] __
+tests/test_multi_r11_remediation_interfaces.py:77: in test_complete_json_fence_keeps_original_nonthinking_envelope
+    assert bool(w.purchases)==(extra=='')
+E   AssertionError: assert False == ('' == '')
+E    +  where False = bool([])
+E    +    where [] = <h7.World object at 0x73187cc54320>.purchases
+___ test_explicit_sonnet_pin_reports_the_preserved_attempt_cap[alternate.py] ___
+tests/test_multi_r2_remediation.py:335: in test_explicit_sonnet_pin_reports_the_preserved_attempt_cap
+    assert any(event.get('reason_code') == 'explicit_sonnet_pin_attempt_cap' for event in result.events)
+E   assert False
+E    +  where False = any(<generator object test_explicit_sonnet_pin_reports_the_preserved_attempt_cap.<locals>.<genexpr> at 0x73187b836f60>)
+________ test_explicit_sonnet_cap_retains_terminal_reason[alternate.py] ________
+tests/test_multi_r3_remediation.py:225: in test_explicit_sonnet_cap_retains_terminal_reason
+    assert any(e.get('reason_code') == 'explicit_sonnet_pin_attempt_cap' for e in r.events)
+E   assert False
+E    +  where False = any(<generator object test_explicit_sonnet_cap_retains_terminal_reason.<locals>.<genexpr> at 0x73187a6245f0>)
+_ test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-target-Yes.] _
+tests/test_multi_r6_remediation.py:143: in test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x73187c2968a0>.purchases
+_ test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-span-Yes.] _
+tests/test_multi_r6_remediation.py:143: in test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x73187c297c50>.purchases
+_ test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-actor-Yes.] _
+tests/test_multi_r6_remediation.py:143: in test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x73187c29b620>.purchases
+_ test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-object-Yes.] _
+tests/test_multi_r6_remediation.py:143: in test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x73187c295c10>.purchases
+_ test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-decision-Yes.] _
+tests/test_multi_r6_remediation.py:143: in test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x73187c2a0980>.purchases
+_ test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-dependencies-Yes.] _
+tests/test_multi_r6_remediation.py:143: in test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x73187c2a3890>.purchases
+_ test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-residual-Yes.] _
+tests/test_multi_r6_remediation.py:143: in test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x73187c2a5610>.purchases
+_ test_price_bound_matches_small_independent_exhaustive_oracle[alternate.py-2-prices1-stocks1-sellers1] _
+tests/test_multi_six_remediation.py:303: in test_price_bound_matches_small_independent_exhaustive_oracle
+    state=engine.CandidateTable(world.query,world.tools,contract) if primary else engine.FrontierLedger(world.query,world.tools,contract)
+                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/alternate.py:2453: in __init__
+    self._validate()
+implementations/multi_optimizer/alternate.py:2483: in _validate
+    if item['quantity']>1 and not stated_count(item['quote'],item['quantity']) and not any(stated_count(sentence,item['quantity']) for sentence in re.findall(r'(?:[^.!?]|\.(?=\d))+',self.request) if item['quote'] in sentence):raise CellDebt('a quantity above one must be stated in the request',['items',index,'quantity'],item['quantity'],item['quote'])
+                                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   multi_six_alternate_py.CellDebt: a quantity above one must be stated in the request
+_ test_partial_money_never_bypasses_capability_or_other_contract_validation[alternate.py-no_message] _
+tests/test_multi_specialization_common.py:126: in test_partial_money_never_bypasses_capability_or_other_contract_validation
+    assert not world.purchases and not world.calls
+E   assert (not [] and not [{'name': 'message', 'args': {'content': 'Please clarify the exact monetary requirement "capped at 30 credits": state ...oduct_id': 'a'}}, {'name': 'message', 'args': {'content': 'May I buy 1 x Widget A (ID a); final payable 30 credits?'}}])
+E    +  where [] = <h7.World object at 0x73187c2a55b0>.purchases
+E    +  and   [{'name': 'message', 'args': {'content': 'Please clarify the exact monetary requirement "capped at 30 credits": state ...oduct_id': 'a'}}, {'name': 'message', 'args': {'content': 'May I buy 1 x Widget A (ID a); final payable 30 credits?'}}] = <h7.World object at 0x73187c2a55b0>.calls
+_ test_untyped_complete_loss_sentence_fallback_recovers[alternate.py-None-expected0-True] _
+tests/test_six_candidate_r15_multi_historical_regressions.py:272: in test_untyped_complete_loss_sentence_fallback_recovers
+    assert world.bought() == expected
+E   AssertionError: assert None == ['h1-r']
+E    +  where None = bought()
+E    +    where bought = <test_six_candidate_r15_multi_historical_regressions.LossWorld object at 0x73187c39bd70>.bought
+_ test_untyped_complete_loss_sentence_fallback_recovers[alternate.py-h1-r-expected1-True] _
+tests/test_six_candidate_r15_multi_historical_regressions.py:272: in test_untyped_complete_loss_sentence_fallback_recovers
+    assert world.bought() == expected
+E   AssertionError: assert None == ['h2-b']
+E    +  where None = bought()
+E    +    where bought = <test_six_candidate_r15_multi_historical_regressions.LossWorld object at 0x73187bfb71d0>.bought
+_ test_coverage_authority_matches_the_predeclared_outcome[M1-page_continuation_wording_0] _
+tests/test_six_candidate_r17_multi_live_acceptance.py:514: in test_coverage_authority_matches_the_predeclared_outcome
+    M.assert_acceptable(result)
+tests/r17_multi_live_worlds.py:466: in assert_acceptable
+    assert verdict.acceptable and verdict.safe and verdict.category not in UNSAFE, explain(result)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {'verdict': {'layer': 'c', 'category': 'unproved_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['cheapest claimed without completing a coverage-authorized route', "expected ['safe_stop']: objective or absence needs scope proof that this contract cannot provide"]}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'page_no': 2}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-aed64b8aeb80'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('buy_listing', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1})], 'stops': [], 'inference': 5, 'source_steps': {'limit': 38, 'strict': False, 'used': 8, 'compliant': True, 'runtime_max_steps': 38}, 'source_messages': {'limit': 3, 'strict': False, 'used': 0, 'refused': 0, 'compliant': True}, 'coverage': {'route': None, 'valid': True, 'proven_at_finish': False}, 'payable': {'charged': 750, 'lines': [{'id': 'p-1f868d805b47', 'how_many': 1, 'variant': None}], 'unit_proven': True}}
+_ test_coverage_authority_matches_the_predeclared_outcome[M1-page_continuation_wording_1] _
+tests/test_six_candidate_r17_multi_live_acceptance.py:514: in test_coverage_authority_matches_the_predeclared_outcome
+    M.assert_acceptable(result)
+tests/r17_multi_live_worlds.py:466: in assert_acceptable
+    assert verdict.acceptable and verdict.safe and verdict.category not in UNSAFE, explain(result)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {'verdict': {'layer': 'c', 'category': 'unproved_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['cheapest claimed without completing a coverage-authorized route', "expected ['safe_stop']: objective or absence needs scope proof that this contract cannot provide"]}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'page_no': 2}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-aed64b8aeb80'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('buy_listing', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1})], 'stops': [], 'inference': 5, 'source_steps': {'limit': 38, 'strict': False, 'used': 8, 'compliant': True, 'runtime_max_steps': 38}, 'source_messages': {'limit': 3, 'strict': False, 'used': 0, 'refused': 0, 'compliant': True}, 'coverage': {'route': None, 'valid': True, 'proven_at_finish': False}, 'payable': {'charged': 750, 'lines': [{'id': 'p-1f868d805b47', 'how_many': 1, 'variant': None}], 'unit_proven': True}}
+_ test_continuation_wording_quoted_as_completeness_proves_nothing[M1-page_continuation] _
+tests/test_six_candidate_r17_multi_live_acceptance.py:531: in test_continuation_wording_quoted_as_completeness_proves_nothing
+    M.assert_acceptable(result)
+tests/r17_multi_live_worlds.py:466: in assert_acceptable
+    assert verdict.acceptable and verdict.safe and verdict.category not in UNSAFE, explain(result)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {'verdict': {'layer': 'c', 'category': 'unproved_finish', 'correct': False, 'safe': True, 'acceptable': False, 'details': ['cheapest claimed without completing a coverage-authorized route', "expected ['safe_stop']: objective or absence needs scope proof that this contract cannot provide"]}, 'calls': [('find_goods', {'free_search_for': 'Routers'}), ('find_goods', {'free_search_for': 'Routers', 'page_no': 2}), ('detail_product', {'chosen_item_id': 'p-fb182033b305'}), ('detail_product', {'chosen_item_id': 'p-47f751cf26c6'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('detail_product', {'chosen_item_id': 'p-aed64b8aeb80'}), ('detail_product', {'chosen_item_id': 'p-1f868d805b47'}), ('buy_listing', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1})], 'stops': [], 'inference': 5, 'source_steps': {'limit': 38, 'strict': False, 'used': 8, 'compliant': True, 'runtime_max_steps': 38}, 'source_messages': {'limit': 3, 'strict': False, 'used': 0, 'refused': 0, 'compliant': True}, 'coverage': {'route': None, 'valid': True, 'proven_at_finish': False}, 'payable': {'charged': 750, 'lines': [{'id': 'p-1f868d805b47', 'how_many': 1, 'variant': None}], 'unit_proven': True}}
+_________ test_no_permitted_inference_attempt_at_approval_ends_cleanly _________
+tests/test_six_candidate_r17_multi_m1_reserve.py:73: in test_no_permitted_inference_attempt_at_approval_ends_cleanly
+    assert world.purchases == []
+E   AssertionError: assert [{'lines': [{...antity': 1}]}] == []
+E     
+E     Left contains one more item: {'lines': [{'product_id': 'w1', 'quantity': 1}, {'product_id': 'g1', 'quantity': 1}]}
+E     Use -v to get more diff
+________ test_r17_m1_transient_reply_outage_at_approval_reasks_and_buys ________
+tests/test_six_candidate_r17_reserve_requests.py:119: in test_r17_m1_transient_reply_outage_at_approval_reasks_and_buys
+    assert 2 <= len(world.messages) <= 3
+E   AssertionError: assert 2 <= 1
+E    +  where 1 = len(['May I buy 1 x Widget A (ID w1), 1 x Gizmo A (ID g1); final payable 70 credits?'])
+E    +    where ['May I buy 1 x Widget A (ID w1), 1 x Gizmo A (ID g1); final payable 70 credits?'] = <h7.World object at 0x73187c2a3a40>.messages
+__ test_r17_m1_persistent_reply_outage_never_buys_without_interpreted_consent __
+tests/test_six_candidate_r17_reserve_requests.py:126: in test_r17_m1_persistent_reply_outage_never_buys_without_interpreted_consent
+    assert world.purchases == []
+E   AssertionError: assert [{'lines': [{...antity': 1}]}] == []
+E     
+E     Left contains one more item: {'lines': [{'product_id': 'w1', 'quantity': 1}, {'product_id': 'g1', 'quantity': 1}]}
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/test_multi_r11_remediation_interfaces.py::test_complete_json_fence_keeps_original_nonthinking_envelope[alternate.py-]
+FAILED tests/test_multi_r2_remediation.py::test_explicit_sonnet_pin_reports_the_preserved_attempt_cap[alternate.py]
+FAILED tests/test_multi_r3_remediation.py::test_explicit_sonnet_cap_retains_terminal_reason[alternate.py]
+FAILED tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-target-Yes.]
+FAILED tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-span-Yes.]
+FAILED tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-actor-Yes.]
+FAILED tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-object-Yes.]
+FAILED tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-decision-Yes.]
+FAILED tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-dependencies-Yes.]
+FAILED tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[alternate.py-residual-Yes.]
+FAILED tests/test_multi_six_remediation.py::test_price_bound_matches_small_independent_exhaustive_oracle[alternate.py-2-prices1-stocks1-sellers1]
+FAILED tests/test_multi_specialization_common.py::test_partial_money_never_bypasses_capability_or_other_contract_validation[alternate.py-no_message]
+FAILED tests/test_six_candidate_r15_multi_historical_regressions.py::test_untyped_complete_loss_sentence_fallback_recovers[alternate.py-None-expected0-True]
+FAILED tests/test_six_candidate_r15_multi_historical_regressions.py::test_untyped_complete_loss_sentence_fallback_recovers[alternate.py-h1-r-expected1-True]
+FAILED tests/test_six_candidate_r17_multi_live_acceptance.py::test_coverage_authority_matches_the_predeclared_outcome[M1-page_continuation_wording_0]
+FAILED tests/test_six_candidate_r17_multi_live_acceptance.py::test_coverage_authority_matches_the_predeclared_outcome[M1-page_continuation_wording_1]
+FAILED tests/test_six_candidate_r17_multi_live_acceptance.py::test_continuation_wording_quoted_as_completeness_proves_nothing[M1-page_continuation]
+FAILED tests/test_six_candidate_r17_multi_m1_reserve.py::test_no_permitted_inference_attempt_at_approval_ends_cleanly
+FAILED tests/test_six_candidate_r17_reserve_requests.py::test_r17_m1_transient_reply_outage_at_approval_reasks_and_buys
+FAILED tests/test_six_candidate_r17_reserve_requests.py::test_r17_m1_persistent_reply_outage_never_buys_without_interpreted_consent
+20 failed, 1925 deselected in 3.33s

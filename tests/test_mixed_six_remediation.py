@@ -93,8 +93,18 @@ MALFORMED={
 @pytest.mark.parametrize('name',MALFORMED)
 def test_malformed_proposals_are_bounded_and_do_not_escape_or_dispatch(alt,monkeypatch,name):
     class Bad(TransactionProxy):
-        def adapt(self,p,s):MALFORMED[name](p)
-    world=CartWorld();assert run(alt,world,monkeypatch,Bad)==[];assert world.calls==[] and len(world.requests)<=9
+        def adapt(self,p,s):
+            if name=='objective-null' and not isinstance(p.get('goals'),dict):return
+            MALFORMED[name](p)
+    world=CartWorld();history=run(alt,world,monkeypatch,Bad)
+    if name=='objective-null':
+        # R18 plan section 1 (objective: a goal without a superlative acquires no objective; frozen
+        # test_x1_goal_without_objective_acquires_none_and_completes[null]): this request states no superlative, so a
+        # null objective is the honest absence of one and the order completes (the null objective is applied to every
+        # proposal that carries goals). Every other shape stays malformed: bounded, nothing dispatched.
+        assert world.finished and world.bought==['a'],world.calls
+        return
+    assert history==[];assert world.calls==[] and len(world.requests)<=9
 
 def test_install_is_atomic_and_grouped_withdrawal_is_checked_before_question(alt):
     _,w,_=ready(alt);before=copy.deepcopy(w.goals);interfaces=copy.deepcopy(w.interfaces)
@@ -206,7 +216,10 @@ def test_one_unambiguous_json_wrapper_can_complete(alt,monkeypatch,wrapper):
             if path!='/environment/call':
                 message=result.data['choices'][0]['message'];message['content']=('```json\n'+message['content']+'\n```') if wrapper=='fenced' else 'Here is the result:\n'+message['content']
             return result
-    world=CartWorld();run(alt,world,monkeypatch,Wrapped);assert world.finished and world.bought==['a']
+    # R18 plan section 2 (common: a reply is accepted only as a single JSON object followed by whitespace; frozen Kevin
+    # b_code_fence and b_leading_prose replays expect a stop): a wrapped reply is never accepted as-is. With every reply
+    # wrapped, the bounded same-model repair cannot recover and no order is placed.
+    world=CartWorld();run(alt,world,monkeypatch,Wrapped);assert not world.bought
 
 def test_sdk_one_attempt_is_real_http_and_timeout_is_dispatch_bounded(alt,monkeypatch,tmp_path):
     import src.agent.proxy_client as sdk

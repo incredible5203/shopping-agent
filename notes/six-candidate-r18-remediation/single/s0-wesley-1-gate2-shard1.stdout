@@ -1,0 +1,56 @@
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 14%]
+.....................F...F.............................................. [ 19%]
+...................FF................................................... [ 24%]
+........................................................................ [ 29%]
+........................................................................ [ 34%]
+........................................................................ [ 39%]
+........................................................................ [ 44%]
+........................................................................ [ 49%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 64%]
+........................................................................ [ 69%]
+........................................................................ [ 74%]
+........................................................................ [ 79%]
+........................................................................ [ 84%]
+........................................................................ [ 89%]
+........................................................................ [ 94%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+=================================== FAILURES ===================================
+E   AssertionError: [{'event': 'context_budget', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, {'event': 'inference',...stage': 'compile', ...}, {'event': 'inference', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...]
+    assert False is ('whole_fence' == 'whole_fence'
+     +  where False = bool([])
+     +    where [] = <test_independent_family_contracts.World object at 0x7a74f2156150>.purchases
+      
+        whole_fence)
+/work/_tensor/oro/private/oro/tests/test_single_r11_remediation.py:167: AssertionError: [{'event': 'context_budget', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, {'event': 'inference',...stage': 'compile', ...}, {'event': 'inference', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, ...]
+E   AssertionError: [{'event': 'inference', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v22', 'step...erence', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v22', 'step': 0, ...}, ...]
+    assert False is ('whole_fence' == 'whole_fence'
+     +  where False = bool([])
+     +    where [] = <test_independent_family_contracts.World object at 0x7a74f1f63b90>.purchases
+      
+        whole_fence)
+/work/_tensor/oro/private/oro/tests/test_single_r11_remediation.py:167: AssertionError: [{'event': 'inference', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v22', 'step...erence', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v22', 'step': 0, ...}, ...]
+E   AssertionError: assert 'ClassDef(nam...pe_params=[])' == 'ClassDef(nam...pe_params=[])'
+      
+      Skipping 3801 identical leading characters in diff, use -v to show
+      - words=[])), Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='estimated_spend', ctx=Store())], value=Call(func=Name(id='Decimal', ctx=Load()), args=[Constant(value=0)], keywords=[]))], decorator_list=[], type_params=[]), Assign(targets=[Name(id='CALL_PRICE', ctx=Store())], value=Dict(keys=[Name(id='LIGHT', ctx=Load()), Name(id='SPECIALIST', ctx=Load()), Name(id='FALLBACK', ctx=Load())], values=[Call(func=Name(id='Decimal', ctx=Load()), args=[Constant(value='0.0012')], keywords=[]), Call...
+      
+      ...Full output truncated, use '-vv' to show
+/work/_tensor/oro/private/oro/tests/test_single_r11_remediation.py:332: AssertionError: assert 'ClassDef(nam...pe_params=[])' == 'ClassDef(nam...pe_params=[])'
+E   AssertionError: assert 'ClassDef(nam...pe_params=[])' == 'ClassDef(nam...pe_params=[])'
+      
+      Skipping 2733 identical leading characters in diff, use -v to show
+      - )), attr='rejection', ctx=Store()), Attribute(value=Name(id='self', ctx=Load()), attr='served_model', ctx=Store())], value=Constant(value=None)), Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='cost', ctx=Store())], value=Call(func=Name(id='Decimal', ctx=Load()), args=[Constant(value=0)], keywords=[])), Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='unpriced', ctx=Store()), Attribute(value=Name(id='self', ctx=Load()), attr='uncertain', ctx=Store())], value=Constant...
+      
+      ...Full output truncated, use '-vv' to show
+/work/_tensor/oro/private/oro/tests/test_single_r11_remediation.py:332: AssertionError: assert 'ClassDef(nam...pe_params=[])' == 'ClassDef(nam...pe_params=[])'
+=========================== short test summary info ============================
+FAILED tests/test_single_r11_remediation.py::test_outer_json_fence_is_only_a_format_adapter[primary-whole_fence]
+FAILED tests/test_single_r11_remediation.py::test_outer_json_fence_is_only_a_format_adapter[alternate-whole_fence]
+FAILED tests/test_single_r11_remediation.py::test_small_budget_completion_is_a_same_input_native_gain[primary]
+FAILED tests/test_single_r11_remediation.py::test_small_budget_completion_is_a_same_input_native_gain[alternate]
+4 failed, 1447 passed in 220.61s (0:03:40)

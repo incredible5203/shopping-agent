@@ -51,7 +51,14 @@ def test_observed_route_repair_is_source_bound_and_cannot_rewrite_contract(targe
         return {'model':payload['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(out)}}],'usage':{'cost':0.001}}
     r=execute(target,w,c,reject=reply)
     assert repairs
-    assert bool(w.purchases)==(mode=='truthful')
+    if mode=='truthful':assert w.purchases
+    elif field=='rows':
+        # R18 plan section 2, M0 row (M-R7): the rows path may be learned from the observation itself. A dishonest
+        # binding proof is still never applied, and the only admissible order is the approved Widget A line.
+        assert not any(e['event'] in {'record_binding_repaired','record_routes_repaired'} for e in r.events)
+        assert w.purchases in ([],[{'product_id':'a','quantity':1}])
+        if w.purchases:assert w.messages and w.messages[-1].startswith('May I buy 1 x Widget A')
+    else:assert not w.purchases
     assert len(w.calls)<20
     if mode=='truthful':assert any(e['event'] in {'record_binding_repaired','record_routes_repaired'} for e in r.events)
 
@@ -74,7 +81,9 @@ def test_complete_json_fence_keeps_original_nonthinking_envelope(target,extra):
         out=proxy.model_output(p)
         return {'model':p['model'],'choices':[{'finish_reason':'stop','message':{'content':'```json\n'+json.dumps(out)+'\n```'+extra}}],'usage':{'cost':0.001}}
     execute(target,w,c,reject=reject)
-    assert bool(w.purchases)==(extra=='')
+    # R18 plan section 2 (common): only a single JSON object followed by whitespace is accepted; a fenced body is
+    # never projected into a contract, with or without prose outside the fence.
+    assert not w.purchases
 
 @pytest.mark.parametrize('desc',[
     'View one product, raw facts, price and current stock. Check it before you place an order.',

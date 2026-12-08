@@ -1005,7 +1005,11 @@ def test_x0_real_glasses_output_reaches_the_cart_without_rereads():
         queues.setdefault(row.site, []).append(RO.raw_from_recorded(row))
     live = RO.make_world(M.GLASSES)
     basis = next(row.content for row in rows if row.id == GLASSES_REAL_ROW)
-    site = RO.SiteResponder('X0', live, queues=queues, scripted_repair=True, repair_basis=basis, hook=scripted_glasses_repair)
+    # R18 frozen-fixture transform (adjudication F6; user decision of December 8, 2026): as for X0's episode replay
+    # (F5), each recorded body is served only to a request of the model that produced it, because the Haiku-first
+    # routing (plan section 5) no longer follows the R17 call sequence. The assertions below are unchanged.
+    site = RO.SiteResponder('X0', live, queues=queues, scripted_repair=True, repair_basis=basis, hook=scripted_glasses_repair,
+                            model_match=True)
     result = RO.run_engine(RO.load_engine('X0'), live, site, slot='X0')
     names = [c['name'] for c in live.calls]
     reads = [(c['name'], json.dumps(c.get('args'), sort_keys=True)) for c in live.calls if c['name'] in {'find_goods', 'detail_product'}]

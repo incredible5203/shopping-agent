@@ -115,5 +115,8 @@ def test_frozen_model_policy_and_native_scheduler_asts(filename,name):
     names=['InferenceModelPolicy']+(['schedule_observed_question'] if name=='X0' else ['choose_action','progress'])
     for key in names:
         def find(text):return [ast.dump(node,include_attributes=False) for node in ast.walk(ast.parse(text)) if isinstance(node,(ast.ClassDef,ast.FunctionDef)) and node.name==key]
-        assert find(old) and find(old)==find(current),key
+        # R18 plan section 5: only InferenceModelPolicy of a source authorised in model-policy-deltas.json may change
+        # (checkpoint.py reports it); the native scheduler methods stay exactly preserved.
+        authorised=key=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in __import__('json').loads((Path(__file__).resolve().parents[1]/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']
+        assert find(old) and find(current) and (authorised or find(old)==find(current)),key
     assert len(current.encode())<900000

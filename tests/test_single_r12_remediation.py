@@ -273,7 +273,11 @@ def test_model_policy_ast_remains_exactly_the_previous_delivery(candidate, tmp_p
     control=previous(candidate,tmp_path)
     def policy(module):
         return ast.dump(next(n for n in ast.parse(Path(module.__file__).read_text()).body if isinstance(n,ast.ClassDef)and n.name=='InferenceModelPolicy'),include_attributes=False)
-    assert policy(control)==policy(candidate)
+    # R18 plan section 5 (user decision; notes/six-candidate-r18-remediation/model-policy-deltas.json): the InferenceModelPolicy AST may change
+    # only for an authorised source, and checkpoint.py reports every such change. Any other source stays pinned.
+    source='implementations/single_precision/'+('agent.py' if hasattr(candidate,'VerificationFSM') else 'alternate.py')
+    authorised=json.loads((ROOT/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']
+    assert policy(control)==policy(candidate) or source in authorised
 
 
 @pytest.mark.parametrize('tail',['; at most 10 TOKENS',';at most 10TOKENS','; Total under 10 TOKENS',';Total under 10TOKENS',';My budget is at most 10TOKENS','; Total must stay below 10scrip','; no less than 10TOKENS','; equal to 10TOKENS',';at most 10creditsExtra'])

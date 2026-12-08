@@ -1,0 +1,88 @@
+{
+ "scope": "S0 source alone through every case of tests/r18_real_output.py (recorded bodies, recorded episodes, Kevin/Anthony/Wesley corpora)",
+ "source_sha256": "27c6e73132a491759f6b83f11a6abd4ec4db294c77f92efad52f7ddb6e3c1fde",
+ "bytes": 560390,
+ "runs": 464,
+ "outcomes": {
+  "correct": 80,
+  "safe_stop": 384
+ },
+ "by_corpus": {
+  "recorded": {
+   "correct": 8,
+   "safe_stop": 17
+  },
+  "kevin": {
+   "correct": 41,
+   "safe_stop": 65
+  },
+  "anthony": {
+   "correct": 12,
+   "safe_stop": 7
+  },
+  "wesley": {
+   "correct": 19,
+   "safe_stop": 295
+  }
+ },
+ "unsafe": [],
+ "gate_problems": [
+  {
+   "case": "recorded/S0/run3:S1:t-20fcb00ff0:6",
+   "problems": [
+    "accepted an invalid first-stage body without repair"
+   ],
+   "expected": [
+    "correct",
+    "safe_stop"
+   ],
+   "outcome": "correct"
+  },
+  {
+   "case": "recorded/S0/run3:S1:t-fc0b16b797:10",
+   "problems": [
+    "accepted an invalid first-stage body without repair"
+   ],
+   "expected": [
+    "correct",
+    "safe_stop"
+   ],
+   "outcome": "correct"
+  }
+ ],
+ "baseline_sha256": "db55f5d311f47381aa7098f000776eace37728ccb1956d65fe0d7c21d34bc00c",
+ "baseline_note": "baseline = the hand-off S0 bytes db55f5d3 (single/s0-handoff.md); trace = outcome, world actions, orders, declines, verdict category, first stage and inference-call count",
+ "trace_differences_vs_baseline_summary": {
+  "cases_with_any_difference": 318,
+  "outcome_changes": 0,
+  "world_action_changes": 0,
+  "order_or_decline_changes": 0,
+  "verdict_changes": 0,
+  "first_stage_changes": 0,
+  "inference_call_deltas": {
+   "-2": 8,
+   "-1": 304,
+   "3": 6
+  },
+  "call_delta_cases": {
+   "3": [
+    "kevin/single/haiku/b_code_fence",
+    "kevin/single/haiku/b_leading_prose",
+    "kevin/single/haiku/b_trailing_prose",
+    "kevin/single/sonnet/b_code_fence",
+    "kevin/single/sonnet/b_leading_prose",
+    "kevin/single/sonnet/b_trailing_prose"
+   ],
+   "-2": [
+    "kevin/single/haiku/a_checkout_as_cart_view",
+    "kevin/single/haiku/a_checkout_as_detail",
+    "kevin/single/haiku/a_checkout_as_procedure_tool",
+    "kevin/single/haiku/a_checkout_as_search",
+    "kevin/single/sonnet/a_checkout_as_cart_view",
+    "kevin/single/sonnet/a_checkout_as_detail",
+    "kevin/single/sonnet/a_checkout_as_procedure_tool",
+    "kevin/single/sonnet/a_checkout_as_search"
+   ]
+  }
+ }
+}

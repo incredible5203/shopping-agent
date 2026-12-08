@@ -216,7 +216,11 @@ def test_same_context_read_bound_preserves_refresh_after_actual_change(mixed):
     observe(value,record(currency='credits'),step=1)
     observe(value,record(currency='credits'),step=2)
     assert not value.guard('ReadItem',{'id':'a'},steps_left=12)[0]
-    value.approval_floor=3
+    # R18 plan section 4 (X0: remove the repeated page and product rereads): a requirement, procedure, approval or
+    # cart revision changes what is wanted from evidence already read, never what the store returns for the same
+    # record, so it no longer licenses an identical read. The actual change that must still allow the refresh is a
+    # store event (here an unscoped one at step 3); the purchase gate's post-approval refresh is kept separately.
+    value.event_floor=3
     assert value.guard('ReadItem',{'id':'a'},steps_left=12)[0]
 
 

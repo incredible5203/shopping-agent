@@ -1,0 +1,96 @@
+{
+ "label": "s0-wesley-1",
+ "s0_source": {
+  "path": "implementations/single_precision/agent.py",
+  "identity": "single_precision.verification_fsm.v25",
+  "bytes": 560390,
+  "sha256": "27c6e73132a491759f6b83f11a6abd4ec4db294c77f92efad52f7ddb6e3c1fde"
+ },
+ "environment": {
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "PYTHONPATH": "/tmp/oro-private-test-deps",
+  "ORO_PARITY_ARTIFACTS": "0"
+ },
+ "gate1": {
+  "selection": "the 606 entries of single/s0-gate1-3.json (141 S0 acceptance nodes, 464 [S0: replay nodes, tests/test_six_candidate_r18_single_s0_obligations.py) plus tests/test_six_candidate_r18_single_s0_search.py",
+  "inputs_stable": true,
+  "inputs_sha256": {
+   "implementations/single_precision/alternate.py": "7ef7be233c76a6d94b4f6d463593e394daf347951eafba84a6a63c33a1b0acd6",
+   "implementations/single_precision/agent.py": "27c6e73132a491759f6b83f11a6abd4ec4db294c77f92efad52f7ddb6e3c1fde"
+  },
+  "nodes": 679,
+  "passed": 676,
+  "failed": 3,
+  "failures": [
+   {
+    "node": "tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[S0:recorded/S0/run3:S1:t-20fcb00ff0:6]",
+    "classification": "frozen-fixture conflict A: check() rejects the same-model repair of a prose body"
+   },
+   {
+    "node": "tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[S0:recorded/S0/run3:S1:t-fc0b16b797:10]",
+    "classification": "frozen-fixture conflict A: check() rejects the same-model repair of a prose body"
+   },
+   {
+    "node": "tests/test_six_candidate_r18_single_acceptance.py::test_real_body_d1_boundary_finishes_with_the_best_verified_candidate[S0]",
+    "classification": "frozen-fixture conflict: boundary_factory builds a direct world for a body that binds cart tools (s0-handoff.md transform)"
+   }
+  ]
+ },
+ "gate2": {
+  "selection": "the 64 files of single/s0-gate2-3.json",
+  "inputs_stable": true,
+  "inputs_sha256": {
+   "implementations/single_precision/alternate.py": "7ef7be233c76a6d94b4f6d463593e394daf347951eafba84a6a63c33a1b0acd6",
+   "implementations/single_precision/agent.py": "27c6e73132a491759f6b83f11a6abd4ec4db294c77f92efad52f7ddb6e3c1fde"
+  },
+  "nodes": 9232,
+  "passed": 9213,
+  "failed": 19,
+  "s0_failures": [
+   {
+    "node": "tests/test_independent_family_contracts.py::test_known_provider_rejection_does_not_disable_future_specialist[single_precision]",
+    "classification": "conflict: plan section 5 (Haiku first); draft T1 passes on these bytes"
+   },
+   {
+    "node": "tests/test_single_r11_remediation.py::test_outer_json_fence_is_only_a_format_adapter[primary-whole_fence]",
+    "classification": "conflict: plan section 2 (one JSON object, no fence unwrap); frozen kevin b_code_fence expects safe_stop"
+   },
+   {
+    "node": "tests/test_single_r11_remediation.py::test_small_budget_completion_is_a_same_input_native_gain[primary]",
+    "classification": "conflict: plan section 5 authorised model-policy AST change (behaviour assertions pass; line 332 AST equality fails)"
+   },
+   {
+    "node": "tests/test_single_r12_remediation.py::test_model_policy_ast_remains_exactly_the_previous_delivery[primary]",
+    "classification": "conflict: plan section 5 authorised model-policy AST change"
+   },
+   {
+    "node": "tests/test_single_six_remediation.py::test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch[primary-fenced]",
+    "classification": "conflict: plan sections 3 and 5 (same-model repair succeeds on Haiku, so no Sonnet call); purchase still happens"
+   },
+   {
+    "node": "tests/test_six_candidate_r18_single_acceptance.py::test_real_body_d1_boundary_finishes_with_the_best_verified_candidate[S0]",
+    "classification": "frozen-fixture conflict: boundary_factory builds a direct world for a body that binds cart tools (s0-handoff.md transform)"
+   },
+   {
+    "node": "tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[single_precision.agent.py]",
+    "classification": "conflict: plan section 5 (Haiku first); draft T1 passes on these bytes"
+   }
+  ],
+  "s1_failures": [
+   "tests/test_single_r11_remediation.py::test_outer_json_fence_is_only_a_format_adapter[alternate-whole_fence]",
+   "tests/test_single_r11_remediation.py::test_small_budget_completion_is_a_same_input_native_gain[alternate]",
+   "tests/test_single_r12_remediation.py::test_model_policy_ast_remains_exactly_the_previous_delivery[alternate]",
+   "tests/test_six_candidate_r17_single_s1_guards.py::test_unreachable_coverage_stops_the_traversal_early",
+   "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[False-10]",
+   "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[False-6]",
+   "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[False-8]",
+   "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[True-10]",
+   "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[True-6]",
+   "tests/test_six_candidate_r17_single_s1_round2.py::test_unproved_optimum_is_never_bought_at_tight_limits[True-8]"
+  ],
+  "other_failures_not_judged": [
+   "tests/test_independent_family_contracts.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer]",
+   "tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer.agent.py]"
+  ]
+ }
+}

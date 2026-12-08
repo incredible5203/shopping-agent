@@ -1,0 +1,43 @@
+X0 gate 2 on 7dad89e9cdcd82a55ffaf97845eec874734604bb1c0820052f5d5a609033f106: the 50 files of scratchpad/x0/gate2b-files.txt, whole files, checkout tests (no F5/F6), 8 shards. All six source hashes identical before and after the run.
+Totals: 5173 passed, 19 failed, 4 errors.
+331 passed in 88.15s (0:01:28)
+6 failed, 806 passed in 271.71s (0:04:31)
+3 failed, 671 passed in 177.32s (0:02:57)
+4 failed, 830 passed in 213.55s (0:03:33)
+2 failed, 318 passed in 90.15s (0:01:30)
+520 passed, 4 errors in 157.18s (0:02:37)
+1 failed, 804 passed in 221.94s (0:03:41)
+3 failed, 893 passed in 303.08s (0:05:03)
+
+Failed and errored nodes:
+ERROR tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-110-True-False]
+ERROR tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-None-False]
+ERROR tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-True-True]
+ERROR tests/test_wesley_delivery.py::test_generated_candidate_rejects_unresolved_actual_store_change[active_v2]
+FAILED tests/test_independent_family_contracts.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer]
+FAILED tests/test_independent_family_contracts.py::test_known_provider_rejection_does_not_disable_future_specialist[single_precision]
+FAILED tests/test_mixed_r10_remediation.py::test_omitted_money_metadata_is_not_an_escape_from_other_request_validation[incomplete-agent.py-X0]
+FAILED tests/test_mixed_r10_remediation.py::test_recorded_model_policy_ast_matches_exact_pre_repair_git_control[agent.py-X0]
+FAILED tests/test_mixed_r11_remediation.py::test_model_and_optional_policy_ast_unchanged_from_exact_reviewed_checkpoint[agent.py-X0]
+FAILED tests/test_mixed_r12_remediation.py::test_fixed_native_specialization_and_model_policy_asts_are_preserved[agent.py-methods0]
+FAILED tests/test_mixed_r12_remediation.py::test_x0_null_noop_procedure_patch_cannot_invent_missing_initial_approval_proof[True]
+FAILED tests/test_mixed_six_remediation.py::test_malformed_proposals_are_bounded_and_do_not_escape_or_dispatch[objective-null]
+FAILED tests/test_mixed_six_remediation.py::test_one_unambiguous_json_wrapper_can_complete[fenced]
+FAILED tests/test_mixed_six_remediation.py::test_one_unambiguous_json_wrapper_can_complete[prose]
+FAILED tests/test_mixed_v2_remediation.py::test_same_context_read_bound_preserves_refresh_after_actual_change
+FAILED tests/test_six_candidate_r13_mixed_contracts.py::test_frozen_model_policy_and_native_scheduler_asts[agent.py-X0]
+FAILED tests/test_six_candidate_r14_mixed_acceptance.py::test_null_mandatory_procedures_never_becomes_empty_permission
+FAILED tests/test_six_candidate_r14_mixed_protocol.py::test_frozen_policy_and_native_specialization_body_preserved[agent.py-X0]
+FAILED tests/test_six_candidate_r17_mixed_live_acceptance.py::test_s6_roster_ample_key_valid_path[X0]
+FAILED tests/test_six_candidate_r17_mixed_live_acceptance.py::test_s6_roster_temporary_reservations_are_not_exhaustion[X0]
+FAILED tests/test_six_candidate_r18_mixed_acceptance.py::test_x0_real_glasses_output_reaches_the_cart_without_rereads
+FAILED tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer.agent.py]
+FAILED tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[single_precision.agent.py]
+
+Source hashes:
+7dad89e9cdcd82a55ffaf97845eec874734604bb1c0820052f5d5a609033f106  implementations/mixed_adaptive/agent.py
+fcd81127ba96e72e13a8f2e46c50d02fb285841bcaa0a9183891dd44c641d2ee  implementations/multi_optimizer/agent.py
+27c6e73132a491759f6b83f11a6abd4ec4db294c77f92efad52f7ddb6e3c1fde  implementations/single_precision/agent.py
+332f09d941c00e9f464452b3e2eca763f93e6213ffc864743fe7412e2f2c2c37  implementations/mixed_adaptive/alternate.py
+478a85bf9e06c015b9d0336c0339257a4963bf9519a17203729a6a3f0e6097ce  implementations/multi_optimizer/alternate.py
+635776f69de25264906b2c3676c9d0e56fae9a82fd73cc32bf61210339a2f2bf  implementations/single_precision/alternate.py

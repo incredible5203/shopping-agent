@@ -1,0 +1,16 @@
+.......................F..F............................................. [ 71%]
+.............................                                            [100%]
+=================================== FAILURES ===================================
+E   AssertionError: {'slot': 'S0', 'task': 't-0040fbe66b', 'label': 'case:single/D1/S0', 'first_stage': {'result': 'stated_stop', 'reason': 'repair_changed_uncited_fields/compile'}, ...}
+    assert [] == ['p-aed64b8aeb80']
+      
+      Right contains one more item: 'p-aed64b8aeb80'
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_single_acceptance.py:690: AssertionError: {'slot': 'S0', 'task': 't-0040fbe66b', 'label': 'case:single/D1/S0', 'first_stage': {'result': 'stated_stop', 'reason': 'repair_changed_uncited_fields/compile'}, ...}
+E   AssertionError: {'case': 'recorded/S0/run3:S1:t-fc0b16b797:10', 'slot': 'S0', 'problems': ['accepted an invalid first-stage body without repair'], 'expected': ['correct', 'safe_stop'], ...}
+    assert not ['accepted an invalid first-stage body without repair']
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'recorded/S0/run3:S1:t-fc0b16b797:10', 'slot': 'S0', 'problems': ['accepted an invalid first-stage body without repair'], 'expected': ['correct', 'safe_stop'], ...}
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r18_single_acceptance.py::test_real_body_d1_boundary_finishes_with_the_best_verified_candidate[S0]
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[S0:recorded/S0/run3:S1:t-fc0b16b797:10]
+2 failed, 99 passed in 17.27s

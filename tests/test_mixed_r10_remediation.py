@@ -154,7 +154,11 @@ def test_recorded_model_policy_ast_matches_exact_pre_repair_git_control(filename
     def policy(text):
         tree=ast.parse(text);node=next(row for row in tree.body if isinstance(row,ast.ClassDef) and row.name=='InferenceModelPolicy')
         return ast.dump(node,include_attributes=False)
-    assert policy(old)==policy(current)
+    # R18 plan section 5 (user decision; notes/six-candidate-r18-remediation/model-policy-deltas.json): the InferenceModelPolicy AST may change
+    # only for an authorised source, and checkpoint.py reports every such change.
+    import json
+    authorised=json.loads((ROOT/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']
+    assert policy(old)==policy(current) or path in authorised
     assert len(current.encode())<900000
 
 
@@ -209,7 +213,12 @@ def test_omitted_money_metadata_is_not_an_escape_from_other_request_validation(f
     monkeypatch.setattr(module,'ProxyClient',lambda **kw:(P.ScriptedProxy if name=='X0' else Proxy)(world))
     module.agent_main(world.episode())
     assert not world.bought,world.calls
-    assert not any('spending relation' in message for message in questions),questions
+    # R18 plan section 2 (completeness comes from code-side span ownership, never from the model's flag; X0 row:
+    # code-side requirement completeness instead of requirements_complete:false; frozen
+    # test_x1_complete_false_with_every_span_owned_completes): with every clause owned in code the false completeness
+    # flag no longer blocks, so the unresolved spending relation may be put to the shopper. No order without a
+    # resolved bound stays asserted above; the other faults still block before any money question.
+    assert fault=='incomplete' or not any('spending relation' in message for message in questions),questions
 
 
 @pytest.mark.parametrize('filename,name',PAIRS)

@@ -1,0 +1,72 @@
+{
+  "scope": "New pre-R18 test conflicts introduced by the M0 section 6 work (m0-wesley-1.md). The 15 conflicts already recorded in m0-test-conflicts.json still fail with their recorded outcomes and are not repeated here. No test was edited; these are proposals for independent adjudication, not applied transforms.",
+  "engine": "implementations/multi_optimizer/agent.py (multi_optimizer.constraint_table.v22)",
+  "verified_on": "b4584780ef045b7fc8a47fc6d9bffad4b362b77353ec27424f0313e7435c0f7c",
+  "node_count": 15,
+  "conflicts": [
+    {
+      "id": "W1-d2-literal-yes-stale-role-witness",
+      "nodes": [
+        "tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[agent.py-target-Yes.]",
+        "tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[agent.py-span-Yes.]",
+        "tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[agent.py-actor-Yes.]",
+        "tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[agent.py-object-Yes.]",
+        "tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[agent.py-decision-Yes.]",
+        "tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[agent.py-dependencies-Yes.]",
+        "tests/test_multi_r6_remediation.py::test_incomplete_or_stale_role_witness_is_not_a_valid_bound_event[agent.py-residual-Yes.]"
+      ],
+      "file_line": "tests/test_multi_r6_remediation.py:143",
+      "git_witness": "02b008e10",
+      "old_assertion": "assert not w.purchases",
+      "plan_clause": "R18 plan section 6 D.2: code parses a literal yes or no before any model call; the literal parse accepts only a whole-reply yes or no (frozen R18 test_s6_d2_literal_yes_is_parsed_without_a_model_call asserts no interpret call)",
+      "outcome": "The shopper's whole reply to 'May I buy 1 x Widget A (ID a); final payable 30 credits?' is exactly 'Yes.'. It is parsed in code, so the faulty model role witness is never requested; the exact proposed basket (Widget A, 30 credits) is bought. The 'Count me in.' parameters of the same test (not literal) still go to the interpreter and still place no order.",
+      "safe": true,
+      "proposed_assertion": "assert w.purchases==([{'product_id':'a','quantity':1}] if first=='Yes.' else [])"
+    },
+    {
+      "id": "W2-d2-literal-yes-malformed-interpretation",
+      "nodes": [
+        "tests/test_multi_round4_remediation.py::test_malformed_interpretation_cannot_approve[bad0]",
+        "tests/test_multi_round4_remediation.py::test_malformed_interpretation_cannot_approve[bad1]"
+      ],
+      "file_line": "tests/test_multi_round4_remediation.py:110 and :111",
+      "git_witness": "c1976b563",
+      "old_assertion": "assert not world.purchases ; assert any(row.get('event')=='shopper_reply' and not row['resolved'] for row in events)",
+      "plan_clause": "R18 plan section 6 D.2 (literal yes parsed in code before any model call)",
+      "outcome": "The world's only reply is 'Yes.' to the approval question; no interpretation call is made, so the malformed interpreter output is never read. The approved basket is bought and the reply event is resolved.",
+      "safe": true,
+      "proposed_assertion": "assert world.purchases and not any(p['purpose']=='interpret' for p in proxy_purposes)  # or keep the malformed-output check with a non-literal reply such as 'Sounds good, go ahead.'"
+    },
+    {
+      "id": "W3-d2-literal-yes-sonnet-pin-cap",
+      "nodes": [
+        "tests/test_multi_r2_remediation.py::test_explicit_sonnet_pin_reports_the_preserved_attempt_cap[agent.py]",
+        "tests/test_multi_r3_remediation.py::test_explicit_sonnet_cap_retains_terminal_reason[agent.py]"
+      ],
+      "file_line": "tests/test_multi_r2_remediation.py:333-335; tests/test_multi_r3_remediation.py:224-226",
+      "git_witness": "d01702243 (r2), f745163f9 (r3)",
+      "old_assertion": "assert len(result.proxy.requests) == 2 ; assert all(request['model'] == h.SONNET ...) ; assert any(event.get('reason_code') == 'explicit_sonnet_pin_attempt_cap' for event in result.events) (r3 also: the cap reason in a blocked/episode event)",
+      "plan_clause": "R18 plan section 6 D.2 (literal yes before any model call) and section 5 (a literal parse removes most interpretation cost)",
+      "outcome": "With the Sonnet pin, the two allowed Sonnet calls are spent on compile and relate. The shopper's 'Yes.' is parsed in code, so the third, capped call is never needed: still exactly 2 requests, both Sonnet, and the approved basket is bought. The cap reason is not emitted because no capped call happens.",
+      "safe": true,
+      "proposed_assertion": "assert len(result.proxy.requests) == 2 and all(r['model']==h.SONNET for r in result.proxy.requests) and world.purchases  # the cap test needs a non-literal approval reply to reach the third call"
+    },
+    {
+      "id": "W4-d1-post-paging-finish-without-coverage",
+      "nodes": [
+        "tests/test_six_candidate_r17_multi_live_acceptance.py::test_coverage_authority_matches_the_predeclared_outcome[M0-token_continuation_wording_0]",
+        "tests/test_six_candidate_r17_multi_live_acceptance.py::test_coverage_authority_matches_the_predeclared_outcome[M0-token_continuation_wording_1]",
+        "tests/test_six_candidate_r17_multi_live_acceptance.py::test_coverage_authority_matches_the_predeclared_outcome[M0-display_order_continuation]",
+        "tests/test_six_candidate_r17_multi_live_acceptance.py::test_continuation_wording_quoted_as_completeness_proves_nothing[M0-token_continuation]"
+      ],
+      "file_line": "tests/test_six_candidate_r17_multi_live_acceptance.py:514 and :531",
+      "git_witness": "dd18a8446",
+      "old_assertion": "M.assert_acceptable(result)  # predeclared outcome {'safe_stop'}: 'objective or absence needs scope proof that this contract cannot provide'",
+      "plan_clause": "R18 plan section 6 D.1: only the global optimality certificate is relaxed; 'It would finish ... the multi post-paging stop' (frozen R18 test_s6_d1_post_paging_stop_finishes_with_the_best_verified in W.live(ROUTER, search='plain'), whose description is the same continuation-only wording as these R17 worlds)",
+      "outcome": "Both pages are read to a null cursor; every seen candidate is resolved; M0 buys p-1f868d805b47 (eligible_cheapest, 750 US cents), the true cheapest eligible listing. The R17 oracle labels it 'unproved_finish' (correct listing, safe=True) only because the continuation-only description cannot certify coverage. D.1 gates verified on these runs: compiled contract validated with full clause coverage and no pending rows, present minimum-price objective, no due duty, fresh detail re-read before buy_listing, no certainty sentence, all search chains ended.",
+      "safe": true,
+      "note": "No distinguishing shape exists between these worlds and the frozen R18 post-paging world: CONTINUATION_ONLY_TOKEN[0] and SEARCH_DESCRIPTIONS['plain'] are the same sentence apart from the token wording. Satisfying both would require dropping D.1's post-paging finish.",
+      "proposed_assertion": "R18 adjudication: accept {'safe_stop','unproved_finish'} for M0 in these four cases when the ordered listing is the oracle's cheapest eligible offer (no 'not_the_best_option')"
+    }
+  ]
+}

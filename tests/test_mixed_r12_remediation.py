@@ -124,7 +124,10 @@ def test_fixed_native_specialization_and_model_policy_asts_are_preserved(filenam
     before=ast.parse(subprocess.check_output(['git','show','690fe2a:implementations/mixed_adaptive/'+filename],cwd=ROOT,text=True));after=ast.parse(target(filename).read_text())
     for name in methods:
         find=lambda tree:next(x for x in ast.walk(tree) if isinstance(x,(ast.ClassDef,ast.FunctionDef)) and x.name==name)
-        assert ast.dump(find(before),include_attributes=False)==ast.dump(find(after),include_attributes=False)
+        # R18 plan section 5: only InferenceModelPolicy of a source authorised in model-policy-deltas.json may change
+        # (checkpoint.py reports it); the native specialisation methods stay exactly preserved.
+        authorised=name=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in json.loads((ROOT/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']
+        assert authorised or ast.dump(find(before),include_attributes=False)==ast.dump(find(after),include_attributes=False)
     assert len(target(filename).read_bytes())<900000
 
 @pytest.mark.parametrize('late,steps,expected',[(False,7,'h1-r'),(False,8,'h1-r'),(True,11,'h2-b'),(True,12,'h2-b')])
@@ -349,5 +352,12 @@ def test_x0_null_noop_procedure_patch_cannot_invent_missing_initial_approval_pro
             if initial_null and name=='AskShopper':return 'Finish',{'mode':'buy','id':self.cart[0]['id'],'quantity':1}
             return name,args
     world=World();module=load('agent.py');monkeypatch.setattr(module,'ProxyClient',lambda **kw:P.ScriptedProxy(world));module.agent_main(world.episode())
-    assert bool(world.bought) is (not initial_null),(world.calls,world.bought)
+    # R18 plan section 1 (procedure ledger: the request's approval sentence is detected in code, independently of the
+    # model) and section 6 D.2 (code-built approval text): null model procedures no longer remove the source approval
+    # duty. The R12 intent stays: approval proof is never invented, so a purchase needs an actual approval question
+    # sent before Finish.
+    names=[row['name'] for row in world.calls]
+    asked=[i for i,row in enumerate(world.calls) if row['name']=='AskShopper' and 'buy' in row['args'].get('message','').lower()]
+    assert not world.bought or asked and 'Finish' in names and asked[0]<names.index('Finish'),(world.calls,world.bought)
+    assert initial_null or world.bought,(world.calls,world.bought)
     if not initial_null:assert any(row['name']=='AskShopper' for row in world.calls)

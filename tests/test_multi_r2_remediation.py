@@ -328,7 +328,10 @@ def test_positive_approval_condition_cannot_be_covered_by_opposite_committed_ato
 
 
 def test_explicit_sonnet_pin_reports_the_preserved_attempt_cap(target):
-    world = h.World([h.product('a', 'Widget A', 30)], QUERY)
+    # R18 plan section 6 D.2: a literal "Yes." needs no model call, so the pinned run would never reach a third
+    # inference. The shopper approves in words the interpreter must read, which keeps the capped third call and its
+    # reported reason reachable.
+    world = h.World([h.product('a', 'Widget A', 30)], QUERY, shopper=lambda text, w: 'Yes, please buy it.')
     result = execute(target, world, contract(), env={'ORO_MINER_MODEL_PIN': h.SONNET})
     assert len(result.proxy.requests) == 2
     assert all(request['model'] == h.SONNET for request in result.proxy.requests)

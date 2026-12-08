@@ -1,0 +1,42 @@
+........................................................................ [  8%]
+........................................................................ [ 17%]
+........................................................................ [ 26%]
+........................................................................ [ 35%]
+.......................F..............F..FF............................. [ 44%]
+........................................................................ [ 53%]
+........................................................................ [ 62%]
+........................................................................ [ 71%]
+........................................................................ [ 80%]
+........................................................................ [ 89%]
+...................FF................................................... [ 98%]
+................                                                         [100%]
+=================================== FAILURES ===================================
+E   assert []
+     +  where [] = <test_independent_family_contracts.World object at 0x7d6718245580>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_semantic_update.py:63: assert []
+E   assert []
+     +  where [] = <test_independent_family_contracts.World object at 0x7d671b237710>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_semantic_update.py:63: assert []
+E   assert []
+     +  where [] = <test_independent_family_contracts.World object at 0x7d671861f770>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_semantic_update.py:63: assert []
+E   assert []
+     +  where [] = <test_independent_family_contracts.World object at 0x7d6718473920>.purchases
+/work/_tensor/oro/private/oro/tests/test_multi_semantic_update.py:63: assert []
+E   AssertionError: assert 2 <= 1
+     +  where 1 = len(['May I buy 1 x Widget A (ID w1), 1 x Gizmo A (ID g1); final payable 70 credits?'])
+     +    where ['May I buy 1 x Widget A (ID w1), 1 x Gizmo A (ID g1); final payable 70 credits?'] = <h7.World object at 0x7d67077c3050>.messages
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r17_reserve_requests.py:119: AssertionError: assert 2 <= 1
+E   AssertionError: assert [{'lines': [{...antity': 1}]}] == []
+      
+      Left contains one more item: {'lines': [{'product_id': 'w1', 'quantity': 1}, {'product_id': 'g1', 'quantity': 1}]}
+      Use -v to get more diff
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r17_reserve_requests.py:126: AssertionError: assert [{'lines': [{...antity': 1}]}] == []
+=========================== short test summary info ============================
+FAILED tests/test_multi_semantic_update.py::test_query_broadening_preserves_formula_and_uses_no_invented_mode[Returns any matching query term.]
+FAILED tests/test_multi_semantic_update.py::test_all_allowed_choice_branches_participate_in_global_cheapest
+FAILED tests/test_multi_semantic_update.py::test_fallback_is_proved_on_joint_baskets_not_only_unary_products[compatibility]
+FAILED tests/test_multi_semantic_update.py::test_fallback_is_proved_on_joint_baskets_not_only_unary_products[final_budget]
+FAILED tests/test_six_candidate_r17_reserve_requests.py::test_r17_m1_transient_reply_outage_at_approval_reasks_and_buys
+FAILED tests/test_six_candidate_r17_reserve_requests.py::test_r17_m1_persistent_reply_outage_never_buys_without_interpreted_consent
+6 failed, 802 passed in 169.19s (0:02:49)

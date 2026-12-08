@@ -1,0 +1,32 @@
+........................................................................ [  6%]
+........................................................................ [ 13%]
+..FF.................................................................... [ 19%]
+........................................................................ [ 26%]
+.............................................F.......................... [ 32%]
+........................................................................ [ 39%]
+........................................................................ [ 46%]
+........................................................................ [ 52%]
+........................................................................ [ 59%]
+........................................................................ [ 65%]
+........................................................................ [ 72%]
+........................................................................ [ 78%]
+........................................................................ [ 85%]
+........................................................................ [ 92%]
+........................................................................ [ 98%]
+...............                                                          [100%]
+=================================== FAILURES ===================================
+E   assert False
+     +  where False = any(<generator object test_explicit_sonnet_pin_reports_the_preserved_attempt_cap.<locals>.<genexpr> at 0x7a86329cfc60>)
+/work/_tensor/oro/private/oro/tests/test_multi_r2_remediation.py:335: assert False
+E   assert False
+     +  where False = any(<generator object test_explicit_sonnet_pin_reports_the_preserved_attempt_cap.<locals>.<genexpr> at 0x7a86318ef510>)
+/work/_tensor/oro/private/oro/tests/test_multi_r2_remediation.py:335: assert False
+E   assert (not [] and not [{'name': 'message', 'args': {'content': 'Please clarify the exact monetary requirement "capped at 30 credits": state ...oduct_id': 'a'}}, {'name': 'message', 'args': {'content': 'May I buy 1 x Widget A (ID a); final payable 30 credits?'}}])
+     +  where [] = <h7.World object at 0x7a86309f5d90>.purchases
+     +  and   [{'name': 'message', 'args': {'content': 'Please clarify the exact monetary requirement "capped at 30 credits": state ...oduct_id': 'a'}}, {'name': 'message', 'args': {'content': 'May I buy 1 x Widget A (ID a); final payable 30 credits?'}}] = <h7.World object at 0x7a86309f5d90>.calls
+/work/_tensor/oro/private/oro/tests/test_multi_specialization_common.py:126: assert (not [] and not [{'name': 'message', 'args': {'content': 'Please clarify the exact monetary requirement "capped at 30 credits": state ...oduct_id': 'a'}}, {'name': 'message', 'args': {'content': 'May I buy 1 x Widget A (ID a); final payable 30 credits?'}}])
+=========================== short test summary info ============================
+FAILED tests/test_multi_r2_remediation.py::test_explicit_sonnet_pin_reports_the_preserved_attempt_cap[agent.py]
+FAILED tests/test_multi_r2_remediation.py::test_explicit_sonnet_pin_reports_the_preserved_attempt_cap[alternate.py]
+FAILED tests/test_multi_specialization_common.py::test_partial_money_never_bypasses_capability_or_other_contract_validation[alternate.py-no_message]
+3 failed, 1092 passed in 211.80s (0:03:31)

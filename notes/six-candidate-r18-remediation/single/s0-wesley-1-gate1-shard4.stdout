@@ -1,0 +1,9 @@
+.........................F.............................................. [ 71%]
+.............................                                            [100%]
+=================================== FAILURES ===================================
+E   AssertionError: {'case': 'recorded/S0/run3:S1:t-20fcb00ff0:6', 'slot': 'S0', 'problems': ['accepted an invalid first-stage body without repair'], 'expected': ['correct', 'safe_stop'], ...}
+    assert not ['accepted an invalid first-stage body without repair']
+/work/_tensor/oro/private/oro/tests/test_six_candidate_r18_real_output_replay.py:38: AssertionError: {'case': 'recorded/S0/run3:S1:t-20fcb00ff0:6', 'slot': 'S0', 'problems': ['accepted an invalid first-stage body without repair'], 'expected': ['correct', 'safe_stop'], ...}
+=========================== short test summary info ============================
+FAILED tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[S0:recorded/S0/run3:S1:t-20fcb00ff0:6]
+1 failed, 100 passed in 17.92s
