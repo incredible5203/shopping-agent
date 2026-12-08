@@ -917,3 +917,25 @@ and a design change goes to the follow-on plan.
 
 No paid call, practice, submission, pin, push or external message is authorized
 by an update.
+
+## Standing build instructions (user, December 8, 2026)
+
+These bind every update plan and every build from R19 on, whoever drafts the
+plan or builds; only the user can change them. Details:
+[workflow](notes/submission-review-workflow.md#standing-instruction-earlier-detection-in-every-build).
+
+- **Real output first.** Completion on real model output, measured by a paid
+  evaluation of public goals (and by offline replay of recorded real
+  responses with no scripted repair), is the primary acceptance of a build.
+  A passing offline suite is not evidence of a real-output score. The
+  qualifying round requires a score of at least 0.55.
+- **Keep the current strengths.** No change may trade them for completion:
+  zero wrong orders, source-owned backstops, the per-episode spend guard and
+  run-cost bound, safe stops on adversarial input, and distinct native
+  mechanisms with low cross-engine similarity. The list and the evidence are
+  in [six-candidate-r19-proposal.md](notes/six-candidate-r19-proposal.md).
+- **Earlier detection.** A conflict forecast when the plan is confirmed, a
+  fixture feasibility check before the freeze, the fast pre-check after every
+  engine change, early paired runs per family, isolated parallel work and
+  detached long runs, and similarity managed for all 15 pairs, within-family
+  pairs included.

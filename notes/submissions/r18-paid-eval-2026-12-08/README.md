@@ -120,3 +120,16 @@ update 4, no verified basket 4, other 2. (A first start with a mistyped
 build hash failed at staging before any call and was removed.)
 
 Cumulative paid spend after run 4: about $2.49 of the $15 limit.
+
+## Run 5: S0 v26 (`82edc25c`, commit `3dad05db`), 30 public goals (14:16-14:18 UTC)
+
+Output: [`run5-s0/`](run5-s0/). **0 of 30 correct**, 11 reach world actions,
+0 wrong orders, $0.117 for 261 calls. Stops: compile 19, observation evidence
+9, resolve 2. Cumulative paid spend: about $2.61 of $15.
+
+## Cancelled
+
+At about 14:30 UTC the user cancelled the remaining paid evaluation of
+December 8 and today's submission (qualifying needs at least 0.55; the best
+measured result is 0.10). The later repairs (X0 v24, M1 v25, S0 v27) were
+measured only offline on these recordings.

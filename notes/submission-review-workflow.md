@@ -167,12 +167,15 @@ supersedes "Anthony" in step 4 of the December 7 sequence above.
 - **Paid runs and submissions.** These still need the user's instruction, and
   the assistant still does not build by default.
 
-## December 8, 2026: earlier detection, from the R19 build
+## Standing instruction: earlier detection in every build
 
-**Decided by the user on December 8, 2026, during the R18 build. These
-measures apply from the next build (R19) on; R18 finishes under its current
-gate chain.** They add earlier checks. They remove no existing gate, and they
-change nothing a reviewer or the user decides.
+**Decided by the user on December 8, 2026, during the R18 build, and made a
+standing instruction the same day.** These measures apply to every build from
+the next one (R19) on, until the user changes them; R18 finishes under its
+current gate chain. **Every update plan must carry them, whoever drafts it
+(the planner is currently Kevin). A plan cannot waive, narrow or defer them;
+only the user can.** They add earlier checks. They remove no existing gate,
+and they change nothing a reviewer or the user decides.
 
 ### Why
 
@@ -281,3 +284,39 @@ from R19:
 
 These measures change no gate's acceptance rule. They move discovery earlier
 and keep the release chain as a confirmation.
+
+## December 8, 2026: no submission; the next plan puts real output first
+
+**Paid real-model evaluation of the R18 bytes** (records:
+[`submissions/r18-paid-eval-2026-12-08/`](submissions/r18-paid-eval-2026-12-08/README.md)).
+On real model output:
+
+| Engine | Result | Wrong orders |
+|---|---|---|
+| X0 v23 | 3 of 30 correct (27 reached world actions), $1.14 per projected run | 0 |
+| S0 v26 | 0 of 30 | 0 |
+| M1 v24 | 0 of 30 | 0 |
+| M0 v22 | 0 of 30 | 0 |
+| S1 v22, X1 v21 | 0 of 10 | 0 |
+
+The offline gates had passed because the replay harness served scripted
+minimal repairs of the recorded bodies, which fix exactly the fields that
+the real models do not fix themselves.
+
+**Decisions of the user, December 8, 2026.**
+1. **No submission today.** The qualifying round requires a score of at
+   least 0.55, and the best measured real-output result was 0.10.
+2. **Today's remaining paid evaluation is cancelled.** The running repair
+   passes are completed and recorded, without paid runs of their bytes.
+3. **The next update plan puts real output first without weakening the
+   agents' current strengths.** A proposal is prepared for the planner:
+   [six-candidate-r19-proposal.md](six-candidate-r19-proposal.md).
+   Whoever drafts the R19 plan, the plan must:
+   - measure completion on real model output as its primary acceptance;
+   - keep the current strengths (the list is in the proposal), so that no
+     change trades them for completion;
+   - carry the standing early-detection instruction above.
+
+**Review cycle.** Updates continue as before: Kevin, Wesley and Anthony
+review the frozen build, and Kevin drafts the update plan from their reviews
+for the user's confirmation. The items above bind that plan.

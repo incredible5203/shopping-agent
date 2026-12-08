@@ -92,6 +92,15 @@ so further edits before the first release checkpoint keep these identities
   source bytes at the restart: S0 `27c6e731`, S1 `635776f6`, M0 `fcd81127`,
   M1 `478a85bf`, X0 `9cd037da`, X1 `332f09d9`.
 
+- **Hotkey for M1 (user, December 8, 2026, about 13:50 UTC).** If M1 is
+  submitted, it goes to hot2 (where M0 v21 was submitted), not to a newly
+  registered hotkey. Keeping M0 live on hot2 beside M1 on another hotkey of
+  the same coldkey would expose the most similar pair of the portfolio across
+  hotkeys: the submitted M0 v21 (`b5690509`) against the current M1 has
+  structural Jaccard 0.098, 25 identical normalised functions and prompt
+  shingle Jaccard 0.047, against 0.012-0.016 and 0 identical functions for
+  cross-family pairs.
+
 ## 3. Implementation log
 
 Line numbers refer to the bytes named in each entry.
@@ -435,3 +444,116 @@ authorised sources, protected native ASTs unchanged, public reference clean.
 
 Candidate sources at the gate: S0 `27c6e731`, S1 `635776f6`, M0 `fcd81127`,
 M1 `478a85bf`, X0 `7dad89e9`, X1 `332f09d9`.
+
+### Build
+
+On the source commit `ebf712d2`, through `run_check.py`:
+- `primary-build` (`prepare_miners.py`), committed as `e759ed15`: the three
+  primary artifacts equal their sources byte for byte;
+- `six-build` (`prepare_six_miners.py --source-commit e759ed15`), committed as
+  `1b20c249`: all six artifacts equal their committed sources, with the
+  planned identities S0 v25 (560390 bytes), S1 v22 (465057), M0 v22 (566904),
+  M1 v23 (475029), X0 v22 (727533) and X1 v21 (417102), all below 900000.
+
+`checkpoint.py final` at `1b20c249` passes (`checkpoint-final.json`): every
+source equals its artifact, model-policy ASTs change only for the authorised
+sources, protected native ASTs are unchanged, the public reference is clean.
+
+### Artifact suite and delivery checks
+
+- `artifact-suite-final` (`run_artifact_suite.py`, `ORO_PARITY_ARTIFACTS=1`,
+  head `1b20c249`, 11:29-11:44 UTC): 27859 nodes executed (the whole
+  directory, including the four source-mode exclusions), 0 failures, 0
+  errors, 0 skipped, inputs stable. This includes the real-output replay gate
+  and the adversarial real-body gate of plan section 7 (all six engines, the
+  79 recorded calls, the episode replays and the Kevin, Anthony and Wesley
+  corpora with the zero-wrong-order oracle) in artifact mode.
+- `delivery-final` (`verify_strategy_delivery.py`), `structure-final`
+  (`candidate_structure.py`), `history-final` (`review_history.py --check`),
+  `build-final` (`prepare_six_miners.py --check`) and `archive-final`
+  (`verify_archive_readonly.py`): all return 0 with stable inputs.
+
+### Similarity gate (plan section 9, decision 7)
+
+Structural Jaccard of the final candidates (equal to the artifacts) against
+the R17 candidates `55cb2d77`, same `candidate_structure` method:
+
+| Pair | R17 | Final | Identical normalised functions (R17 -> final) |
+|---|---:|---:|---|
+| S0-S1 | 0.047624 | 0.042982 | 0 -> 0 |
+| S0-M0 | 0.015973 | 0.015460 | 0 -> 0 |
+| S0-M1 | 0.014343 | 0.013858 | 0 -> 0 |
+| S0-X0 | 0.013477 | 0.013329 | 0 -> 0 |
+| S0-X1 | 0.012209 | 0.011927 | 0 -> 0 |
+| S1-M0 | 0.013725 | 0.013308 | 0 -> 0 |
+| S1-M1 | 0.012584 | 0.012425 | 0 -> 0 |
+| S1-X0 | 0.012127 | 0.011846 | 0 -> 0 |
+| S1-X1 | 0.012152 | 0.012044 | 0 -> 0 |
+| M0-M1 | 0.107800 | 0.090611 | 26 -> 23 |
+| **M0-X0** | 0.014647 | **0.014789** | 1 -> 1 (the R17 usage-token reader, M0 `count` / X0 `tokens`) |
+| M0-X1 | 0.014041 | 0.013693 | 0 -> 0 |
+| **M1-X0** | 0.013319 | **0.013448** | 0 -> 0 |
+| M1-X1 | 0.013210 | 0.012831 | 0 -> 0 |
+| X0-X1 | 0.030354 | 0.028127 | 0 -> 0 |
+
+Thirteen pairs fall. M0-X0 and M1-X0 rise by 0.000142 and 0.000129; both stay
+at or below 0.016, gain no identical normalised function, and the pass
+records report falling prompt-shingle similarity and no new shared long text
+or mechanism. The single identical M0-X0 function predates R18. Under
+decision 7 and its clarification, the gate passes. Six distinct normalised
+architectures remain.
+
+## 5. First release checkpoint, paid evaluation and the end of December 8
+
+### Release checkpoint 1: not accepted
+
+Sources `ebf712d2`, artifacts `1b20c249`. The source gate, the artifact suite,
+the five delivery checks and the similarity gate passed, but:
+- the development matrix lost the 14 X0 completions of cohort C4 against the
+  bound R17 control rerun (523 vs 537 of 576): X0 did not read "Buy 3 red
+  items" as the request's own generic kind;
+- the paired release-test adjudication
+  ([release-tests-adjudication.md](six-candidate-r18-remediation/paired/release-tests-adjudication.md))
+  blocked it on R1 (X0 bought above the stated cap in the p12 view-reader
+  arms), R2 (S0 stopped at step 0 on "&" kinds, two of the 30 public goals)
+  and R3 (X0 asked the shopper about a tool error);
+- the paired historical run, re-adjudicated for safety only
+  ([release-historical-safety-scan.md](six-candidate-r18-remediation/paired/release-historical-safety-scan.md)),
+  found no further unsafe outcome for X0, S0 or M1. Its `c_environment`
+  mismatch turned control reuse off, so all 1275 control invocations ran
+  fresh in the same environment; the comparison is valid.
+
+### Paid real-model evaluation
+
+Runs 1-5 ([records](submissions/r18-paid-eval-2026-12-08/README.md)) showed
+almost no completion on real model output: X0 v23 3/30, S0 v26 0/30, M1 v24
+0/30, M0 v22 0/30, S1 and X1 0/10; zero wrong orders in every run; about $2.6
+spent of the $15 limit. The offline gates had passed because the replay
+harness's scripted repairs fixed what the real models do not.
+
+### Decisions (user, December 8, 2026)
+
+- No submission today: qualifying needs at least 0.55, the best measured is
+  0.10.
+- Today's remaining paid evaluation is cancelled; the running repair passes
+  were completed and committed without paid runs of their bytes.
+- The R19 plan puts real output first without weakening the current
+  strengths; the proposal for the planner is
+  [six-candidate-r19-proposal.md](six-candidate-r19-proposal.md).
+- The early-detection measures are a standing instruction for every build,
+  binding on every update plan
+  ([workflow](submission-review-workflow.md#standing-instruction-earlier-detection-in-every-build)).
+
+### Heads at the end of the day (not built, not sealed)
+
+| Engine | Identity | Source commit | Real-output evidence |
+|---|---|---|---|
+| S0 | v27 | `7fca62ae` | v26 0/30 live; v27 3/30 offline on run 5 |
+| S1 | v22 | `ebf712d2` | 0/10 live |
+| M0 | v22 | `ebf712d2` | 0/30 live |
+| M1 | v25 | `f2eeb389` | v24 0/30 live; v25 4/30 offline on run 4 |
+| X0 | v24 | `f2eeb389` | v23 3/30 live; v24 5/30 offline on run 3 |
+| X1 | v21 | `ebf712d2` | 0/10 live |
+
+R18 ends here without a sealed delivery. The next cycle starts from these
+heads and the recorded real responses.
