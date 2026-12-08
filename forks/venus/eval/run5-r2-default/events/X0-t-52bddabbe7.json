@@ -1,0 +1,117 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 5.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"smart TV 43 inch\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"smart TV\"}"
+   }
+  ],
+  "at": 6.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"smart TV\",\"token_token\":\"q601e54\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c7404165eb2d\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-34a020676042\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c7541165682c\"}"
+   }
+  ],
+  "at": 9.7
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 9.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-a879738d77c6\"}"
+   }
+  ],
+  "at": 11.8
+ },
+ {
+  "kind": "turn",
+  "text": "The interviewer's answers add no new requirements. Listing A (50\", $124.00, in stock) fits so far, so I'll check for any cheaper television outside the \"smart TV\" results before carting it.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"television 43 inches\"}"
+   }
+  ],
+  "at": 24.3
+ },
+ {
+  "kind": "turn",
+  "text": "Listing A is 50 inches, in stock, and $124.00, which is under budget. Carting it.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-c7404165eb2d\",\"how_many\":1}"
+   }
+  ],
+  "at": 27.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 28.3
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-c7404165eb2d"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 30.7
+ }
+]

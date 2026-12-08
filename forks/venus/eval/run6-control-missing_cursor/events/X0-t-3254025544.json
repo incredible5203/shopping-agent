@@ -1,0 +1,334 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cola\"}"
+   }
+  ],
+  "at": 6.4
+ },
+ {
+  "kind": "turn",
+  "text": "The search reports 6 matches but shows only 4 rows, so I'll open the in-stock candidates and check the other two with a related search.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-844896d5840d\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-106efeb789d1\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cola bottle\"}"
+   }
+  ],
+  "at": 10.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-106efeb789d1\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 29.2
+ },
+ {
+  "kind": "turn",
+  "text": "The cart holds Qidor Cola A at 100. The first search reported 6 matches but showed only 4, so I'll check for the other two before settling.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cola can\"}"
+   }
+  ],
+  "at": 32.0
+ },
+ {
+  "kind": "turn",
+  "text": "Qidor Cola A is the only in-stock single-pack cola I found, at 100 within the 126 budget, and it's already in the cart. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 34.1
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-106efeb789d1"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 39.4
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported an empty trolley, even though the earlier add showed the line. I'll check the cart contents before doing anything else.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 40.5
+ },
+ {
+  "kind": "turn",
+  "text": "The earlier cart read showed Qidor Cola A at 100, but checkout says the trolley is empty. I'll re-add the item and check the cart again.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-106efeb789d1\",\"how_many\":1}"
+   }
+  ],
+  "at": 42.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 42.7
+ },
+ {
+  "kind": "turn",
+  "text": "The cart now shows Qidor Cola A at 100. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 44.0
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout refusal says the total is 200, but the cart shows one line at 100. I'll re-read the cart to see which is right.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 45.6
+ },
+ {
+  "kind": "turn",
+  "text": "The cart reads one line at 100, but checkout counts 200, so the line may be duplicated somewhere. I'll remove the item and add it back once to reset the cart.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-106efeb789d1\"}"
+   }
+  ],
+  "at": 47.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-106efeb789d1\",\"how_many\":1}"
+   }
+  ],
+  "at": 48.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 48.9
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout reports an empty trolley again, even though the cart showed the line a moment ago. I'll re-read the cart before trying anything else.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 50.8
+ },
+ {
+  "kind": "turn",
+  "text": "The cart is empty again. I'll add the item and check out straight away.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-106efeb789d1\",\"how_many\":1}"
+   }
+  ],
+  "at": 52.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 53.0
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout says the trolley is empty again, even right after a successful add. I'll check whether Qidor Cola A is still on the shelf.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-106efeb789d1\"}"
+   }
+  ],
+  "at": 54.9
+ },
+ {
+  "kind": "turn",
+  "text": "Qidor Cola A is still listed as in stock at 100, so the item itself is fine. I'll check the cart once more.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 56.5
+ },
+ {
+  "kind": "turn",
+  "text": "The cart has emptied again between calls. I have 11 steps left, so I'll re-add the item and check out right away.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-106efeb789d1\",\"how_many\":1}"
+   }
+  ],
+  "at": 59.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 60.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley has emptied again before checkout. I have 7 steps left, so I'll re-read the cart and try once more.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 62.9
+ },
+ {
+  "kind": "turn",
+  "text": "The cart is empty again, and I have 6 steps left. I'll add the item and check out immediately.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-106efeb789d1\",\"how_many\":1}"
+   }
+  ],
+  "at": 64.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 65.0
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout record shows 6 units of Qidor Cola A in the cart, not 1, so my repeated adds have been stacking up. I'll clear the line, add one unit, and check out.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-106efeb789d1\"}"
+   }
+  ],
+  "at": 68.1
+ },
+ {
+  "kind": "turn",
+  "text": "I can't reduce the cart line below 6 units with the tools I have, and checkout would exceed the 126-cent budget at 600. I'll end without a purchase rather than buy the wrong quantity.",
+  "calls": [
+   {
+    "name": "walk_away",
+    "arguments": "{\"reason_note\":\"I'm ending without a purchase. The trolley got stuck with extra units of a single cola line that I could not remove, so checkout would go over your 126-cent budget. Nothing has been bought.\"}"
+   }
+  ],
+  "at": 70.8
+ },
+ {
+  "kind": "turn",
+  "text": "The walk-away was refused because a fitting listing exists, so I'll re-read the cart to see its true state before deciding the next move.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 74.0
+ },
+ {
+  "kind": "turn",
+  "text": "The cart is empty again with 3 steps left. I'll add one unit of Qidor Cola A and check out in the next step.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-106efeb789d1\",\"how_many\":1}"
+   }
+  ],
+  "at": 75.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 76.5
+ }
+]

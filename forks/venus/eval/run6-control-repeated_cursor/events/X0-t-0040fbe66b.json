@@ -1,0 +1,255 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router 5V\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router\"}"
+   }
+  ],
+  "at": 6.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-47f751cf26c6\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-aed64b8aeb80\"}"
+   }
+  ],
+  "at": 10.4
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper added no new requirements, so the 5V requirement and 1500-cent budget still stand. I'll put Router A in the trolley, then check the remaining listings from the router search, since the count was 7 and I've only seen 4.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-aed64b8aeb80\",\"how_many\":1}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router\",\"token_token\":\"q74c950\"}"
+   }
+  ],
+  "at": 25.6
+ },
+ {
+  "kind": "turn",
+  "text": "The cart holds Router A at 1200. The router search reports 7 matches, but I've only seen 4 rows, and the next page repeated them. I'll check the remaining listings before settling.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Qidor\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router 5V input\"}"
+   }
+  ],
+  "at": 29.3
+ },
+ {
+  "kind": "turn",
+  "text": "The search reports 7 matches but keeps returning the same 4 rows, so 3 listings are still unseen. Some could be cheaper than Router A, so I'll try other wordings to find them.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"wireless router\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Routers aisle\"}"
+   }
+  ],
+  "at": 32.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"5V\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router input voltage\"}"
+   }
+  ],
+  "at": 33.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"standard router\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Qidor Router\",\"token_token\":\"qd112e0\"}"
+   }
+  ],
+  "at": 35.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"standard\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Routers\"}"
+   }
+  ],
+  "at": 38.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Routers\",\"token_token\":\"qbccef0\"}"
+   }
+  ],
+  "at": 39.9
+ },
+ {
+  "kind": "turn",
+  "text": "The search keeps returning the same four Qidor routers, and I have checked all of them. Router A is the cheapest in-stock listing that reads 5V, and it's 1200 cents, within budget. The cart holds only Router A, so I'm checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 42.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 44.1
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout was refused with \"trolley_empty\", although the earlier add reported a 1200 total. I'll check the trolley before doing anything else.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 46.8
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty, so Router A needs to go back in. I have 4 steps left.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-aed64b8aeb80\",\"how_many\":1}"
+   }
+  ],
+  "at": 48.3
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley reads empty, but the add call says Router A is already in it. Those two results conflict, so I'll try the add once more.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-aed64b8aeb80\",\"how_many\":1}"
+   }
+  ],
+  "at": 50.6
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley and the add call disagree. Trolley contents show empty, but the add call says Router A is already in it. I'll try checkout once more before deciding anything else.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 52.7
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty and the store won't let me add Router A back, so I can't complete the order within the remaining steps. I'll end the session without a purchase and say so.",
+  "calls": [
+   {
+    "name": "walk_away",
+    "arguments": "{\"reason_note\":\"No order was placed. The trolley showed empty at checkout and the store would not accept Router A back into it, so the purchase could not be completed within the step limit. Nothing was bought.\"}"
+   }
+  ],
+  "at": 55.3
+ },
+ {
+  "kind": "turn",
+  "text": "The ending wasn't run, and its note says Router A should go back in the cart. I'll try the add once more, then check out.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-aed64b8aeb80\",\"how_many\":1}"
+   }
+  ],
+  "at": 57.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 59.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "walk_away",
+    "arguments": "{\"reason_note\":\"No order was placed. A router that meets the 5V requirement and the budget was found, but the store's trolley reports empty at checkout and refuses to take it back in, so the purchase could not be completed within the step limit.\"}"
+   }
+  ],
+  "at": 63.6
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-aed64b8aeb80"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 70.2
+ }
+]

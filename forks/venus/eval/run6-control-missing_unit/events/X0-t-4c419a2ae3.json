@@ -1,0 +1,290 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"square neck shirt\"}"
+   }
+  ],
+  "at": 5.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\"}"
+   }
+  ],
+  "at": 6.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\",\"token_token\":\"qa52514\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-d9e1c2da085f\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-27cd6159f800\"}"
+   }
+  ],
+  "at": 9.5
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper set no new requirements, so Qidor Shirt A still stands. Adding it to the trolley now.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-27cd6159f800\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 22.2
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds only Qidor Shirt A (316 of the 396 budget). Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 23.2
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-27cd6159f800"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 25.0
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported an empty trolley, which conflicts with the earlier cart view. I'll re-read the trolley and re-add the shirt if it's missing.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 26.0
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley reads as empty at checkout, so I'll add Qidor Shirt A again and check the contents.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-27cd6159f800\",\"how_many\":1}"
+   }
+  ],
+  "at": 27.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 28.4
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout still reports an empty trolley even though the add call showed the line. I'll read the trolley again to see its current state.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 30.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty again, so the line is being dropped. I'll check whether Qidor Shirt A is still on the shelf.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-27cd6159f800\"}"
+   }
+  ],
+  "at": 31.3
+ },
+ {
+  "kind": "turn",
+  "text": "The listing still shows in stock at 316 with a square neck. The trolley keeps emptying between calls, so I'll add the shirt once more and check the cart before settling.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-27cd6159f800\",\"how_many\":1}"
+   }
+  ],
+  "at": 33.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 34.2
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley shows Qidor Shirt A at 316, and it is in stock with a square neck. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 35.5
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout refusal reports a total of 948, but the cart view shows only one line at 316. I'll re-read the trolley to find the mismatch.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 37.4
+ },
+ {
+  "kind": "turn",
+  "text": "The cart view and the checkout disagree (316 against 948), so I'll clear the line and re-add it to reset the trolley.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-27cd6159f800\"}"
+   }
+  ],
+  "at": 38.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-27cd6159f800\",\"how_many\":1}"
+   }
+  ],
+  "at": 39.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 40.7
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout keeps reporting an empty trolley, so I'll confirm the cart's current state before deciding what to do.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 42.5
+ },
+ {
+  "kind": "turn",
+  "text": "The cart empties between calls. I'll add the shirt and check out right away, with nothing in between.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-27cd6159f800\",\"how_many\":1}"
+   }
+  ],
+  "at": 44.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 45.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-27cd6159f800\",\"how_many\":1}"
+   }
+  ],
+  "at": 59.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 60.0
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout has failed with an empty trolley several times, and two steps remain. Qidor Shirt A fits, so I won't end without a purchase. I'll make one last add and checkout.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-27cd6159f800\",\"how_many\":1}"
+   }
+  ],
+  "at": 62.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 62.8
+ }
+]

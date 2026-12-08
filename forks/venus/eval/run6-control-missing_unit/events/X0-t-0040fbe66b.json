@@ -1,0 +1,281 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router 5V\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"routers\"}"
+   }
+  ],
+  "at": 6.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-47f751cf26c6\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-aed64b8aeb80\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-31964204cc05\"}"
+   }
+  ],
+  "at": 10.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   }
+  ],
+  "at": 22.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 24.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 26.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty, so I'll re-add Qidor Router E, the cheapest in-stock listing with a 5V input (750 cents, within budget).",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   }
+  ],
+  "at": 28.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 29.2
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported an empty trolley even though the add call confirmed the line, so I'll check the cart contents before trying again.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 31.0
+ },
+ {
+  "kind": "turn",
+  "text": "The cart reset again, so I'll re-add Router E and check the contents before settling.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 32.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 33.6
+ },
+ {
+  "kind": "turn",
+  "text": "The refusal says the total is 2250, but the cart shows only Router E at 750. I'll re-read the cart to see which figure is right.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 35.4
+ },
+ {
+  "kind": "turn",
+  "text": "The cart I can see holds only Router E at 750, so the 2250 figure in the refusal doesn't match. Checkout re-reads the lines, so I'll try again.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 36.6
+ },
+ {
+  "kind": "turn",
+  "text": "The cart shows one line at 750, but checkout still reads 2250. I'll remove the line and add it back once to clear any stale quantity.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\"}"
+   }
+  ],
+  "at": 38.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   }
+  ],
+  "at": 39.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 40.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 42.9
+ },
+ {
+  "kind": "turn",
+  "text": "The cart keeps resetting between calls. With 5 steps left, I'll add Router E and check out straight away.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   }
+  ],
+  "at": 44.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 45.0
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-1f868d805b47"
+  ],
+  "got": {
+   "ok": false,
+   "problems": [
+    "Cart line quantity is 5 but only 1 router was requested",
+    "Total cost 3750 cents exceeds the 1500 cent budget (the line should be 1 × 750 = 750)"
+   ],
+   "better": [
+    "p-1f868d805b47"
+   ]
+  },
+  "at": 49.5
+ },
+ {
+  "kind": "turn",
+  "text": "The cart record shows 5 units of Router E, not 1. I'll clear the line, add one unit, and check out with my last steps.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\"}"
+   }
+  ],
+  "at": 51.9
+ },
+ {
+  "kind": "turn",
+  "text": "The take-out call isn't available in this store, and only 3 steps remain. I'll check the cart once more before deciding anything.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 53.5
+ },
+ {
+  "kind": "turn",
+  "text": "The cart is empty again, so I'll add one unit of Router E and check out with the last two steps.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   }
+  ],
+  "at": 54.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 55.6
+ }
+]

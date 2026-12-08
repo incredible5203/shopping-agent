@@ -1,0 +1,136 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 6.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"embroidery boots\"}"
+   }
+  ],
+  "at": 8.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"embroidered\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"winter boots\"}"
+   }
+  ],
+  "at": 8.9
+ },
+ {
+  "kind": "turn",
+  "text": "Both searches came back empty, so I'll try broader terms.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"boots\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"fall winter footwear\"}"
+   }
+  ],
+  "at": 10.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"boots\",\"token_token\":\"q40caf4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-a1e2651db53b\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e2831dc56ade\"}"
+   }
+  ],
+  "at": 13.2
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 13.4
+ },
+ {
+  "kind": "turn",
+  "text": "The Qidor Boots D and A pages show suede material, and A is embroidered. Next I'll check Boots F and G1 and search embroidery again.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-845fe875228a\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-b933971603ac\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"embroidery\"}"
+   }
+  ],
+  "at": 25.5
+ },
+ {
+  "kind": "turn",
+  "text": "Qidor Boots A fits: embroidery pattern, suede (not leather), in stock, 572 cents, under the 715 ceiling. I'll add it to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-e2831dc56ade\",\"how_many\":1}"
+   }
+  ],
+  "at": 27.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 28.4
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-e2831dc56ade"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 31.8
+ }
+]

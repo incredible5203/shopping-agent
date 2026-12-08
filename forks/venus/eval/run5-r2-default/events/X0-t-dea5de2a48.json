@@ -1,0 +1,113 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 5.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"jam large serve\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"marmalade large serve\"}"
+   }
+  ],
+  "at": 6.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"jam\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"marmalade\"}"
+   }
+  ],
+  "at": 8.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"jam\",\"token_token\":\"q7152e4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c906a8d26d5e\"}"
+   }
+  ],
+  "at": 11.4
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 11.7
+ },
+ {
+  "kind": "turn",
+  "text": "The first listing, Qidor Jam A, is large serve, in stock, and at 532 cents. Before carting it, I'm checking the cheaper in-stock listing, Qidor Jam D (199 cents), in case it also fits.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e23c9b4f2da9\"}"
+   }
+  ],
+  "at": 23.2
+ },
+ {
+  "kind": "turn",
+  "text": "Qidor Jam D is not large serve, so it's out. Qidor Jam A fits everything: large serve, in stock, 532 cents, under the 665 budget. I'm carting it.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-c906a8d26d5e\",\"how_many\":1}"
+   }
+  ],
+  "at": 25.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 26.1
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-c906a8d26d5e"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 28.2
+ }
+]

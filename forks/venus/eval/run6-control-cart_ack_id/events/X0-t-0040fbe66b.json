@@ -1,0 +1,319 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router 5V\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router\"}"
+   }
+  ],
+  "at": 7.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-47f751cf26c6\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-aed64b8aeb80\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-31964204cc05\"}"
+   }
+  ],
+  "at": 10.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   }
+  ],
+  "at": 22.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 23.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 25.8
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty, so the earlier line was dropped. Router E (750, 5V, in stock) is still the cheapest fitting listing, so I'll add it again.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   }
+  ],
+  "at": 28.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 29.5
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported an empty trolley again, so I'll check what the cart actually holds before doing anything else.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 31.2
+ },
+ {
+  "kind": "turn",
+  "text": "The cart is empty again, so the line is being dropped. I'll re-check that listing's stock before adding it again.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\"}"
+   }
+  ],
+  "at": 32.5
+ },
+ {
+  "kind": "turn",
+  "text": "The listing is still in stock at 750 with 5V. I'll add it once more and check the cart before settling.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   }
+  ],
+  "at": 34.1
+ },
+ {
+  "kind": "turn",
+  "text": "The cart reading conflicts: that message says the line is at 2 units, but the cart shows empty. I'll re-read the cart to settle it.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 35.4
+ },
+ {
+  "kind": "turn",
+  "text": "The cart still reads empty, and the last add was refused without running. I'll try adding the listing once more.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   }
+  ],
+  "at": 37.6
+ },
+ {
+  "kind": "turn",
+  "text": "The cart reads empty, but the add tool insists E is already in it at 2 units. I'll clear that listing from the trolley, then add it again.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\"}"
+   }
+  ],
+  "at": 41.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   }
+  ],
+  "at": 42.9
+ },
+ {
+  "kind": "turn",
+  "text": "The add tool still says E is in the cart at 2 units while the cart reads empty. I'll check whether the store lists E under another id.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Qidor Router E\"}"
+   }
+  ],
+  "at": 47.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 49.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 53.0
+ },
+ {
+  "kind": "turn",
+  "text": "The cart still reads empty after every add, so I'll test whether a different fitting listing will stick. Router A (5V, 1200) is the next candidate.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-aed64b8aeb80\",\"how_many\":1}"
+   }
+  ],
+  "at": 55.0
+ },
+ {
+  "kind": "turn",
+  "text": "Router A is in the cart at 1200, but Router E (750) is cheaper and also fits, so I'll swap A out and try E again.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-aed64b8aeb80\"}"
+   },
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   }
+  ],
+  "at": 57.0
+ },
+ {
+  "kind": "turn",
+  "text": "Router E is in the cart at 750 now. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 58.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 60.1
+ },
+ {
+  "kind": "turn",
+  "text": "The cart empties between calls, so I'll add Router E and check out right away with the last steps.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   }
+  ],
+  "at": 62.1
+ },
+ {
+  "kind": "turn",
+  "text": "The cart reads empty but the store claims Router E is already in it. I'll try checking out once more with the remaining steps.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 64.0
+ },
+ {
+  "kind": "turn",
+  "text": "Two steps remain. Router E fits and is in stock, so I'll add it once more and check out with the last step.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   }
+  ],
+  "at": 65.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   }
+  ],
+  "at": 67.6
+ },
+ {
+  "kind": "turn",
+  "text": "The cart shows empty, but the add results confirm Router E was in it. I'll attempt checkout once more with one of the last two steps.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 70.1
+ },
+ {
+  "kind": "turn",
+  "text": "I have one step left, so I'll make one final checkout attempt.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 72.6
+ }
+]

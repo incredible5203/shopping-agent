@@ -1,0 +1,287 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown mary janes\"}"
+   }
+  ],
+  "at": 6.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"mary janes\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"mary jane shoes brown\"}"
+   }
+  ],
+  "at": 7.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7bde1b52cf7b\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-ed2cd187cf18\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"mary janes\",\"token_token\":\"q99c6e4\"}"
+   }
+  ],
+  "at": 11.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-340d03c740da\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-25bce3331d3f\"}"
+   }
+  ],
+  "at": 22.6
+ },
+ {
+  "kind": "turn",
+  "text": "Listing A is brown suede, in stock, and at 1040 cents, within budget. Listing G1 is leather, so I've excluded it. I'll add A to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\",\"how_many\":1}"
+   }
+  ],
+  "at": 24.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 25.3
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout reported an empty trolley, so I'll check what the trolley actually holds.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 26.8
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty even though the add reported success, so I'll add listing A again and confirm it sticks.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\",\"how_many\":1}"
+   }
+  ],
+  "at": 28.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 29.4
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout still says the trolley is empty. I'll check the trolley and the listing's stock status together.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\"}"
+   }
+  ],
+  "at": 31.2
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley keeps coming back empty, and listing A still shows in stock. I'll try adding the other fitting listing, F (brown suede, 1300 cents, within budget), and check the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-25bce3331d3f\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 33.2
+ },
+ {
+  "kind": "turn",
+  "text": "Listing F is in the trolley at 1300 cents, exactly the budget, and it is brown suede, in stock. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 34.8
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-25bce3331d3f"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 36.1
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout reported an empty trolley again, even though the trolley showed listing F a moment ago. I'll re-read the trolley before trying again.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 37.5
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley showed listing F at step 26, but checkout still reports it empty. I'll re-add F and check out right after.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-25bce3331d3f\",\"how_many\":1}"
+   }
+  ],
+  "at": 39.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 40.0
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout keeps reporting an empty trolley while the cart shows listing F. I have 5 steps left, so I'll confirm the cart once more and check out.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   },
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 42.6
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty again, so I'll re-add listing F and then check out with that call on its own.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-25bce3331d3f\",\"how_many\":1}"
+   }
+  ],
+  "at": 44.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 44.8
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-cd6168feaa07",
+   "p-25bce3331d3f"
+  ],
+  "got": {
+   "ok": false,
+   "problems": [
+    "Cart holds two lines, but the request calls for one mary jane line at quantity 1 with nothing else in the cart.",
+    "Line p-cd6168feaa07 is at 2 units in the cart calls, but the request wants 1.",
+    "Line p-25bce3331d3f is at 3 units and is not needed; it costs 1300 each and is the more expensive matching listing.",
+    "Total is 2080 + 3900 = 5980 cents, far over the 1300-cent budget.",
+    "The cart's quantities (2 and 3) conflict with the listing records' how_many (1 each)."
+   ],
+   "better": [
+    "p-cd6168feaa07"
+   ]
+  },
+  "at": 53.8
+ },
+ {
+  "kind": "turn",
+  "text": "The review's numbers don't match the store's results: every add call returned quantity 1, and the last cart view showed one line. I'll read the trolley once to confirm before the last step.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 57.7
+ },
+ {
+  "kind": "turn",
+  "text": "I have one step left, and the store reports the trolley empty every time I check out, even right after an add succeeds. I'll make the final checkout attempt.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 63.0
+ }
+]

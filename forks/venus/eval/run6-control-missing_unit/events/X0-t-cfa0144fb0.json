@@ -1,0 +1,306 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown mary janes\"}"
+   }
+  ],
+  "at": 5.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"mary janes\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"mary jane shoes\"}"
+   }
+  ],
+  "at": 7.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"mary janes\",\"token_token\":\"q99c6e4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-ed2cd187cf18\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7bde1b52cf7b\"}"
+   }
+  ],
+  "at": 10.2
+ },
+ {
+  "kind": "turn",
+  "text": "The interviewer's answers add no new requirements, so brown and not-leather still apply. Qidor Mary Janes A (brown suede, 1040) fits. Mary Janes G1 is cheaper at 454, so I'm checking it before I pick.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-340d03c740da\"}"
+   }
+  ],
+  "at": 25.4
+ },
+ {
+  "kind": "turn",
+  "text": "G1 is leather, so it's out. Mary Janes A is the cheapest in-stock brown listing that isn't leather (C is sold out, D isn't brown). Adding A to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 27.5
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds Qidor Mary Janes A (brown suede, in stock) at 1040, within the 1300 budget. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 29.3
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-cd6168feaa07"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 30.8
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported an empty trolley, even though the line was there a moment ago. I'll check the trolley again.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 31.9
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley check shows no change since the last read, so I'll re-read the listing to see whether it's still in stock.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\"}"
+   }
+  ],
+  "at": 33.3
+ },
+ {
+  "kind": "turn",
+  "text": "The listing is still in stock, but the trolley came back empty at checkout. I'll add Mary Janes A again and confirm the line.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\",\"how_many\":1}"
+   }
+  ],
+  "at": 34.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 35.2
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout still says the trolley is empty. Since the last trolley check, I've tried to settle, so the state may have changed. I'll look at the trolley again.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 37.4
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty again, so the line is dropping out. I'll re-add the listing and check the trolley before trying checkout.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 39.7
+ },
+ {
+  "kind": "turn",
+  "text": "The line is in the trolley again at 1040. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 40.9
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout refusal reports a total of 3120, but the cart shows one line at 1040. I'll re-read the trolley to see which is current.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 42.5
+ },
+ {
+  "kind": "turn",
+  "text": "The refusal says 3120, which is three times the 1040 line. The trolley view may be hiding extra units, so I'll remove the line and add it back once to reset it.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\"}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 44.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\",\"how_many\":1}"
+   }
+  ],
+  "at": 45.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 46.3
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout is still failing with an empty trolley, and I have 8 steps left. I'll confirm the trolley once more and try checkout a final time.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 49.6
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley emptied again, so I'll re-add Mary Janes A and try checkout once more.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\",\"how_many\":1}"
+   }
+  ],
+  "at": 51.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 52.1
+ },
+ {
+  "kind": "turn",
+  "text": "The refusal now reads 5200, which is five units of Mary Janes A, though the trolley view shows one. Repeated adds seem to be stacking units, so I'll clear the line and add it once.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\"}"
+   }
+  ],
+  "at": 54.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\",\"how_many\":1}"
+   }
+  ],
+  "at": 56.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 56.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 59.2
+ }
+]

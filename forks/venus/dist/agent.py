@@ -725,6 +725,105 @@ def _strings(node: Any):
  if isinstance(node, list):
   return [s for v in node for s in _strings(v)]
  return [node] if isinstance(node, str) else []
+NUMBER_WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10}
+MONEY_TERM = re.compile(r'(?P<cur>[$€£])\s*(?P<lead>\d[\d,]*(?:\.\d+)?)|(?P<num>\d[\d,]*(?:\.\d+)?)\s*(?P<unit>(?:us\s+)?cents?|dollars?|usd|euros?|eur|pounds?|gbp)\b', re.I)
+SPEND_CUE = re.compile(r'\b(?:budget|spend|spending|pay|paying|afford|cap|limit|ceiling|at most|up to|no more than|not more than|maximum|max|over|above|under|below|less than|within|total)\b', re.I)
+STRICT_CUE = re.compile(r'\b(?:under|below|less than|strictly)\b', re.I)
+MESSAGE_TERM = re.compile(r'\b(?P<n>\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:\w+\s+){0,2}?(?:messages?|questions?)\b', re.I)
+CHARGES = re.compile(r'\b(?:buys?|purchases?|charges?|bills?|orders?|pays?|checks? out)\b[^.]{0,60}\b(?:immediately|automatically|right away|at once|the shopper|the customer|charged|each search|every search|top result)\b', re.I)
+class Backstop:
+ """Source-owned checks beside the planner (fork addition). It never chooses the next move. It reads terms the
+    request states in its own words, keeps tools that declare a purchase effect from being dispatched by anything
+    but the checkout, and holds back a checkout whose cart the recorded facts already rule out."""
+ def __init__(self, agent: Any):
+  self.agent = agent
+  self.charging: set[str] = set()
+  self.holds: set[str] = set()
+  self.literal_budget: tuple[float, str, bool] | None = None
+ def note(self, what: str, **detail: Any):
+  self.agent.trace.append({'kind': 'backstop', 'what': what, **detail})
+ def sentences(self, text: str):
+  return [p.strip() for p in re.split(r'(?<=[.!?;])\s+|\n+', text or '') if p.strip()]
+ def money_terms(self, text: str):
+  found = []
+  for sentence in self.sentences(text):
+   if not SPEND_CUE.search(sentence):
+    continue
+   for m in MONEY_TERM.finditer(sentence):
+    raw = (m.group('lead') or m.group('num') or '').replace(',', '')
+    try:
+     amount = float(raw)
+    except ValueError:
+     continue
+    unit = (m.group('cur') or m.group('unit') or '').lower()
+    found.append((amount, unit, bool(STRICT_CUE.search(sentence))))
+  return found
+ def message_terms(self, text: str):
+  found = []
+  for sentence in self.sentences(text):
+   for m in MESSAGE_TERM.finditer(sentence):
+    word = m.group('n').lower()
+    found.append(NUMBER_WORDS.get(word) if not word.isdigit() else int(word))
+  return [n for n in found if n is not None]
+ def adopt_request(self):
+  # Literal source precision: the request's own money and message terms check what the brief read.
+  ag = self.agent
+  terms = self.money_terms(ag.request)
+  if len({t[0] for t in terms}) == 1:
+   amount, unit, strict = terms[0]
+   self.literal_budget = (amount, unit, strict)
+   if ag.budget is None:
+    ag.budget = amount
+    self.note('budget_from_request', amount=amount, unit=unit)
+   elif isinstance(ag.budget, (int, float)) and abs(float(ag.budget) - amount) > 1e-9:
+    self.note('budget_differs', brief=ag.budget, request=amount, unit=unit)
+  caps = self.message_terms(ag.request)
+  if len(set(caps)) == 1 and ag.roles.get('ask') and caps[0] < ag.msg_limit:
+   self.note('message_limit_from_request', brief=ag.msg_limit, request=caps[0])
+   ag.msg_limit = caps[0]
+  self.charging = {t['function']['name'] for t in ag.tools
+       if t['function']['name'] != ag.roles.get('buy') and CHARGES.search(str(t['function'].get('description') or ''))}
+  if self.charging:
+   self.note('charging_tools', tools=sorted(self.charging))
+ def may_dispatch(self, name: str):
+  if name in self.charging and name != self.agent.roles.get('buy'):
+   self.note('blocked_charging_tool', tool=name)
+   return False
+  return True
+ def settle_faults(self):
+  ag = self.agent
+  lines = {i: u for i, u in ag.cart_lines.items() if u and u > 0}
+  faults: list[str] = []
+  if not lines:
+   return faults
+  gone = [i for i in lines if ag.sold_out(i)]
+  if gone:
+   faults.append('sold out: ' + ', '.join(gone) + ' (replace each with another fitting listing)')
+  wanted = sorted((max(1, int(item.qty or 1)) for item in ag.items))
+  held = sorted(lines.values())
+  if ag.items and len(lines) != len(ag.items):
+   faults.append(f'{len(lines)} cart lines for {len(ag.items)} requested item(s): hold exactly one line per item')
+  elif ag.items and held != wanted:
+   faults.append('quantities ' + ', '.join(f'{i} x{u}' for i, u in lines.items()) + ' do not match the requested ' + ', '.join(f'x{q}' for q in wanted))
+  prices = {i: ag.price_of(i) for i in lines}
+  if isinstance(ag.budget, (int, float)) and not isinstance(ag.budget, bool) and all(v is not None for v in prices.values()):
+   total = sum(prices[i] * u for i, u in lines.items())
+   strict = bool(self.literal_budget and self.literal_budget[2] and abs(self.literal_budget[0] - float(ag.budget)) < 1e-9)
+   over = total >= ag.budget if strict else total > ag.budget + 1e-9
+   scope = str(ag.brief.get('budget_scope') or 'total')
+   if over and scope != 'each':
+    faults.append('total ' + ' + '.join(f'{_money(prices[i])} x {u}' for i, u in lines.items()) + f' = {_money(total)} is {"not under" if strict else "over"} the budget {_money(ag.budget)}')
+  return faults
+ def settle_hold(self):
+  # Holds a checkout once per cart state when recorded facts rule the cart out; the planner decides the fix.
+  ag = self.agent
+  faults = self.settle_faults()
+  mark = ag.cart_mark() + '|' + str(ag.budget) + '|' + ';'.join(faults)
+  self.note('settle_check', faults=faults)
+  if not faults or mark in self.holds or ag.left() < 2:
+   return ''
+  self.holds.add(mark)
+  return 'Not run yet (no step used). The checkout backstop found: ' + '; '.join(faults) + '. Fix the cart, then check out.'
 class Item:
  def __init__(self, name: str, shelf: str, qty: int, musts: list[str]):
   self.name = name
@@ -11968,6 +12067,7 @@ class Cairn(_G1Opening, _G2Cheapest, _G3Fit, _G4Chains, _G5Notices, _G6Endgame, 
   self._g10_init()
   self.llm_at = 0.0
   self.asker = OroAsk(self)
+  self.backstop = Backstop(self)
  def left(self):
   return self.max_steps - self.step
  def clock(self):
@@ -12088,6 +12188,8 @@ class Cairn(_G1Opening, _G2Cheapest, _G3Fit, _G4Chains, _G5Notices, _G6Endgame, 
     return None
   return None
  def act(self, name: str, args: dict[str, Any]):
+  if not self.backstop.may_dispatch(name):
+   return None
   payload = dict(self.binding)
   payload['step'] = self.step + 1
   payload['action'] = {'name': name, 'args': args}
@@ -12259,6 +12361,7 @@ class Cairn(_G1Opening, _G2Cheapest, _G3Fit, _G4Chains, _G5Notices, _G6Endgame, 
    self.msg_limit = limit
   elif self.roles.get('ask'):
    self.msg_limit = 3
+  self.backstop.adopt_request()
   if G3_ON:
    self.g3_stated_musts()
   steps = _count(brief.get('steps'))
@@ -15491,6 +15594,7 @@ class Cairn(_G1Opening, _G2Cheapest, _G3Fit, _G4Chains, _G5Notices, _G6Endgame, 
     if said:
      trimmed = '\n[Cairn] ' + said + trimmed
    held = self.g6_buy_gate() if ending and self.is_buy(name, args) else ''
+   held = held or (self.backstop.settle_hold() if ending and self.is_buy(name, args) else '')
    if held:
     out.append((cid, held + '\nCart now: ' + self.cart_text()))
     continue
@@ -15657,6 +15761,9 @@ class Cairn(_G1Opening, _G2Cheapest, _G3Fit, _G4Chains, _G5Notices, _G6Endgame, 
      self.gate('order')
     if self.finished or self.left() <= 0:
      return ''
+    held = self.backstop.settle_hold()
+    if held:
+     return 'the checkout backstop held it back: ' + held if again else ''
     reply = self.act(buy, args)
     if self.finished or self.left() <= 0:
      return ''

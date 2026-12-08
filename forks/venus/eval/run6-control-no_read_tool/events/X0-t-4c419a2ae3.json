@@ -1,0 +1,46 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 16.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "walk_away",
+    "arguments": "{\"reason_note\":\"I couldn't find a square-neck shirt I could verify with the store's tools, so I'm ending without a purchase.\"}"
+   }
+  ],
+  "at": 19.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 22.8
+ },
+ {
+  "kind": "turn",
+  "text": "I have no search tool in this session, only cart and checkout tools, so I can't browse or open listings. I'm ending without a purchase rather than guessing at item IDs.",
+  "calls": [
+   {
+    "name": "walk_away",
+    "arguments": "{\"reason_note\":\"I could not search the store for square-neck shirts with the tools available in this session, so I am ending without a purchase.\"}"
+   }
+  ],
+  "at": 26.8
+ }
+]

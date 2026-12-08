@@ -1,0 +1,131 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 7.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"100% cotton hoodie\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"100% cotton sweatshirt\"}"
+   }
+  ],
+  "at": 8.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hoodie\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweatshirt\"}"
+   }
+  ],
+  "at": 10.1
+ },
+ {
+  "kind": "turn",
+  "text": "The hoodie and sweatshirt searches return the same seven listings. The cleaning kit is an accessory, so I'll skip it. I'll check the in-stock candidates from the lowest price up, starting with Hoodie D.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-d136a502bac1\"}"
+   }
+  ],
+  "at": 14.0
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 14.0
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper's answers add no new requirements. Hoodie D is not 100% cotton, so I'm checking Hoodie E next.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-784b3c0b7114\"}"
+   }
+  ],
+  "at": 24.6
+ },
+ {
+  "kind": "turn",
+  "text": "Hoodie E is 100% cotton, in stock, and at 4150. The cheaper options are out: Hoodie D is not cotton, Hoodie C is out of stock, and the cleaning kit is an accessory. I'm carting Hoodie E.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-784b3c0b7114\",\"how_many\":1}"
+   }
+  ],
+  "at": 26.4
+ },
+ {
+  "kind": "turn",
+  "text": "Hoodie E is the cheapest in-stock listing that is 100% cotton, at 4150 cents, within the 8300 budget. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 27.5
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout note suggests checking for cheaper hoodie listings under other names before paying. My earlier searches only matched \"hoodie\" and \"sweatshirt\", so I'll search the aisle name to see whether anything cheaper was missed.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Sweatshirts Hoodies\"}"
+   }
+  ],
+  "at": 30.4
+ },
+ {
+  "kind": "turn",
+  "text": "The search returned the same seven listings. The only cheaper ones are Hoodie D (not cotton), Hoodie C (out of stock), and the cleaning kit (an accessory, not a sweatshirt). Hoodie E stands, so I'm checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 32.4
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-784b3c0b7114"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 35.7
+ }
+]

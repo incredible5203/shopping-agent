@@ -1,0 +1,437 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"polyester shirt\"}"
+   }
+  ],
+  "at": 6.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\"}"
+   }
+  ],
+  "at": 7.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\",\"token_token\":\"qa52514\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-5bef71165c6f\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-556a609f8b9e\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-2eea0f974975\"}"
+   }
+  ],
+  "at": 10.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\",\"how_many\":1}"
+   }
+  ],
+  "at": 21.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 22.7
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported an empty trolley even though the add succeeded, so I'll check the trolley contents.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 24.2
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty, so the earlier add did not stick. I'll re-check the listing and add it again.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\"}"
+   },
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\",\"how_many\":1}"
+   }
+  ],
+  "at": 25.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 26.7
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds Qidor Shirt A (polyester, in stock, 324 cents), the cheapest in-stock polyester shirt among the six shirt listings. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 28.7
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-cee8be355207"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 30.2
+ },
+ {
+  "kind": "turn",
+  "text": "The store still reports an empty trolley at checkout, though the cart view shows the line. I'll confirm the cart and retry checkout once.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   },
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 31.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 32.8
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout keeps reporting an empty trolley while the cart view shows the line. I'll re-read both the cart and the listing before deciding anything else.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\"}"
+   }
+  ],
+  "at": 34.7
+ },
+ {
+  "kind": "turn",
+  "text": "The cart view still shows Qidor Shirt A, but checkout keeps returning \"trolley_empty\". I'll re-add the item and check out right away once more.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\",\"how_many\":1}"
+   }
+  ],
+  "at": 36.9
+ },
+ {
+  "kind": "turn",
+  "text": "The cart line still shows one unit at 324 cents, so the quantity is right. I'll try checkout again.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 38.0
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout still reports an empty trolley while the cart shows the line. I'll remove the line and add it back once, then check out again.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\"}"
+   }
+  ],
+  "at": 40.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\",\"how_many\":1}"
+   }
+  ],
+  "at": 41.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 43.3
+ },
+ {
+  "kind": "turn",
+  "text": "The cart is empty after the removal, so I'll add Qidor Shirt A once and read the cart before any checkout.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 44.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\",\"how_many\":1}"
+   }
+  ],
+  "at": 47.3
+ },
+ {
+  "kind": "turn",
+  "text": "The store's add response claims Shirt A is already in the cart at 2 units, yet the cart reads empty. I'll try the add once more and read the cart.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 50.7
+ },
+ {
+  "kind": "turn",
+  "text": "The store keeps refusing to add Shirt A and the cart reads empty. I'll check the one other shirt that could fit the budget, Shirt F at 405 cents, before deciding how to proceed.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c12089269f60\"}"
+   }
+  ],
+  "at": 53.6
+ },
+ {
+  "kind": "turn",
+  "text": "The store still reports Shirt A as already in the cart at 2 units while the cart reads empty. Shirt F is also polyester, in stock, and exactly at budget, so I'll try carting it and read the cart.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-c12089269f60\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 56.2
+ },
+ {
+  "kind": "turn",
+  "text": "Qidor Shirt F is the only line in the cart, at 405 cents, which is within budget. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 57.5
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-c12089269f60"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 59.1
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout has failed with \"trolley_empty\" several times. I'll confirm the cart still holds only Shirt F, then retry checkout.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   },
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 61.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 62.3
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout still says the trolley is empty, though the cart shows Shirt F at 405 cents. I'll read the cart once more and retry checkout.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   },
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 64.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-c12089269f60\",\"how_many\":1}"
+   }
+  ],
+  "at": 66.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 67.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 71.2
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout has returned \"trolley_empty\" each time, while the cart shows Shirt F at 405 cents. I'll make one last checkout attempt.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 73.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 75.8
+ },
+ {
+  "kind": "turn",
+  "text": "The cart is empty again, and I have one step left. Qidor Shirt F still fits every requirement at 405 cents, so I'll put it back in the cart with my last step.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-c12089269f60\",\"how_many\":\"1\"}"
+   }
+  ],
+  "at": 80.3
+ },
+ {
+  "kind": "turn",
+  "text": "The cart is empty again, so checkout will likely fail. Settling is the only remaining action that could complete a purchase, so I'll make the last attempt.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 82.5
+ }
+]
