@@ -984,9 +984,7 @@ order, before any other check counts:
 
 - **First, size:** strict UTF-8 below 900,000 bytes (the official limit is
   1 MB).
-- **Second, similarity:** code structural Jaccard at most 0.60 against the
-  forked source (rule 3), for
-  reachable code and for prompts.
+- **Second, originality:** the binding originality checks of rule 3.
 
 1. **Source.** Only an agent whose code is public. Confirm `code_available_at`
    or the release state on the public status API before forking.
@@ -1008,28 +1006,60 @@ order, before any other check counts:
    and must not leave unreachable code. Keep the source's strengths unless a
    measured reason says otherwise. Record every decision and its evidence in
    the fork README.
-3. **Similarity: code structure at most 0.60.** The user set the binding
-   check on December 8, 2026, after the `ridge`/`hot1` fork submission was
-   rejected and an `emerald`/`hot1` attempt also failed. The earlier ceilings
-   were 0.98, then 0.90.
-   - **Binding:** the **code structural Jaccard** of the fork against its
-     source, with `candidate_structure.py`, on code reachable from
-     `agent_main`, must be at most **0.60**. The user named code structure as
-     the basic similarity check.
-   - **Recorded, not binding:** source containment in both directions, prompt
-     word-shingle Jaccard and identical normalised functions. Report them to
-     the author before any submission. ORO checks prompts separately, so a
-     prompt value above 0.60 is flagged as a risk.
-   - **Calibration (December 8):** the one fork known to be accepted by ORO,
-     VENUS v10 against its public parent Sarabande v1, measures structural
-     Jaccard 0.540, parent containment 0.727 and prompt Jaccard 0.513. The
-     rejected VENUS fork measured structural Jaccard 0.969, then 0.950.
+3. **Originality checks aligned with ORO's rules.** The user replaced the
+   numeric similarity ceiling with these checks on December 8, 2026. The
+   earlier ceilings were 0.98, 0.90 and a structural Jaccard of 0.60.
 
-   Also measure against every agent on the team's other hotkeys and every
-   other public agent the team can obtain. ORO publishes no numerical
-   threshold, so 0.60 is the team's ceiling, not a guarantee of acceptance. The official
-   condition must hold as well: substantial new functionality that is
-   reachable and exercised.
+   Public cross-miner forks passed ORO at structural Jaccard 0.912-0.962,
+   including identical prompts and 1,605 identical functions, so a structural
+   ceiling does not model ORO's decision
+   ([calibration](notes/fork-similarity-calibration/README.md)). ORO's
+   documented rules are:
+   - public code is not counted against a miner;
+   - unpublished code or prompts of another miner may not be copied, and code
+     and prompts are checked separately;
+   - renaming, reordering, model or configuration changes, and unreachable
+     additions are flagged;
+   - reachable code alone is compared.
+
+   **Binding checks** (each blocks submission when it fails):
+   1. **Source public first.** The source version's `code_available_at` is
+      earlier than the submission, checked on the public status API at
+      staging time.
+   2. **No unpublished code or prompts.** The fork must contain no code
+      function and no prompt paragraph taken from any agent whose code is not
+      yet public that the team can see. Test for identical normalised
+      functions and shared long prompt paragraphs, beyond what both inherit
+      from public code. That covers:
+      - the team's versions on other hotkeys until their release;
+      - the X-family and frozen S/M development sources;
+      - the team's other forks.
+   3. **Substantive reachable change.** Classify every change against the
+      source, as in rule 4:
+      - renames, reordering, formatting, model and configuration changes do
+        not count;
+      - new or changed logic reachable from `agent_main` counts, and each
+        such change needs an execution trace;
+      - added code that never runs fails the check.
+   4. **Static anti-cheating checks.** These cover task, race and validator
+      identity (rule 6), hard-coded answers or task-specific data, and the
+      security rules of the official code requirements: no network, file or
+      process access outside the agent contract, no `exec`/`eval`/builtin
+      `compile`, and no encoding or packing.
+
+   **Measured and recorded** (not binding):
+   - **Reachable-only measurement.** Extend the build check so that
+     similarity is computed on code reachable from `agent_main`, as ORO
+     compares. This is work for the fork session.
+   - **Structural metrics.** Structural Jaccard, containment in both
+     directions, prompt word-shingle Jaccard and identical functions, against
+     the source, every other public agent the team can obtain and every team
+     agent.
+   - **Calibration table.** Keep it in `notes/fork-similarity-calibration/`
+     and add every new public pair and every team attempt with its outcome.
+
+   Passing these checks does not guarantee acceptance, because ORO does not
+   publish its detector.
 4. **What counts as strengthening.**
    - **Counts:** new or changed decision logic that runs in real episodes, for
      example order-time procedure handling, decline discipline, source-owned
@@ -1074,8 +1104,11 @@ order, before any other check counts:
     - Never copy fork code or prompts into the six candidates.
     - Only `hot0`, `hot1` and `hot2` carry forks, one fork per hotkey.
     - **The forks must differ from each other.** Prefer different public
-      sources. Every pair of forks must also have a code structural Jaccard
-      of at most 0.60. Record their containment and prompt values as well. ORO compares the three hotkeys as separate
+      sources. A fork's own code is unpublished until its release, so
+      binding check 2 of rule 3 applies between forks. Code the team adds to
+      one fork is never copied into another fork or into an X agent;
+      re-implement it instead. Record the forks' structural metrics as
+      well. ORO compares the three hotkeys as separate
       miners, so the official "meaningfully different logic" condition
       applies between forks too.
 11. **Submission.** When the author decides to submit, these steps follow in
