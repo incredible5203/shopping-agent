@@ -5,7 +5,10 @@ option ([decisions](#decisions-recorded)). The user added one requirement: the
 six engines must specialise in their own directions and avoid duplicate checks
 ([section 9](#9-specialisation-and-the-duplicate-check)).
 
-Anthony implements and builds this plan. A paid real-model evaluation of the
+**Wesley implements and builds this plan.** The user reassigned the build from
+Anthony on December 8, 2026
+([workflow](submission-review-workflow.md#december-8-2026-wesley-builds-from-r18)).
+A paid real-model evaluation of the
 built bytes comes before any submission decision, as the workflow requires.
 
 The plan joins three inputs:

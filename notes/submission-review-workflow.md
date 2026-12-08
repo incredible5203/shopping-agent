@@ -17,15 +17,19 @@ work records, code and commit messages are in English.
 3. The user owns and finalizes the consolidated update plan. The assistant
    supports evidence assessment, proposed changes and documentation; a reviewer
    recommendation or a result alone does not become an approved implementation.
-4. Anthony implements the user's finalized plan, then builds and validates the
-   resulting exact bytes. Keep the approved plan revision linked to the source,
+4. The designated implementer implements the user's finalized plan, then
+   builds and validates the resulting exact bytes. Anthony held this role
+   through the R17 build. From the R18 build on, Wesley holds it
+   ([December 8 decision](#december-8-2026-wesley-builds-from-r18)).
+   The rest of this step is unchanged. Keep the approved plan revision linked to the source,
    build manifest and acceptance records. Record any newly discovered issue or
    proposed scope change for the user's planning decision.
 5. Freeze the resulting latest build for the next three-review cycle. Preserve
    the six distinct native policies, designated baselines, original controls,
    approved inference/budget policies and source-size requirements.
 
-Anthony's reviewer and implementer roles are recorded separately. Do not claim
+The implementer's reviewer and implementer roles are recorded separately:
+Anthony's through R17, Wesley's from R18. Do not claim
 that visible development probes remain unseen evaluation material. This workflow
 does not appoint the assistant as the default implementation/build owner.
 
@@ -56,7 +60,8 @@ When qualifying/race feedback becomes available:
 5. Merge justified remaining work with the then-current three-review findings
    and update plan. Resolve interactions, duplicate fixes, contradictions,
    resource costs and native specialist scope. The user finalizes the revised
-   plan; Anthony implements/builds/validates it through the same cycle.
+   plan; the designated implementer implements, builds and validates it
+   through the same cycle.
 
 Do not roll current code back to the submitted version merely because its
 result arrived later. Do not apply an already completed fix twice, infer a
@@ -135,3 +140,29 @@ A compile pass is necessary but not sufficient: record what happens after it.
 Each paid run needs the user's authorization. The API key is read from a local
 file, never printed or stored, and every record is checked for key material
 before commit.
+
+## December 8, 2026: Wesley builds from R18
+
+The user reassigned the implementation and build role. **From the next build,
+starting with the confirmed [R18 update](six-candidate-r18-update-plan.md),
+Wesley implements, builds and validates. Anthony no longer builds.** This
+supersedes "Anthony" in step 4 of the December 7 sequence above.
+
+- **Gates.** Wesley follows the gate chain that AGENTS.md records for R15-R17:
+  - frozen prospective acceptance before source edits;
+  - the source gate;
+  - committed-input builds with `prepare_miners.py` and
+    `prepare_six_miners.py`;
+  - the full artifact suite and the paired historical gate;
+  - the similarity check on all 15 pairs;
+  - the real-output replay and adversarial gates added by R18.
+- **Inputs and identities.** Start from Anthony's sealed R17 artifacts
+  `b7662893` (sources `55cb2d77`) and their records. Do not rewrite them. New
+  bytes take new identities.
+- **Review cycle.** The cycle keeps the reviews by Kevin, Wesley and Anthony
+  unless the user changes it. Wesley's reviewer session and his implementer
+  work are recorded separately, as Anthony's were. A build-fidelity review by
+  a member other than the builder (Anthony's focus) keeps the build check
+  independent.
+- **Paid runs and submissions.** These still need the user's instruction, and
+  the assistant still does not build by default.

@@ -10,7 +10,8 @@ build after passing the real-output replay gate.
 there is no R17 submission first. After the three reviews of the current R17
 build, the user confirms one comprehensive plan. That plan joins the review
 findings, A.4 and D below, and the defects found by paid real-model evaluation.
-Anthony builds it, and a paid evaluation of the built bytes precedes any
+Wesley builds it (the build role moved from Anthony on December 8, 2026), and a
+paid evaluation of the built bytes precedes any
 submission. The submission steps under "Current R17 submission" below are
 superseded by this sequence.
 
