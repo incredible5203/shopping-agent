@@ -1,0 +1,272 @@
+--- before.py	2026-12-08 14:36:54.270869189 +0100
++++ final.py	2026-12-08 15:04:09.509557223 +0100
+@@ -20,7 +20,7 @@
+ from src.agent.proxy_client import ProxyClient
+ 
+ BUILD_FAMILY = 'multi_optimizer'
+-IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v23'
++IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v24'
+ STOP_STAGES=('extraction','compile','coverage','selection','dispatch','post_observation')
+ MISSING = object()
+ 
+@@ -89,12 +89,17 @@
+     return ' '.join(re.sub(r'(?<=[a-z]{2})s$','',word) for word in spoken.split(' ') if word)
+ 
+ 
+-def count_quantity(value):
+-    """{value,unit} is a quantity only for a count unit; any other unit stays unaccepted."""
++def count_quantity(value,kind=None):
++    """{value,unit} is a quantity only for a count unit; any other unit stays unaccepted.
++
++    A unit that is the item's own head noun ("set" of the kind "sets") counts
++    the items themselves; a packaging unit of another noun stays unaccepted.
++    """
+     if type(value) is int:return value
+     if isinstance(value,dict) and type(value.get('value')) is int and set(value)<={'value','unit','quote'}:
+         unit=unit_spelling(value.get('unit'))
+-        if unit in ('','unit','item','piece','pc','each','ea','count','qty'):return value['value']
++        head=unit_spelling(kind.split()[-1]) if isinstance(kind,str) and kind.split() else None
++        if unit in ('','unit','item','piece','pc','each','ea','count','qty') or unit==head:return value['value']
+     return value
+ 
+ 
+@@ -203,7 +208,7 @@
+         c['unresolved']=kept
+     if notes:c['notes']=notes
+     for item in c.get('items') or []:
+-        if isinstance(item,dict) and 'quantity' in item:item['quantity']=count_quantity(item['quantity'])
++        if isinstance(item,dict) and 'quantity' in item:item['quantity']=count_quantity(item['quantity'],item.get('kind'))
+     def prune(mapping,keep=()):
+         if not isinstance(mapping,dict):return mapping
+         out={}
+@@ -219,11 +224,24 @@
+         if isinstance(action.get('slots'),dict):action['slots']={key:route for key,route in action['slots'].items() if not unfilled(route)}
+         for key in ('records','cart'):
+             if isinstance(action.get(key),dict):action[key]=prune(action[key],keep=('rows',))
++        # A quantity-less cart claim without a quote from its own tool's
++        # description can never be granted, so it is the same as no claim.
++        if isinstance(action.get('cart'),dict) and action['cart'].get('mode')=='variant_membership' and (unfilled(action['cart'].get('quote')) or not in_source(action['cart'].get('quote'),next((str(row.get('description','')) for row in interfaces if isinstance(row,dict) and row.get('name')==action.get('tool')),''))):action['cart'].pop('mode')
+         # A unit path that is the price's own cell names the amount, not a unit.
+         if isinstance(action.get('records'),dict) and action['records'].get('price') and action['records'].get('unit')==action['records']['price']:action['records'].pop('unit')
+         if isinstance(action.get('scope'),dict):action['scope']=prune(action['scope'])
+         if isinstance(action.get('payable'),dict):action['payable']=prune(action['payable'])
+         if isinstance(action.get('args'),dict):action['args']={key:value for key,value in action['args'].items() if not unfilled(value)}
++    # A decline scope with no stated search count and no searches is the
++    # terminal decline rule restated, not a bounded stopping rule.
++    scope=c.get('decline_scope')
++    if isinstance(scope,dict) and not scope.get('searches') and not re.search(r'\bafter\s+(?:exactly\s+|at most\s+)?(\d+)\s+(?:searches|queries)\b',str(scope.get('quote') or ''),re.I):c.pop('decline_scope')
++    # An integer rank on each objective criterion orders the criteria; it is
++    # not a value order, so the criteria are sorted by it and it is dropped.
++    objective=c.get('objective')
++    if isinstance(objective,dict) and isinstance(objective.get('criteria'),list) and objective['criteria'] and all(isinstance(row,dict) and type(row.get('order')) is int for row in objective['criteria']):
++        ranks=[row['order'] for row in objective['criteria']]
++        if len(set(ranks))==len(ranks):objective['criteria']=[{key:value for key,value in row.items() if key!='order'} for _,row in sorted(zip(ranks,objective['criteria']),key=lambda pair:pair[0])]
+     literals=price_unit_literals(request,interfaces)
+     # A price path without a unit binding takes the literal unit its own tool
+     # description states for that price, when the request uses the same literal.
+@@ -239,13 +257,14 @@
+     if isinstance(budget,dict) and isinstance(budget.get('unit'),str):
+         same=[literal for literal in literals if unit_spelling(literal)==unit_spelling(budget['unit'])]
+         if len(same)==1:budget['unit']=same[0]
+-    # A reference with no listing or field is unbound; a predicate that restates
+-    # the budget itself (same amount, unit and quote on a price coordinate) is
+-    # the budget, not a second requirement.
+-    duplicates=set();kept=[]
++    # A reference with no listing or field, or naming only its own predicate
++    # or an interface, is unbound; a predicate that restates the budget itself (same amount and
++    # unit on a price coordinate, quoting the budget's clause or a span of it)
++    # is the budget, not a second requirement.
++    duplicates=set();kept=[];tool_names={row.get('name') for row in interfaces if isinstance(row,dict) and row.get('name')}
+     for rule in c.get('predicates') or []:
+-        if isinstance(rule,dict) and 'reference' in rule and (rule['reference'] is None or isinstance(rule['reference'],dict) and all(unfilled(value) or value=='' for value in rule['reference'].values()) or isinstance(rule['reference'],dict) and not rule['reference'].get('id') and not rule['reference'].get('sku')):rule.pop('reference')
+-        if isinstance(rule,dict) and isinstance(budget,dict) and rule.get('field') in ('@payable_total','@price') and rule.get('op') in ('le','lt') and dec(rule.get('value')) is not None and dec(rule.get('value'))==dec(budget.get('value')) and unit_spelling(rule.get('unit'))==unit_spelling(budget.get('unit')) and isinstance(rule.get('quote'),str) and rule['quote'].strip().rstrip('.;!?')==str(budget.get('quote','')).strip().rstrip('.;!?'):
++        if isinstance(rule,dict) and 'reference' in rule and (rule['reference'] is None or isinstance(rule['reference'],dict) and all(unfilled(value) or value=='' for value in rule['reference'].values()) or isinstance(rule['reference'],dict) and (not rule['reference'].get('id') or rule['reference'].get('id')==rule.get('key') or rule['reference'].get('id') in tool_names) and not rule['reference'].get('sku')):rule.pop('reference')
++        if isinstance(rule,dict) and isinstance(budget,dict) and rule.get('field') in ('@payable_total','@price') and rule.get('op') in ('le','lt') and dec(rule.get('value')) is not None and dec(rule.get('value'))==dec(budget.get('value')) and unit_spelling(rule.get('unit'))==unit_spelling(budget.get('unit')) and budget_restatement(rule.get('quote'),budget.get('quote',''),request):
+             duplicates.add(str(rule.get('key','')));continue
+         kept.append(rule)
+     if duplicates:
+@@ -257,9 +276,24 @@
+         if isinstance(row,dict) and isinstance(row.get('unit'),str):
+             same=[literal for literal in literals if unit_spelling(literal)==unit_spelling(row['unit'])]
+             if len(same)==1:row['unit']=same[0]
++    # A ceiling-only money bound on the budget's own clause, amount and unit
++    # is the budget read again, not a second interval.
++    if isinstance(budget,dict) and isinstance(c.get('money_bounds'),list):
++        c['money_bounds']=[row for row in c['money_bounds'] if not (isinstance(row,dict) and row.get('lower') is None and isinstance(row.get('upper'),dict) and dec(row['upper'].get('value')) is not None and dec(row['upper'].get('value'))==dec(budget.get('value')) and unit_spelling(row.get('unit'))==unit_spelling(budget.get('unit')) and budget_restatement(row.get('quote'),budget.get('quote',''),request))]
++    # A JSON truth value spelled as a string is that truth value.
++    for rule in c.get('predicates') or []:
++        if isinstance(rule,dict) and rule.get('op') in ('eq','ne') and isinstance(rule.get('value'),str) and rule['value'].strip().casefold() in ('true','false'):rule['value']=rule['value'].strip().casefold()=='true'
+     return c
+ 
+ 
++def budget_restatement(quote,budget_quote,request):
++    """One money clause read twice: the same quote, or verbatim spans one inside the other."""
++    if not isinstance(quote,str):return False
++    if quote.strip().rstrip('.;!?')==str(budget_quote).strip().rstrip('.;!?'):return True
++    spans=[text.strip().rstrip('.;!?').strip() for text in (quote,budget_quote) if in_source(text,request)]
++    return len(spans)==2 and all(spans) and (spans[0] in spans[1] or spans[1] in spans[0])
++
++
+ # Cells a validator-guided repair may not change unless they were cited.
+ REPAIR_DIFF_FIELDS=('items','predicates','budget','objective','same_seller','question_limit','duties','money_bounds','relations','choice_groups','fallbacks','eligibility_by_item','eligibility','decline_scope','voucher','money_uncertainty','clarifications','opening_claims','clauses','unresolved')
+ 
+@@ -275,6 +309,11 @@
+             if cursor is None:break
+         if isinstance(cursor,dict) and path[-1] in cursor:cursor[path[-1]]='<cited>'
+         elif isinstance(cursor,list) and type(path[-1]) is int and 0<=path[-1]<len(cursor):cursor[path[-1]]='<cited>'
++    # Row order and an absent, null or empty optional collection are shape:
++    # rows compare as a multiset once the cited cell is marked.
++    for field,value in view.items():
++        if value in (None,[],{}):view[field]=None
++        elif isinstance(value,list):view[field]=sorted(value,key=stable)
+     return stable(view)
+ 
+ 
+@@ -2691,6 +2730,10 @@
+                 positions=[i for i in range(sentence.start(),sentence.end()) if not self.request[i].isspace() and not delimiter(i)]
+                 missing=[i for i in positions if i not in coverage]
+                 if not missing:continue
++                # A bare joining word left between owned clauses carries no
++                # obligation of its own.
++                residue=''.join(self.request[i] if i in missing else ' ' for i in range(sentence.start(),sentence.end())).split()
++                if all(word.casefold() in ('and','but','so','also','then','please') for word in residue):continue
+                 whole=len(missing)==len(positions)
+                 if whole and len(re.findall(r'[^\W\d_]{2,}',sentence.group(0)))>=2 and not (binding_shape(sentence.group(0)) or pre_search_contact(sentence.group(0))):continue
+                 gaps.append(''.join(self.request[i] for i in missing))
+@@ -2818,7 +2861,9 @@
+         records={'rows':[]}
+         if len(totals)==1:
+             records['price']=[totals[0]];desc=' '.join(str(self.tools[action['tool']].get('description','')).split())
+-            for unit in price_unit_literals(totals[0]+' 0 '+desc,[{'description':desc}])+[literal for literal in re.findall(r'number of ((?:[A-Za-z]+\s){0,2}[A-Za-z]+)',desc)]:
++            # A literal the request itself uses for money is tried first.
++            stated=price_unit_literals(totals[0]+' 0 '+desc,[{'description':desc}])+[literal for literal in re.findall(r'number of ((?:[A-Za-z]+\s){0,2}[A-Za-z]+)',desc)];requested=price_unit_literals(self.request,list(self.tools.values()))
++            for unit in [u for u in stated if u in requested]+[u for u in stated if u not in requested]:
+                 sentence=next((piece.strip() for piece in re.findall(r'[^.]+\.?',desc) if unit in piece and totals[0] in piece),None)
+                 if sentence:records.update(unit_literal=unit,unit_quote=sentence);break
+         # An empty cart binds only its rows path; the row paths are learned from
+@@ -3156,8 +3201,9 @@
+             key=(str(identifier),str(sku));seen.append(key)
+             if action['role']=='search' and key in self.offers and self.offers[key]['ready'] and not action.get('current_records'):continue
+             attributes=projection.get('attributes')
+-            # An unbound attribute path of an opened record is that record's own
+-            # single nested object of scalar facts.
++            # An unbound attribute path of an opened record (or one naming no
++            # object in it) is that record's own single nested object of scalar facts.
++            if attributes and action['role'] in ('detail','offer') and not isinstance(path_read(raw,attributes,None),dict):attributes=None
+             if not attributes and action['role'] in ('detail','offer') and isinstance(raw,dict):
+                 nested=[name for name,value in raw.items() if isinstance(value,dict) and value and all(type(v) in (str,int,float,bool) for v in value.values())]
+                 if len(nested)==1:attributes=[nested[0]]
+@@ -3260,7 +3306,9 @@
+                 prior['next']=current_page+1 if current_page is not None else None
+             prior['complete']=prior['valid'] and more is False and len(prior['seen'])==total;prior['item']=str(action.get('item','*'));prior['epoch']=self.epoch
+             # The followed chain reached its own end (no further page): every row it serves was seen.
+-            truncating=re.search(r'\b(?:bm25|top[- ]?\d+|top (?:results|matches|hits)|up to \d+|at most \d+|first \d+|ranked|relevan\w*)\b',desc,re.I)
++            # A relevance order is not truncation when the description itself
++            # declares that every matching listing is served.
++            truncating=re.search(r'\b(?:bm25|top[- ]?\d+|top (?:results|matches|hits)|up to \d+|at most \d+|first \d+|ranked|relevan\w*)\b',desc,re.I) and not (declared and not re.search(r'\b(?:bm25|top[- ]?\d+|top (?:results|matches|hits)|up to \d+|at most \d+|first \d+|ranked)\b',desc,re.I))
+             prior['ended']=more is False and not truncating and bool(prior.get('followable',True)) and bool(prior.get('intact',True)) and (type(total) is not int or len(prior['seen'])==total);self.scopes[chain]=prior
+         if action['role']=='search' and isinstance(observation,dict) and observation.get('complete') is True:
+             item=str(action.get('item','*'));request=self.items.get(item,{});arguments=action.get('args',{})
+@@ -3437,6 +3485,10 @@
+         result=atomic(actual,expected,rule['op'],unit,expected_unit,rule.get('exact') is True)
+         label=self.labels.get((str(rule['item']),offer['key'],offer['stamp'],name,self.epoch))
+         if not result and label and rule['op'] in ('eq','ne'):result=1 if (label=='equal')==(rule['op']=='eq') else -1
++        # A 'different' label never passes an exclusion whose literal and the
++        # observed value state one another's words ("2 pin" in "type 2 pin"):
++        # that support stays unknown.
++        if result==1 and rule['op']=='ne' and label and isinstance(actual,str) and isinstance(expected,str) and words(actual) and words(expected) and any(re.search(r'(?<![\w-])'+re.escape(words(inner))+r'(?![\w-])',words(outer)) for inner,outer in ((actual,expected),(expected,actual))):result=0
+         # D.3: an otherwise unknown observed value that states the whole required
+         # value as words counts for a positive requirement; exclusions never use it.
+         if not result and not label and rule['op'] in ('eq','one_of') and not str(rule.get('field','')).startswith('@') and not expected_unit and not rule.get('reference') and isinstance(actual,str):
+@@ -3564,7 +3616,15 @@
+         if unit is MISSING and isinstance(spec.get('unit'),list) and len(spec['unit'])==1 and isinstance(spec['unit'][0],str) and in_source(spec['unit'][0],spec.get('description_quote')) and in_source(spec['unit'][0],desc):unit=spec['unit'][0]
+         # A cart view's payable reads its lines through the cart's own line mapping when its own paths are unbound.
+         cart=action.get('cart') or (self.action('cart_view') or {}).get('cart') or {}
++        if action['role']=='cart_view' and spec.get('lines') and not isinstance(path_read(observation,spec['lines']),list):
++            # A lines path that names no list in this observation is unbound;
++            # its row paths go with it.
++            for key in ('lines','id','sku','quantity'):spec.pop(key,None)
+         if action['role']=='cart_view' and not spec.get('lines') and isinstance(cart,dict) and cart.get('rows'):spec.update({key:cart[key] for key in ('rows','id','sku','quantity') if cart.get(key)});spec['lines']=spec.pop('rows')
++        # An unbound payable unit is the literal the view's own description
++        # states for its total, as its record mapping already grounded it.
++        records=action.get('records') or {}
++        if unit is MISSING and not spec.get('unit') and isinstance(records,dict) and records.get('price')==spec.get('total') and isinstance(records.get('unit_literal'),str) and in_source(records.get('unit_quote'),desc) and records['unit_literal'] in records['unit_quote']:unit=records['unit_literal']
+         if not lines or amount is None or amount<0 or not isinstance(unit,str) or not in_source(spec.get('description_quote'),desc):return
+         if spec.get('complete') and path_read(observation,spec['complete']) is not True:return
+         rows=path_read(observation,spec.get('lines'))
+@@ -4307,7 +4367,7 @@
+         # A compile answer that arrived but failed to parse or validate is
+         # repaired by the same model first; a provider or transport failure,
+         # or a failed same-model repair, falls back to the other model.
+-        basis=None;basis_model=None;cited=[];same_model_repaired=False;position=0
++        basis=None;basis_model=None;cited=[];same_model_repaired=False;position=0;citation=None
+         while position<len(attempts):
+             model=attempts[position];position+=1;delivered=False
+             if self.inferences>=80 or self.end-time.monotonic()<8:break
+@@ -4364,13 +4424,42 @@
+                         repair['previous_output']=basis
+                         repair['instruction']='Return the complete previous_output again with only the cited field repaired from its source span. Keep every other field exactly as it was; do not drop or add any requirement.'
+                     if hasattr(exc,'spending_diagnostic'):repair['spending_diagnostic']=exc.spending_diagnostic
++                    if isinstance(exc,CellDebt):citation=deepcopy(repair)
+                     if delivered and not same_model_repaired:same_model_repaired=True;attempts.insert(position,model)
++                    # A same-model repair that failed without naming a cell leaves
++                    # the earlier cited cell outstanding: the fallback model gets
++                    # that citation and its basis, not an uncited failure.
++                    elif citation is not None and not isinstance(exc,CellDebt) and position<len(attempts) and attempts[position]!=model:repair=deepcopy(citation)
+                 messages[-1]={'role':'user','content':stable({**data,'repair':repair})}
+             finally:
+                 self.proxy.timeout=saved_timeout
+                 self.emit('inference',purpose=purpose,model=model,thinking_requested=False,**self.policy.account(body,body is not None,explicit))
+         raise ValueError('bounded inference unresolved: '+last)
+ 
++    def observed_route(self,action,mapping,missing,raw):
++        """The observation itself locates an unbound rows path or opened-listing id.
++
++        A rows path is the one top-level collection whose every row holds each
++        declared row coordinate with its native type; an opened listing's id
++        is the one top-level value equal to the requested id. Anything else
++        stays unbound.
++        """
++        found=[]
++        if missing==[['rows']]:
++            if not isinstance(mapping.get('id'),list) or not isinstance(mapping.get('price'),list):return None
++            def witnessed(rows):
++                for row in rows:
++                    for field in ('id','title','price'):
++                        if field not in mapping:continue
++                        v=path_read(row,mapping[field])
++                        if v is MISSING or field!='price' and (type(v) not in (str,int) or v=='') or field=='price' and (type(v) is bool or dec(v) is None):return False
++                return True
++            found=[key for key,value in raw.items() if isinstance(value,list) and value and all(isinstance(row,dict) for row in value) and witnessed(value)]
++        elif missing==[['id']] and action['role'] in ('detail','offer') and mapping.get('rows') in (None,[]):
++            expected=path_read(action.get('args',{}),action.get('slots',{}).get('id'))
++            if type(expected) in (str,int) and str(expected):found=[key for key,value in raw.items() if type(value) in (str,int) and str(value)==str(expected)]
++        return {**deepcopy(mapping),missing[0][0]:[found[0]]} if len(found)==1 else None
++
+     def rebind_observed_records(self,action,raw,source):
+         if action.get('role') not in ('search','detail','offer') or not isinstance(raw,dict) or raw.get('error') is not None:return action
+         mapping=action.get('records')
+@@ -4387,6 +4476,9 @@
+             for field in names:
+                 if isinstance(variants.get(field),list) and child_rows and any(path_read(r,variants[field]) is MISSING for r in child_rows):missing.append(['variants',field])
+         if not missing:return action
++        # An observation with no listed record cannot witness a rows path, so
++        # it spends no binding attempt.
++        if missing==[['rows']] and not any(isinstance(value,list) and value and all(isinstance(row,dict) for row in value) for value in raw.values()):return action
+         if not hasattr(self,'binding_attempts'):self.binding_attempts=set();self.bound_extractions={}
+         identity=stable((action['tool'],action['role'],mapping,sorted(raw)))
+         if identity in self.binding_attempts:return action
+@@ -4436,7 +4528,12 @@
+             accepted=validate(output)
+         except (ValueError,TypeError,KeyError):
+             if getattr(self,'route_stop',None) or self.policy.pin in self.policy.disabled or set(self.policy.OPENROUTER_CONTROLS)<=self.policy.disabled:raise
+-            self.emit('record_routes_unresolved',source=source,role=action['role']);return action
++            located=self.observed_route(action,mapping,missing,raw)
++            if located is None:self.emit('record_routes_unresolved',source=source,role=action['role']);return action
++            for native in self.state.actions:
++                if native['role']==action['role'] and native['tool']==action['tool'] and native.get('records')==mapping:native['records']=deepcopy(located)
++            self.emit('record_routes_observed',source=source,role=action['role'],paths=missing)
++            return {**deepcopy(action),'records':located}
+         for native in self.state.actions:
+             if native['role']==action['role'] and native['tool']==action['tool'] and native.get('records')==mapping:native['records']=deepcopy(accepted)
+         self.bound_extractions[source]=output

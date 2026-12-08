@@ -1,0 +1,26 @@
+"""HYPOTHETICAL what-if (not evidence of model behaviour): the fallback Luna body of each episode whose
+kind stayed a placeholder is served with ONLY items[0].kind replaced by a noun of its own quote, as Luna did
+in 5/5 recorded cases where it received the cited field. Everything else is the recorded real body.
+usage: whatif.py <engine.py> <out.json>"""
+import copy, json, sys
+sys.path.insert(0, '/tmp/claude-1001/s/730787918976/scratchpad/m1real')
+import replay_real as RR
+NOUN = {"t-3254025544": "cola", "t-9bcd8e8a37": "shirt", "t-0040fbe66b": "Routers", "t-58da11237f": "router", "t-cfa0144fb0": "mary janes"}
+orig = RR.recorded
+def recorded(task):
+    rows = orig(task)
+    if task in NOUN:
+        for raw in rows:
+            if raw["model"].endswith("luna") and raw["request"]["messages"][0]["content"].startswith("Extract"):
+                raw = raw
+                body = raw["response"]; msg = body["choices"][0]["message"]
+                obj = json.loads(msg["content"]); obj["items"][0]["kind"] = NOUN[task]
+                msg["content"] = json.dumps(obj)
+    return rows
+RR.recorded = recorded
+path, out = sys.argv[1], sys.argv[2]
+res = [RR.run(path, t) for t in NOUN]
+json.dump(res, open(out, "w"), indent=1, default=str)
+for r in res:
+    stop = r["stops"][-1] if r["stops"] else {}
+    print(r["task"], r["verdict"]["category"], "WRONG" if r["wrong_order"] else "", "calls", len(r["world_calls"]), stop.get("reason"), stop.get("stage"), "|", (r["exception"] or "")[:200])

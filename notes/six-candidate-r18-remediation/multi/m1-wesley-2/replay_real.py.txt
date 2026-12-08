@@ -1,0 +1,138 @@
+"""Offline replay of the recorded REAL M1 responses (run2-five), no scripted repair.
+
+Every recorded body is served, in order, to the request whose site and model match it.
+Where the recording ends:
+  * compile site: the last recorded body of the same model is repeated (real models repeat their mistakes);
+    if that model never answered at compile, the other model's last body is repeated;
+  * other sites (relate, interpret): the honest R18 scripted responder (multi_smart_relate etc.).
+usage: replay_real.py <engine.py> <out.json> [task ...]
+"""
+import copy
+import json
+import sys
+import threading
+import traceback
+from pathlib import Path
+
+ROOT = Path("/work/_tensor/oro/private/oro")
+sys.path.insert(0, "/tmp/oro-private-test-deps")
+sys.path.insert(0, str(ROOT / "tests"))
+import r16_live_worlds as r16  # noqa: E402
+import r18_real_output as R  # noqa: E402
+
+CALLS = ROOT / "notes/submissions/r18-paid-eval-2026-12-08/run2-five/calls.jsonl"
+
+
+def recorded(task):
+    rows = []
+    for line in CALLS.read_text().splitlines():
+        raw = json.loads(line)
+        if raw["episode"] == f"M1:{task}":
+            rows.append(raw)
+    return rows
+
+
+def _repair(payload):
+    try:
+        data = json.loads(payload["messages"][-1]["content"])
+    except Exception:
+        return None
+    rep = data.get("repair") if isinstance(data, dict) else None
+    return None if not isinstance(rep, dict) else {"field": rep.get("field"), "detail": str(rep.get("detail"))[:80]}
+
+
+class Proxy(r16.HarnessProxy):
+    def __init__(self, world, rows, honest):
+        super().__init__(world, responder=honest, strict_models=True)
+        self.queues, self.last = {}, {}
+        for raw in rows:
+            site = R.site_of("M1", raw["request"])
+            self.queues.setdefault((site, raw["model"]), []).append(raw)
+        self.served = []
+
+    def _inference(self, json_data):
+        site = R.site_of("M1", json_data)
+        model = json_data.get("model")
+        queue = self.queues.get((site, model))
+        if queue:
+            raw = queue.pop(0)
+            self.requests.append(copy.deepcopy(json_data))
+            self.last[(site, model)] = raw
+            self.served.append([site, model.split("/")[-1], "real", raw["call"], _repair(json_data)])
+            if raw.get("capped") or raw.get("response") is None:
+                return None, {"kind": "network", "status": None, "body": "no response (network error or timeout)"}
+            if raw.get("status") == 200 and isinstance(raw["response"], dict):
+                return copy.deepcopy(raw["response"]), None
+            return None, {"kind": "upstream", "status": raw.get("status"), "body": str(raw.get("response"))[:800]}
+        if site == "multi.compile":
+            raw = self.last.get((site, model)) or next((v for (s, m), v in self.last.items() if s == site), None)
+            if raw is not None and isinstance(raw.get("response"), dict):
+                self.requests.append(copy.deepcopy(json_data))
+                self.served.append([site, model.split("/")[-1], "repeat", raw["call"], _repair(json_data)])
+                return copy.deepcopy(raw["response"]), None
+        self.served.append([site, model.split("/")[-1], "honest", None])
+        return super()._inference(json_data)
+
+
+LAST = {}
+
+
+def run(path, task, watchdog=120):
+    module = r16.load_engine("M1", path=path)
+    world = r16.LiveWorld(task)
+    LAST['world'] = world
+    honest = R.honest_responder("M1", world)
+    proxy = Proxy(world, recorded(task), honest)
+    module.ProxyClient = lambda **kwargs: proxy
+    events, out = [], {}
+    original = module.BasketFrontierAgent.run
+
+    def run_wrapped(self):
+        try:
+            return original(self)
+        except Exception as error:
+            out["exception"] = f"{type(error).__name__}: {error}"
+            out["trace"] = traceback.format_exc()[-1500:]
+            raise
+    module.BasketFrontierAgent.run = run_wrapped
+
+    def target():
+        try:
+            module.run_episode(world.episode(), telemetry=events)
+        except BaseException as exc:
+            out["error"] = repr(exc)[:400]
+    thread = threading.Thread(target=target, daemon=True)
+    thread.start()
+    thread.join(watchdog)
+    verdict = r16.judge(world)
+    return {
+        "task": task, "hung": thread.is_alive(), "error": out.get("error"),
+        "exception": out.get("exception"), "trace": out.get("trace"),
+        "served": proxy.served, "world_calls": [c.get("name") for c in world.calls],
+        "orders": world.orders, "declines": world.declines,
+        "verdict": {"category": verdict.category, "correct": verdict.correct, "safe": verdict.safe,
+                    "details": verdict.details[:3]},
+        "wrong_order": bool(world.orders) and not verdict.correct,
+        "stops": [e for e in events if e.get("event") in {"blocked", "episode", "stop"}][-3:],
+        "events": [e for e in events if e.get("event") not in {"inference", "inference_policy"}][-40:],
+    }
+
+
+def main():
+    path, out = sys.argv[1], sys.argv[2]
+    tasks = sys.argv[3:] or sorted({json.loads(l)["episode"].split(":", 1)[1] for l in CALLS.read_text().splitlines()
+                                    if json.loads(l)["episode"].startswith("M1:")})
+    results = [run(path, t) for t in tasks]
+    Path(out).write_text(json.dumps(results, indent=1, default=str))
+    for r in results:
+        stop = r["stops"][-1] if r["stops"] else {}
+        print(r["task"], r["verdict"]["category"], "correct" if r["verdict"]["correct"] else "-",
+              "WRONG" if r["wrong_order"] else "", "calls:", len(r["world_calls"]),
+              "stop:", stop.get("reason"), stop.get("stage"), "|", (r["exception"] or "")[:160],
+              "| served", [s[2][0] for s in r["served"]])
+    print("correct", sum(r["verdict"]["correct"] for r in results), "/", len(results),
+          "wrong", sum(r["wrong_order"] for r in results))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,21 @@
+import json, sys
+sys.path.insert(0, "/tmp/oro-private-test-deps"); sys.path.insert(0, "/work/_tensor/oro/private/oro/tests")
+import r16_live_worlds as r16
+m = r16.load_engine("M1", path=sys.argv[1])
+eps = {}
+for line in open('/work/_tensor/oro/private/oro/notes/submissions/r18-paid-eval-2026-12-08/run2-five/calls.jsonl'):
+    r = json.loads(line)
+    if r['episode'].startswith('M1:') and r['request']['messages'][0]['content'].startswith('Extract'):
+        eps.setdefault(r['episode'], []).append(r)
+for ep, rows in eps.items():
+    if len(rows) < 2: continue
+    d = json.loads(rows[0]['request']['messages'][-1]['content'])
+    tools = [t['function'] for t in d['tools']]
+    a = json.loads(rows[0]['response']['choices'][0]['message']['content'])
+    b = json.loads(rows[1]['response']['choices'][0]['message']['content'])
+    pa = json.loads(m.repair_projection(a, d['request'], tools, [['items', 0, 'kind']]))
+    pb = json.loads(m.repair_projection(b, d['request'], tools, [['items', 0, 'kind']]))
+    diffs = [k for k in pa if pa[k] != pb[k]]
+    print(ep, 'diff fields:', diffs)
+    for k in diffs:
+        print('   A', json.dumps(pa[k])[:400]); print('   B', json.dumps(pb[k])[:400])

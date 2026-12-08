@@ -1,0 +1,39 @@
+import sys, json, shutil, hashlib
+from pathlib import Path
+sys.path.insert(0,'/work/_tensor/oro/private/oro')
+import candidate_structure as cs
+base=Path('/tmp/claude-1001/s/730787918976/scratchpad/m1real/struct')
+repo=Path('/work/_tensor/oro/private/oro')
+snap=base/'snap'
+others={('single_precision','repaired_primary'):'implementations/single_precision/agent.py',
+        ('single_precision','independent_alternative'):'implementations/single_precision/alternate.py',
+        ('multi_optimizer','repaired_primary'):'implementations/multi_optimizer/agent.py',
+        ('mixed_adaptive','repaired_primary'):'implementations/mixed_adaptive/agent.py',
+        ('mixed_adaptive','independent_alternative'):'implementations/mixed_adaptive/alternate.py'}
+if not snap.exists():
+    snap.mkdir()
+    for (fam,slot),rel in others.items():
+        dst=snap/(fam+'.'+slot+'.py');shutil.copyfile(repo/rel,dst)
+m1s={'r17':Path('/tmp/claude-1001/s/730787918976/scratchpad/m1/r17_alt.py'),'start':base.parent/'before.py','final':Path(sys.argv[1])}
+out={}
+for label,path in m1s.items():
+    dst=snap/('m1.'+label+'.py');shutil.copyfile(path,dst)
+    rows=[{'artifact':'snap/'+fam+'.'+slot+'.py','family':fam,'slot':slot} for (fam,slot) in others]+[{'artifact':'snap/m1.'+label+'.py','family':'multi_optimizer','slot':'independent_alternative'}]
+    res=cs.audit(rows,base)
+    (base/('structure-'+label+'.json')).write_text(json.dumps(res,indent=2)+'\n')
+    out[label]=res
+print('snapshot sources:')
+for f in sorted(snap.glob('*.py')):print(' ',f.name,hashlib.sha256(f.read_bytes()).hexdigest(),f.stat().st_size)
+key='multi_optimizer.independent_alternative'
+def pairs(res):
+    return {(p['left'] if p['right']==key else p['right']):p for p in res['pairs'] if key in (p['left'],p['right'])}
+P={k:pairs(v) for k,v in out.items()}
+for other in P['start']:
+    def fmt(lbl):
+        p=P[lbl][other]
+        cl,cr=(p['structural_containment_left'],p['structural_containment_right'])
+        if p['left']==key: m1_in,other_in=cl,cr
+        else: m1_in,other_in=cr,cl
+        return f"jac {p['structural_jaccard']:.6f} other-in-M1 {other_in:.6f} M1-in-other {m1_in:.6f} idfun {p['identical_normalized_function_pairs']} prompt {p['prompt_word_shingle_jaccard']:.6f}"
+    print(f"{other:42s} R17: {fmt('r17')}\n{'':42s} start: {fmt('start')}\n{'':42s} final: {fmt('final')}")
+for k,v in out.items():print(k,'distinct architectures',v['distinct_normalized_architectures'])

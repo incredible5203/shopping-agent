@@ -1,0 +1,56 @@
+"""Validate every recorded M1 compile body (run2-five) through the engine's own ledger, one by one.
+usage: per_body.py <engine.py> [task ...]"""
+import ast
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path("/work/_tensor/oro/private/oro")
+sys.path.insert(0, "/tmp/oro-private-test-deps")
+sys.path.insert(0, str(ROOT / "tests"))
+import r16_live_worlds as r16  # noqa: E402
+
+CALLS = ROOT / "notes/submissions/r18-paid-eval-2026-12-08/run2-five/calls.jsonl"
+
+
+def main():
+    module = r16.load_engine("M1", path=sys.argv[1])
+    tasks = set(sys.argv[2:])
+    for line in CALLS.read_text().splitlines():
+        raw = json.loads(line)
+        if not raw["episode"].startswith("M1:"):
+            continue
+        task = raw["episode"].split(":", 1)[1]
+        if tasks and task not in tasks:
+            continue
+        request = raw["request"]
+        if isinstance(request, str):
+            request = ast.literal_eval(request)
+        system = request["messages"][0]["content"]
+        if not system.startswith("Extract a shopping"):
+            continue
+        data = json.loads(request["messages"][-1]["content"])
+        response = raw["response"]
+        if isinstance(response, str):
+            response = ast.literal_eval(response)
+        content = response["choices"][0]["message"]["content"]
+        try:
+            obj = json.loads(content)
+        except Exception as e:
+            print(task, raw["call"], raw["model"].split("/")[-1], "DECODE", e)
+            continue
+        tools = data["tools"]
+        try:
+            module.FrontierLedger(data["request"], tools, obj, recover_money=True)
+            verdict = "OK"
+        except Exception as e:
+            verdict = f"{type(e).__name__}: {str(e)[:300]} path={getattr(e, 'path', None)}"
+        rep = data.get("repair", {})
+        print(task, raw["call"], raw["model"].split("/")[-1], "complete=", obj.get("complete"),
+              "cov=", obj.get("coverage_complete"), "kinds=", [i.get("kind") for i in obj.get("items", [])],
+              "qty=", [i.get("quantity") for i in obj.get("items", [])],
+              "| repair_field=", rep.get("field"), "|", verdict)
+
+
+if __name__ == "__main__":
+    main()
