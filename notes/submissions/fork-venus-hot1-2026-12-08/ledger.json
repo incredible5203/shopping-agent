@@ -1,0 +1,29 @@
+{
+ "track": "public-winner fork (AGENTS.md)",
+ "attempts": [
+  {
+   "reported_at_utc": "2026-12-08T16:03Z (approximate: the user pasted the CLI output at this time; the output carries no timestamp)",
+   "wallet": "ridge",
+   "hotkey": "hot1",
+   "hotkey_address": "5DyK2Je5or1kAKiVbhGeZEHGy2mQqNEhtChZiGPADz2niyPS",
+   "agent_name": "kai",
+   "agent_file": "forks/venus/dist/agent.py",
+   "reported_bytes": 875454,
+   "local_sha256": "0dfa10327a3691564273afabea71fe6b8712e1834e7f831672792aec31f1215f",
+   "local_hash_check": "sha256sum -c OK immediately before submission",
+   "build_commit": "037fa1fee7649f3d0bdc31948f60e0030e532b45",
+   "inference": "connected=openrouter, default=openrouter",
+   "outcome": "REJECTED",
+   "message": "Error: Code failed static analysis checks : Code rejected by anti-cheating policy. See https://docs.oroagents.com/docs/miners/code-requirements (anti-cheating)",
+   "version_uuid": null,
+   "cooldown": "Integrity rejection: the full 18-hour cooldown holds from the attempt (official 'Submitting' page). Next attempt on hot1 not before about 2026-12-09T16:03Z (estimate; the output gave no next-allowed time).",
+   "hotkey_banned": false
+  }
+ ],
+ "local_measurements_at_submission": {
+  "structural_jaccard_vs_source": 0.969129,
+  "prompt_jaccard_vs_source": 0.947111,
+  "team_ceiling": 0.98,
+  "accepted_reference": "VENUS v10 vs its public parent Sarabande v1: structural 0.540, prompt 0.513 (accepted by ORO)"
+ }
+}
