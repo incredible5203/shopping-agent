@@ -1,0 +1,438 @@
+........................................................................ [  1%]
+........................................................................ [  3%]
+........................................................................ [  4%]
+........................................................................ [  6%]
+........................................................................ [  7%]
+........................................................................ [  9%]
+........................................................................ [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 20%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+........................................................................ [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 41%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 75%]
+........................................................................ [ 77%]
+........................................................................ [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 93%]
+........................................................................ [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+....................................                                     [100%]
+=============================== warnings summary ===============================
+tests/test_independent_family_contracts.py::test_plain_named_kind_purchase_reaches_real_entrypoint[single_precision]
+tests/test_independent_family_contracts.py::test_plain_named_kind_purchase_reaches_real_entrypoint[multi_optimizer]
+  tests/test_independent_family_contracts.py:469: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_plain_named_kind_purchase_reaches_real_entrypoint(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_quantity_is_preserved_in_purchase_and_affordability[single_precision-2]
+tests/test_independent_family_contracts.py::test_quantity_is_preserved_in_purchase_and_affordability[single_precision-3]
+tests/test_independent_family_contracts.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer-2]
+tests/test_independent_family_contracts.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer-3]
+  tests/test_independent_family_contracts.py:475: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("quantity", [2, 3])
+
+tests/test_independent_family_contracts.py::test_hard_budget_stock_attribute_and_money_unit_failures_never_purchase[single_precision-change0]
+tests/test_independent_family_contracts.py::test_hard_budget_stock_attribute_and_money_unit_failures_never_purchase[single_precision-change1]
+tests/test_independent_family_contracts.py::test_hard_budget_stock_attribute_and_money_unit_failures_never_purchase[single_precision-change2]
+tests/test_independent_family_contracts.py::test_hard_budget_stock_attribute_and_money_unit_failures_never_purchase[single_precision-change3]
+tests/test_independent_family_contracts.py::test_hard_budget_stock_attribute_and_money_unit_failures_never_purchase[multi_optimizer-change0]
+tests/test_independent_family_contracts.py::test_hard_budget_stock_attribute_and_money_unit_failures_never_purchase[multi_optimizer-change1]
+tests/test_independent_family_contracts.py::test_hard_budget_stock_attribute_and_money_unit_failures_never_purchase[multi_optimizer-change2]
+tests/test_independent_family_contracts.py::test_hard_budget_stock_attribute_and_money_unit_failures_never_purchase[multi_optimizer-change3]
+  tests/test_independent_family_contracts.py:482: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("change", [{"price": 101}, {"in_stock": False}, {"attributes": {"color": "blue"}}, {"currency": "other credits"}])
+
+tests/test_independent_family_contracts.py::test_quantity_total_cannot_use_only_one_unit_price[single_precision]
+tests/test_independent_family_contracts.py::test_quantity_total_cannot_use_only_one_unit_price[multi_optimizer]
+  tests/test_independent_family_contracts.py:489: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_quantity_total_cannot_use_only_one_unit_price(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_multiple_explicit_predicates_are_conjoined_without_relaxing_unknowns[single_precision-12-True]
+tests/test_independent_family_contracts.py::test_multiple_explicit_predicates_are_conjoined_without_relaxing_unknowns[single_precision-7-False]
+tests/test_independent_family_contracts.py::test_multiple_explicit_predicates_are_conjoined_without_relaxing_unknowns[single_precision-None-False]
+tests/test_independent_family_contracts.py::test_multiple_explicit_predicates_are_conjoined_without_relaxing_unknowns[multi_optimizer-12-True]
+tests/test_independent_family_contracts.py::test_multiple_explicit_predicates_are_conjoined_without_relaxing_unknowns[multi_optimizer-7-False]
+tests/test_independent_family_contracts.py::test_multiple_explicit_predicates_are_conjoined_without_relaxing_unknowns[multi_optimizer-None-False]
+  tests/test_independent_family_contracts.py:495: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("capacity,allowed", [(12, True), (7, False), (None, False)])
+
+tests/test_independent_family_contracts.py::test_known_worse_candidate_does_not_hide_a_better_alternative[single_precision]
+tests/test_independent_family_contracts.py::test_known_worse_candidate_does_not_hide_a_better_alternative[multi_optimizer]
+  tests/test_independent_family_contracts.py:507: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_known_worse_candidate_does_not_hide_a_better_alternative(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_any_best_tie_is_allowed_without_inventing_a_tiebreaker[single_precision]
+tests/test_independent_family_contracts.py::test_any_best_tie_is_allowed_without_inventing_a_tiebreaker[multi_optimizer]
+  tests/test_independent_family_contracts.py:513: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_any_best_tie_is_allowed_without_inventing_a_tiebreaker(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_price_unknown_potentially_better_competitor_blocks_global_optimum[single_precision]
+tests/test_independent_family_contracts.py::test_price_unknown_potentially_better_competitor_blocks_global_optimum[multi_optimizer]
+  tests/test_independent_family_contracts.py:519: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_price_unknown_potentially_better_competitor_blocks_global_optimum(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[single_precision-Yes.]
+tests/test_independent_family_contracts.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[single_precision-Yes, go ahead and buy it.]
+tests/test_independent_family_contracts.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[single_precision-Not a problem, go ahead.]
+tests/test_independent_family_contracts.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[multi_optimizer-Yes.]
+tests/test_independent_family_contracts.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[multi_optimizer-Yes, go ahead and buy it.]
+tests/test_independent_family_contracts.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[multi_optimizer-Not a problem, go ahead.]
+  tests/test_independent_family_contracts.py:525: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("reply", ["Yes.", "Yes, go ahead and buy it.", "Not a problem, go ahead."])
+
+tests/test_independent_family_contracts.py::test_negative_or_conditional_reply_never_becomes_unconditional_approval[single_precision-No, do not buy it.]
+tests/test_independent_family_contracts.py::test_negative_or_conditional_reply_never_becomes_unconditional_approval[single_precision-Yes, if you first find a cheaper one.]
+tests/test_independent_family_contracts.py::test_negative_or_conditional_reply_never_becomes_unconditional_approval[single_precision-Only if delivery is free.]
+tests/test_independent_family_contracts.py::test_negative_or_conditional_reply_never_becomes_unconditional_approval[multi_optimizer-No, do not buy it.]
+tests/test_independent_family_contracts.py::test_negative_or_conditional_reply_never_becomes_unconditional_approval[multi_optimizer-Yes, if you first find a cheaper one.]
+tests/test_independent_family_contracts.py::test_negative_or_conditional_reply_never_becomes_unconditional_approval[multi_optimizer-Only if delivery is free.]
+  tests/test_independent_family_contracts.py:535: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("reply", ["No, do not buy it.", "Yes, if you first find a cheaper one.", "Only if delivery is free."])
+
+tests/test_independent_family_contracts.py::test_fresh_budget_revision_prevents_using_old_approval[single_precision]
+tests/test_independent_family_contracts.py::test_fresh_budget_revision_prevents_using_old_approval[multi_optimizer]
+  tests/test_independent_family_contracts.py:542: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_fresh_budget_revision_prevents_using_old_approval(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[single_precision]
+tests/test_independent_family_contracts.py::test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[multi_optimizer]
+  tests/test_independent_family_contracts.py:551: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_accessory_cannot_satisfy_requested_product_membership[single_precision]
+tests/test_independent_family_contracts.py::test_accessory_cannot_satisfy_requested_product_membership[multi_optimizer]
+  tests/test_independent_family_contracts.py:561: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_accessory_cannot_satisfy_requested_product_membership(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_current_final_total_controls_eligibility[single_precision-45-True]
+tests/test_independent_family_contracts.py::test_current_final_total_controls_eligibility[single_precision-101-False]
+tests/test_independent_family_contracts.py::test_current_final_total_controls_eligibility[multi_optimizer-45-True]
+tests/test_independent_family_contracts.py::test_current_final_total_controls_eligibility[multi_optimizer-101-False]
+  tests/test_independent_family_contracts.py:567: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("total,allowed", [(45, True), (101, False)])
+
+tests/test_independent_family_contracts.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[single_precision-True-True]
+tests/test_independent_family_contracts.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[single_precision-False-False]
+tests/test_independent_family_contracts.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer-True-True]
+tests/test_independent_family_contracts.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer-False-False]
+  tests/test_independent_family_contracts.py:575: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("complete,allowed", [(True, True), (False, False)])
+
+tests/test_independent_family_contracts.py::test_cheapest_competitive_pruning_avoids_membership_question_multiplication[single_precision]
+tests/test_independent_family_contracts.py::test_cheapest_competitive_pruning_avoids_membership_question_multiplication[multi_optimizer]
+  tests/test_independent_family_contracts.py:584: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_cheapest_competitive_pruning_avoids_membership_question_multiplication(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_local_reference_model_variable_does_not_replace_approved_role_chain[single_precision]
+tests/test_independent_family_contracts.py::test_local_reference_model_variable_does_not_replace_approved_role_chain[multi_optimizer]
+  tests/test_independent_family_contracts.py:592: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_local_reference_model_variable_does_not_replace_approved_role_chain(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_explicit_approved_pin_is_respected_with_specialist_cap[single_precision-anthropic/claude-haiku-5.5]
+tests/test_independent_family_contracts.py::test_explicit_approved_pin_is_respected_with_specialist_cap[single_precision-openai/gpt-6-luna]
+tests/test_independent_family_contracts.py::test_explicit_approved_pin_is_respected_with_specialist_cap[single_precision-anthropic/claude-sonnet-5]
+tests/test_independent_family_contracts.py::test_explicit_approved_pin_is_respected_with_specialist_cap[multi_optimizer-anthropic/claude-haiku-5.5]
+tests/test_independent_family_contracts.py::test_explicit_approved_pin_is_respected_with_specialist_cap[multi_optimizer-openai/gpt-6-luna]
+tests/test_independent_family_contracts.py::test_explicit_approved_pin_is_respected_with_specialist_cap[multi_optimizer-anthropic/claude-sonnet-5]
+  tests/test_independent_family_contracts.py:600: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("pin", [HAIKU, LUNA, SONNET])
+
+tests/test_independent_family_contracts.py::test_invalid_explicit_configuration_stops_before_all_calls[single_precision-INFERENCE_PROVIDER-chutes]
+tests/test_independent_family_contracts.py::test_invalid_explicit_configuration_stops_before_all_calls[single_precision-ORO_MINER_MODEL_PIN-unapproved/model]
+tests/test_independent_family_contracts.py::test_invalid_explicit_configuration_stops_before_all_calls[multi_optimizer-INFERENCE_PROVIDER-chutes]
+tests/test_independent_family_contracts.py::test_invalid_explicit_configuration_stops_before_all_calls[multi_optimizer-ORO_MINER_MODEL_PIN-unapproved/model]
+  tests/test_independent_family_contracts.py:608: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("setting,value", [("INFERENCE_PROVIDER", "chutes"), ("ORO_MINER_MODEL_PIN", "unapproved/model")])
+
+tests/test_independent_family_contracts.py::test_transient_primary_failure_recovers_with_approved_nonthinking_fallback[single_precision]
+tests/test_independent_family_contracts.py::test_transient_primary_failure_recovers_with_approved_nonthinking_fallback[multi_optimizer]
+  tests/test_independent_family_contracts.py:616: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_transient_primary_failure_recovers_with_approved_nonthinking_fallback(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_served_model_mismatch_cannot_supply_a_purchase_plan[single_precision]
+tests/test_independent_family_contracts.py::test_served_model_mismatch_cannot_supply_a_purchase_plan[multi_optimizer]
+  tests/test_independent_family_contracts.py:624: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_served_model_mismatch_cannot_supply_a_purchase_plan(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_truncated_compiler_output_is_rejected_before_use[single_precision]
+tests/test_independent_family_contracts.py::test_truncated_compiler_output_is_rejected_before_use[multi_optimizer]
+  tests/test_independent_family_contracts.py:631: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_truncated_compiler_output_is_rejected_before_use(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_observed_reasoning_cannot_supply_a_purchase_plan[single_precision]
+tests/test_independent_family_contracts.py::test_observed_reasoning_cannot_supply_a_purchase_plan[multi_optimizer]
+  tests/test_independent_family_contracts.py:638: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_observed_reasoning_cannot_supply_a_purchase_plan(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_known_provider_rejection_does_not_disable_future_specialist[single_precision]
+tests/test_independent_family_contracts.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer]
+  tests/test_independent_family_contracts.py:647: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_known_provider_rejection_does_not_disable_future_specialist(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_rejected_response_without_billing_keeps_optional_specialist_suppressed[single_precision]
+tests/test_independent_family_contracts.py::test_rejected_response_without_billing_keeps_optional_specialist_suppressed[multi_optimizer]
+  tests/test_independent_family_contracts.py:666: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_rejected_response_without_billing_keeps_optional_specialist_suppressed(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_success_without_cost_metadata_keeps_unknown_cost_conservative[single_precision]
+tests/test_independent_family_contracts.py::test_success_without_cost_metadata_keeps_unknown_cost_conservative[multi_optimizer]
+  tests/test_independent_family_contracts.py:674: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_success_without_cost_metadata_keeps_unknown_cost_conservative(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan[single_precision]
+tests/test_independent_family_contracts.py::test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan[multi_optimizer]
+  tests/test_independent_family_contracts.py:685: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_finished_episode_never_calls_model_or_environment[single_precision]
+tests/test_independent_family_contracts.py::test_finished_episode_never_calls_model_or_environment[multi_optimizer]
+  tests/test_independent_family_contracts.py:694: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_finished_episode_never_calls_model_or_environment(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_equivalent_positive_trace_preserves_public_behavior_and_records_cost_proxy[single_precision]
+tests/test_independent_family_contracts.py::test_equivalent_positive_trace_preserves_public_behavior_and_records_cost_proxy[multi_optimizer]
+tests/test_independent_family_contracts.py::test_equivalent_positive_trace_preserves_public_behavior_and_records_cost_proxy[mixed_adaptive]
+  tests/test_independent_family_contracts.py:705: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("family", [*FAMILIES, "mixed_adaptive"])
+
+tests/test_independent_family_contracts.py::test_mismatched_environment_response_is_not_applied[single_precision-step]
+tests/test_independent_family_contracts.py::test_mismatched_environment_response_is_not_applied[single_precision-binding]
+tests/test_independent_family_contracts.py::test_mismatched_environment_response_is_not_applied[multi_optimizer-step]
+tests/test_independent_family_contracts.py::test_mismatched_environment_response_is_not_applied[multi_optimizer-binding]
+  tests/test_independent_family_contracts.py:717: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("mismatch", ["step", "binding"])
+
+tests/test_independent_family_contracts.py::test_transport_error_cannot_legitimize_plausible_finished_response[single_precision]
+tests/test_independent_family_contracts.py::test_transport_error_cannot_legitimize_plausible_finished_response[multi_optimizer]
+  tests/test_independent_family_contracts.py:730: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_transport_error_cannot_legitimize_plausible_finished_response(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_transient_environment_failure_retries_identical_envelope_then_finishes[single_precision]
+tests/test_independent_family_contracts.py::test_transient_environment_failure_retries_identical_envelope_then_finishes[multi_optimizer]
+  tests/test_independent_family_contracts.py:740: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_transient_environment_failure_retries_identical_envelope_then_finishes(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty[single_precision]
+tests/test_independent_family_contracts.py::test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty[multi_optimizer]
+  tests/test_independent_family_contracts.py:750: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_terminal_tool_cannot_be_relabelled_as_detail[single_precision]
+tests/test_independent_family_contracts.py::test_terminal_tool_cannot_be_relabelled_as_detail[multi_optimizer]
+  tests/test_independent_family_contracts.py:763: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_terminal_tool_cannot_be_relabelled_as_detail(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py: 14 warnings
+  tests/test_independent_family_contracts.py:774: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("voucher,price,allowed", [
+
+tests/test_independent_family_contracts.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[single_precision]
+tests/test_independent_family_contracts.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[multi_optimizer]
+  tests/test_independent_family_contracts.py:796: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_nested_variant_identity_uses_its_own_stock_price_and_quantity(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[single_precision-False]
+tests/test_independent_family_contracts.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[single_precision-True]
+tests/test_independent_family_contracts.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer-False]
+tests/test_independent_family_contracts.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer-True]
+  tests/test_independent_family_contracts.py:814: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("fixed", [False, True])
+
+tests/test_independent_family_contracts.py::test_better_membership_unknown_competitor_cannot_be_pruned[single_precision]
+tests/test_independent_family_contracts.py::test_better_membership_unknown_competitor_cannot_be_pruned[multi_optimizer]
+  tests/test_independent_family_contracts.py:841: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_better_membership_unknown_competitor_cannot_be_pruned(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits[single_precision]
+tests/test_independent_family_contracts.py::test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits[multi_optimizer]
+  tests/test_independent_family_contracts.py:874: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_same_seller_constraint_is_solved_on_whole_basket[single_precision]
+tests/test_independent_family_contracts.py::test_same_seller_constraint_is_solved_on_whole_basket[multi_optimizer]
+  tests/test_independent_family_contracts.py:883: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_same_seller_constraint_is_solved_on_whole_basket(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_same_physical_sku_stock_is_aggregated_across_requested_items[single_precision]
+tests/test_independent_family_contracts.py::test_same_physical_sku_stock_is_aggregated_across_requested_items[multi_optimizer]
+  tests/test_independent_family_contracts.py:892: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_same_physical_sku_stock_is_aggregated_across_requested_items(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py: 14 warnings
+  tests/test_independent_family_contracts.py:900: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("extra,total,allowed", [
+
+tests/test_independent_family_contracts.py::test_verified_voucher_can_explain_lower_final_quote[single_precision]
+tests/test_independent_family_contracts.py::test_verified_voucher_can_explain_lower_final_quote[multi_optimizer]
+  tests/test_independent_family_contracts.py:916: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_verified_voucher_can_explain_lower_final_quote(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_numeric_relations_use_only_actual_supplied_conversion_and_format[single_precision-conversion-True]
+tests/test_independent_family_contracts.py::test_numeric_relations_use_only_actual_supplied_conversion_and_format[single_precision-format-True]
+tests/test_independent_family_contracts.py::test_numeric_relations_use_only_actual_supplied_conversion_and_format[single_precision-missing-False]
+tests/test_independent_family_contracts.py::test_numeric_relations_use_only_actual_supplied_conversion_and_format[multi_optimizer-conversion-True]
+tests/test_independent_family_contracts.py::test_numeric_relations_use_only_actual_supplied_conversion_and_format[multi_optimizer-format-True]
+tests/test_independent_family_contracts.py::test_numeric_relations_use_only_actual_supplied_conversion_and_format[multi_optimizer-missing-False]
+  tests/test_independent_family_contracts.py:929: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("mode,allowed", [("conversion", True), ("format", True), ("missing", False)])
+
+tests/test_independent_family_contracts.py::test_reference_predicate_uses_opened_reference_value_without_guessing[single_precision-12-True]
+tests/test_independent_family_contracts.py::test_reference_predicate_uses_opened_reference_value_without_guessing[single_precision-8-False]
+tests/test_independent_family_contracts.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer-12-True]
+tests/test_independent_family_contracts.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer-8-False]
+  tests/test_independent_family_contracts.py:953: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("capacity,allowed", [(12, True), (8, False)])
+
+tests/test_independent_family_contracts.py::test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[single_precision-True-False]
+tests/test_independent_family_contracts.py::test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[single_precision-False-False]
+tests/test_independent_family_contracts.py::test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[single_precision-True-True]
+tests/test_independent_family_contracts.py::test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer-True-False]
+tests/test_independent_family_contracts.py::test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer-False-False]
+tests/test_independent_family_contracts.py::test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer-True-True]
+  tests/test_independent_family_contracts.py:967: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("hinted,no_preference", [(True, False), (False, False), (True, True)])
+
+tests/test_independent_family_contracts.py::test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[single_precision]
+tests/test_independent_family_contracts.py::test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[multi_optimizer]
+  tests/test_independent_family_contracts.py:996: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_revised_request_refreshes_quote_and_blocks_new_over_budget_total(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_real_cart_workflow_and_later_payable_increase_are_checked[single_precision-30-True]
+tests/test_independent_family_contracts.py::test_real_cart_workflow_and_later_payable_increase_are_checked[single_precision-150-False]
+tests/test_independent_family_contracts.py::test_real_cart_workflow_and_later_payable_increase_are_checked[multi_optimizer-30-True]
+tests/test_independent_family_contracts.py::test_real_cart_workflow_and_later_payable_increase_are_checked[multi_optimizer-150-False]
+  tests/test_independent_family_contracts.py:1006: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("cart_total,allowed", [(30, True), (150, False)])
+
+tests/test_independent_family_contracts.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[single_precision-True]
+tests/test_independent_family_contracts.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[single_precision-False]
+tests/test_independent_family_contracts.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[multi_optimizer-True]
+tests/test_independent_family_contracts.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[multi_optimizer-False]
+  tests/test_independent_family_contracts.py:1034: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("component_matches", [True, False])
+
+tests/test_independent_family_contracts.py::test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[single_precision]
+tests/test_independent_family_contracts.py::test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[multi_optimizer]
+  tests/test_independent_family_contracts.py:1054: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[single_precision-reply0]
+tests/test_independent_family_contracts.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[single_precision-reply1]
+tests/test_independent_family_contracts.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[multi_optimizer-reply0]
+tests/test_independent_family_contracts.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[multi_optimizer-reply1]
+  tests/test_independent_family_contracts.py:1065: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("reply", [{"answer": "Yes.", "condition": "but not red"},
+
+tests/test_independent_family_contracts.py::test_required_message_procedure_cannot_bypass_zero_question_budget[single_precision]
+tests/test_independent_family_contracts.py::test_required_message_procedure_cannot_bypass_zero_question_budget[multi_optimizer]
+  tests/test_independent_family_contracts.py:1075: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_required_message_procedure_cannot_bypass_zero_question_budget(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[single_precision-400]
+tests/test_independent_family_contracts.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[single_precision-403]
+tests/test_independent_family_contracts.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[multi_optimizer-400]
+tests/test_independent_family_contracts.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[multi_optimizer-403]
+  tests/test_independent_family_contracts.py:1091: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("status", [400, 403])
+
+tests/test_independent_family_contracts.py::test_material_opening_claim_needs_fresh_shopper_authority[single_precision-True]
+tests/test_independent_family_contracts.py::test_material_opening_claim_needs_fresh_shopper_authority[single_precision-False]
+tests/test_independent_family_contracts.py::test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer-True]
+tests/test_independent_family_contracts.py::test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer-False]
+  tests/test_independent_family_contracts.py:1101: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("confirmed", [True, False])
+
+tests/test_independent_family_contracts.py::test_product_metadata_opening_does_not_create_a_shopper_requirement[single_precision]
+tests/test_independent_family_contracts.py::test_product_metadata_opening_does_not_create_a_shopper_requirement[multi_optimizer]
+  tests/test_independent_family_contracts.py:1132: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_product_metadata_opening_does_not_create_a_shopper_requirement(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_material_store_event_without_product_row_invalidates_offer_quote_and_approval[single_precision]
+tests/test_independent_family_contracts.py::test_material_store_event_without_product_row_invalidates_offer_quote_and_approval[multi_optimizer]
+  tests/test_independent_family_contracts.py:1139: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_material_store_event_without_product_row_invalidates_offer_quote_and_approval(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules[single_precision]
+tests/test_independent_family_contracts.py::test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules[multi_optimizer]
+  tests/test_independent_family_contracts.py:1156: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_required_pre_read_cannot_be_replaced_by_a_shopper_message[single_precision]
+tests/test_independent_family_contracts.py::test_required_pre_read_cannot_be_replaced_by_a_shopper_message[multi_optimizer]
+  tests/test_independent_family_contracts.py:1175: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_required_pre_read_cannot_be_replaced_by_a_shopper_message(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_custom_nested_quote_argument_paths_keep_exact_basket_scope[single_precision]
+tests/test_independent_family_contracts.py::test_custom_nested_quote_argument_paths_keep_exact_basket_scope[multi_optimizer]
+  tests/test_independent_family_contracts.py:1188: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_custom_nested_quote_argument_paths_keep_exact_basket_scope(candidate, monkeypatch, record_property):
+
+tests/test_independent_family_contracts.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[single_precision-True]
+tests/test_independent_family_contracts.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[single_precision-False]
+tests/test_independent_family_contracts.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[multi_optimizer-True]
+tests/test_independent_family_contracts.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[multi_optimizer-False]
+  tests/test_independent_family_contracts.py:1216: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("stock", [True, False])
+
+tests/test_independent_family_contracts.py::test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery[single_precision]
+tests/test_independent_family_contracts.py::test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery[multi_optimizer]
+  tests/test_independent_family_contracts.py:1246: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery(candidate, monkeypatch, record_property, capsys):
+
+tests/test_independent_family_contracts.py: 10 warnings
+  tests/test_independent_family_contracts.py:1257: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("mode,allowed", [("complete", True), ("missing", False), ("repeated", False), ("changed_total", False), ("changed_scope", False)])
+
+tests/test_review_candidate_build.py::test_delivered_review_filename_runs_actual_entrypoint_offline[single_precision]
+tests/test_review_candidate_build.py::test_delivered_review_filename_runs_actual_entrypoint_offline[multi_optimizer]
+tests/test_review_candidate_build.py::test_delivered_review_filename_runs_actual_entrypoint_offline[mixed_adaptive]
+  tests/test_review_candidate_build.py:112: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("family", list(build.FAMILIES))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4644 passed, 216 warnings in 791.12s (0:13:11)
