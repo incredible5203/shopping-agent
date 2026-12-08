@@ -91,6 +91,13 @@ def security(tree: ast.AST) -> list[str]:
     return faults
 
 
+def dunder_strings(tree: ast.AST) -> list[str]:
+    """String constants shaped like dunder names (they can read as dynamic-import evasion)."""
+    return [f"dunder-like string {n.value!r} (line {n.lineno})" for n in ast.walk(tree)
+            if isinstance(n, ast.Constant) and isinstance(n.value, str) and re.fullmatch(r"__\w+__", n.value)
+            and n.value not in ("__main__",)]
+
+
 def identities(text: str) -> list[str]:
     sys.path.insert(0, str(ROOT / "tests"))
     import r16_live_worlds as r16
@@ -131,8 +138,7 @@ def main() -> None:
 
     raw = SOURCE.read_bytes()
     text = raw.decode("utf-8", errors="strict")
-    built = compact(text)
-    assert same_ast(text, built), "compaction changed the AST"
+    built = text
     DIST.parent.mkdir(parents=True, exist_ok=True)
     DIST.write_bytes(built.encode("utf-8"))
     payload = DIST.read_bytes()
@@ -142,7 +148,7 @@ def main() -> None:
         "artifact_sha256": hashlib.sha256(payload).hexdigest(), "limit_bytes": LIMIT,
         "size_ok": len(payload) < LIMIT,
         "agent_main": any(isinstance(n, ast.FunctionDef) and n.name == "agent_main" for n in tree.body),
-        "security_faults": security(tree), "identity_findings": identities(payload.decode()),
+        "security_faults": security(tree) + dunder_strings(tree), "identity_findings": identities(payload.decode()),
     }
     rows = [{"artifact": str(DIST.relative_to(ROOT)), "family": "fork", "slot": "venus"},
             {"artifact": str(CONTROL.relative_to(ROOT)), "family": "source", "slot": "venus_v10"},
