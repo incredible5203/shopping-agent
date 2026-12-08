@@ -1,8 +1,12 @@
-# Proposed R18 update for the six candidates
+# R18 update for the six candidates (confirmed)
 
-This proposal goes to the user for confirmation. Once it is confirmed, Anthony
-implements and builds it. A paid real-model evaluation of the built bytes then
-comes before any submission decision, as the workflow requires.
+**Status: confirmed by the user on December 8, 2026**, with every recommended
+option ([decisions](#decisions-recorded)). The user added one requirement: the
+six engines must specialise in their own directions and avoid duplicate checks
+([section 9](#9-specialisation-and-the-duplicate-check)).
+
+Anthony implements and builds this plan. A paid real-model evaluation of the
+built bytes comes before any submission decision, as the workflow requires.
 
 The plan joins three inputs:
 
@@ -126,19 +130,19 @@ cause (S0 empty slots, M1 `kind`), and stop safely elsewhere.
 - **Indifference forms (W18).** Handle the fresh failing forms in X0 and X1
   without weakening refusals.
 
-## 5. Resources and model routing (user decisions marked)
+## 5. Resources and model routing (decided)
 
 Measured per call: Haiku about $0.0012, Sonnet about $0.033-0.053, Luna about
 $0.0008. Sonnet is 85-95% of spend. The $2 qualifying cap applies per run, to
 30 concurrent episodes.
 
-- **Haiku first** for compile, repair and reply interpretation, with Sonnet only
-  as a bounded fallback. Add a per-run spend guard estimated from measured
-  per-call cost. **User decision**, because routing is protected model policy.
-- **Sonnet output cap.** Today it is 2500 tokens and truncates compile and
-  repair, and closed repairs needed 1,326-2,577 tokens. Either raise it, which
-  is protected policy and costs more, or route long contracts away from Sonnet.
-  **User decision.** The recommendation is routing, not a larger cap.
+- **Haiku first** for compile, repair and reply interpretation; Sonnet is only
+  a bounded fallback. Each engine gets a per-run spend guard estimated from
+  measured per-call cost. **Decided by the user.** This is the authorised
+  change to protected model policy. The approved model list, non-thinking
+  controls and pins are unchanged.
+- **Sonnet output cap: unchanged at 2500 tokens. Decided by the user.** Route
+  long contracts away from Sonnet instead of raising the cap.
 - **D.2 literal parse.** A whole-reply literal yes/no parsed in code removes
   most Sonnet interpretation cost.
 - **Acceptance.** Each engine's projected clean-path run cost stays below $2
@@ -199,12 +203,15 @@ $0.0008. Sonnet is 85-95% of spend. The $2 qualifying cap applies per run, to
 2. **Real-output replay gate,** for all six engines, as defined in section 0.
 3. **Adversarial real-body gate.** Zero wrong orders, with matched honest
    controls finishing.
-4. **Paid real-model evaluation of the built bytes.** It needs the user's
-   authorization. Proposed scope: all 30 public goals for the three primaries
-   and 10 goals for the alternates. Record per-run cost projections against the
-   $2 cap, first-stage pass rates, world actions and verdicts, and save the real
-   responses as new fixtures. Estimated spend is low single-digit dollars, with
-   a hard limit set in the runner.
+4. **Paid real-model evaluation of the built bytes.** The user authorised the
+   scope; each run still starts on the user's instruction.
+   - Scope: all 30 public goals for S0, M0 and X0, and 10 goals for S1, M1 and
+     X1.
+   - Record per-run cost projections against the $2 cap, first-stage pass
+     rates, world actions and verdicts. Save the real responses as new
+     fixtures.
+   - At measured real prices (about $0.03-0.13 per episode), the estimate is
+     about $5-15. The runner enforces a hard total limit of $15.
 5. **Submission.** The user decides after the paid evaluation.
    - Current reviewer preference: S0 unanimously; M0 by majority (Kevin leans
      M1); X0 by majority, if its cost fits (Anthony prefers X1 on cost).
@@ -213,10 +220,13 @@ $0.0008. Sonnet is 85-95% of spend. The $2 qualifying cap applies per run, to
 
 ## 8. Scope, identities and sizing
 
-- **Priority.** Section 1 for all six. Sections 2-5 first for the primaries S0,
-  M0 and X0. Sections 2-3 for S1, M1 and X1 where the fix is local, and X1's
-  objective safety in all cases. Section 6 after the replay gate passes for an
-  engine.
+- **Priority, decided by the user.**
+  - Section 1 for all six.
+  - Sections 2-5 in full for the primaries S0, M0 and X0.
+  - For S1, M1 and X1, sections 2-3 where the fix is local, plus X1's objective
+    safety in all cases.
+  - Section 6 lands in this build, for each engine after that engine passes the
+    real-output replay gate.
 - **Identities.** Every changed artifact takes a new identity (S0 v25, S1 v22,
   M0 v22, M1 v23, X0 v22, X1 v21), keeping exactly `agent.py` and `agent_v1.py`
   per family.
@@ -227,12 +237,80 @@ $0.0008. Sonnet is 85-95% of spend. The $2 qualifying cap applies per run, to
   `notes/six-candidate-r18-remediation.md`. Reviewer claims raised during the
   work are reproduced before they are routed.
 
-## Decisions requested from the user
+## 9. Specialisation and the duplicate check
 
-1. Confirm the order: backstops before any compile widening.
-2. Model routing (Haiku first, Sonnet as a bounded fallback with a per-run
-   guard) and the Sonnet cap.
-3. The scope split between primaries and alternates (section 8).
-4. The paid-evaluation scope and spending limit after the build.
-5. Whether section 6 lands in this build or after the first engine passes the
-   real-output gate.
+The user requires that the six engines specialise in their own directions
+while avoiding duplicate checks. Sections 1-6 state shared **behavioural
+contracts**; they are not shared code. ORO compares structural similarity
+across hotkeys, including hotkeys owned by one coldkey, and rejects one common
+engine with six configurations, copied controllers or prompts, cosmetic
+rewrites and the same policy swapped across hotkeys.
+[Code requirements](https://oroagents.com/docs/miners/code-requirements#no-plagiarism)
+
+### Rules
+
+1. **One contract, six mechanisms.** Each engine meets each contract through
+   its native controller, as in the table below. Do not add a common helper
+   module, a pasted normaliser, shared regular-expression tables or shared
+   prompt paragraphs to several files.
+2. **Pairs differ by mechanism.** The two engines of a family must not
+   implement a fix the same way: FSM versus graph, table versus frontier,
+   ledger versus checklist.
+3. **Each engine normalises only its own protocol fields.** The protocols
+   already differ, so the normalisation code differs too. A unit-spelling fold,
+   for example, is written against each engine's own money field.
+4. **No duplicate verification inside an engine.** Verify each fact once, at
+   its owning layer. Reuse it by scope and revision instead of validating the
+   same contract again in several layers, which also wastes steps and model
+   calls.
+5. **No duplicate work across the search and decision layers.** A literal
+   proven at compile time is not re-asked or re-searched unless a revision
+   invalidates it. Optional questions and probes must not duplicate
+   information already owned.
+6. **Shared fixtures are allowed; shared implementations are not.** One
+   real-output corpus and one adversarial corpus test every engine. Each engine
+   also shows its distinct reachable behaviour in its native niche suites.
+
+### Native direction of each change
+
+| Engine | Native direction | Backstops (section 1) | Acceptance and repair (sections 2-3) | Search and final decision (section 6) |
+|---|---|---|---|---|
+| S0 | Direct decisive-proof economy: verification state machine | Source facts become verification obligations, enforced at the commit transition. Prove only the decisive literals (budget, each hard value with quote, unit and polarity, the stated objective), once. | One targeted repair naming the single failed obligation. Its own path and slot handling. | Code ladder anchored on the rarest decisive literal. D.1 as a forced proven-to-commit transition. D.3 inside `condition_value`. |
+| S1 | Live proof and question bottlenecks: obligation graph | Each source clause is a graph node with prerequisites (budget, objective, procedures, hard values). An open or contradicted node blocks commit. | Repair limited to the open nodes. Questions go to the bottleneck node only, which also fixes S18-5. | `refine_search` candidates from the open nodes' literal sets. A finish obligation outranks optional questions near the reserve. |
+| M0 | Explicit multi-coordinate ordered acquisition: constraint table | Source-owned rows (budget, requirements, objective) reconciled row by row against compiled predicates. A mismatched row becomes a debt. | Row-level repair with a per-row diff check. Rows path learned from observation. | Mode-ordered `refine_search` over coordinates and tiers. A `best_basket` tier for "feasible, optimality uncertified". Decline on proven absence within table scope. |
+| M1 | Forced joint-domain support: basket frontier | The budget is a basket-level bound that prunes the frontier. Requirement domains come from source literals. Unknown support keeps a domain open; a model label never prunes it. | Domain-level repair of the failing domain. Reply errors are caught. | Targeted reads for the domain that most constrains the frontier. The best verified basket at the boundary. |
+| X0 | Interacting observed-field questions and dialogue dependencies: orchestration | A source clause ledger with dependency edges. Guards check planner proposals against it. An unresolved dependency produces a question. | Convergent `guard_feedback`: lock the unchanged sections and repair only the cited ones. The largest cost reduction. | Planner queries are checked, with a code fallback ladder, and `search_behavior` becomes a decision input. `finishing_work` covers every verified candidate. |
+| X1 | Compact transaction progress and scoped recovery | A compact debt checklist per transaction step, evaluated before insert or purchase. Minimal state. | A per-step single-field repair inside the menu. Loops are rejected. | Check-only search with a mode hint and the conditional probe as a menu candidate. `finishing_alternative` also for direct-purchase worlds. |
+
+### Similarity gate
+
+Run `candidate_structure.py` on all 15 pairs after each accepted package and at
+the final build, and compare the results with R17.
+
+- Wesley measured that similarity falls in every pair, with cross-family values
+  at or below 0.016 and archived-winner containment at or below 3.3%. The new
+  build must not raise these.
+- Inspect any new long text or control decision that appears in more than one
+  engine. Restore a distinct mechanism, or record why the overlap is the
+  contract's fixed wording, such as a schema field name.
+- Keep the static comparison with the released Claims source from the
+  follow-on plan, and record where each reused idea came from.
+
+A numerical similarity value is a diagnostic. It has no published acceptance
+boundary.
+
+## Decisions recorded
+
+On December 8, 2026 the user confirmed every recommendation:
+
+1. Source-owned backstops come before any compile widening.
+2. Haiku first, with Sonnet as a bounded fallback under a per-run guard. The
+   Sonnet cap stays at 2500 tokens.
+3. Full scope for S0, M0 and X0; backstops and local fixes for S1, M1 and X1,
+   plus X1's objective safety.
+4. Paid evaluation: 30 goals for each primary and 10 for each alternate, with a
+   hard limit of $15.
+5. Search and final-decision work (section 6) lands in this build, per engine,
+   after that engine passes the real-output replay gate.
+6. Added by the user: the six engines specialise in their own directions and
+   avoid duplicate checks (section 9).

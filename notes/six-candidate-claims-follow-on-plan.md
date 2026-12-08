@@ -1,5 +1,10 @@
 # Claims-informed follow-on plan for the six ORO candidates
 
+**Scheduled, December 8, 2026.** A.4 and D are part of the confirmed
+[R18 update](six-candidate-r18-update-plan.md#6-search-and-final-decision-claims-follow-on-amended),
+section 6, with the reviews' amendments. Each engine receives them in this
+build after passing the real-output replay gate.
+
 **Sequence update, December 7, 2026.** Following the user's instruction in the
 [workflow](submission-review-workflow.md#december-7-2026-paid-real-model-evaluation-joins-the-cycle),
 there is no R17 submission first. After the three reviews of the current R17
