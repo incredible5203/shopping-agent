@@ -339,19 +339,25 @@ change rules stated earlier in this file, and only for R19.
 
 ## December 8, 2026: separate public-winner fork track
 
-The user allows submitting a strengthened fork of a public winning agent,
+The user allows submitting a strengthened fork of any public winning agent,
 independently of the six-agent cycle. The rules are in
-[AGENTS.md](../AGENTS.md#public-winner-fork-submissions-user-december-8-2026):
+[AGENTS.md](../AGENTS.md#public-winner-fork-submissions-user-december-8-2026).
 
-- public source only;
-- similarity to the source at or below 0.98, measured for code and prompts,
-  together with the official requirement of substantial new functionality
-  that actually runs;
-- strict UTF-8 below 900,000 bytes;
-- no task identity;
-- the inference policy unless the user approves the source's routing;
-- a paid real-output evaluation against the unmodified source;
-- isolation from the six candidates.
+**Roles.**
+- One of Kevin, Wesley or Anthony selects the source from the competition
+  records.
+- A dedicated Wesley session develops the fork.
+- The fork's author decides whether to submit. This delegates the user's
+  submission decision for this track only.
+- One new hotkey is registered and fixed to the track.
 
-The track does not use the three-review cycle unless the user asks for it.
-Submissions, hotkey choice and paid runs still need the user's instruction.
+**Rules.**
+- The source's own model configuration is allowed.
+- No paid evaluation is required.
+- Similarity to the source stays at or below 0.98, measured for code and
+  prompts, together with the official requirement of substantial new
+  functionality that actually runs.
+- Strict UTF-8 below 900,000 bytes.
+- No task identity.
+- Fork code stays isolated from the six candidates.
+- The track does not use the three-review cycle unless the user asks for it.
