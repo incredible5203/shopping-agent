@@ -139,10 +139,23 @@ every third public goal. Variant stores:
 
 ## Submission (open)
 
-Per the track, the fork's author decides, and only the fixed fork hotkey may
-carry the fork. That hotkey has not been recorded yet. Before submitting:
+The fork's author decides whether and when to submit. The fork's hotkey is
+**`hot1`** in wallet `ridge`, already registered and fixed to this track by
+the user's hotkey map of December 8 (AGENTS.md, "X-family focus, child agents
+and hotkeys"). `hot1` last submitted S0 v19 on December 6; its cooldown
+ended on 2026-12-07 at 12:26 UTC.
 
-1. Stage exactly `dist/agent.py`.
-2. Assert SHA-256 `0dfa1032…1215f`, 875,454 bytes and `agent_main`.
-3. Re-run `python3 -I forks/venus/build_fork.py`.
-4. Record the receipt in a new ledger under `notes/submissions/`.
+1. Run `python3 -I forks/venus/build_fork.py` again and confirm `"ok": true`.
+2. Confirm that `forks/venus/dist/agent.py` has SHA-256
+   `0dfa10327a3691564273afabea71fe6b8712e1834e7f831672792aec31f1215f`,
+   875,454 bytes and `agent_main`.
+3. Submit with the ORO CLI (the agent name is the author's choice):
+
+   ```bash
+   oro submit --wallet-name ridge --wallet-hotkey hot1 \
+     --agent-name <fork-name> --agent-file forks/venus/dist/agent.py \
+     --base-url https://api.oroagents.com
+   ```
+
+4. Record the receipt (version UUID, bytes, next allowed time) in a new
+   ledger under `notes/submissions/`. Never record keys or wallet secrets.
