@@ -51,3 +51,56 @@ grammars from before R19; they are the baseline, and any new one fails).
 
 - **D7, P3 as a priority, not a ban** (conflict forecast C-1): recorded in the
   [plan](six-candidate-r19-update-plan.md#8-decisions-recorded).
+
+## 3. R19 registries, freeze inventory and checkpoint (December 9, 2026)
+
+Set up before any R19 source edit, in
+[six-candidate-r19-remediation/](six-candidate-r19-remediation/), adapted from
+the R18 checkpoint. Nothing was committed.
+
+**Created:**
+
+| File | Content |
+|---|---|
+| `before.json`, `make_inventory.py` | Inventory of the freeze commit `ec5f22e0`, read from Git objects: 170,857 tracked files (mode, blob, bytes); X0 v24 and X1 v21 (bytes, SHA-256, model-policy AST, the R18-listed protected native ASTs); X2 planned (`x2.py`, `agent_v2.py`); S0, S1, M0 and M1 sources and artifacts with SHA-256 and their R18 heads; the frozen fixture sets; the public reference pin `6b1342b5` |
+| `approved-test-transforms.json` | No transforms yet. Witness `676646f6` (the forecast's; every original test file is byte-identical there and at `ec5f22e0`). R19-T01-T10 listed as pending drafts with their packages |
+| `frozen-fixture-transforms.json` | R19-F03, F04 and F05 applied, exactly as drafted (`freeze_witness` `676646f6`). R19-F01 and F02 pending (package P1-X1) |
+| `post-freeze-test-revisions.json` | Empty. For later changes to R19-authored tests, such as X2's replay site rules |
+| `native-method-deltas.json` | Empty `deltas` (R15 format). X0's D2 scheduler entry lands with its package. `declared_protected_methods` takes X2's methods after X2-1 (design section 7.4) |
+| `model-policy-deltas.json` | D1: X0 `agent.py`, X1 `alternate.py` and X2 `x2.py` may change their `InferenceModelPolicy` |
+| `identities.json` | Starting X0 v24 and X1 v21. Planned and final X0 v25, X1 v22 and X2 `mixed_adaptive.joint_frontier.v1`. Frozen S/M identities. Empty `advances` |
+| `checkpoint.py` | Stages `source` and `final` (see below) |
+
+**Checkpoint rules** (`checkpoint.py source|final`):
+
+- `before.json` must equal the freeze tree.
+- Every original file is unchanged except these authorised changes:
+  - the X sources, their artifacts and the mixed manifests;
+  - the global manifests, with S/M rows unchanged;
+  - the builders, with S/M identity literals unchanged and X literals following their sources;
+  - append-only files: `AGENTS.md` and this record;
+  - the paid-run ledger and `real-output-baseline.json`, where existing entries are never rewritten;
+  - the paid runners and `precheck.py`, whose revisions are reported;
+  - tests, which must equal their witness plus the R19 registry transforms (approved, frozen-fixture, then post-freeze, from one witness per path that holds the freeze bytes);
+  - the fork track (`forks/`, `notes/submissions/fork-*`, `notes/fork-similarity-calibration/`) and other operators' committed changes, both reported.
+- S0, S1, M0 and M1 sources and artifacts are byte-identical to their R18 heads, and no file is added to their folders.
+- Model-policy ASTs change only for authorised sources.
+- Protected native methods change only through an exact before/after delta. A stale delta, or a delta for an unchanged method, fails.
+- Identities: an X source whose bytes are unchanged keeps its starting identity. Once its bytes change, it carries its final identity, which is the planned identity plus `advances`.
+- Strict UTF-8 sizes: X0 < 880,000 bytes, X2 < 600,000, all < 900,000. Growth against the 60 KB and 120 KB allocations is reported.
+- `final` also requires every present X source to equal its artifact, X2 included, with X2's identity in a builder.
+
+**Result.** `checkpoint.py source` passes on the freeze sources (HEAD `ec5f22e0`):
+
+- 170,857 originals were checked, and the only authorised change is `tests/test_six_candidate_r18_mixed_acceptance.py`, reproduced from `676646f6` plus F03-F05 (`ed6853dc…`). The forecast's `53be097d…` also includes F02.
+- One tooling revision is reported: the uncommitted X2 row in `paid_eval.py`, which is not part of this work.
+- S/M byte-identical; no policy or native change; X0 v24 750,602 bytes, X1 v21 417,102, X2 absent.
+- 44 positive and negative scenarios in a scratch clone gave the expected verdict, for example: unrecorded test, scheduler, policy, identity, builder, S/M, manifest, size, ledger and inventory changes fail; exact deltas, advances, appends, X2 v1 and a full final build pass.
+
+**F03-F05 verification** (source mode, X0 v24 `e1b45f36`, X1 v21 `332f09d9`):
+
+- The 6 transformed nodes pass, and the whole file passes (469 nodes).
+- The new oracles see what the forecast measured:
+  - whitespace: X0 and X1 act before their second request (`log[1] = 1`);
+  - truncation: a second first-stage request before any world action (X0 re-asks Luna, X1 Sonnet);
+  - multi-object: a cited same-model Haiku repair before any world action.

@@ -1,0 +1,10 @@
+{
+  "freeze_commit": "ec5f22e01642c1d2a6a3e4d7f11117f88e6e8ae6",
+  "scope": "R19 plan decision D1 (user, December 8, 2026): when Haiku's cited repair fails, the repair goes to Luna, carrying the previous output and the exact cited path; compile order is chosen per engine by measurement; the spend guard and the Sonnet cap of 2500 stay; approved models, non-thinking controls and pins are unchanged. Each engine implements this natively. Only the sources listed here may change their InferenceModelPolicy AST from the freeze (X2's is new); checkpoint.py reports every change. S0, S1, M0 and M1 are frozen and byte-checked.",
+  "decision": "notes/six-candidate-r19-update-plan.md#8-decisions-recorded (D1); sections 4 (P1), 4.1, 4.2 and 4.3",
+  "authorized_sources": [
+    "implementations/mixed_adaptive/agent.py",
+    "implementations/mixed_adaptive/alternate.py",
+    "implementations/mixed_adaptive/x2.py"
+  ]
+}

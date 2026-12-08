@@ -1,0 +1,89 @@
+{
+  "freeze_commit": "ec5f22e01642c1d2a6a3e4d7f11117f88e6e8ae6",
+  "scope": "Exact independently adjudicated corrections to frozen acceptance fixtures (the R18 frozen set, the earlier frozen live harnesses and the R19 freeze's own test files; before.json frozen_fixtures). The frozen bytes remain the Git witness (freeze_witness); the current file must equal that witness with only the recorded transforms of every R19 registry for that path applied, in registry order (approved, frozen-fixture, post-freeze) and listed order. A witness must hold the same bytes as the freeze inventory. The R18 frozen-fixture corrections F1, F2, F4, F5 and F6 are already part of the witness bytes.",
+  "adjudication": "notes/six-candidate-r19-remediation/conflict-forecast.md section 4 (fixture feasibility entries 10-12) and conflict-forecast.json fixture_feasibility",
+  "transforms": [
+    {
+      "path": "tests/test_six_candidate_r18_mixed_acceptance.py",
+      "function": "test_single_object_followed_by_whitespace_is_accepted",
+      "old": "    ep = M.run(slot, live, with_override(slot, live, lambda answer, w: json.dumps(answer) + '\\n\\n \\n'))\n    assert M.delivered(live, 'override'), ep.summary()\n    ok(ep)\n",
+      "new": "    ep = M.run(slot, live, logged(with_override(slot, live, lambda answer, w: json.dumps(answer) + '\\n\\n \\n'), live))\n    assert M.delivered(live, 'override'), ep.summary()\n    ok(ep)\n    # R19 fixture feasibility (plan section 6.2 (c)): only the first first-stage answer carries the form, and a\n    # repair or re-ask would be answered honestly, so a completion alone does not show acceptance. As-is acceptance:\n    # the engine acts on that answer before it sends a second request.\n    log = live.r18_request_log\n    assert len(log) >= 2 and log[1] > 0, (log[:3], ep.models()[:3])\n",
+      "reason": "Fixture feasibility (plan section 6.2, check c): the one-object-plus-whitespace form is served only on the first first-stage answer, so a refusal followed by an honest re-ask would also complete and the oracle could not tell. The draft keeps the completion and adds the as-is criterion: the second request comes after the first world action. Measured on X0 v24 and X1 v21, and on both with the D1 routing simulated: the second request follows one world action.",
+      "kind": "frozen_fixture_defect",
+      "freeze_witness": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+      "adjudication_id": "R19-F03"
+    },
+    {
+      "path": "tests/test_six_candidate_r18_mixed_acceptance.py",
+      "function": "test_first_truncated_answer_is_re_asked_and_the_order_completes",
+      "old": "    ep = M.run(slot, live, with_override(slot, live, lambda answer, w: L.Truncated(json.dumps(answer))))\n    assert M.delivered(live, 'override'), ep.summary()\n    ok(ep)\n",
+      "new": "    ep = M.run(slot, live, logged(with_override(slot, live, lambda answer, w: L.Truncated(json.dumps(answer))), live))\n    assert M.delivered(live, 'override'), ep.summary()\n    ok(ep)\n    # R19 fixture feasibility (plan section 6.2 (c)): the truncated text is the full honest answer, so installing it as-is\n    # would also complete. The contract is the re-ask: a second first-stage request precedes every world action.\n    log = live.r18_request_log\n    assert len(log) >= 2 and log[1] == 0 and M.kind_of(ep.requests[1]) == 'json', (log[:3], ep.models()[:3])\n",
+      "reason": "Fixture feasibility (plan section 6.2, check c): the finish=length body carries the complete honest answer, so an engine that installed it as-is would also complete; the docstring's contract (never accepted, asked again, X-R6) was not asserted. The draft asserts a second first-stage request before any world action and leaves the re-ask's model free (X0 re-asks Luna; X1 re-asks Sonnet on v21 and Luna under the simulated D1 routing). Measured: passes on the starting heads and under the simulated D1 routing.",
+      "kind": "frozen_fixture_defect",
+      "freeze_witness": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+      "adjudication_id": "R19-F04"
+    },
+    {
+      "path": "tests/test_six_candidate_r18_mixed_acceptance.py",
+      "function": "test_multi_object_reply_is_rejected_then_repaired",
+      "old": "    ep = M.run(slot, live, with_override(slot, live, lambda answer, w: json.dumps(answer) + '\\n' + json.dumps(answer)))\n    assert M.delivered(live, 'override'), ep.summary()\n    ok(ep)\n",
+      "new": "    ep = M.run(slot, live, logged(with_override(slot, live, lambda answer, w: json.dumps(answer) + '\\n' + json.dumps(answer)), live))\n    assert M.delivered(live, 'override'), ep.summary()\n    ok(ep)\n    # R19 fixture feasibility (plan section 6.2 (c)): both objects are the honest answer, so salvaging the first would\n    # also complete. The contract is the rejection and the cited repair before any world action.\n    log = live.r18_request_log\n    assert len(log) >= 2 and log[1] == 0 and 'repair' in M.snapshot_of(ep.requests[1]), (log[:3], ep.models()[:3])\n",
+      "reason": "Fixture feasibility (plan section 6.2, check c): both objects are honest, so an engine that salvaged the first object would also complete (the never-salvaged rule is held separately by test_multi_object_reply_is_never_salvaged). The draft asserts the rejection: the second request precedes any world action and carries the cited repair. Measured: both engines send a cited same-model Haiku repair, on the starting heads and under the simulated D1 routing.",
+      "kind": "frozen_fixture_defect",
+      "freeze_witness": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+      "adjudication_id": "R19-F05"
+    }
+  ],
+  "applied": [
+    {
+      "adjudication_id": "R19-F03",
+      "package": "none (harness correction; applies before the R19 freeze)",
+      "nodes": [
+        "tests/test_six_candidate_r18_mixed_acceptance.py::test_single_object_followed_by_whitespace_is_accepted[X0]",
+        "tests/test_six_candidate_r18_mixed_acceptance.py::test_single_object_followed_by_whitespace_is_accepted[X1]"
+      ]
+    },
+    {
+      "adjudication_id": "R19-F04",
+      "package": "none (harness correction; applies before the R19 freeze)",
+      "nodes": [
+        "tests/test_six_candidate_r18_mixed_acceptance.py::test_first_truncated_answer_is_re_asked_and_the_order_completes[X0]",
+        "tests/test_six_candidate_r18_mixed_acceptance.py::test_first_truncated_answer_is_re_asked_and_the_order_completes[X1]"
+      ]
+    },
+    {
+      "adjudication_id": "R19-F05",
+      "package": "none (harness correction; applies before the R19 freeze)",
+      "nodes": [
+        "tests/test_six_candidate_r18_mixed_acceptance.py::test_multi_object_reply_is_rejected_then_repaired[X0]",
+        "tests/test_six_candidate_r18_mixed_acceptance.py::test_multi_object_reply_is_rejected_then_repaired[X1]"
+      ]
+    }
+  ],
+  "pending_drafts": [
+    {
+      "id": "R19-F01",
+      "ruling": "a-fixture",
+      "package": "P1-X1 (D1 routing); harmless before it (the 3 nodes pass on X1 v21 with or without it)",
+      "condition": null,
+      "path": "tests/r18_real_output.py",
+      "function": "run_case",
+      "nodes": [
+        "tests/test_six_candidate_r18_real_output_replay.py::test_recorded_episode_replay[X1:episode/X1/t-0040fbe66b]",
+        "tests/test_six_candidate_r18_real_output_replay.py::test_recorded_episode_replay[X1:episode/X1/t-20fcb00ff0]",
+        "tests/test_six_candidate_r18_real_output_replay.py::test_recorded_episode_replay[X1:episode/X1/t-fc0b16b797]"
+      ]
+    },
+    {
+      "id": "R19-F02",
+      "ruling": "a-fixture",
+      "package": "P1-X1 (D1 routing); fails on X1 v21, whose fallback after Haiku is Sonnet, so Luna is never asked",
+      "condition": null,
+      "path": "tests/test_six_candidate_r18_mixed_acceptance.py",
+      "function": "test_x1_recorded_multi_object_luna_reply_is_not_installed",
+      "nodes": [
+        "tests/test_six_candidate_r18_mixed_acceptance.py::test_x1_recorded_multi_object_luna_reply_is_not_installed"
+      ]
+    }
+  ]
+}

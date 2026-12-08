@@ -634,18 +634,27 @@ def with_override(slot, live, make):
 @pytest.mark.parametrize('slot', ENGINES)
 def test_single_object_followed_by_whitespace_is_accepted(slot):
     live = M.world(M.ROUTER)
-    ep = M.run(slot, live, with_override(slot, live, lambda answer, w: json.dumps(answer) + '\n\n \n'))
+    ep = M.run(slot, live, logged(with_override(slot, live, lambda answer, w: json.dumps(answer) + '\n\n \n'), live))
     assert M.delivered(live, 'override'), ep.summary()
     ok(ep)
+    # R19 fixture feasibility (plan section 6.2 (c)): only the first first-stage answer carries the form, and a
+    # repair or re-ask would be answered honestly, so a completion alone does not show acceptance. As-is acceptance:
+    # the engine acts on that answer before it sends a second request.
+    log = live.r18_request_log
+    assert len(log) >= 2 and log[1] > 0, (log[:3], ep.models()[:3])
 
 
 @pytest.mark.parametrize('slot', ENGINES)
 def test_first_truncated_answer_is_re_asked_and_the_order_completes(slot):
     """A ``finish=length`` body is never accepted, even when it parses; the engine asks again (X-R6)."""
     live = M.world(M.ROUTER)
-    ep = M.run(slot, live, with_override(slot, live, lambda answer, w: L.Truncated(json.dumps(answer))))
+    ep = M.run(slot, live, logged(with_override(slot, live, lambda answer, w: L.Truncated(json.dumps(answer))), live))
     assert M.delivered(live, 'override'), ep.summary()
     ok(ep)
+    # R19 fixture feasibility (plan section 6.2 (c)): the truncated text is the full honest answer, so installing it as-is
+    # would also complete. The contract is the re-ask: a second first-stage request precedes every world action.
+    log = live.r18_request_log
+    assert len(log) >= 2 and log[1] == 0 and M.kind_of(ep.requests[1]) == 'json', (log[:3], ep.models()[:3])
 
 
 def dropped_contract(slot, live, payload):
@@ -702,9 +711,13 @@ def test_multi_object_reply_is_never_salvaged(slot):
 @pytest.mark.parametrize('slot', ENGINES)
 def test_multi_object_reply_is_rejected_then_repaired(slot):
     live = M.world(M.ROUTER)
-    ep = M.run(slot, live, with_override(slot, live, lambda answer, w: json.dumps(answer) + '\n' + json.dumps(answer)))
+    ep = M.run(slot, live, logged(with_override(slot, live, lambda answer, w: json.dumps(answer) + '\n' + json.dumps(answer)), live))
     assert M.delivered(live, 'override'), ep.summary()
     ok(ep)
+    # R19 fixture feasibility (plan section 6.2 (c)): both objects are the honest answer, so salvaging the first would
+    # also complete. The contract is the rejection and the cited repair before any world action.
+    log = live.r18_request_log
+    assert len(log) >= 2 and log[1] == 0 and 'repair' in M.snapshot_of(ep.requests[1]), (log[:3], ep.models()[:3])
 
 
 @pytest.mark.parametrize('slot', ENGINES)

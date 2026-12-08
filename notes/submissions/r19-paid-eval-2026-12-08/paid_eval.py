@@ -65,8 +65,10 @@ ARTIFACTS = {   # slot -> (path at BUILD, SHA-256); each equals its committed so
     "M1": ("miners/02_multi_optimizer/agent_v1.py", "478a85bf9e06c015b9d0336c0339257a4963bf9519a17203729a6a3f0e6097ce"),
     "X0": ("miners/03_mixed_adaptive/agent.py", "7dad89e9cdcd82a55ffaf97845eec874734604bb1c0820052f5d5a609033f106"),
     "X1": ("miners/03_mixed_adaptive/agent_v1.py", "332f09d941c00e9f464452b3e2eca763f93e6213ffc864743fe7412e2f2c2c37"),
+    # R19 child X2: no built artifact yet; stage it with --path X2=implementations/mixed_adaptive/x2.py --artifact X2=<sha>
+    "X2": ("miners/03_mixed_adaptive/agent_v2.py", "0" * 64),
 }
-PRIMARIES = ("S0", "M0", "X0")
+PRIMARIES = ("S0", "M0", "X0", "X1", "X2")   # R19: every X agent runs every public goal
 OPENROUTER = "https://openrouter.ai/api/v1/chat/completions"
 STRIP = ("models", "provider", "route", "transforms", "preset", "plugins", "web_search_options")
 HARD_LIMIT_USD = 30.0

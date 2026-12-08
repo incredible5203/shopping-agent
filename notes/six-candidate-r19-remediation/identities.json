@@ -1,0 +1,44 @@
+{
+  "freeze_commit": "ec5f22e01642c1d2a6a3e4d7f11117f88e6e8ae6",
+  "scope": "R19 identities (plan section 7). An X source whose bytes equal the freeze keeps its starting identity; once its bytes change it carries its final identity. final equals planned advanced through the advances list: if accepted bytes change after a release checkpoint or a committed build, advance again and record it here ({reason, checkpoint, from: {slot: identity}, to: {slot: identity}}).",
+  "starting": {
+    "X0": {
+      "source": "implementations/mixed_adaptive/agent.py",
+      "identity": "mixed_adaptive.orchestrator.v24",
+      "source_commit": "f2eeb38921b205a3a2aaaa8466f39a35446bba4a",
+      "sha256": "e1b45f36781c67e6b4eb61506baed0cb4e152ca5034a48d0c585ed302285e20c",
+      "hotkey": "hot3"
+    },
+    "X1": {
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "identity": "mixed_adaptive.transaction_workflow.v21",
+      "source_commit": "ebf712d23f54cd9cdd0fb1b96b9430e2a98c00e8",
+      "sha256": "332f09d941c00e9f464452b3e2eca763f93e6213ffc864743fe7412e2f2c2c37",
+      "hotkey": "hot4"
+    }
+  },
+  "planned": {
+    "X0": "mixed_adaptive.orchestrator.v25",
+    "X1": "mixed_adaptive.transaction_workflow.v22",
+    "X2": "mixed_adaptive.joint_frontier.v1"
+  },
+  "final": {
+    "X0": "mixed_adaptive.orchestrator.v25",
+    "X1": "mixed_adaptive.transaction_workflow.v22",
+    "X2": "mixed_adaptive.joint_frontier.v1"
+  },
+  "x2": {
+    "source": "implementations/mixed_adaptive/x2.py",
+    "artifact": "miners/03_mixed_adaptive/agent_v2.py",
+    "builder_slot": "child_x2",
+    "hotkey": "hot5",
+    "design": "notes/six-candidate-r19-x2-design.md#23-building-agent_v2py-and-what-the-tooling-needs"
+  },
+  "frozen": {
+    "S0": "single_precision.verification_fsm.v27",
+    "S1": "single_precision.obligation_graph.v22",
+    "M0": "multi_optimizer.constraint_table.v22",
+    "M1": "multi_optimizer.basket_frontier.v25"
+  },
+  "advances": []
+}

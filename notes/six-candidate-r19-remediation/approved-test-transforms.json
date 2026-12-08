@@ -1,0 +1,125 @@
+{
+  "freeze_commit": "ec5f22e01642c1d2a6a3e4d7f11117f88e6e8ae6",
+  "witness_commit": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
+  "scope": "Exact plan-authorised changes to original (pre-R19) test files, adjudicated in the R19 conflict forecast (plan section 6.1). Each row is replayed by checkpoint.py from its Git witness: the row's witness_commit, or this registry's witness_commit (676646f6, the forecast's witness; every original test file is byte-identical there and at the freeze ec5f22e0, which only added files). A draft is adopted here only after its implementing package exists and the draft has been re-run against it; each adopted row keeps the forecast's path, function, old, new, reason and kind and adds adjudication_id.",
+  "drafts": "notes/six-candidate-r19-remediation/conflict-forecast.json (draft_transforms) and conflict-forecast.md sections 3 and 7",
+  "transforms": [],
+  "pending_drafts": [
+    {
+      "id": "R19-T01",
+      "ruling": "a",
+      "package": "X1 identity v22 (any X1 package; plan section 7)",
+      "condition": "when X1's bytes first change in R19",
+      "path": "tests/test_mixed_alternate_contracts.py",
+      "function": "test_alternate_has_distinct_workflow_identity_and_no_engine_imports",
+      "nodes": [
+        "tests/test_mixed_alternate_contracts.py::test_alternate_has_distinct_workflow_identity_and_no_engine_imports"
+      ]
+    },
+    {
+      "id": "R19-T02",
+      "ruling": "a",
+      "package": "P3-X0 (D2); X1 nodes only with a recorded X1 native-method delta",
+      "condition": "X0 node fails as soon as P3-X0 edits LivePlan.schedule_observed_question; the X1 node only if X1's P3/P4 changes choose_action or progress",
+      "path": "tests/test_mixed_r11_remediation.py",
+      "function": "test_model_and_optional_policy_ast_unchanged_from_exact_reviewed_checkpoint",
+      "nodes": [
+        "tests/test_mixed_r11_remediation.py::test_model_and_optional_policy_ast_unchanged_from_exact_reviewed_checkpoint[agent.py-X0]",
+        "tests/test_mixed_r11_remediation.py::test_model_and_optional_policy_ast_unchanged_from_exact_reviewed_checkpoint[alternate.py-X1]"
+      ]
+    },
+    {
+      "id": "R19-T03",
+      "ruling": "a",
+      "package": "P3-X0 (D2); X1 nodes only with a recorded X1 native-method delta",
+      "condition": "as R19-T02",
+      "path": "tests/test_mixed_r12_remediation.py",
+      "function": "test_fixed_native_specialization_and_model_policy_asts_are_preserved",
+      "nodes": [
+        "tests/test_mixed_r12_remediation.py::test_fixed_native_specialization_and_model_policy_asts_are_preserved[agent.py-methods0]",
+        "tests/test_mixed_r12_remediation.py::test_fixed_native_specialization_and_model_policy_asts_are_preserved[alternate.py-methods1]"
+      ]
+    },
+    {
+      "id": "R19-T04",
+      "ruling": "a",
+      "package": "P3-X0 (D2); X1 nodes only with a recorded X1 native-method delta",
+      "condition": "as R19-T02",
+      "path": "tests/test_six_candidate_r13_mixed_contracts.py",
+      "function": "test_frozen_model_policy_and_native_scheduler_asts",
+      "nodes": [
+        "tests/test_six_candidate_r13_mixed_contracts.py::test_frozen_model_policy_and_native_scheduler_asts[agent.py-X0]",
+        "tests/test_six_candidate_r13_mixed_contracts.py::test_frozen_model_policy_and_native_scheduler_asts[alternate.py-X1]"
+      ]
+    },
+    {
+      "id": "R19-T05",
+      "ruling": "a",
+      "package": "P3-X0 (D2); X1 nodes only with a recorded X1 native-method delta",
+      "condition": "as R19-T02",
+      "path": "tests/test_six_candidate_r14_mixed_protocol.py",
+      "function": "test_frozen_policy_and_native_specialization_body_preserved",
+      "nodes": [
+        "tests/test_six_candidate_r14_mixed_protocol.py::test_frozen_policy_and_native_specialization_body_preserved[agent.py-X0]",
+        "tests/test_six_candidate_r14_mixed_protocol.py::test_frozen_policy_and_native_specialization_body_preserved[alternate.py-X1]"
+      ]
+    },
+    {
+      "id": "R19-T06",
+      "ruling": "a",
+      "package": "P1-X0 (D1)",
+      "condition": "fails as soon as P1-X0 routes the cross-model repair to Luna; written for Haiku-first compile (re-derive if measurement selects Luna-first for X0)",
+      "path": "tests/test_six_candidate_r18_mixed_x0_glasses.py",
+      "function": "test_cross_model_fallback_routes_long_contracts_and_closed_sonnet_to_affordable_luna",
+      "nodes": [
+        "tests/test_six_candidate_r18_mixed_x0_glasses.py::test_cross_model_fallback_routes_long_contracts_and_closed_sonnet_to_affordable_luna"
+      ]
+    },
+    {
+      "id": "R19-T07",
+      "ruling": "a",
+      "package": "X2 build integration (plan section 7: identities, builders and manifests)",
+      "condition": "when prepare_six_miners.py builds X2; written against an assumed builder constant six.CHILDREN = {family: {'filename', 'source', 'id'}}: rename to the builder's actual interface",
+      "path": "tests/test_six_candidate_build.py",
+      "function": "six_workspace",
+      "nodes": [
+        "tests/test_six_candidate_build.py (all 11 nodes use this fixture)"
+      ]
+    },
+    {
+      "id": "R19-T08",
+      "ruling": "a",
+      "package": "X2 build integration (plan section 7)",
+      "condition": "as R19-T07",
+      "path": "tests/test_six_candidate_build.py",
+      "function": "test_six_build_keeps_primary_and_historical_bytes_and_repeats_after_commit",
+      "nodes": [
+        "tests/test_six_candidate_build.py::test_six_build_keeps_primary_and_historical_bytes_and_repeats_after_commit"
+      ]
+    },
+    {
+      "id": "R19-T09",
+      "ruling": "a-conditional",
+      "package": "P1-X0 (compile order by measurement)",
+      "condition": "only if X0's measurement selects Luna-first compile; with Haiku-first the original passes and this draft is not adopted",
+      "path": "tests/test_six_candidate_r18_mixed_acceptance.py",
+      "function": "test_x0_repair_goes_to_the_same_model_with_the_cited_field_and_converges",
+      "nodes": [
+        "tests/test_six_candidate_r18_mixed_acceptance.py::test_x0_repair_goes_to_the_same_model_with_the_cited_field_and_converges"
+      ]
+    },
+    {
+      "id": "R19-T10",
+      "ruling": "a-conditional",
+      "package": "P1-X1 (compile order by measurement)",
+      "condition": "only if X1's measurement selects Luna-first; with Haiku-first the original passes and this draft is not adopted",
+      "path": "tests/test_six_candidate_r18_mixed_acceptance.py",
+      "function": "test_x1_snapshot_echo_is_repaired_by_the_same_model",
+      "nodes": [
+        "tests/test_six_candidate_r18_mixed_acceptance.py::test_x1_snapshot_echo_is_repaired_by_the_same_model[t-0040fbe66b]",
+        "tests/test_six_candidate_r18_mixed_acceptance.py::test_x1_snapshot_echo_is_repaired_by_the_same_model[t-20fcb00ff0]",
+        "tests/test_six_candidate_r18_mixed_acceptance.py::test_x1_snapshot_echo_is_repaired_by_the_same_model[t-fc0b16b797]"
+      ]
+    }
+  ]
+}
