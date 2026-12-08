@@ -1,7 +1,7 @@
 """Private ORO submission. Runtime-derived evidence; no archived agent imports."""
 from __future__ import annotations
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v22'
+IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v23'
 import json
 import math
 import re
@@ -629,20 +629,23 @@ def _products(observation: Any, *, full: bool, source: str, context_id: str='') 
             identifier = _first(value, _ID_KEYS)
             title = _first(value, _TITLE_KEYS)
             category = _first(value, _CATEGORY_KEYS)
-            attrs = _attributes(value)
-            if full and not attrs:
+            # A tool error or acknowledgement is never a product record, field or question (sibling records still are).
+            failures = {'error', 'errors', 'error code', 'error message'}
+            failure = title is None and category is None and any(_key(name) in failures and entry not in (None, '', False, [], {}) for name, entry in value.items())
+            attrs = {} if failure else _attributes(value)
+            if full and not attrs and not failure:
                 metadata = _ID_KEYS | _TITLE_KEYS | _CATEGORY_KEYS | _DESCRIPTION_KEYS | {'price', 'unit price', 'cost', 'currency', 'money unit', 'in stock', 'stock', 'available', 'availability', 'quantity', 'seller', 'vendor', 'brand', 'sku', 'units'}
                 attrs = {name: entry for name, entry in value.items() if _key(name) not in metadata and isinstance(entry, (str, bool, int, float))}
             description = _first(value, _DESCRIPTION_KEYS)
             if identifier is None and depth <= 3 and context_id and attrs:
                 identifier = context_id
-            meaningful = attrs or title is not None or category is not None or full and any(_key(name) in {'price', 'stock', 'in stock', 'availability'} for name in value)
+            meaningful = not failure and (attrs or title is not None or category is not None or full and any(_key(name) in {'price', 'stock', 'in stock', 'availability'} for name in value))
             if isinstance(identifier, (str, int)) and (not isinstance(identifier, bool)) and meaningful:
                 identifier = str(identifier)
                 attribute_block = any((_key(name) in _ATTRIBUTE_KEYS for name in value))
                 result[identifier] = Product(identifier=identifier, title=str(title or ''), category=str(category or ''), attributes=attrs, description=str(description or ''), opened=bool(full and meaningful), source=source)
             for name, entry in value.items():
-                if _key(name) in _ATTRIBUTE_KEYS | {'seller', 'vendor', 'brand', 'shop', 'store', 'merchant', 'offer sold by', 'variants', 'available variants', 'sku variants', 'skus', 'options', 'option values', 'market event', 'event', 'events'}:
+                if _key(name) in _ATTRIBUTE_KEYS | failures | {'seller', 'vendor', 'brand', 'shop', 'store', 'merchant', 'offer sold by', 'variants', 'available variants', 'sku variants', 'skus', 'options', 'option values', 'market event', 'event', 'events'}:
                     continue
                 if isinstance(entry, (dict, list)):
                     visit(entry, depth + 1)
@@ -2066,7 +2069,7 @@ class DecisionEvidence:
             if prior and self.intent_decision(prior) != self.intent_decision(entry):
                 proof = self.authority(state, entry)
                 if not proof or self.intent_decision(proof) != self.intent_decision(entry) or proof.get('action') != 'replace':
-                    raise ValueError('item_intents: changing an established kind needs explicit authority')
+                    continue   # an unauthorised restatement never changes the established kind; the rest of the patch stands
                 state.engine.note_event(keys=[], requirements_changed=True)
                 state.approval_floor = max(state.approval_floor, step)
                 state.requirement_floor = max(state.requirement_floor, step)
@@ -3089,6 +3092,7 @@ class PlanValidationError(ValueError):
 # -- Source clause ledger (R18 sections 1-2): the request's own sentences own the plan's meaning --------------
 _LEDGER_LIMIT = re.compile(r"\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)[- ](?:steps?|messages?|questions?|turns?)\b|\b(?:steps?|messages?|questions?)\b[^.]{0,40}\b(?:at most|no more|maximum|limit)\b", re.I)
 _LEDGER_DECLINE = re.compile(r"\bnothing (?:found|fits|suitable)\b|\bjust say so\b|\b(?:don't|do not|never) offer (?:a |any )?substitut", re.I)
+_LEDGER_SPEND = re.compile(r"\b(?:spend|budget|afford)\b|\bnot a (?:single )?cent over\b", re.I)
 _LEDGER_SUPERLATIVE = re.compile(r"\b(?:cheapest|lowest[- ]priced?|least expensive|lowest (?:price|cost))\b", re.I)
 _LEDGER_CUE = re.compile(r"\b(?:has to|have to|got to|'d have to|must|should be|needs? to be|cross off|counts here|go(?:es)? up to)\b|\b(?:type|style|fabric|material|colou?r|size|fit|kind|feature|finish) I want\b|\bas the [\w ]{0,20}?(?:feature|type|style|material|colou?r|fabric|finish|fit|size)\b|\bwhere the [\w' ]{1,30}? (?:is|are)\b|\bin (?:a |an |the )?[\w -]{1,25}? (?:style|fit|pack type|pattern|finish)\b|\bwith (?:a |an )?[\w -]{1,25}? (?:frame|finish|feature|pattern|collar|sole|lining)\b|\bfor an? [\w -]{1,20}? occasion\b|\b(?:it's|is) [\w -]{1,30}? or [\w -]{1,30}?, nothing else\b|\bonly, no\b", re.I)
 _LEDGER_NEGATION = re.compile(r"\b(?:cross off|not|no|non|without|except|exclude|avoid|anything but|never)\b|n't\b", re.I)
@@ -3815,6 +3819,10 @@ class LivePlan:
         if self.cost_required and 'cart_view' in roles:
             steps += 1
             stages.append('quote')
+        due = {line.key for line in self.cart if self.postcart_refresh_due(line)} if not self.cart_dirty and ('detail' in roles or 'offer' in roles) else set()
+        if due:
+            steps += len(due)
+            stages.append('postcart')
         if required_messages:
             stages.append('approve')
             steps += max(1, len({line.key for line in self.cart}))
@@ -3960,8 +3968,8 @@ class LivePlan:
             setattr(self, key, deepcopy(rows))
         if patch.get('request_coverage_complete') is False or patch.get('clause_coverage_complete') is False:
             self.clause_unresolved = True
-        if 'clauses' in patch:
-            rows = patch['clauses']
+        def check_clauses(rows):
+            # The initial ledger: exact unique spans, represented targets, all meaningful source text covered.
             query = self.sources['query']['value']
             if not isinstance(rows, list) or not rows:
                 raise PlanValidationError('clauses', 'empty initial coverage ledger', 'full request span records')
@@ -3970,6 +3978,14 @@ class LivePlan:
             for row in rows:
                 span = row.get('span') if isinstance(row, dict) else None
                 quote = row.get('quote') if isinstance(row, dict) else None
+                if isinstance(row, dict) and isinstance(quote, str) and isinstance(row.get('targets'), list) and any(str(target) not in known for target in row['targets']):
+                    # A code-detected decline rule or limit sentence keeps its own fixed target under any invented
+                    # label (the decline rule is terminal, a limit is a limit; neither is a pending procedure).
+                    fixed = 'no_fit' if _LEDGER_DECLINE.search(quote) else ('max_steps' if re.search(r'\bsteps?\b', quote, re.I) else 'questions_limit') if _LEDGER_LIMIT.search(quote) else 'criteria' if _LEDGER_SUPERLATIVE.search(quote) and 'criteria' in known else None
+                    if fixed:
+                        row['targets'] = [target for target in row['targets'] if str(target) in known] or [fixed]
+                        if row.get('kind') not in {'hard','soft','objective','quantity','choice','procedure','context','unresolved'}:
+                            row['kind'] = 'procedure'
                 if isinstance(quote, str) and quote and query.count(quote) == 1:
                     start = query.index(quote)
                     span = row['span'] = [start, start + len(quote)]
@@ -3981,6 +3997,14 @@ class LivePlan:
             omissions = [index for index, character in enumerate(query) if not character.isspace() and character not in '.,;:!?()[]{}\"\'' and index not in covered]
             if omissions:
                 raise PlanValidationError('clauses', 'initial request contains uncovered text: ' + ''.join(query[index] for index in omissions)[:160], 'all meaningful source text represented')
+        if 'clauses' in patch and self.clauses and not self.clause_unresolved:
+            try:   # a later restatement of the proven initial ledger: an invalid one is ignored, never installed
+                check_clauses(deepcopy(patch['clauses']))
+            except PlanValidationError:
+                patch = {key: value for key, value in patch.items() if key != 'clauses'}
+        if 'clauses' in patch:
+            rows = patch['clauses']
+            check_clauses(rows)
             self.clauses = deepcopy(rows)
             self.clause_unresolved = any(row['kind'] == 'unresolved' for row in rows) or patch.get('request_coverage_complete') is False or patch.get('clause_coverage_complete') is False
         if before != _stable((self.eligibility_by_item, self.choice_groups, self.fallbacks, self.relations)):
@@ -6212,6 +6236,21 @@ class LivePlan:
                 grounded = self.description_sentence(literal)
                 if grounded:
                     bindings['price_unit_source'] = {'source_id': 'tools', 'quote': grounded}
+        requirement_quotes = [str(req.get('quote')) for req in [*(patch.get('requirements') if isinstance(patch.get('requirements'), list) else []), *self.requirements.values()] if isinstance(req, dict) and isinstance(req.get('quote'), str) and req.get('quote')]
+        def messages(name):
+            return self.catalog.roles.get(name) == 'message'
+        bound_actions = {str(action.get('identifier')) for action in (patch.get('procedure_actions') if isinstance(patch.get('procedure_actions'), list) else []) if isinstance(action, dict) and messages(action.get('tool_name'))}
+        for identifier, binding in self.procedure_actions.items():
+            try:
+                if messages(json.loads(binding[0])[0]):
+                    bound_actions.add(str(identifier))
+            except (TypeError, ValueError, IndexError, KeyError):
+                bound_actions.add(str(identifier))
+
+        def condition_not_duty(identifier, quote):
+            """A product condition a requirement also states, with no duty sentence of the procedure ledger (approval,
+            notification, pre-read) and no bound action, is that requirement, not a pending duty."""
+            return len(quote) >= 8 and str(identifier) not in bound_actions and any(text in quote or quote in text and len(text) <= 1.5 * len(quote) for text in requirement_quotes) and not (_LEDGER_APPROVAL.search(quote) or _LEDGER_NOTIFY.search(quote) or _LEDGER_PREREAD.search(quote))
         if isinstance(patch.get('procedures'), list):
             kept = []
             for row in patch['procedures']:
@@ -6221,6 +6260,8 @@ class LivePlan:
                 quote = str(row.get('quote') or '')
                 if quote and (_LEDGER_LIMIT.search(quote) or _LEDGER_DECLINE.search(quote)) and not _LEDGER_PREREAD.search(quote):
                     continue   # step/message limits are limits; the decline rule is terminal
+                if condition_not_duty(row.get('identifier'), quote):
+                    continue
                 steps = row.get('steps', 1)
                 if isinstance(steps, bool) or not isinstance(steps, int) or steps < 1:
                     row['steps'] = 1
@@ -6229,6 +6270,11 @@ class LivePlan:
                     row['questions'] = 0
                 kept.append(row)
             patch['procedures'] = kept
+        for identifier, spec in list(self.procedure_specs.items()):
+            # Installed by an earlier compile before a requirement stated the same condition: the requirement owns it.
+            if identifier not in self.engine.completed and condition_not_duty(identifier, str(spec.get('quote') or '')):
+                self.procedure_specs.pop(identifier, None)
+                self.engine.procedures.pop(identifier, None)
         quantities = patch.get('expected_quantities')
         committed = self.plan.get('expected_quantities') if isinstance(self.plan.get('expected_quantities'), dict) else {}
         if isinstance(quantities, dict) and len(quantities) == 1 or 'expected_quantities' not in patch and len(committed) == 1:
@@ -6246,6 +6292,12 @@ class LivePlan:
                     row['item'] = label
             if isinstance(patch.get('candidate_items'), dict):
                 patch['candidate_items'] = {identifier: label for identifier in patch['candidate_items']}
+            # The cart projection, cost quotes and roles name the same single item.
+            for row in [patch.get('cart_projection'), *(patch.get('cost_quotes') if isinstance(patch.get('cost_quotes'), list) else []), *(patch.get('roles') if isinstance(patch.get('roles'), list) else [])]:
+                if isinstance(row, dict) and isinstance(row.get('item_by_id'), dict):
+                    row['item_by_id'] = {identifier: label for identifier in row['item_by_id']}
+                if isinstance(row, dict) and 'item' in row and row['item'] is not None and str(row['item']) != label:
+                    row['item'] = label
         if isinstance(quantities, dict):
             for item, quantity in list(quantities.items()):
                 if isinstance(quantity, dict) and type(quantity.get('value')) is int and str(quantity.get('unit', '')).casefold().strip() in _COUNT_UNITS:
@@ -6428,7 +6480,7 @@ class LivePlan:
                         allowed = False
                     if allowed:
                         return {'kind': 'code_discovery', 'required': False, 'benefit': 6, 'tool_name': ledger['tool'], 'args': args}
-        detail = next((row for row in self.plan.get('roles', []) if row.get('role') == 'detail' and isinstance(row.get('id_path'), list) and len(row['id_path']) == 1), None)
+        detail = self.detail_read_role()
         if detail is None or detail.get('tool') not in self.tools:
             return None
         def row_price(product):
@@ -6436,7 +6488,17 @@ class LivePlan:
             amount = getattr(state, 'price', None)
             number = amount.amount if isinstance(amount, Measure) else _decimal(amount)
             return float(number) if number is not None else float('inf')
-        for product in sorted((p for p in self.profile.products.values() if not p.opened and not p.stale), key=row_price):
+        # The read id binds only from an observed id path: a value the store gave under a listing-id key or under the
+        # detail argument's own name. A row seen without one (only its SKU) stays unread and unknown.
+        slot, bound, pending = _key(detail['id_path'][0]), set(), [source.get('value') for source in self.sources.values() if source.get('role') == 'environment']
+        while pending and len(bound) < 5000:
+            value = _decode(pending.pop())
+            if isinstance(value, list):
+                pending.extend(value[:1000])
+            elif isinstance(value, dict):
+                bound.update(str(entry) for name, entry in value.items() if isinstance(entry, (str, int)) and not isinstance(entry, bool) and (_key(name) in _ID_KEYS - {'sku'} or _key(name) == slot))
+                pending.extend(entry for entry in value.values() if isinstance(entry, (dict, list)))
+        for product in sorted((p for p in self.profile.products.values() if not p.opened and not p.stale and p.identifier in bound), key=row_price):
             args = {detail['id_path'][0]: product.identifier}
             if _schema_errors(args, self.tools[detail['tool']]['function'].get('parameters', {})):
                 continue
@@ -6476,10 +6538,14 @@ class LivePlan:
             return False
         if set(words) <= {'product', 'products', 'item', 'items', 'goods', 'thing', 'things'}:
             # A placeholder kind is refused unless it is the request's own stated kind (a generic "one red item").
-            phrase = ' '.join(words)
-            kinds = {str(intent.get('kind') or '').casefold().strip() for intent in self.decision_evidence().intents.values()}
-            kinds.add(str(self.ledger_requested_kind() or '').casefold().strip())
-            if phrase not in kinds or not re.search(r'\b' + re.escape(phrase) + r'\b', self.query_text().casefold()):
+            def singular(text):
+                return ' '.join(word[:-1] if word.endswith('s') and len(word) > 3 else word for word in text.split())
+            phrase = singular(' '.join(words))
+            kinds = {singular(str(intent.get('kind') or '').casefold().strip()) for intent in self.decision_evidence().intents.values()}
+            kinds.add(singular(str(self.ledger_requested_kind() or '').casefold().strip()))
+            # "Buy 3 red items" states the kind "item": singular and plural spellings of the request's own kind agree.
+            stated = re.search(r'\b' + re.escape(phrase) + r's?\b', self.query_text().casefold())
+            if phrase not in kinds or not stated:
                 return False
         source = set(re.findall(r"[a-z0-9+/.'-]+", self.query_text().casefold()))
         for product in self.profile.products.values():
@@ -6530,9 +6596,46 @@ class LivePlan:
             self.engine._reviews.clear()
         self.d1_relaxed = boundary
 
+    def observed_cart_lines(self, source):
+        """The cart a real compile omitted to project, read from the store's own cart observation (shape only): its one
+        list of line rows, each naming one known candidate by its listing id (and SKU when the listing has variants)
+        with exactly one positive integer quantity field. Anything ambiguous projects nothing."""
+        quantities = self.plan.get('expected_quantities', {})
+        data = _decode(source.get('value'))
+        if len(quantities) != 1 or not isinstance(data, dict) or source.get('kind') not in {'cart_add', 'cart_remove', 'cart_view'} or source.get('role') != 'environment':
+            return None
+        lists = [value for value in data.values() if isinstance(value, list) and all(isinstance(row, dict) for row in value)]
+        if len(lists) != 1:
+            return None
+        item, lines = str(next(iter(quantities))), []
+        for row in lists[0]:
+            identifier = _first(row, _ID_KEYS - {'sku'})
+            counts = [value for name, value in row.items() if _key(name) in {'quantity', 'qty', 'how many', 'count', 'units'}]
+            if not isinstance(identifier, (str, int)) or isinstance(identifier, bool) or len(counts) != 1 or type(counts[0]) is not int or counts[0] < 1:
+                return None
+            variants = [key[1] for key in self.engine.candidates if key[0] == str(identifier) and key[1]]
+            named = [sku for sku in variants if sku in map(str, row.values())]
+            if len(named) > 1 or variants and not named or (str(identifier), named[0] if named else '') not in self.engine.candidates:
+                return None
+            lines.append(CartLine(str(identifier), named[0] if named else '', counts[0], item))
+        return lines
+
+    def detail_read_role(self):
+        """The compiled detail role with its one id argument path. A real compile often names the detail tool without
+        an id path; the tool's own schema then binds it when it requires exactly one string argument (shape only)."""
+        roles = [row for row in self.plan.get('roles', []) if row.get('role') == 'detail' and row.get('tool') in self.tools]
+        bound = next((row for row in roles if isinstance(row.get('id_path'), list) and len(row['id_path']) == 1), None)
+        if bound is not None or not roles:
+            return bound
+        schema = self.tools[roles[0]['tool']]['function'].get('parameters', {})
+        required = schema.get('required', [])
+        if roles[0].get('id_path') is None and len(required) == 1 and (schema.get('properties', {}).get(required[0]) or {}).get('type') == 'string':
+            return {**roles[0], 'id_path': [required[0]]}
+        return None
+
     def queue_detail_refresh(self, identifier: str) -> None:
         """Queue the one current-record read a purchase gate requires, through the compiled detail role."""
-        detail = next((row for row in self.plan.get('roles', []) if row.get('role') == 'detail' and isinstance(row.get('id_path'), list) and len(row['id_path']) == 1), None)
+        detail = self.detail_read_role()
         if detail is None or detail.get('tool') not in self.tools:
             return
         args = {detail['id_path'][0]: identifier}
@@ -6615,10 +6718,21 @@ class LivePlan:
         if stated is None:
             if synonym and isinstance(objective, (str, dict)) and not (isinstance(objective, dict) and objective.get('scope')):
                 patch.pop('objective', None)   # no superlative in the request: no objective is acquired
+            elif isinstance(objective, dict) and objective.get('kind') not in {'unit_price', 'payable_total'} and not criteria and not self.plan.get('criteria'):
+                patch.pop('objective', None)   # a record with no criterion (e.g. kind "attributes" quoting a requirement) ranks nothing
+            elif isinstance(objective, dict) and isinstance(objective.get('quote'), str) and _LEDGER_SPEND.search(objective['quote']) and not _LEDGER_SUPERLATIVE.search(objective['quote']):
+                patch.pop('objective', None)   # the spending limit is a bound, not an objective the request states
             return
         canonical = isinstance(objective, dict) and objective.get('kind') in {'unit_price', 'payable_total'} and isinstance(objective.get('scope'), str)
         if canonical:
+            if objective.get('kind') == 'unit_price' and not criteria and not self.plan.get('criteria'):
+                patch['criteria'] = [{'field': '@price', 'direction': 'min'}]   # the canonical objective's own criterion
             return
+        # Real wording: an objective record quoting the request's own cheapest sentence under another kind label, with
+        # the minimum-price criterion, is that objective (shape only: the quote and the criterion name minimum price).
+        quoted = isinstance(objective, dict) and isinstance(objective.get('quote'), str) and len(objective['quote'].strip()) >= 8 and (objective['quote'].strip().rstrip('.!?') in stated or stated in objective['quote'])
+        if quoted and min_price and _LEDGER_SUPERLATIVE.search(objective['quote']) and objective.get('scope', 'item') == 'item':
+            synonym = True
         if synonym or (objective is None and min_price) or ('objective' not in patch and min_price):
             patch['objective'] = {'kind': 'unit_price', 'scope': 'item', 'source_id': 'query', 'quote': stated}
             if not min_price:
@@ -7478,6 +7592,13 @@ class LivePlan:
                     self.engine.observe_cart(lines)
                     self.cart_dirty = False
                     self.process_dirty = False
+        if self.cart_dirty:
+            lines = self.observed_cart_lines(self.sources.get(self.last_cart_source, {}))
+            if lines is not None:   # no current projection compiled: the store's own unambiguous cart rows are the cart
+                self.cart = lines
+                self.engine.observe_cart(lines)
+                self.cart_dirty = False
+                self.process_dirty = False
         self.compile_semantics(patch, step)
         self.compile_costs(patch, step)
         for identifier in list(self.engine.completed):
@@ -8278,6 +8399,9 @@ class LivePlan:
                 self.implicit_cart_units[key] = 1
             elif key:
                 self.implicit_cart_units.pop(key, None)
+            if key and kind == 'cart_add':
+                # The insertion opens the line's post-cart freshness duty (postcart_refresh_due).
+                self.cart_insertions = {**getattr(self, 'cart_insertions', {}), key: step}
         if kind in {'cart_add', 'cart_remove', 'cart_view'}:
             self.last_cart_source = str(step)
             self.process_dirty = True
@@ -8366,9 +8490,12 @@ class LivePlan:
         """An identical read whose evidence nothing has changed since. A shopper reply changes what is wanted, never
         the record: an indifferent, identity or property-only reply licenses no second read. The selected line is
         re-checked once only for the purchase gate's post-approval refresh, or after a reply that revised a
-        requirement since that line was last read (pre-commit verification under the revised request)."""
+        requirement since that line was last read (pre-commit verification under the revised request). A carted line
+        whose post-cart freshness is due is never a repeat: the store may reprice or restock it on insertion."""
         seen = getattr(self, 'read_ledger', {}).get(_stable((name, args)))
         if seen is None or seen[0] != self.read_freshness():
+            return False
+        if self.postcart_read(name, args, kind):
             return False
         if kind == 'detail':
             role = self.role(name, args)
@@ -8390,6 +8517,80 @@ class LivePlan:
         parent_seen = self.field_steps.get((line.identifier, str(variant_path[0] if line.sku and variant_path else stock_path[0])), -1) if (variant_path if line.sku else stock_path) else -1
         seen = max(parent_seen, self.sku_field_steps.get((line.identifier, line.sku, str(stock_path[0])), -1) if stock_path else -1)
         return latest_approval >= 0 and seen <= latest_approval
+
+    def postcart_refresh_due(self, line) -> bool:
+        """Mandatory post-cart freshness of the exact carted line, with or without an approval duty: after the line's
+        latest insertion and before any purchase, the store states the line's current price again. Either a read or
+        the insertion's own receipt installed a current price witness for it at or after the insertion
+        (observe_current_prices: the line's current offer coordinate, added offer or declared cart total), or the latest
+        receipt that names the line restates it at the verified amount; otherwise X0 reads the exact line (its current
+        price and stock) before it may buy."""
+        inserted = getattr(self, 'cart_insertions', {}).get(line.key)
+        price_path = self.plan.get('record_bindings', {}).get('price_path')
+        if inserted is None or not price_path:
+            return False
+        variant_path = (self.plan.get('variant_bindings') or {}).get('path')
+        parent = self.field_steps.get((line.identifier, str(variant_path[0] if line.sku and variant_path else price_path[0])), -1)
+        if max(parent, self.sku_field_steps.get((line.identifier, line.sku, str(price_path[0])), -1)) >= inserted:
+            return False
+        return not self.cart_receipt_restates(line, inserted)
+
+    def cart_receipt_restates(self, line, inserted) -> bool:
+        """The latest cart receipt or view at or after the insertion that names the exact line carries the verified
+        unit or line amount and no other amount or false flag. Only decides that no re-read is needed; it installs no
+        price. A receipt without an amount for the line, or with a changed one, re-quotes nothing."""
+        price_path = self.plan.get('record_bindings', {}).get('price_path')
+        measure = self.engine._field(line.key, '@price')[0]
+        record = self.variant_offers.get(line.key) if line.sku else self.raw.get(line.identifier)
+        units = {amount for amount in (getattr(measure, 'amount', None), _decimal(_path(record, price_path)) if isinstance(record, dict) else None) if amount is not None}
+        if not units:
+            return False
+        expected = units | {amount * line.quantity for amount in units}
+        def rows(value, depth=0):
+            value = _decode(value)
+            if depth > 6:
+                return []
+            if isinstance(value, list):
+                return [row for entry in value[:200] for row in rows(entry, depth + 1)]
+            if not isinstance(value, dict):
+                return []
+            own = str(_first(value, _ID_KEYS - {'sku'})) == line.identifier and (not line.sku or line.sku in map(str, value.values()))
+            return ([value] if own else []) + [row for entry in value.values() if isinstance(entry, (dict, list)) for row in rows(entry, depth + 1)]
+        latest = None
+        for source_id, source in self.sources.items():
+            if source.get('role') == 'environment' and source.get('kind') in {'cart_add', 'cart_view'} and source_id.isdigit() and int(source_id) >= inserted:
+                found = rows(source.get('value'))
+                if found and (latest is None or int(source_id) > latest[0]):
+                    latest = (int(source_id), found)
+        if latest is None:
+            return False
+        def restated(row):
+            amounts, scalars = set(), [entry for name, entry in row.items() if _key(name) not in _ID_KEYS]
+            for entry in scalars:
+                if isinstance(entry, dict):
+                    scalars.extend(entry.values())
+                elif entry is False:
+                    return False
+                elif isinstance(entry, (int, float)) and not isinstance(entry, bool) and entry != line.quantity:
+                    amounts.add(_decimal(entry))
+            return bool(amounts) and amounts <= expected
+        return all(restated(row) for row in latest[1])
+
+    def queue_postcart_read(self, line) -> None:
+        """Queue the exact carted line's read once, through the detail role."""
+        if not any(task.get('kind') == 'refresh' and line.identifier in map(str, (task.get('args') or {}).values()) for task in self.work):
+            self.queue_detail_refresh(line.identifier)
+
+    def postcart_read(self, name, args, kind) -> bool:
+        """A detail or offer read of a carted line whose post-cart freshness is due: never a repeated read."""
+        if kind not in {'detail', 'offer'}:
+            return False
+        role = self.role(name, args)
+        identifier = _path(args, role.get('id_path')) if role.get('id_path') else _first(args, _ID_KEYS - {'sku'})
+        lines = list(self.cart)
+        if self.cart_dirty:   # inserted, not yet projected: the receipt's own key
+            lines += [CartLine(*key, self.implicit_cart_units.get(key, 1)) for key in getattr(self, 'cart_insertions', {}) if key[0] and not any(line.key == key for line in lines)]
+        return identifier is not None and any(line.identifier == str(identifier) and self.postcart_refresh_due(line) for line in lines)
 
     def read_context(self, name, args):
         return _stable((name, args, self.engine.requirement_revision, self.profile.version, self.engine._line_scope(self.cart), self.approval_floor, self.event_floor))
@@ -8432,7 +8633,8 @@ class LivePlan:
         kind = role.get('role', 'unknown')
         self.update_finish_state(steps_left)
         quantities = self.plan.get('expected_quantities', {})
-        if kind in {'search', 'detail'} and self.d1_price_goal() and len(quantities) == 1 and not getattr(self, 'code_refresh', False):
+        postcart = self.postcart_read(name, args, kind)   # a due post-cart read is required work, never discovery
+        if kind in {'search', 'detail'} and self.d1_price_goal() and len(quantities) == 1 and not getattr(self, 'code_refresh', False) and not postcart:
             item = next(iter(quantities))
             if type(quantities[item]) is int and self.verified_keys(item, quantities[item]):
                 return False, 'finishing boundary: no optional read before finishing with the best verified candidate'
@@ -8465,7 +8667,7 @@ class LivePlan:
         procedure_id = role.get('procedure_id')
         if kind == 'message' and (_stable((name,args)) in self.revision_questions or _stable((name,args)) in self.reply_condition_questions):
             procedure_id = None  # A bound revision answer is distinct from purchase approval.
-        if kind in {'search', 'detail', 'compare'} and not procedure_id:
+        if kind in {'search', 'detail', 'compare'} and not procedure_id and not postcart:
             candidate = self.finishing_candidate()
             if candidate is not None and steps_left <= self.finishing_reserve(candidate):
                 return (False, 'discovery would consume the finishing reserve for a proven candidate')
@@ -8568,6 +8770,9 @@ class LivePlan:
             lines = self.terminal_lines(args, role)
             if not role.get('quantity_path') and any(line.quantity != 1 or any(existing.key == line.key for existing in self.cart) for line in lines):
                 return False, 'quantity-less insertion cannot repeat or accumulate an unverified physical allocation'
+            wanted = self.plan.get('expected_quantities', {})
+            if not self.cart_dirty and any(type(wanted.get(line.item)) is int and sum(existing.quantity for existing in self.cart if existing.key == line.key and existing.item == line.item) + line.quantity > wanted[line.item] for line in lines):
+                return False, 'the exact line is already carted at the requested quantity'
             try:
                 voucher = self.voucher_rule()
             except (TypeError, ValueError):
@@ -8666,6 +8871,9 @@ class LivePlan:
             if self.approval_refresh_due(line):
                 self.queue_detail_refresh(line.identifier)
                 return (False, 'refresh exact selected stock and cost after approval before purchase')
+            if self.postcart_refresh_due(line):
+                self.queue_postcart_read(line)
+                return (False, 'read the exact carted line for its current stock and cost after its insertion before purchase')
         try:
             voucher = self.voucher_rule()
         except (TypeError, ValueError):
@@ -9368,7 +9576,7 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
             note('Action withheld locally without a step: ' + str(error))
             # A refused model proposal only yields code discovery; a code finish is reserved for an absent proposal,
             # so a model that names unobserved or refused targets never steers the orchestrator into a purchase.
-            refused_read = state.role(chosen['function']['name'], {}).get('role') in {'search', 'detail'} if isinstance(chosen, dict) and isinstance(chosen.get('function'), dict) else False
+            refused_read = state.role(chosen['function']['name'], {}).get('role') in {'search', 'detail', 'offer', 'compare', 'cart_view'} if isinstance(chosen, dict) and isinstance(chosen.get('function'), dict) else False
             discovery = (state.code_discovery_task(max_steps - step) if not finishing() else None) or (state.code_commit_task(max_steps - step) if refused_read else None)
             if discovery is not None:
                 state.work.insert(0, discovery)

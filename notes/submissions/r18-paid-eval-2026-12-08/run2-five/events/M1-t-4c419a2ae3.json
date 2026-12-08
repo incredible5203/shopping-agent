@@ -1,0 +1,60 @@
+[
+ {
+  "event": "inference_policy",
+  "family": "multi_optimizer",
+  "implementation": "multi_optimizer.basket_frontier.v23",
+  "thinking_requested": false,
+  "reference_model_ignored": false,
+  "pin": false
+ },
+ {
+  "event": "inference",
+  "family": "multi_optimizer",
+  "implementation": "multi_optimizer.basket_frontier.v23",
+  "purpose": "compile",
+  "model": "anthropic/claude-haiku-5.5",
+  "thinking_requested": false,
+  "cost_usd": "0.001596",
+  "reported_cost_usd": "0.001596",
+  "cost_unknown": false,
+  "delivered": true,
+  "transport_cost_unknown": 0,
+  "rejected_cost_unknown": 0
+ },
+ {
+  "event": "inference",
+  "family": "multi_optimizer",
+  "implementation": "multi_optimizer.basket_frontier.v23",
+  "purpose": "compile",
+  "model": "anthropic/claude-haiku-5.5",
+  "thinking_requested": false,
+  "cost_usd": "0.001849",
+  "reported_cost_usd": "0.003445",
+  "cost_unknown": false,
+  "delivered": true,
+  "transport_cost_unknown": 0,
+  "rejected_cost_unknown": 0
+ },
+ {
+  "event": "inference",
+  "family": "multi_optimizer",
+  "implementation": "multi_optimizer.basket_frontier.v23",
+  "purpose": "compile",
+  "model": "openai/gpt-6-luna",
+  "thinking_requested": false,
+  "cost_usd": "0.001006095",
+  "reported_cost_usd": "0.004451095",
+  "cost_unknown": false,
+  "delivered": true,
+  "transport_cost_unknown": 0,
+  "rejected_cost_unknown": 0
+ },
+ {
+  "event": "blocked",
+  "family": "multi_optimizer",
+  "implementation": "multi_optimizer.basket_frontier.v23",
+  "reason": "contract_or_evidence_unresolved",
+  "error_class": "ValueError",
+  "stage": "coverage"
+ }
+]

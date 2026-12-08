@@ -1,0 +1,93 @@
+[
+ {
+  "event": "context_budget",
+  "family": "single_precision",
+  "step": 0,
+  "stage": "compile",
+  "model": "anthropic/claude-haiku-5.5",
+  "estimated_input_token_upper_bound": 10986,
+  "requested_output_token_reserve": 5000,
+  "margin_tokens": 64000,
+  "model_context_tokens": 1000000,
+  "allowed": true
+ },
+ {
+  "event": "compiled",
+  "family": "single_precision",
+  "step": 0,
+  "stage": "compile",
+  "task": "single.request",
+  "content_hash": "bd0070007f3af6582cb996a077cf28356bab94d7602bccb748b83ece2cf53ef0"
+ },
+ {
+  "event": "inference",
+  "family": "single_precision",
+  "step": 0,
+  "stage": "compile",
+  "task": "single.request",
+  "purpose": "extract",
+  "model": "anthropic/claude-haiku-5.5",
+  "shape": "e04fcbb83d861867e788a29034d4650273527ff751f55041f1a32cb9be1f724e",
+  "attempt": 1,
+  "status": null,
+  "outcome": "success",
+  "thinking_requested": false,
+  "bytes": 11000,
+  "requested_output_tokens": 5000,
+  "timeout": 40,
+  "elapsed_seconds": 3.8167813941836357,
+  "prompt_tokens": 3801,
+  "completion_tokens": 1107,
+  "cached_tokens": 0,
+  "reasoning_tokens": 0,
+  "cost_usd": "0.0009336",
+  "specialist_attempts": 0,
+  "reported_cost": "0.0009336",
+  "successful_missing_cost": 0,
+  "rejected_missing_cost": 0,
+  "indeterminate_dispatches": 0
+ },
+ {
+  "event": "money_unit_repaired",
+  "family": "single_precision",
+  "step": 0,
+  "stage": "compile",
+  "source": "spelling_fold"
+ },
+ {
+  "event": "semantic_contract",
+  "family": "single_precision",
+  "step": 0,
+  "stage": "compile",
+  "trees": 0,
+  "choice_groups": 0,
+  "relations": 0,
+  "clause_coverage": "legacy_flat"
+ },
+ {
+  "event": "compiled_request",
+  "family": "single_precision",
+  "step": 0,
+  "stage": "compile",
+  "items": 1,
+  "conditions": 3,
+  "procedures": 0,
+  "content_hash": "bd0070007f3af6582cb996a077cf28356bab94d7602bccb748b83ece2cf53ef0"
+ },
+ {
+  "event": "blocked",
+  "family": "single_precision",
+  "step": 0,
+  "stage": "discover",
+  "reason": "search_query_not_a_source_literal"
+ },
+ {
+  "event": "episode",
+  "family": "single_precision",
+  "step": 0,
+  "stage": "resolve",
+  "outcome": "unresolved",
+  "calls": 1,
+  "request_revision": 0
+ }
+]

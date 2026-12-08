@@ -1,0 +1,61 @@
+[
+ {
+  "event": "inference",
+  "family": "single_precision",
+  "implementation": "single_precision.obligation_graph.v22",
+  "step": 0,
+  "task": "single.request",
+  "model": "anthropic/claude-haiku-5.5",
+  "outcome": "success",
+  "status": null,
+  "elapsed_seconds": 5.54051926266402,
+  "requested_output_tokens": 4800,
+  "timeout": 40,
+  "cost_usd": "0.0011254",
+  "reported_cost": "0.0011254",
+  "thinking_requested": false,
+  "estimated_input_token_upper_bound": 8540,
+  "transport_cost_unknown": 0,
+  "unpriced_receipt": 0,
+  "prompt_tokens": 2894,
+  "completion_tokens": 1672
+ },
+ {
+  "event": "money_debt_settled",
+  "family": "single_precision",
+  "implementation": "single_precision.obligation_graph.v22",
+  "step": 0,
+  "debts": 1
+ },
+ {
+  "event": "inference",
+  "family": "single_precision",
+  "implementation": "single_precision.obligation_graph.v22",
+  "step": 0,
+  "task": "single.request",
+  "model": "anthropic/claude-haiku-5.5",
+  "outcome": "success",
+  "status": null,
+  "elapsed_seconds": 5.314503720030189,
+  "requested_output_tokens": 4800,
+  "timeout": 40,
+  "cost_usd": "0.0013109",
+  "reported_cost": "0.0024363",
+  "thinking_requested": false,
+  "estimated_input_token_upper_bound": 13042,
+  "transport_cost_unknown": 0,
+  "unpriced_receipt": 0,
+  "prompt_tokens": 4559,
+  "completion_tokens": 1710
+ },
+ {
+  "event": "episode",
+  "family": "single_precision",
+  "implementation": "single_precision.obligation_graph.v22",
+  "step": 0,
+  "outcome": "unresolved",
+  "reason": "request_compilation_failed",
+  "error_class": "ValueError",
+  "stage": "configure"
+ }
+]

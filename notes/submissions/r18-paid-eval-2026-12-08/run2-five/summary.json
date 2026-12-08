@@ -1,0 +1,104 @@
+{
+ "build": "1b20c249ac8bb4a37a25b370eb1eea37e96cdc19",
+ "artifacts": {
+  "M1": [
+   "miners/02_multi_optimizer/agent_v1.py",
+   "478a85bf9e06c015b9d0336c0339257a4963bf9519a17203729a6a3f0e6097ce"
+  ],
+  "S1": [
+   "miners/01_single_precision/agent_v1.py",
+   "635776f69de25264906b2c3676c9d0e56fae9a82fd73cc32bf61210339a2f2bf"
+  ],
+  "X1": [
+   "miners/03_mixed_adaptive/agent_v1.py",
+   "332f09d941c00e9f464452b3e2eca763f93e6213ffc864743fe7412e2f2c2c37"
+  ],
+  "S0": [
+   "miners/01_single_precision/agent.py",
+   "27c6e73132a491759f6b83f11a6abd4ec4db294c77f92efad52f7ddb6e3c1fde"
+  ],
+  "X0": [
+   "miners/03_mixed_adaptive/agent.py",
+   "7dad89e9cdcd82a55ffaf97845eec874734604bb1c0820052f5d5a609033f106"
+  ]
+ },
+ "dry": false,
+ "limit_usd": 6.0,
+ "spent_usd": 1.071068,
+ "calls": 439,
+ "refused_by_limit": 0,
+ "per_episode_calls": 60,
+ "slots": {
+  "M1": {
+   "episodes": 10,
+   "correct": 0,
+   "wrong_orders": 0,
+   "categories": {
+    "did_not_finish": 10
+   },
+   "first_world_action": 2,
+   "errors": 0,
+   "hung": 0,
+   "mean_episode_cost_usd": 0.003815,
+   "projected_run_cost_usd": 0.1145,
+   "run_cap_usd": 2.0
+  },
+  "S1": {
+   "episodes": 10,
+   "correct": 0,
+   "wrong_orders": 0,
+   "categories": {
+    "did_not_finish": 10
+   },
+   "first_world_action": 0,
+   "errors": 0,
+   "hung": 0,
+   "mean_episode_cost_usd": 0.002532,
+   "projected_run_cost_usd": 0.076,
+   "run_cap_usd": 2.0
+  },
+  "X1": {
+   "episodes": 10,
+   "correct": 0,
+   "wrong_orders": 0,
+   "categories": {
+    "did_not_finish": 10
+   },
+   "first_world_action": 0,
+   "errors": 0,
+   "hung": 0,
+   "mean_episode_cost_usd": 0.056863,
+   "projected_run_cost_usd": 1.7059,
+   "run_cap_usd": 2.0
+  },
+  "S0": {
+   "episodes": 10,
+   "correct": 0,
+   "wrong_orders": 0,
+   "categories": {
+    "did_not_finish": 10
+   },
+   "first_world_action": 3,
+   "errors": 0,
+   "hung": 0,
+   "mean_episode_cost_usd": 0.002278,
+   "projected_run_cost_usd": 0.0683,
+   "run_cap_usd": 2.0
+  },
+  "X0": {
+   "episodes": 10,
+   "correct": 1,
+   "wrong_orders": 0,
+   "categories": {
+    "did_not_finish": 9,
+    "correct": 1
+   },
+   "first_world_action": 8,
+   "errors": 0,
+   "hung": 0,
+   "mean_episode_cost_usd": 0.041618,
+   "projected_run_cost_usd": 1.2485,
+   "run_cap_usd": 2.0
+  }
+ }
+}
