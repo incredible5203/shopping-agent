@@ -1,0 +1,110 @@
+{
+ "state": {
+  "requirements_complete": false,
+  "request_compiled": false,
+  "constraint_diagnostics": [
+   "requirement revision lacks evidence for its original field",
+   "requirement revision lacks evidence for its original field"
+  ],
+  "clause_unresolved": "False",
+  "requirements": [
+   [
+    "r_budget_rule",
+    "@price",
+    "le",
+    2150,
+    "US cents"
+   ],
+   [
+    "r_power",
+    "power_lenses",
+    "le",
+    6.0,
+    "diopter"
+   ],
+   [
+    "r_lens_color",
+    "lens_color",
+    "one_of",
+    [
+     "clear",
+     "multicolor"
+    ],
+    null
+   ],
+   [
+    "r_in_stock",
+    "@stock",
+    "eq",
+    true,
+    null
+   ]
+  ],
+  "steps_left": 29,
+  "guard_add_p-52125033e305": [
+   false,
+   "cart additions need exact item identities and quantities"
+  ],
+  "guard_add_p-91605d0676b2": [
+   false,
+   "cart additions need exact item identities and quantities"
+  ],
+  "guard_add_p-eb04cd94f374": [
+   false,
+   "cart additions need exact item identities and quantities"
+  ],
+  "guard_add_p-d71890ec6e22": [
+   false,
+   "cart additions need exact item identities and quantities"
+  ],
+  "guard_buy": [
+   false,
+   "the requirement/procedure plan is unresolved"
+  ],
+  "assess": {
+   "('p-91605d0676b2', '')": [
+    "unknown",
+    [
+     "requirement plan is unresolved",
+     "price/unit: p-91605d0676b2",
+     "requested product membership is unresolved"
+    ],
+    []
+   ],
+   "('p-b60902bd3b2f', '')": [
+    "unknown",
+    [
+     "requirement plan is unresolved",
+     "price/unit: p-b60902bd3b2f",
+     "requested product membership is unresolved"
+    ],
+    []
+   ],
+   "('p-eb04cd94f374', '')": [
+    "unknown",
+    [
+     "requirement plan is unresolved",
+     "price/unit: p-eb04cd94f374",
+     "requested product membership is unresolved"
+    ],
+    []
+   ],
+   "('p-52125033e305', '')": [
+    "unknown",
+    [
+     "requirement plan is unresolved",
+     "price/unit: p-52125033e305",
+     "requested product membership is unresolved"
+    ],
+    []
+   ]
+  },
+  "finishing_candidate": "None"
+ }
+}
+{"event": "plan_repair", "family": "mixed_adaptive", "step": 0, "attempt": 1, "error_class": "PlanValidationError"}
+{"event": "plan_repair", "family": "mixed_adaptive", "step": 9, "attempt": 1, "error_class": "PlanningFailure"}
+{"event": "plan_repair", "family": "mixed_adaptive", "step": 9, "attempt": 2, "error_class": "PlanningFailure"}
+{"event": "actor_recovery", "family": "mixed_adaptive", "step": 9, "consecutive_failures": 1}
+{"event": "actor_recovery", "family": "mixed_adaptive", "step": 9, "consecutive_failures": 2}
+{"event": "episode", "family": "mixed_adaptive", "step": 9, "inference_calls": 16, "outcome": "no_progress_stop", "omitted_telemetry_events": 0}

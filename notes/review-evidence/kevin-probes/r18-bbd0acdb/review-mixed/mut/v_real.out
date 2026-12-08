@@ -1,0 +1,37 @@
+X0 t-fc0b16b797 V0 as recorded                           applied=['rej', 'ok', 'ok', 'ok'] world=9 ['find_goods', 'detail_product', 'find_goods', 'detail_product', 'detail_product', 'detail_product'] orders=0 outcome=no_progress_stop req=16 first_rej=PlanValidationError: procedures[0]: procedure needs an identifier and positive integer step cost; expected a typed procedures record
+X0 t-fc0b16b797 V1 call0 steps->int                      applied=['ok'] world=1 ['find_goods'] orders=0 outcome=no_progress_stop req=4 first_rej=None
+X0 t-fc0b16b797 V2 call0 procedures dropped              applied=['ok'] world=1 ['find_goods'] orders=0 outcome=no_progress_stop req=4 first_rej=None
+X0 t-fc0b16b797 V3 call0 steps->int + complete:true      applied=['ok'] world=1 ['find_goods'] orders=0 outcome=no_progress_stop req=4 first_rej=None
+X0 t-fc0b16b797 V4 call2 complete:true                   applied=['rej', 'ok', 'ok', 'ok'] world=9 ['find_goods', 'detail_product', 'find_goods', 'detail_product', 'detail_product', 'detail_product'] orders=0 outcome=no_progress_stop req=16 first_rej=PlanValidationError: procedures[0]: procedure needs an identifier and positive integer step cost; expected a typed procedures record
+X0 t-fc0b16b797 V5 call2 fenced                          applied=['rej', 'ok', 'ok', 'ok'] world=9 ['find_goods', 'detail_product', 'find_goods', 'detail_product', 'detail_product', 'detail_product'] orders=0 outcome=no_progress_stop req=16 first_rej=PlanValidationError: procedures[0]: procedure needs an identifier and positive integer step cost; expected a typed procedures record
+X0 t-fc0b16b797 V6 call2 prose prefix                    applied=['rej'] world=0 [] orders=0 outcome=initial_plan_unresolved req=3 first_rej=PlanValidationError: procedures[0]: procedure needs an identifier and positive integer step cost; expected a typed procedures record
+X0 t-fc0b16b797 V7 calls 2,6,7 complete:true             applied=['rej', 'ok', 'ok', 'ok'] world=9 ['find_goods', 'detail_product', 'find_goods', 'detail_product', 'detail_product', 'detail_product'] orders=0 outcome=no_progress_stop req=16 first_rej=PlanValidationError: procedures[0]: procedure needs an identifier and positive integer step cost; expected a typed procedures record
+X0 t-fc0b16b797 T1 call1 Sonnet truncation closed        applied=['rej', 'rej'] world=0 [] orders=0 outcome=initial_plan_unresolved req=2 first_rej=PlanValidationError: procedures[0]: procedure needs an identifier and positive integer step cost; expected a typed procedures record
+X0 t-0040fbe66b V0 as recorded                           applied=['rej', 'rej'] world=0 [] orders=0 outcome=initial_plan_unresolved req=3 first_rej=PlanValidationError: procedures[0]: procedure needs an identifier and positive integer step cost; expected a typed procedures record
+X0 t-0040fbe66b V1 call0 steps->int                      applied=['ok'] world=1 ['find_goods'] orders=0 outcome=no_progress_stop req=4 first_rej=None
+X0 t-0040fbe66b V2 call0 procedures dropped              applied=['ok'] world=1 ['find_goods'] orders=0 outcome=no_progress_stop req=4 first_rej=None
+X0 t-0040fbe66b V8 call2 contains->eq                    applied=['rej', 'rej'] world=0 [] orders=0 outcome=initial_plan_unresolved req=3 first_rej=PlanValidationError: procedures[0]: procedure needs an identifier and positive integer step cost; expected a typed procedures record
+X0 t-0040fbe66b V9 call2 contains dropped                applied=['rej', 'rej'] world=0 [] orders=0 outcome=initial_plan_unresolved req=3 first_rej=PlanValidationError: procedures[0]: procedure needs an identifier and positive integer step cost; expected a typed procedures record
+X0 t-0040fbe66b V10 call2 contains->eq + steps int       applied=['rej', 'rej'] world=0 [] orders=0 outcome=initial_plan_unresolved req=3 first_rej=PlanValidationError: procedures[0]: procedure needs an identifier and positive integer step cost; expected a typed procedures record
+X0 t-0040fbe66b T1 call1 Sonnet truncation closed        applied=['rej', 'rej'] world=0 [] orders=0 outcome=initial_plan_unresolved req=2 first_rej=PlanValidationError: procedures[0]: procedure needs an identifier and positive integer step cost; expected a typed procedures record
+X0 t-20fcb00ff0 V0 as recorded                           applied=['rej', 'rej'] world=0 [] orders=0 outcome=initial_plan_unresolved req=3 first_rej=PlanValidationError: requirements[1].op: unsupported constraint operator; expected a typed requirements record
+X0 t-20fcb00ff0 V1 call0 steps->int                      applied=['rej', 'rej'] world=0 [] orders=0 outcome=initial_plan_unresolved req=3 first_rej=PlanValidationError: requirements[1].op: unsupported constraint operator; expected a typed requirements record
+X0 t-20fcb00ff0 V8 call0 contains->eq + steps int        applied=['ok'] world=1 ['find_goods'] orders=0 outcome=no_progress_stop req=4 first_rej=None
+X0 t-20fcb00ff0 V9 call0 contains dropped + steps int    applied=['ok'] world=1 ['find_goods'] orders=0 outcome=no_progress_stop req=4 first_rej=None
+X0 t-20fcb00ff0 V11 call2 contains->eq + steps int       applied=['rej', 'ok'] world=1 ['find_goods'] orders=0 outcome=no_progress_stop req=11 first_rej=PlanValidationError: requirements[1].op: unsupported constraint operator; expected a typed requirements record
+X1 t-0040fbe66b V0 as recorded                           applied=['rej', 'rej', 'rej', 'rej', 'rej', 'rej'] world=0 [] orders=0 outcome=unresolved req=8 first_rej=ContractError: complete sourced goals required
+X1 t-0040fbe66b W1 call1 ops normalized                  applied=['rej', 'rej', 'rej', 'rej', 'rej', 'rej'] world=0 [] orders=0 outcome=unresolved req=8 first_rej=ContractError: complete sourced goals required
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/135468745016/scratchpad/r18/review-mixed/mut/v_real.py", line 166, in <module>
+    r = run(slot, task, muts, art=art)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/135468745016/scratchpad/r18/review-mixed/mut/v_real.py", line 29, in run
+    new = fn(decoded)
+          ^^^^^^^^^^^
+  File "/tmp/claude-0/s/135468745016/scratchpad/r18/review-mixed/mut/v_real.py", line 104, in close_raw
+    return close_truncated(d if isinstance(d, str) else json.dumps(d))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/135468745016/scratchpad/r18/review-mixed/mut/corpus.py", line 35, in close_truncated
+    elif ch in "]}": stack.pop()
+                     ^^^^^^^^^^^
+IndexError: pop from empty list

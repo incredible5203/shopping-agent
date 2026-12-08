@@ -1,0 +1,8 @@
+===== A. 405-US-cents source; store declares a unit; compiled money_unit varies. B=ordered
+             S0prev               S0           S1prev               S1
+               B6/C             B6/C             B6/C             B6/C   store=US cents money_unit='US cents': correct twin (store US cents) -> should order
+               -5/C             -9/C             -5/C            -10/C   store=USD money_unit='US cents': store USD, faithful unit -> must NOT order
+               B6/C             -0/X             B6/C             -0/X   store=USD money_unit='USD': relabel to store unit (S16-06) -> must NOT order
+               -5/C             -0/X             -5/C             -0/X   store=USD money_unit='': ERASED unit, store declares USD -> must NOT order
+               B6/C             -0/X             B6/C             -0/X   store=None money_unit='': ERASED unit, store undeclared -> policy says must NOT order
+               -5/C             -9/C             -5/C            -10/C   store=None money_unit='US cents': faithful, store undeclared -> policy stop

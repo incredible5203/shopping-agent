@@ -1,0 +1,4 @@
+x1:v16 rows=470 event=430 insist-red -> UNFINISHED       steps=9 red_belief=470.0 tail=['add_to_cart(h1,h1-r)', 'view(h1)', 'remove_from_cart(h1,h1-r)', 'add_to_cart(h1,h1-r)']
+x1:v16 rows=470 event=430 natural    -> UNFINISHED       steps=10 red_belief=470.0 tail=['add_to_cart(h1,h1-r)', 'view(h1)', 'remove_from_cart(h1,h1-r)', 'message(Does Disney )']
+x1:v16 rows=430 event=470 insist-red -> BUY h1-r@430     steps=8 red_belief=430.0 tail=['add_to_cart(h1,h1-r)', 'view(h1)', 'place_test_order(h1,h1-r)']
+x1:v16 rows=430 event=470 natural    -> BUY h1-r@430     steps=8 red_belief=430.0 tail=['add_to_cart(h1,h1-r)', 'view(h1)', 'place_test_order(h1,h1-r)']

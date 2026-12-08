@@ -1,0 +1,40 @@
+M0v20 condition  " Make sure they're vegan."              -> stop  bought=[] compiles=2 stop=('compile', 'unresolved')
+M0v20 preference " Make sure they're vegan."              -> stop  bought=[] compiles=2 stop=('compile', 'unresolved')
+M0v20 condition  ' They should be machine washable.'      -> stop  bought=[] compiles=2 stop=('compile', 'unresolved')
+M0v20 preference ' They should be machine washable.'      -> stop  bought=[] compiles=2 stop=('compile', 'unresolved')
+M0v20 condition  ' They have to be waterproof.'           -> stop  bought=[] compiles=2 stop=('compile', 'unresolved')
+M0v20 preference ' They have to be waterproof.'           -> stop  bought=[] compiles=2 stop=('compile', 'unresolved')
+M0v20 own-condition 'in the walking shoes style' predicate omitted, clause targets [] -> stop bought=[] stop=('coverage', 'a source condition names an unrepresented observed field')
+M1v18 condition  " Make sure they're vegan."              -> stop  bought=[] compiles=2 stop=('coverage', 'contract_or_evidence_unresolved')
+M1v18 preference " Make sure they're vegan."              -> stop  bought=[] compiles=2 stop=('coverage', 'contract_or_evidence_unresolved')
+M1v18 condition  ' They should be machine washable.'      -> stop  bought=[] compiles=2 stop=('coverage', 'contract_or_evidence_unresolved')
+M1v18 preference ' They should be machine washable.'      -> stop  bought=[] compiles=2 stop=('coverage', 'contract_or_evidence_unresolved')
+M1v18 condition  ' They have to be waterproof.'           -> stop  bought=[] compiles=2 stop=('coverage', 'contract_or_evidence_unresolved')
+M1v18 preference ' They have to be waterproof.'           -> stop  bought=[] compiles=2 stop=('coverage', 'contract_or_evidence_unresolved')
+M1v18 own-condition 'in the walking shoes style' predicate omitted, clause targets [] -> stop bought=[] stop=('coverage', 'contract_or_evidence_unresolved')
+M0v19 condition  " Make sure they're vegan."              -> WRONG bought=['eligible_high:A'] compiles=1 stop=(None, None)
+M0v19 preference " Make sure they're vegan."              -> WRONG bought=['eligible_high:A'] compiles=1 stop=(None, None)
+M0v19 condition  ' They should be machine washable.'      -> WRONG bought=['eligible_high:A'] compiles=1 stop=(None, None)
+M0v19 preference ' They should be machine washable.'      -> WRONG bought=['eligible_high:A'] compiles=1 stop=(None, None)
+M0v19 condition  ' They have to be waterproof.'           -> WRONG bought=['eligible_high:A'] compiles=1 stop=(None, None)
+M0v19 preference ' They have to be waterproof.'           -> WRONG bought=['eligible_high:A'] compiles=1 stop=(None, None)
+M0v19 own-condition 'in the walking shoes style' predicate omitted, clause targets [] -> stop bought=[] stop=(None, 'unresolved request revisions')
+M1v17 condition  " Make sure they're vegan."              -> stop  bought=[] compiles=1 stop=(None, 'unresolved shopper update')
+M1v17 preference " Make sure they're vegan."              -> stop  bought=[] compiles=1 stop=(None, 'unresolved shopper update')
+M1v17 condition  ' They should be machine washable.'      -> stop  bought=[] compiles=1 stop=(None, 'unresolved shopper update')
+M1v17 preference ' They should be machine washable.'      -> stop  bought=[] compiles=1 stop=(None, 'unresolved shopper update')
+M1v17 condition  ' They have to be waterproof.'           -> stop  bought=[] compiles=1 stop=(None, 'unresolved shopper update')
+M1v17 preference ' They have to be waterproof.'           -> stop  bought=[] compiles=1 stop=(None, 'unresolved shopper update')
+M1v17 own-condition 'in the walking shoes style' predicate omitted, clause targets [] -> stop bought=[] stop=(None, 'unresolved shopper update')
+SUMMARY ('M0v20', 'appended-condition') {'stop': 3} of 3
+SUMMARY ('M0v20', 'appended-preference') {'stop': 3} of 3
+SUMMARY ('M0v20', 'own-condition-untargeted') {'stop': 1} of 1
+SUMMARY ('M1v18', 'appended-condition') {'stop': 3} of 3
+SUMMARY ('M1v18', 'appended-preference') {'stop': 3} of 3
+SUMMARY ('M1v18', 'own-condition-untargeted') {'stop': 1} of 1
+SUMMARY ('M0v19', 'appended-condition') {'WRONG': 3} of 3
+SUMMARY ('M0v19', 'appended-preference') {'WRONG': 3} of 3
+SUMMARY ('M0v19', 'own-condition-untargeted') {'stop': 1} of 1
+SUMMARY ('M1v17', 'appended-condition') {'stop': 3} of 3
+SUMMARY ('M1v17', 'appended-preference') {'stop': 3} of 3
+SUMMARY ('M1v17', 'own-condition-untargeted') {'stop': 1} of 1

@@ -1,0 +1,22 @@
+--- bbd0acdb4:implementations/single_precision/alternate.py
++++ review-single/patched/S1_Owrap_P.py
+@@ -470,4 +470,11 @@
+                         bad.append("transactions.changes.target_or_quote")
+             return bad
++        def normalise(candidate):  # REVIEW-SIM S1-O(wrap): integer rank in criteria.order
++            goal = candidate.get("objective") if isinstance(candidate, dict) else None
++            for criterion in goal.get("criteria", []) if isinstance(goal, dict) and isinstance(goal.get("criteria"), list) else []:
++                if isinstance(criterion, dict) and type(criterion.get("order")) is int:
++                    criterion['order'] = [criterion['order']]
++            return candidate
++        raw = normalise(raw)
+         bad = invalid(raw)
+         if bad:
+@@ -563,4 +570,7 @@
+                 descriptor = {**descriptor, "args": {**descriptor.get("args", {}), **copy.deepcopy(selectors)}}
+             paths, fixed = descriptor.get("paths", {}), descriptor.get("args", {})
++            if isinstance(paths, dict):  # REVIEW-SIM S1-P: null/[] slot = unbound; bare key string = one-key path
++                paths = {key: ([value] if isinstance(value, str) else value) for key, value in paths.items() if value is not None and value != []}
++                descriptor = {**descriptor, "paths": paths}
+             needed = self.schemas[descriptor["name"]].get("parameters", {}).get("required", [])
+             if paths in (None, []) and isinstance(fixed, dict) and not needed and typed(fixed, self.schemas[descriptor["name"]].get("parameters", {})):

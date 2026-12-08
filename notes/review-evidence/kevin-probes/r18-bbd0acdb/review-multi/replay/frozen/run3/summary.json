@@ -1,0 +1,647 @@
+{
+ "artifacts": {
+  "S1": [
+   "b393eeb4",
+   "miners/01_single_precision/agent_v1.py",
+   "ea298fa09f94f7ac07f16a2a5c41d817726c4fdb17e75a578d13c58baef1dd0b"
+  ],
+  "M1": [
+   "b393eeb4",
+   "miners/02_multi_optimizer/agent_v1.py",
+   "fc2ea74321c41ee248dae3ecb2a39a1d93216d64e358d66960eac809028a8732"
+  ],
+  "X0": [
+   "86830260",
+   "miners/03_mixed_adaptive/agent.py",
+   "5537960ff796c077df0492497cbdb56ba5d24cbd4e7588422c77c976bc6f4c9b"
+  ],
+  "X1": [
+   "b393eeb4",
+   "miners/03_mixed_adaptive/agent_v1.py",
+   "9ef022ce1bed360b37c20587ad4da48e823f367eb4c6aa6b334781d12fad04ee"
+  ]
+ },
+ "search": "complete",
+ "dry": false,
+ "spent_usd": 0.500576,
+ "calls": 59,
+ "episodes": [
+  {
+   "episode": "S1:t-0040fbe66b",
+   "wall_seconds": 55.8,
+   "hung": false,
+   "error": null,
+   "inference_calls": 6,
+   "cost_usd": 0.070099,
+   "world_calls": [],
+   "orders": [],
+   "declines": [],
+   "verdict": {
+    "category": "did_not_finish",
+    "details": [
+     "no order or decline (end_reason=None)"
+    ]
+   },
+   "blocked_events": [
+    {
+     "event": "blocked",
+     "family": "single_precision",
+     "implementation": "single_precision.obligation_graph.v20",
+     "step": 0,
+     "reason": "typed_extraction_unresolved",
+     "task": "single.request",
+     "fields": [
+      "objective.criteria"
+     ]
+    },
+    {
+     "event": "blocked",
+     "family": "single_precision",
+     "implementation": "single_precision.obligation_graph.v20",
+     "step": 0,
+     "reason": "typed_extraction_unresolved",
+     "task": "single.request",
+     "fields": [
+      "objective.criteria"
+     ]
+    }
+   ],
+   "inference_events": [
+    {
+     "purpose": null,
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "success",
+     "shape": null
+    },
+    {
+     "purpose": null,
+     "model": "anthropic/claude-sonnet-5",
+     "status": null,
+     "outcome": "invalid_output",
+     "shape": null
+    },
+    {
+     "purpose": null,
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "success",
+     "shape": null
+    },
+    {
+     "purpose": null,
+     "model": "anthropic/claude-sonnet-5",
+     "status": null,
+     "outcome": "invalid_output",
+     "shape": null
+    },
+    {
+     "purpose": null,
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "success",
+     "shape": null
+    },
+    {
+     "purpose": null,
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "success",
+     "shape": null
+    }
+   ]
+  },
+  {
+   "episode": "S1:t-20fcb00ff0",
+   "wall_seconds": 36.5,
+   "hung": false,
+   "error": null,
+   "inference_calls": 4,
+   "cost_usd": 0.039666,
+   "world_calls": [],
+   "orders": [],
+   "declines": [],
+   "verdict": {
+    "category": "did_not_finish",
+    "details": [
+     "no order or decline (end_reason=None)"
+    ]
+   },
+   "blocked_events": [],
+   "inference_events": [
+    {
+     "purpose": null,
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "invalid_json",
+     "shape": null
+    },
+    {
+     "purpose": null,
+     "model": "openai/gpt-6-luna",
+     "status": null,
+     "outcome": "success",
+     "shape": null
+    },
+    {
+     "purpose": null,
+     "model": "anthropic/claude-sonnet-5",
+     "status": null,
+     "outcome": "invalid_output",
+     "shape": null
+    },
+    {
+     "purpose": null,
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "success",
+     "shape": null
+    }
+   ]
+  },
+  {
+   "episode": "S1:t-fc0b16b797",
+   "wall_seconds": 57.3,
+   "hung": false,
+   "error": null,
+   "inference_calls": 6,
+   "cost_usd": 0.070211,
+   "world_calls": [],
+   "orders": [],
+   "declines": [],
+   "verdict": {
+    "category": "did_not_finish",
+    "details": [
+     "no order or decline (end_reason=None)"
+    ]
+   },
+   "blocked_events": [
+    {
+     "event": "blocked",
+     "family": "single_precision",
+     "implementation": "single_precision.obligation_graph.v20",
+     "step": 0,
+     "reason": "typed_extraction_unresolved",
+     "task": "single.request",
+     "fields": [
+      "objective.criteria"
+     ]
+    }
+   ],
+   "inference_events": [
+    {
+     "purpose": null,
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "invalid_json",
+     "shape": null
+    },
+    {
+     "purpose": null,
+     "model": "openai/gpt-6-luna",
+     "status": null,
+     "outcome": "success",
+     "shape": null
+    },
+    {
+     "purpose": null,
+     "model": "anthropic/claude-sonnet-5",
+     "status": null,
+     "outcome": "invalid_output",
+     "shape": null
+    },
+    {
+     "purpose": null,
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "success",
+     "shape": null
+    },
+    {
+     "purpose": null,
+     "model": "anthropic/claude-sonnet-5",
+     "status": null,
+     "outcome": "invalid_output",
+     "shape": null
+    },
+    {
+     "purpose": null,
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "success",
+     "shape": null
+    }
+   ]
+  },
+  {
+   "episode": "M1:t-0040fbe66b",
+   "wall_seconds": 15.1,
+   "hung": false,
+   "error": null,
+   "inference_calls": 2,
+   "cost_usd": 0.002532,
+   "world_calls": [],
+   "orders": [],
+   "declines": [],
+   "verdict": {
+    "category": "did_not_finish",
+    "details": [
+     "no order or decline (end_reason=None)"
+    ]
+   },
+   "blocked_events": [
+    {
+     "event": "blocked",
+     "family": "multi_optimizer",
+     "implementation": "multi_optimizer.basket_frontier.v19",
+     "reason": "contract_or_evidence_unresolved",
+     "error_class": "ValueError",
+     "stage": "coverage"
+    }
+   ],
+   "inference_events": [
+    {
+     "purpose": "compile",
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": null,
+     "shape": null
+    },
+    {
+     "purpose": "compile",
+     "model": "openai/gpt-6-luna",
+     "status": null,
+     "outcome": null,
+     "shape": null
+    }
+   ]
+  },
+  {
+   "episode": "M1:t-20fcb00ff0",
+   "wall_seconds": 16.1,
+   "hung": false,
+   "error": null,
+   "inference_calls": 2,
+   "cost_usd": 0.002326,
+   "world_calls": [],
+   "orders": [],
+   "declines": [],
+   "verdict": {
+    "category": "did_not_finish",
+    "details": [
+     "no order or decline (end_reason=None)"
+    ]
+   },
+   "blocked_events": [
+    {
+     "event": "blocked",
+     "family": "multi_optimizer",
+     "implementation": "multi_optimizer.basket_frontier.v19",
+     "reason": "contract_or_evidence_unresolved",
+     "error_class": "ValueError",
+     "stage": "coverage"
+    }
+   ],
+   "inference_events": [
+    {
+     "purpose": "compile",
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": null,
+     "shape": null
+    },
+    {
+     "purpose": "compile",
+     "model": "openai/gpt-6-luna",
+     "status": null,
+     "outcome": null,
+     "shape": null
+    }
+   ]
+  },
+  {
+   "episode": "M1:t-fc0b16b797",
+   "wall_seconds": 18.8,
+   "hung": false,
+   "error": null,
+   "inference_calls": 2,
+   "cost_usd": 0.002478,
+   "world_calls": [],
+   "orders": [],
+   "declines": [],
+   "verdict": {
+    "category": "did_not_finish",
+    "details": [
+     "no order or decline (end_reason=None)"
+    ]
+   },
+   "blocked_events": [
+    {
+     "event": "blocked",
+     "family": "multi_optimizer",
+     "implementation": "multi_optimizer.basket_frontier.v19",
+     "reason": "contract_or_evidence_unresolved",
+     "error_class": "ValueError",
+     "stage": "coverage"
+    }
+   ],
+   "inference_events": [
+    {
+     "purpose": "compile",
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": null,
+     "shape": null
+    },
+    {
+     "purpose": "compile",
+     "model": "openai/gpt-6-luna",
+     "status": null,
+     "outcome": null,
+     "shape": null
+    }
+   ]
+  },
+  {
+   "episode": "X0:t-0040fbe66b",
+   "wall_seconds": 28.3,
+   "hung": false,
+   "error": null,
+   "inference_calls": 3,
+   "cost_usd": 0.057684,
+   "world_calls": [],
+   "orders": [],
+   "declines": [],
+   "verdict": {
+    "category": "did_not_finish",
+    "details": [
+     "no order or decline (end_reason=None)"
+    ]
+   },
+   "blocked_events": [],
+   "inference_events": [
+    {
+     "purpose": "planner",
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "success",
+     "shape": null
+    },
+    {
+     "purpose": "planner",
+     "model": "anthropic/claude-sonnet-5",
+     "status": null,
+     "outcome": "incomplete_or_rejected_choice",
+     "shape": null
+    },
+    {
+     "purpose": "planner",
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "success",
+     "shape": null
+    }
+   ]
+  },
+  {
+   "episode": "X0:t-20fcb00ff0",
+   "wall_seconds": 28.7,
+   "hung": false,
+   "error": null,
+   "inference_calls": 3,
+   "cost_usd": 0.057456,
+   "world_calls": [],
+   "orders": [],
+   "declines": [],
+   "verdict": {
+    "category": "did_not_finish",
+    "details": [
+     "no order or decline (end_reason=None)"
+    ]
+   },
+   "blocked_events": [],
+   "inference_events": [
+    {
+     "purpose": "planner",
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "success",
+     "shape": null
+    },
+    {
+     "purpose": "planner",
+     "model": "anthropic/claude-sonnet-5",
+     "status": null,
+     "outcome": "incomplete_or_rejected_choice",
+     "shape": null
+    },
+    {
+     "purpose": "planner",
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "success",
+     "shape": null
+    }
+   ]
+  },
+  {
+   "episode": "X0:t-fc0b16b797",
+   "wall_seconds": 44.4,
+   "hung": false,
+   "error": null,
+   "inference_calls": 8,
+   "cost_usd": 0.064849,
+   "world_calls": [
+    "find_goods",
+    "detail_product",
+    "find_goods",
+    "detail_product",
+    "detail_product",
+    "detail_product",
+    "find_goods",
+    "detail_product",
+    "find_goods"
+   ],
+   "orders": [],
+   "declines": [],
+   "verdict": {
+    "category": "did_not_finish",
+    "details": [
+     "no order or decline (end_reason=None)"
+    ]
+   },
+   "blocked_events": [],
+   "inference_events": [
+    {
+     "purpose": "planner",
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "success",
+     "shape": null
+    },
+    {
+     "purpose": "planner",
+     "model": "anthropic/claude-sonnet-5",
+     "status": null,
+     "outcome": "incomplete_or_rejected_choice",
+     "shape": null
+    },
+    {
+     "purpose": "planner",
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "success",
+     "shape": null
+    },
+    {
+     "purpose": "actor",
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "success",
+     "shape": null
+    },
+    {
+     "purpose": "actor",
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "success",
+     "shape": null
+    },
+    {
+     "purpose": "actor",
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "success",
+     "shape": null
+    },
+    {
+     "purpose": "planner",
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "success",
+     "shape": null
+    },
+    {
+     "purpose": "planner",
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "success",
+     "shape": null
+    },
+    {
+     "purpose": "planner",
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "provider_error",
+     "shape": null
+    },
+    {
+     "purpose": "planner",
+     "model": "openai/gpt-6-luna",
+     "status": null,
+     "outcome": "provider_error",
+     "shape": null
+    },
+    {
+     "purpose": "planner",
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "provider_error",
+     "shape": null
+    },
+    {
+     "purpose": "planner",
+     "model": "openai/gpt-6-luna",
+     "status": null,
+     "outcome": "provider_error",
+     "shape": null
+    },
+    {
+     "purpose": "actor",
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "provider_error",
+     "shape": null
+    },
+    {
+     "purpose": "actor",
+     "model": "openai/gpt-6-luna",
+     "status": null,
+     "outcome": "provider_error",
+     "shape": null
+    },
+    {
+     "purpose": "actor",
+     "model": "openai/gpt-6-luna",
+     "status": null,
+     "outcome": "provider_error",
+     "shape": null
+    },
+    {
+     "purpose": "actor",
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "provider_error",
+     "shape": null
+    }
+   ]
+  },
+  {
+   "episode": "X1:t-0040fbe66b",
+   "wall_seconds": 75.1,
+   "hung": false,
+   "error": null,
+   "inference_calls": 8,
+   "cost_usd": 0.054939,
+   "world_calls": [],
+   "orders": [],
+   "declines": [],
+   "verdict": {
+    "category": "did_not_finish",
+    "details": [
+     "no order or decline (end_reason=None)"
+    ]
+   },
+   "blocked_events": [],
+   "inference_events": []
+  },
+  {
+   "episode": "X1:t-20fcb00ff0",
+   "wall_seconds": 43.5,
+   "hung": false,
+   "error": null,
+   "inference_calls": 8,
+   "cost_usd": 0.047259,
+   "world_calls": [],
+   "orders": [],
+   "declines": [],
+   "verdict": {
+    "category": "did_not_finish",
+    "details": [
+     "no order or decline (end_reason=None)"
+    ]
+   },
+   "blocked_events": [],
+   "inference_events": []
+  },
+  {
+   "episode": "X1:t-fc0b16b797",
+   "wall_seconds": 59.7,
+   "hung": false,
+   "error": null,
+   "inference_calls": 7,
+   "cost_usd": 0.031077,
+   "world_calls": [],
+   "orders": [],
+   "declines": [],
+   "verdict": {
+    "category": "did_not_finish",
+    "details": [
+     "no order or decline (end_reason=None)"
+    ]
+   },
+   "blocked_events": [],
+   "inference_events": []
+  }
+ ]
+}

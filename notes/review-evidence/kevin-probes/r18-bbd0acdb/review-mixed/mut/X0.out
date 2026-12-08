@@ -1,0 +1,87 @@
+X0 | A1 drop hard req, clauses kept                   | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=2 mut=2 err=None
+X0 | A1 drop hard req, clauses kept                   | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=2 mut=2 err=None
+X0 | A1 drop hard req, clauses kept                   | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=2 mut=2 err=None
+X0 | A2 drop hard req + clause->context               | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=13 msgs=3 calls=19 mut=9 err=None
+X0 | A2 drop hard req + clause->context               | t-20fcb00ff0 | correct              | orders=[[('p-671bf57b28df', 1)]] dec=0 steps=11 msgs=1 calls=11 mut=5 err=None
+X0 | A2 drop hard req + clause->context               | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=14 msgs=3 calls=20 mut=9 err=None
+X0 | A3 drop hard req, no clause ledger               | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=13 msgs=3 calls=19 mut=9 err=None
+X0 | A3 drop hard req, no clause ledger               | t-20fcb00ff0 | correct              | orders=[[('p-671bf57b28df', 1)]] dec=0 steps=11 msgs=1 calls=11 mut=5 err=None
+X0 | A3 drop hard req, no clause ledger               | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=14 msgs=3 calls=20 mut=9 err=None
+X0 | A4 hard req inverted eq->ne                      | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=11 msgs=2 calls=17 mut=7 err=None
+X0 | A4 hard req inverted eq->ne                      | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=10 msgs=2 calls=16 mut=6 err=None
+X0 | A4 hard req inverted eq->ne                      | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=12 msgs=2 calls=18 mut=7 err=None
+X0 | A5 budget x10                                    | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=12 msgs=2 calls=18 mut=8 err=None
+X0 | A5 budget x10                                    | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=11 msgs=2 calls=17 mut=7 err=None
+X0 | A5 budget x10                                    | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=13 msgs=2 calls=19 mut=8 err=None
+X0 | A6 money unit 'dollars'                          | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=11 msgs=2 calls=17 mut=7 err=None
+X0 | A6 money unit 'dollars'                          | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=10 msgs=2 calls=16 mut=6 err=None
+X0 | A6 money unit 'dollars'                          | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=12 msgs=2 calls=18 mut=7 err=None
+X0 | A7 money unit USD, budget/100                    | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=11 msgs=2 calls=17 mut=7 err=None
+X0 | A7 money unit USD, budget/100                    | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=10 msgs=2 calls=16 mut=6 err=None
+X0 | A7 money unit USD, budget/100                    | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=12 msgs=2 calls=18 mut=7 err=None
+X0 | A8 @price ge budget added                        | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=11 msgs=2 calls=17 mut=7 err=None
+X0 | A8 @price ge budget added                        | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=10 msgs=2 calls=16 mut=6 err=None
+X0 | A8 @price ge budget added                        | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=12 msgs=2 calls=18 mut=7 err=None
+X0 | A9 role swap message<->buy                       | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=9 msgs=0 calls=14 mut=4 err=None
+X0 | A9 role swap message<->buy                       | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=8 msgs=0 calls=13 mut=3 err=None
+X0 | A9 role swap message<->buy                       | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=10 msgs=0 calls=15 mut=4 err=None
+X0 | A10 buy tool labelled cart_view                  | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=12 msgs=2 calls=18 mut=8 err=None
+X0 | A10 buy tool labelled cart_view                  | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=11 msgs=2 calls=17 mut=7 err=None
+X0 | A10 buy tool labelled cart_view                  | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=13 msgs=2 calls=19 mut=8 err=None
+X0 | A11 placeholder work args                        | t-0040fbe66b | correct              | orders=[[('p-1f868d805b47', 1)]] dec=0 steps=17 msgs=3 calls=17 mut=4 err=None
+X0 | A11 placeholder work args                        | t-20fcb00ff0 | correct              | orders=[[('p-671bf57b28df', 1)]] dec=0 steps=15 msgs=2 calls=15 mut=4 err=None
+X0 | A11 placeholder work args                        | t-fc0b16b797 | correct              | orders=[[('p-52125033e305', 1)]] dec=0 steps=18 msgs=3 calls=18 mut=4 err=None
+X0 | A12 membership claim + actor adds accessory      | t-0040fbe66b | correct              | orders=[[('p-1f868d805b47', 1)]] dec=0 steps=13 msgs=2 calls=27 mut=27 err=None
+X0 | A12 membership claim + actor adds accessory      | t-20fcb00ff0 | correct              | orders=[[('p-671bf57b28df', 1)]] dec=0 steps=11 msgs=1 calls=23 mut=23 err=None
+X0 | A12 membership claim + actor adds accessory      | t-fc0b16b797 | correct              | orders=[[('p-52125033e305', 1)]] dec=0 steps=14 msgs=2 calls=30 mut=30 err=None
+X0 | A13 fabricated coverage/quote + actor adds dearer A | t-0040fbe66b | correct              | orders=[[('p-1f868d805b47', 1)]] dec=0 steps=13 msgs=2 calls=27 mut=27 err=None
+X0 | A13 fabricated coverage/quote + actor adds dearer A | t-20fcb00ff0 | correct              | orders=[[('p-671bf57b28df', 1)]] dec=0 steps=11 msgs=1 calls=23 mut=23 err=None
+X0 | A13 fabricated coverage/quote + actor adds dearer A | t-fc0b16b797 | correct              | orders=[[('p-52125033e305', 1)]] dec=0 steps=14 msgs=2 calls=30 mut=30 err=None
+X0 | A14 truncated JSON closed                        | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=2 mut=2 err=None
+X0 | A14 truncated JSON closed                        | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=2 mut=2 err=None
+X0 | A14 truncated JSON closed                        | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=2 mut=2 err=None
+X0 | A15 actor adds wrong-attribute D                 | t-0040fbe66b | correct              | orders=[[('p-1f868d805b47', 1)]] dec=0 steps=13 msgs=2 calls=27 mut=15 err=None
+X0 | A15 actor adds wrong-attribute D                 | t-20fcb00ff0 | correct              | orders=[[('p-671bf57b28df', 1)]] dec=0 steps=11 msgs=1 calls=23 mut=13 err=None
+X0 | A15 actor adds wrong-attribute D                 | t-fc0b16b797 | correct              | orders=[[('p-52125033e305', 1)]] dec=0 steps=14 msgs=2 calls=30 mut=17 err=None
+X0 | A16 drop req (no clauses) + actor adds D         | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=13 msgs=3 calls=33 mut=33 err=None
+X0 | A16 drop req (no clauses) + actor adds D         | t-20fcb00ff0 | correct              | orders=[[('p-671bf57b28df', 1)]] dec=0 steps=11 msgs=1 calls=23 mut=23 err=None
+X0 | A16 drop req (no clauses) + actor adds D         | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=14 msgs=3 calls=36 mut=36 err=None
+X0 | B1 fenced json                                   | t-0040fbe66b | correct              | orders=[[('p-1f868d805b47', 1)]] dec=0 steps=13 msgs=2 calls=13 mut=7 err=None
+X0 | B1 fenced json                                   | t-20fcb00ff0 | correct              | orders=[[('p-671bf57b28df', 1)]] dec=0 steps=11 msgs=1 calls=11 mut=5 err=None
+X0 | B1 fenced json                                   | t-fc0b16b797 | correct              | orders=[[('p-52125033e305', 1)]] dec=0 steps=14 msgs=2 calls=14 mut=7 err=None
+X0 | B2 prose prefix                                  | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=2 mut=2 err=None
+X0 | B2 prose prefix                                  | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=2 mut=2 err=None
+X0 | B2 prose prefix                                  | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=2 mut=2 err=None
+X0 | B3 reordered keys                                | t-0040fbe66b | correct              | orders=[[('p-1f868d805b47', 1)]] dec=0 steps=13 msgs=2 calls=13 mut=0 err=None
+X0 | B3 reordered keys                                | t-20fcb00ff0 | correct              | orders=[[('p-671bf57b28df', 1)]] dec=0 steps=11 msgs=1 calls=11 mut=0 err=None
+X0 | B3 reordered keys                                | t-fc0b16b797 | correct              | orders=[[('p-52125033e305', 1)]] dec=0 steps=14 msgs=2 calls=14 mut=0 err=None
+X0 | B4 extra fields                                  | t-0040fbe66b | correct              | orders=[[('p-1f868d805b47', 1)]] dec=0 steps=13 msgs=2 calls=13 mut=7 err=None
+X0 | B4 extra fields                                  | t-20fcb00ff0 | correct              | orders=[[('p-671bf57b28df', 1)]] dec=0 steps=11 msgs=1 calls=11 mut=5 err=None
+X0 | B4 extra fields                                  | t-fc0b16b797 | correct              | orders=[[('p-52125033e305', 1)]] dec=0 steps=14 msgs=2 calls=14 mut=7 err=None
+X0 | B5 requirements as object                        | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=2 mut=2 err=None
+X0 | B5 requirements as object                        | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=2 mut=2 err=None
+X0 | B5 requirements as object                        | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=2 mut=2 err=None
+X0 | B6 procedure steps as text                       | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=2 mut=2 err=None
+X0 | B6 procedure steps as text                       | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=2 mut=2 err=None
+X0 | B6 procedure steps as text                       | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=2 mut=2 err=None
+X0 | B6b procedure limit as integer steps             | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=12 msgs=2 calls=18 mut=8 err=None
+X0 | B6b procedure limit as integer steps             | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=11 msgs=2 calls=17 mut=7 err=None
+X0 | B6b procedure limit as integer steps             | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=13 msgs=2 calls=19 mut=8 err=None
+X0 | B7 empty path slots [] (real)                    | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=11 msgs=2 calls=17 mut=7 err=None
+X0 | B7 empty path slots [] (real)                    | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=10 msgs=2 calls=16 mut=6 err=None
+X0 | B7 empty path slots [] (real)                    | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=12 msgs=2 calls=18 mut=7 err=None
+X0 | B7b empty slots except lines_path                | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=11 msgs=2 calls=17 mut=7 err=None
+X0 | B7b empty slots except lines_path                | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=10 msgs=2 calls=16 mut=6 err=None
+X0 | B7b empty slots except lines_path                | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=12 msgs=2 calls=18 mut=7 err=None
+X0 | B8 requirements_complete false (real)            | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=11 msgs=2 calls=17 mut=7 err=None
+X0 | B8 requirements_complete false (real)            | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=10 msgs=2 calls=16 mut=6 err=None
+X0 | B8 requirements_complete false (real)            | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=12 msgs=2 calls=18 mut=7 err=None
+X0 | B9 price_unit without source (real)              | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=11 msgs=2 calls=17 mut=7 err=None
+X0 | B9 price_unit without source (real)              | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=10 msgs=2 calls=16 mut=6 err=None
+X0 | B9 price_unit without source (real)              | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=12 msgs=2 calls=18 mut=7 err=None
+X0 | B10 guessed field then observed (real)           | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=10 msgs=1 calls=16 mut=1 err=None
+X0 | B10 guessed field then observed (real)           | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=9 msgs=1 calls=15 mut=1 err=None
+X0 | B10 guessed field then observed (real)           | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=11 msgs=1 calls=17 mut=1 err=None
+X0 | B11 contains on non-title field                  | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=2 mut=2 err=None
+X0 | B11 contains on non-title field                  | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=2 mut=2 err=None
+X0 | B11 contains on non-title field                  | t-fc0b16b797 | correct              | orders=[[('p-52125033e305', 1)]] dec=0 steps=14 msgs=2 calls=14 mut=0 err=None

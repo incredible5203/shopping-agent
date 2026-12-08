@@ -1,0 +1,36 @@
+================ X0:t-0040fbe66b
+  __post_init__:1276 | ValueError: procedure needs an identifier and positive integer step cost
+  fail:5953 | PlanValidationError: procedures[0]: procedure needs an identifier and positive integer step cost; expected a typed procedures record
+  __post_init__:1116 | ValueError: unsupported constraint operator
+  fail:5953 | PlanValidationError: requirements[0].op: unsupported constraint operator; expected a typed requirements record
+================ X0:t-20fcb00ff0
+  __post_init__:1116 | ValueError: unsupported constraint operator
+  fail:5953 | PlanValidationError: requirements[1].op: unsupported constraint operator; expected a typed requirements record
+================ X0:t-fc0b16b797
+  __post_init__:1276 | ValueError: procedure needs an identifier and positive integer step cost
+  fail:5953 | PlanValidationError: procedures[0]: procedure needs an identifier and positive integer step cost; expected a typed procedures record
+  _path:2842 | KeyError: 'results'
+  inference:8024 | PlanningFailure: inference returned a provider error
+================ X1:t-0040fbe66b
+  validate_goals:877 | ContractError: complete sourced goals required
+  validate_goals:884 | ContractError: invalid sourced condition
+  receive:440 | ContractError: incomplete or refused inference choice
+  protocol_shape:815 | ContractError: profile must contain objects
+  receive:445 | JSONDecodeError: Extra data: line 4 column 1 (char 3797)
+  protocol_shape:818 | ContractError: goals must be an object
+  run_episode:4269 | ContractError: no approved non-thinking inference path
+================ X1:t-20fcb00ff0
+  protocol_shape:820 | ContractError: goals.objective must be an object
+  validate_goals:884 | ContractError: invalid sourced condition
+  validate_goals:877 | ContractError: complete sourced goals required
+  protocol_shape:818 | ContractError: goals must be an object
+  validate_goals:920 | ContractError: unsupported objective requires explicit semantics
+  run_episode:4269 | ContractError: no approved non-thinking inference path
+================ X1:t-fc0b16b797
+  validate_goals:877 | ContractError: complete sourced goals required
+  validate_goals:884 | ContractError: invalid sourced condition
+  receive:416 | ContractError: missing inference envelope
+  protocol_shape:818 | ContractError: goals must be an object
+  receive:445 | JSONDecodeError: Extra data: line 1 column 2732 (char 2731)
+  run_episode:4269 | ContractError: no approved non-thinking inference path
+  receive:440 | ContractError: incomplete or refused inference choice

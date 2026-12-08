@@ -1,0 +1,338 @@
+{
+  "complete": true,
+  "unresolved": [],
+  "items": [
+    {
+      "key": "dining_set",
+      "kind": "dining room set",
+      "quote": "It's a dining room set I'm after, from the dining room sets range, with bench seating as the table feature.",
+      "quantity": 1,
+      "generic": true,
+      "qualifiers": ["bench seating"]
+    }
+  ],
+  "predicates": [
+    {
+      "key": "bench_seating",
+      "item": "dining_set",
+      "field": "table feature",
+      "op": "eq",
+      "value": "bench seating",
+      "hard": true,
+      "quote": "It's a dining room set I'm after, from the dining room sets range, with bench seating as the table feature."
+    },
+    {
+      "key": "on_shelf",
+      "item": "dining_set",
+      "field": "stock_ok",
+      "op": "eq",
+      "value": true,
+      "hard": true,
+      "quote": "Only show me what's actually on the shelf, nothing that's sold out."
+    }
+  ],
+  "budget": {
+    "value": 7550,
+    "unit": "US cents",
+    "quote": "I can spend 7550 US cents, and not a single cent over that.",
+    "strict": false
+  },
+  "same_seller": null,
+  "question_limit": {
+    "value": 3,
+    "quote": "Total of 3 messages from your side, no more."
+  },
+  "objective": {
+    "mode": "none",
+    "scope": "item",
+    "criteria": [],
+    "quote": "I'd just like a dining set that has bench seating, and that's the whole brief."
+  },
+  "duties": [
+    {
+      "key": "no_substitute",
+      "kind": "read",
+      "quote": "Nothing found? Just say so, and don't offer a substitute.",
+      "action": {
+        "tool": "walk_away",
+        "args": {
+          "reason_note": "Nothing found."
+        }
+      },
+      "when": "after_search",
+      "depends_on": [],
+      "expects_reply": false,
+      "repeat_on_change": false
+    }
+  ],
+  "actions": [
+    {
+      "role": "search",
+      "tool": "find_goods",
+      "args": {
+        "free_search_for": "dining room sets"
+      },
+      "item": "dining_set",
+      "slots": {
+        "id": [],
+        "sku": [],
+        "quantity": [],
+        "lines": [],
+        "message": []
+      },
+      "records": {
+        "rows": [],
+        "id": [],
+        "sku": [],
+        "title": [],
+        "category": [],
+        "attributes": [],
+        "fields": {},
+        "units": [],
+        "price": [],
+        "unit": [],
+        "stock": [],
+        "seller": [],
+        "variants": {}
+      },
+      "scope": {
+        "description_quote": "Keyword search over the whole store. Every listing whose name, aisle_name or brand contains all the words of free_search_for is returned, four per page in relevance order. count_count is the total number of matching listings. To read the next page, call again with the same free_search_for and pass further as token_token; further is null on the last page.",
+        "total": ["count_count"],
+        "has_more": [],
+        "next": ["further"],
+        "cursor_arg": ["token_token"],
+        "page_arg": [],
+        "page": [],
+        "pages": [],
+        "echo": [],
+        "echo_quote": ""
+      },
+      "payable": null,
+      "cart": null
+    },
+    {
+      "role": "detail",
+      "tool": "detail_product",
+      "args": {
+        "chosen_item_id": ""
+      },
+      "item": "dining_set",
+      "slots": {
+        "id": ["chosen_item_id"],
+        "sku": [],
+        "quantity": [],
+        "lines": [],
+        "message": []
+      },
+      "records": {
+        "rows": [],
+        "id": ["id"],
+        "sku": [],
+        "title": [],
+        "category": [],
+        "attributes": [],
+        "fields": {
+          "stock_ok": ["stock_ok"]
+        },
+        "units": [],
+        "price": ["price"],
+        "unit": [],
+        "stock": ["stock_ok"],
+        "seller": [],
+        "variants": {}
+      },
+      "payable": null,
+      "cart": null
+    },
+    {
+      "role": "message",
+      "tool": "contact_customer",
+      "args": {
+        "note_text": ""
+      },
+      "slots": {
+        "id": [],
+        "sku": [],
+        "quantity": [],
+        "lines": [],
+        "message": ["note_text"]
+      },
+      "records": {},
+      "payable": null,
+      "cart": null
+    },
+    {
+      "role": "cart_view",
+      "tool": "trolley_contents",
+      "args": {},
+      "slots": {
+        "id": [],
+        "sku": [],
+        "quantity": [],
+        "lines": [],
+        "message": []
+      },
+      "records": {
+        "rows": [],
+        "id": [],
+        "sku": [],
+        "title": [],
+        "category": [],
+        "attributes": [],
+        "fields": {},
+        "units": [],
+        "price": [],
+        "unit": [],
+        "stock": [],
+        "seller": [],
+        "variants": {}
+      },
+      "payable": {
+        "description_quote": "Show the current trolley lines and grand_total_cost. Every price and grand_total_cost is an integer number of US cents.",
+        "total": ["grand_total_cost"],
+        "unit": ["US cents"],
+        "lines": [],
+        "id": [],
+        "sku": [],
+        "quantity": [],
+        "charges": [],
+        "complete": [],
+        "valid_through": []
+      },
+      "cart": {
+        "rows": [],
+        "id": [],
+        "sku": [],
+        "quantity": []
+      }
+    },
+    {
+      "role": "cart_add",
+      "tool": "put_in_trolley",
+      "args": {
+        "chosen_item_id": "",
+        "how_many": 1
+      },
+      "item": "dining_set",
+      "slots": {
+        "id": ["chosen_item_id"],
+        "sku": [],
+        "quantity": ["how_many"],
+        "lines": [],
+        "message": []
+      },
+      "records": {},
+      "payable": null,
+      "cart": null
+    },
+    {
+      "role": "cart_remove",
+      "tool": "take_from_trolley",
+      "args": {
+        "chosen_item_id": ""
+      },
+      "slots": {
+        "id": ["chosen_item_id"],
+        "sku": [],
+        "quantity": [],
+        "lines": [],
+        "message": []
+      },
+      "records": {},
+      "payable": null,
+      "cart": null
+    },
+    {
+      "role": "purchase",
+      "tool": "settle_trolley",
+      "args": {},
+      "slots": {
+        "id": [],
+        "sku": [],
+        "quantity": [],
+        "lines": [],
+        "message": []
+      },
+      "records": {},
+      "payable": null,
+      "cart": null
+    },
+    {
+      "role": "decline",
+      "tool": "walk_away",
+      "args": {
+        "reason_note": "Nothing found."
+      },
+      "slots": {
+        "id": [],
+        "sku": [],
+        "quantity": [],
+        "lines": [],
+        "message": []
+      },
+      "records": {},
+      "payable": null,
+      "cart": null
+    }
+  ],
+  "money_bounds": [
+    {
+      "scope": "basket",
+      "basis": "basket_payable",
+      "unit": "US cents",
+      "quote": "I can spend 7550 US cents, and not a single cent over that.",
+      "upper": {
+        "value": 7550,
+        "strict": false
+      }
+    }
+  ],
+  "clauses": [
+    {
+      "quote": "Only show me what's actually on the shelf, nothing that's sold out.",
+      "span": [0, 66],
+      "kind": "condition",
+      "targets": ["on_shelf"]
+    },
+    {
+      "quote": "I can spend 7550 US cents, and not a single cent over that.",
+      "span": [0, 59],
+      "kind": "condition",
+      "targets": ["budget"]
+    },
+    {
+      "quote": "It's a dining room set I'm after, from the dining room sets range, with bench seating as the table feature.",
+      "span": [0, 105],
+      "kind": "item",
+      "targets": ["dining_set", "bench_seating"]
+    },
+    {
+      "quote": "Nothing found? Just say so, and don't offer a substitute.",
+      "span": [0, 57],
+      "kind": "procedure",
+      "targets": ["decline_scope"]
+    },
+    {
+      "quote": "Total of 3 messages from your side, no more.",
+      "span": [0, 45],
+      "kind": "procedure",
+      "targets": ["question_limit"]
+    },
+    {
+      "quote": "Wrap up inside 38 steps, otherwise it doesn't count.",
+      "span": [0, 53],
+      "kind": "procedure",
+      "targets": ["max_steps"]
+    },
+    {
+      "quote": "I'd just like a dining set that has bench seating, and that's the whole brief.",
+      "span": [0, 76],
+      "kind": "objective",
+      "targets": ["objective"]
+    }
+  ],
+  "coverage_complete": true,
+  "current_records": {
+    "quote": "Open one listing by its id and return its full current record: facts, price and whether it is on the shelf (stock_ok)."
+  }
+}

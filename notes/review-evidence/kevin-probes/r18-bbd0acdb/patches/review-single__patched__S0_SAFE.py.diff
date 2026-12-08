@@ -1,0 +1,78 @@
+--- bbd0acdb4:implementations/single_precision/agent.py
++++ review-single/patched/S0_SAFE.py
+@@ -573,4 +573,6 @@
+         value = self.model.extract(self.proxy, task, data, self.deadline, self.emit, purpose="repair" if repair else "reply" if specialist else "extract", output_tokens=5000 if task == "single.request" else 2000)
+         self.latencies.append(max(0.0, time.monotonic()-started))
++        if task == "single.request" and isinstance(value, dict):
++            value = self.review_normalise(value)
+         # Null is not evidence that a source-bearing obligation was absent.
+         # Ask for typed repair instead of silently turning it into an empty set.
+@@ -696,4 +698,56 @@
+         return True
+ 
++    # ---- REVIEW-SIM (scratch only): benign normalisations anchored to the source, and semantic guards
++    def review_normalise(self, raw):
++        raw = copy.deepcopy(raw)
++        for tool in raw.get("tools", []) if isinstance(raw.get("tools"), list) else []:
++            if isinstance(tool, dict) and isinstance(tool.get("paths"), dict):
++                tool["paths"] = {k: v for k, v in tool["paths"].items() if v is not None and v != []}
++        goal = raw.get("objective")
++        for c in goal.get("criteria", []) if isinstance(goal, dict) and isinstance(goal.get("criteria"), list) else []:
++            if isinstance(c, dict) and (type(c.get("order")) is int or isinstance(c.get("order"), list) and c["order"] and all(str(o).lstrip("@") == str(c.get("field", "")).lstrip("@") for o in c["order"])):
++                c.pop("order")
++        rules = raw.get("rules")
++        if isinstance(rules, dict) and isinstance(rules.get("money_unit"), str) and rules["money_unit"] and number(rules.get("budget")) is not None:
++            canon = lambda s: re.sub(r"s\b", "", re.sub(r"[\s_-]+", " ", s.casefold())).strip()
++            amount = number(rules["budget"])
++            literal = format(amount, "f").rstrip("0").rstrip(".") if "." in format(amount, "f") else format(amount, "f")
++            spans = [m.group(1) for m in re.finditer(r"(?<![\d.,])" + re.escape(literal) + r"\s+([A-Za-z][A-Za-z ]{0,20}?)(?=[,.;!?]|\s+(?:and|or|but|max|maximum|tops|at)\b|$)", self.query)]
++            hits = {span for span in spans if canon(span) == canon(rules["money_unit"])}
++            if len(hits) == 1:
++                rules["money_unit"] = hits.pop()
++        for item in raw.get("items", []) if isinstance(raw.get("items"), list) else []:
++            for c in item.get("constraints", []) if isinstance(item, dict) and isinstance(item.get("constraints"), list) else []:
++                if isinstance(c, dict) and type(c.get("value")) in (int, float) and isinstance(c.get("unit"), str) and c["unit"] and isinstance(c.get("quote"), str):
++                    for form in (f"{c['value']}{c['unit']}", f"{c['value']} {c['unit']}"):
++                        if form in c["quote"]:
++                            c["value"], c["unit"] = form, ""
++                            break
++        return raw
++
++    def review_guard(self, raw):
++        words = {"two": 2, "pair": 2, "couple": 2, "three": 3, "four": 4, "five": 5, "six": 6, "dozen": 12}
++        for item in raw.get("items", []) if isinstance(raw.get("items"), list) else []:
++            if not isinstance(item, dict):
++                continue
++            quantity = item.get("quantity")
++            if type(quantity) is int and quantity > 1 and str(quantity) not in str(item.get("quote", "")) and not any(words[w] == quantity for w in words if re.search(r"\b" + w + r"\b", str(item.get("quote", "")), re.I)):
++                return {"item": item.get("id"), "quantity": quantity, "instruction": "A quantity above one must be stated in the item quote."}
++            for c in item.get("constraints", []) if isinstance(item.get("constraints"), list) else []:
++                if not isinstance(c, dict) or c.get("op", "eq") not in {"eq", "ne", "one_of"}:
++                    continue
++                values = c.get("value") if isinstance(c.get("value"), list) else [c.get("value")]
++                quote = str(c.get("quote", "")).casefold()
++                missing = [v for v in values if isinstance(v, (str, int, float)) and not isinstance(v, bool) and str(v).casefold() not in quote]
++                if missing:
++                    return {"condition": c.get("id"), "values_not_in_quote": missing, "instruction": "Each compared literal must appear verbatim in the condition quote."}
++        goal = raw.get("objective") if isinstance(raw.get("objective"), dict) else {"mode": "none"}
++        cheapest = re.search(r"\b(?:cheapest|lowest[- ]priced|least expensive|lowest price)\b", self.query, re.I)
++        if cheapest and goal.get("mode", "none") == "none":
++            return {"objective": "missing", "instruction": "The request names a cheapest objective."}
++        if cheapest and goal.get("mode") in {"lexicographic", "unit_price"} and any(isinstance(c, dict) and str(c.get("field", "")).lstrip("@") == "price" and c.get("direction", "min") != "min" for c in goal.get("criteria", []) or []):
++            return {"objective": "direction", "instruction": "A cheapest objective minimises price."}
++        return None
++
+     def compile(self, *, candidate=None):
+         try:
+@@ -707,4 +761,11 @@
+         raw = candidate if candidate is not None else self.extract("single.request", {"query": self.query, "tools": list(self.schemas.values()), "opening": self.policy.get("opening")})
+         self.last_compile = copy.deepcopy(raw)
++        if isinstance(raw, dict):
++            raw = self.review_normalise(raw)
++            guard = self.review_guard(raw)
++            if guard:
++                self.compile_error = {"reason": "semantic_guard", "detail": guard}
++                self.emit("blocked", reason="review_semantic_guard", detail=guard)
++                return False
+         partial_money = isinstance(raw, dict) and raw.get("complete") is False and raw.get("coverage_complete") is True and raw.get("partial_reason") == "monetary_relation" and isinstance(raw.get("money_debts"), list) and bool(raw["money_debts"]) and isinstance(raw.get("clauses"), list) and bool(raw["clauses"])
+         if not raw or raw.get("complete") is not True and not partial_money:

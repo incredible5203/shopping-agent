@@ -1,0 +1,10 @@
+--- bbd0acdb4:implementations/single_precision/agent.py
++++ review-single/patched/S0_R1n.py
+@@ -735,4 +735,7 @@
+                 return False
+             paths = tool.get("paths", {})
++            if isinstance(paths, dict):  # REVIEW-SIM S0-R1: [] is an unbound slot
++                paths = {key: value for key, value in paths.items() if value != [] and value is not None}
++                tool = {**tool, "paths": paths}
+             if isinstance(tool.get("args", {}), dict) and isinstance(tool.get("selectors", {}), dict):
+                 clashing = sorted(key for key, value in tool.get("selectors", {}).items() if key in tool.get("args", {}) and tool["args"][key] != value)

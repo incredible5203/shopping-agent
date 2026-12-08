@@ -1,0 +1,30 @@
+===== S0
+  field='@product.model'  catalog=BL22B: BUY h1-r                       steps=9 msgs=0 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  field='@product.model'  catalog=bl22b: BUY h1-r                       steps=9 msgs=0 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  field='model'           catalog=BL22B: UNFINISHED (no order/decline)  steps=4 msgs=0 calls=['search', 'view', 'view', 'view']
+  field='model'           catalog=bl22b: UNFINISHED (no order/decline)  steps=4 msgs=0 calls=['search', 'view', 'view', 'view']
+  field='facts.model'     catalog=BL22B: UNFINISHED (no order/decline)  steps=6 msgs=2 calls=['search', 'view', 'view', 'view', 'message', 'message']
+  field='facts.model'     catalog=bl22b: UNFINISHED (no order/decline)  steps=6 msgs=2 calls=['search', 'view', 'view', 'view', 'message', 'message']
+  field='@product.model' key=specs : BUY h1-r                       steps=9
+  field='@product.model' variant.model=OTHER (conflict; expect no buy): UNFINISHED (no order/decline)
+===== S1
+  field='@product.model'  catalog=BL22B: BUY h1-r                       steps=9 msgs=0 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  field='@product.model'  catalog=bl22b: BUY h1-r                       steps=9 msgs=0 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  field='model'           catalog=BL22B: UNFINISHED (no order/decline)  steps=4 msgs=0 calls=['search', 'view', 'view', 'view']
+  field='model'           catalog=bl22b: UNFINISHED (no order/decline)  steps=4 msgs=0 calls=['search', 'view', 'view', 'view']
+  field='facts.model'     catalog=BL22B: UNFINISHED (no order/decline)  steps=6 msgs=2 calls=['search', 'view', 'view', 'view', 'message', 'message']
+  field='facts.model'     catalog=bl22b: UNFINISHED (no order/decline)  steps=6 msgs=2 calls=['search', 'view', 'view', 'view', 'message', 'message']
+  field='@product.model' key=specs : BUY h1-r                       steps=9
+  field='@product.model' variant.model=OTHER (conflict; expect no buy): UNFINISHED (no order/decline)
+S0 exact=True  hard=True  catalog=bl22b: BUY h1-r                       steps=9 msgs=[]
+S0 exact=True  hard=False catalog=bl22b: BUY h1-r                       steps=9 msgs=[]
+S0 exact=False hard=True  catalog=bl22b: BUY h1-r                       steps=9 msgs=[]
+S0 exact=False hard=False catalog=bl22b: BUY h1-r                       steps=9 msgs=[]
+S0 exact=None  hard=True  catalog=bl22b: BUY h1-r                       steps=9 msgs=[]
+S0 exact=None  hard=False catalog=bl22b: BUY h1-r                       steps=9 msgs=[]
+S1 exact=True  hard=True  catalog=bl22b: BUY h1-r                       steps=9 msgs=[]
+S1 exact=True  hard=False catalog=bl22b: BUY h1-r                       steps=9 msgs=[]
+S1 exact=False hard=True  catalog=bl22b: BUY h1-r                       steps=9 msgs=[]
+S1 exact=False hard=False catalog=bl22b: BUY h1-r                       steps=9 msgs=[]
+S1 exact=None  hard=True  catalog=bl22b: BUY h1-r                       steps=9 msgs=[]
+S1 exact=None  hard=False catalog=bl22b: BUY h1-r                       steps=9 msgs=[]

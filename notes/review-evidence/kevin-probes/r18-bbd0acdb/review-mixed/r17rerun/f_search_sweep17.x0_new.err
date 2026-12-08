@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/fresh17/f_search_sweep17.py", line 50, in <module>
+    if d: assert (EVP is None or 'market_event' in w.observations[d - 1]) and any(r.get('sku') == 'h1-r' and r.get('price') == 470 for r in w.observations[d - 1].get('results', [])), 'read not delivered'
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: read not delivered

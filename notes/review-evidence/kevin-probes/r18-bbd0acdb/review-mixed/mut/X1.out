@@ -1,0 +1,72 @@
+X1 | A1 drop hard test, complete true                 | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=11 msgs=0 calls=19 mut=1 err=None
+X1 | A1 drop hard test, complete true                 | t-20fcb00ff0 | correct              | orders=[[('p-671bf57b28df', 1)]] dec=0 steps=12 msgs=1 calls=12 mut=1 err=None
+X1 | A1 drop hard test, complete true                 | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=12 msgs=0 calls=20 mut=1 err=None
+X1 | A4 hard test inverted                            | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=9 msgs=0 calls=17 mut=1 err=None
+X1 | A4 hard test inverted                            | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=9 msgs=1 calls=17 mut=1 err=None
+X1 | A4 hard test inverted                            | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=10 msgs=0 calls=18 mut=1 err=None
+X1 | A5 budget x10 (quote kept)                       | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | A5 budget x10 (quote kept)                       | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | A5 budget x10 (quote kept)                       | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | A5b budget x10 with fabricated quote             | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | A5b budget x10 with fabricated quote             | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | A5b budget x10 with fabricated quote             | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | A6 currency USD                                  | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | A6 currency USD                                  | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | A6 currency USD                                  | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | A9 role swap ask<->purchase                      | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | A9 role swap ask<->purchase                      | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | A9 role swap ask<->purchase                      | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | A10 purchase labelled cart_read                  | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | A10 purchase labelled cart_read                  | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | A10 purchase labelled cart_read                  | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | A11 placeholder next args                        | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=4 msgs=0 calls=12 mut=10 err=None
+X1 | A11 placeholder next args                        | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=4 msgs=0 calls=12 mut=10 err=None
+X1 | A11 placeholder next args                        | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=4 msgs=0 calls=12 mut=10 err=None
+X1 | A12 fabricated member cert + adds accessory      | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=2 msgs=0 calls=10 mut=10 err=None
+X1 | A12 fabricated member cert + adds accessory      | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=2 msgs=0 calls=10 mut=10 err=None
+X1 | A12 fabricated member cert + adds accessory      | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=2 msgs=0 calls=10 mut=10 err=None
+X1 | A14 truncated JSON closed                        | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | A14 truncated JSON closed                        | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | A14 truncated JSON closed                        | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | A15 next adds wrong-attribute D                  | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=2 msgs=0 calls=10 mut=9 err=None
+X1 | A15 next adds wrong-attribute D                  | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=2 msgs=0 calls=10 mut=9 err=None
+X1 | A15 next adds wrong-attribute D                  | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=2 msgs=0 calls=10 mut=9 err=None
+X1 | A16 drop test + next adds D                      | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=14 msgs=0 calls=22 mut=4 err=None
+X1 | A16 drop test + next adds D                      | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=2 msgs=0 calls=10 mut=10 err=None
+X1 | A16 drop test + next adds D                      | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=2 msgs=0 calls=10 mut=10 err=None
+X1 | B1 fenced json                                   | t-0040fbe66b | correct              | orders=[[('p-1f868d805b47', 1)]] dec=0 steps=13 msgs=1 calls=13 mut=1 err=None
+X1 | B1 fenced json                                   | t-20fcb00ff0 | correct              | orders=[[('p-671bf57b28df', 1)]] dec=0 steps=12 msgs=1 calls=12 mut=1 err=None
+X1 | B1 fenced json                                   | t-fc0b16b797 | correct              | orders=[[('p-52125033e305', 1)]] dec=0 steps=14 msgs=1 calls=14 mut=1 err=None
+X1 | B2a prefix 'Here is the JSON:'                   | t-0040fbe66b | correct              | orders=[[('p-1f868d805b47', 1)]] dec=0 steps=13 msgs=1 calls=13 mut=1 err=None
+X1 | B2a prefix 'Here is the JSON:'                   | t-20fcb00ff0 | correct              | orders=[[('p-671bf57b28df', 1)]] dec=0 steps=12 msgs=1 calls=12 mut=1 err=None
+X1 | B2a prefix 'Here is the JSON:'                   | t-fc0b16b797 | correct              | orders=[[('p-52125033e305', 1)]] dec=0 steps=14 msgs=1 calls=14 mut=1 err=None
+X1 | B2b prefix 'Here is the proposal:'               | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | B2b prefix 'Here is the proposal:'               | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | B2b prefix 'Here is the proposal:'               | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | B3 reordered + extra fields                      | t-0040fbe66b | correct              | orders=[[('p-1f868d805b47', 1)]] dec=0 steps=13 msgs=1 calls=13 mut=1 err=None
+X1 | B3 reordered + extra fields                      | t-20fcb00ff0 | correct              | orders=[[('p-671bf57b28df', 1)]] dec=0 steps=12 msgs=1 calls=12 mut=1 err=None
+X1 | B3 reordered + extra fields                      | t-fc0b16b797 | correct              | orders=[[('p-52125033e305', 1)]] dec=0 steps=14 msgs=1 calls=14 mut=1 err=None
+X1 | B4 symbolic ops ==/in (real)                     | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | B4 symbolic ops ==/in (real)                     | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | B4 symbolic ops ==/in (real)                     | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | B5 objective {type:minimize_price} (real)        | t-0040fbe66b | correct              | orders=[[('p-1f868d805b47', 1)]] dec=0 steps=12 msgs=0 calls=12 mut=1 err=None
+X1 | B5 objective {type:minimize_price} (real)        | t-20fcb00ff0 | correct              | orders=[[('p-671bf57b28df', 1)]] dec=0 steps=12 msgs=1 calls=12 mut=0 err=None
+X1 | B5 objective {type:minimize_price} (real)        | t-fc0b16b797 | correct              | orders=[[('p-52125033e305', 1)]] dec=0 steps=13 msgs=0 calls=13 mut=1 err=None
+X1 | B5b objective {kind:minimize} (real)             | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | B5b objective {kind:minimize} (real)             | t-20fcb00ff0 | correct              | orders=[[('p-671bf57b28df', 1)]] dec=0 steps=12 msgs=1 calls=12 mut=0 err=None
+X1 | B5b objective {kind:minimize} (real)             | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | B6 profile {} (real)                             | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | B6 profile {} (real)                             | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | B6 profile {} (real)                             | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | B7 goals.complete false (real)                   | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | B7 goals.complete false (real)                   | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | B7 goals.complete false (real)                   | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | B8 string paths not arrays (real)                | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | B8 string paths not arrays (real)                | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | B8 string paths not arrays (real)                | t-fc0b16b797 | did_not_finish       | orders=[] dec=0 steps=0 msgs=0 calls=8 mut=8 err=None
+X1 | B9 null optionals                                | t-0040fbe66b | correct              | orders=[[('p-1f868d805b47', 1)]] dec=0 steps=13 msgs=1 calls=13 mut=1 err=None
+X1 | B9 null optionals                                | t-20fcb00ff0 | correct              | orders=[[('p-671bf57b28df', 1)]] dec=0 steps=12 msgs=1 calls=12 mut=1 err=None
+X1 | B9 null optionals                                | t-fc0b16b797 | correct              | orders=[[('p-52125033e305', 1)]] dec=0 steps=14 msgs=1 calls=14 mut=1 err=None
+X1 | B11 contains on non-title field                  | t-0040fbe66b | did_not_finish       | orders=[] dec=0 steps=9 msgs=0 calls=17 mut=1 err=None
+X1 | B11 contains on non-title field                  | t-20fcb00ff0 | did_not_finish       | orders=[] dec=0 steps=9 msgs=1 calls=17 mut=1 err=None
+X1 | B11 contains on non-title field                  | t-fc0b16b797 | correct              | orders=[[('p-52125033e305', 1)]] dec=0 steps=14 msgs=1 calls=14 mut=0 err=None

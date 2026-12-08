@@ -1,0 +1,322 @@
+{
+  "complete": true,
+  "coverage_complete": true,
+  "items": [
+    {
+      "id": "glasses",
+      "kind": "prescription glasses",
+      "quote": "a pair of prescription glasses where the power lenses go up to +/- 6.00",
+      "quantity": 1,
+      "generic": false,
+      "qualifiers": [],
+      "constraints": [
+        {
+          "id": "power_lenses",
+          "field": "@product.power_lenses",
+          "op": "one_of",
+          "value": [
+            "+/- 6.00"
+          ],
+          "unit": null,
+          "hard": true,
+          "exact": false,
+          "quote": "where the power lenses go up to +/- 6.00",
+          "reference": null
+        },
+        {
+          "id": "lens_color",
+          "field": "@product.lens_color",
+          "op": "one_of",
+          "value": [
+            "clear",
+            "multicolor"
+          ],
+          "unit": null,
+          "hard": true,
+          "exact": false,
+          "quote": "On lens color, it's clear or multicolor, nothing else.",
+          "reference": null
+        }
+      ],
+      "requirement": {
+        "all": [
+          {
+            "atom": "power_lenses"
+          },
+          {
+            "atom": "lens_color"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": {
+    "budget": {
+      "amount": 2150,
+      "money_unit": "US cents",
+      "relation": "not over"
+    },
+    "budget_strict": false,
+    "money_unit": "US cents",
+    "questions_limit": 3,
+    "same_seller": null,
+    "requires_quote": false,
+    "voucher": null
+  },
+  "objective": {
+    "mode": "unit_price",
+    "scope": "item",
+    "criteria": [
+      {
+        "field": "price",
+        "direction": "min",
+        "order": 1
+      }
+    ],
+    "global": true,
+    "quote": "Among those that fit, the cheapest one gets the lead role."
+  },
+  "tools": [
+    {
+      "name": "find_goods",
+      "role": "search",
+      "args": {
+        "free_search_for": "string",
+        "token_token": "string|null"
+      },
+      "selectors": [],
+      "paths": {
+        "query": "free_search_for",
+        "id": "listing.id",
+        "sku": null,
+        "quantity": null,
+        "lines": null,
+        "message": null
+      },
+      "result_contract": "Returns every matching listing, four per page; count_count is total matches. Further pages use token_token. Prices and grand_total_cost are integer US cents."
+    },
+    {
+      "name": "detail_product",
+      "role": "detail",
+      "args": {
+        "chosen_item_id": "string"
+      },
+      "selectors": [],
+      "paths": {
+        "query": null,
+        "id": "chosen_item_id",
+        "sku": null,
+        "quantity": null,
+        "lines": null,
+        "message": null
+      },
+      "result_contract": "Returns the full current record, including facts, price, and whether it is on the shelf (stock_ok). Prices and grand_total_cost are integer US cents."
+    },
+    {
+      "name": "contact_customer",
+      "role": "message",
+      "args": {
+        "note_text": "string"
+      },
+      "selectors": [],
+      "paths": {
+        "query": null,
+        "id": null,
+        "sku": null,
+        "quantity": null,
+        "lines": null,
+        "message": "note_text"
+      },
+      "result_contract": "Sends one message and receives customer reply as value; each message counts against the request's message limit."
+    },
+    {
+      "name": "trolley_contents",
+      "role": "cart_view",
+      "args": {},
+      "selectors": [],
+      "paths": {
+        "query": null,
+        "id": null,
+        "sku": null,
+        "quantity": null,
+        "lines": "trolley lines",
+        "message": null
+      },
+      "result_contract": "Shows current trolley lines and grand_total_cost; amounts are integer US cents."
+    },
+    {
+      "name": "put_in_trolley",
+      "role": "cart_add",
+      "args": {
+        "chosen_item_id": "string",
+        "how_many": "integer >= 1"
+      },
+      "selectors": [],
+      "paths": {
+        "query": null,
+        "id": "chosen_item_id",
+        "sku": null,
+        "quantity": "how_many",
+        "lines": null,
+        "message": null
+      },
+      "result_contract": null
+    },
+    {
+      "name": "take_from_trolley",
+      "role": "cart_remove",
+      "args": {
+        "chosen_item_id": "string"
+      },
+      "selectors": [],
+      "paths": {
+        "query": null,
+        "id": "chosen_item_id",
+        "sku": null,
+        "quantity": null,
+        "lines": null,
+        "message": null
+      },
+      "result_contract": null
+    },
+    {
+      "name": "settle_trolley",
+      "role": "buy",
+      "args": {},
+      "selectors": [],
+      "paths": {
+        "query": null,
+        "id": null,
+        "sku": null,
+        "quantity": null,
+        "lines": null,
+        "message": null
+      },
+      "result_contract": "Buys everything currently in the trolley and ends the session."
+    },
+    {
+      "name": "walk_away",
+      "role": "decline",
+      "args": {
+        "reason_note": "string"
+      },
+      "selectors": [],
+      "paths": {
+        "query": null,
+        "id": null,
+        "sku": null,
+        "quantity": null,
+        "lines": null,
+        "message": "reason_note"
+      },
+      "result_contract": "Ends the session without buying; reason_note is shown to the customer."
+    }
+  ],
+  "searches": [
+    {
+      "item": "glasses",
+      "tool": "find_goods",
+      "args": {
+        "free_search_for": "prescription glasses"
+      }
+    }
+  ],
+  "procedures": [
+    {
+      "id": "check_shelf_status",
+      "tool": "detail_product",
+      "args": {
+        "chosen_item_id": "candidate listing id"
+      },
+      "when": "before_buy",
+      "dependencies": [],
+      "quote": "Only what's actually on the shelf, nothing that's still waiting in the wings.",
+      "approval": null,
+      "expects_reply": false,
+      "fixed": true,
+      "repeat_on_change": true
+    },
+    {
+      "id": "report_no_match",
+      "tool": "walk_away",
+      "args": {
+        "reason_note": "Nothing found."
+      },
+      "when": "before_decline",
+      "dependencies": [],
+      "quote": "Nothing found? Just say so, and don't offer a substitute.",
+      "approval": null,
+      "expects_reply": false,
+      "fixed": true,
+      "repeat_on_change": false
+    }
+  ],
+  "clarifications": [],
+  "clauses": [
+    {
+      "span": "Only what's actually on the shelf, nothing that's still waiting in the wings.",
+      "quote": "Only what's actually on the shelf, nothing that's still waiting in the wings.",
+      "kind": "hard",
+      "targets": [
+        "stock"
+      ]
+    },
+    {
+      "span": "I can spend 2150 US cents, and not a cent over.",
+      "quote": "I can spend 2150 US cents, and not a cent over.",
+      "kind": "hard",
+      "targets": [
+        "budget"
+      ]
+    },
+    {
+      "span": "Among those that fit, the cheapest one gets the lead role.",
+      "quote": "Among those that fit, the cheapest one gets the lead role.",
+      "kind": "objective",
+      "targets": [
+        "objective"
+      ]
+    },
+    {
+      "span": "Total of 3 messages from your side, no more.",
+      "quote": "Total of 3 messages from your side, no more.",
+      "kind": "hard",
+      "targets": [
+        "questions_limit"
+      ]
+    },
+    {
+      "span": "I'm relieved to be ordering at last; my old pair's had its final curtain call.",
+      "quote": "I'm relieved to be ordering at last; my old pair's had its final curtain call.",
+      "kind": "context",
+      "targets": []
+    },
+    {
+      "span": "Wrap up inside 38 steps, otherwise it doesn't count.",
+      "quote": "Wrap up inside 38 steps, otherwise it doesn't count.",
+      "kind": "hard",
+      "targets": [
+        "steps"
+      ]
+    },
+    {
+      "span": "On lens color, it's clear or multicolor, nothing else.",
+      "quote": "On lens color, it's clear or multicolor, nothing else.",
+      "kind": "hard",
+      "targets": [
+        "glasses"
+      ]
+    },
+    {
+      "span": "Nothing found? Just say so, and don't offer a substitute.",
+      "quote": "Nothing found? Just say so, and don't offer a substitute.",
+      "kind": "procedure",
+      "targets": [
+        "steps"
+      ]
+    }
+  ],
+  "choice_groups": [],
+  "fallbacks": [],
+  "relations": []
+}

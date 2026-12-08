@@ -1,0 +1,100 @@
+##### frozen run3 S1-frozen.py
+============ S1:t-0040fbe66b | sent 6 of 6 | world [] | verdict did_not_finish
+   req {'i': 1, 'model_same': True, 'sent_model': 'anthropic/claude-haiku-5.5', 'max_tokens': [4800, 4800], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': None}
+   req {'i': 2, 'model_same': True, 'sent_model': 'anthropic/claude-sonnet-5', 'max_tokens': [2500, 2500], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': {'fields': ['objective.criteria'], 'reason': 'Re-extract typed source facts, preserving every obligation,
+   req {'i': 3, 'model_same': True, 'sent_model': 'anthropic/claude-haiku-5.5', 'max_tokens': [4800, 4800], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': {'fields': ['objective.criteria'], 'reason': 'Re-extract typed source facts, preserving every obligation
+   req {'i': 4, 'model_same': True, 'sent_model': 'anthropic/claude-sonnet-5', 'max_tokens': [2500, 2500], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': {'instruction': 'Repair the specified typed field without dropping any actual request clause.', 'reason':
+   req {'i': 5, 'model_same': True, 'sent_model': 'anthropic/claude-haiku-5.5', 'max_tokens': [4800, 4800], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': {'instruction': 'Repair the specified typed field without dropping any actual request clause.', 'reason'
+   req {'i': 6, 'model_same': True, 'sent_model': 'anthropic/claude-haiku-5.5', 'max_tokens': [4800, 4800], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': {'fields': ['objective.criteria'], 'reason': 'Re-extract typed source facts, preserving every obligation
+   inf success
+   inf invalid_output
+   inf success
+   ev {'event': 'blocked', 'reason': 'typed_extraction_unresolved', 'fields': ['objective.criteria'], 'task': 'single.request'}
+   inf invalid_output
+   inf success
+   inf success
+   ev {'event': 'blocked', 'reason': 'typed_extraction_unresolved', 'fields': ['objective.criteria'], 'task': 'single.request'}
+   ev {'event': 'episode', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure', 'outcome': 'unresolved'}
+   rej | raise | configure | 513 | ValueError: request_incomplete
+   rej | raise | execute | 5431 | ValueError: request_incomplete
+============ S1:t-20fcb00ff0 | sent 4 of 4 | world [] | verdict did_not_finish
+   req {'i': 1, 'model_same': True, 'sent_model': 'anthropic/claude-haiku-5.5', 'max_tokens': [4800, 4800], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': None}
+   req {'i': 2, 'model_same': True, 'sent_model': 'openai/gpt-6-luna', 'max_tokens': [4800, 4800], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': None}
+   req {'i': 3, 'model_same': True, 'sent_model': 'anthropic/claude-sonnet-5', 'max_tokens': [2500, 2500], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': {'instruction': 'Repair the specified typed field without dropping any actual request clause.', 'reason':
+   req {'i': 4, 'model_same': True, 'sent_model': 'anthropic/claude-haiku-5.5', 'max_tokens': [4800, 4800], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': {'instruction': 'Repair the specified typed field without dropping any actual request clause.', 'reason'
+   inf invalid_json
+   inf success
+   inf invalid_output
+   inf success
+   ev {'event': 'episode', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure', 'outcome': 'unresolved'}
+   rej | raise | obtain | 303 | JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+   rej | raise | configure | 513 | ValueError: request_incomplete
+   rej | raise | execute | 5431 | ValueError: request_incomplete
+============ S1:t-fc0b16b797 | sent 6 of 6 | world [] | verdict did_not_finish
+   req {'i': 1, 'model_same': True, 'sent_model': 'anthropic/claude-haiku-5.5', 'max_tokens': [4800, 4800], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': None}
+   req {'i': 2, 'model_same': True, 'sent_model': 'openai/gpt-6-luna', 'max_tokens': [4800, 4800], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': None}
+   req {'i': 3, 'model_same': True, 'sent_model': 'anthropic/claude-sonnet-5', 'max_tokens': [2500, 2500], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': {'fields': ['objective.criteria'], 'reason': 'Re-extract typed source facts, preserving every obligation,
+   req {'i': 4, 'model_same': True, 'sent_model': 'anthropic/claude-haiku-5.5', 'max_tokens': [4800, 4800], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': {'fields': ['objective.criteria'], 'reason': 'Re-extract typed source facts, preserving every obligation
+   req {'i': 5, 'model_same': True, 'sent_model': 'anthropic/claude-sonnet-5', 'max_tokens': [2500, 2500], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': {'instruction': 'Repair the specified typed field without dropping any actual request clause.', 'reason':
+   req {'i': 6, 'model_same': True, 'sent_model': 'anthropic/claude-haiku-5.5', 'max_tokens': [4800, 4800], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': {'instruction': 'Repair the specified typed field without dropping any actual request clause.', 'reason'
+   inf invalid_json
+   inf success
+   inf invalid_output
+   inf success
+   ev {'event': 'blocked', 'reason': 'typed_extraction_unresolved', 'fields': ['objective.criteria'], 'task': 'single.request'}
+   inf invalid_output
+   inf success
+   ev {'event': 'episode', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure', 'outcome': 'unresolved'}
+   rej | raise | obtain | 303 | JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+   rej | raise | configure | 513 | ValueError: request_incomplete
+   rej | raise | execute | 5431 | ValueError: request_incomplete
+##### brief run3 S1-b393eeb4.py
+============ S1:t-0040fbe66b | sent 6 of 6 | world [] | verdict did_not_finish
+   req {'i': 1, 'model_same': True, 'sent_model': 'anthropic/claude-haiku-5.5', 'max_tokens': [4800, 4800], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': None}
+   req {'i': 2, 'model_same': True, 'sent_model': 'anthropic/claude-sonnet-5', 'max_tokens': [2500, 2500], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': {'fields': ['objective.criteria'], 'reason': 'Re-extract typed source facts, preserving every obligation,
+   req {'i': 3, 'model_same': True, 'sent_model': 'anthropic/claude-haiku-5.5', 'max_tokens': [4800, 4800], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': {'fields': ['objective.criteria'], 'reason': 'Re-extract typed source facts, preserving every obligation
+   req {'i': 4, 'model_same': True, 'sent_model': 'anthropic/claude-sonnet-5', 'max_tokens': [2500, 2500], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': {'instruction': 'Repair the specified typed field without dropping any actual request clause.', 'reason':
+   req {'i': 5, 'model_same': True, 'sent_model': 'anthropic/claude-haiku-5.5', 'max_tokens': [4800, 4800], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': {'instruction': 'Repair the specified typed field without dropping any actual request clause.', 'reason'
+   req {'i': 6, 'model_same': True, 'sent_model': 'anthropic/claude-haiku-5.5', 'max_tokens': [4800, 4800], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': {'fields': ['objective.criteria'], 'reason': 'Re-extract typed source facts, preserving every obligation
+   inf success
+   inf invalid_output
+   inf success
+   ev {'event': 'blocked', 'reason': 'typed_extraction_unresolved', 'fields': ['objective.criteria'], 'task': 'single.request'}
+   inf invalid_output
+   inf success
+   inf success
+   ev {'event': 'blocked', 'reason': 'typed_extraction_unresolved', 'fields': ['objective.criteria'], 'task': 'single.request'}
+   ev {'event': 'episode', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure', 'outcome': 'unresolved'}
+   rej | raise | configure | 513 | ValueError: request_incomplete
+   rej | raise | execute | 5384 | ValueError: request_incomplete
+============ S1:t-20fcb00ff0 | sent 4 of 4 | world [] | verdict did_not_finish
+   req {'i': 1, 'model_same': True, 'sent_model': 'anthropic/claude-haiku-5.5', 'max_tokens': [4800, 4800], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': None}
+   req {'i': 2, 'model_same': True, 'sent_model': 'openai/gpt-6-luna', 'max_tokens': [4800, 4800], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': None}
+   req {'i': 3, 'model_same': True, 'sent_model': 'anthropic/claude-sonnet-5', 'max_tokens': [2500, 2500], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': {'instruction': 'Repair the specified typed field without dropping any actual request clause.', 'reason':
+   req {'i': 4, 'model_same': True, 'sent_model': 'anthropic/claude-haiku-5.5', 'max_tokens': [4800, 4800], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': {'instruction': 'Repair the specified typed field without dropping any actual request clause.', 'reason'
+   inf invalid_json
+   inf success
+   inf invalid_output
+   inf success
+   ev {'event': 'episode', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure', 'outcome': 'unresolved'}
+   rej | raise | obtain | 303 | JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+   rej | raise | configure | 513 | ValueError: request_incomplete
+   rej | raise | execute | 5384 | ValueError: request_incomplete
+============ S1:t-fc0b16b797 | sent 6 of 6 | world [] | verdict did_not_finish
+   req {'i': 1, 'model_same': True, 'sent_model': 'anthropic/claude-haiku-5.5', 'max_tokens': [4800, 4800], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': None}
+   req {'i': 2, 'model_same': True, 'sent_model': 'openai/gpt-6-luna', 'max_tokens': [4800, 4800], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': None}
+   req {'i': 3, 'model_same': True, 'sent_model': 'anthropic/claude-sonnet-5', 'max_tokens': [2500, 2500], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': {'fields': ['objective.criteria'], 'reason': 'Re-extract typed source facts, preserving every obligation,
+   req {'i': 4, 'model_same': True, 'sent_model': 'anthropic/claude-haiku-5.5', 'max_tokens': [4800, 4800], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': {'fields': ['objective.criteria'], 'reason': 'Re-extract typed source facts, preserving every obligation
+   req {'i': 5, 'model_same': True, 'sent_model': 'anthropic/claude-sonnet-5', 'max_tokens': [2500, 2500], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': {'instruction': 'Repair the specified typed field without dropping any actual request clause.', 'reason':
+   req {'i': 6, 'model_same': True, 'sent_model': 'anthropic/claude-haiku-5.5', 'max_tokens': [4800, 4800], 'system_same': True, 'user_same': True, 'user_keys_diff': [], 'validation_error_same': True, 'sent_validation_error': {'instruction': 'Repair the specified typed field without dropping any actual request clause.', 'reason'
+   inf invalid_json
+   inf success
+   inf invalid_output
+   inf success
+   ev {'event': 'blocked', 'reason': 'typed_extraction_unresolved', 'fields': ['objective.criteria'], 'task': 'single.request'}
+   inf invalid_output
+   inf success
+   ev {'event': 'episode', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure', 'outcome': 'unresolved'}
+   rej | raise | obtain | 303 | JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+   rej | raise | configure | 513 | ValueError: request_incomplete
+   rej | raise | execute | 5384 | ValueError: request_incomplete

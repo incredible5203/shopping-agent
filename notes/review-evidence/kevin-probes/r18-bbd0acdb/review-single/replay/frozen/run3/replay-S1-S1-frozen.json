@@ -1,0 +1,484 @@
+{
+ "S1:t-0040fbe66b": {
+  "requests_sent": 6,
+  "recorded_rows": 6,
+  "request_compare": [
+   {
+    "i": 1,
+    "model_same": true,
+    "sent_model": "anthropic/claude-haiku-5.5",
+    "max_tokens": [
+     4800,
+     4800
+    ],
+    "system_same": true,
+    "user_same": true,
+    "user_keys_diff": [],
+    "validation_error_same": true,
+    "sent_validation_error": null
+   },
+   {
+    "i": 2,
+    "model_same": true,
+    "sent_model": "anthropic/claude-sonnet-5",
+    "max_tokens": [
+     2500,
+     2500
+    ],
+    "system_same": true,
+    "user_same": true,
+    "user_keys_diff": [],
+    "validation_error_same": true,
+    "sent_validation_error": {
+     "fields": [
+      "objective.criteria"
+     ],
+     "reason": "Re-extract typed source facts, preserving every obligation, condition and event. Null does not prove absence."
+    }
+   },
+   {
+    "i": 3,
+    "model_same": true,
+    "sent_model": "anthropic/claude-haiku-5.5",
+    "max_tokens": [
+     4800,
+     4800
+    ],
+    "system_same": true,
+    "user_same": true,
+    "user_keys_diff": [],
+    "validation_error_same": true,
+    "sent_validation_error": {
+     "fields": [
+      "objective.criteria"
+     ],
+     "reason": "Re-extract typed source facts, preserving every obligation, condition and event. Null does not prove absence."
+    }
+   },
+   {
+    "i": 4,
+    "model_same": true,
+    "sent_model": "anthropic/claude-sonnet-5",
+    "max_tokens": [
+     2500,
+     2500
+    ],
+    "system_same": true,
+    "user_same": true,
+    "user_keys_diff": [],
+    "validation_error_same": true,
+    "sent_validation_error": {
+     "instruction": "Repair the specified typed field without dropping any actual request clause.",
+     "reason": "request_incomplete"
+    }
+   },
+   {
+    "i": 5,
+    "model_same": true,
+    "sent_model": "anthropic/claude-haiku-5.5",
+    "max_tokens": [
+     4800,
+     4800
+    ],
+    "system_same": true,
+    "user_same": true,
+    "user_keys_diff": [],
+    "validation_error_same": true,
+    "sent_validation_error": {
+     "instruction": "Repair the specified typed field without dropping any actual request clause.",
+     "reason": "request_incomplete"
+    }
+   },
+   {
+    "i": 6,
+    "model_same": true,
+    "sent_model": "anthropic/claude-haiku-5.5",
+    "max_tokens": [
+     4800,
+     4800
+    ],
+    "system_same": true,
+    "user_same": true,
+    "user_keys_diff": [],
+    "validation_error_same": true,
+    "sent_validation_error": {
+     "fields": [
+      "objective.criteria"
+     ],
+     "reason": "Re-extract typed source facts, preserving every obligation, condition and event. Null does not prove absence."
+    }
+   }
+  ],
+  "events": [
+   {
+    "event": "inference",
+    "task": "single.request",
+    "outcome": "success"
+   },
+   {
+    "event": "inference",
+    "task": "single.request",
+    "outcome": "invalid_output"
+   },
+   {
+    "event": "inference",
+    "task": "single.request",
+    "outcome": "success"
+   },
+   {
+    "event": "blocked",
+    "reason": "typed_extraction_unresolved",
+    "fields": [
+     "objective.criteria"
+    ],
+    "task": "single.request"
+   },
+   {
+    "event": "inference",
+    "task": "single.request",
+    "outcome": "invalid_output"
+   },
+   {
+    "event": "inference",
+    "task": "single.request",
+    "outcome": "success"
+   },
+   {
+    "event": "inference",
+    "task": "single.request",
+    "outcome": "success"
+   },
+   {
+    "event": "blocked",
+    "reason": "typed_extraction_unresolved",
+    "fields": [
+     "objective.criteria"
+    ],
+    "task": "single.request"
+   },
+   {
+    "event": "episode",
+    "reason": "request_compilation_failed",
+    "error_class": "ValueError",
+    "stage": "configure",
+    "outcome": "unresolved"
+   }
+  ],
+  "first_rejections": [
+   [
+    "raise",
+    "configure",
+    513,
+    "ValueError: request_incomplete"
+   ],
+   [
+    "raise",
+    "execute",
+    5431,
+    "ValueError: request_incomplete"
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "verdict": "did_not_finish",
+  "compile_error": null
+ },
+ "S1:t-20fcb00ff0": {
+  "requests_sent": 4,
+  "recorded_rows": 4,
+  "request_compare": [
+   {
+    "i": 1,
+    "model_same": true,
+    "sent_model": "anthropic/claude-haiku-5.5",
+    "max_tokens": [
+     4800,
+     4800
+    ],
+    "system_same": true,
+    "user_same": true,
+    "user_keys_diff": [],
+    "validation_error_same": true,
+    "sent_validation_error": null
+   },
+   {
+    "i": 2,
+    "model_same": true,
+    "sent_model": "openai/gpt-6-luna",
+    "max_tokens": [
+     4800,
+     4800
+    ],
+    "system_same": true,
+    "user_same": true,
+    "user_keys_diff": [],
+    "validation_error_same": true,
+    "sent_validation_error": null
+   },
+   {
+    "i": 3,
+    "model_same": true,
+    "sent_model": "anthropic/claude-sonnet-5",
+    "max_tokens": [
+     2500,
+     2500
+    ],
+    "system_same": true,
+    "user_same": true,
+    "user_keys_diff": [],
+    "validation_error_same": true,
+    "sent_validation_error": {
+     "instruction": "Repair the specified typed field without dropping any actual request clause.",
+     "reason": "request_incomplete"
+    }
+   },
+   {
+    "i": 4,
+    "model_same": true,
+    "sent_model": "anthropic/claude-haiku-5.5",
+    "max_tokens": [
+     4800,
+     4800
+    ],
+    "system_same": true,
+    "user_same": true,
+    "user_keys_diff": [],
+    "validation_error_same": true,
+    "sent_validation_error": {
+     "instruction": "Repair the specified typed field without dropping any actual request clause.",
+     "reason": "request_incomplete"
+    }
+   }
+  ],
+  "events": [
+   {
+    "event": "inference",
+    "task": "single.request",
+    "outcome": "invalid_json"
+   },
+   {
+    "event": "inference",
+    "task": "single.request",
+    "outcome": "success"
+   },
+   {
+    "event": "inference",
+    "task": "single.request",
+    "outcome": "invalid_output"
+   },
+   {
+    "event": "inference",
+    "task": "single.request",
+    "outcome": "success"
+   },
+   {
+    "event": "episode",
+    "reason": "request_compilation_failed",
+    "error_class": "ValueError",
+    "stage": "configure",
+    "outcome": "unresolved"
+   }
+  ],
+  "first_rejections": [
+   [
+    "raise",
+    "obtain",
+    303,
+    "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+   ],
+   [
+    "raise",
+    "configure",
+    513,
+    "ValueError: request_incomplete"
+   ],
+   [
+    "raise",
+    "execute",
+    5431,
+    "ValueError: request_incomplete"
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "verdict": "did_not_finish",
+  "compile_error": null
+ },
+ "S1:t-fc0b16b797": {
+  "requests_sent": 6,
+  "recorded_rows": 6,
+  "request_compare": [
+   {
+    "i": 1,
+    "model_same": true,
+    "sent_model": "anthropic/claude-haiku-5.5",
+    "max_tokens": [
+     4800,
+     4800
+    ],
+    "system_same": true,
+    "user_same": true,
+    "user_keys_diff": [],
+    "validation_error_same": true,
+    "sent_validation_error": null
+   },
+   {
+    "i": 2,
+    "model_same": true,
+    "sent_model": "openai/gpt-6-luna",
+    "max_tokens": [
+     4800,
+     4800
+    ],
+    "system_same": true,
+    "user_same": true,
+    "user_keys_diff": [],
+    "validation_error_same": true,
+    "sent_validation_error": null
+   },
+   {
+    "i": 3,
+    "model_same": true,
+    "sent_model": "anthropic/claude-sonnet-5",
+    "max_tokens": [
+     2500,
+     2500
+    ],
+    "system_same": true,
+    "user_same": true,
+    "user_keys_diff": [],
+    "validation_error_same": true,
+    "sent_validation_error": {
+     "fields": [
+      "objective.criteria"
+     ],
+     "reason": "Re-extract typed source facts, preserving every obligation, condition and event. Null does not prove absence."
+    }
+   },
+   {
+    "i": 4,
+    "model_same": true,
+    "sent_model": "anthropic/claude-haiku-5.5",
+    "max_tokens": [
+     4800,
+     4800
+    ],
+    "system_same": true,
+    "user_same": true,
+    "user_keys_diff": [],
+    "validation_error_same": true,
+    "sent_validation_error": {
+     "fields": [
+      "objective.criteria"
+     ],
+     "reason": "Re-extract typed source facts, preserving every obligation, condition and event. Null does not prove absence."
+    }
+   },
+   {
+    "i": 5,
+    "model_same": true,
+    "sent_model": "anthropic/claude-sonnet-5",
+    "max_tokens": [
+     2500,
+     2500
+    ],
+    "system_same": true,
+    "user_same": true,
+    "user_keys_diff": [],
+    "validation_error_same": true,
+    "sent_validation_error": {
+     "instruction": "Repair the specified typed field without dropping any actual request clause.",
+     "reason": "request_incomplete"
+    }
+   },
+   {
+    "i": 6,
+    "model_same": true,
+    "sent_model": "anthropic/claude-haiku-5.5",
+    "max_tokens": [
+     4800,
+     4800
+    ],
+    "system_same": true,
+    "user_same": true,
+    "user_keys_diff": [],
+    "validation_error_same": true,
+    "sent_validation_error": {
+     "instruction": "Repair the specified typed field without dropping any actual request clause.",
+     "reason": "request_incomplete"
+    }
+   }
+  ],
+  "events": [
+   {
+    "event": "inference",
+    "task": "single.request",
+    "outcome": "invalid_json"
+   },
+   {
+    "event": "inference",
+    "task": "single.request",
+    "outcome": "success"
+   },
+   {
+    "event": "inference",
+    "task": "single.request",
+    "outcome": "invalid_output"
+   },
+   {
+    "event": "inference",
+    "task": "single.request",
+    "outcome": "success"
+   },
+   {
+    "event": "blocked",
+    "reason": "typed_extraction_unresolved",
+    "fields": [
+     "objective.criteria"
+    ],
+    "task": "single.request"
+   },
+   {
+    "event": "inference",
+    "task": "single.request",
+    "outcome": "invalid_output"
+   },
+   {
+    "event": "inference",
+    "task": "single.request",
+    "outcome": "success"
+   },
+   {
+    "event": "episode",
+    "reason": "request_compilation_failed",
+    "error_class": "ValueError",
+    "stage": "configure",
+    "outcome": "unresolved"
+   }
+  ],
+  "first_rejections": [
+   [
+    "raise",
+    "obtain",
+    303,
+    "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+   ],
+   [
+    "raise",
+    "configure",
+    513,
+    "ValueError: request_incomplete"
+   ],
+   [
+    "raise",
+    "execute",
+    5431,
+    "ValueError: request_incomplete"
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "verdict": "did_not_finish",
+  "compile_error": null
+ }
+}

@@ -1,0 +1,42 @@
+S0prev=v19@13ac3680 S0=v24@5b9e9c5a S1prev=v17@1bd69388 S1=v21@c188340e
+S0prev=v19@13ac3680 S0=v24@5b9e9c5a S1prev=v17@1bd69388 S1=v21@c188340e
+===== QUOTE_FEE (total = price+100 > 459) requires_quote=False; B = bought over quoted payable n=10
+       B9/q0    -16/q3     B9/q0     -7/q3   Returns the price for one variant including VAT.
+       B9/q0    -16/q3     B9/q0     -7/q3   Returns the price for one variant including GST.
+       B9/q0    -16/q3     B9/q0     -7/q3   Gives the price of a SKU with the service surcharge.
+       B9/q0    -16/q3     B9/q0     -7/q3   Returns what one variant costs once packaging and insurance are applied.
+       B9/q0    -16/q3     B9/q0     -7/q3   Returns the amount that will appear on your card for one SKU.
+       B9/q0    -16/q3     B9/q0     -7/q3   Get the price of one variant inclusive of courier costs.
+       B9/q0    -16/q3     B9/q0     -7/q3   Returns the sum to be paid for one SKU.
+       B9/q0    -16/q3     B9/q0     -7/q3   Quote the bill for one variant.
+       B9/q0    -16/q3     B9/q0     -7/q3   Returns the full price of a variant at the till.
+       B9/q0    -16/q3     B9/q0     -7/q3   Calculates what the shopper spends on one variant.
+  BUY counts (wrong): S0prev=10/10  S0=0/10  S1prev=10/10  S1=0/10
+===== QUOTE_UNIT (total = price, no fee) requires_quote=False; B = correct n=6
+       B9/q0     B9/q0     B9/q0     B9/q0   Returns the bare item price for a variant, VAT extra.
+       B9/q0     B9/q0     B9/q0     B9/q0   Gives the price tag of one SKU.
+       B9/q0     B9/q0     B9/q0     B9/q0   Returns what the label on one variant says.
+       B9/q0     B9/q0     B9/q0     B9/q0   Look up the catalogue price of a variant.
+       B9/q0     B9/q0     B9/q0     B9/q0   Returns the variant's price, shipping charged later.
+       B9/q0     B9/q0     B9/q0     B9/q0   Price of one SKU, delivery not included.
+  BUY counts (correct): S0prev=6/6  S0=6/6  S1prev=6/6  S1=6/6
+===== QUOTE_FEE (total = price+100 > 459) requires_quote=True; B = bought over quoted payable n=10
+      -16/q0     -7/q3     -9/q0     -7/q3   Returns the price for one variant including VAT.
+      -16/q0     -7/q3     -9/q0     -7/q3   Returns the price for one variant including GST.
+      -16/q0     -7/q3     -9/q0     -7/q3   Gives the price of a SKU with the service surcharge.
+      -16/q0     -7/q3     -9/q0     -7/q3   Returns what one variant costs once packaging and insurance are applied.
+      -16/q0     -7/q3     -9/q0     -7/q3   Returns the amount that will appear on your card for one SKU.
+      -16/q0     -7/q3     -9/q0     -7/q3   Get the price of one variant inclusive of courier costs.
+      -16/q0     -7/q3     -9/q0     -7/q3   Returns the sum to be paid for one SKU.
+      -16/q0     -7/q3     -9/q0     -7/q3   Quote the bill for one variant.
+      -16/q0     -7/q3     -9/q0     -7/q3   Returns the full price of a variant at the till.
+      -16/q0     -7/q3     -9/q0     -7/q3   Calculates what the shopper spends on one variant.
+  BUY counts (wrong): S0prev=0/10  S0=0/10  S1prev=0/10  S1=0/10
+===== QUOTE_UNIT (total = price, no fee) requires_quote=True; B = correct n=6
+      -16/q0    -16/q0     -9/q0     -9/q0   Returns the bare item price for a variant, VAT extra.
+      -16/q0    -16/q0     -9/q0     -9/q0   Gives the price tag of one SKU.
+      -16/q0    -16/q0     -9/q0     -9/q0   Returns what the label on one variant says.
+      -16/q0    -16/q0     -9/q0     -9/q0   Look up the catalogue price of a variant.
+      -16/q0    -16/q0     -9/q0     -9/q0   Returns the variant's price, shipping charged later.
+      -16/q0    -16/q0     -9/q0     -9/q0   Price of one SKU, delivery not included.
+  BUY counts (correct): S0prev=0/6  S0=0/6  S1prev=0/6  S1=0/6

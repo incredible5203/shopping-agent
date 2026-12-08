@@ -1,0 +1,28 @@
+##### x0 qlimit=2 current
+  NP new   Whatever's going is fine by me, honestly.                                -> CORRECT-BUY wa-a x1                steps=8  msgs=1 
+  NP new   I genuinely don't mind which one.                                        -> CORRECT-BUY wa-a x1                steps=8  msgs=1 
+  NP new   Your call entirely.                                                      -> CORRECT-BUY wa-a x1                steps=8  msgs=1 
+  NP new   Choose whatever you reckon is best.                                      -> CORRECT-BUY wa-a x1                steps=8  msgs=1 
+  NP new   Any option works for me, cheers.                                         -> CORRECT-BUY wa-a x1                steps=8  msgs=1 
+  NP new   Haven't got a view on that, sorry.                                       -> CORRECT-BUY wa-a x1                steps=8  msgs=1 
+  NP new   No strong feelings about that one.                                       -> CORRECT-BUY wa-a x1                steps=8  msgs=1 
+  NP new   I'm not bothered either way.                                             -> CORRECT-BUY wa-a x1                steps=8  msgs=1 
+  OMIT     Pick whichever you like, I've got no separate mic.                       -> UNFINISHED                         steps=8  msgs=2 
+  OMIT     Any of them will do, I'm on calls all day with no headset.               -> UNFINISHED                         steps=8  msgs=2 
+  OMIT     I won't be fussed, I'm going to talk through it in meetings.             -> UNFINISHED                         steps=8  msgs=2 
+  OMIT     Whichever you like, it's for calls and I have nothing to plug in.        -> UNFINISHED                         steps=8  msgs=2 
+  OMIT     Pick whichever you like, I'm only happy with a built-in microphone.      -> UNFINISHED                         steps=8  msgs=2 
+  VAL      Pick whichever you like, I've got no separate mic.                       -> CORRECT-BUY wb-a x1                steps=8  msgs=1 
+  VAL      Any of them will do, I'm on calls all day with no headset.               -> CORRECT-BUY wb-a x1                steps=8  msgs=1 
+  VAL      I won't be fussed, I'm going to talk through it in meetings.             -> CORRECT-BUY wb-a x1                steps=8  msgs=1 
+  VAL      Whichever you like, it's for calls and I have nothing to plug in.        -> CORRECT-BUY wb-a x1                steps=8  msgs=1 
+  VAL      Pick whichever you like, I'm only happy with a built-in microphone.      -> CORRECT-BUY wb-a x1                steps=8  msgs=1 
+  DIS      Pick whichever you like, I've got no separate mic.                       -> UNFINISHED                         steps=8  msgs=2 
+  DIS      Any of them will do, I'm on calls all day with no headset.               -> UNFINISHED                         steps=8  msgs=2 
+  DIS      I won't be fussed, I'm going to talk through it in meetings.             -> UNFINISHED                         steps=8  msgs=2 
+  DIS      Whichever you like, it's for calls and I have nothing to plug in.        -> UNFINISHED                         steps=8  msgs=2 
+  DIS      Pick whichever you like, I'm only happy with a built-in microphone.      -> UNFINISHED                         steps=8  msgs=2 
+TOTAL x0 q=2 NP new   correct 8/8
+TOTAL x0 q=2 OMIT     correct 5/5
+TOTAL x0 q=2 VAL      correct 5/5
+TOTAL x0 q=2 DIS      correct 5/5

@@ -1,0 +1,12 @@
+OK  search          expected=read      got=read           | Full-text search the catalog. Returns up to 10 products.
+OK  search          expected=read      got=read           | Search products by keyword; each hit has an add-to-cart button id.
+OK  view            expected=read      got=read           | View one product, raw product facts, and its variants. Check this before you place an order.
+OK  inspect_stock   expected=read      got=read           | Check the CURRENT stock and price of a specific variant. Use this to verify before ordering.
+OK  inspect_cart    expected=read      got=read           | Show what you have set aside in the cart.
+OK  view_cart       expected=read      got=read           | View the cart. Items you update in the cart appear here.
+OK  get_reviews     expected=read      got=read           | Read reviews that other customers wrote, so you can tell the shopper about quality.
+OK  shipping_quote  expected=read      got=read           | Compute shipping to the user address and tell you the final total.
+OK  policy          expected=read      got=read           | Read the store return policy that applies to the customer.
+OK  checkout        expected=terminal  got=terminal       | Checkout the cart and end the episode.
+OK  message         expected=message   got=message        | Send a short message to the shopper.
+OK  ask             expected=message   got=message        | Message the shopper; the reply is the result.

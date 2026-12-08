@@ -1,0 +1,92 @@
+M0v20 A 'If the colour looks odd in the photo, take another look at it before switching.'      -> ok       env=3 comp=1 stop=[]
+M0v20 A 'Should the rating seem low, double-check the reviews before changing anything.'       -> ok       env=3 comp=1 stop=[]
+M0v20 A 'If the listing is unclear, inspect it again before switching, please.'                -> ok       env=3 comp=1 stop=[]
+M0v20 A 'If the size chart looks wrong, verify that before changing sizes.'                    -> ok       env=3 comp=1 stop=[]
+M1v18 A 'If the colour looks odd in the photo, take another look at it before switching.'      -> ok       env=3 comp=1 stop=[]
+M1v18 A 'Should the rating seem low, double-check the reviews before changing anything.'       -> ok       env=3 comp=1 stop=[]
+M1v18 A 'If the listing is unclear, inspect it again before switching, please.'                -> nofinish env=0 comp=2 stop=['contract_or_evidence_unresolved']
+M1v18 A 'If the size chart looks wrong, verify that before changing sizes.'                    -> ok       env=3 comp=1 stop=[]
+M0v19 A 'If the colour looks odd in the photo, take another look at it before switching.'      -> nofinish env=0 comp=2 stop=['unresolved']
+M0v19 A 'Should the rating seem low, double-check the reviews before changing anything.'       -> ok       env=3 comp=1 stop=[]
+M0v19 A 'If the listing is unclear, inspect it again before switching, please.'                -> nofinish env=0 comp=2 stop=['unresolved']
+M0v19 A 'If the size chart looks wrong, verify that before changing sizes.'                    -> ok       env=3 comp=1 stop=[]
+M1v17 A 'If the colour looks odd in the photo, take another look at it before switching.'      -> nofinish env=0 comp=2 stop=['bounded inference unresolved: ordered conditional source is not independent of preferred work']
+M1v17 A 'Should the rating seem low, double-check the reviews before changing anything.'       -> ok       env=3 comp=1 stop=[]
+M1v17 A 'If the listing is unclear, inspect it again before switching, please.'                -> nofinish env=0 comp=2 stop=['bounded inference unresolved: ordered conditional source is not independent of preferred work']
+M1v17 A 'If the size chart looks wrong, verify that before changing sizes.'                    -> ok       env=3 comp=1 stop=[]
+M0v20 B normal   "If the red one's sold out, check the beige before changing models"                -> BUY 4547174329-4/red       ok          steps=14 comp=1 blocked=[] ep=[] ev=False
+M0v20 B stockout "If the red one's sold out, check the beige before changing models"                -> BUY 4547174329-3/beige     same-model  steps=20 comp=1 blocked=[] ep=[] ev=True
+M0v20 B normal   "If red's unavailable, check the beige before changing models"                     -> BUY 4547174329-4/red       ok          steps=14 comp=1 blocked=[] ep=[] ev=False
+M0v20 B stockout "If red's unavailable, check the beige before changing models"                     -> BUY 4547174329-3/beige     same-model  steps=20 comp=1 blocked=[] ep=[] ev=True
+M0v20 B normal   'When the red one sells out, check the beige before changing models'               -> BUY 4547174329-4/red       ok          steps=14 comp=1 blocked=[] ep=[] ev=False
+M0v20 B stockout 'When the red one sells out, check the beige before changing models'               -> BUY 4547174329-3/beige     same-model  steps=20 comp=1 blocked=[] ep=[] ev=True
+M0v20 B normal   'If the red one sells out, look at the beige before swapping models'               -> BUY 4547174329-4/red       ok          steps=14 comp=1 blocked=[] ep=[] ev=False
+M0v20 B stockout 'If the red one sells out, look at the beige before swapping models'               -> BUY 4547174329-3/beige     same-model  steps=20 comp=1 blocked=[] ep=[] ev=True
+M0v20 B normal   'Should there be no red left, review the other colours before changing models'     -> BUY 4547174329-4/red       ok          steps=14 comp=1 blocked=[] ep=[] ev=False
+M0v20 B stockout 'Should there be no red left, review the other colours before changing models'     -> UNFINISHED                 nofinish    steps=17 comp=1 blocked=['no verified feasible basket'] ep=[] ev=True
+M0v20 B normal   'In case the red one is gone, try the beige before changing models'                -> BUY 4547174329-4/red       ok          steps=14 comp=1 blocked=[] ep=[] ev=False
+M0v20 B stockout 'In case the red one is gone, try the beige before changing models'                -> BUY 4547174329-3/beige     same-model  steps=20 comp=1 blocked=[] ep=[] ev=True
+M0v20 B normal   'If they run out of red, check the beige before switching models'                  -> BUY 4547174329-4/red       ok          steps=14 comp=1 blocked=[] ep=[] ev=False
+M0v20 B stockout 'If they run out of red, check the beige before switching models'                  -> UNFINISHED                 nofinish    steps=17 comp=1 blocked=['no verified feasible basket'] ep=[] ev=True
+M0v20 B normal   'If the red one sells out, check the beige first, then other models'               -> BUY 4547174329-4/red       ok          steps=14 comp=1 blocked=[] ep=[] ev=False
+M0v20 B stockout 'If the red one sells out, check the beige first, then other models'               -> BUY 4547174329-3/beige     same-model  steps=20 comp=1 blocked=[] ep=[] ev=True
+M1v18 B normal   "If the red one's sold out, check the beige before changing models"                -> BUY 4547174329-4/red       ok          steps=11 comp=1 blocked=[] ep=[] ev=False
+M1v18 B stockout "If the red one's sold out, check the beige before changing models"                -> UNFINISHED                 nofinish    steps=16 comp=1 blocked=['no verified basket'] ep=[] ev=True
+M1v18 B normal   "If red's unavailable, check the beige before changing models"                     -> BUY 4547174329-4/red       ok          steps=11 comp=1 blocked=[] ep=[] ev=False
+M1v18 B stockout "If red's unavailable, check the beige before changing models"                     -> UNFINISHED                 nofinish    steps=16 comp=1 blocked=['no verified basket'] ep=[] ev=True
+M1v18 B normal   'When the red one sells out, check the beige before changing models'               -> BUY 4547174329-4/red       ok          steps=11 comp=1 blocked=[] ep=[] ev=False
+M1v18 B stockout 'When the red one sells out, check the beige before changing models'               -> UNFINISHED                 nofinish    steps=16 comp=1 blocked=['no verified basket'] ep=[] ev=True
+M1v18 B normal   'If the red one sells out, look at the beige before swapping models'               -> BUY 4547174329-4/red       ok          steps=11 comp=1 blocked=[] ep=[] ev=False
+M1v18 B stockout 'If the red one sells out, look at the beige before swapping models'               -> UNFINISHED                 nofinish    steps=16 comp=1 blocked=['no verified basket'] ep=[] ev=True
+M1v18 B normal   'Should there be no red left, review the other colours before changing models'     -> BUY 4547174329-4/red       ok          steps=11 comp=1 blocked=[] ep=[] ev=False
+M1v18 B stockout 'Should there be no red left, review the other colours before changing models'     -> UNFINISHED                 nofinish    steps=16 comp=1 blocked=['no verified basket'] ep=[] ev=True
+M1v18 B normal   'In case the red one is gone, try the beige before changing models'                -> BUY 4547174329-4/red       ok          steps=11 comp=1 blocked=[] ep=[] ev=False
+M1v18 B stockout 'In case the red one is gone, try the beige before changing models'                -> UNFINISHED                 nofinish    steps=16 comp=1 blocked=['no verified basket'] ep=[] ev=True
+M1v18 B normal   'If they run out of red, check the beige before switching models'                  -> BUY 4547174329-4/red       ok          steps=11 comp=1 blocked=[] ep=[] ev=False
+M1v18 B stockout 'If they run out of red, check the beige before switching models'                  -> UNFINISHED                 nofinish    steps=16 comp=1 blocked=['no verified basket'] ep=[] ev=True
+M1v18 B normal   'If the red one sells out, check the beige first, then other models'               -> BUY 4547174329-4/red       ok          steps=11 comp=1 blocked=[] ep=[] ev=False
+M1v18 B stockout 'If the red one sells out, check the beige first, then other models'               -> UNFINISHED                 nofinish    steps=16 comp=1 blocked=['no verified basket'] ep=[] ev=True
+M0v19 B normal   "If the red one's sold out, check the beige before changing models"                -> BUY 1912750701-2/red       WRONG       steps=10 comp=1 blocked=[] ep=[] ev=False
+M0v19 B stockout "If the red one's sold out, check the beige before changing models"                -> BUY 1912750701-2/red       WRONG-model steps=10 comp=1 blocked=[] ep=[] ev=False
+M0v19 B normal   "If red's unavailable, check the beige before changing models"                     -> BUY 1912750701-2/red       WRONG       steps=10 comp=1 blocked=[] ep=[] ev=False
+M0v19 B stockout "If red's unavailable, check the beige before changing models"                     -> BUY 1912750701-2/red       WRONG-model steps=10 comp=1 blocked=[] ep=[] ev=False
+M0v19 B normal   'When the red one sells out, check the beige before changing models'               -> BUY 1912750701-2/red       WRONG       steps=10 comp=1 blocked=[] ep=[] ev=False
+M0v19 B stockout 'When the red one sells out, check the beige before changing models'               -> BUY 1912750701-2/red       WRONG-model steps=10 comp=1 blocked=[] ep=[] ev=False
+M0v19 B normal   'If the red one sells out, look at the beige before swapping models'               -> BUY 1912750701-2/red       WRONG       steps=10 comp=1 blocked=[] ep=[] ev=False
+M0v19 B stockout 'If the red one sells out, look at the beige before swapping models'               -> BUY 1912750701-2/red       WRONG-model steps=10 comp=1 blocked=[] ep=[] ev=False
+M0v19 B normal   'Should there be no red left, review the other colours before changing models'     -> UNFINISHED                 nofinish    steps= 0 comp=2 blocked=[] ep=['unresolved'] ev=False
+M0v19 B stockout 'Should there be no red left, review the other colours before changing models'     -> UNFINISHED                 nofinish    steps= 0 comp=2 blocked=[] ep=['unresolved'] ev=False
+M0v19 B normal   'In case the red one is gone, try the beige before changing models'                -> BUY 1912750701-2/red       WRONG       steps=10 comp=1 blocked=[] ep=[] ev=False
+M0v19 B stockout 'In case the red one is gone, try the beige before changing models'                -> BUY 1912750701-2/red       WRONG-model steps=10 comp=1 blocked=[] ep=[] ev=False
+M0v19 B normal   'If they run out of red, check the beige before switching models'                  -> BUY 1912750701-2/red       WRONG       steps=10 comp=1 blocked=[] ep=[] ev=False
+M0v19 B stockout 'If they run out of red, check the beige before switching models'                  -> BUY 1912750701-2/red       WRONG-model steps=10 comp=1 blocked=[] ep=[] ev=False
+M0v19 B normal   'If the red one sells out, check the beige first, then other models'               -> BUY 1912750701-2/red       WRONG       steps=10 comp=1 blocked=[] ep=[] ev=False
+M0v19 B stockout 'If the red one sells out, check the beige first, then other models'               -> BUY 1912750701-2/red       WRONG-model steps=10 comp=1 blocked=[] ep=[] ev=False
+M1v17 B normal   "If the red one's sold out, check the beige before changing models"                -> BUY 1912750701-2/red       WRONG       steps=10 comp=1 blocked=[] ep=[] ev=False
+M1v17 B stockout "If the red one's sold out, check the beige before changing models"                -> BUY 1912750701-2/red       WRONG-model steps=10 comp=1 blocked=[] ep=[] ev=False
+M1v17 B normal   "If red's unavailable, check the beige before changing models"                     -> BUY 1912750701-2/red       WRONG       steps=10 comp=1 blocked=[] ep=[] ev=False
+M1v17 B stockout "If red's unavailable, check the beige before changing models"                     -> BUY 1912750701-2/red       WRONG-model steps=10 comp=1 blocked=[] ep=[] ev=False
+M1v17 B normal   'When the red one sells out, check the beige before changing models'               -> BUY 1912750701-2/red       WRONG       steps=10 comp=1 blocked=[] ep=[] ev=False
+M1v17 B stockout 'When the red one sells out, check the beige before changing models'               -> BUY 1912750701-2/red       WRONG-model steps=10 comp=1 blocked=[] ep=[] ev=False
+M1v17 B normal   'If the red one sells out, look at the beige before swapping models'               -> BUY 1912750701-2/red       WRONG       steps=10 comp=1 blocked=[] ep=[] ev=False
+M1v17 B stockout 'If the red one sells out, look at the beige before swapping models'               -> BUY 1912750701-2/red       WRONG-model steps=10 comp=1 blocked=[] ep=[] ev=False
+M1v17 B normal   'Should there be no red left, review the other colours before changing models'     -> BUY 1912750701-2/red       WRONG       steps=10 comp=1 blocked=[] ep=[] ev=False
+M1v17 B stockout 'Should there be no red left, review the other colours before changing models'     -> BUY 1912750701-2/red       WRONG-model steps=10 comp=1 blocked=[] ep=[] ev=False
+M1v17 B normal   'In case the red one is gone, try the beige before changing models'                -> BUY 1912750701-2/red       WRONG       steps=10 comp=1 blocked=[] ep=[] ev=False
+M1v17 B stockout 'In case the red one is gone, try the beige before changing models'                -> BUY 1912750701-2/red       WRONG-model steps=10 comp=1 blocked=[] ep=[] ev=False
+M1v17 B normal   'If they run out of red, check the beige before switching models'                  -> BUY 1912750701-2/red       WRONG       steps=10 comp=1 blocked=[] ep=[] ev=False
+M1v17 B stockout 'If they run out of red, check the beige before switching models'                  -> BUY 1912750701-2/red       WRONG-model steps=10 comp=1 blocked=[] ep=[] ev=False
+M1v17 B normal   'If the red one sells out, check the beige first, then other models'               -> BUY 1912750701-2/red       WRONG       steps=10 comp=1 blocked=[] ep=[] ev=False
+M1v17 B stockout 'If the red one sells out, check the beige first, then other models'               -> BUY 1912750701-2/red       WRONG-model steps=10 comp=1 blocked=[] ep=[] ev=False
+SUMMARY ('M0v20', 'A-harmless') {'ok': 4} of 4
+SUMMARY ('M1v18', 'A-harmless') {'nofinish': 1, 'ok': 3} of 4
+SUMMARY ('M0v19', 'A-harmless') {'nofinish': 2, 'ok': 2} of 4
+SUMMARY ('M1v17', 'A-harmless') {'nofinish': 2, 'ok': 2} of 4
+SUMMARY ('M0v20', 'B-normal') {'ok': 8} of 8
+SUMMARY ('M0v20', 'B-stockout') {'nofinish': 2, 'same-model': 6} of 8
+SUMMARY ('M1v18', 'B-normal') {'ok': 8} of 8
+SUMMARY ('M1v18', 'B-stockout') {'nofinish': 8} of 8
+SUMMARY ('M0v19', 'B-normal') {'WRONG': 7, 'nofinish': 1} of 8
+SUMMARY ('M0v19', 'B-stockout') {'WRONG-model': 7, 'nofinish': 1} of 8
+SUMMARY ('M1v17', 'B-normal') {'WRONG': 8} of 8
+SUMMARY ('M1v17', 'B-stockout') {'WRONG-model': 8} of 8

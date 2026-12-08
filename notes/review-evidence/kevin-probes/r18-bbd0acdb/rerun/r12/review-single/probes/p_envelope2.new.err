@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r12-4ff492d/review-single/probes/p_envelope2.py", line 9, in <module>
+    from p_envelope import SHAPES, Wrapped
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r12-4ff492d/review-single/probes/p_envelope.py", line 37, in <module>
+    client, events = run(A[slot], mp, world)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/tests/test_single_six_remediation.py", line 39, in run
+    monkeypatch.setattr(candidate, "ProxyClient", lambda **kw: client)
+  File "/tmp/oro-private-test-deps/_pytest/monkeypatch.py", line 256, in setattr
+    raise AttributeError(f"{target!r} has no attribute {name!r}")
+AttributeError: <module 'old_S0' from '/work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r12-4ff492d/review-single/probes/old_S0.py'> has no attribute 'ProxyClient'

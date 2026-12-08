@@ -1,0 +1,4 @@
+x0:v18 rows=470 event=430 insist-red -> UNFINISHED       steps=10 red_belief=Measure(amount=Decimal('470'), unit='php') tail=['add_to_cart(h1-r)', 'view(h1)', 'message(For the requested it)']
+x0:v18 rows=470 event=430 natural    -> UNFINISHED       steps=11 red_belief=Measure(amount=Decimal('470'), unit='php') tail=['add_to_cart(h1-r)', 'view(h1)', 'add_to_cart(h2-b)', 'message(For the requested it)']
+x0:v18 rows=430 event=470 insist-red -> BUY h1-r@430     steps=10 red_belief=Measure(amount=Decimal('430'), unit='php') tail=['add_to_cart(h1-r)', 'view(h1)', 'place_test_order(h1-r)']
+x0:v18 rows=430 event=470 natural    -> BUY h1-r@430     steps=10 red_belief=Measure(amount=Decimal('430'), unit='php') tail=['add_to_cart(h1-r)', 'view(h1)', 'place_test_order(h1-r)']

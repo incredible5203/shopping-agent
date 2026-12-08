@@ -1,0 +1,3 @@
+[agent.py] sanity | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=5 msgs=1 calls=3 stop=[] esc=None hung=False cpu=0.07s 
+['search{"query": "widget"}', 'view{"product_id": "a"}', 'message{"content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"}', 'view{"product_id": "a"}', 'buy{"product_id": "a", "quantity": 1}']
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes.'

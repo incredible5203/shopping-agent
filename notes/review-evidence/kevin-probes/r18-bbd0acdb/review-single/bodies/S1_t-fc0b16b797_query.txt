@@ -1,0 +1,129 @@
+Only what's actually on the shelf, nothing that's still waiting in the wings. I can spend 2150 US cents, and not a cent over. I want a pair of prescription glasses where the power lenses go up to +/- 6.00. Among those that fit, the cheapest one gets the lead role. Total of 3 messages from your side, no more. I'm relieved to be ordering at last; my old pair's had its final curtain call. Wrap up inside 38 steps, otherwise it doesn't count. On lens color, it's clear or multicolor, nothing else. Nothing found? Just say so, and don't offer a substitute.
+
+TOOLS:
+[
+{
+"description": "Keyword search over the whole store. Every listing whose name, aisle_name or brand contains all the words of free_search_for is returned, four per page in relevance order. count_count is the total number of matching listings. To read the next page, call again with the same free_search_for and pass further as token_token; further is null on the last page. Every price and grand_total_cost is an integer number of US cents.",
+"name": "find_goods",
+"parameters": {
+"additionalProperties": false,
+"properties": {
+"free_search_for": {
+"type": "string"
+},
+"token_token": {
+"type": "string"
+}
+},
+"required": [
+"free_search_for"
+],
+"type": "object"
+}
+},
+{
+"description": "Open one listing by its id and return its full current record: facts, price and whether it is on the shelf (stock_ok). Every price and grand_total_cost is an integer number of US cents.",
+"name": "detail_product",
+"parameters": {
+"additionalProperties": false,
+"properties": {
+"chosen_item_id": {
+"type": "string"
+}
+},
+"required": [
+"chosen_item_id"
+],
+"type": "object"
+}
+},
+{
+"description": "Send one message to the customer and receive their reply as value. Each message counts against the message limit stated in the request.",
+"name": "contact_customer",
+"parameters": {
+"additionalProperties": false,
+"properties": {
+"note_text": {
+"type": "string"
+}
+},
+"required": [
+"note_text"
+],
+"type": "object"
+}
+},
+{
+"description": "Show the current trolley lines and grand_total_cost. Every price and grand_total_cost is an integer number of US cents.",
+"name": "trolley_contents",
+"parameters": {
+"additionalProperties": false,
+"properties": {},
+"required": [],
+"type": "object"
+}
+},
+{
+"description": "Add a listing to the trolley. how_many is the number of units added.",
+"name": "put_in_trolley",
+"parameters": {
+"additionalProperties": false,
+"properties": {
+"chosen_item_id": {
+"type": "string"
+},
+"how_many": {
+"minimum": 1,
+"type": "integer"
+}
+},
+"required": [
+"chosen_item_id",
+"how_many"
+],
+"type": "object"
+}
+},
+{
+"description": "Remove a listing from the trolley.",
+"name": "take_from_trolley",
+"parameters": {
+"additionalProperties": false,
+"properties": {
+"chosen_item_id": {
+"type": "string"
+}
+},
+"required": [
+"chosen_item_id"
+],
+"type": "object"
+}
+},
+{
+"description": "Buy everything currently in the trolley. Ends the session.",
+"name": "settle_trolley",
+"parameters": {
+"additionalProperties": false,
+"properties": {},
+"required": [],
+"type": "object"
+}
+},
+{
+"description": "End the session without buying anything; reason_note is shown to the customer.",
+"name": "walk_away",
+"parameters": {
+"additionalProperties": false,
+"properties": {
+"reason_note": {
+"type": "string"
+}
+},
+"required": [
+"reason_note"
+],
+"type": "object"
+}
+}
+]

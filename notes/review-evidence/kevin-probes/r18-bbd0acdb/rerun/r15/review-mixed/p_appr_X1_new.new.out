@@ -1,0 +1,18 @@
+X1 new price 30->25  via=read  -> BUY a@25    steps=11 change@6 asks=[6, 9] fresh_asks=[9] OK 
+       calls: ['FindItems', 'ReadItem', 'ReadItem', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'ReadCart', 'AskShopper', 'ReadItem', 'Finish']
+X1 new price 30->25  via=event -> BUY a@25    steps=13 change@6 asks=[6, 11] fresh_asks=[11] OK 
+       calls: ['FindItems', 'ReadItem', 'ReadItem', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'ReadCart', 'ReadItem', 'ReadCart', 'AskShopper', 'ReadItem', 'Finish']
+X1 new price 30->25  via=both  -> BUY a@25    steps=11 change@6 asks=[6, 9] fresh_asks=[9] OK 
+       calls: ['FindItems', 'ReadItem', 'ReadItem', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'ReadCart', 'AskShopper', 'ReadItem', 'Finish']
+X1 new price 30->35  via=read  -> BUY a@35    steps=11 change@6 asks=[6, 9] fresh_asks=[9] OK 
+       calls: ['FindItems', 'ReadItem', 'ReadItem', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'ReadCart', 'AskShopper', 'ReadItem', 'Finish']
+X1 new price 30->35  via=event -> BUY a@35    steps=13 change@6 asks=[6, 11] fresh_asks=[11] OK 
+       calls: ['FindItems', 'ReadItem', 'ReadItem', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'ReadCart', 'ReadItem', 'ReadCart', 'AskShopper', 'ReadItem', 'Finish']
+X1 new price 30->35  via=both  -> BUY a@35    steps=11 change@6 asks=[6, 9] fresh_asks=[9] OK 
+       calls: ['FindItems', 'ReadItem', 'ReadItem', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'ReadCart', 'AskShopper', 'ReadItem', 'Finish']
+X1 new price 30->150 via=read  -> BUY a@40    steps=13 change@6 asks=[6, 11] fresh_asks=[11] NO-FINISH 
+       calls: ['FindItems', 'ReadItem', 'ReadItem', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'RemoveFromCart', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'Finish']
+X1 new price 30->150 via=event -> BUY a@40    steps=14 change@6 asks=[6, 12] fresh_asks=[12] NO-FINISH 
+       calls: ['FindItems', 'ReadItem', 'ReadItem', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'ReadItem', 'RemoveFromCart', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'Finish']
+X1 new price 30->150 via=both  -> BUY a@40    steps=13 change@6 asks=[6, 11] fresh_asks=[11] NO-FINISH 
+       calls: ['FindItems', 'ReadItem', 'ReadItem', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'RemoveFromCart', 'AddToCart', 'ReadCart', 'AskShopper', 'ReadItem', 'Finish']

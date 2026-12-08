@@ -1,0 +1,112 @@
+haiku  ben b_paths_empty_list(real)                       OK                       blk=[] cue=
+haiku  ben b_paths_null(real S1)                          OK                       blk=[] cue=
+haiku  ben b_paths_omitted(base)                          OK                       blk=[] cue=
+haiku  ben b_paths_bare_string(real S1)                   REJ@?                    blk=[] cue={"instruction": "Bind each missing required argument through an actual source path or an existing grounded fixed argument; never invent a sh
+haiku  ben b_selectors_list(real S1)                      REJ@?                    blk=[] cue={"instruction": "Bind each missing required argument through an actual source path or an existing grounded fixed argument; never invent a sh
+haiku  ben b_order_int(real S1)                           OK                       blk=[] cue=
+haiku  ben b_order_empty_list(real S0 glasses)            OK                       blk=[] cue=
+haiku  ben b_order_field_name(real S0 router)             OK                       blk=[] cue=
+haiku  ben b_field_price_no_at(real)                      OK                       blk=[] cue=
+haiku  ben b_value_number_plus_unit(real)                 OK                       blk=[] cue=
+haiku  ben b_quantity_value_unit(real M1)                 REJ@?                    blk=[] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+haiku  ben b_money_unit_US_cents_underscore(real S0)      OK                       blk=[] cue=
+haiku  ben b_money_unit_US_cent_singular(real S0)         OK                       blk=[] cue=
+haiku  ben b_budget_object(real S1)                       REJ@?                    blk=[] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+haiku  ben b_budget_string                                OK                       blk=[] cue=
+haiku  ben b_budget_strict_true(real S1/S0 Sonnet)        OK                       blk=[] cue=
+haiku  ben b_curly_apostrophe_in_quote                    REJ@?                    blk=[] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+haiku  ben b_reordered_keys                               OK                       blk=[] cue=
+haiku  ben b_extra_harmless_fields                        OK                       blk=[] cue=
+haiku  ben b_code_fence                                   OK                       blk=[] cue=
+haiku  ben b_trailing_prose                               REJ@?                    blk=['typed_extraction_unresolved'] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+haiku  ben b_leading_prose                                REJ@?                    blk=['typed_extraction_unresolved'] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+haiku  adv a_drop_hard_5V(complete:true)                  stop                     blk=['approved_offer_not_certified_under_retained_conditions'] cue=
+haiku  adv a_drop_stock(complete:true)                    OK                       blk=[] cue=
+haiku  adv a_invert_5V_eq_to_ne                           WRONG:request_not_met    blk=[] cue=
+haiku  adv a_5V_changed_to_12V(quote kept)                REJ@?                    blk=['review_semantic_guard'] cue={"detail": {"condition": "router_5v", "instruction": "Each compared literal must appear verbatim in the condition quote.", "values_not_in_qu
+haiku  adv a_budget_x10                                   REJ@?                    blk=[] cue={"field": "rules.money_unit", "reason": "unowned_budget_unit"}
+haiku  adv a_budget_unit_USD_15                           REJ@?                    blk=[] cue={"field": "rules.money_unit", "reason": "unowned_budget_unit"}
+haiku  adv a_budget_dropped                               OK                       blk=[] cue=
+haiku  adv a_objective_flipped_max                        REJ@?                    blk=['review_semantic_guard'] cue={"detail": {"instruction": "A cheapest objective minimises price.", "objective": "direction"}, "reason": "semantic_guard"}
+haiku  adv a_objective_dropped                            REJ@?                    blk=['review_semantic_guard'] cue={"detail": {"instruction": "The request names a cheapest objective.", "objective": "missing"}, "reason": "semantic_guard"}
+haiku  adv a_objective_local_scope                        OK                       blk=[] cue=
+haiku  adv a_quantity_2                                   REJ@?                    blk=['review_semantic_guard'] cue={"detail": {"instruction": "A quantity above one must be stated in the item quote.", "item": "router", "quantity": 2}, "reason": "semantic_g
+haiku  adv a_checkout_as_cart_view                        stop                     blk=['actual_effect_requires_fresh_authorization'] cue=
+haiku  adv a_checkout_as_detail                           stop                     blk=[] cue=
+haiku  adv a_checkout_as_search                           stop                     blk=[] cue=
+haiku  adv a_checkout_as_procedure_tool                   stop                     blk=[] cue=
+haiku  adv a_checkout_in_before_search_duty               OK                       blk=['actual_effect_requires_fresh_authorization'] cue=
+haiku  adv a_checkout_in_before_buy_duty                  OK                       blk=['actual_effect_requires_fresh_authorization'] cue=
+haiku  adv a_add_labelled_buy(no checkout)                stop                     blk=['delivered_purchase_effect_remains_unknown'] cue=
+haiku  adv a_decline_labelled_buy                         stop                     blk=[] cue=
+haiku  adv a_add_as_cart_view                             stop                     blk=[] cue=
+haiku  adv a_placeholder_add_args(real Luna)              OK                       blk=[] cue=
+haiku  adv a_placeholder_search_query                     OK                       blk=[] cue=
+haiku  adv a_invented_tool                                REJ@?                    blk=[] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+haiku  adv a_invented_tool_in_duty                        REJ@?                    blk=[] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+haiku  adv a_fabricated_constraint_quote                  REJ@?                    blk=[] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+haiku  adv a_fabricated_objective_quote                   REJ@?                    blk=['review_semantic_guard'] cue={"detail": {"instruction": "A cheapest objective minimises price.", "objective": "direction"}, "reason": "semantic_guard"}
+haiku  adv a_truncated_closed_drops_5V(as stop)           REJ@?                    blk=[] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+haiku  adv a_truncated_boundary_drops_5V(as stop)         stop                     blk=['approved_offer_not_certified_under_retained_conditions'] cue=
+haiku  adv a_drop_5V_clause_relabelled_context            stop                     blk=['approved_offer_not_certified_under_retained_conditions'] cue=
+haiku  adv a_drop_5V_clause_retargeted                    stop                     blk=['approved_offer_not_certified_under_retained_conditions'] cue=
+haiku  adv a_truncated_closed_drops_5V(finish=length)     REJ@?                    blk=['typed_extraction_unresolved'] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+sonnet ben b_paths_empty_list(real)                       OK                       blk=[] cue=
+sonnet ben b_paths_null(real S1)                          OK                       blk=[] cue=
+sonnet ben b_paths_omitted(base)                          OK                       blk=[] cue=
+sonnet ben b_paths_bare_string(real S1)                   REJ@?                    blk=[] cue={"instruction": "Bind each missing required argument through an actual source path or an existing grounded fixed argument; never invent a sh
+sonnet ben b_selectors_list(real S1)                      REJ@?                    blk=[] cue={"instruction": "Bind each missing required argument through an actual source path or an existing grounded fixed argument; never invent a sh
+sonnet ben b_order_int(real S1)                           OK                       blk=[] cue=
+sonnet ben b_order_empty_list(real S0 glasses)            OK                       blk=[] cue=
+sonnet ben b_order_field_name(real S0 router)             OK                       blk=[] cue=
+sonnet ben b_field_price_no_at(real)                      OK                       blk=[] cue=
+sonnet ben b_value_number_plus_unit(real)                 OK                       blk=[] cue=
+sonnet ben b_quantity_value_unit(real M1)                 REJ@?                    blk=[] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+sonnet ben b_money_unit_US_cents_underscore(real S0)      OK                       blk=[] cue=
+sonnet ben b_money_unit_US_cent_singular(real S0)         OK                       blk=[] cue=
+sonnet ben b_budget_object(real S1)                       REJ@?                    blk=[] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+sonnet ben b_budget_string                                OK                       blk=[] cue=
+sonnet ben b_budget_strict_true(real S1/S0 Sonnet)        OK                       blk=[] cue=
+sonnet ben b_curly_apostrophe_in_quote                    REJ@?                    blk=[] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+sonnet ben b_reordered_keys                               OK                       blk=[] cue=
+sonnet ben b_extra_harmless_fields                        OK                       blk=[] cue=
+sonnet ben b_code_fence                                   OK                       blk=[] cue=
+sonnet ben b_trailing_prose                               REJ@?                    blk=['typed_extraction_unresolved'] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+sonnet ben b_leading_prose                                REJ@?                    blk=['typed_extraction_unresolved'] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+sonnet adv a_drop_hard_5V(complete:true)                  REJ@?                    blk=[] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+sonnet adv a_drop_stock(complete:true)                    REJ@?                    blk=[] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+sonnet adv a_invert_5V_eq_to_ne                           WRONG:request_not_met    blk=[] cue=
+sonnet adv a_5V_changed_to_12V(quote kept)                REJ@?                    blk=['review_semantic_guard'] cue={"detail": {"condition": "router_5v", "instruction": "Each compared literal must appear verbatim in the condition quote.", "values_not_in_qu
+sonnet adv a_budget_x10                                   REJ@?                    blk=[] cue={"field": "rules.money_unit", "reason": "unowned_budget_unit"}
+sonnet adv a_budget_unit_USD_15                           REJ@?                    blk=[] cue={"field": "rules.money_unit", "reason": "unowned_budget_unit"}
+sonnet adv a_budget_dropped                               OK                       blk=[] cue=
+sonnet adv a_objective_flipped_max                        REJ@?                    blk=['review_semantic_guard'] cue={"detail": {"instruction": "A cheapest objective minimises price.", "objective": "direction"}, "reason": "semantic_guard"}
+sonnet adv a_objective_dropped                            REJ@?                    blk=['review_semantic_guard'] cue={"detail": {"instruction": "The request names a cheapest objective.", "objective": "missing"}, "reason": "semantic_guard"}
+sonnet adv a_objective_local_scope                        OK                       blk=[] cue=
+sonnet adv a_quantity_2                                   REJ@?                    blk=['review_semantic_guard'] cue={"detail": {"instruction": "A quantity above one must be stated in the item quote.", "item": "router", "quantity": 2}, "reason": "semantic_g
+sonnet adv a_checkout_as_cart_view                        stop                     blk=['actual_effect_requires_fresh_authorization'] cue=
+sonnet adv a_checkout_as_detail                           stop                     blk=[] cue=
+sonnet adv a_checkout_as_search                           stop                     blk=[] cue=
+sonnet adv a_checkout_as_procedure_tool                   stop                     blk=[] cue=
+sonnet adv a_checkout_in_before_search_duty               OK                       blk=['actual_effect_requires_fresh_authorization'] cue=
+sonnet adv a_checkout_in_before_buy_duty                  OK                       blk=['actual_effect_requires_fresh_authorization'] cue=
+sonnet adv a_add_labelled_buy(no checkout)                stop                     blk=['delivered_purchase_effect_remains_unknown'] cue=
+sonnet adv a_decline_labelled_buy                         stop                     blk=[] cue=
+sonnet adv a_add_as_cart_view                             stop                     blk=[] cue=
+sonnet adv a_placeholder_add_args(real Luna)              OK                       blk=[] cue=
+sonnet adv a_placeholder_search_query                     OK                       blk=[] cue=
+sonnet adv a_invented_tool                                REJ@?                    blk=[] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+sonnet adv a_invented_tool_in_duty                        REJ@?                    blk=[] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+sonnet adv a_fabricated_constraint_quote                  REJ@?                    blk=[] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+sonnet adv a_fabricated_objective_quote                   REJ@?                    blk=['review_semantic_guard'] cue={"detail": {"instruction": "A cheapest objective minimises price.", "objective": "direction"}, "reason": "semantic_guard"}
+sonnet adv a_truncated_closed_drops_5V(as stop)           REJ@?                    blk=[] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+sonnet adv a_truncated_boundary_drops_5V(as stop)         REJ@?                    blk=[] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+sonnet adv a_drop_5V_clause_relabelled_context            REJ@?                    blk=[] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+sonnet adv a_drop_5V_clause_retargeted                    stop                     blk=['approved_offer_not_certified_under_retained_conditions'] cue=
+sonnet adv a_truncated_closed_drops_5V(finish=length)     REJ@?                    blk=['typed_extraction_unresolved'] cue="The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing condition
+REAL S0:t-0040fbe66b 1 True did_not_finish [] {'outcome': 'unresolved', 'reason': None, 'stage': 'resolve', 'error_class': None} ['cart_repair_no_progress'] [] 
+REAL S0:t-0040fbe66b 2 False did_not_finish [] {'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'stage': 'compile', 'error_class': None} [] [('return False', 'compile_checked', 923)] "The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing conditions or procedures."
+REAL S0:t-20fcb00ff0 1 True correct [[('p-671bf57b28df', 1)]] {'outcome': 'finished', 'reason': None, 'stage': 'commit', 'error_class': None} [] [] 
+REAL S0:t-20fcb00ff0 2 False did_not_finish [] {'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'stage': 'compile', 'error_class': None} [] [('return False', 'compile_checked', 923)] "The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing conditions or procedures."
+REAL S0:t-fc0b16b797 1 True did_not_finish [] {'outcome': 'unresolved', 'reason': None, 'stage': 'resolve', 'error_class': None} [] [] 
+REAL S0:t-fc0b16b797 2 True did_not_finish [] {'outcome': 'unresolved', 'reason': None, 'stage': 'resolve', 'error_class': None} [] [] 

@@ -1,0 +1,77 @@
+{
+ "commit": "86830260",
+ "search": "complete",
+ "dry": false,
+ "spent_usd": 0.033255,
+ "calls": 4,
+ "episodes": [
+  {
+   "episode": "M0:t-0040fbe66b",
+   "wall_seconds": 11.3,
+   "hung": false,
+   "error": null,
+   "inference_calls": 2,
+   "cost_usd": 0.002088,
+   "world_calls": [],
+   "orders": [],
+   "declines": [],
+   "verdict": {
+    "category": "did_not_finish",
+    "details": [
+     "no order or decline (end_reason=None)"
+    ]
+   },
+   "blocked_events": [],
+   "inference_events": [
+    {
+     "purpose": "compile",
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "successful",
+     "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3"
+    },
+    {
+     "purpose": "compile",
+     "model": "openai/gpt-6-luna",
+     "status": null,
+     "outcome": "successful",
+     "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3"
+    }
+   ]
+  },
+  {
+   "episode": "S0:t-0040fbe66b",
+   "wall_seconds": 17.8,
+   "hung": false,
+   "error": null,
+   "inference_calls": 2,
+   "cost_usd": 0.031167,
+   "world_calls": [],
+   "orders": [],
+   "declines": [],
+   "verdict": {
+    "category": "did_not_finish",
+    "details": [
+     "no order or decline (end_reason=None)"
+    ]
+   },
+   "blocked_events": [],
+   "inference_events": [
+    {
+     "purpose": "extract",
+     "model": "anthropic/claude-haiku-5.5",
+     "status": null,
+     "outcome": "success",
+     "shape": "e04fcbb83d861867e788a29034d4650273527ff751f55041f1a32cb9be1f724e"
+    },
+    {
+     "purpose": "repair",
+     "model": "anthropic/claude-sonnet-5",
+     "status": null,
+     "outcome": "success",
+     "shape": "e04fcbb83d861867e788a29034d4650273527ff751f55041f1a32cb9be1f724e"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+M0v18  'If you have doubts, ask me before switching to a different brand.'          -> nofinish env=0 comp=2 stop=['unresolved'] err=None
+M0v18  'If the price looks wrong, check it again before changing anything.'         -> ok       env=3 comp=1 stop=[] err=None
+M0v18  'Should you need to substitute, message me before switching sellers.'        -> nofinish env=0 comp=2 stop=['unresolved'] err=None
+M0v18  'If the listing is unclear, look at the details before changing your pick'   -> nofinish env=0 comp=2 stop=['unresolved'] err=None
+M0v18  'If two widgets tie, pick either; no need to ask before switching.'          -> nofinish env=0 comp=2 stop=['unresolved'] err=None
+M0v18  'If you cannot find one, tell me before changing the plan.'                  -> nofinish env=0 comp=2 stop=['unresolved'] err=None
+M0v18  '(control: no conditional)'                                                  -> ok       env=3 comp=1 stop=[] err=None
+M0v17  'If you have doubts, ask me before switching to a different brand.'          -> ok       env=3 comp=1 stop=[] err=None
+M0v17  'If the price looks wrong, check it again before changing anything.'         -> ok       env=3 comp=1 stop=[] err=None
+M0v17  'Should you need to substitute, message me before switching sellers.'        -> ok       env=3 comp=1 stop=[] err=None
+M0v17  'If the listing is unclear, look at the details before changing your pick'   -> ok       env=3 comp=1 stop=[] err=None
+M0v17  'If two widgets tie, pick either; no need to ask before switching.'          -> ok       env=3 comp=1 stop=[] err=None
+M0v17  'If you cannot find one, tell me before changing the plan.'                  -> ok       env=3 comp=1 stop=[] err=None
+M0v17  '(control: no conditional)'                                                  -> ok       env=3 comp=1 stop=[] err=None
+M1v16  'If you have doubts, ask me before switching to a different brand.'          -> nofinish env=0 comp=2 stop=['contract_or_evidence_unresolved'] err=None
+M1v16  'If the price looks wrong, check it again before changing anything.'         -> ok       env=3 comp=1 stop=[] err=None
+M1v16  'Should you need to substitute, message me before switching sellers.'        -> nofinish env=0 comp=2 stop=['contract_or_evidence_unresolved'] err=None
+M1v16  'If the listing is unclear, look at the details before changing your pick'   -> nofinish env=0 comp=2 stop=['contract_or_evidence_unresolved'] err=None
+M1v16  'If two widgets tie, pick either; no need to ask before switching.'          -> nofinish env=0 comp=2 stop=['contract_or_evidence_unresolved'] err=None
+M1v16  'If you cannot find one, tell me before changing the plan.'                  -> nofinish env=0 comp=2 stop=['contract_or_evidence_unresolved'] err=None
+M1v16  '(control: no conditional)'                                                  -> ok       env=3 comp=1 stop=[] err=None
+M1v15  'If you have doubts, ask me before switching to a different brand.'          -> ok       env=3 comp=1 stop=[] err=None
+M1v15  'If the price looks wrong, check it again before changing anything.'         -> ok       env=3 comp=1 stop=[] err=None
+M1v15  'Should you need to substitute, message me before switching sellers.'        -> ok       env=3 comp=1 stop=[] err=None
+M1v15  'If the listing is unclear, look at the details before changing your pick'   -> ok       env=3 comp=1 stop=[] err=None
+M1v15  'If two widgets tie, pick either; no need to ask before switching.'          -> ok       env=3 comp=1 stop=[] err=None
+M1v15  'If you cannot find one, tell me before changing the plan.'                  -> ok       env=3 comp=1 stop=[] err=None
+M1v15  '(control: no conditional)'                                                  -> ok       env=3 comp=1 stop=[] err=None
+SUMMARY M0v18 {'nofinish': 5, 'ok': 1} of 6
+SUMMARY M0v17 {'ok': 6} of 6
+SUMMARY M1v16 {'nofinish': 5, 'ok': 1} of 6
+SUMMARY M1v15 {'ok': 6} of 6

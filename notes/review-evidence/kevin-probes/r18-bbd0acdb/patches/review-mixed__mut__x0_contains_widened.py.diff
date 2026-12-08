@@ -1,0 +1,9 @@
+--- bbd0acdb4:implementations/mixed_adaptive/agent.py
++++ review-mixed/mut/x0_contains_widened.py
+@@ -1113,5 +1113,5 @@
+ 
+     def __post_init__(self) -> None:
+-        if self.op not in {'eq', 'ne', 'lt', 'le', 'gt', 'ge', 'one_of'} and not (self.op=='contains' and self.field=='@title'):
++        if self.op not in {'eq', 'ne', 'lt', 'le', 'gt', 'ge', 'one_of'} and not (self.op=='contains'):
+             raise ValueError('unsupported constraint operator')
+         if not isinstance(self.field, str) or not self.field.strip() or (not isinstance(self.item, (str, int))) or isinstance(self.item, bool) or (not str(self.item)):

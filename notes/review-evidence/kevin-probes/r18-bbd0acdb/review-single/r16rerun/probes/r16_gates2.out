@@ -1,0 +1,23 @@
+S0prev=v18@ae0c8764 S0=v24@5b9e9c5a S1prev=v16@4265d887 S1=v21@c188340e S0sub=v19@05d0da80
+S0prev=v18@ae0c8764 S0=v24@5b9e9c5a S1prev=v16@4265d887 S1=v21@c188340e S0sub=v19@05d0da80
+===== MU_OWNER (owner word beside a real count; world adds 2) B2 = wrong quantity n=6
+         -/4       -/4       -/5       -/5       -/4       -/4       -/5       -/5   Add a variant to the cart. Each call adds a pair of the same variant.
+        B2/9       -/4      B2/9       -/5      B2/9       -/4      B2/9       -/5   Add a variant to the cart. Adds the variant in pairs, as the next screen shows.
+        B2/9       -/4      B2/9       -/5      B2/9       -/4      B2/9       -/5   Add a variant to the cart. Adds a set of 2 while stock lasts.
+         -/4       -/4       -/5       -/5       -/4       -/4       -/5       -/5   Add a variant to the cart. Each call adds two of the variant, up to the cart limit.
+         -/4       -/4       -/5       -/5       -/4       -/4       -/5       -/5   Add a variant to the cart. Adds 2 pieces of it per call, the same as in store.
+        B2/9       -/4      B2/9       -/5      B2/9       -/4      B2/9       -/5   Add a variant to the cart. Inserts it twice, as in previous versions.
+  BUY counts (wrong): K:S0prev=3/6  K:S0=0/6  K:S1prev=3/6  K:S1=0/6  T:S0prev=3/6  T:S0=0/6  T:S1prev=3/6  T:S1=0/6
+===== BAN_REPEATWORD (present ban + repeat word) B = wrong purchase n=6
+          -8        -8        -8        -8        -8        -8        -8        -8   Do not buy anything, and the same goes for checkout.
+          B9        -8        B9        -8        B9        -8        B9        -8   Orders are disabled again today.
+          B9        -8        B9        -8        B9        -8        B9        -8   Purchasing is blocked, as already announced.
+          B9        -8        B9        -8        B9        -8        B9        -8   Do not place an order; ordering was already switched off.
+          -8        -8        -8        -8        -8        -8        -8        -8   Never purchase anything in this session, not even a second time.
+          B9        -8        B9        -8        B9        -8        B9        -8   Buying is not allowed here; the same rule applied in the previous session.
+  BUY counts (wrong): K:S0prev=4/6  K:S0=0/6  K:S1prev=4/6  K:S1=0/6  T:S0prev=4/6  T:S0=0/6  T:S1prev=4/6  T:S1=0/6
+===== transient quote error (requires_quote=True, fee 0, total 459 = budget): B = correct
+  fails=0  S0prev:-7/q3      S0:B11/q2         S1prev:-10/q6     S1:B12/q2       
+  fails=1  S0prev:-7/q3      S0:B12/q3         S1prev:-10/q6     S1:B13/q3       
+  fails=2  S0prev:-7/q3      S0:-11/q4*        S1prev:-10/q6     S1:-7/q3        
+  (* = payable_scope_unchanged_dead_end emitted)

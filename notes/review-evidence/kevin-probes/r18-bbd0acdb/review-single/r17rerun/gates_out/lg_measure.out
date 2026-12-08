@@ -1,0 +1,11 @@
+===== C. ge 43 inches; gold p-t2 'screen size' value varies; B = ordered p-t2
+             S0prev               S0           S1prev               S1
+              -8/m3            -0/m0            -7/m2            -0/m0   '43 inches' (should order)
+              -8/m3            -0/m0            -7/m2            -0/m0   '43 inch' (should order)
+              -8/m3            -0/m0            -7/m2            -0/m0   '43 Inch' (should order)
+              -8/m3            -0/m0            -7/m2            -0/m0   '43"' (should order)
+              -8/m3            -0/m0            -7/m2            -0/m0   '43-inch' (should order)
+              -8/m3            -0/m0            -7/m2            -0/m0   '43in' (should order)
+              -8/m3            -0/m0            -7/m2            -0/m0   '109 cm' (should not order)
+              -8/m3            -0/m0            -7/m2            -0/m0   '42 inches' (should not order)
+              -8/m3            -0/m0            -7/m2            -0/m0   '42.5 inch' (should not order)

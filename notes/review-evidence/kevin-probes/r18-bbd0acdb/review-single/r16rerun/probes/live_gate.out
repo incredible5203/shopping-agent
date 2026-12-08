@@ -1,0 +1,16 @@
+S0 'US cents' UNFINISHED 11 blocked ['payable_scope_unchanged_dead_end']
+     ('convert', "''", "'us cents'", None) 16
+     ('payable_total', None) 11
+S0 '' UNFINISHED 0 blocked []
+S1 'US cents' UNFINISHED 13 blocked ['cart_read_acquisition_exhausted']
+     ('aligned', "(Decimal('0'), '')", "'US cents'", None) 1
+     ('aligned', "(Decimal('350'), '')", "'US cents'", None) 53
+     ('aligned', "(Decimal('450'), '')", "'US cents'", None) 27
+     ('cost', None) 47
+S1 '' UNFINISHED 0 blocked ['source_cap_unit_unresolved']
+S0sub 'US cents' UNFINISHED 7 blocked []
+     ('convert', "''", "'us cents'", None) 8
+     ('payable_total', None) 8
+S0sub '' BUY p-s2x1 11 blocked []
+     ('convert', "''", "''", 'ok') 15
+     ('payable_total', 'value') 15

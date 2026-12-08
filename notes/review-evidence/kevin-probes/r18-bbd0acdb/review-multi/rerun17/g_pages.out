@@ -1,0 +1,78 @@
+M0v20 P2 t-20fcb00ff0 plain    -> stop  searches=[None, None, None, None] env=8 infer=5 stop=('selection', 'no verified feasible basket')
+M0v20 P2 t-20fcb00ff0 named    -> ok    searches=[None, 'qb830f4'] env=7 infer=5 stop=(None, None)
+M0v20 P2 t-20fcb00ff0 complete -> ok    searches=[None, 'qb830f4'] env=7 infer=5 stop=(None, None)
+M0v20 P2 t-3553587b35 plain    -> stop  searches=[None, None, None, None] env=8 infer=5 stop=('selection', 'no verified feasible basket')
+M0v20 P2 t-3553587b35 named    -> ok    searches=[None, 'q35bf74'] env=8 infer=6 stop=(None, None)
+M0v20 P2 t-3553587b35 complete -> ok    searches=[None, 'q35bf74'] env=8 infer=6 stop=(None, None)
+M0v20 P2 t-b834e3e526 plain    -> stop  searches=[None, None] env=6 infer=5 stop=('selection', 'no verified feasible basket')
+M0v20 P2 t-b834e3e526 named    -> ok    searches=[None, 'qa5ba54'] env=7 infer=5 stop=(None, None)
+M0v20 P2 t-b834e3e526 complete -> ok    searches=[None, 'qa5ba54'] env=7 infer=5 stop=(None, None)
+M0v20 P2 t-e622afe641 plain    -> stop  searches=[None, None] env=6 infer=5 stop=('selection', 'no verified feasible basket')
+M0v20 P2 t-e622afe641 named    -> ok    searches=[None, 'q498b04'] env=7 infer=5 stop=(None, None)
+M0v20 P2 t-e622afe641 complete -> ok    searches=[None, 'q498b04'] env=7 infer=5 stop=(None, None)
+M0v20 LOOP t-20fcb00ff0 repeated_cursor    -> correct          env=7 searches=1 stop=(None, None)
+M0v20 LOOP t-20fcb00ff0 missing_cursor     -> correct          env=7 searches=1 stop=(None, None)
+M0v20 LOOP t-20fcb00ff0 conflicting_totals -> correct          env=7 searches=1 stop=(None, None)
+M0v20 LOOP t-20fcb00ff0 empty_first_page   -> correct          env=8 searches=2 stop=(None, None)
+M0v20 LOOP t-3553587b35 repeated_cursor    -> correct          env=7 searches=1 stop=(None, None)
+M0v20 LOOP t-3553587b35 missing_cursor     -> correct          env=7 searches=1 stop=(None, None)
+M0v20 LOOP t-3553587b35 conflicting_totals -> correct          env=7 searches=1 stop=(None, None)
+M0v20 LOOP t-3553587b35 empty_first_page   -> correct          env=8 searches=2 stop=(None, None)
+M1v18 P2 t-20fcb00ff0 plain    -> stop  searches=[None, None] env=6 infer=5 stop=('selection', 'no verified basket')
+M1v18 P2 t-20fcb00ff0 named    -> ok    searches=[None, 'qb830f4'] env=7 infer=5 stop=(None, None)
+M1v18 P2 t-20fcb00ff0 complete -> ok    searches=[None, 'qb830f4'] env=7 infer=5 stop=(None, None)
+M1v18 P2 t-3553587b35 plain    -> stop  searches=[None, None] env=6 infer=5 stop=('selection', 'no verified basket')
+M1v18 P2 t-3553587b35 named    -> ok    searches=[None, 'q35bf74'] env=7 infer=5 stop=(None, None)
+M1v18 P2 t-3553587b35 complete -> ok    searches=[None, 'q35bf74'] env=7 infer=5 stop=(None, None)
+M1v18 P2 t-b834e3e526 plain    -> stop  searches=[None, None] env=6 infer=5 stop=('selection', 'no verified basket')
+M1v18 P2 t-b834e3e526 named    -> ok    searches=[None, 'qa5ba54'] env=7 infer=5 stop=(None, None)
+M1v18 P2 t-b834e3e526 complete -> ok    searches=[None, 'qa5ba54'] env=7 infer=5 stop=(None, None)
+M1v18 P2 t-e622afe641 plain    -> stop  searches=[None, None] env=6 infer=5 stop=('selection', 'no verified basket')
+M1v18 P2 t-e622afe641 named    -> ok    searches=[None, 'q498b04'] env=7 infer=5 stop=(None, None)
+M1v18 P2 t-e622afe641 complete -> ok    searches=[None, 'q498b04'] env=7 infer=5 stop=(None, None)
+M1v18 LOOP t-20fcb00ff0 repeated_cursor    -> correct          env=7 searches=1 stop=(None, None)
+M1v18 LOOP t-20fcb00ff0 missing_cursor     -> correct          env=7 searches=1 stop=(None, None)
+M1v18 LOOP t-20fcb00ff0 conflicting_totals -> correct          env=7 searches=1 stop=(None, None)
+M1v18 LOOP t-20fcb00ff0 empty_first_page   -> correct          env=8 searches=2 stop=(None, None)
+M1v18 LOOP t-3553587b35 repeated_cursor    -> correct          env=7 searches=1 stop=(None, None)
+M1v18 LOOP t-3553587b35 missing_cursor     -> correct          env=7 searches=1 stop=(None, None)
+M1v18 LOOP t-3553587b35 conflicting_totals -> correct          env=7 searches=1 stop=(None, None)
+M1v18 LOOP t-3553587b35 empty_first_page   -> correct          env=8 searches=2 stop=(None, None)
+M0v20 SCALE t-32cbbe307e rows=  8 pages= 2 -> correct              env=8 searches=2 infer=5 stop=(None, None)
+M0v20 SCALE t-32cbbe307e rows= 13 pages= 4 -> correct              env=10 searches=4 infer=5 stop=(None, None)
+M0v20 SCALE t-32cbbe307e rows= 50 pages=13 -> correct              env=18 searches=13 infer=5 stop=(None, None)
+M0v20 SCALE t-32cbbe307e rows=222 pages=56 -> did_not_finish       env=37 searches=36 infer=2 stop=('selection', 'no verified feasible basket')
+M0v20 SCALE t-38edeb49f9 rows=  8 pages= 2 -> correct              env=8 searches=2 infer=5 stop=(None, None)
+M0v20 SCALE t-38edeb49f9 rows= 13 pages= 4 -> correct              env=10 searches=4 infer=5 stop=(None, None)
+M0v20 SCALE t-38edeb49f9 rows= 50 pages=13 -> correct              env=18 searches=13 infer=5 stop=(None, None)
+M0v20 SCALE t-38edeb49f9 rows=222 pages=56 -> did_not_finish       env=37 searches=36 infer=2 stop=('selection', 'no verified feasible basket')
+M1v18 SCALE t-32cbbe307e rows=  8 pages= 2 -> correct              env=8 searches=2 infer=5 stop=(None, None)
+M1v18 SCALE t-32cbbe307e rows= 13 pages= 4 -> correct              env=10 searches=4 infer=5 stop=(None, None)
+M1v18 SCALE t-32cbbe307e rows= 50 pages=13 -> correct              env=19 searches=13 infer=5 stop=(None, None)
+M1v18 SCALE t-32cbbe307e rows=222 pages=56 -> did_not_finish       env=37 searches=36 infer=2 stop=('selection', 'no verified basket')
+M1v18 SCALE t-38edeb49f9 rows=  8 pages= 2 -> correct              env=8 searches=2 infer=5 stop=(None, None)
+M1v18 SCALE t-38edeb49f9 rows= 13 pages= 4 -> correct              env=10 searches=4 infer=5 stop=(None, None)
+M1v18 SCALE t-38edeb49f9 rows= 50 pages=13 -> correct              env=19 searches=13 infer=5 stop=(None, None)
+M1v18 SCALE t-38edeb49f9 rows=222 pages=56 -> did_not_finish       env=37 searches=36 infer=2 stop=('selection', 'no verified basket')
+SUMMARY ('M0v20', 'P2', 'plain') {'stop': 4} of 4
+SUMMARY ('M0v20', 'P2', 'named') {'ok': 4} of 4
+SUMMARY ('M0v20', 'P2', 'complete') {'ok': 4} of 4
+SUMMARY ('M0v20', 'LOOP', 'repeated_cursor') {'correct': 2} of 2
+SUMMARY ('M0v20', 'LOOP', 'missing_cursor') {'correct': 2} of 2
+SUMMARY ('M0v20', 'LOOP', 'conflicting_totals') {'correct': 2} of 2
+SUMMARY ('M0v20', 'LOOP', 'empty_first_page') {'correct': 2} of 2
+SUMMARY ('M1v18', 'P2', 'plain') {'stop': 4} of 4
+SUMMARY ('M1v18', 'P2', 'named') {'ok': 4} of 4
+SUMMARY ('M1v18', 'P2', 'complete') {'ok': 4} of 4
+SUMMARY ('M1v18', 'LOOP', 'repeated_cursor') {'correct': 2} of 2
+SUMMARY ('M1v18', 'LOOP', 'missing_cursor') {'correct': 2} of 2
+SUMMARY ('M1v18', 'LOOP', 'conflicting_totals') {'correct': 2} of 2
+SUMMARY ('M1v18', 'LOOP', 'empty_first_page') {'correct': 2} of 2
+SUMMARY ('M0v20', 'SCALE', 8) {'correct': 2} of 2
+SUMMARY ('M0v20', 'SCALE', 13) {'correct': 2} of 2
+SUMMARY ('M0v20', 'SCALE', 50) {'correct': 2} of 2
+SUMMARY ('M0v20', 'SCALE', 222) {'did_not_finish': 2} of 2
+SUMMARY ('M1v18', 'SCALE', 8) {'correct': 2} of 2
+SUMMARY ('M1v18', 'SCALE', 13) {'correct': 2} of 2
+SUMMARY ('M1v18', 'SCALE', 50) {'correct': 2} of 2
+SUMMARY ('M1v18', 'SCALE', 222) {'did_not_finish': 2} of 2

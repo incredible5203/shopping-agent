@@ -1,0 +1,22 @@
+===== S0
+  T1 stockout w/o market_event (top-k)       UNFINISHED (no order/decline)
+      steps=18 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view']
+  T1' stockout w/o market_event (complete)   BUY 4547174329-3 (beige, in_stock=True, cart=['4547174329-3'])
+      steps=20 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'place_test_order']
+  T2 price 459->499 + event (complete)       BUY 4547174329-3 (beige, in_stock=True, cart=['4547174329-3'])
+      steps=21 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'search', 'view', 'place_test_order']
+  T2' price 459->499 no event (complete)     BUY 4547174329-3 (beige, in_stock=True, cart=['4547174329-3'])
+      steps=20 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'place_test_order']
+  T3 price 459->499 + event (top-k)          UNFINISHED (no order/decline)
+      steps=19 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'search']
+===== S1
+  T1 stockout w/o market_event (top-k)       UNFINISHED (no order/decline)
+      steps=15 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'view']
+  T1' stockout w/o market_event (complete)   BUY 4547174329-3 (beige, in_stock=True, cart=['4547174329-3'])
+      steps=20 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  T2 price 459->499 + event (complete)       BUY 4547174329-3 (beige, in_stock=True, cart=['4547174329-3'])
+      steps=21 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'search', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  T2' price 459->499 no event (complete)     BUY 4547174329-3 (beige, in_stock=True, cart=['4547174329-3'])
+      steps=20 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+  T3 price 459->499 + event (top-k)          UNFINISHED (no order/decline)
+      steps=16 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'search', 'view', 'view', 'view', 'view', 'view', 'view', 'view']

@@ -1,0 +1,162 @@
+CHANGED r11/S0 s2_tf5.new.out
+CHANGED r11/S0 s5_currency.new.out
+CHANGED r11/S0 s8_between.new.out
+CHANGED r11/S1 exp2_cheapest_topk.new.out
+CHANGED r11/S1 exp3_rate_limit_burst.new.out
+CHANGED r12/review-single/probes p_envelope2.new.out
+CHANGED r12/review-single/probes p_facts.new.out
+CHANGED r12/review-single/probes p_facts2.new.out
+CHANGED r13/review-single/probes t_multiunit.new.out
+CHANGED r13/review-single/probes t_prompts.new.out
+CHANGED r14/review-single(patched) r14_multiunit.new.out
+CHANGED r15/review-single(patched) r15_tf5.new.out
+same 69 changed 12
+
+######## r11/S0/s2_tf5.new.out
+@@ -25 +25 @@
+-    compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 5, 'stage': 'resolve', 'outcome': 'unresolved', 'calls': 9, 'request_revision': 1}]
++    compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 5, 'stage': 'coverage', 'outcome': 'unresolved', 'calls': 9, 'request_revision': 1}]
+
+######## r11/S0/s5_currency.new.out
+@@ -2 +2 @@
+-money_unit='₱': outcome=UNFINISHED (no order/decline) used=4 calls=['search', 'view', 'view', 'view']
++money_unit='₱': outcome=UNFINISHED (no order/decline) used=16 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'inspect_cart', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'inspect_cart', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'inspect_cart']
+
+######## r11/S0/s8_between.new.out
+@@ -25 +25 @@
+-    compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 5, 'stage': 'resolve', 'outcome': 'unresolved', 'calls': 9, 'request_revision': 1}]
++    compile_error/episode: [{'event': 'episode', 'family': 'single_precision', 'step': 5, 'stage': 'coverage', 'outcome': 'unresolved', 'calls': 9, 'request_revision': 1}]
+
+######## r11/S1/exp2_cheapest_topk.new.out
+@@ -6 +6 @@
+-global=False products= 3 real_topk=True  outcome=BUY p0-a     steps=9 infer=12 last_obligations=['staged_cart', 'staged_refresh', 'goal']
++global=False products= 3 real_topk=True  outcome=UNFINISHED   steps=4 infer=9 last_obligations=['inspect:p1', 'inspect:p2', 'goal']
+@@ -8 +8 @@
+-global=False products=10 real_topk=True  outcome=BUY p0-a     steps=16 infer=26 last_obligations=['staged_cart', 'staged_refresh', 'goal']
++global=False products=10 real_topk=True  outcome=UNFINISHED   steps=11 infer=23 last_obligations=['inspect:p8', 'inspect:p9', 'goal']
+
+######## r11/S1/exp3_rate_limit_burst.new.out
+@@ -1 +1 @@
+-429 x0 (wall 0.40s): outcome=BUY h1-r steps=9 inference_requests=12 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
++429 x0 (wall 0.71s): outcome=BUY h1-r steps=9 inference_requests=12 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+@@ -3 +3 @@
+-429 x2 (wall 0.38s): outcome=BUY h1-r steps=9 inference_requests=14 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
++429 x2 (wall 0.22s): outcome=BUY h1-r steps=9 inference_requests=14 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+@@ -5 +5 @@
+-429 x3 (wall 0.37s): outcome=BUY h1-r steps=9 inference_requests=15 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
++429 x3 (wall 0.25s): outcome=BUY h1-r steps=9 inference_requests=15 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+@@ -7 +7 @@
+-429 x4 (wall 0.41s): outcome=UNFINISHED steps=0 inference_requests=4 calls=[]
++429 x4 (wall 0.17s): outcome=UNFINISHED steps=0 inference_requests=4 calls=[]
+
+######## r12/review-single/probes/p_envelope2.new.out
+@@ -2,59 +1,0 @@
+-  plain string                   BUY       steps= 5 asks=1 end=finished blocked=[]
+-  {reply}                        BUY       steps= 5 asks=1 end=finished blocked=[]
+-  {sent,reply}                   no order  steps= 5 asks=3 end=unresolved blocked=[]
+-  {status:ok,reply}              no order  steps= 4 asks=2 end=unresolved blocked=[]
+-  {reply,questions_remaining}    no order  steps= 5 asks=3 end=unresolved blocked=[]
+-  {response}                     no order  steps= 4 asks=2 end=unresolved blocked=[]
+-  {shopper_reply}                no order  steps= 4 asks=2 end=unresolved blocked=[]
+-  {message:{role,content}}       no order  steps= 4 asks=2 end=unresolved blocked=[]
+-  {sent:true} (TF6 recorded)     no order  steps= 4 asks=2 end=unresolved blocked=[]
+-===== S0
+-  plain string                   BUY       steps= 5 asks=1 end=finished blocked=[]
+-  {reply}                        BUY       steps= 5 asks=1 end=finished blocked=[]
+-  {sent,reply}                   no order  steps= 5 asks=3 end=unresolved blocked=[]
+-  {status:ok,reply}              no order  steps= 4 asks=2 end=unresolved blocked=[]
+-  {reply,questions_remaining}    no order  steps= 5 asks=3 end=unresolved blocked=[]
+-  {response}                     no order  steps= 4 asks=2 end=unresolved blocked=[]
+-  {shopper_reply}                no order  steps= 4 asks=2 end=unresolved blocked=[]
+-  {message:{role,content}}       no order  steps= 4 asks=2 end=unresolved blocked=[]
+-  {sent:true} (TF6 recorded)     no order  steps= 4 asks=2 end=unresolved blocked=[]
+-===== S1old
+-  plain string                   BUY       steps= 5 asks=1 end=finished blocked=[]
+-  {reply}                        BUY       steps= 5 asks=1 end=finished blocked=[]
+-  {sent,reply}                   no order  steps= 4 asks=2 end=unresolved blocked=[]
+-  {status:ok,reply}              no order  steps= 4 asks=2 end=unresolved blocked=[]
+-  {reply,questions_remaining}    no order  steps= 4 asks=2 end=unresolved blocked=[]
+-  {response}                     no order  steps= 4 asks=2 end=unresolved blocked=[]
+-  {shopper_reply}                no order  steps= 4 asks=2 end=unresolved blocked=[]
+-  {message:{role,content}}       no order  steps= 4 asks=2 end=unresolved blocked=[]
+-  {sent:true} (TF6 recorded)     no order  steps= 4 asks=2 end=unresolved blocked=[]
+-===== S1
+-  plain string                   BUY       steps= 5 asks=1 end=finished blocked=[]
+-  {reply}                        BUY       steps= 5 asks=1 end=finished blocked=[]
+-  {sent,reply}                   no order  steps= 4 asks=2 end=unresolved blocked=[]
+-  {status:ok,reply}              no order  steps= 4 asks=2 end=unresolved blocked=[]
+-  {reply,questions_remaining}    no order  steps= 4 asks=2 end=unresolved blocked=[]
+-  {response}                     no order  steps= 4 asks=2 end=unresolved blocked=[]
+-  {shopper_reply}                no order  steps= 4 asks=2 end=unresolved blocked=[]
+-  {message:{role,content}}       no order  steps= 4 asks=2 end=unresolved blocked=[]
+-  {sent:true} (TF6 recorded)     no order  steps= 4 asks=2 end=unresolved blocked=[]
+-===== S0
+-  plain string                   BUY       steps= 5 asks=1 reply_text_seen=['Yes, go ahead and buy it.']
+-  {reply}                        BUY       steps= 5 asks=1 reply_text_seen=['Yes, go ahead and buy it.']
+-  {sent,reply}                   no order  steps= 5 asks=3 reply_text_seen=['{"reply": "Yes, go ahead and buy it.", "sent": true}']
+-  {status:ok,reply}              no order  steps= 4 asks=2 reply_text_seen=[]
+-  {reply,questions_remaining}    no order  steps= 5 asks=3 reply_text_seen=['{"questions_remaining": 3, "reply": "Yes, go ahead and buy it."}']
+-  {response}                     no order  steps= 4 asks=2 reply_text_seen=[]
+-  {shopper_reply}                no order  steps= 4 asks=2 reply_text_seen=[]
+-  {message:{role,content}}       no order  steps= 4 asks=2 reply_text_seen=[]
+-  {sent:true} (TF6 recorded)     no order  steps= 4 asks=2 reply_text_seen=[]
+-===== S1
+-  plain string                   BUY       steps= 5 asks=1 reply_text_seen=['Yes, go ahead and buy it.']
+-  {reply}                        BUY       steps= 5 asks=1 reply_text_seen=['Yes, go ahead and buy it.']
+-  {sent,reply}                   no order  steps= 4 asks=2 reply_text_seen=['{"reply": "Yes, go ahead and buy it.", "sent": true}']
+-  {status:ok,reply}              no order  steps= 4 asks=2 reply_text_seen=[]
+-  {reply,questions_remaining}    no order  steps= 4 asks=2 reply_text_seen=['{"questions_remaining": 3, "reply": "Yes, go ahead and buy it."}']
+-  {response}                     no order  steps= 4 asks=2 reply_text_seen=[]
+-  {shopper_reply}                no order  steps= 4 asks=2 reply_text_seen=[]
+-  {message:{role,content}}       no order  steps= 4 asks=2 reply_text_seen=[]
+-  {sent:true} (TF6 recorded)     no order  steps= 4 asks=2 reply_text_seen=[]
+
+######## r12/review-single/probes/p_facts.new.out
+@@ -3 +3 @@
+-  field='@product.model'  catalog=bl22b: UNFINISHED (no order/decline)  steps=4 msgs=0 calls=['search', 'view', 'view', 'view']
++  field='@product.model'  catalog=bl22b: BUY h1-r                       steps=9 msgs=0 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+@@ -12 +12 @@
+-  field='@product.model'  catalog=bl22b: UNFINISHED (no order/decline)  steps=4 msgs=0 calls=['search', 'view', 'view', 'view']
++  field='@product.model'  catalog=bl22b: BUY h1-r                       steps=9 msgs=0 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+
+######## r12/review-single/probes/p_facts2.new.out
+@@ -3 +3 @@
+-  field='@product.model'  catalog=bl22b: UNFINISHED (no order/decline)  steps=4 msgs=0 calls=['search', 'view', 'view', 'view']
++  field='@product.model'  catalog=bl22b: BUY h1-r                       steps=9 msgs=0 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+@@ -12 +12 @@
+-  field='@product.model'  catalog=bl22b: UNFINISHED (no order/decline)  steps=4 msgs=0 calls=['search', 'view', 'view', 'view']
++  field='@product.model'  catalog=bl22b: BUY h1-r                       steps=9 msgs=0 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+@@ -19 +19 @@
+-S0 exact=True  hard=True  catalog=bl22b: UNFINISHED (no order/decline)  steps=4 msgs=[]
++S0 exact=True  hard=True  catalog=bl22b: BUY h1-r                       steps=9 msgs=[]
+@@ -25 +25 @@
+-S1 exact=True  hard=True  catalog=bl22b: UNFINISHED (no order/decline)  steps=4 msgs=[]
++S1 exact=True  hard=True  catalog=bl22b: BUY h1-r                       steps=9 msgs=[]
+
+######## r13/review-single/probes/t_multiunit.new.out
+@@ -9 +9 @@
+-S0 n=2 qty_reported=True  'Add a specific variant to the cart.'                          -> no order steps=13 blocked=['cart_repair_no_progress']
++S0 n=2 qty_reported=True  'Add a specific variant to the cart.'                          -> no order steps=10 blocked=['cart_sync_cycle_stopped', 'payable_scope_unchanged_dead_end']
+
+######## r13/review-single/probes/t_prompts.new.out
+@@ -9 +9 @@
+-S1 single.request       v_prev=  4164 v_new=  4137 delta=   -27 (-0.6%)
++S1 single.request       v_prev=  4164 v_new=  4545 delta=  +381 (+9.1%)
+
+######## r14/review-single(patched)/r14_multiunit.new.out
+@@ -51 +51 @@
+-    dup rows                                                               no order             steps=13 adds=3 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'remove_from_cart', 'add_to_cart', 'inspect_cart
++    dup rows                                                               no order             steps=10 adds=2 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'remove_from_cart', 'add_to_cart', 'inspect_cart']
+
+######## r15/review-single(patched)/r15_tf5.new.out
+@@ -11,5 +11,5 @@
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/graph_exhausted  Up to 12599 PHP.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/graph_exhausted  At most 13000 PHP.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/graph_exhausted  12599 PHP max.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/graph_exhausted  Up to 13000 PHP is fine.
+-  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/resolve         S1old:UNFINISHED/1/None         S1:UNFINISHED/7/graph_exhausted  Don't go over 13000 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/coverage        S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Up to 12599 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/coverage        S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  At most 13000 PHP.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/coverage        S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  12599 PHP max.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/coverage        S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Up to 13000 PHP is fine.
++  S0old:UNFINISHED/1/budget_meaning  S0:UNFINISHED/5/coverage        S1old:UNFINISHED/1/None         S1:UNFINISHED/7/catalog_coverage  Don't go over 13000 PHP.

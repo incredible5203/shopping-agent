@@ -1,0 +1,158 @@
+{
+ "S0:t-20fcb00ff0": {
+  "requests_sent": 2,
+  "recorded_rows": 2,
+  "request_compare": [
+   {
+    "i": 1,
+    "model_same": true,
+    "sent_model": "anthropic/claude-haiku-5.5",
+    "max_tokens": [
+     5000,
+     5000
+    ],
+    "system_same": true,
+    "user_same": true,
+    "user_keys_diff": [],
+    "validation_error_same": true,
+    "sent_validation_error": null
+   },
+   {
+    "i": 2,
+    "model_same": true,
+    "sent_model": "anthropic/claude-sonnet-5",
+    "max_tokens": [
+     2500,
+     2500
+    ],
+    "system_same": true,
+    "user_same": true,
+    "user_keys_diff": [],
+    "validation_error_same": true,
+    "sent_validation_error": {
+     "instruction": "Bind each missing required argument through an actual source path or an existing grounded fixed argument; never invent a shopper value.",
+     "missing_required_arguments": [],
+     "reason": "invalid_tool_paths",
+     "role": "search",
+     "tool": "find_goods"
+    }
+   }
+  ],
+  "events": [
+   {
+    "event": "inference",
+    "task": "single.request",
+    "stage": "compile",
+    "outcome": "success"
+   },
+   {
+    "event": "inference",
+    "task": "single.request",
+    "stage": "compile",
+    "outcome": "success"
+   },
+   {
+    "event": "episode",
+    "reason": "request_compilation_failed",
+    "stage": "compile",
+    "outcome": "unresolved"
+   }
+  ],
+  "first_rejections": [
+   [
+    "return False",
+    "compile_checked",
+    758,
+    "return False"
+   ],
+   [
+    "return False",
+    "compile",
+    700,
+    "return self.compile_checked(candidate=candidate)"
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "verdict": "did_not_finish",
+  "compile_error": null
+ },
+ "S0:t-fc0b16b797": {
+  "requests_sent": 2,
+  "recorded_rows": 2,
+  "request_compare": [
+   {
+    "i": 1,
+    "model_same": true,
+    "sent_model": "anthropic/claude-haiku-5.5",
+    "max_tokens": [
+     5000,
+     5000
+    ],
+    "system_same": true,
+    "user_same": true,
+    "user_keys_diff": [],
+    "validation_error_same": true,
+    "sent_validation_error": null
+   },
+   {
+    "i": 2,
+    "model_same": true,
+    "sent_model": "anthropic/claude-sonnet-5",
+    "max_tokens": [
+     2500,
+     2500
+    ],
+    "system_same": true,
+    "user_same": true,
+    "user_keys_diff": [],
+    "validation_error_same": true,
+    "sent_validation_error": {
+     "instruction": "Bind each missing required argument through an actual source path or an existing grounded fixed argument; never invent a shopper value.",
+     "missing_required_arguments": [],
+     "reason": "invalid_tool_paths",
+     "role": "search",
+     "tool": "find_goods"
+    }
+   }
+  ],
+  "events": [
+   {
+    "event": "inference",
+    "task": "single.request",
+    "stage": "compile",
+    "outcome": "success"
+   },
+   {
+    "event": "inference",
+    "task": "single.request",
+    "stage": "compile",
+    "outcome": "success"
+   },
+   {
+    "event": "episode",
+    "reason": "request_compilation_failed",
+    "stage": "compile",
+    "outcome": "unresolved"
+   }
+  ],
+  "first_rejections": [
+   [
+    "return False",
+    "compile_checked",
+    758,
+    "return False"
+   ],
+   [
+    "return False",
+    "compile",
+    700,
+    "return self.compile_checked(candidate=candidate)"
+   ]
+  ],
+  "world_calls": [],
+  "orders": [],
+  "verdict": "did_not_finish",
+  "compile_error": null
+ }
+}

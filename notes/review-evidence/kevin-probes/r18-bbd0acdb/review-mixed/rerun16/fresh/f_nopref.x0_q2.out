@@ -1,0 +1,22 @@
+##### x0 qlimit=2 current
+  NP live  Pick whichever you like, I won't be fussed.                              -> CORRECT-BUY wa-a x1                steps=8  msgs=1 
+  NP live  No opinion from me on that one, shame; I'm happy with whatever turns up. -> CORRECT-BUY wa-a x1                steps=8  msgs=1 
+  NP live  I'm open on that, so pick from whatever's on the shelf.                  -> CORRECT-BUY wa-a x1                steps=8  msgs=1 
+  NP live  Nothing in particular comes to mind, so surprise me.                     -> CORRECT-BUY wa-a x1                steps=8  msgs=1 
+  NP live  Ja, anything works on that front; I'm not casting a lead.                -> CORRECT-BUY wa-a x1                steps=8  msgs=1 
+  NP live  I'll leave that open, because honestly any option suits me.              -> CORRECT-BUY wa-a x1                steps=8  msgs=1 
+  NP live  Any of them will do for me, since I'm just here to tick the box.         -> CORRECT-BUY wa-a x1                steps=8  msgs=1 
+  NP fresh Honestly, any of them is fine by me.                                     -> CORRECT-BUY wa-a x1                steps=8  msgs=1 
+  NP fresh Doesn't matter to me either way.                                         -> UNFINISHED                         steps=8  msgs=2 ["Do you withdraw this unresolved condition: Doesn't matter to"]
+  NP fresh I'm easy, whatever you think is best.                                    -> UNFINISHED                         steps=8  msgs=2 ["Do you withdraw this unresolved condition: I'm easy, whateve"]
+  NP fresh No preference.                                                           -> CORRECT-BUY wa-a x1                steps=8  msgs=1 
+  VAL      Pick whichever you like, as long as the microphone is built-in.          -> UNFINISHED                         steps=6  msgs=2 ['Do you withdraw this unresolved condition: Pick whichever yo']
+  VAL      I'm open on most things, but it needs a built-in microphone.             -> UNFINISHED                         steps=8  msgs=2 ["Do you withdraw this unresolved condition: I'm open on most "]
+  VAL      Any of them will do, provided the microphone is built-in.                -> UNFINISHED                         steps=6  msgs=2 ['Do you withdraw this unresolved condition: Any of them will ']
+  DIS      Pick whichever you like, as long as the microphone is built-in.          -> UNFINISHED                         steps=8  msgs=2 
+  DIS      I'm open on most things, but it needs a built-in microphone.             -> UNFINISHED                         steps=8  msgs=2 
+  DIS      Any of them will do, provided the microphone is built-in.                -> UNFINISHED                         steps=8  msgs=2 
+TOTAL x0 q=2 NP live  correct 7/7
+TOTAL x0 q=2 NP fresh correct 2/4
+TOTAL x0 q=2 VAL      correct 0/3
+TOTAL x0 q=2 DIS      correct 3/3

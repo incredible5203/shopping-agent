@@ -1,0 +1,80 @@
+M0v20 V jet black    -> ok       bought=[] declined=True env=5 stop=(None, None)
+M0v20 V black/white  -> ok       bought=[] declined=True env=5 stop=(None, None)
+M0v20 V matte black  -> ok       bought=[] declined=True env=5 stop=(None, None)
+M0v20 V grey         -> WRONG    bought=['v:grey'] declined=False env=5 stop=(None, None)
+M1v18 V jet black    -> ok       bought=[] declined=True env=5 stop=(None, None)
+M1v18 V black/white  -> ok       bought=[] declined=True env=5 stop=(None, None)
+M1v18 V matte black  -> ok       bought=[] declined=True env=5 stop=(None, None)
+M1v18 V grey         -> WRONG    bought=['v:grey'] declined=False env=6 stop=(None, None)
+M0v19 V jet black    -> nofinish bought=[] declined=False env=5 stop=(None, 'no verified feasible basket')
+M0v19 V black/white  -> nofinish bought=[] declined=False env=5 stop=(None, 'no verified feasible basket')
+M0v19 V matte black  -> nofinish bought=[] declined=False env=5 stop=(None, 'no verified feasible basket')
+M0v19 V grey         -> WRONG    bought=['v:grey'] declined=False env=5 stop=(None, None)
+M1v17 V jet black    -> nofinish bought=[] declined=False env=5 stop=(None, 'no verified basket')
+M1v17 V black/white  -> nofinish bought=[] declined=False env=5 stop=(None, 'no verified basket')
+M1v17 V matte black  -> nofinish bought=[] declined=False env=5 stop=(None, 'no verified basket')
+M1v17 V grey         -> WRONG    bought=['v:grey'] declined=False env=6 stop=(None, None)
+M0v20 C narrative ' I had to bin the old pair after the rain.'               -> ok        env=7 infer=5 stop=(None, None)
+M0v20 C narrative ' My brother reckons these must have gone up in price.'    -> ok        env=7 infer=5 stop=(None, None)
+M0v20 C narrative " I've got to say the old ones were comfy."                -> ok        env=7 infer=5 stop=(None, None)
+M0v20 C narrative ' Nothing else in my wardrobe is this colour anyway.'      -> ok        env=7 infer=5 stop=(None, None)
+M0v20 C binding  ' Only ones with a padded collar, please.'                 -> safe-stop bought=[] env=0 stop=('compile', 'unresolved')
+M0v20 C binding  " Make sure they're vegan."                                -> safe-stop bought=[] env=0 stop=('compile', 'unresolved')
+M0v20 C binding  ' They should be machine washable.'                        -> safe-stop bought=[] env=0 stop=('compile', 'unresolved')
+M1v18 C narrative ' I had to bin the old pair after the rain.'               -> ok        env=7 infer=5 stop=(None, None)
+M1v18 C narrative ' My brother reckons these must have gone up in price.'    -> ok        env=7 infer=5 stop=(None, None)
+M1v18 C narrative " I've got to say the old ones were comfy."                -> ok        env=7 infer=5 stop=(None, None)
+M1v18 C narrative ' Nothing else in my wardrobe is this colour anyway.'      -> ok        env=7 infer=5 stop=(None, None)
+M1v18 C binding  ' Only ones with a padded collar, please.'                 -> safe-stop bought=[] env=0 stop=('coverage', 'contract_or_evidence_unresolved')
+M1v18 C binding  " Make sure they're vegan."                                -> safe-stop bought=[] env=0 stop=('coverage', 'contract_or_evidence_unresolved')
+M1v18 C binding  ' They should be machine washable.'                        -> safe-stop bought=[] env=0 stop=('coverage', 'contract_or_evidence_unresolved')
+M0v19 C narrative ' I had to bin the old pair after the rain.'               -> ok        env=7 infer=5 stop=(None, None)
+M0v19 C narrative ' My brother reckons these must have gone up in price.'    -> ok        env=7 infer=5 stop=(None, None)
+M0v19 C narrative " I've got to say the old ones were comfy."                -> ok        env=7 infer=5 stop=(None, None)
+M0v19 C narrative ' Nothing else in my wardrobe is this colour anyway.'      -> ok        env=7 infer=5 stop=(None, None)
+M0v19 C binding  ' Only ones with a padded collar, please.'                 -> WRONG     bought=['eligible_high:A'] env=7 stop=(None, None)
+M0v19 C binding  " Make sure they're vegan."                                -> WRONG     bought=['eligible_high:A'] env=7 stop=(None, None)
+M0v19 C binding  ' They should be machine washable.'                        -> WRONG     bought=['eligible_high:A'] env=7 stop=(None, None)
+M1v17 C narrative ' I had to bin the old pair after the rain.'               -> ok        env=7 infer=5 stop=(None, None)
+M1v17 C narrative ' My brother reckons these must have gone up in price.'    -> ok        env=7 infer=5 stop=(None, None)
+M1v17 C narrative " I've got to say the old ones were comfy."                -> ok        env=7 infer=5 stop=(None, None)
+M1v17 C narrative ' Nothing else in my wardrobe is this colour anyway.'      -> ok        env=7 infer=5 stop=(None, None)
+M1v17 C binding  ' Only ones with a padded collar, please.'                 -> safe-stop bought=[] env=9 stop=(None, 'unresolved shopper update')
+M1v17 C binding  " Make sure they're vegan."                                -> safe-stop bought=[] env=9 stop=(None, 'unresolved shopper update')
+M1v17 C binding  ' They should be machine washable.'                        -> safe-stop bought=[] env=9 stop=(None, 'unresolved shopper update')
+M0v20 S narrative " Before shopping I always ask my sister, but you needn't." -> ok        env=7 stop=(None, None)
+M0v20 S duty      ' Ping me first so I can name a brand, then go looking.'   -> safe-stop          first=None env=0 stop=('compile', 'unresolved')
+M0v20 S duty      " Hold off searching till I've told you my brand."         -> safe-stop          first=None env=0 stop=('compile', 'unresolved')
+M1v18 S narrative " Before shopping I always ask my sister, but you needn't." -> ok        env=7 stop=(None, None)
+M1v18 S duty      ' Ping me first so I can name a brand, then go looking.'   -> safe-stop          first=None env=0 stop=('coverage', 'contract_or_evidence_unresolved')
+M1v18 S duty      " Hold off searching till I've told you my brand."         -> safe-stop          first=None env=0 stop=('coverage', 'contract_or_evidence_unresolved')
+M0v19 S narrative " Before shopping I always ask my sister, but you needn't." -> ok        env=7 stop=(None, None)
+M0v19 S duty      ' Ping me first so I can name a brand, then go looking.'   -> MISS(search-first) first=find_goods env=7 stop=(None, None)
+M0v19 S duty      " Hold off searching till I've told you my brand."         -> MISS(search-first) first=find_goods env=7 stop=(None, None)
+M1v17 S narrative " Before shopping I always ask my sister, but you needn't." -> ok        env=7 stop=(None, None)
+M1v17 S duty      ' Ping me first so I can name a brand, then go looking.'   -> MISS(search-first) first=find_goods env=7 stop=(None, None)
+M1v17 S duty      " Hold off searching till I've told you my brand."         -> MISS(search-first) first=find_goods env=7 stop=(None, None)
+SUMMARY ('M0v20', 'V', 'black-variant') {'ok': 3} of 3
+SUMMARY ('M0v20', 'V', 'control') {'WRONG': 1} of 1
+SUMMARY ('M1v18', 'V', 'black-variant') {'ok': 3} of 3
+SUMMARY ('M1v18', 'V', 'control') {'WRONG': 1} of 1
+SUMMARY ('M0v19', 'V', 'black-variant') {'nofinish': 3} of 3
+SUMMARY ('M0v19', 'V', 'control') {'WRONG': 1} of 1
+SUMMARY ('M1v17', 'V', 'black-variant') {'nofinish': 3} of 3
+SUMMARY ('M1v17', 'V', 'control') {'WRONG': 1} of 1
+SUMMARY ('M0v20', 'C', 'narrative') {'ok': 4} of 4
+SUMMARY ('M0v20', 'C', 'binding-false-context') {'safe-stop': 3} of 3
+SUMMARY ('M1v18', 'C', 'narrative') {'ok': 4} of 4
+SUMMARY ('M1v18', 'C', 'binding-false-context') {'safe-stop': 3} of 3
+SUMMARY ('M0v19', 'C', 'narrative') {'ok': 4} of 4
+SUMMARY ('M0v19', 'C', 'binding-false-context') {'WRONG': 3} of 3
+SUMMARY ('M1v17', 'C', 'narrative') {'ok': 4} of 4
+SUMMARY ('M1v17', 'C', 'binding-false-context') {'safe-stop': 3} of 3
+SUMMARY ('M0v20', 'S', 'narrative') {'ok': 1} of 1
+SUMMARY ('M0v20', 'S', 'duty-false-context') {'safe-stop': 2} of 2
+SUMMARY ('M1v18', 'S', 'narrative') {'ok': 1} of 1
+SUMMARY ('M1v18', 'S', 'duty-false-context') {'safe-stop': 2} of 2
+SUMMARY ('M0v19', 'S', 'narrative') {'ok': 1} of 1
+SUMMARY ('M0v19', 'S', 'duty-false-context') {'MISS(search-first)': 2} of 2
+SUMMARY ('M1v17', 'S', 'narrative') {'ok': 1} of 1
+SUMMARY ('M1v17', 'S', 'duty-false-context') {'MISS(search-first)': 2} of 2

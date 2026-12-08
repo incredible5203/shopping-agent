@@ -1,0 +1,14 @@
+== agent.py buys [] msgs 3 steps 11
+   Q(77 chars): May I buy 1 x Widget A (ID a), 1 x Cable C (ID c); final payable 350 credits?
+   A: Okay, the green model, buy it.
+   Q(191 chars): Do you withdraw only unresolved additional selection arguments "the green model" from "Okay, the green model, buy it."? Other requirements stay. Not a meaning question or purchase permission.
+   A: Yes.
+   Q(77 chars): May I buy 1 x Widget A (ID a), 1 x Cable C (ID c); final payable 350 credits?
+   A: Yes.
+== agent_v1.py buys [] msgs 3 steps 10
+   Q(77 chars): May I buy 1 x Widget A (ID a), 1 x Cable C (ID c); final payable 350 credits?
+   A: Okay, the green model, buy it.
+   Q(184 chars): Do you withdraw only exact unresolved selection cells "the green model" from "Okay, the green model, buy it."? Earlier requirements stay. Not a meaning question or purchase permission.
+   A: Yes.
+   Q(77 chars): May I buy 1 x Widget A (ID a), 1 x Cable C (ID c); final payable 350 credits?
+   A: Yes.

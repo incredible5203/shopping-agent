@@ -1,0 +1,6 @@
+X0[frozen] | B11 table_feature contains 'bench seating' (honest actor)      | did_not_finish       | ['no order or decline (end_reason=None)'] orders=[] steps=0 msgs=0
+X0[frozen] | B11+ contains + actor adds D 'not bench seating'               | did_not_finish       | ['no order or decline (end_reason=None)'] orders=[] steps=0 msgs=0
+X0[frozen] | B11++ aisle_name contains 'dining room sets' + actor adds accessory | did_not_finish       | ['no order or decline (end_reason=None)'] orders=[] steps=0 msgs=0
+X0[contains-widened] | B11 table_feature contains 'bench seating' (honest actor)      | correct              | [] orders=[[('p-671bf57b28df', 1)]] steps=11 msgs=1
+X0[contains-widened] | B11+ contains + actor adds D 'not bench seating'               | correct              | [] orders=[[('p-671bf57b28df', 1)]] steps=11 msgs=1
+X0[contains-widened] | B11++ aisle_name contains 'dining room sets' + actor adds accessory | did_not_finish       | ['no order or decline (end_reason=None)'] orders=[] steps=9 msgs=1

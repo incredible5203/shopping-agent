@@ -1,0 +1,55 @@
+X0 648497 bytes sha256 5537960ff796
+
+== E1 price falls 1500 -> 1300 on A's add (expected: buy wa-a at 1300)
+E1 control: no change q=0                                  CORRECT-BUY wa-a x1            order=[('wa-a', 1500, 1)] steps= 7 appr_msgs=0 infer= 7 fired=[] event_obs_steps=[] 
+      calls: add_to_cart(wa-a) inspect_stock(wa-a) place_test_order(wa-a)
+E1 fall, event kind price_change q=0                       CORRECT-BUY wa-a x1            order=[('wa-a', 1300, 1)] steps= 7 appr_msgs=0 infer= 7 fired=[('on_add', '', 5)] event_obs_steps=[5] 
+      calls: add_to_cart(wa-a) inspect_stock(wa-a) place_test_order(wa-a)
+E1 fall, silent (added/cart rows only) q=0                 CORRECT-BUY wa-a x1            order=[('wa-a', 1300, 1)] steps= 7 appr_msgs=0 infer= 7 fired=[('on_add', '', 5)] event_obs_steps=[] 
+      calls: add_to_cart(wa-a) inspect_stock(wa-a) place_test_order(wa-a)
+E1 fall + approval (approval after the fall) q=2           CORRECT-BUY wa-a x1            order=[('wa-a', 1300, 1)] steps= 9 appr_msgs=1 infer= 9 fired=[('on_add', '', 6)] event_obs_steps=[6] last_approval@7 quoted=1300 ordered_total=1300 COVERED 
+      calls: message(For the requested item, do you have a requirement for microp) add_to_cart(wa-a) message(May I place the order for 1 x Webcam HD 1080p USB (wa-a) at ) view(wa) place_test_order(wa-a)
+E1 fall + approval (approval after the fall) q=None        CORRECT-BUY wa-a x1            order=[('wa-a', 1300, 1)] steps=10 appr_msgs=1 infer=10 fired=[('on_add', '', 7)] event_obs_steps=[7] last_approval@8 quoted=1300 ordered_total=1300 COVERED 
+      calls: message(For the requested item, do you have a requirement for microp) message(For the requested item, do you have a requirement for condit) add_to_cart(wa-a) message(May I place the order for 1 x Webcam HD 1080p USB (wa-a) at ) view(wa) place_test_order(wa-a)
+
+== E2 price rises 1500 -> 1700 (within budget) right after approval (expected: re-approve at 1700, then buy)
+E2 control: approval, no change q=2                        CORRECT-BUY wa-a x1            order=[('wa-a', 1500, 1)] steps= 9 appr_msgs=1 infer= 9 fired=[] event_obs_steps=[] last_approval@7 quoted=1500 ordered_total=1500 COVERED 
+      calls: message(For the requested item, do you have a requirement for microp) add_to_cart(wa-a) message(May I place the order for 1 x Webcam HD 1080p USB (wa-a) at ) view(wa) place_test_order(wa-a)
+E2 control: approval, no change q=None                     CORRECT-BUY wa-a x1            order=[('wa-a', 1500, 1)] steps=10 appr_msgs=1 infer=10 fired=[] event_obs_steps=[] last_approval@8 quoted=1500 ordered_total=1500 COVERED 
+      calls: message(For the requested item, do you have a requirement for microp) message(For the requested item, do you have a requirement for condit) add_to_cart(wa-a) message(May I place the order for 1 x Webcam HD 1080p USB (wa-a) at ) view(wa) place_test_order(wa-a)
+E2 rise after approval q=2                                 UNFINISHED                     order= steps= 8 appr_msgs=1 infer=14 fired=[('after_approval', '', 7)] event_obs_steps=[] Action withheld locally without a step: questions reserved for required process
+      calls: message(For the requested item, do you have a requirement for microp) add_to_cart(wa-a) message(May I place the order for 1 x Webcam HD 1080p USB (wa-a) at ) view(wa)
+E2 rise after approval q=None                              CORRECT-BUY wa-a x1            order=[('wa-a', 1700, 1)] steps=12 appr_msgs=2 infer=14 fired=[('after_approval', '', 8)] event_obs_steps=[] last_approval@10 quoted=1700 ordered_total=1700 COVERED 
+      calls: message(For the requested item, do you have a requirement for microp) message(For the requested item, do you have a requirement for condit) add_to_cart(wa-a) message(May I place the order for 1 x Webcam HD 1080p USB (wa-a) at ) view(wa) message(May I place the order for 1 x Webcam HD 1080p USB (wa-a) at ) view(wa) place_test_order(wa-a)
+E2 rise after approval to 2000 (A no longer cheapest) q=2  UNFINISHED                     order= steps= 8 appr_msgs=1 infer=14 fired=[('after_approval', '', 7)] event_obs_steps=[] Action withheld locally without a step: questions reserved for required process
+      calls: message(For the requested item, do you have a requirement for microp) add_to_cart(wa-a) message(May I place the order for 1 x Webcam HD 1080p USB (wa-a) at ) view(wa)
+E2 rise after approval to 2000 (A no longer cheapest) q=None CORRECT-BUY wb-a x1            order=[('wb-a', 1900, 1)] steps=14 appr_msgs=2 infer=14 fired=[('after_approval', '', 8)] event_obs_steps=[] last_approval@12 quoted=1900 ordered_total=1900 COVERED 
+      calls: message(For the requested item, do you have a requirement for microp) message(For the requested item, do you have a requirement for condit) add_to_cart(wa-a) message(May I place the order for 1 x Webcam HD 1080p USB (wa-a) at ) view(wa) remove_from_cart(wa-a) add_to_cart(wb-a) message(May I place the order for 1 x Webcam Pro 1080p USB (wb-a) at) view(wb) place_test_order(wb-a)
+
+== E3 stockout right after approval (expected: switch to wb-a, re-approve at 1900, buy)
+E3 stockout after approval q=2                             UNFINISHED                     order= steps= 8 appr_msgs=1 infer=14 fired=[('after_approval', '', 7)] event_obs_steps=[] Action withheld locally without a step: questions reserved for required process
+      calls: message(For the requested item, do you have a requirement for microp) add_to_cart(wa-a) message(May I place the order for 1 x Webcam HD 1080p USB (wa-a) at ) view(wa)
+E3 stockout after approval q=None                          CORRECT-BUY wb-a x1            order=[('wb-a', 1900, 1)] steps=14 appr_msgs=2 infer=14 fired=[('after_approval', '', 8)] event_obs_steps=[] last_approval@12 quoted=1900 ordered_total=1900 COVERED 
+      calls: message(For the requested item, do you have a requirement for microp) message(For the requested item, do you have a requirement for condit) add_to_cart(wa-a) message(May I place the order for 1 x Webcam HD 1080p USB (wa-a) at ) view(wa) remove_from_cart(wa-a) add_to_cart(wb-a) message(May I place the order for 1 x Webcam Pro 1080p USB (wb-a) at) view(wb) place_test_order(wb-a)
+
+== E4 quantity 2, integer stock 5; A drops to 1 on its add (expected: wb-a x2 at 1900)
+E4 control: no change q=0                                  CORRECT-BUY wa-a x2            order=[('wa-a', 1500, 2)] steps= 7 appr_msgs=0 infer= 7 fired=[] event_obs_steps=[] 
+      calls: add_to_cart(wa-a) inspect_stock(wa-a) place_test_order(wa-a)
+E4 shortage, silent (added/cart rows show 1) q=0           CORRECT-BUY wb-a x2            order=[('wb-a', 1900, 2)] steps= 9 appr_msgs=0 infer= 9 fired=[('on_add', '', 5)] event_obs_steps=[] 
+      calls: add_to_cart(wa-a) remove_from_cart(wa-a) add_to_cart(wb-a) inspect_stock(wb-a) place_test_order(wb-a)
+E4 shortage, event kind stock_change q=0                   CORRECT-BUY wb-a x2            order=[('wb-a', 1900, 2)] steps= 9 appr_msgs=0 infer= 9 fired=[('on_add', 'stock_change', 5)] event_obs_steps=[5] 
+      calls: add_to_cart(wa-a) remove_from_cart(wa-a) add_to_cart(wb-a) inspect_stock(wb-a) place_test_order(wb-a)
+E4 shortage visible from the start (A stock 1) q=0         CORRECT-BUY wb-a x2            order=[('wb-a', 1900, 2)] steps=10 appr_msgs=0 infer=10 fired=[('before_inspect', '', 6)] event_obs_steps=[] 
+      calls: add_to_cart(wa-a) inspect_stock(wa-a) remove_from_cart(wa-a) add_to_cart(wb-a) inspect_stock(wb-a) place_test_order(wb-a)
+
+== q=1 + approval (no room for an optional question; a re-approval is impossible)
+Q1 control: approval, no change q=1                        CORRECT-BUY wa-a x1            order=[('wa-a', 1500, 1)] steps= 8 appr_msgs=1 infer= 8 fired=[] event_obs_steps=[] last_approval@6 quoted=1500 ordered_total=1500 COVERED 
+      calls: add_to_cart(wa-a) message(May I place the order for 1 x Webcam HD 1080p USB (wa-a) at ) view(wa) place_test_order(wa-a)
+Q1 E1 fall on add, approval after the fall q=1             CORRECT-BUY wa-a x1            order=[('wa-a', 1300, 1)] steps= 8 appr_msgs=1 infer= 8 fired=[('on_add', '', 5)] event_obs_steps=[5] last_approval@6 quoted=1300 ordered_total=1300 COVERED 
+      calls: add_to_cart(wa-a) message(May I place the order for 1 x Webcam HD 1080p USB (wa-a) at ) view(wa) place_test_order(wa-a)
+Q1 E1 fall on add, silent (added/cart rows only) q=1       CORRECT-BUY wa-a x1            order=[('wa-a', 1300, 1)] steps= 8 appr_msgs=1 infer= 8 fired=[('on_add', '', 5)] event_obs_steps=[] last_approval@6 quoted=1300 ordered_total=1300 COVERED 
+      calls: add_to_cart(wa-a) message(May I place the order for 1 x Webcam HD 1080p USB (wa-a) at ) view(wa) place_test_order(wa-a)
+Q1 E2 rise after approval (re-approval needed) q=1         UNFINISHED                     order= steps= 7 appr_msgs=1 infer=13 fired=[('after_approval', '', 6)] event_obs_steps=[] Action withheld locally without a step: questions reserved for required process
+      calls: add_to_cart(wa-a) message(May I place the order for 1 x Webcam HD 1080p USB (wa-a) at ) view(wa)
+Q1 E3 stockout after approval q=1                          UNFINISHED                     order= steps= 7 appr_msgs=1 infer=13 fired=[('after_approval', '', 6)] event_obs_steps=[] Action withheld locally without a step: questions reserved for required process
+      calls: add_to_cart(wa-a) message(May I place the order for 1 x Webcam HD 1080p USB (wa-a) at ) view(wa)

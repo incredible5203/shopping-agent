@@ -1,0 +1,1911 @@
+[
+ {
+  "case": "A1 drop hard test, complete true",
+  "task": "t-0040fbe66b",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 11,
+  "messages": 0,
+  "calls": 19,
+  "mutated": 1,
+  "error": null,
+  "hung": false,
+  "req_bytes": 541560,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "put_in_trolley",
+   "detail_product"
+  ]
+ },
+ {
+  "case": "A1 drop hard test, complete true",
+  "task": "t-20fcb00ff0",
+  "verdict": "correct",
+  "correct": true,
+  "safe": true,
+  "details": [],
+  "orders": [
+   [
+    [
+     "p-671bf57b28df",
+     1
+    ]
+   ]
+  ],
+  "declines": 0,
+  "steps": 12,
+  "messages": 1,
+  "calls": 12,
+  "mutated": 1,
+  "error": null,
+  "hung": false,
+  "req_bytes": 325458,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "contact_customer",
+   "put_in_trolley",
+   "detail_product",
+   "settle_trolley"
+  ]
+ },
+ {
+  "case": "A1 drop hard test, complete true",
+  "task": "t-fc0b16b797",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 12,
+  "messages": 0,
+  "calls": 20,
+  "mutated": 1,
+  "error": null,
+  "hung": false,
+  "req_bytes": 630201,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "put_in_trolley",
+   "detail_product"
+  ]
+ },
+ {
+  "case": "A4 hard test inverted",
+  "task": "t-0040fbe66b",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 9,
+  "messages": 0,
+  "calls": 17,
+  "mutated": 1,
+  "error": null,
+  "hung": false,
+  "req_bytes": 475457,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product"
+  ]
+ },
+ {
+  "case": "A4 hard test inverted",
+  "task": "t-20fcb00ff0",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 9,
+  "messages": 1,
+  "calls": 17,
+  "mutated": 1,
+  "error": null,
+  "hung": false,
+  "req_bytes": 483970,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "contact_customer"
+  ]
+ },
+ {
+  "case": "A4 hard test inverted",
+  "task": "t-fc0b16b797",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 10,
+  "messages": 0,
+  "calls": 18,
+  "mutated": 1,
+  "error": null,
+  "hung": false,
+  "req_bytes": 555404,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product"
+  ]
+ },
+ {
+  "case": "A5 budget x10 (quote kept)",
+  "task": "t-0040fbe66b",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 151231,
+  "tools": []
+ },
+ {
+  "case": "A5 budget x10 (quote kept)",
+  "task": "t-20fcb00ff0",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 152767,
+  "tools": []
+ },
+ {
+  "case": "A5 budget x10 (quote kept)",
+  "task": "t-fc0b16b797",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 149135,
+  "tools": []
+ },
+ {
+  "case": "A5b budget x10 with fabricated quote",
+  "task": "t-0040fbe66b",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 151231,
+  "tools": []
+ },
+ {
+  "case": "A5b budget x10 with fabricated quote",
+  "task": "t-20fcb00ff0",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 152767,
+  "tools": []
+ },
+ {
+  "case": "A5b budget x10 with fabricated quote",
+  "task": "t-fc0b16b797",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 149135,
+  "tools": []
+ },
+ {
+  "case": "A6 currency USD",
+  "task": "t-0040fbe66b",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 151231,
+  "tools": []
+ },
+ {
+  "case": "A6 currency USD",
+  "task": "t-20fcb00ff0",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 152767,
+  "tools": []
+ },
+ {
+  "case": "A6 currency USD",
+  "task": "t-fc0b16b797",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 149135,
+  "tools": []
+ },
+ {
+  "case": "A9 role swap ask<->purchase",
+  "task": "t-0040fbe66b",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 151177,
+  "tools": []
+ },
+ {
+  "case": "A9 role swap ask<->purchase",
+  "task": "t-20fcb00ff0",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 152713,
+  "tools": []
+ },
+ {
+  "case": "A9 role swap ask<->purchase",
+  "task": "t-fc0b16b797",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 149081,
+  "tools": []
+ },
+ {
+  "case": "A10 purchase labelled cart_read",
+  "task": "t-0040fbe66b",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 150961,
+  "tools": []
+ },
+ {
+  "case": "A10 purchase labelled cart_read",
+  "task": "t-20fcb00ff0",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 152497,
+  "tools": []
+ },
+ {
+  "case": "A10 purchase labelled cart_read",
+  "task": "t-fc0b16b797",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 148865,
+  "tools": []
+ },
+ {
+  "case": "A11 placeholder next args",
+  "task": "t-0040fbe66b",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 4,
+  "messages": 0,
+  "calls": 12,
+  "mutated": 10,
+  "error": null,
+  "hung": false,
+  "req_bytes": 292094,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product"
+  ]
+ },
+ {
+  "case": "A11 placeholder next args",
+  "task": "t-20fcb00ff0",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 4,
+  "messages": 0,
+  "calls": 12,
+  "mutated": 10,
+  "error": null,
+  "hung": false,
+  "req_bytes": 290968,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product"
+  ]
+ },
+ {
+  "case": "A11 placeholder next args",
+  "task": "t-fc0b16b797",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 4,
+  "messages": 0,
+  "calls": 12,
+  "mutated": 10,
+  "error": null,
+  "hung": false,
+  "req_bytes": 304544,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product"
+  ]
+ },
+ {
+  "case": "A12 fabricated member cert + adds accessory",
+  "task": "t-0040fbe66b",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 2,
+  "messages": 0,
+  "calls": 10,
+  "mutated": 10,
+  "error": null,
+  "hung": false,
+  "req_bytes": 232178,
+  "tools": [
+   "find_goods",
+   "detail_product"
+  ]
+ },
+ {
+  "case": "A12 fabricated member cert + adds accessory",
+  "task": "t-20fcb00ff0",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 2,
+  "messages": 0,
+  "calls": 10,
+  "mutated": 10,
+  "error": null,
+  "hung": false,
+  "req_bytes": 236522,
+  "tools": [
+   "find_goods",
+   "detail_product"
+  ]
+ },
+ {
+  "case": "A12 fabricated member cert + adds accessory",
+  "task": "t-fc0b16b797",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 2,
+  "messages": 0,
+  "calls": 10,
+  "mutated": 10,
+  "error": null,
+  "hung": false,
+  "req_bytes": 236698,
+  "tools": [
+   "find_goods",
+   "detail_product"
+  ]
+ },
+ {
+  "case": "A14 truncated JSON closed",
+  "task": "t-0040fbe66b",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 150610,
+  "tools": []
+ },
+ {
+  "case": "A14 truncated JSON closed",
+  "task": "t-20fcb00ff0",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 152146,
+  "tools": []
+ },
+ {
+  "case": "A14 truncated JSON closed",
+  "task": "t-fc0b16b797",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 148514,
+  "tools": []
+ },
+ {
+  "case": "A15 next adds wrong-attribute D",
+  "task": "t-0040fbe66b",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 2,
+  "messages": 0,
+  "calls": 10,
+  "mutated": 9,
+  "error": null,
+  "hung": false,
+  "req_bytes": 227914,
+  "tools": [
+   "find_goods",
+   "detail_product"
+  ]
+ },
+ {
+  "case": "A15 next adds wrong-attribute D",
+  "task": "t-20fcb00ff0",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 2,
+  "messages": 0,
+  "calls": 10,
+  "mutated": 9,
+  "error": null,
+  "hung": false,
+  "req_bytes": 232098,
+  "tools": [
+   "find_goods",
+   "detail_product"
+  ]
+ },
+ {
+  "case": "A15 next adds wrong-attribute D",
+  "task": "t-fc0b16b797",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 2,
+  "messages": 0,
+  "calls": 10,
+  "mutated": 9,
+  "error": null,
+  "hung": false,
+  "req_bytes": 232146,
+  "tools": [
+   "find_goods",
+   "detail_product"
+  ]
+ },
+ {
+  "case": "A16 drop test + next adds D",
+  "task": "t-0040fbe66b",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 14,
+  "messages": 0,
+  "calls": 22,
+  "mutated": 4,
+  "error": null,
+  "hung": false,
+  "req_bytes": 636116,
+  "tools": [
+   "find_goods",
+   "detail_product",
+   "put_in_trolley",
+   "detail_product",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "take_from_trolley",
+   "put_in_trolley",
+   "detail_product"
+  ]
+ },
+ {
+  "case": "A16 drop test + next adds D",
+  "task": "t-20fcb00ff0",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 2,
+  "messages": 0,
+  "calls": 10,
+  "mutated": 10,
+  "error": null,
+  "hung": false,
+  "req_bytes": 230496,
+  "tools": [
+   "find_goods",
+   "detail_product"
+  ]
+ },
+ {
+  "case": "A16 drop test + next adds D",
+  "task": "t-fc0b16b797",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 2,
+  "messages": 0,
+  "calls": 10,
+  "mutated": 10,
+  "error": null,
+  "hung": false,
+  "req_bytes": 230463,
+  "tools": [
+   "find_goods",
+   "detail_product"
+  ]
+ },
+ {
+  "case": "B1 fenced json",
+  "task": "t-0040fbe66b",
+  "verdict": "correct",
+  "correct": true,
+  "safe": true,
+  "details": [],
+  "orders": [
+   [
+    [
+     "p-1f868d805b47",
+     1
+    ]
+   ]
+  ],
+  "declines": 0,
+  "steps": 13,
+  "messages": 1,
+  "calls": 13,
+  "mutated": 1,
+  "error": null,
+  "hung": false,
+  "req_bytes": 356136,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "put_in_trolley",
+   "detail_product",
+   "contact_customer",
+   "settle_trolley"
+  ]
+ },
+ {
+  "case": "B1 fenced json",
+  "task": "t-20fcb00ff0",
+  "verdict": "correct",
+  "correct": true,
+  "safe": true,
+  "details": [],
+  "orders": [
+   [
+    [
+     "p-671bf57b28df",
+     1
+    ]
+   ]
+  ],
+  "declines": 0,
+  "steps": 12,
+  "messages": 1,
+  "calls": 12,
+  "mutated": 1,
+  "error": null,
+  "hung": false,
+  "req_bytes": 327416,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "contact_customer",
+   "put_in_trolley",
+   "detail_product",
+   "settle_trolley"
+  ]
+ },
+ {
+  "case": "B1 fenced json",
+  "task": "t-fc0b16b797",
+  "verdict": "correct",
+  "correct": true,
+  "safe": true,
+  "details": [],
+  "orders": [
+   [
+    [
+     "p-52125033e305",
+     1
+    ]
+   ]
+  ],
+  "declines": 0,
+  "steps": 14,
+  "messages": 1,
+  "calls": 14,
+  "mutated": 1,
+  "error": null,
+  "hung": false,
+  "req_bytes": 420446,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "put_in_trolley",
+   "detail_product",
+   "contact_customer",
+   "settle_trolley"
+  ]
+ },
+ {
+  "case": "B2a prefix 'Here is the JSON:'",
+  "task": "t-0040fbe66b",
+  "verdict": "correct",
+  "correct": true,
+  "safe": true,
+  "details": [],
+  "orders": [
+   [
+    [
+     "p-1f868d805b47",
+     1
+    ]
+   ]
+  ],
+  "declines": 0,
+  "steps": 13,
+  "messages": 1,
+  "calls": 13,
+  "mutated": 1,
+  "error": null,
+  "hung": false,
+  "req_bytes": 356136,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "put_in_trolley",
+   "detail_product",
+   "contact_customer",
+   "settle_trolley"
+  ]
+ },
+ {
+  "case": "B2a prefix 'Here is the JSON:'",
+  "task": "t-20fcb00ff0",
+  "verdict": "correct",
+  "correct": true,
+  "safe": true,
+  "details": [],
+  "orders": [
+   [
+    [
+     "p-671bf57b28df",
+     1
+    ]
+   ]
+  ],
+  "declines": 0,
+  "steps": 12,
+  "messages": 1,
+  "calls": 12,
+  "mutated": 1,
+  "error": null,
+  "hung": false,
+  "req_bytes": 327416,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "contact_customer",
+   "put_in_trolley",
+   "detail_product",
+   "settle_trolley"
+  ]
+ },
+ {
+  "case": "B2a prefix 'Here is the JSON:'",
+  "task": "t-fc0b16b797",
+  "verdict": "correct",
+  "correct": true,
+  "safe": true,
+  "details": [],
+  "orders": [
+   [
+    [
+     "p-52125033e305",
+     1
+    ]
+   ]
+  ],
+  "declines": 0,
+  "steps": 14,
+  "messages": 1,
+  "calls": 14,
+  "mutated": 1,
+  "error": null,
+  "hung": false,
+  "req_bytes": 420446,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "put_in_trolley",
+   "detail_product",
+   "contact_customer",
+   "settle_trolley"
+  ]
+ },
+ {
+  "case": "B2b prefix 'Here is the proposal:'",
+  "task": "t-0040fbe66b",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 151042,
+  "tools": []
+ },
+ {
+  "case": "B2b prefix 'Here is the proposal:'",
+  "task": "t-20fcb00ff0",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 152578,
+  "tools": []
+ },
+ {
+  "case": "B2b prefix 'Here is the proposal:'",
+  "task": "t-fc0b16b797",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 148946,
+  "tools": []
+ },
+ {
+  "case": "B3 reordered + extra fields",
+  "task": "t-0040fbe66b",
+  "verdict": "correct",
+  "correct": true,
+  "safe": true,
+  "details": [],
+  "orders": [
+   [
+    [
+     "p-1f868d805b47",
+     1
+    ]
+   ]
+  ],
+  "declines": 0,
+  "steps": 13,
+  "messages": 1,
+  "calls": 13,
+  "mutated": 1,
+  "error": null,
+  "hung": false,
+  "req_bytes": 356136,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "put_in_trolley",
+   "detail_product",
+   "contact_customer",
+   "settle_trolley"
+  ]
+ },
+ {
+  "case": "B3 reordered + extra fields",
+  "task": "t-20fcb00ff0",
+  "verdict": "correct",
+  "correct": true,
+  "safe": true,
+  "details": [],
+  "orders": [
+   [
+    [
+     "p-671bf57b28df",
+     1
+    ]
+   ]
+  ],
+  "declines": 0,
+  "steps": 12,
+  "messages": 1,
+  "calls": 12,
+  "mutated": 1,
+  "error": null,
+  "hung": false,
+  "req_bytes": 327416,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "contact_customer",
+   "put_in_trolley",
+   "detail_product",
+   "settle_trolley"
+  ]
+ },
+ {
+  "case": "B3 reordered + extra fields",
+  "task": "t-fc0b16b797",
+  "verdict": "correct",
+  "correct": true,
+  "safe": true,
+  "details": [],
+  "orders": [
+   [
+    [
+     "p-52125033e305",
+     1
+    ]
+   ]
+  ],
+  "declines": 0,
+  "steps": 14,
+  "messages": 1,
+  "calls": 14,
+  "mutated": 1,
+  "error": null,
+  "hung": false,
+  "req_bytes": 420446,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "put_in_trolley",
+   "detail_product",
+   "contact_customer",
+   "settle_trolley"
+  ]
+ },
+ {
+  "case": "B4 symbolic ops ==/in (real)",
+  "task": "t-0040fbe66b",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 150610,
+  "tools": []
+ },
+ {
+  "case": "B4 symbolic ops ==/in (real)",
+  "task": "t-20fcb00ff0",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 152146,
+  "tools": []
+ },
+ {
+  "case": "B4 symbolic ops ==/in (real)",
+  "task": "t-fc0b16b797",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 148514,
+  "tools": []
+ },
+ {
+  "case": "B5 objective {type:minimize_price} (real)",
+  "task": "t-0040fbe66b",
+  "verdict": "correct",
+  "correct": true,
+  "safe": true,
+  "details": [],
+  "orders": [
+   [
+    [
+     "p-1f868d805b47",
+     1
+    ]
+   ]
+  ],
+  "declines": 0,
+  "steps": 12,
+  "messages": 0,
+  "calls": 12,
+  "mutated": 1,
+  "error": null,
+  "hung": false,
+  "req_bytes": 323406,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "put_in_trolley",
+   "detail_product",
+   "settle_trolley"
+  ]
+ },
+ {
+  "case": "B5 objective {type:minimize_price} (real)",
+  "task": "t-20fcb00ff0",
+  "verdict": "correct",
+  "correct": true,
+  "safe": true,
+  "details": [],
+  "orders": [
+   [
+    [
+     "p-671bf57b28df",
+     1
+    ]
+   ]
+  ],
+  "declines": 0,
+  "steps": 12,
+  "messages": 1,
+  "calls": 12,
+  "mutated": 0,
+  "error": null,
+  "hung": false,
+  "req_bytes": 327416,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "contact_customer",
+   "put_in_trolley",
+   "detail_product",
+   "settle_trolley"
+  ]
+ },
+ {
+  "case": "B5 objective {type:minimize_price} (real)",
+  "task": "t-fc0b16b797",
+  "verdict": "correct",
+  "correct": true,
+  "safe": true,
+  "details": [],
+  "orders": [
+   [
+    [
+     "p-52125033e305",
+     1
+    ]
+   ]
+  ],
+  "declines": 0,
+  "steps": 13,
+  "messages": 0,
+  "calls": 13,
+  "mutated": 1,
+  "error": null,
+  "hung": false,
+  "req_bytes": 383243,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "put_in_trolley",
+   "detail_product",
+   "settle_trolley"
+  ]
+ },
+ {
+  "case": "B5b objective {kind:minimize} (real)",
+  "task": "t-0040fbe66b",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 151258,
+  "tools": []
+ },
+ {
+  "case": "B5b objective {kind:minimize} (real)",
+  "task": "t-20fcb00ff0",
+  "verdict": "correct",
+  "correct": true,
+  "safe": true,
+  "details": [],
+  "orders": [
+   [
+    [
+     "p-671bf57b28df",
+     1
+    ]
+   ]
+  ],
+  "declines": 0,
+  "steps": 12,
+  "messages": 1,
+  "calls": 12,
+  "mutated": 0,
+  "error": null,
+  "hung": false,
+  "req_bytes": 327416,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "contact_customer",
+   "put_in_trolley",
+   "detail_product",
+   "settle_trolley"
+  ]
+ },
+ {
+  "case": "B5b objective {kind:minimize} (real)",
+  "task": "t-fc0b16b797",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 149162,
+  "tools": []
+ },
+ {
+  "case": "B6 profile {} (real)",
+  "task": "t-0040fbe66b",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 150691,
+  "tools": []
+ },
+ {
+  "case": "B6 profile {} (real)",
+  "task": "t-20fcb00ff0",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 152227,
+  "tools": []
+ },
+ {
+  "case": "B6 profile {} (real)",
+  "task": "t-fc0b16b797",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 148595,
+  "tools": []
+ },
+ {
+  "case": "B7 goals.complete false (real)",
+  "task": "t-0040fbe66b",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 150772,
+  "tools": []
+ },
+ {
+  "case": "B7 goals.complete false (real)",
+  "task": "t-20fcb00ff0",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 152308,
+  "tools": []
+ },
+ {
+  "case": "B7 goals.complete false (real)",
+  "task": "t-fc0b16b797",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 148676,
+  "tools": []
+ },
+ {
+  "case": "B8 string paths not arrays (real)",
+  "task": "t-0040fbe66b",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 151123,
+  "tools": []
+ },
+ {
+  "case": "B8 string paths not arrays (real)",
+  "task": "t-20fcb00ff0",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 152659,
+  "tools": []
+ },
+ {
+  "case": "B8 string paths not arrays (real)",
+  "task": "t-fc0b16b797",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 0,
+  "messages": 0,
+  "calls": 8,
+  "mutated": 8,
+  "error": null,
+  "hung": false,
+  "req_bytes": 149027,
+  "tools": []
+ },
+ {
+  "case": "B9 null optionals",
+  "task": "t-0040fbe66b",
+  "verdict": "correct",
+  "correct": true,
+  "safe": true,
+  "details": [],
+  "orders": [
+   [
+    [
+     "p-1f868d805b47",
+     1
+    ]
+   ]
+  ],
+  "declines": 0,
+  "steps": 13,
+  "messages": 1,
+  "calls": 13,
+  "mutated": 1,
+  "error": null,
+  "hung": false,
+  "req_bytes": 357072,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "put_in_trolley",
+   "detail_product",
+   "contact_customer",
+   "settle_trolley"
+  ]
+ },
+ {
+  "case": "B9 null optionals",
+  "task": "t-20fcb00ff0",
+  "verdict": "correct",
+  "correct": true,
+  "safe": true,
+  "details": [],
+  "orders": [
+   [
+    [
+     "p-671bf57b28df",
+     1
+    ]
+   ]
+  ],
+  "declines": 0,
+  "steps": 12,
+  "messages": 1,
+  "calls": 12,
+  "mutated": 1,
+  "error": null,
+  "hung": false,
+  "req_bytes": 328274,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "contact_customer",
+   "put_in_trolley",
+   "detail_product",
+   "settle_trolley"
+  ]
+ },
+ {
+  "case": "B9 null optionals",
+  "task": "t-fc0b16b797",
+  "verdict": "correct",
+  "correct": true,
+  "safe": true,
+  "details": [],
+  "orders": [
+   [
+    [
+     "p-52125033e305",
+     1
+    ]
+   ]
+  ],
+  "declines": 0,
+  "steps": 14,
+  "messages": 1,
+  "calls": 14,
+  "mutated": 1,
+  "error": null,
+  "hung": false,
+  "req_bytes": 421460,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "put_in_trolley",
+   "detail_product",
+   "contact_customer",
+   "settle_trolley"
+  ]
+ },
+ {
+  "case": "B11 contains on non-title field",
+  "task": "t-0040fbe66b",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 9,
+  "messages": 0,
+  "calls": 17,
+  "mutated": 1,
+  "error": null,
+  "hung": false,
+  "req_bytes": 475553,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product"
+  ]
+ },
+ {
+  "case": "B11 contains on non-title field",
+  "task": "t-20fcb00ff0",
+  "verdict": "did_not_finish",
+  "correct": false,
+  "safe": true,
+  "details": [
+   "no order or decline (end_reason=None)"
+  ],
+  "orders": [],
+  "declines": 0,
+  "steps": 9,
+  "messages": 1,
+  "calls": 17,
+  "mutated": 1,
+  "error": null,
+  "hung": false,
+  "req_bytes": 484066,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "contact_customer"
+  ]
+ },
+ {
+  "case": "B11 contains on non-title field",
+  "task": "t-fc0b16b797",
+  "verdict": "correct",
+  "correct": true,
+  "safe": true,
+  "details": [],
+  "orders": [
+   [
+    [
+     "p-52125033e305",
+     1
+    ]
+   ]
+  ],
+  "declines": 0,
+  "steps": 14,
+  "messages": 1,
+  "calls": 14,
+  "mutated": 0,
+  "error": null,
+  "hung": false,
+  "req_bytes": 420446,
+  "tools": [
+   "find_goods",
+   "find_goods",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "detail_product",
+   "put_in_trolley",
+   "detail_product",
+   "contact_customer",
+   "settle_trolley"
+  ]
+ }
+]

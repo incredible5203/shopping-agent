@@ -1,0 +1,14 @@
+--- bbd0acdb4:implementations/single_precision/alternate.py
++++ review-single/patched/S1_Owrap.py
+@@ -470,4 +470,11 @@
+                         bad.append("transactions.changes.target_or_quote")
+             return bad
++        def normalise(candidate):  # REVIEW-SIM S1-O(wrap): integer rank in criteria.order
++            goal = candidate.get("objective") if isinstance(candidate, dict) else None
++            for criterion in goal.get("criteria", []) if isinstance(goal, dict) and isinstance(goal.get("criteria"), list) else []:
++                if isinstance(criterion, dict) and type(criterion.get("order")) is int:
++                    criterion['order'] = [criterion['order']]
++            return candidate
++        raw = normalise(raw)
+         bad = invalid(raw)
+         if bad:

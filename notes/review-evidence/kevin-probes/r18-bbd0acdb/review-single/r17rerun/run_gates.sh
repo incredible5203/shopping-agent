@@ -1,0 +1,7 @@
+cd /work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-single/gates
+export PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1
+for g in unit indiff measure alias effect page directive; do (python3 r17_live_gates.py $g > /work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/gates_out/lg_$g.out 2> /work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/gates_out/lg_$g.err; echo "lg_$g rc=$?") & done
+for g in buy mu quote; do (python3 r17_gates.py $g > /work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/gates_out/r17_gates_$g.out 2> /work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/gates_out/r17_gates_$g.err; echo "r17_gates_$g rc=$?") & done
+(python3 claim_case.py > /work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/gates_out/claim_case.out 2>/work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/gates_out/claim_case.err; echo claim rc=$?) &
+(python3 alias_cheap.py > /work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/gates_out/alias_cheap.out 2>/work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r18-bbd0acdb/review-single/r17rerun/gates_out/alias_cheap.err; echo alias_cheap rc=$?) &
+wait

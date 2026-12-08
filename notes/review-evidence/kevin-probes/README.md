@@ -188,3 +188,28 @@ delivery is `e8bb2e5b` (S0 v21, S1 v19, M0/X0 v20, M1/X1 v18).
   - `review-mixed/old/x0_noscoped.py`, a one-line diagnostic patch of X0 (`return False` at the start of `scoped_indifference`, agent.py:4474). It was used once to show causally that the new indifference path produces the webcam wrong order.
 
 These probes were rerun from the repository copies, and each reproduced its saved output: `review-multi/gates/g_vocab_live`, `review-mixed/fresh17/f_nopref17 x0 2` and `review-single/gates/claim_case`.
+
+## Round 18: `r18-bbd0acdb/`
+
+These probes back `miners/*/REVIEW_Kevin_six_candidates_r18.md`. The reviewed
+frozen R17 set is delivery `bbd0acdb4`: S0 v24, S1 v21, M0 v21, M1 v22, X0 v21, X1 v20. M0 is byte-identical to the live-zero hot2 upload.
+
+- **`rerun/`**
+  - Every round-11 to round-15 script was run unchanged: 380 runs.
+  - The one nonzero exit, r12 `p_envelope2`, is a harness incompatibility on an old comparison copy. Run alone, it exits 0 with identical output.
+- **`review-*/replay/`**
+  - Replays of the recorded real model responses from `notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run1–run3`.
+  - The `calls.jsonl` copies are not committed, because they duplicate those originals; `restore_old_agents.sh` copies them back.
+- **`review-*/` mutation corpora**
+  - The corpora are built from the real response bodies, with benign and adversarial variants run end to end on `tests/r16_live_worlds.py`.
+- **`patches/`**
+  - These are the small unified diffs, 9 to 78 lines each, behind the reviewers' remediation simulations (`review-single/patched/*`, `review-mixed/mut/x0_contains_widened.py`).
+  - The full patched agent copies are not committed. `restore_old_agents.sh` rebuilds them from their Git base plus the diff.
+- **`restore_old_agents.sh`** recreates 18 exact earlier copies, the 9 patched copies and the recorded-response copies.
+- **`review-single/safe_run.out`**
+  - It was regenerated from the restored final `S0_SAFE` patch.
+  - The reviewer's saved output predated their last patch edit; it is kept as `safe_run.pre_final.out`.
+  - `safe_run.py` writes `safe_run.json` in its working directory.
+- **Not committed:** 21 telemetry-only stderr files.
+
+These probes were rerun from the repository copies, and each reproduced its saved output: `review-multi/tools/t10_more`, `review-mixed/mut/extra` and `review-single/safe_run` (the last after the regeneration described above).

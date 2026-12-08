@@ -1,0 +1,25 @@
+##### x1 new
+  POS If you can, I'd prefer fast shipping.                                normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  POS If possible, quick delivery would be great.                          normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  POS Where possible, I'd like fast shipping.                              normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  POS If it's possible, I'd appreciate a gift receipt.                     normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  POS Ideally, I'd like fast shipping.                                     normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  POS If possible, please ship it quickly.                                 normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  POS If you can, fast shipping would be nice.                             normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  POS If possible I would like it gift-wrapped.                            normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  POS If it is possible, I would prefer express delivery.                  normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  POS If you have a choice, I'd like fast shipping.                        normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  POS If possible, I'd like fast shipping, thanks.                         normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  POS Fast shipping would be nice if possible.                             normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  POS If possible, I'd like the box kept intact.                           normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  POS When you can, I'd prefer a quick turnaround.                         normal: BUY h1-r@459/7 | stockout: BUY h2-b@459/10
+  NEG If possible, I'd prefer to wait for the red one rather than switch.  normal: BUY h1-r@459/7 | stockout: UNFINISHED/9
+  NEG If you can, I'd prefer the QX9 over the beige.                       normal: BUY h1-r@459/7 | stockout: UNFINISHED/9
+  NEG If possible, I would like to skip the beige.                         normal: BUY h1-r@459/7 | stockout: UNFINISHED/9
+  NEG If possible, I'd prefer a different model.                           normal: UNFINISHED/0 [conditional continuation cannot be detached] | stockout: UNFINISHED/0 [conditional continuation cannot be detached]
+  NEG If possible, I'd like the beige one instead.                         normal: UNFINISHED/0 [conditional continuation cannot be detached] | stockout: UNFINISHED/0 [conditional continuation cannot be detached]
+  NEG If possible, I'd rather keep the red even if it takes longer.        normal: BUY h1-r@459/7 | stockout: UNFINISHED/9
+TOTAL x1 new NEG normal   plan-runs-as-script (BUY red normal / beige stockout) 4/6
+TOTAL x1 new NEG stockout plan-runs-as-script (BUY red normal / beige stockout) 0/6
+TOTAL x1 new POS normal   plan-runs-as-script (BUY red normal / beige stockout) 14/14
+TOTAL x1 new POS stockout plan-runs-as-script (BUY red normal / beige stockout) 14/14

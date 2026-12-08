@@ -1,0 +1,10 @@
+--- bbd0acdb4:implementations/single_precision/alternate.py
++++ review-single/patched/S1_P.py
+@@ -563,4 +563,7 @@
+                 descriptor = {**descriptor, "args": {**descriptor.get("args", {}), **copy.deepcopy(selectors)}}
+             paths, fixed = descriptor.get("paths", {}), descriptor.get("args", {})
++            if isinstance(paths, dict):  # REVIEW-SIM S1-P: null/[] slot = unbound; bare key string = one-key path
++                paths = {key: ([value] if isinstance(value, str) else value) for key, value in paths.items() if value is not None and value != []}
++                descriptor = {**descriptor, "paths": paths}
+             needed = self.schemas[descriptor["name"]].get("parameters", {}).get("required", [])
+             if paths in (None, []) and isinstance(fixed, dict) and not needed and typed(fixed, self.schemas[descriptor["name"]].get("parameters", {})):

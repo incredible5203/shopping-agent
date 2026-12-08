@@ -1,0 +1,66 @@
+S0 t-0040fbe66b c2 frozen: compiled=False -> did_not_finish
+     ('return False', 'compile_checked', 758, 'return False')
+     cue: {"instruction": "Bind each missing required argument through an actual source path or an existing grounded fixed argument; never invent a shopper value.", "missing_required_arguments": [], "reason": "invalid_tool_paths", "role": "search", "tool": "find_goods"}
+S0 t-0040fbe66b c2 R1n: compiled=False -> did_not_finish
+     ('return False', 'compile_checked', 865, 'return False')
+     cue: "The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing conditions or procedures."
+S0 t-20fcb00ff0 c1 frozen: compiled=False -> did_not_finish
+     ('return False', 'compile_checked', 758, 'return False')
+     cue: {"instruction": "Bind each missing required argument through an actual source path or an existing grounded fixed argument; never invent a shopper value.", "missing_required_arguments": [], "reason": "invalid_tool_paths", "role": "search", "tool": "find_goods"}
+S0 t-20fcb00ff0 c1 R1n: compiled=False -> did_not_finish
+     ('return False', 'compile_checked', 830, 'return False')
+     cue: {"field": "rules.money_unit", "reason": "unowned_budget_unit"}
+S0 t-20fcb00ff0 c2 frozen: compiled=False -> did_not_finish
+     ('return False', 'compile_checked', 758, 'return False')
+     cue: {"instruction": "Bind each missing required argument through an actual source path or an existing grounded fixed argument; never invent a shopper value.", "missing_required_arguments": [], "reason": "invalid_tool_paths", "role": "search", "tool": "find_goods"}
+S0 t-20fcb00ff0 c2 R1n: compiled=False -> did_not_finish
+     ('return False', 'compile_checked', 830, 'return False')
+     cue: {"field": "rules.money_unit", "reason": "unowned_budget_unit"}
+S0 t-fc0b16b797 c1 frozen: compiled=False -> did_not_finish
+     ('return False', 'compile_checked', 758, 'return False')
+     cue: {"instruction": "Bind each missing required argument through an actual source path or an existing grounded fixed argument; never invent a shopper value.", "missing_required_arguments": [], "reason": "invalid_tool_paths", "role": "search", "tool": "find_goods"}
+S0 t-fc0b16b797 c1 R1n: compiled=False -> did_not_finish
+     ('return False', 'compile_checked', 830, 'return False')
+     cue: {"field": "rules.money_unit", "reason": "unowned_budget_unit"}
+S0 t-fc0b16b797 c2 frozen: compiled=False -> did_not_finish
+     ('return False', 'compile_checked', 758, 'return False')
+     cue: {"instruction": "Bind each missing required argument through an actual source path or an existing grounded fixed argument; never invent a shopper value.", "missing_required_arguments": [], "reason": "invalid_tool_paths", "role": "search", "tool": "find_goods"}
+S0 t-fc0b16b797 c2 R1n: compiled=False -> did_not_finish
+     ('return False', 'compile_checked', 830, 'return False')
+     cue: {"field": "rules.money_unit", "reason": "unowned_budget_unit"}
+S1 t-0040fbe66b c1 frozen: compiled=False -> did_not_finish
+     ('raise', 'configure', 513, 'raise ValueError("request_incomplete")', 'ValueError: request_incomplete')
+     cue: {"fields": ["objective.criteria"], "reason": "Re-extract typed source facts, preserving every obligation, condition and event. Null does not prove absence."}
+S1 t-0040fbe66b c1 Odrop+P: compiled=False -> did_not_finish
+     ('raise', 'configure', 520, 'raise ValueError("request_incomplete")', 'ValueError: request_incomplete')
+     cue: {"instruction": "Repair the specified typed field without dropping any actual request clause.", "reason": "request_incomplete"}
+S1 t-20fcb00ff0 c2 frozen: compiled=False -> did_not_finish
+     ('raise', 'configure', 513, 'raise ValueError("request_incomplete")', 'ValueError: request_incomplete')
+     cue: {"instruction": "Repair the specified typed field without dropping any actual request clause.", "reason": "request_incomplete"}
+S1 t-20fcb00ff0 c2 Odrop+P: compiled=False -> did_not_finish
+     ('raise', 'configure', 520, 'raise ValueError("request_incomplete")', 'ValueError: request_incomplete')
+     cue: {"instruction": "Repair the specified typed field without dropping any actual request clause.", "reason": "request_incomplete"}
+S1 t-20fcb00ff0 c4 frozen: compiled=False -> did_not_finish
+     ('raise', 'configure', 513, 'raise ValueError("request_incomplete")', 'ValueError: request_incomplete')
+     cue: {"instruction": "Repair the specified typed field without dropping any actual request clause.", "reason": "request_incomplete"}
+S1 t-20fcb00ff0 c4 Odrop+P: compiled=False -> did_not_finish
+     ('raise', 'configure', 520, 'raise ValueError("request_incomplete")', 'ValueError: request_incomplete')
+     cue: {"instruction": "Repair the specified typed field without dropping any actual request clause.", "reason": "request_incomplete"}
+S1 t-fc0b16b797 c2 frozen: compiled=False -> did_not_finish
+     ('raise', 'configure', 513, 'raise ValueError("request_incomplete")', 'ValueError: request_incomplete')
+     cue: {"fields": ["objective.criteria"], "reason": "Re-extract typed source facts, preserving every obligation, condition and event. Null does not prove absence."}
+S1 t-fc0b16b797 c2 Odrop+P: compiled=False -> did_not_finish
+     ('raise', 'configure', 550, 'raise ValueError("invalid_budget")', 'ValueError: invalid_budget')
+     cue: {"instruction": "Repair the specified typed field without dropping any actual request clause.", "reason": "invalid_budget"}
+S1 t-fc0b16b797 c4 frozen: compiled=False -> did_not_finish
+     ('raise', 'configure', 513, 'raise ValueError("request_incomplete")', 'ValueError: request_incomplete')
+     cue: {"fields": ["objective.criteria"], "reason": "Re-extract typed source facts, preserving every obligation, condition and event. Null does not prove absence."}
+S1 t-fc0b16b797 c4 Odrop+P: compiled=False -> did_not_finish
+     ('raise', 'configure', 550, 'raise ValueError("invalid_budget")', 'ValueError: invalid_budget')
+     cue: {"instruction": "Repair the specified typed field without dropping any actual request clause.", "reason": "invalid_budget"}
+S1 t-fc0b16b797 c6 frozen: compiled=False -> did_not_finish
+     ('raise', 'configure', 513, 'raise ValueError("request_incomplete")', 'ValueError: request_incomplete')
+     cue: {"instruction": "Repair the specified typed field without dropping any actual request clause.", "reason": "request_incomplete"}
+S1 t-fc0b16b797 c6 Odrop+P: compiled=False -> did_not_finish
+     ('raise', 'configure', 520, 'raise ValueError("request_incomplete")', 'ValueError: request_incomplete')
+     cue: {"instruction": "Repair the specified typed field without dropping any actual request clause.", "reason": "request_incomplete"}
