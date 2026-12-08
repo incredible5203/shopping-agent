@@ -975,7 +975,7 @@ read December 8, 2026):
 | Source selection | One team member (Kevin, Wesley or Anthony) chooses the agent to fork, after analysing the competition records, and records the reasons. |
 | Development | A dedicated Wesley session. It is separate from his R19 builder work and from his reviewer sessions. |
 | Submission decision | The fork's author decides whether and when to submit. This delegates the user's submission decision for this track only. |
-| Hotkey | **`hot1`** in the operator wallet (`ridge`), fixed to this track since the user's hotkey map of December 8, 2026 (section "X-family focus, child agents and hotkeys"). `hot1` is already registered and has OpenRouter connected; its earlier versions (S0 v19) stay as history. No other hotkey carries a fork. `hot7`, named earlier for this track, is not used. |
+| Hotkeys and number of forks | **Up to three fork agents, on `hot1`, `hot2` and `hot3`** (wallet `ridge`), one fork per hotkey, fixed once assigned. The three hotkeys are already registered and have OpenRouter connected. Their earlier versions (S0 v19, M0 v19/v21, X0 v19) stay as history. No other hotkey carries a fork, and `hot7`, named earlier, is not used. |
 
 ### Rules
 
@@ -1059,16 +1059,22 @@ order, before any other check counts:
       provenance, the selection analysis, the strength and weakness decisions,
       changes, measurements and test results.
     - Never copy fork code or prompts into the six candidates.
-    - Only the fixed fork hotkey carries a fork.
+    - Only `hot1`-`hot3` carry forks, one fork per hotkey.
+    - **The forks must differ from each other.** Prefer different public
+      sources. Every pair of forks must also stay at or below 0.98 for
+      reachable code and prompts. ORO compares the three hotkeys as separate
+      miners, so the official "meaningfully different logic" condition
+      applies between forks too.
 11. **Submission.** When the author decides to submit, these steps follow in
    order:
    1. Check that OpenRouter is still connected and set as the default
-      provider for `hot1` (`oro inference status`). The CLI refuses to submit
+      provider for the fork's hotkey (`oro inference status`). The CLI refuses to submit
       without a connected provider. `hot1` is already registered.
-   2. Check that `hot1` can submit: its cooldown has ended and the
+   2. Check that the hotkey can submit: its cooldown has ended and the
       authenticated agent listing reports `can_submit`.
    3. The exact bytes are staged with asserting hash, size and identity checks.
-   4. The fork is submitted on `hot1`, under its own agent name.
+   4. The fork is submitted on its own hotkey (`hot1`, `hot2` or `hot3`), under
+      its own agent name.
    5. The receipt is recorded in a new ledger under `notes/submissions/`.
 
    Never store keys or wallet secrets.
@@ -1119,20 +1125,35 @@ runs, X0 was the only engine that completed tasks.
    conflicts.
 5. **Hotkeys (wallet `ridge`).**
 
+   Revised by the user on December 8, 2026:
+
    | Hotkey | Agent |
    |---|---|
-   | `hot1` | Public-winner fork track |
-   | `hot2` | X0 |
-   | `hot3` | X1 |
-   | `hot4` | X2. New; the user registers it when X2 is ready |
-   | `hot5`, `hot6`, ... | Each later X agent gets a newly added hotkey |
+   | `hot1`, `hot2`, `hot3` | Fork agents, up to three (see the fork track) |
+   | `hot4` | X0 |
+   | `hot5` | X1 |
+   | `hot6` | X2 |
+   | `hot7`, `hot8`, ... | Each later X agent gets a newly added hotkey |
 
-   Earlier versions on `hot1`-`hot3` (S0 v19, M0 v19/v21, X0 v19) stay as
-   history. No X agent is ready to submit as of December 8, 2026.
+   `hot4` and above are not registered yet. The user registers each one when
+   its X agent is ready to submit. No X agent is ready to submit as of
+   December 8, 2026.
+
+   **Lineage risk.** X0 v19 was submitted on `hot3` (agent "mind", SHA-256
+   `d8087fda…`), which is now a fork hotkey. ORO treats `hot3` and `hot4` as
+   different miners, so a new X0 on `hot4` is compared with that earlier
+   version. Measured on December 8: X0 v24 against v19 had structural Jaccard
+   0.638, containment of v19 in v24 0.904, 224 identical normalised functions
+   and prompt Jaccard 0.712. Before any X0 submission on `hot4`, measure the
+   exact bytes against v19 and record the result. The X0 v19 code becomes
+   public five days after its submission (December 11), and building on
+   public code is allowed. The official plagiarism condition (meaningfully
+   different logic) still applies. If the measurement makes a rejection
+   likely, the user decides: restructure first, or accept the risk.
 6. **Similarity scope.** The early-detection pre-check and the similarity gate
    cover all pairs among the active X-family candidates: X0-X1, X0-X2 and
    X1-X2 in R19, and more as children are added. They also cover each active
-   candidate against the fork. Check versions already submitted on other
+   candidate against every fork. Check versions already submitted on other
    hotkeys before any submission, because ORO compares submissions across
    hotkeys. The frozen S and M files leave the pair set. This replaces
    "all 15 pairs" in the standing instruction, as the user decided.

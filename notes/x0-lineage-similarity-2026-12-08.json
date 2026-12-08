@@ -1,0 +1,25 @@
+{
+ "recorded": "2026-12-08",
+ "purpose": "Lineage risk for X0 moving from hot3 to hot4 (AGENTS.md, X-family focus, item 5)",
+ "method": "candidate_structure.audit (local structural and prompt fingerprints; not ORO's detector)",
+ "inputs": {
+  "x0_v19_submitted": {
+   "git": "4520891:miners/03_mixed_adaptive/agent.py",
+   "sha256": "d8087fdaff96f9fc23d2fde31adf13d05ca0db416edbb9fad4020d7383f3ccf7"
+  },
+  "x0_v24_head": {
+   "git": "f2eeb389:implementations/mixed_adaptive/agent.py",
+   "sha256": "e1b45f36781c67e6b4eb61506baed0cb4e152ca5034a48d0c585ed302285e20c"
+  }
+ },
+ "pair": {
+  "left": "x0.v19_hot3_submitted_4520891",
+  "right": "x0.v24_head_f2eeb389",
+  "within_family": true,
+  "structural_containment_left": 0.90374,
+  "structural_containment_right": 0.684559,
+  "structural_jaccard": 0.638037,
+  "identical_normalized_function_pairs": 224,
+  "prompt_word_shingle_jaccard": 0.712036
+ }
+}
