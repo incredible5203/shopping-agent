@@ -14,7 +14,10 @@ Usage is the runner's: --out, --slots X0, --build, --path X0=..., --artifact
 X0=..., --key-file, --limit-usd, --workers, --tasks, --dry. One extra option,
 ``--world KEY=VALUE`` (repeatable), builds every episode's R16 LiveWorld with
 that store variant, for example terminal=kevin, terminal=direct, shape=nested,
-search=plain, unit=none, page_size=2, wording=cart.
+search=plain, unit=none, page_size=2, wording=cart. ``--confuse-first`` makes
+the shopper's reply to the agent's first message a confused one (the message
+still counts against the limit), to exercise how the agent changes its
+questioning after confusion; later replies are the world's own.
 """
 from __future__ import annotations
 
@@ -31,11 +34,16 @@ import paid_eval as pe  # noqa: E402
 SOURCE_MODELS = ("anthropic/claude-sonnet-5.5",)
 pe.r16.APPROVED.update(SOURCE_MODELS)
 WORLD: dict = {}
+CONFUSE = {"on": False, "text": "Not following, sorry, can you use shorter words?"}
 
 
 def _world_options(argv):
     rest, i = [], 0
     while i < len(argv):
+        if argv[i] == "--confuse-first":
+            CONFUSE["on"] = True
+            i += 1
+            continue
         if argv[i] == "--world" and i + 1 < len(argv):
             key, _, value = argv[i + 1].partition("=")
             WORLD[key] = int(value) if value.isdigit() else (value == "true") if value in ("true", "false") else value
@@ -49,6 +57,17 @@ def _world_options(argv):
 def run(slot, path, task, args, budget, key):
     module = pe.r16.load_engine(slot, path=path)
     world = pe.r16.LiveWorld(task, **WORLD)
+    if CONFUSE["on"]:
+        original, state = world._contact_customer, {"done": False}
+
+        def contact(args):
+            reply = original(args)
+            if not state["done"] and isinstance(reply, dict) and "value" in reply:
+                state["done"] = True
+                world.replies[-1] = CONFUSE["text"]
+                return {"value": CONFUSE["text"]}
+            return reply
+        world._contact_customer = contact
     episode = f"{slot}:{task}"
     proxy = pe.RealProxy(world, key=key, budget=budget, log=args.out / "calls.jsonl", episode=episode, dry=args.dry)
     module.ProxyClient = lambda **kwargs: proxy
@@ -95,6 +114,6 @@ pe.run = run
 
 if __name__ == "__main__":
     sys.argv = _world_options(sys.argv)
-    if WORLD:
-        print(json.dumps({"world": WORLD}), flush=True)
+    if WORLD or CONFUSE["on"]:
+        print(json.dumps({"world": WORLD, "confuse_first": CONFUSE["on"]}), flush=True)
     pe.main()

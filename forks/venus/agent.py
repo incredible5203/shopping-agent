@@ -16013,6 +16013,11 @@ A1_ON = True
 ASK_SPLIT = re.compile(r"(?i)\b(?:one (?:at a time|by one|per (?:go|turn|message))|(?:them|these|it)(?: to me)? in turn|(?:them|it|me|matter|matters|questions|queries|each) separately|separate (?:bites|messages|(?:your |the )?(?:questions|queries|messages))|space (?:them|it) out|space out|(?:^|[.!?;]\s*)slow down|hold the rest|ask (?:me )?(?:about )?the first|the first (?:bit|question|query)|(?:lone|single) (?:question|query|enquiry|ask)|just one (?:query|question|enquiry|matter)|only (?:the )?(?:one|first) (?:query|question|enquiry|matter)|each enquiry|per turn|go slowly|in dribs|bucket of questions|not a flood|break (?:that|it|them) up|too many (?:carriages|questions|queries)|too much in that|pile up (?:your |the |my )?(?:queries|questions|messages)|three kites|(?:one|the) matter (?:at|now|and)|one query (?:at|now|and|then|per))\b")  # (venus s1; audit 1)
 ASK_SPLIT40 = re.compile(r"(?i)\b(?:(?:them|those|these) (?:through )?in turns?|questions in turns?|in sequence|most important and leave|a question each (?:round|time|go)|one topic (?:then|at|per)|give me just the first|just the first and|(?:take|do) (?:those|these) separately|split (?:it|that|them|those)(?: lot)? up|in small drafts|whole mob through|(?:ask(?:ed)?|pose) only one of these|kept the rest for later|pick the first and|the first alone|only the first of (?:those|them|these)|ask me just the one thing|just the one (?:question|topic|query)|so many questions together|splitting (?:those|them|these|it)(?: lot)? up|handle a bundle|(?:pop|put) (?:them|those|these) in a queue|a solo question|the first thing first|each thing separately|each on its own plate|just one topic)\b")  # (venus s2; s2b: race 41 wordings)
 ASK_CUE = re.compile(r"(?i)\b(?:split\w*|bundle|queue|solo|single|singly|apiece|first|one (?:at|by|thing|question|query|topic|matter|go|per|now|then|of)|(?:a|the|just|only|single) one|each|separate\w*|rest|turns?|sequence|questions?|quer(?:y|ies)|topics?|drafts?|at a time)\b")  # (venus s2, audits)
+CONFUSED = re.compile(r"(?i)\b(?:come again|say (?:that|it) again|(?:try|go|give it) (?:it )?(?:again|another go)|once more|another way|run (?:it|that) (?:past|by) me|missed (?:it|that|the (?:sense|gist))|lost me|lost on what|i'?m lost|not following|don'?t follow|didn'?t (?:get|catch|follow)|what was that|what do you mean|blank on|fog\b|double dutch|jargon|simpler|shorter words|plain (?:english|words)|stumped|confus\w*|tangled|in one ear|at sea|none the wiser|not taking (?:that|it) in|hit the brakes|explain it|make sense of|over my head|baffl\w*|puzzl\w*|lost my bearings|tell me again|break (?:that|it) down|long words)")
+ONE_AT_A_TIME = re.compile(r"(?i)\b(?:one (?:query|question|thing|point|bit) (?:per|at a) (?:go|time|turn)|(?:in|by) turns?\b|just the (?:first|opening)|(?:the )?first (?:bit|thing|one|of them|question)(?: only| to| now)?\b|single (?:seed|question|query)|one (?:row|plate|step) at|pace it|(?:handful|hailstorm|barrage|string) of questions|too many questions|not pile it|one by one)")
+def _confused(answer: str):
+    # A reply that shows the shopper did not take the question in: the next question has to change its style.
+    return bool(CONFUSED.search(str(answer or '')))
 def _s2_crowded(quiet: bool, answer: str, flagged: bool, old: bool, listed: bool = True):
     # (venus s2)
     try:
@@ -16436,6 +16441,8 @@ class OroAsk:
         outcome: dict[int, list[str]] = {n: [] for n in lanes}
         follow: list[tuple[int, list[str]]] = []
         solo = False  # (venus s1)
+        plain = False
+        retried: set[tuple[int, str]] = set()
         while self.msgs_free() > 0 and (not self.finished) and (self.left() > 6):
             if follow:
                 number, labels = follow.pop(0)
@@ -16448,7 +16455,8 @@ class OroAsk:
             for label in labels:
                 asked[number].add(_words(label))
             shown[number].append(labels)
-            batch = self.send([(number, labels[0], self.list_question(number, labels))])
+            text = self.question(number, labels[0], again=True) if plain and len(labels) == 1 else self.list_question(number, labels)
+            batch = self.send([(number, labels[0], text)])
             if not batch:
                 break
             sent += batch
@@ -16465,6 +16473,20 @@ class OroAsk:
             crowded = _s1_crowded(all((len(item.told) == had[n] for n, item in enumerate(self.items))), batch[0][2], crowded)  # (venus s1)
             crowded = _s2_crowded(all((len(item.told) == had[n] for n, item in enumerate(self.items))), batch[0][2], flagged, crowded, len(labels) > 1)  # (venus s2)
             solo = solo or crowded  # (venus s1)
+            if len(labels) > 1 and ONE_AT_A_TIME.search(str(batch[0][2] or '')) and all((len(item.told) == had[n] for n, item in enumerate(self.items))):
+                self.trace.append({'kind': 'ask_one_at_a_time', 'labels': list(labels), 'reply': batch[0][2][:120]})
+                solo, crowded = True, True
+            if all((len(item.told) == had[n] for n, item in enumerate(self.items))) and _confused(batch[0][2]):
+                # Confusion: from now on one short question per message; a single-property question is asked once more, plainly.
+                self.trace.append({'kind': 'ask_confused', 'labels': list(labels), 'reply': batch[0][2][:120]})
+                solo, plain = True, True
+                if len(labels) > 1:
+                    crowded = True
+                elif (number, _words(labels[0])) not in retried:
+                    retried.add((number, _words(labels[0])))
+                    shown[number].pop()
+                    outcome[number].pop()
+                    follow.insert(0, (number, labels[:1]))
             if crowded and len(self.items[number - 1].told) == had[number - 1]:
                 if len(labels) > 1:
                     shown[number].pop()
