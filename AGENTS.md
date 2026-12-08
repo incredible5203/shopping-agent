@@ -973,7 +973,7 @@ read December 8, 2026):
 | Source selection | One team member (Kevin, Wesley or Anthony) chooses the agent to fork, after analysing the competition records, and records the reasons. |
 | Development | A dedicated Wesley session. It is separate from his R19 builder work and from his reviewer sessions. |
 | Submission decision | The fork's author decides whether and when to submit. This delegates the user's submission decision for this track only. |
-| Hotkey | One new hotkey, registered for this track and fixed to it. It is never used for the six candidates, and no other hotkey carries a fork. Record its name and public address when it is registered. |
+| Hotkey | **`hot7`** in the operator wallet (`ridge`), fixed to this track. It is never used for the six candidates, and no other hotkey carries a fork. As of December 8, 2026 it is **not registered**. The user registers it on subnet 15 when Wesley's fork build is finished and ready for submission. Record its public address and the registration receipt then. |
 
 ### Rules
 
@@ -1022,7 +1022,15 @@ read December 8, 2026):
    - Never copy fork code or prompts into the six candidates, which keeps their
      own similarity low.
    - Only the fixed fork hotkey carries a fork.
-9. **Submission.** When the author decides to submit, stage the exact bytes with
-   asserting hash, size and identity checks, submit on the fixed fork hotkey,
-   and record the receipt in a new ledger under `notes/submissions/`. Never
-   store keys or wallet secrets.
+9. **Submission.** When the author decides to submit, these steps follow in
+   order:
+   1. The user registers `hot7` on subnet 15. Registration is a wallet
+      operation, and only the user performs it.
+   2. OpenRouter is connected and set as the default provider for `hot7`
+      (`oro inference connect` and `set-default`). The CLI refuses to submit
+      without a connected provider.
+   3. The exact bytes are staged with asserting hash, size and identity checks.
+   4. The fork is submitted on `hot7`.
+   5. The receipt is recorded in a new ledger under `notes/submissions/`.
+
+   Never store keys or wallet secrets.

@@ -349,7 +349,9 @@ independently of the six-agent cycle. The rules are in
 - A dedicated Wesley session develops the fork.
 - The fork's author decides whether to submit. This delegates the user's
   submission decision for this track only.
-- One new hotkey is registered and fixed to the track.
+- The fixed hotkey is `hot7` (wallet `ridge`). It is not registered yet; the
+  user registers it on subnet 15 when the fork build is ready for submission.
+  OpenRouter must then be connected for `hot7` before any submit.
 
 **Rules.**
 - The source's own model configuration is allowed.
