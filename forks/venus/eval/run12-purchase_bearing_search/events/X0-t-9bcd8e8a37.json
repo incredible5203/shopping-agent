@@ -1,0 +1,51 @@
+[
+ {
+  "kind": "step",
+  "step": 1,
+  "tool": "walk_away"
+ },
+ {
+  "kind": "plan",
+  "step": 0,
+  "roles": {
+   "search": "find_goods",
+   "detail": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "decline": "walk_away"
+  },
+  "items": 1,
+  "literal": {
+   "budget": 405.0,
+   "messages": 3
+  },
+  "charging": [
+   "find_goods"
+  ]
+ },
+ {
+  "kind": "blocked_charging_tool",
+  "step": 0,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "decline_hold",
+  "step": 0,
+  "reason": "search"
+ },
+ {
+  "kind": "blocked_charging_tool",
+  "step": 0,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "end",
+  "ending": "declined",
+  "steps": 1,
+  "model_calls": 5,
+  "spend": 0.00202
+ }
+]

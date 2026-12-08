@@ -127,6 +127,27 @@ def has_hint(key: Any, pattern: str) -> bool:
     return bool(re.search(pattern, ' '.join(tokens(key))))
 
 
+def near(a: str, b: str) -> bool:
+    """Two words that are spelling variants of each other (one edit apart, or one a long prefix of the other)."""
+    if a == b:
+        return True
+    if min(len(a), len(b)) >= 4 and (a.startswith(b) or b.startswith(a)):
+        return True
+    if abs(len(a) - len(b)) > 1 or min(len(a), len(b)) < 5:
+        return False
+    i = 0
+    while i < min(len(a), len(b)) and a[i] == b[i]:
+        i += 1
+    return a[i + 1:] == b[i + 1:] or a[i + 1:] == b[i:] or a[i:] == b[i + 1:]
+
+
+def same_property(a: Any, b: Any) -> bool:
+    left, right = [w for w in tokens(a) if len(w) > 2], [w for w in tokens(b) if len(w) > 2]
+    if not left or not right:
+        return False
+    return all(any(near(x, y) for y in right) for x in left) or all(any(near(y, x) for x in left) for y in right)
+
+
 # ---------------------------------------------------------------- the gateway
 class Gateway:
     """Environment steps and model calls, with the episode's step, time and spend accounting."""
@@ -631,15 +652,15 @@ PLAN_PROMPT = """Read a shopper's request for an online store and the store's to
 
 REPLY_PROMPT = """An assistant asked a shopper the question below about the items being bought. Read the shopper's reply and answer with ONE compact JSON object and nothing else:
 {"needs": [{"item": item number, "need": "property: rule"}] for every firm requirement the reply states (keep its exact value, limit, exclusion or list; a requirement read from another listing stays one need with that listing's description),
- "no_preference": [the properties the shopper said they do not mind],
+ "no_preference": [the properties the shopper said they do not mind, leaving out any property already among the requirements so far; not minding never removes a listed requirement],
  "unclear": true when the reply shows the shopper did not understand the question or asks for it again or more simply,
  "one_at_a_time": true when the reply asks for fewer questions per message,
  "approved": true when the reply approves what was proposed, false when it refuses it, null otherwise,
- "changes": [any change the reply makes to the request, such as a new budget or a dropped requirement, in at most 15 words each]}
+ "changes": [only a change the shopper states outright, such as a new budget or dropping a requirement they name, in at most 15 words each]}
 """
 
 REVIEW_PROMPT = """You check a shopping cart just before checkout. Using only the records and the evidence table below, decide whether the cart is exactly right.
-Rules: the attribute whose key names a requirement's property decides it, and an attribute that states something else fails it; keys for other properties decide nothing; values match by their words, case, plural, synonyms and converted units, and a narrower value of the same kind meets a broader one; a qualified figure (base, peak, maximum, nominal and the like) meets only a requirement about that qualifier; limits include their edge; with no attribute for the property, a clear statement in the title or description counts; a NOT stays a NOT, any option of an OR is enough, a closed list allows only its members. Each requested item must be one cart line at its quantity, nothing else may be in the cart, nothing may be out of stock, and price times quantity summed over the lines must stay within the budget. When the pick rule is cheapest, most or least and another listing shown clearly fits everything and beats the cart's choice, the cart is wrong.
+Rules: the attribute whose key names a requirement's property (by that name, a spelling variant or a plain synonym, such as closure for fastening) decides it, and an attribute that states something else fails it; keys for other properties decide nothing; values match by their words, case, plural, synonyms and converted units, and a narrower value of the same kind meets a broader one; a qualified figure (base, peak, maximum, nominal and the like) meets only a requirement about that qualifier; limits include their edge; with no attribute for the property, the wanted value stated under a related attribute (an occasion, a style list, a features list) or in the title or description counts; judge an exclusion by the words of the attribute alone, so a value that does not name the excluded thing meets it, without outside knowledge of what a value is made of or belongs to; a NOT stays a NOT, any option of an OR is enough, a closed list allows only its members. Each requested item must be one cart line at its quantity, nothing else may be in the cart, nothing may be out of stock, and price times quantity summed over the lines must stay within the budget. When the pick rule is cheapest, most or least and another listing shown clearly fits everything and beats the cart's choice, the cart is wrong.
 Answer with ONE compact JSON object and nothing else: {"ok": true or false, "problems": ["short, concrete problem", ...], "better": [listing ids that should replace a cart line, best first]}. Say ok=false only for a problem the records clearly show or a requirement no record addresses.
 """
 
@@ -649,7 +670,7 @@ How the episode is scored: 1 only when it ends right, otherwise 0. It ends right
 
 How to work:
 1. Find candidates with the search tool. Short queries work best: the product noun plus one or two required values. When a choice depends on every row (cheapest, most, least), page through the result with exactly the value the store gives for the next page; Tally fetches a few further pages of such results by itself. A filtered search that returns nothing usually means the label or parameter is wrong: retry with the label exactly as rows show it.
-2. Check candidates on their full record. A result row is a summary, so open the full record of anything you may buy. The attribute that names a requirement's property decides it: if it says something else, the listing fails, whatever the title says. Attributes about other properties prove nothing. Values match by their words (case, plural, synonyms, converted units); a narrower value of the same kind meets a broader one; a qualified figure (base, peak, maximum, nominal and the like) only meets a requirement about that same qualifier; limits include their edge. With no attribute for the property, a clear statement in the title or description counts. The category label decides the kind of product.
+2. Check candidates on their full record. A result row is a summary, so open the full record of anything you may buy. The attribute that names a requirement's property decides it: if it says something else, the listing fails, whatever the title says. Attributes about other properties prove nothing. Values match by their words (case, plural, synonyms, converted units); a narrower value of the same kind meets a broader one; a qualified figure (base, peak, maximum, nominal and the like) only meets a requirement about that same qualifier; limits include their edge. With no attribute for the property, the wanted value under a related attribute (an occasion, a style or features list) or in the title or description counts. Judge an exclusion by the attribute's own words: a value that does not name the excluded thing meets it; do not reason about what a value is made of. The category label decides the kind of product.
 3. Keep each requirement's form: an exclusion stays hard, any option of an either/or list is enough, a closed list allows only its members. Wishes only break ties. A requirement that takes its value from another listing is resolved first by opening that listing's page (and any page it sends you on to).
 4. Choose: for cheapest, the lowest-priced listing among all that fit; for most or least, the extreme one on the stated measure (a listing that does not state it cannot win); otherwise the first listing that meets everything. Do not spend steps looking for something better.
 5. Cart early: once a listing is verified (and compared, for cheapest, most or least), put it in the cart at the requested quantity. One line per requested item and nothing else.
@@ -812,8 +833,7 @@ class Interviewer:
 
     def open_properties(self, index: int, item: Item) -> list[str]:
         """Properties the item's listings carry that the request leaves open, most varied first."""
-        settled = {' '.join(sorted(key_words(n.split(':', 1)[0]))) for n in item.live_needs()}
-        settled |= {' '.join(sorted(key_words(p))) for p in item.open_props}
+        settled_names = [n.split(':', 1)[0] for n in item.live_needs()] + list(item.open_props)
         values: dict[str, set[str]] = {}
         names: dict[str, str] = {}
         for listing in self.episode.shelf.listings.values():
@@ -821,7 +841,7 @@ class Interviewer:
                 continue
             for key, value in listing.facts.items():
                 words = ' '.join(sorted(key_words(key)))
-                if not words or words in settled or has_hint(key, ID_HINT + '|' + PRICE_HINT + '|' + STOCK_HINT + r'|\b(?:option|options|warranty|shipping|condition|origin)\b'):
+                if not words or any(same_property(key, name) for name in settled_names) or has_hint(key, ID_HINT + '|' + PRICE_HINT + '|' + STOCK_HINT + r'|\b(?:option|options|warranty|shipping|condition|origin)\b'):
                     continue
                 values.setdefault(words, set()).add(str(value).lower())
                 names.setdefault(words, re.sub(r'[_\-]+', ' ', str(key)).strip().lower())
@@ -913,7 +933,8 @@ class Interviewer:
         prompt = REPLY_PROMPT + '\nITEMS:\n' + items + '\n\nQUESTION:\n' + question + '\n\nREPLY:\n' + reply
         return episode.gateway.ask_json(prompt, [FAST_MODEL, BACKUP_MODEL], 900) or {}
 
-    def apply(self, heard: dict[str, Any], index: int) -> bool:
+    def apply(self, heard: dict[str, Any], index: int, changes: bool = False) -> bool:
+        """Adds what a reply established. Only a reply to a proposal (changes=True) may change the request."""
         brief = self.episode.brief
         gained = False
         for entry in as_list(heard.get('needs')):
@@ -925,11 +946,13 @@ class Interviewer:
             if need not in brief.items[slot].needs:
                 brief.items[slot].needs.append(need)
                 gained = True
+        item = brief.items[index - 1]
         for prop in as_list(heard.get('no_preference')):
-            if str(prop).strip():
-                brief.items[index - 1].open_props.add(str(prop).strip().lower())
+            name = str(prop).strip().lower()
+            if name and not any(same_property(name, n.split(':', 1)[0]) for n in item.live_needs()):
+                item.open_props.add(name)
                 gained = True
-        for change in as_list(heard.get('changes')):
+        for change in as_list(heard.get('changes')) if changes else []:
             if str(change).strip():
                 brief.notes.append(str(change).strip())
                 gained = True
@@ -1102,7 +1125,7 @@ class Checkout:
             return ''
         heard = interviewer.understand(text, reply)
         episode.trace('duty', when=when, approved=heard.get('approved'))
-        changed = interviewer.apply(heard, 1)
+        changed = interviewer.apply(heard, 1, changes=True)
         if heard.get('approved') is False or (changed and heard.get('approved') is not True):
             return f'Not run yet. Tally told the shopper: "{text}" The shopper replied: "{reply}". Apply what they said, fix the cart, then finish again.'
         return ''
